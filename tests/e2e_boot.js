@@ -44,6 +44,67 @@ const MIN_HUD = +L.arg('min-hud', 150);             // the ledger line's yellow 
 const EDGE = L.edge();
 const r = L.reporter();
 
+// THE BROWSER GATE (shell/gate.html; a shipped game's front door, the export's index.html): checked in this
+// Edge, which passes, and in pages where WebGPU is taken away, which must show the supported-browsers splash
+// and fetch nothing heavy (no engine, no wasm, no data pack, no pack, no game page).
+const HEAVY = /\/(bliss\.js|bliss\.wasm|game_data\.bdp|game\.html)(\?|$)|\/data\/\d+\.pack/;
+async function gateChecks(browser, base) {
+  const open = async (init, url) => {
+    const ctx = await browser.newContext({ viewport: { width: 1280, height: 720 } });
+    if (init) await ctx.addInitScript(init);
+    const p = await ctx.newPage();
+    const asked = [];
+    p.on('request', q => asked.push(q.url().replace(base, '')));
+    p.on('pageerror', e => r.fail('gate: page error: ' + e.message));
+    await p.goto(base + url);
+    return { ctx, p, asked };
+  };
+  const splashed = async (p, ms = 15000) => {
+    await p.waitForFunction(() => document.body && document.body.classList.contains('unsupported'), null, { timeout: ms }).catch(() => {});
+    return p.evaluate(() => document.body.classList.contains('unsupported') ? document.getElementById('why').textContent : null).catch(() => null);
+  };
+  // 1. this Edge can run the engine: the gate goes straight on to the game, the query kept
+  {
+    const { ctx, p } = await open(null, '/gate.html?nolock=1');
+    try { await p.waitForURL(/\/game\.html\?nolock=1$/, { timeout: 20000 }); r.ok('gate: this Edge passes and goes on to the game (query kept)'); }
+    catch (e) { r.fail('gate: this Edge did not go on to the game: ' + (await splashed(p, 100) || p.url())); }
+    await ctx.close();
+  }
+  // 2. no WebGPU at all, 3. WebGPU with no adapter: the splash, with the reason, and nothing heavy fetched
+  const cases = [
+    ['no navigator.gpu', () => { Object.defineProperty(Navigator.prototype, 'gpu', { get: () => undefined, configurable: true }); }, /navigator\.gpu/],
+    ['no adapter', () => { const g = navigator.gpu; if (g) g.requestAdapter = () => Promise.resolve(null); }, /no graphics adapter/],
+  ];
+  for (const [name, init, want] of cases) {
+    const { ctx, p, asked } = await open(init, '/gate.html');
+    const why = await splashed(p);
+    if (why && want.test(why)) r.ok(`gate (${name}): the splash says why: "${why.slice(0, 90)}"`);
+    else r.fail(`gate (${name}): no splash with the reason (got ${why === null ? 'no splash' : '"' + why + '"'})`);
+    const links = await p.evaluate(() => [...document.querySelectorAll('ul.browsers a')].map(a => a.textContent)).catch(() => []);
+    if (links.length >= 3) r.ok(`gate (${name}): it names ${links.join(', ')}`); else r.fail(`gate (${name}): the browsers are not listed`);
+    const heavy = asked.filter(u => HEAVY.test(u));
+    if (heavy.length) r.fail(`gate (${name}): fetched ${heavy.join(', ')} for a browser that cannot play`);
+    else r.ok(`gate (${name}): nothing heavy fetched (${asked.length} request(s))`);
+    if (SHOTS && name === 'no navigator.gpu') { fs.mkdirSync(SHOTS, { recursive: true }); await p.screenshot({ path: path.join(SHOTS, 'gate_splash.png') }); }
+    await ctx.close();
+  }
+  // 4. the game page of a gated export, WebGPU failing there after all: back to the gate with the reason
+  {
+    const { ctx, p } = await open(() => {
+      window.BLISS_GATE_PAGE = 'gate.html';
+      Object.defineProperty(Navigator.prototype, 'gpu', { get: () => undefined, configurable: true });
+      try { localStorage.setItem('bliss:persist:mm.title', 'skip'); } catch (e) {}
+    }, '/game.html?nolock=1');
+    try {
+      await p.waitForURL(/\/gate\.html\?why=/, { timeout: 60000 });
+      const why = await splashed(p);
+      if (why && /WebGPU/.test(why)) r.ok(`gate: the game page without WebGPU sends the player back to the splash ("${why.slice(0, 90)}")`);
+      else r.fail('gate: the game page went back to the gate, but no splash with a reason');
+    } catch (e) { r.fail('gate: the game page without WebGPU did not go back to the gate (' + p.url() + ')'); }
+    await ctx.close();
+  }
+}
+
 (async () => {
   const t0 = Date.now();
   const writing = L.checkWriting(WEB, r);
@@ -147,6 +208,7 @@ const r = L.reporter();
       await seen('the Reading Room after the portal');          // the portal's fade (0.45 s) long gone
       if (SHOTS) await page.screenshot({ path: path.join(SHOTS, 'boot_reading_room.png') });
     }
+    await gateChecks(browser, srv.base);
     // THE CAUSE, checked every run: the browser refuses requests only some of the time, but a shell
     // that fires every asset at once does so every time; a bounded fetch queue never passes the cap
     if (page.net.peak > MAX_INFLIGHT) r.fail(`${page.net.peak} requests in flight at once (more than ${MAX_INFLIGHT}): the shell does not queue its fetches`);

@@ -236,7 +236,7 @@ bool upgrade_panel_open();                 // the upgrade panel (U) is open on t
 bool pause_card_open();                    // the pause card (Esc): presentation
 bool title_open();                         // the title and main menu is up (presentation; once a page load)
 bool high_contrast();                      // Settings > High contrast (this player's own, kept in the browser)
-bool dev_mode();                           // the debug keys answer (native builds; a browser with the pref mm.dev=1)
+bool dev_mode();                           // the debug keys answer (native builds; a browser with the pref mm.dev=1; never in an MM_PUBLIC_BUILD)
 int title_sel();                           // its chosen row (0 Continue .. 6 Quit)
 int title_card();                          // the difficulty card's chosen option (0 Easy .. 2 Hard), -1 shut
 bool title_credits();                      // the credits are open over it

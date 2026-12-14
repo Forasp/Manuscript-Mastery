@@ -5,7 +5,11 @@
 #   tools/smoke_web.sh <base url> <bundle dir>
 #
 # Checks, against the live site, that it serves THIS bundle:
-#   - index.html answers 200 and carries the bundle's BLISS_BUILD_ID;
+#   - "/" answers 200 with the browser gate: it goes on to play.html, and carries the
+#     supported-browsers splash (#bliss-unsupported, "supported browsers") and the game's title;
+#   - play.html answers 200 with the game itself (the shipped page, titled Manuscript Mastery, with
+#     the bundle's BLISS_BUILD_ID), not an engine or editor page;
+#   - no editor or engine page answers (editor.html, game.html);
 #   - data/dir.json answers 200 and parses;
 #   - every pack answers HEAD 200 with the bundle's Content-Length;
 #   - one pack answers a Range request with 206 (room-by-room loading reads packs by Range);
@@ -24,19 +28,31 @@ fail=0
 say() { printf '%s\n' "$*"; }
 bad() { say "FAIL $*"; fail=1; }
 
-want_id=$(grep -o 'window.BLISS_BUILD_ID = "[^"]*"' "$bundle/index.html" | head -1 | cut -d'"' -f2)
-[ -n "$want_id" ] || { say "FAIL the bundle's index.html has no BLISS_BUILD_ID"; exit 1; }
+want_id=$(grep -o 'window.BLISS_BUILD_ID = "[^"]*"' "$bundle/play.html" | head -1 | cut -d'"' -f2)
+[ -n "$want_id" ] || { say "FAIL the bundle's play.html has no BLISS_BUILD_ID"; exit 1; }
 
 got_id=""
 for _ in $(seq 1 24); do
-  page=$(curl -fsS --max-time 20 "$base/?smoke=$RANDOM" || true)
+  page=$(curl -fsSL --max-time 20 "$base/play.html?smoke=$RANDOM" || true)
   got_id=$(printf '%s' "$page" | grep -o 'window.BLISS_BUILD_ID = "[^"]*"' | head -1 | cut -d'"' -f2 || true)
   [ "$got_id" = "$want_id" ] && break
   sleep 5
 done
-[ "$got_id" = "$want_id" ] || bad "index.html serves build id '${got_id:-none}', expected '$want_id'"
+[ "$got_id" = "$want_id" ] || bad "play.html serves build id '${got_id:-none}', expected '$want_id'"
+printf '%s' "$page" | grep -q 'window.BLISS_SHIPPED = 1' || bad "play.html is not the shipped game page (no BLISS_SHIPPED)"
+printf '%s' "$page" | grep -q '<title>Manuscript Mastery</title>' || bad "play.html is not titled Manuscript Mastery"
+gate=$(curl -fsSL --max-time 20 "$base/" || true)
+printf '%s' "$gate" | grep -q 'window.BLISS_GATE = ' || bad "/ is not the browser gate (no BLISS_GATE)"
+printf '%s' "$gate" | grep -q '"play":"play.html"' || bad "/ does not go on to play.html"
+printf '%s' "$gate" | grep -q 'id="bliss-unsupported"' || bad "/ has no supported-browsers splash"
+printf '%s' "$gate" | grep -q 'supported browsers' || bad "/ has no supported-browsers splash text"
+printf '%s' "$gate" | grep -q '<title>Manuscript Mastery</title>' || bad "/ is not titled Manuscript Mastery"
+for p in editor.html game.html index.html/editor.html; do
+  code=$(curl -sL --max-time 20 -o /dev/null -w '%{http_code}' "$base/$p")   # after any trailing-slash redirect
+  [ "$code" = "404" ] || bad "/$p answered $code (only the game ships)"
+done
 
-headers=$(curl -fsS --max-time 20 -D - -o /dev/null "$base/" || true)
+headers=$(curl -fsSL --max-time 20 -D - -o /dev/null "$base/" || true)
 printf '%s' "$headers" | grep -qi '^x-content-type-options: *nosniff' || bad "_headers not in effect (no X-Content-Type-Options)"
 printf '%s' "$headers" | grep -qiE '^cross-origin-(opener|embedder)-policy:' && bad "a COOP/COEP header is sent"
 

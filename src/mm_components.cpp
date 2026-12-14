@@ -173,8 +173,19 @@ static void catalog_boot() {
     g_catalog.clear();
     DataFile files[256];
     int n = 0;
-    for (int i = 0; i < MM_DATA_FILE_COUNT && n < 256; ++i)
-        files[n++] = DataFile{ MM_DATA_FILES[i].name, MM_DATA_FILES[i].text, MM_DATA_FILES[i].len };
+    // the web build's data comes in the engine's data pack (CMakeLists.txt: the host's per-file cap),
+    // the same files under the same names; a build without one (native) has them embedded
+    const int packed = game::world_data_file_count();
+    if (packed > 0) {
+        for (int i = 0; i < packed && n < 256; ++i) {
+            int len = 0;
+            const char* text = game::world_data_file_text(i, &len);
+            files[n++] = DataFile{ game::world_data_file_name(i), text, len };
+        }
+    } else {
+        for (int i = 0; i < MM_DATA_FILE_COUNT && n < 256; ++i)
+            files[n++] = DataFile{ MM_DATA_FILES[i].name, MM_DATA_FILES[i].text, MM_DATA_FILES[i].len };
+    }
     g_catalog_ok = catalog_load_all(g_catalog, files, n, g_catalog_err);
     if (g_catalog_ok)
         std::snprintf(g_catalog_err, sizeof(g_catalog_err), "%d files: %d items, %d rooms, %d puzzles, %d curses",

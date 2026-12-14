@@ -4,7 +4,14 @@
   "export": {
     "title": "Manuscript Mastery",
     "icon": "export/icon.svg",
-    "entry": "index.html"
+    "entry": "index.html",
+    "gate": {
+      "play": "play.html",
+      "font": "assets/fonts/cinzel/Cinzel[wght].ttf",
+      "font_family": "Cinzel",
+      "theme": { "background": "#060609", "panel": "rgba(10, 10, 14, .84)", "border": "rgba(212, 178, 106, .38)",
+                 "text": "#EFE8D6", "high": "#F3ECDA", "accent": "#D4B26A", "muted": "#D9D1BE", "ink": "#15130F" }
+    }
   },
   "default_scene": "slice.bscene",
   "scenes": [

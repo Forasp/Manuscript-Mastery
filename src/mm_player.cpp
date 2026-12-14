@@ -2426,7 +2426,9 @@ bool upgrade_panel_open() { return g_upgrade_open; }
 bool pause_card_open() { return g_pause_open; }
 bool title_open() { return g_title == 1; }
 bool dev_mode() {
-#ifdef __EMSCRIPTEN__
+#if defined(MM_PUBLIC_BUILD)
+    return false;                                         // the public site: never (docs/hosting.md)
+#elif defined(__EMSCRIPTEN__)
     static int v = -1;
     if (v < 0) {
         char b[8] = "";

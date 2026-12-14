@@ -22,7 +22,7 @@
 //
 // Usage:
 //   node tools/export_static.js --project <name> --engine-dir <web build dir> --out <dir>
-//        [--zip <file.zip>] [--pack-mb 32] [--layout packs|files] [--no-gzip]
+//        [--zip <file.zip>] [--pack-mb 24] [--layout packs|files] [--no-gzip]
 //        [--report <file.json>]
 //   --engine-dir: the NON-single-file web build that has the game compiled in (bliss.js,
 //     bliss.wasm, game.html, the shell scripts). A game repository's own build/web/bliss.
@@ -30,7 +30,11 @@
 //     to look inside.
 // project.json "export" (all optional): { "title": "...", "icon": "<path in the project, .png
 //   or .svg, or a data: URI>", "entry": "index.html", "signal_url": "<co-op signaling URL>",
-//   "pack_mb": 32, "cache_mb": 96 }. Title falls back to project.json "title", then the project name.
+//   "pack_mb": 24, "cache_mb": 96 }. Title falls back to project.json "title", then the project name.
+// THE HOST'S PER-FILE CAP (2026-12-14): the export fails when any file it wrote is 25 MiB or more
+// (tools/check_file_cap.js; Cloudflare's static assets refuse such a file). So the default pack is
+// 24 MB (it was 32, itself past the cap), and a member bigger than a pack, which gets a pack to itself,
+// is caught here rather than at the host.
 'use strict';
 const fs = require('fs');
 const os = require('os');
@@ -137,7 +141,15 @@ async function exportStatic({ project, engineDir, out, zip = null, packMb = null
   const title = String(ex.title || pj.title || pj.name || project);
   const entry = String(ex.entry || 'index.html');
   if (!/^[A-Za-z0-9_.-]+\.html$/.test(entry)) throw new Error(`export: entry "${entry}" must be a plain .html name`);
-  const packBytes = Math.max(1, +(packMb || ex.pack_mb || 32)) * 1048576;
+  // THE BROWSER GATE (2026-12-14; shell/gate.html, docs/shipping.md > The browser gate): project.json "export":
+  // { "gate": true | { "play": "play.html", "font": "<project path>", "font_family": "...", "theme": {...} } }.
+  // The entry is then the gate, which checks this browser can run the engine before anything heavy is
+  // fetched and goes on to the game page (gate.play) or shows the supported-browsers splash.
+  const gate = ex.gate ? (typeof ex.gate === 'object' ? ex.gate : {}) : null;
+  const playPage = gate ? String(gate.play || 'play.html') : entry;
+  if (gate && (!/^[A-Za-z0-9_.-]+\.html$/.test(playPage) || playPage === entry))
+    throw new Error(`export: gate.play "${playPage}" must be a plain .html name other than the entry`);
+  const packBytes = Math.max(1, +(packMb || ex.pack_mb || 24)) * 1048576;
   _stamp = { project: String(pj.name || project), project_commit: gitShort(base), engine_commit: gitShort(REPO),
              exported: new Date().toISOString().slice(0, 16) + 'Z' };
 
@@ -230,10 +242,24 @@ async function exportStatic({ project, engineDir, out, zip = null, packMb = null
       } else log(`warning: export icon ${icon} not found inside the project (or not .png/.svg/.ico/.webp); none used`);
     }
 
+    // the gate's display font: a plain file beside the pages, fetched only when the splash shows
+    let gateFont = '';
+    if (gate && gate.font) {
+      const p = path.resolve(base, String(gate.font));
+      const lfs = fs.existsSync(p) && fs.readFileSync(p).subarray(0, 40).toString('latin1').startsWith('version https://git-lfs');
+      if (lfs) log(`warning: export gate font ${gate.font} is a Git LFS pointer (git lfs pull); Georgia used`);
+      else if (p.startsWith(path.resolve(base) + path.sep) && fs.existsSync(p) && /\.(ttf|otf|woff2?)$/i.test(p)) {
+        gateFont = 'gate/display' + path.extname(p).toLowerCase();
+        fs.mkdirSync(path.join(stage, 'gate'), { recursive: true });
+        fs.copyFileSync(p, path.join(stage, gateFont));
+      } else log(`warning: export gate font ${gate.font} not found inside the project (or not a font file); Georgia used`);
+    }
+
     // 4. PACK (or lay out plain)
     const all = walk(stage);
     const plain = new Set(['static_fetch.js', ...RUNTIME.filter(f => f.endsWith('.js'))]);
     if (iconHref && !iconHref.startsWith('data:')) plain.add(iconHref);
+    if (gateFont) plain.add(gateFont);
     const packable = layout === 'packs' ? all.filter(r => !plain.has(r) && !r.startsWith('sprites/')) : [];
     const startBsb = 'published/' + idx.start + '.bsb';
     // (an "after_boot" font is fetched once the first frame is up: not in the boot pack, so it adds nothing before it)
@@ -381,12 +407,27 @@ async function exportStatic({ project, engineDir, out, zip = null, packMb = null
         ? fs.readFileSync(path.join(eng, 'bliss_build_id.txt'), 'utf8').trim().slice(0, 40)
         : require('crypto').createHash('sha256').update(fs.readFileSync(path.join(eng, 'bliss.wasm'))).digest('hex').slice(0, 12),
     };
+    if (gate) cfg.BLISS_GATE_PAGE = entry;                 // WebGPU failing in the game after all: back to the gate
     const head = '<script>\n' + Object.entries(cfg).map(([k, v]) => `window.${k} = ${JSON.stringify(v)};`).join('\n') +
                  '\n</script>\n' + (layout === 'packs' ? '<script src="static_fetch.js"></script>\n' : '');
     if (!/<head>/i.test(html)) throw new Error('export: game.html has no <head>');
     html = html.replace(/<head>/i, m => m + '\n' + head);
-    fs.writeFileSync(path.join(outDir, entry), html);
-    rows.push({ rel: entry, raw: Buffer.byteLength(html), shipped: Buffer.byteLength(html), gz: 0 });
+    fs.writeFileSync(path.join(outDir, playPage), html);
+    rows.push({ rel: playPage, raw: Buffer.byteLength(html), shipped: Buffer.byteLength(html), gz: 0 });
+    if (gate) {
+      const src = fs.existsSync(path.join(eng, 'gate.html')) ? path.join(eng, 'gate.html') : path.join(REPO, 'shell', 'gate.html');
+      let g = fs.readFileSync(src, 'utf8');
+      g = g.replace(/<title>[\s\S]*?<\/title>/, `<title>${htmlEscape(title)}</title>`);
+      if (iconHref) g = g.replace(/<head>/i, m => m + `\n<link rel="icon" href="${htmlEscape(iconHref)}">`);
+      const gcfg = { play: playPage, title, build: [_stamp.project, _stamp.project_commit, _stamp.engine_commit].filter(Boolean).join(' '),
+                     ...(gateFont ? { font: gateFont, font_family: String(gate.font_family || 'GateDisplay') } : {}),
+                     ...(iconHref ? { icon: iconHref } : {}),
+                     ...(gate.theme && typeof gate.theme === 'object' ? { theme: gate.theme } : {}) };
+      // (JSON in a script: "</" escaped so no value can close the tag)
+      g = g.replace(/<head>/i, m => m + `\n<script>window.BLISS_GATE = ${JSON.stringify(gcfg).replace(/<\//g, '<\\/')};</script>`);
+      fs.writeFileSync(path.join(outDir, entry), g);
+      rows.push({ rel: entry, raw: Buffer.byteLength(g), shipped: Buffer.byteLength(g), gz: 0 });
+    }
     fs.writeFileSync(path.join(outDir, MARKER), `exported ${project} ${new Date().toISOString()}\n`);
 
     // 6. THE REPORT
@@ -422,6 +463,12 @@ async function exportStatic({ project, engineDir, out, zip = null, packMb = null
       log(`  room by room: ${Object.keys(rooms).length} rooms; boot reads ${MB(bootBytes)} (the boot files and the start rooms); ` +
           'largest rooms: ' + roomSizes.slice(0, 3).map(([nm, s]) => `${nm} ${MB(s)}`).join(', '));
     if (report) fs.writeFileSync(path.resolve(report), JSON.stringify(rep, null, 2) + '\n');
+    const { checkFileCap, capReport } = require('./check_file_cap.js');
+    const over = checkFileCap(outDir);
+    if (over.length) {
+      for (const l of capReport(outDir, over)) log(l);
+      throw new Error(`${over.length} exported file(s) at or past the host's 25 MiB per-file cap (a smaller --pack-mb, or a smaller member)`);
+    }
     return rep;
   } finally {
     fs.rmSync(stage, { recursive: true, force: true });
