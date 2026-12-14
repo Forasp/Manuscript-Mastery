@@ -152,7 +152,7 @@ def design_layout(sc, spec=None):
             x_left = r['x0'] + END_MARGIN + (usable - n * pitch) / 2
             for k in range(n):
                 pos.append(kit_layout.to_engine((x_left + (k + 0.5) * pitch, cy, top + up)))
-        out['rows'].append({'row': r['row'], 'form': f, 'top': round(top, 6), 'clear': r['clear'],
+        out['rows'].append({'row': r['row'], 'form': f, 'top': round(top, 6), 'clear': r['clear'], 'depth': r['depth'],
                             'slot_pitch': round(pitch, 4), 'slots': len(pos),
                             'slot_positions': [tuple(round(v, 5) for v in p) for p in pos]})
     return out

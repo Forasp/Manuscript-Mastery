@@ -3835,6 +3835,30 @@ function streamRequest(name, kind, prio) {
 // Called from the frame loop: every STREAM.every ms, what the rooms want now. A room that has just
 // become drawn (a door walked through) has its assets asked for at the front of the queue; one that
 // has just come within a portal, behind them. The clips follow the same rooms (bliss_audio.js).
+// ONE MATERIAL AHEAD (FP-12, 2026-12-13; render_stream.inc ▸ world_material_prefetch / _ready / _published): this
+// page streams (so "ready" means its maps are in), the names it can fetch (the published index's materials, or a
+// single-file page's embedded ones), and each frame which of the names the game asked about have landed
+// (BlissWebGPU.materialReady). A few names a frame; the list read again only when it changes.
+const MATSYNC = { sent: false, rev: -1, list: [] };
+function materialSync() {
+  if (!Module._bliss_material_asked || typeof BlissWebGPU === 'undefined' || !BlissWebGPU.materialReady) return;
+  if (!MATSYNC.sent) {
+    const list = STREAM.idx ? [...STREAM.mats] : window.BLISS_EMBEDDED_MATERIALS ? Object.keys(BLISS_EMBEDDED_MATERIALS) : null;
+    if (!list) return;                                  // the index is not in yet
+    MATSYNC.sent = true;
+    Module._bliss_material_streaming(1);
+    Module.ccall('bliss_material_published', null, ['string', 'number'], ['', 1]);
+    for (const n of list) Module.ccall('bliss_material_published', null, ['string', 'number'], [String(n), 0]);
+  }
+  const n = Module._bliss_material_asked_count();
+  if (!n) return;
+  const rev = Module._bliss_material_asked_rev();
+  if (rev !== MATSYNC.rev) {                           // a new ask: the names again (by name: a scene load renumbers strings)
+    MATSYNC.rev = rev;
+    MATSYNC.list = UTF8ToString(Module._bliss_material_asked()).split('\n').slice(0, n);
+  }
+  for (let k = 0; k < n; k++) Module._bliss_material_ready_set(k, BlissWebGPU.materialReady(MATSYNC.list[k]) ? 1 : 0);
+}
 function streamTick(now) {
   if (!STREAM.bootDone || now - STREAM.lastTick < STREAM.every) return;
   STREAM.lastTick = now;
@@ -4146,6 +4170,7 @@ function bootEngine(idx) {
       // a reload every page re-streamed the house at once, and that work held up the package's
       // chunks and the replay (rejoins 10-28 s). The drawn room still comes first, at that pace.
       if (!(NETS && NETS.busy) || now - STREAM_PACED >= 250) { STREAM_PACED = now; streamTick(now); }
+      materialSync();        // which asked-for materials are in (world_material_ready)
       pollPads();            // the gamepads' state, fed before the frame reads input
       // never a negative dt: the first rAF timestamp can predate `last` (engine begin_frame clamps it too)
       const f0 = BLISS_BOOT.first_frame === undefined ? performance.now() : 0;

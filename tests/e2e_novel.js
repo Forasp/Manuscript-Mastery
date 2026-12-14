@@ -65,10 +65,10 @@ const hash = s => {                                          // fact_hash (src/l
       // (the game's own teaching line too, mm_debug_teach_line: under the no-lock stub the view is never captured, and the
       //  status box shows "Click to look around." in its place -- a player's first click takes the view)
       const w = setInterval(() => {
-        const n = Module._bliss_high_index ? Module._bliss_high_index() : 40000;
+        const ends = [[0, Module._bliss_high_index ? Module._bliss_high_index() : 40000]].concat(Module._mm_debug_ui_high ? [[Module._mm_debug_ui_base(), Module._mm_debug_ui_high() - 1]] : []);   // (the UI band too: e2e_game.hud)
         const texts = [];
         if (Module._mm_debug_teach_line) texts.push(UTF8ToString(Module._mm_debug_teach_line()));
-        for (let e = 0; e <= n; e++) { const p = Module._bliss_ui_text(e); if (p) texts.push(UTF8ToString(p)); }
+        for (const [a, b] of ends) for (let e = a; e <= b; e++) { const p = Module._bliss_ui_text(e); if (p) texts.push(UTF8ToString(p)); }
         for (const s of texts) {
           if (!window.__teach.u && /\[U\]: a working can be made better/.test(s)) window.__teach.u = s;
           if (!window.__teach.fold && /Teja folds into pamor at the circulation desk/.test(s)) window.__teach.fold = s;

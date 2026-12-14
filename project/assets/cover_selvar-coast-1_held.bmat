@@ -1,0 +1,29 @@
+{
+ "bmat": 1,
+ "base_color": [
+  1,
+  1,
+  1
+ ],
+ "base_map": "cover_selvar-coast-1_held.webp",
+ "normal_map": "cover_selvar-coast-1_normal.avif",
+ "normal_scale": 1.0,
+ "orm_map": "cover_selvar-coast-1_orm.avif",
+ "roughness": 1.0,
+ "metallic": 1.0,
+ "occlusion_strength": 1.0,
+ "emissive": [
+  0,
+  0,
+  0
+ ],
+ "emissive_strength": 1.0,
+ "uv_scale": [
+  1,
+  1
+ ],
+ "wrap": "clamp",
+ "source": "art/tools/held_covers.py",
+ "held_of": "selvar-coast-1",
+ "blank": "SM_Book_Scroll"
+}

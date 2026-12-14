@@ -1,0 +1,236 @@
+# SPDX-License-Identifier: CC-BY-NC-4.0
+# Deploy the web game to Cloudflare (docs/hosting.md).
+#
+# Runs on a release tag (v*) or by hand. Never on pull requests or merges. The `production`
+# environment admits only v* tags, and only the owner may create v* tags, so a tag is the approval.
+#
+#   build  — no secrets. Pulls only the LFS files the web export reads (cached between runs), builds
+#            the web engine, exports the static bundle in packs under 25 MiB, checks it.
+#   deploy — the `production` environment (the Cloudflare token and account ID). Deploys the
+#            checked bundle as an assets-only Worker, smoke-checks the live site, and puts the
+#            previous version back if the smoke check fails.
+#   keep-lfs-cache — every 6 days, only restores the LFS cache, so GitHub does not evict it after
+#            7 unused days (a re-pull would spend the month's LFS bandwidth).
+#
+# By hand (Actions > Deploy web > Run workflow, "Use workflow from" a v* tag):
+#   rollback_to_version = a Worker version id: puts that version back at 100%, builds nothing.
+#   smoke_only = true: only runs the smoke check against the live site (needs the tag's bundle,
+#   so it builds but does not deploy).
+name: Deploy web
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+    inputs:
+      rollback_to_version:
+        description: 'Worker version id to put back at 100% (rollback only; leave empty to deploy)'
+        required: false
+        default: ''
+      smoke_only:
+        description: 'Only smoke-check the live site against this tag''s bundle'
+        type: boolean
+        default: false
+  schedule:
+    - cron: '17 4 */6 * *'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-web
+  cancel-in-progress: false
+
+env:
+  CF_VERSION: '1.1.0'
+  WORKER_NAME: manuscript-mastery
+  # only what the web export reads: the project's material maps, audio, sprites and fonts
+  # (about 1.05 GB, 5,100 objects; measured 12-14). Not the source models, art or audio sources.
+  LFS_INCLUDE: 'project/**'
+  LFS_EXCLUDE: 'project/assets/models/**'
+  # a pull bigger than this stops the build: a slip must not spend the month's LFS bandwidth
+  LFS_PULL_CEILING_MB: '3072'
+
+jobs:
+  keep-lfs-cache:
+    if: github.event_name == 'schedule'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          lfs: false
+      - name: LFS cache key
+        id: key
+        run: echo "hash=$(git lfs ls-files -l -I "$LFS_INCLUDE" -X "$LFS_EXCLUDE" | sha256sum | cut -c1-16)" >> "$GITHUB_OUTPUT"
+      - name: Restore the LFS cache (a read keeps it from eviction; pulls nothing from LFS)
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .git/lfs/objects
+          key: lfs-web-${{ steps.key.outputs.hash }}
+          restore-keys: lfs-web-
+
+  build:
+    if: github.event_name != 'schedule' && inputs.rollback_to_version == ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    container:
+      image: emscripten/emsdk:7.0.1
+    steps:
+      - name: Tools
+        run: apt-get update -qq && apt-get install -y -qq --no-install-recommends git-lfs ninja-build python3-yaml
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          lfs: false
+      - name: LFS cache key
+        id: key
+        run: |
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          echo "hash=$(git lfs ls-files -l -I "$LFS_INCLUDE" -X "$LFS_EXCLUDE" | sha256sum | cut -c1-16)" >> "$GITHUB_OUTPUT"
+      - name: Restore the LFS cache
+        id: cache
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .git/lfs/objects
+          key: lfs-web-${{ steps.key.outputs.hash }}
+          restore-keys: lfs-web-
+      - name: Pull only the runtime LFS files the cache lacks
+        run: |
+          before=$(du -sm .git/lfs/objects 2>/dev/null | cut -f1 || echo 0)
+          git lfs pull -I "$LFS_INCLUDE" -X "$LFS_EXCLUDE"
+          after=$(du -sm .git/lfs/objects | cut -f1)
+          pulled=$(( after - ${before:-0} ))
+          echo "LFS pulled ${pulled} MB (cache held ${before:-0} MB)"
+          if [ "$pulled" -gt "$LFS_PULL_CEILING_MB" ]; then
+            echo "::error::LFS pull of ${pulled} MB is over the ${LFS_PULL_CEILING_MB} MB ceiling"; exit 1
+          fi
+      - name: Save the LFS cache
+        if: steps.cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .git/lfs/objects
+          key: lfs-web-${{ steps.key.outputs.hash }}
+      - name: Build the web engine (Release, the game compiled in)
+        run: |
+          emcmake cmake -S . -B build/web -G Ninja -DCMAKE_BUILD_TYPE=Release
+          cmake --build build/web -j
+      - name: Export the static bundle (packs under 25 MiB)
+        env:
+          BLISS_PROJECTS_DIR: ${{ github.workspace }}/project
+        run: |
+          node bliss/tools/export_static.js --project ManuscriptMastery --engine-dir build/web/bliss \
+               --out build/web-export/bundle --pack-mb 20 --report build/web-export/report.json
+          rm -f build/web-export/bundle/.bliss-export
+          cp deploy/web/_headers build/web-export/bundle/_headers
+      - name: Check the bundle (file sizes, count, sources, dir.json, assets-only config, scan)
+        run: python3 -I tools/check_web_bundle.py build/web-export/bundle --config deploy/web/cloudflare.config.ts
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: web-bundle
+          path: |
+            build/web-export/bundle
+            build/web-export/report.json
+          include-hidden-files: false
+          retention-days: 30
+
+  deploy:
+    if: github.event_name != 'schedule' && inputs.rollback_to_version == ''
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    environment:
+      name: production
+      url: ${{ vars.WEB_URL }}
+    # The token reaches only the steps that call Cloudflare (not npm install or the dry run).
+    env:
+      CF_SEND_TELEMETRY: 'false'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          lfs: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24'
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: web-bundle
+          path: ${{ runner.temp }}/web
+      - name: The cf CLI (pinned)
+        working-directory: deploy/web
+        run: npm install --no-save --no-audit --no-fund --ignore-scripts "cf@${CF_VERSION}"
+      - name: Dry run (validates the config and the 25 MiB cap; sends nothing)
+        if: ${{ !inputs.smoke_only }}
+        working-directory: deploy/web
+        run: npx cf deploy "$RUNNER_TEMP/web/bundle" --dry-run
+      - name: Note the version now live (the rollback target)
+        if: ${{ !inputs.smoke_only }}
+        id: prev
+        working-directory: deploy/web
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          json=$(npx cf workers deployments list --worker "$WORKER_NAME" 2>/dev/null || echo '{}')
+          prev=$(printf '%s' "$json" | python3 -c '
+          import json, sys
+          try: d = json.load(sys.stdin)
+          except ValueError: d = {}
+          deps = d.get("deployments", d) if isinstance(d, dict) else d
+          vs = deps[0].get("versions", []) if isinstance(deps, list) and deps else []
+          print(max(vs, key=lambda v: v.get("percentage", 0)).get("version_id", "") if vs else "")')
+          echo "version=$prev" >> "$GITHUB_OUTPUT"
+          echo "live before deploy: ${prev:-none (first deploy)}"
+      - name: Deploy
+        if: ${{ !inputs.smoke_only }}
+        working-directory: deploy/web
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          npx cf deploy "$RUNNER_TEMP/web/bundle" \
+              --message "${GITHUB_REF_NAME} ${GITHUB_SHA::12}" --tag "${GITHUB_REF_NAME}"
+      - name: Smoke check the live site
+        id: smoke
+        run: bash tools/smoke_web.sh "${{ vars.WEB_URL }}" "$RUNNER_TEMP/web/bundle"
+      - name: Smoke failed — put the previous version back
+        if: ${{ failure() && steps.smoke.outcome == 'failure' && steps.prev.outputs.version != '' && !inputs.smoke_only }}
+        working-directory: deploy/web
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          npx cf workers deployments create --worker "$WORKER_NAME" --strategy percentage \
+              --versions "[{\"version_id\":\"${{ steps.prev.outputs.version }}\",\"percentage\":100}]"
+          echo "::error::smoke check failed; version ${{ steps.prev.outputs.version }} is live again"
+
+  rollback:
+    if: github.event_name == 'workflow_dispatch' && inputs.rollback_to_version != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment:
+      name: production
+      url: ${{ vars.WEB_URL }}
+    env:
+      CF_SEND_TELEMETRY: 'false'
+      VERSION_ID: ${{ inputs.rollback_to_version }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          lfs: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24'
+      - name: The cf CLI (pinned)
+        working-directory: deploy/web
+        run: npm install --no-save --no-audit --no-fund --ignore-scripts "cf@${CF_VERSION}"
+      - name: Put the version back at 100%
+        working-directory: deploy/web
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          case "$VERSION_ID" in
+            *[!0-9a-fA-F-]*|'') echo "::error::not a version id: $VERSION_ID"; exit 1 ;;
+          esac
+          npx cf workers deployments create --worker "$WORKER_NAME" --strategy percentage \
+              --versions "[{\"version_id\":\"$VERSION_ID\",\"percentage\":100}]"

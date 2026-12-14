@@ -94,7 +94,7 @@ def bay_layout(spec, variant):
         for k in range(slots):
             bx = -ix + (k + 0.5) * pitch                       # Blender x: from the left end, seen from the front
             slot_pos.append(to_engine((bx, -D + back, top + up)))
-        out['rows'].append({'row': i, 'form': form, 'top': round(top, 6), 'clear': row['clear'],
+        out['rows'].append({'row': i, 'form': form, 'top': round(top, 6), 'clear': row['clear'], 'depth': round(D - bt, 4),
                             'slot_pitch': round(pitch, 4), 'slots': slots, 'slot_positions': slot_pos})
         z = top + row['clear']
     if abs(z + sh - Hc) > 1e-6:

@@ -1,0 +1,4 @@
+#!/bin/sh
+# Git LFS (core.hooksPath replaces .git/hooks, so LFS is called from here).
+command -v git-lfs >/dev/null 2>&1 || { echo "post-merge: git-lfs is not installed" >&2; exit 2; }
+git lfs post-merge "$@"

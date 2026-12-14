@@ -66,6 +66,7 @@ struct ShelvedIndex {
     u64 tick = 0; u32 count = 0;
     std::unordered_map<int, char> claimed;                    // name id -> a copy of it was shelved
     std::unordered_map<u32, std::pair<int, int>> book;        // book hash -> (volumes, volumes shelved)
+    int books_found = 0, books_shelved = 0;                   // books taken up at least once / shelved right at least once
 };
 ShelvedIndex g_shelved;
 const ShelvedIndex& shelved_index() {
@@ -77,6 +78,7 @@ const ShelvedIndex& shelved_index() {
     BootScope bs(BP_SHELVED_INDEX);
     g_shelved.claimed.clear();
     g_shelved.book.clear();
+    g_shelved.books_found = g_shelved.books_shelved = 0;
     const Catalog& cat = catalog();
     for (u32 i = 0; i < n; ++i) {
         const auto* it = static_cast<const ItemState*>(comps.instance_state(u32(T.item), i));
@@ -84,6 +86,7 @@ const ShelvedIndex& shelved_index() {
         const ItemDef& d = cat.items[it->cat];
         const bool on = (it->flags & IF_SHELVE_CLAIMED) != 0;
         if (on) g_shelved.claimed[d.name_id] = 1;
+        if (d.is_book) { g_shelved.books_found += (it->flags & IF_FOUND) ? 1 : 0; g_shelved.books_shelved += on ? 1 : 0; }
         if (d.book_hash) { auto& vb = g_shelved.book[d.book_hash]; ++vb.first; if (on) ++vb.second; }
     }
     g_shelved.valid = true; g_shelved.tick = tick; g_shelved.count = n;
@@ -272,6 +275,17 @@ struct WorldFacts final : Facts {
         const fp along = d.x * dir.x + d.z * dir.z;
         const fp aside = bliss::fp_abs(d.x * dir.z - d.z * dir.x);
         return along.raw > 0 && along <= milli_fp(UM(bp.reach_mm)) && aside <= milli_fp(UM(bp.width_mm / 2));
+    }
+    // THE OBJECTIVES' COUNTS (design ruling, 2026-12-13): books, not documents (the letter in hand at a new game is no first book)
+    int books_found() const override { return shelved_index().books_found; }
+    int books_shelved() const override { return shelved_index().books_shelved; }
+    bool room_seen(int room) const override { return mm::room_seen(catalog().find_room_name(room)); }
+    bool door_open(int door) const override {
+        const Catalog& cat = catalog();
+        const int di = cat.find_door_hash(fact_hash(cat.names.at(door)));
+        if (di < 0) return false;
+        const DoorDef& dd = cat.doors[di];
+        return dd.lock < 0 || cond_eval(cat.conds, dd.lock, *this);
     }
     int musings_found() const override { return musings_found_count(); }
     int musings_total() const override { return catalog().musings_total; }
@@ -1270,6 +1284,72 @@ struct ProfLap {
 }   // namespace
 #define MM_LAP(lap, name) do { static bliss::u32 mm_lap_zone_ = ~0u; (lap).mark(name, mm_lap_zone_); } while (0)
 
+// ---- THE OBJECTIVES (design ruling, 2026-12-13: "an objective system for player progression ... a light tutorial to the new player";
+//      project/data/objectives.json). The house's, shared by every body: the first not done, in the data's order, is the
+//      current one; when its condition holds it is done -- recorded by hash, its effects paid, and the HUD's note follows
+//      objective_serial. A chain already met completes in one step (at most 8 at a time, all of them when caught up) ----
+int objective_current() {
+    const LibraryState* lib = library();
+    const Catalog& cat = catalog();
+    return lib ? objective_first_open(cat, lib->objectives_done, int(sizeof(lib->objectives_done) / sizeof(i32))) : -1;
+}
+int objective_progress(int i) {
+    const Catalog& cat = catalog();
+    if (i < 0 || i >= cat.objective_count) return 0;
+    const ShelvedIndex& ix = shelved_index();
+    switch (cat.objectives[i].progress) {
+    case OP_BOOKS_FOUND: return ix.books_found;
+    case OP_BOOKS_SHELVED: return ix.books_shelved;
+    default: return 0;
+    }
+}
+int objectives_step(bool quiet) {
+    LibraryState* lib = library();
+    const Catalog& cat = catalog();
+    if (!lib) return 0;
+    WorldFacts facts;
+    int fresh[Catalog::OBJECTIVE_CAP];
+    const int n = objectives_advance(cat, facts, lib->objectives_done, int(sizeof(lib->objectives_done) / sizeof(i32)), fresh,
+                                     quiet ? Catalog::OBJECTIVE_CAP : 8);
+    for (int j = 0; j < n; ++j) {
+        const ObjectiveDef& o = cat.objectives[fresh[j]];
+        apply_effect_list(o.effects, o.effect_count);
+        // WHAT IT TEACHES, EVERY BODY (co-op: both keepers see the objectives; a learn effect is the exemplar's, as a
+        // puzzle's, and each simulacrum present learns it too)
+        auto& comps = game::W_comps();
+        for (int k = 0; k < o.effect_count; ++k) {
+            if (o.effects[k].kind != FX_LEARN) continue;
+            for (u32 b = 0, n = comps.instance_count(u32(T.player)); b < n; ++b)
+                body_learn(static_cast<PlayerState*>(comps.instance_state(u32(T.player), b)), u32(o.effects[k].target), "");
+        }
+        if (!quiet) { ++lib->objective_serial; lib->objective_last = i32(o.hash); }
+    }
+    // WHAT A DONE OBJECTIVE TAUGHT, EVERY KEEPER (design ruling, 2026-12-13: "including ones who join or are summoned later"): a
+    // keeper that came after it learns it now (Mark Shelf for a late simulacrum or joiner)
+    auto& comps = game::W_comps();
+    for (int i = 0; i < cat.objective_count; ++i) {
+        const ObjectiveDef& o = cat.objectives[i];
+        bool any = false;
+        for (int k = 0; k < o.effect_count; ++k) any = any || o.effects[k].kind == FX_LEARN;
+        if (!any || !has_hash(lib->objectives_done, int(sizeof(lib->objectives_done) / sizeof(i32)), o.hash)) continue;
+        for (int k = 0; k < o.effect_count; ++k) {
+            if (o.effects[k].kind != FX_LEARN) continue;
+            for (u32 b = 0, nb = comps.instance_count(u32(T.player)); b < nb; ++b) {
+                auto* bp = static_cast<PlayerState*>(comps.instance_state(u32(T.player), b));
+                SpellView sv = spell_view(bp);
+                if (!spells_knows(sv, u32(o.effects[k].target)) && !spells_knows_part(sv, u32(o.effects[k].target)))
+                    body_learn(bp, u32(o.effects[k].target), "");
+            }
+        }
+    }
+    return n;
+}
+int objective_serial() { const LibraryState* lib = library(); return lib ? lib->objective_serial : 0; }
+int objective_last() {
+    const LibraryState* lib = library();
+    return lib ? catalog().find_objective_hash(u32(lib->objective_last)) : -1;
+}
+
 void library_sim_tick(u64) {
     LibraryState* lib = library();
     if (!lib) return;
@@ -1746,6 +1826,9 @@ void library_sim_tick(u64) {
     }
 
     MM_LAP(lap, "mm.lib.6_puzzles");
+    // 6'. THE OBJECTIVES: twice a second (the counts are one pass over the items, kept for the tick)
+    if ((lib->tick_count % T10(5)) == 0) objectives_step(false);
+    MM_LAP(lap, "mm.lib.6_objectives");
     // 7. curse timers
     for (u32 i = 0, n = comps.instance_count(u32(T.player)); i < n; ++i) {
         auto* p = static_cast<PlayerState*>(comps.instance_state(u32(T.player), i));

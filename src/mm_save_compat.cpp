@@ -27,6 +27,7 @@
 #include <cstdlib>
 #include <cstring>
 #include <string>
+#include <vector>
 #include <unordered_map>
 
 namespace mm {
@@ -149,6 +150,26 @@ void loose_here(int item) {                       // out of any slot, a body aga
     it->holder = -1;
 }
 bool is_item(int e) { return e >= 0 && T.item >= 0 && game::W_comps().has(u32(T.item), e); }
+// THE BOOKS A LOAD DISPLACED (the lead, 2026-12-14: "a player's correctly shelved books must stay shelved after an update"):
+// those whose saved slot is gone or holds another, waiting for settle_displaced
+std::vector<int> g_displaced;
+// A BOOK PUT RIGHT (the player's progress, the lead 2026-12-14): on a slot whose rule takes it. Before the reconciliation a
+// book whose saved slot is gone or holds another counts as put right when it had been shelved right (IF_SHELVE_CLAIMED):
+// the slot it was on in the old house took it
+int count_put_right(bool before) {
+    auto& comps = game::W_comps();
+    int n = 0;
+    for (u32 i = 0, m = T.item >= 0 ? comps.instance_count(u32(T.item)) : 0; i < m; ++i) {
+        const auto* it = static_cast<const ItemState*>(comps.instance_state(u32(T.item), i));
+        if (it->mode != IM_SLOTTED || it->cat < 0 || it->cat >= catalog().item_count) continue;
+        const int ie = comps.instance_entity(u32(T.item), i);
+        const auto* s = it->slot >= 0 && comps.has(u32(T.slot), it->slot) ? state_of<SlotState>(T.slot, it->slot) : nullptr;
+        if (!s || (s->occupant >= 0 && s->occupant != ie)) { n += before && (it->flags & IF_SHELVE_CLAIMED) ? 1 : 0; continue; }
+        const SlotRule* rule = slot_rule(s->rule_idx);
+        n += rule && slot_rule_accepts(*rule, catalog(), catalog().items[it->cat]) ? 1 : 0;
+    }
+    return n;
+}
 }  // namespace
 
 void save_reconcile(SaveLoadReport& r) {
@@ -174,11 +195,12 @@ void save_reconcile(SaveLoadReport& r) {
             if (s->occupant < 0) s->occupant = ie;     // (its side of the pair, lost with a slot's id)
             continue;
         }
-        // its slot is gone, or holds another: home, where it was shelved right before (IF_SHELVE_CLAIMED) and home is free
+        // its slot is gone, or holds another: home, where it was shelved right before (IF_SHELVE_CLAIMED) and home is free;
+        // else it waits for the layout's chains to settle (settle_displaced), never set loose before a place is looked for
         const int home = d ? shelf_home_slot(ie) : -1;
         const auto* hs = home >= 0 ? state_of<SlotState>(T.slot, home) : nullptr;
         if ((it->flags & IF_SHELVE_CLAIMED) && hs && hs->occupant < 0) { seat_quiet(ie, home); ++r.rehomed; }
-        else { loose_here(ie); ++r.loosened; }
+        else { loose_here(ie); g_displaced.push_back(ie); }
     }
     // hands, stacks and bags hold what is there
     for (u32 i = 0, n = T.player >= 0 ? comps.instance_count(u32(T.player)) : 0; i < n; ++i) {
@@ -245,6 +267,42 @@ void relaid_rehome(SaveLoadReport& r) {
         if (!moved) break;
     }
 }
+// THE DISPLACED SHELVED AGAIN (the lead, 2026-12-14: after an update a player's shelved books stay shelved; fp-tests on
+// e2007d8a: two old saves set 39 books loose, FP-15's bare arched row and FP-11's moved folios). Once the re-laid runs have
+// settled, each book a load displaced takes, in turn: its own home, if free; else a free slot of its room whose rule takes
+// it and that it fits (it still counts as put right: its row); else, one that was shelved wrong, a free slot of its room it
+// fits (shelved, as the player left it); else it is loose where it stood. Nearest first
+void settle_displaced(SaveLoadReport& r) {
+    auto& comps = game::W_comps();
+    for (int ie : g_displaced) {
+        auto* it = is_item(ie) ? state_of<ItemState>(T.item, ie) : nullptr;
+        if (!it || it->mode == IM_SLOTTED) continue;
+        const ItemDef* d = it->cat >= 0 && it->cat < catalog().item_count ? &catalog().items[it->cat] : nullptr;
+        const int home = d ? shelf_home_slot(ie) : -1;
+        if (const auto* hs = home >= 0 ? state_of<SlotState>(T.slot, home) : nullptr; hs && hs->occupant < 0 && slot_fits(home, ie)) {
+            seat_quiet(ie, home); ++r.rehomed; continue;
+        }
+        const Vec3fp at = world_pos(ie);
+        const int room = room_idx_at(at);
+        int best_ok = -1, best_any = -1;
+        i64 d_ok = 0, d_any = 0;
+        for (u32 i = 0, n = comps.instance_count(u32(T.slot)); i < n; ++i) {
+            const auto* s = static_cast<const SlotState*>(comps.instance_state(u32(T.slot), i));
+            const int se = comps.instance_entity(u32(T.slot), i);
+            if (s->occupant >= 0 || s->room_idx < 0 || room_idx_at(world_pos(se)) != room || !slot_fits(se, ie)) continue;
+            const Vec3fp v = world_pos(se) - at;
+            const i64 dx = fp_milli(v.x), dy = fp_milli(v.y), dz = fp_milli(v.z), dd = dx * dx + dy * dy + dz * dz;
+            const SlotRule* rule = slot_rule(s->rule_idx);
+            if (d && rule && slot_rule_accepts(*rule, catalog(), *d)) { if (best_ok < 0 || dd < d_ok) { best_ok = se; d_ok = dd; } }
+            else if (best_any < 0 || dd < d_any) { best_any = se; d_any = dd; }
+        }
+        const bool was_right = (it->flags & IF_SHELVE_CLAIMED) != 0;
+        const int to = best_ok >= 0 ? best_ok : (!was_right ? best_any : -1);
+        if (to >= 0) { seat_quiet(ie, to); ++r.reshelved; }
+        else ++r.loosened;
+    }
+    g_displaced.clear();
+}
 // A BOOK STANDS WHERE ITS SLOT IS (a case moved: the save's pose of a shelved book is the old case's): re-seated, quietly
 void reseat_shelved(SaveLoadReport& r) {
     auto& comps = game::W_comps();
@@ -262,9 +320,16 @@ void reseat_shelved(SaveLoadReport& r) {
 // ---- after every load ---------------------------------------------------------------------------------------------------
 SaveLoadReport save_after_load(int file_version) {
     SaveLoadReport r;
+    g_displaced.clear();
+    {   // (the shelved count as the save has it: kept by the end, but for books with no place left -- printed below)
+        auto& comps = game::W_comps();
+        for (u32 i = 0, n = T.item >= 0 ? comps.instance_count(u32(T.item)) : 0; i < n; ++i)
+            r.shelved_before += static_cast<const ItemState*>(comps.instance_state(u32(T.item), i))->mode == IM_SLOTTED ? 1 : 0;
+    }
     // (the runtime half first: each item's catalogue index, each slot's rule and room -- what the home pass reads. A load
     //  applied straight after a build reaches here before any tick has started them: mm_slice's old saves, 2026-12-11)
     ensure_started();
+    r.correct_before = count_put_right(true);          // (the player's progress as the save has it; kept to the end)
     LibraryState* lib = library();
     // the save's own version: the world's (LibraryState.save_version, set as its game began) or the file's beside it,
     // whichever is known; 0 is every save before versions (2026-12-07)
@@ -276,12 +341,24 @@ SaveLoadReport save_after_load(int file_version) {
     const i32 now = save_layout_hash();
     r.layout_changed = !lib || lib->layout_hash != now;
     if (r.layout_changed) relaid_rehome(r);
+    settle_displaced(r);
     reseat_shelved(r);
+    {
+        auto& comps = game::W_comps();
+        for (u32 i = 0, n = T.item >= 0 ? comps.instance_count(u32(T.item)) : 0; i < n; ++i)
+            r.shelved_after += static_cast<const ItemState*>(comps.instance_state(u32(T.item), i))->mode == IM_SLOTTED ? 1 : 0;
+    }
+    r.correct_after = count_put_right(false);
     if (lib) lib->layout_hash = now;
+    // v3 -> v4: THE OBJECTIVES (design ruling, 2026-12-13). A save from before them has none done: every one whose condition already
+    // holds is marked done now, in order and quietly (no HUD note), its effects paid -- a keeper past the tutorial is past
+    // it here too, and knows Mark Shelf. After the reconciliation: it reads the house as this build has it
+    if (r.from < 4) { item_flags_changed(); r.objectives_caught_up = objectives_step(true); }
     std::printf("[saves] loaded a version %d save into version %d (the layout %s): %d hashes renamed; %d slots emptied, "
-                "%d books re-homed, %d re-seated, %d set loose, %d hand/stack/bag entries let go\n", r.from, MM_SAVE_VERSION,
+                "%d books re-homed, %d re-seated, %d set loose, %d hand/stack/bag entries let go; %d objectives caught up; %d shelved again elsewhere in their room; shelved %d -> %d, put right %d -> %d\n", r.from, MM_SAVE_VERSION,
                 r.layout_changed ? "changed since" : "the same", r.hashes_renamed, r.slots_emptied, r.rehomed, r.reseated, r.loosened,
-                r.hands_cleared);
+                r.hands_cleared, r.objectives_caught_up, r.reshelved, r.shelved_before, r.shelved_after,
+                r.correct_before, r.correct_after);
     return r;
 }
 

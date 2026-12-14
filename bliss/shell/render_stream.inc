@@ -43,6 +43,83 @@ void world_render_prefetch_region(int region, bool on) {
 }
 BLISS_EXPORT void bliss_render_prefetch_region(int region, int on) { game::world_render_prefetch_region(region, on != 0); }
 
+// ---- ONE MATERIAL AHEAD, AND WHETHER IT IS IN (2026-12-13, FP-12: the held book's sharp cover) ----------------------
+// A game about to draw something with a material nothing draws yet (world_mesh_material on a pick-up) asks for it
+// first (world_material_prefetch: wanted at priority 0, at 0 m, for PREFETCH_MS from the last ask, with nothing
+// drawing it), and swaps once it is in (world_material_ready: its maps landed), so the swap never shows the new
+// material bare. world_material_published: the name is one the page can fetch (in the published index), so a cover
+// art has not published yet falls back to the book's own instead of drawing plain. The shells answer: a page that
+// streams says so (bliss_material_streaming), sends the index's names (bliss_material_published) and, each frame,
+// whether the names asked about are in (bliss_material_asked / bliss_material_ready_set). A shell that does none
+// of it (native: every material is loaded with the project) answers true to both. PRESENTATION ONLY.
+static const double PREFETCH_MS = 4000.0;
+// kept by NAME, not by string index: a scene load clears the scene's table, and an index taken before it would
+// then name another string (the wants lists intern the name afresh each time: add_str_side)
+struct MatAsk { std::string name; double until; bool ready; };
+static std::vector<MatAsk> g_mat_ask;                 // every name asked about (prefetched, or asked if ready)
+static std::unordered_set<std::string> g_mat_published;
+static bool g_mat_streaming = false, g_mat_index = false;
+static std::string g_mat_ask_out;
+static int g_mat_ask_rev = 0;                       // bumped when the list changes (the shell reads it again)
+static double mat_now_ms() {
+    return double(std::chrono::duration_cast<std::chrono::microseconds>(std::chrono::steady_clock::now().time_since_epoch()).count()) / 1000.0;
+}
+static MatAsk* mat_ask(const char* name) {
+    for (MatAsk& a : g_mat_ask) if (a.name == name) return &a;
+    if (g_mat_ask.size() >= 256) g_mat_ask.erase(g_mat_ask.begin());        // the oldest ask goes: a game asks again
+    g_mat_ask.push_back({ std::string(name), 0.0, false });
+    ++g_mat_ask_rev;
+    return &g_mat_ask.back();
+}
+// the prefetched names still wanted, for the two wants lists (put(name_idx, prio, ...))
+template <class F> static void mat_prefetch_each(F&& put) {
+    if (g_mat_ask.empty()) return;
+    const double now = mat_now_ms();
+    for (const MatAsk& a : g_mat_ask) if (a.until > now) put(i32(g_table.add_str_side(a.name.c_str())));
+}
+namespace game {
+void world_material_prefetch(const char* name) {
+    if (!name || !name[0]) return;
+    mat_ask(name)->until = mat_now_ms() + PREFETCH_MS;
+}
+void world_material_prefetch_end(const char* name) {
+    if (!name || !name[0]) return;
+    for (MatAsk& a : g_mat_ask) if (a.name == name) { a.until = 0; return; }
+}
+bool world_material_ready(const char* name) {
+    if (!name || !name[0]) return false;
+    if (!g_mat_streaming) return true;
+    return mat_ask(name)->ready;
+}
+bool world_material_published(const char* name) {
+    if (!name || !name[0]) return false;
+    if (!g_mat_index) return true;
+    return g_mat_published.count(name) > 0;
+}
+}
+BLISS_EXPORT void bliss_material_streaming(int on) { g_mat_streaming = on != 0; }
+// the published index's material names, one call each (reset = 1 first: a new index)
+BLISS_EXPORT void bliss_material_published(const char* name, int reset) {
+    if (reset) g_mat_published.clear();
+    g_mat_index = true;
+    if (name && name[0]) g_mat_published.insert(name);
+}
+// the names a game has asked about, one a line, in order; the shell answers the k-th with bliss_material_ready_set(k, ..)
+BLISS_EXPORT const char* bliss_material_asked() {
+    g_mat_ask_out.clear();
+    for (const MatAsk& a : g_mat_ask) { g_mat_ask_out += a.name; g_mat_ask_out += '\n'; }
+    return g_mat_ask_out.c_str();
+}
+BLISS_EXPORT int bliss_material_asked_count() { return int(g_mat_ask.size()); }
+BLISS_EXPORT int bliss_material_asked_rev() { return g_mat_ask_rev; }
+BLISS_EXPORT void bliss_material_ready_set(int k, int ready) {
+    if (k >= 0 && usize(k) < g_mat_ask.size()) g_mat_ask[usize(k)].ready = ready != 0;
+}
+BLISS_EXPORT int bliss_material_prefetch(const char* name) { game::world_material_prefetch(name); return 1; }
+BLISS_EXPORT void bliss_material_prefetch_end(const char* name) { game::world_material_prefetch_end(name); }
+BLISS_EXPORT int bliss_material_is_ready(const char* name) { return game::world_material_ready(name) ? 1 : 0; }
+BLISS_EXPORT int bliss_material_is_published(const char* name) { return game::world_material_published(name) ? 1 : 0; }
+
 // DORMANT AUDIO SOURCES (2026-12-08, the web memory audit): a source the game will not play for now
 // (a room tone of another season: four seasons x ruined/restored are authored per room, one pair
 // sounds) is left out of the clip wants and the audio shell's prewarm, so its clip is neither
@@ -231,6 +308,7 @@ BLISS_EXPORT int* bliss_render_material_wants() {
             put(D->material, pr, near_of(e, std::sqrt(hx * hx + hy * hy + hz * hz) * g_entities.world(e).scale.to_float_presentation_only()));
         }
     }
+    mat_prefetch_each([&](i32 n) { put(n, 0, 0.f); });          // asked for ahead (world_material_prefetch): near, now
     if (!g_mwant) { g_mwant = static_cast<i32*>(std::malloc(sizeof(i32) * 3)); g_mdist = static_cast<float*>(std::malloc(sizeof(float))); g_mwant_cap = 1; }
     g_mwant[0] = i32(count);
     return g_mwant;
@@ -310,6 +388,7 @@ BLISS_EXPORT int* bliss_render_asset_wants() {
             put(as->clip_idx, pr, 2);
         }
     }
+    mat_prefetch_each([&](i32 n) { put(n, 0, 0); });            // asked for ahead (world_material_prefetch): its .bmat
     if (!g_awant) { g_awant = static_cast<i32*>(std::malloc(sizeof(i32) * 4)); g_awant_cap = 1; }
     g_awant[0] = i32(count);
     return g_awant;

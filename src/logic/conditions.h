@@ -68,6 +68,11 @@ enum CondOp : uint8_t {
                        //   gate on the library's overall completion, not only the room they join)
     C_RUNG,            // a = a bell group (name), b = length; kids[first_kid..+b] = the bells, oldest first: the group's
                        //   last b rings were exactly these (the Music Room's peal)
+    // THE OBJECTIVES (design ruling, 2026-12-13: project/data/objectives.json): what a keeper has done, counted across the house
+    C_ROOM_SEEN,       // a = room id: some body has stood in it ({"room": id, "is": "seen"})
+    C_BOOKS_FOUND,     // a = at least this many books taken up at least once ({"books_found": n})
+    C_BOOKS_SHELVED,   // a = at least this many books shelved correctly at least once ({"books_shelved": n})
+    C_DOOR_OPEN,       // a = door id (name): its lock holds, the way through is open ({"door": id, "is": "open"})
 };
 enum SlotQuery : uint8_t { SQ_EMPTY = 0, SQ_FILLED, SQ_CORRECT, SQ_WRONG };
 
@@ -98,6 +103,10 @@ struct Facts {
     virtual int  musings_found() const { return 0; }
     virtual int  musings_total() const { return 0; }
     virtual bool all_rooms_restored() const { return false; }
+    virtual bool room_seen(int) const { return false; }
+    virtual int  books_found() const { return 0; }
+    virtual int  books_shelved() const { return 0; }
+    virtual bool door_open(int) const { return false; }
     virtual uint32_t ending() const { return 0; }
     // THE BEAM (a dusk-beam puzzle, decided in the sim from clock and geometry, never pixels):
     // between the hours, sunlight comes through `window` along its forward axis, swept across
