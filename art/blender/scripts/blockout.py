@@ -684,7 +684,6 @@ def chandlery():
     r.put('SM_Railing_4m', 8, 0.96, 3)
     r.put('SM_Post_3m', 6.12, 0.88, 0)
     r.put('SM_Ladder_Fixed_3m', 5.4, -3.0, 0, 90)
-    r.put('SM_Stair_Spiral_Iron', 8.6, 5.6, -3.0, 0)
     r.put('SM_Screen_Lattice_2m', 7.6, 4.5, 0, 0)
     # dye room: a box off the east wall through the D1 door
     r.box(10.15, -3, 14.15, 1, open_sides='W')
@@ -915,7 +914,6 @@ def still_room():
     r.put('SM_LibraryTable_4m', -2, 1.5, 0)
     r.box(-12.15, -3, -8.15, 1, open_sides='E')
     r.put('SM_StandingPress', -10.2, -1.0, 0, 90, note='the seed press (stand-in)')
-    r.put('SM_Stair_Spiral_Iron', 6.6, -5.6, -3.0, 0)
     r.put('SM_Screen_Lattice_2m', 5.6, -4.5, 0, 0)
     r.bay('W', -6.6, 2)
     r.bay('E', 2.4, 4)
