@@ -39,6 +39,9 @@ const SPIRALS = [
   { name: 'Long Stair Stair_Spiral 1', R: 1.6, turn: -22.5, r: 3 / 16 },
   // (Flett's first is a real iron climb, 0 to 3 m, up into the gallery's well)
   { name: "Flett's Shelves Stair_Spiral_Iron 1", R: 0.9, rho: 0.45, turn: -360 * 0.85 / 14, r: 3 / 14 },
+  // its outer band, 0.6 m from the column: his capsule reaches the treads' edge, 0.5 m from the round wall's face
+  { name: "Flett's Shelves Stair_Spiral_Iron 1", label: "Flett's Shelves Stair_Spiral_Iron 1 (outer band)", R: 0.9, rho: 0.6,
+    turn: -360 * 0.85 / 14, r: 3 / 14 },
   // the hatch spiral climbs to the Undercroft trapdoor, which a player has opened before he can go up (its open state
   // has no collider): the probe takes the closed leaf away for the walk and puts it back after
   { name: 'Vestibule Stair_Spiral_Iron_Hatch 1', R: 0.9, rho: 0.45, turn: -360 * 0.85 / 14, r: 3 / 14, open: 'Undercroft Trapdoor' },

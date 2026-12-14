@@ -508,7 +508,13 @@ def build_round_wall(coll, R=9.0, H=6.0, arc=45.0, name='SM_Wall_Round_R9_6'):
             f = bm.faces.new([vs[i][e] for i in range(4)])
             f.material_index = mat
     ob = finish(name, bm, coll, smooth_angle=20)
-    mm.collider_hull(f'COL_{name[3:]}', [Vector((math.sin(a) * r, math.cos(a) * r, z)) for a in (a0, a1) for r in (R, R + t) for z in (0, H)], coll)
+    # ROUND COLLISION (one hull between the segment's ends lay on the chord, 0.69 m inside the visible wall mid-segment):
+    # six thin hulls, each 7.5 deg of the wall from its inner face out, within 2 cm of the curve
+    n = 6
+    for i in range(n):
+        ai, aj = a0 + (a1 - a0) * i / n, a0 + (a1 - a0) * (i + 1) / n
+        mm.collider_hull(f'COL_{name[3:]}_{i}', [Vector((math.sin(a) * r, math.cos(a) * r, z)) for a in (ai, aj) for r in (R, R + t)
+                                                  for z in (0, H)], coll)
     return ob
 
 
@@ -531,7 +537,13 @@ def build_round_gallery(coll, R=9.0, D=2.0, arc=45.0, name='SM_Gallery_Round_R9'
     for p in _arc(R - D + 0.05, 0, a0, a1, seg)[::2]:
         mm.add_cylinder_between(bm, p, p + Vector((0, 0, 1.0)), 0.018, 6, WOOD, caps=False)
     ob = finish(name, bm, coll, smooth_angle=25)
-    mm.collider_hull(f'COL_{name[3:]}', [Vector((math.sin(a) * r, math.cos(a) * r, z)) for a in (a0, a1) for r in (R - D, R) for z in (-th, 0)], coll)
+    # ROUND COLLISION (one hull between the segment's ends left the walkway's outer 0.69 m mid-segment with no floor and
+    # overhung its inner edge by 0.53 m): six hulls, each 7.5 deg of the walkway, within 2 cm of its curves
+    n = 6
+    for i in range(n):
+        ai, aj = a0 + (a1 - a0) * i / n, a0 + (a1 - a0) * (i + 1) / n
+        mm.collider_hull(f'COL_{name[3:]}_{i}', [Vector((math.sin(a) * r, math.cos(a) * r, z)) for a in (ai, aj) for r in (R - D, R)
+                                                  for z in (-th, 0)], coll)
     return ob
 
 
