@@ -289,7 +289,22 @@ async function watchedPage(browser, base, query, tag, r, opts = {}) {
 
 // ---- the game in a page (all through the engine's exports) ----
 const game = {
-  frames: (page, n) => page.evaluate(k => new Promise(res => { let i = 0; const f = () => (++i >= k ? res() : requestAnimationFrame(f)); requestAnimationFrame(f); }), n),
+  // N GAME FRAMES, not N browser animation frames: the page's frame cap (the graphics settings) skips game frames while
+  // the browser keeps calling requestAnimationFrame, and headless Edge calls it far faster than the cap -- so a wait of
+  // N animation frames could pass with no game frame at all, and a mouse press and its release could both land between
+  // two of them, unseen (e2e_novel's intermittent Resume click). The engine's own frame counter is read instead; a build
+  // without it, or a loop held up (a boot hold), falls back to animation frames after a generous time
+  frames: (page, n) => page.evaluate(k => new Promise(res => {
+    const count = typeof Module !== 'undefined' && Module._bliss_frame_number ? () => Module._bliss_frame_number() : null;
+    let i = 0;
+    const start = count ? count() : 0, t0 = performance.now(), limit = 2000 + k * 100;
+    const f = () => {
+      ++i;
+      const done = count ? (count() - start >= k || (performance.now() - t0 > limit && i >= k)) : i >= k;
+      if (done) res(); else requestAnimationFrame(f);
+    };
+    requestAnimationFrame(f);
+  }), n),
   // a UI node shown (UIF_VISIBLE, field 0) and every parent with it
   shown: (page, e) => page.evaluate(e => {
     for (let k = e; k > 0 && k !== 0xFFFFFFFF; k = Module._bliss_ui_parent ? Module._bliss_ui_parent(k) : -1) {
