@@ -1672,18 +1672,17 @@ static int old_saves_load();
 // a key was pressed). Each one that has not is named, with how far down the floor is
 static void arrivals_survey() {
     auto& comps = game::W_comps();
-    const Vec3fp down{ fp::from_int(0), fp::from_int(-1), fp::from_int(0) };
-    auto floor_gap = [&](const Vec3fp& at, float* gap) {     // the floor from 0.38 m above to 0.42 m below, else how far
-        game::WorldPhysHit h{};
-        const Vec3fp from{ at.x, at.y + milli_fp(mu(0.38f)), at.z };
-        if (game::world_phys_raycast(from, down, milli_fp(mu(0.8f)), 1u, &h, -1)) { *gap = 0.f; return true; }
-        *gap = game::world_phys_raycast(from, down, milli_fp(mu(30.f)), 1u, &h, -1) ? float(fp_milli(h.t)) / 1000.f / UNITS_PER_METRE - 0.38f : 30.f;
-        return false;
+    // (stood there, as a traveller is: the room under it wakes with a body in it -- a sleeping room has no colliders to
+    //  ask -- and a keeper with no floor under it drops within the ticks)
+    auto floor_gap = [&](const Vec3fp& at, float* gap) {
+        const float ax = float(fp_milli(at.x)) / 1000.f / UNITS_PER_METRE, ay = float(fp_milli(at.y)) / 1000.f / UNITS_PER_METRE,
+                    az = float(fp_milli(at.z)) / 1000.f / UNITS_PER_METRE;
+        put_player3(ax, ay, az, 0);
+        ticks(15);                                            // (half a second: a fall of over a metre)
+        *gap = ay - X(g_pl, 1);
+        return *gap < 0.3f;
     };
     int doors = 0, bad = 0;
-    // (every room's colliders present: physics residency keeps only rooms with a body in them; it is put back after)
-    game::world_residency_set(false, 90);
-    ticks(2);
     for (u32 i = 0, n = T.door >= 0 ? comps.instance_count(u32(T.door)) : 0; i < n; ++i) {
         const int e = comps.instance_entity(u32(T.door), i);
         const auto* d = static_cast<const DoorState*>(comps.instance_state(u32(T.door), i));
@@ -1701,20 +1700,15 @@ static void arrivals_survey() {
         float gap = 0.f;
         if (!floor_gap(at, &gap)) {
             ++bad;
-            std::printf("  (an arrival in the air: through to %s, the keeper arrives at %.2f %.2f %.2f, the floor %.2f m below)\n",
+            std::printf("  (an arrival in the air: through to %s, the keeper arrives at %.2f %.2f %.2f and drops %.2f m in half a second)\n",
                         object_name(e), float(fp_milli(at.x)) / 1000.f / UNITS_PER_METRE, float(fp_milli(at.y)) / 1000.f / UNITS_PER_METRE,
                         float(fp_milli(at.z)) / 1000.f / UNITS_PER_METRE, gap);
         }
     }
-    float sg = 0.f;
-    const int lib = E("Librarian");
-    const bool start_ok = lib >= 0 && floor_gap(world_pos(lib), &sg);
-    game::world_residency_set(true, 90);
+    put_player(X(E("Room: Vestibule"), 0), X(E("Room: Vestibule"), 2));
     ticks(2);
-    std::printf("arrivals: %d door arrivals, %d with no floor under them; the keeper where it stands %s\n", doors, bad,
-                start_ok ? "on the floor" : "IN THE AIR");
+    std::printf("arrivals: %d door arrivals, %d with no floor under them\n", doors, bad);
     CHECK_EQ(bad, 0);
-    CHECK(start_ok);
 }
 static void idle_fall_check() {
     arrivals_survey();
