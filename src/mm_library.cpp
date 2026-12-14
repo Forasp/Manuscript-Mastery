@@ -324,6 +324,7 @@ void set_shown(int e, bool on) {
 
 } // namespace
 
+void object_shown_set(int e, bool on) { set_shown(e, on); }   // (a puzzle's activate / deactivate, for tests)
 int runs_overflowed() { return g_run_overflow; }
 int library_pct_now() { WorldFacts f; return f.library_pct(); }
 

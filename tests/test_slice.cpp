@@ -1646,6 +1646,40 @@ static int loop_stack_jump_in(const char* path) {
 // good for the build whose components wrote it
 static int slice_from_turning();
 static int old_saves_load();
+// AN IDLE KEEPER FALLS WHEN THE FLOOR GOES (found by the trapdoor check): the keeper and a co-op
+// copy stand still on the closed Undercroft trapdoor, then it opens as its puzzle opens it (vestibule.trapdoor-opens:
+// the leaf deactivated, the open one activated) with no key pressed by either. Both must drop down the shaft -- gravity
+// and the ground check were applied only while a body walked, so they hung in the air until a key was pressed
+static void idle_fall_check() {
+    const int td = E("Undercroft Trapdoor"), open_leaf = E("Undercroft Trapdoor (open)");
+    CHECK(td >= 0 && open_leaf >= 0 && active(td) && !active(open_leaf));
+    if (td < 0 || open_leaf < 0) return;
+    CHECK(simulacrum_join(1) >= 0);
+    ticks(2);
+    const int sim = body_for_slot(1);
+    CHECK(sim >= 0);
+    if (sim < 0) return;
+    put_player3(X(td, 0), 0.3f, X(td, 2) + 1.2f, 0);              // the keeper on the leaf (it runs 1.8 m from its hinge)
+    game::world_set_pos_milli(sim, mu(X(td, 0)), mu(0.3f), mu(X(td, 2) + 0.6f));   // the copy beside it, idle too
+    P(sim)->vy = 0;
+    game::world_cmd_game(OP_INTENT, sim, pack_intent(0, 0, false), 0, 0, 0);
+    ticks(10);
+    const float k0 = X(g_pl, 1), s0 = X(sim, 1);
+    CHECK(k0 > -0.1f && s0 > -0.1f);                              // the closed leaf holds them both
+    object_shown_set(td, false);                                  // the trapdoor opens under them
+    object_shown_set(open_leaf, true);
+    ticks(60);                                                    // two seconds, nobody touching a key
+    const float k1 = X(g_pl, 1), s1 = X(sim, 1);
+    std::printf("an idle keeper over the opened trapdoor: the keeper %.2f m -> %.2f m, the co-op copy %.2f m -> %.2f m\n", k0, k1, s0, s1);
+    CHECK(k1 < k0 - 1.0f);
+    CHECK(s1 < s0 - 1.0f);
+    // (put back: the trapdoor closed, the copy gone, the keeper in the Vestibule)
+    object_shown_set(open_leaf, false);
+    object_shown_set(td, true);
+    simulacrum_leave(1);
+    put_player(X(E("Room: Vestibule"), 0), X(E("Room: Vestibule"), 2));
+    ticks(2);
+}
 static const char* turning_snap_path() {
     const char* e = std::getenv("MM_SLICE_SAVE_TURNING");
     return e && *e ? e : MM_PROJECT_DIR "/../build/slice-snapshots/turning.snap";
@@ -1825,6 +1859,12 @@ int main() {
     CHECK(bliss_physics_heap_bytes() > 0.0);               // the solver's buffers fit the sim heap (physics is ON)
     std::printf("advanced physics: %.1f MB of the sim heap\n", bliss_physics_heap_bytes() / (1024.0 * 1024.0));
     CHECK(library() && library()->started);
+    if (const char* fo = std::getenv("MM_SLICE_IDLE_FALL_ONLY"); fo && *fo == '1') {   // (the idle fall alone: seconds)
+        g_pl = E("Librarian");
+        idle_fall_check();
+        std::printf("mm_slice: %d checks, %d failed\n", g_checks, g_fail);
+        return g_fail;
+    }
     if (const char* os = std::getenv("MM_SLICE_OLD_SAVES_ONLY"); os && *os == '1') {   // (old saves alone: seconds, not a run)
         old_saves_load();
         std::printf("mm_slice: %d checks, %d failed\n", g_checks, g_fail);
@@ -3050,6 +3090,29 @@ int main() {
                 put_player3(x0, 3.05f, zs, 0);
                 walk(1, 0, 0, 40);                                       // down the stair from its head
                 CHECK(X(g_pl, 1) < 0.1f && X(g_pl, 2) > z0 - 1.0f);
+                // A KEEPER STANDING STILL ON THE STAIR STAYS PUT (an idle body now gets the ground
+                // check every tick): on the ramp's foot (the toe's edge), half-way up, and at its head (the gallery's lip),
+                // after a step of settling, 5 s idle must not creep, slide or jitter -- every sample within 1 mm of the first
+                auto idle_still = [&](const char* where, int up_ticks) {
+                    put_player3(x0, 0.25f, z0 - 0.4f, 180);
+                    if (up_ticks) walk(1, 0, 180, up_ticks);
+                    ticks(3);
+                    const float x1 = X(g_pl, 0), y1 = X(g_pl, 1), z1 = X(g_pl, 2);
+                    float worst = 0.f;
+                    for (int k = 0; k < 15; ++k) {
+                        ticks(bliss_sim_hz() / 3);                       // 15 samples over 5 s
+                        const float d = std::max({ std::fabs(X(g_pl, 0) - x1), std::fabs(X(g_pl, 1) - y1), std::fabs(X(g_pl, 2) - z1) });
+                        worst = std::max(worst, d);
+                    }
+                    std::printf("  (an idle keeper on the scriptorium stair, %s: at height %.3f m, the most it moved in 5 s %.1f mm)\n",
+                                where, y1, worst * 1000.f);
+                    CHECK(worst <= 0.001f);
+                };
+                idle_still("the ramp's foot", 0);
+                idle_still("half-way up the ramp", 12);
+                idle_still("the stair's head", 30);
+                put_player(x0, z0 + 2.0f);
+                ticks(2);
             }
         }
         // THE CHRONICLE STACKS' STAIR HALL (art ffd99e0: a landing at each storey, joined to the east gallery): floor ->
@@ -3116,6 +3179,7 @@ int main() {
             }
             put_player(X(E("Room: Vestibule"), 0), X(E("Room: Vestibule"), 2));
             ticks(2);
+            idle_fall_check();                                     // ... and when it opens, an idle keeper falls
         }
         // THE THRESHOLDS' BRASS RINGS (the playtest 2026-11-27b #10): hidden, and shown only with the debug line on
         {

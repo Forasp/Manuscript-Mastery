@@ -2697,6 +2697,13 @@ void player_motion(u64) {
             const fp step = fp::from_ratio(speed, 1000 * i64(hz));
             bliss::Transform& t = game::W_entities().local(e);
             t.pos = physics().move_character(e, t.pos, dir * step, milli_fp(p->radius));
+        } else {
+            // STANDING STILL, THE GROUND STILL COUNTS (found by the trapdoor check): gravity and the
+            // ground check ran only for a walking body, so a keeper idle on a floor that went (the Undercroft trapdoor
+            // opening, any surface deactivated), or who let go of the keys mid-fall, hung in the air until a key was pressed.
+            // No move, the same check: it stands where it stands, or falls
+            bliss::Transform& t = game::W_entities().local(e);
+            t.pos = physics().move_character(e, t.pos, Vec3fp{ fp::from_int(0), fp::from_int(0), fp::from_int(0) }, milli_fp(p->radius));
         }
         game::W_entities().local(e).rot = yaw_quat(u32(p->yaw));
         // the eye eases to its height (crouching is not a teleport)
