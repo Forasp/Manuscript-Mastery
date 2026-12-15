@@ -226,6 +226,50 @@ function keyHome(writing) {
   return { id: vols[0].id, ids: vols.map(v => v.id), rule: `shelf:vestibule/${stratum.replace('h', '')}/${row}` };
 }
 
+// A SIGNAL POLL THE GAME GAVE UP ITSELF is not a failed request. bliss_net.js's sigPollAll aborts a poll that is not answered
+// in 5 s (then 10 .. 30 s), by design, and asks again; a busy machine is enough to cause one. Exactly that is let off, counted
+// and printed as the page closes: a GET of /api/signal?room=..&since=.. , aborted, WITH the game's own line about it ("signal
+// poll: no answer in N ms") within 2 s. Still failures: any other aborted or failed request (a post too), an abort without its
+// line, and polls given up with none answered afterwards (but a joiner whose channel to the host opened has stopped polling).
+// Returns let(request): true when the failed request is for this to judge, at the page's close
+function signalPolls(page, t, r) {
+  const aborts = [], lines = [];
+  let answered = 0, joined = 0;
+  const isPoll = q => {
+    if (q.method() !== 'GET') return false;
+    const u = new URL(q.url());
+    return u.pathname.endsWith('/api/signal') && u.searchParams.has('room') && u.searchParams.has('since');
+  };
+  page.on('console', m => {
+    const s = m.text();
+    if (/signal poll: no answer in \d+ ms/.test(s)) lines.push(Date.now());
+    else if (/channel to the host open/.test(s)) joined = Date.now();
+  });
+  page.on('requestfinished', async q => {
+    if (!isPoll(q)) return;
+    const at = Date.now(), a = await q.response().catch(() => null);
+    if (a && a.ok()) answered = Math.max(answered, at);
+  });
+  page.on('close', () => {
+    if (!aborts.length) return;
+    const left = lines.slice();
+    let own = 0;
+    for (const at of aborts) {
+      const i = left.findIndex(l => Math.abs(l - at) < 2000);
+      if (i >= 0) { left.splice(i, 1); own++; } else r.fail(`${t}a signal poll was aborted, and not by the game's own timeout (no line of it)`);
+    }
+    if (!own) return;
+    console.log(`  (${t}${own} signal poll${own > 1 ? 's' : ''} given up by the game's own timeout, and asked again)`);
+    const last = aborts[aborts.length - 1];
+    if (answered < last && joined < last) r.fail(`${t}the signal polls never succeeded again after the last was given up`);
+  });
+  return q => {
+    if (!isPoll(q) || (q.failure() || {}).errorText !== 'net::ERR_ABORTED') return false;
+    aborts.push(Date.now());
+    return true;
+  };
+}
+
 // A PAGE, WATCHED: every console error, page error, failed request and HTTP error is a failure
 // (tagged), a texture array with missing layers too; the network's in-flight peak is kept.
 // opts.title: show the title and main menu (src/mm_player.cpp); by default a page skips it (the pref mm.title=skip, set
@@ -266,7 +310,8 @@ async function watchedPage(browser, base, query, tag, r, opts = {}) {
   if (opts.console) page.on('console', m => opts.console(m.text()));   // (every line, from before the page's first script)
   page.on('request', () => { net.inflight++; net.last = Date.now(); if (net.inflight > net.peak) net.peak = net.inflight; });
   page.on('requestfinished', () => { net.inflight--; net.last = Date.now(); });
-  page.on('requestfailed', q => { net.inflight--; net.last = Date.now(); r.fail(`${t}request failed: ${q.url().replace(base, '')} (${(q.failure() || {}).errorText})`); });
+  const polls = signalPolls(page, t, r);
+  page.on('requestfailed', q => { net.inflight--; net.last = Date.now(); if (!polls(q)) r.fail(`${t}request failed: ${q.url().replace(base, '')} (${(q.failure() || {}).errorText})`); });
   page.on('response', q => { if (q.status() >= 400) r.fail(`${t}HTTP ${q.status()}: ${q.url().replace(base, '')}`); });
   page.net = net;
   page.quiet = async (ms, cap = 120000) => {
@@ -443,4 +488,4 @@ const game = {
   },
 };
 
-module.exports = { ROOT, PROJECT, SLICE_ROOMS, OP, arg, flag, reporter, edge, launch, checkWriting, checkPack, readPack, publish, serve, keyHome, watchedPage, game };
+module.exports = { ROOT, PROJECT, SLICE_ROOMS, OP, arg, flag, reporter, edge, launch, checkWriting, checkPack, readPack, publish, serve, keyHome, signalPolls, watchedPage, game };
