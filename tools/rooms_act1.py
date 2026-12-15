@@ -105,6 +105,12 @@ def ladder(S, R, door, mesh_n=0):
           parent=R.root, yaw=(lady + 180) % 360)
     S.obj('Loft Ladder (top)' if R.id == 'bindery' else f'{R.title} Loft Ladder (top)', top,
           {'MMDoor': {'door': door, 'end': 1, 'spawn': 0.6, 'radius': 1.2, 'face': tyaw}}, parent=R.root, yaw=tyaw)
+    # the patch a door keeps clear of the mess has no height: this one is on the ground floor, 3 m under the door. It stays
+    # 1.2 m in front of the ladder, where the mess was laid out and settled round it (moved with the door, it re-laid the
+    # Chandlery's mess and two books settled on end)
+    was = S.at(lad, lady, (0, 3.0, 1.2))
+    assert S.CLEAR_SPOTS[-1][0] == float(top[0]) and S.CLEAR_SPOTS[-1][2] == float(top[2])
+    S.CLEAR_SPOTS[-1] = (float(was[0]), 1.5, float(was[2]))
 
 
 def wheel(S, R, piece_pos, piece_yaw, local, name, group, answer, start, faces=10, face0=0.0):
