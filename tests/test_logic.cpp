@@ -709,6 +709,7 @@ static void test_spine_turns() {
     CHECK(spine_turn("SM_Book_Octavo", "SM_Book_Octavo_covers_vestibule") == SPINE_ACROSS);        // a Short Key
     CHECK(spine_turn("SM_Vol_Octavo_28", "bind_reading-room") == SPINE_ACROSS);
     CHECK(spine_turn("SM_Doc_LetterOfAppointment", "") == SPINE_FLAT);
+    CHECK(spine_turn("SM_Book_CaseBox", "SM_Book_CaseBox_covers_vestibule") == SPINE_UP);       // its label read upside down
     CHECK(spine_turn("SM_Chair", "x") == SPINE_UNKNOWN);
     const std::string assets = std::string(MM_DATA_DIR) + "/../assets/";
     auto read = [](const std::string& p) { std::string s; if (FILE* f = std::fopen(p.c_str(), "rb")) { char b[65536]; size_t k; while ((k = std::fread(b, 1, sizeof(b), f)) > 0) s.append(b, k); std::fclose(f); } return s; };

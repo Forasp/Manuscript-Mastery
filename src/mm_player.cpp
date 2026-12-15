@@ -797,6 +797,8 @@ void seat_on_stack(int e, float under, const Held& hd) {
 
 char g_held_material[256] = "";                  // (e2e: "<the held material wanted>|<the one set>", mm_debug_held_material)
 
+constexpr float STACK_TOP_M = 0.100f;            // the tallest the hands hold a stack before it grows downward: one case box
+float g_hands_drop = 0.f;                        // (tests: how far down they are, m)
 void hands_frame(int pe, const PlayerState* p, const float* eye, float yaw, float pitch, float dt_ms) {
     static int hands = -2, stack_books[3] = { -1, -1, -1 }, stamp = -1;
     static bool contract = false;                 // art's held-item contract: zero rotation, each socket a book in place
@@ -898,7 +900,18 @@ void hands_frame(int pe, const PlayerState* p, const float* eye, float yaw, floa
     // THE HANDS AT THE EYE (authored in the camera's frame: forward -Z, up +Y): the view's yaw turned half round, its pitch
     const float a = yaw + 3.14159265f, b = -pitch;
     const float wy = std::cos(a / 2), yy = std::sin(a / 2), wx = std::cos(b / 2), xx = std::sin(b / 2);
-    game::world_set_world_pos_milli(hands, int(eye[0] * 1000.f), int(eye[1] * 1000.f), int(eye[2] * 1000.f));
+    // A TALL STACK GROWS DOWNWARD (the director: the crosshair, the prompt and the slot aimed at are never behind it): its top
+    // stays where one case box's is, below the crosshair, and the hands and all they hold go down by what it is taller --
+    // along the view's own up, so it is the same looking level, down or up. Eased, so a book more or less is no jump
+    static float drop = 0.f, drop_to = 0.f;
+    static int drop_gen = -1;
+    if (drop_gen != g_hands_scene_gen) { drop_gen = g_hands_scene_gen; drop = drop_to; }
+    drop += (drop_to - drop) * (1.f - std::exp(-dt_ms / 110.f));
+    if (std::fabs(drop_to - drop) < 0.0005f) drop = drop_to;
+    g_hands_drop = drop;
+    const float up[3] = { std::sin(b) * std::sin(a), std::cos(b), std::sin(b) * std::cos(a) };
+    game::world_set_world_pos_milli(hands, int(std::lround((eye[0] - up[0] * drop) * 1000.f)), int(std::lround((eye[1] - up[1] * drop) * 1000.f)),
+                                    int(std::lround((eye[2] - up[2] * drop) * 1000.f)));
     game::world_set_local_rot(hands, bliss::Quatfp{ milli_fp(int(wy * xx * 1000.f)), milli_fp(int(yy * wx * 1000.f)),
                                                     milli_fp(int(-yy * xx * 1000.f)), milli_fp(int(wy * wx * 1000.f)) });
     // what is held: the held book on SOCKET_Stack, on top of the stack's stand-ins
@@ -969,6 +982,11 @@ void hands_frame(int pe, const PlayerState* p, const float* eye, float yaw, floa
         under += hd.doc ? 0.004f : hd.t;                   // (a sheet under the books: the letter, a few mm)
     }
     const float stack_under = under;
+    {   // (a page being read has its own pose, at the eye)
+        const Held top = held_of(p->held);
+        const float tall = stack_under + (p->held >= 0 && !top.doc && !lone_scroll ? top.t : 0.f);
+        drop_to = contract && p->reading < 0 && tall > STACK_TOP_M ? tall - STACK_TOP_M : 0.f;
+    }
     // THE CLIP: a one-shot when something was just done (picked up, bagged, thrown, shelved, cast), else the hold for what is
     // held, or its walk or sprint while moving (fp-arms 99dd1d19, docs/hands-spec.md). Read from what changed since the last
     // frame (the sim is untouched: this is the hands' own reading of it)
@@ -2994,6 +3012,7 @@ extern "C" EMSCRIPTEN_KEEPALIVE void mm_debug_lay(int e, int x_milli, int y_mill
                            bliss::Quatfp{ fp::from_int(0), fp::from_int(0), milli_fp(-707), milli_fp(707) });
 }
 extern "C" EMSCRIPTEN_KEEPALIVE int mm_debug_page_is_held() { return mm::g_page_is_held ? 1 : 0; }
+extern "C" EMSCRIPTEN_KEEPALIVE int mm_debug_hands_drop() { return int(std::lround(mm::g_hands_drop * 1000.f)); }   // (e2e_pick_stack: mm)
 extern "C" EMSCRIPTEN_KEEPALIVE void mm_debug_hands_cast() { mm::g_hands_cast = true; }
 // (e2e_hands: the reader's page turn, as PageNext turns it -- world_reading_turn and the hands' read_turn; 1 when it turned)
 extern "C" EMSCRIPTEN_KEEPALIVE int mm_debug_page_next() { return mm::debug_page_next(); }

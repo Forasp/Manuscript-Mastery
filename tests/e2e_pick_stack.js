@@ -99,10 +99,18 @@ const BOX = 0, OCTAVO = 1, THIN = 2, QUARTO = 3, FOLIO = 4;   // (mm_debug_loose
       await game.cmd(H, OP.GRAB, pl, e); await game.frames(H, 70);
       return (await held()) === e || (await held()) !== before;
     };
-    const stackShots = async name => {
+    // a stack taller than one case box (0.1 m) is held lower by what it is taller, so its top stays below the crosshair:
+    // level, down at the floor and up at a top shelf, on both screens
+    const drop = () => H.evaluate(() => Module._mm_debug_hands_drop());
+    const stackShots = async (name, least, most) => {
       await stand();
-      await look(Math.PI, 0); await game.frames(H, 40); await shot(name + '_level');
-      await look(Math.PI, 0.35); await game.frames(H, 40); await shot(name + '_down');
+      for (const [w, h] of [[1280, 720], [1920, 1080]]) {
+        await H.setViewportSize({ width: w, height: h }); await game.frames(H, 20);
+        for (const [tag, pitch] of [['level', 0], ['down', 0.6], ['up', -0.5]]) { await look(Math.PI, pitch); await game.frames(H, 40); await shot(`${name}_${tag}_${h}`); }
+      }
+      await H.setViewportSize({ width: 1280, height: 720 }); await look(Math.PI, 0); await game.frames(H, 30);
+      const d = await drop();
+      if (d >= least && d <= most) r.ok(`${name}: the hands hold it ${d} mm lower`); else r.fail(`${name}: the hands hold it ${d} mm lower, not ${least} to ${most}`);
     };
     let n = 0;
     for (let k = 0; k < 12 && n < 4; k++) {
@@ -110,10 +118,18 @@ const BOX = 0, OCTAVO = 1, THIN = 2, QUARTO = 3, FOLIO = 4;   // (mm_debug_loose
       if (e < 0) break;
       if (!(await take(e))) { await lay(e, centre[0] + 6, 0.06, centre[2]); continue; }
       n++;
-      await stackShots(`03_boxes_${n}`);
+      await stackShots(`03_boxes_${n}`, 100 * (n - 1) - 8, 100 * (n - 1) + 8);
     }
     if (n === 4) r.ok('four case boxes are carried');
     else r.fail(`only ${n} case boxes could be carried`);
+    {   // one set down: eased up to the new height, never in one step
+      await game.cmd(H, OP.PLACE, pl, -1);
+      const seen = [];
+      for (let k = 0; k < 60; k++) { await game.frames(H, 1); seen.push(await drop()); }
+      const jump = Math.max(...seen.slice(1).map((v, k) => Math.abs(v - seen[k])));
+      if (seen[59] < seen[0] - 80 && jump < 60) r.ok(`a box set down: the hands ease up (${seen[0]} to ${seen[59]} mm, at most ${jump} mm a step)`);
+      else r.fail(`a box set down: ${seen.join(' ')}`);
+    }
     await empty();
     const mixed = [];
     for (const kind of [FOLIO, BOX, QUARTO, THIN]) {
@@ -122,7 +138,12 @@ const BOX = 0, OCTAVO = 1, THIN = 2, QUARTO = 3, FOLIO = 4;   // (mm_debug_loose
     }
     console.log(`  (the mixed stack, from the bottom: ${mixed.map(k => ['a case box', 'an octavo', 'a thin octavo', 'a quarto', 'a folio'][k]).join(', ')})`);
     if (mixed.length >= 3) r.ok('a stack of mixed sizes is carried'); else r.fail('the mixed stack could not be made');
-    await stackShots('04_mixed');
+    await stackShots('04_mixed', 60, 400);
+    await empty();
+    let big = 0;                                               // (and the big ones on top)
+    for (const kind of [THIN, QUARTO, BOX, FOLIO]) { const e = await loose(kind, 0); if (e >= 0 && await take(e)) big++; }
+    if (big >= 3) r.ok('a stack with the big books on top is carried'); else r.fail('the stack with the big books on top could not be made');
+    await stackShots('05_big_on_top', 60, 400);
   } catch (e) {
     r.fail('the run stopped: ' + (e && e.stack || e));
   } finally {
