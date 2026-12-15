@@ -302,23 +302,37 @@ static void go_to(int e) {
         return game::world_phys_raycast(Vec3fp{ milli_fp(mu(px)), milli_fp(mu(y + 0.38f)), milli_fp(mu(pz)) },
                                         Vec3fp{ fp::from_int(0), fp::from_int(-1), fp::from_int(0) }, milli_fp(mu(0.8f)), 1u, &g, -1);
     };
-    // (and the keeper STAYS there: stood on it for three ticks, still at the storey's height -- a case whose collider is a
-    //  hollow shell reads clear from inside and has a floor (its own base), and a keeper set in it climbed to its top,
-    //  2.4 m over the Ash Stack's lower shelves: the trial merge with the scene re-author, 1655 checks)
+    // (and the keeper STAYS there: stood on it for three ticks, still at the storey's height)
     auto stays = [&](float px, float pz) {
         put_player3(px, y, pz);
         ticks(3);
         return std::fabs(X(g_pl, 1) - y) < 0.1f;
     };
-    const float cand[4][2] = { { dx, dz }, { -dx, -dz }, { -dz, dx }, { dz, -dx } };
-    int pick = 0;
-    while (pick < 4 && !(clear(ex + cand[pick][0] * 0.9f, ez + cand[pick][1] * 0.9f) && stays(ex + cand[pick][0] * 0.9f, ez + cand[pick][1] * 0.9f))) ++pick;
-    static int told = 0;
-    if (pick > 0 && told++ < 400)
-        std::printf("  (go_to %s: 0.9 m toward the room's centre is inside something, over no floor, or not where a keeper stays, at height %.1f; %s)\n", object_name(e), y,
-                    pick < 4 ? (pick == 1 ? "the other way is clear" : "a side is clear") : "nowhere clear: the old spot");
-    if (pick >= 4) pick = 0;
-    put_player3(ex + cand[pick][0] * 0.9f, y, ez + cand[pick][1] * 0.9f);
+    // ALL ROUND IT, THE ROOM'S SIDE FIRST. Four spots at one distance were not enough: beside the Ash Stack's wide, angled
+    // cases all four stood in a case's own panels, and the keeper went to the first of them all the same and climbed the
+    // panel (its top, 2.4 m, is where three shelvings found the keeper). Sixteen ways at five distances, and only where the
+    // eye is within the hands' reach of the thing
+    static const float DIST[] = { 0.9f, 1.1f, 1.3f, 0.7f, 1.5f };
+    const float reach = float(P(g_pl)->reach) / 1000.f / UNITS_PER_METRE, rise = X(e, 1) - (y + 1.6f);
+    float bx = ex + dx * 0.9f, bz = ez + dz * 0.9f, bd = 0.9f;
+    int turn = -1;                                              // sixteenths of a turn from the room's side; -1 none found
+    for (float d : DIST) {
+        if (d != 0.9f && d * d + rise * rise > (reach - 0.1f) * (reach - 0.1f)) continue;
+        for (int k = 0; k < 16 && turn < 0; ++k) {
+            const int t = (k & 1) ? (k + 1) / 2 : -(k / 2);     // 0, 1, -1, 2, -2 .. 8
+            const float a = float(t) * 6.2831853f / 16.f, c = std::cos(a), n = std::sin(a);
+            const float px = ex + (dx * c - dz * n) * d, pz = ez + (dx * n + dz * c) * d;
+            if (!clear(px, pz) || !stays(px, pz)) continue;
+            turn = t < 0 ? -t : t; bx = px; bz = pz; bd = d;
+        }
+        if (turn >= 0) break;
+    }
+    static int told = 0, none = 0;
+    if (turn < 0)                                               // (every one of these said: a silent one cost a round)
+        std::printf("  (go_to %s: NOWHERE TO STAND round it at height %.1f -- the spot on the room's side all the same; %d so far)\n", object_name(e), y, ++none);
+    else if ((turn > 0 || bd != 0.9f) && told++ < 400)
+        std::printf("  (go_to %s: not the spot on the room's side at height %.1f: %d/16 of a turn round, %.1f m off)\n", object_name(e), y, turn, double(bd));
+    put_player3(bx, y, bz);
 }
 static void use(int e) { go_to(e); game::world_cmd_game(OP_GRAB, g_pl, e, 0, 0, 0); ticks(1); }
 // a dropped thing set on the floor at the keeper's feet: where a drop lands depends on what the room has near the hand
