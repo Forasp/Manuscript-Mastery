@@ -1044,6 +1044,11 @@ void hands_frame(int pe, const PlayerState* p, const float* eye, float yaw, floa
         if (p->reading >= 0) { once = read_turn_clip(reading_layout_of(p->reading)); once_frames = 30; }
         g_hands_turn = false;
     }
+    // A TALL STACK IS NOT SWUNG ABOUT (filmed with three case boxes: the pickup's and the shelving's reach carried the whole
+    // stack up over the crosshair, tilted, and the reaching hand was off the screen): it keeps its hold, and eases to its
+    // new height. A throw, a cast, a page and a book twisting free are still played
+    if (once && (drop_to > 0.f || drop > 0.02f) &&
+        (!std::strncmp(once, "pickup_", 7) || !std::strncmp(once, "bag_", 4) || !std::strcmp(once, "reach_shelve"))) once = nullptr;
     held_was = p->held;
     held_ticks_was = p->held_ticks;
     bag_was = bag_now;
