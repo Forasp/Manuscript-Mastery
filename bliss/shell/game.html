@@ -3932,7 +3932,7 @@ async function loadAssets() {
 const STREAM = { idx: null, owned: new Set(), mats: new Set(), lods: new Map(), known: new Set(),
                  state: new Map(),            // "kind:name" -> 'loading' | 'loaded' | 'failed'
                  rooms: new Map(),            // a room's name -> the prio it was last prefetched at
-                 bootWanted: 0, bootDone: 0, lastTick: 0, every: 250,
+                 bootWanted: 0, bootDone: 0, lastTick: 0, every: 250, retryMs: 30000,
                  stats: { requested: 0, loaded: 0, failed: 0, late: 0 } };
 window.BLISS_STREAM = STREAM;
 function streamWants() {
@@ -3952,11 +3952,15 @@ const fetchQ = (url, prio, label, kind) => typeof BlissLighting !== 'undefined' 
   : fetch(url).then(r => r.ok ? (kind === 'json' ? r.json() : r.arrayBuffer()) : null)
       .catch(() => { console.warn('asset fetch failed', label); return null; });
 // One asset, once: kind 1 a mesh (and its levels of detail), kind 0 a material (its .bmat; its
-// images stream in rhi_lighting.js). Resolves when it is in (or has failed for good).
+// images stream in rhi_lighting.js). Resolves when it is in, or has failed: to true then. A FAILURE IS NOT FOR GOOD
+// (2026-12-15: a host that served a pack empty for a while left its meshes out until a reload): while a room still
+// wants it, it is asked for again after STREAM.retryMs (30 s), then twice as long, five times.
 function streamRequest(name, kind, prio) {
-  const key = kind + ':' + name;
-  if (STREAM.state.has(key)) return STREAM.state.get(key).promise;
-  let promise = Promise.resolve();
+  const key = kind + ':' + name, was = STREAM.state.get(key);
+  const gone = window.BLISS_STATIC_API && BLISS_STATIC_API.gone;       // (this page's build: asking again cannot help)
+  if (was && (gone || !was.retryAt || performance.now() < was.retryAt)) return was.promise;
+  const tries = was ? was.tries + 1 : 0;
+  let promise = Promise.resolve(false);
   if (kind === 1) {
     const names = [name, ...(STREAM.lods.get(name) || [])].filter(n => STREAM.known.has(n) || !STREAM.idx);
     promise = Promise.all(names.map(n => {
@@ -3964,7 +3968,7 @@ function streamRequest(name, kind, prio) {
       const url = STREAM.owned.has(n) ? PUB_BASE + 'assets/' + n + '.bmesh' : '/api/assets/' + n + '.bmesh';
       STREAM.stats.requested++;
       return fetchQ(url, prio, n + '.bmesh', 'buffer').then(buf => {
-        if (!buf) { STREAM.stats.failed++; return; }
+        if (!buf) { STREAM.stats.failed++; return true; }
         try {
           meshIds[n] = loadBmesh(buf); STREAM.stats.loaded++;
           if (loadBmesh.lastKey) MESHTEX.key.set(n, loadBmesh.lastKey);
@@ -3974,25 +3978,27 @@ function streamRequest(name, kind, prio) {
             tableMeshCache = {};
             if (typeof BlissLighting !== 'undefined' && BlissLighting.invalidate) BlissLighting.invalidate();
           }
-        } catch (e) { STREAM.stats.failed++; console.warn('asset failed', n, e); }
+        } catch (e) { STREAM.stats.failed++; console.warn('asset failed', n, e); }      // (it came, and is not a mesh: not asked for again)
       });
-    }));
+    })).then(r => r.includes(true));
   } else if (kind === 0 && STREAM.mats.has(name) && typeof BlissLighting !== 'undefined') {
     STREAM.stats.requested++;
     // MATERIALS (.bmat and their maps) are staged beside the project's meshes by the publish; their
     // images stream on their own queue (texture streaming) once a drawn room wants them
     promise = fetchQ(PUB_BASE + 'assets/' + name + '.bmat', prio, name + '.bmat', 'json').then(def => {
-      if (!def) { STREAM.stats.failed++; return; }
+      if (!def) { STREAM.stats.failed++; return true; }
       STREAM.stats.loaded++;
       BlissLighting.loadMaterial(name, def, f => PUB_BASE + 'assets/' + encodeURIComponent(f), { lazy: true });
       // MATERIAL REGIONS (docs/lighting.md): the materials a .bmat's "regions" names draw on its faces, so
       // they come with it, at its priority (at most two, as rhi_lighting.js reads them; theirs not followed).
       // No room wants them by name: without this a streamed page never had them (e2e_regions).
       const rs = Array.isArray(def.regions) ? def.regions.slice(0, 2).filter(r => typeof r === 'string' && r !== name) : [];
-      return Promise.all(rs.map(r => streamRequest(r, 0, prio)));
+      return Promise.all(rs.map(r => streamRequest(r, 0, prio))).then(r => r.includes(true));
     });
   }
-  STREAM.state.set(key, { promise });
+  const st = { promise, tries, retryAt: 0 };
+  STREAM.state.set(key, st);
+  promise.then(failed => { if (failed && tries < 5) st.retryAt = performance.now() + STREAM.retryMs * (1 << tries); });
   return promise;
 }
 // Called from the frame loop: every STREAM.every ms, what the rooms want now. A room that has just

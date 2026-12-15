@@ -11,7 +11,8 @@
 //   * the notice comes up over the page with the pointer let go, can be clicked, takes the keys from the game
 //     and never reloads by itself; "Save and reload" writes the save and arrives in the new release; a store that
 //     refuses the write is said so, and the page stays;
-//   * a pack missing for a moment, or a host answering 500, is not a release: no notice.
+//   * a pack missing for a moment, a host answering 500, or a pack served empty, is not a release: no notice, and
+//     what it held loads once the host sends it.
 // Every wait is on a condition, except the one that shows nothing happens by itself.
 'use strict';
 const fs = require('fs');
@@ -201,6 +202,26 @@ const check = (c, m) => { if (!c) throw new Error(m); };
       check(!(await loadHall(u.page)).same, 'the pack was not asked for again once the host recovered');
       ok('a pack missing for a moment loads on the next try; HTTP 500 fails without a notice, and loads once the host recovers');
       await u.close();
+    }
+    // ---- 4. a pack served empty (a host's bad copy): no notice, nothing kept of it, and what it held comes back ----
+    {
+      const t = await open();
+      const p = t.page;
+      const mesh = Object.keys(da.files).find(f => f.endsWith('.bmesh')), name = path.basename(mesh, '.bmesh'), pack = '/' + da.packs[da.files[mesh][0]];
+      check(mesh, 'the fixture has no mesh');
+      let asked = 0;
+      t.host.answer = q => (q === pack && ++asked ? { status: 200, body: '' } : null);
+      // as when its room first wants it: not here, not asked for
+      await p.evaluate(n => { STREAM.retryMs = 1000; delete meshIds[n]; STREAM.state.delete('1:' + n); streamRequest(n, 1, 0); }, name);
+      const failed = n => STREAM.state.get('1:' + n).retryAt > 0 && meshIds[n] === undefined;
+      await p.waitForFunction(failed, name, { timeout: 90000 });
+      check(await shown(p) === null, 'an empty pack raised the notice');
+      t.host.answer = null;
+      const n0 = asked;
+      await p.waitForFunction(n => { streamRequest(n, 1, 0); return meshIds[n] !== undefined; }, name, W);
+      check(n0 >= 3 && await shown(p) === null, `the empty pack was asked for ${n0} times`);
+      ok(`a pack served empty (asked for ${n0} times): no notice, and its mesh loads once the host sends it`);
+      await t.close();
     }
     console.log('E2E stale bundle: ALL PASS');
   } catch (e) { console.error('FAIL: ' + (e && e.stack || e)); process.exitCode = 1; }

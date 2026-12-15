@@ -313,6 +313,8 @@ two releases keeps its name, and an old page goes on reading it.
   answer either way for a moment;
 - if it is still missing, the page asks for its own directory. Gone too: **the build is gone**, and the window gets one
   `bliss:build-gone` event. Still there: an ordinary failure, as is any other HTTP error, and the next read asks again.
+- a mesh or material that failed is asked for again while a room still wants it, after 30 s, then twice as long, five
+  times. A pack the host served empty for a while so comes back without a reload.
 
 **What the player sees.** One notice, over everything on the page. The pointer is let go, and the keys stay with the
 notice. Nothing reloads by itself. What is already loaded plays on behind "Keep playing".
