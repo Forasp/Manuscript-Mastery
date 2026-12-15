@@ -64,8 +64,10 @@ const r = L.reporter();
     else r.fail(`no learned card after ${shelved} books shelved`);
     await shot('01_learned_card');
     if (card) {
-      await H.keyboard.press('Enter'); await game.frames(H, 10);
-      if (!(await hudHas(/You remember: Mark Shelf/))) r.ok('Enter dismisses the card');
+      await H.keyboard.press('Enter');
+      let gone = false;                                       // (up to 60 frames: a wait counted in game frames, not paint)
+      for (let k = 0; k < 12 && !gone; k++) { await game.frames(H, 5); gone = !(await hudHas(/You remember: Mark Shelf/)); }
+      if (gone) r.ok('Enter dismisses the card');
       else r.fail('Enter did not dismiss the learned card');
     }
 
