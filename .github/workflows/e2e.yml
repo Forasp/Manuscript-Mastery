@@ -115,33 +115,15 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        # (kept local: tools/diag/stair_probe.js, whose climb allows 6 cm of lift a frame, a desktop frame rate;
-        #  docs/ci-e2e.md lists what stays local and why)
+        # A MEASURING ROUND (temporary): where a WebGPU frame goes on a software adapter
         include:
-          - name: boot
-            run: node tests/e2e_boot.js --shots "$SHOTS"
-            minutes: 45
-          - name: novel
-            run: node tests/e2e_novel.js --shots "$SHOTS"
-            minutes: 60
-          - name: coop
-            run: node tests/e2e_coop.js
-            minutes: 60
-          - name: shelving
-            run: node tests/e2e_shelving.js --shots "$SHOTS"
-            minutes: 45
-          - name: editor-rooms
-            run: node tests/e2e_editor_rooms.js --shots "$SHOTS"
-            minutes: 120
-          - name: static-boot
-            run: bash tools/ci/static_boot.sh "$SHOTS"
-            minutes: 45
-          # informational: its framing checks fail on the runner (the held books below the frame), WebGL2 or the
-          # frame rate, not yet known; it runs for its other checks and screenshots and does not fail the run
-          - name: hands
-            run: node tests/e2e_hands.js --shots "$SHOTS"
-            minutes: 60
-            informational: true
+          - name: frame-swiftshader
+            run: node tools/ci/frame_probe.js --shots "$SHOTS"
+            minutes: 50
+          - name: frame-lavapipe
+            run: node tools/ci/frame_probe.js --shots "$SHOTS"
+            minutes: 50
+            lavapipe: true
     name: e2e (${{ matrix.name }})
     timeout-minutes: ${{ matrix.minutes }}
     env:
@@ -152,7 +134,6 @@ jobs:
         --use-angle=swiftshader --enable-unsafe-swiftshader --disable-vulkan-surface
       # the engine's WebGL2 renderer (?gpu=webgl2): on this software adapter a Vestibule frame takes ~0.23 s in
       # WebGL2 and ~5 s in WebGPU, where a screenshot waits 20-45 s. WebGPU's own rendering is checked locally.
-      BLISS_E2E_QUERY: gpu=webgl2
       # the waits a suite sizes for a desktop GPU, times 10 (tests/lib/e2e_game.js SLOW)
       BLISS_E2E_SLOW: '10'
       PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: '1'
@@ -195,6 +176,16 @@ jobs:
           mkdir -p build && tar -C build -xzf web-build.tgz && rm web-build.tgz
           find build/web build/web-public -type f -exec touch {} +
           ls build/web/bliss | head -40
+      - name: lavapipe in place of the bundled SwiftShader (the browser loads its own ICD file)
+        if: matrix.lavapipe
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends mesa-vulkan-drivers > /dev/null
+          d=$(dirname "$(readlink -f /usr/bin/microsoft-edge)"); cat "$d/vk_swiftshader_icd.json"
+          lvp=$(find /usr/lib/x86_64-linux-gnu -maxdepth 1 -name 'libvulkan_lvp.so'); echo "lavapipe: $lvp"; test -n "$lvp"
+          sudo cp /usr/share/vulkan/icd.d/lvp_icd.json "$d/vk_swiftshader_icd.json"
+          sudo sed -i -E "s#\"library_path\": *\"[^\"]*\"#\"library_path\": \"$lvp\"#" "$d/vk_swiftshader_icd.json"
+          cat "$d/vk_swiftshader_icd.json"
+          echo "BLISS_CHROMIUM_ARGS=$BLISS_CHROMIUM_ARGS --disable-gpu-sandbox" >> "$GITHUB_ENV"
       - name: The browser and its WebGPU adapter
         env:
           NODE_PATH: ${{ github.workspace }}/bliss/node_modules
