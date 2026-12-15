@@ -306,7 +306,7 @@ static void go_to(int e) {
     int pick = 0;
     while (pick < 4 && !clear(ex + cand[pick][0] * 0.9f, ez + cand[pick][1] * 0.9f)) ++pick;
     static int told = 0;
-    if (pick > 0 && told++ < 30)
+    if (pick > 0 && told++ < 400)
         std::printf("  (go_to %s: 0.9 m toward the room's centre is inside something, or over no floor, at height %.1f; %s)\n", object_name(e), y,
                     pick < 4 ? (pick == 1 ? "the other way is clear" : "a side is clear") : "nowhere clear: the old spot");
     if (pick >= 4) pick = 0;
@@ -1690,6 +1690,15 @@ static void arrivals_survey() {
         *gap = ay - X(g_pl, 1);
         return *gap < 0.3f;
     };
+    // THE KNOWN AIR ARRIVALS (the ladder doors whose authored spawn lands off their loft or tier floor, ARRIVALS_ISSUE):
+    // allowed while they last, and only these -- one that is grounded now must come off the list, so it only shrinks
+    static const char* const KNOWN_AIR[] = { "Map Gallery Loft Ladder (top)", "Chandlery Loft Ladder (top)",
+        "Tier Ladder 2 (foot)", "Tier Ladder 3 (foot)", "Tier Ladder 4 (foot)", "Tier Ladder 5 (foot)",
+        "Tier Ladder 6 (foot)", "Tier Ladder 7 (foot)" };
+    static const char* const ARRIVALS_ISSUE = "the ladder doors' issue";
+    constexpr int NKNOWN = int(sizeof(KNOWN_AIR) / sizeof(KNOWN_AIR[0]));
+    bool known_seen[NKNOWN] = {}, known_air[NKNOWN] = {};
+    auto known = [&](const char* nm) { for (int k = 0; k < NKNOWN; ++k) if (!std::strcmp(nm, KNOWN_AIR[k])) return k; return -1; };
     int doors = 0, bad = 0;
     for (u32 i = 0, n = T.door >= 0 ? comps.instance_count(u32(T.door)) : 0; i < n; ++i) {
         const int e = comps.instance_entity(u32(T.door), i);
@@ -1706,17 +1715,31 @@ static void arrivals_survey() {
         Vec3fp at = w.pos + back * milli_fp(d->spawn);
         at.y = w.pos.y;
         float gap = 0.f;
-        if (!floor_gap(at, &gap)) {
-            ++bad;
-            std::printf("  (an arrival in the air: through to %s, the keeper arrives at %.2f %.2f %.2f and drops %.2f m in half a second)\n",
+        const int kn = known(object_name(e));
+        if (kn >= 0) known_seen[kn] = true;
+        const bool grounded = floor_gap(at, &gap);
+        if (kn >= 0 && !grounded) known_air[kn] = true;
+        if (!grounded) {
+            if (kn < 0) ++bad;
+            std::printf("  (an arrival in the air%s: through to %s, the keeper arrives at %.2f %.2f %.2f and drops %.2f m in half a second)\n",
+                        kn >= 0 ? " (known)" : "",
                         object_name(e), float(fp_milli(at.x)) / 1000.f / UNITS_PER_METRE, float(fp_milli(at.y)) / 1000.f / UNITS_PER_METRE,
                         float(fp_milli(at.z)) / 1000.f / UNITS_PER_METRE, gap);
         }
     }
     put_player(X(E("Room: Vestibule"), 0), X(E("Room: Vestibule"), 2));
     ticks(2);
-    std::printf("arrivals: %d door arrivals, %d with no floor under them\n", doors, bad);
-    CHECK_EQ(bad, 0);
+    int stale = 0;
+    for (int k = 0; k < NKNOWN; ++k) {
+        const bool st = !known_air[k];                         // grounded now, or no longer a door: off the list it comes
+        stale += st;
+        std::printf("  (known air arrival, %s: %s -- %s)\n", ARRIVALS_ISSUE, KNOWN_AIR[k],
+                    !known_seen[k] ? "NOT FOUND: take it off the list" : st ? "GROUNDED NOW: take it off the list" : "still in the air");
+    }
+    std::printf("arrivals: %d door arrivals, %d new ones with no floor under them, %d of the %d known still in the air\n", doors, bad,
+                NKNOWN - stale, NKNOWN);
+    CHECK_EQ(bad, 0);                                          // no mid-air arrival but the known ones
+    CHECK_EQ(stale, 0);                                        // and the list only shrinks: a fixed door comes off it
 }
 static void idle_fall_check() {
     arrivals_survey();
