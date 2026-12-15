@@ -28,13 +28,11 @@ inline bool spine_ends_with(const char* s, const char* tail) {
 //   SM_Book_* with "..._covers_..."  the cover atlases, plain and hero (the Short Keys, the Register): across
 //   SM_Book_* with no cover          the plain books (a cloth or leather base, no title): across
 //   SM_Vol_*  with "bind_..."        the bound volumes: across
-//   SM_Book_CaseBox                  its label is lettered along the box, the other way up: up
 // A family not listed stays UNKNOWN, so mm_tests asks for its art's direction before it ships
 inline SpineTurn spine_turn(const char* mesh, const char* material) {
     if (!mesh) return SPINE_UNKNOWN;
     const char* mat = material ? material : "";
     if (!std::strncmp(mesh, "SM_Doc_", 7)) return SPINE_FLAT;
-    if (!std::strcmp(mesh, "SM_Book_CaseBox")) return SPINE_UP;
     if (!std::strncmp(mesh, "SM_Book_", 8))
         return (std::strstr(mat, "_covers_") || !*mat || !std::strncmp(mat, "plain_", 6)) ? SPINE_ACROSS : SPINE_UNKNOWN;
     if (!std::strncmp(mesh, "SM_Vol_", 7)) return !std::strncmp(mat, "bind_", 5) ? SPINE_ACROSS : SPINE_UNKNOWN;
