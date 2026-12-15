@@ -37,6 +37,9 @@
   let probe = null;
   const whole = new Map();                           // pack -> Promise<ArrayBuffer>
   const stats = { ranged: 0, wholePacks: 0, members: 0, bytes: 0 };
+  // every member read, in order: [path, pack, offset, length] (a host without Range fetches whole packs, so
+  // which packs a first load needs is a function of this list and the layout; tests/static_boot.js --reads)
+  stats.reads = [];
   window.BLISS_STATIC_STATS = stats;
 
   function wholePack(p) {
@@ -235,6 +238,7 @@
     try { buf = await bytesOf(m[0], m[1], m[2]); } finally { memberInflight--; pump(); }
     if (m[3]) buf = await gunzip(buf);
     stats.members++; stats.bytes += buf.byteLength;
+    if (stats.reads.length < 50000) stats.reads.push([rel, m[0], m[1], m[2]]);
     return new Response(buf, { status: 200, headers: {
       'Content-Type': m[4] || 'application/octet-stream', 'Content-Length': String(buf.byteLength) } });
   };

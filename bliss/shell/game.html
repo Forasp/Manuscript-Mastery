@@ -1009,9 +1009,10 @@ function parchmentDataUri(name) {
   return c.toDataURL('image/png');
 }
 
-function spriteImageByName(name) {
+function spriteImageByName(name, urgent) {
   if (!SPRITE_IMG.has(name)) {
     const img = new Image();
+    if (urgent) img.fetchPriority = 'high';          // ahead of the packs still coming (a book opened on a cold load)
     if (name.startsWith('@parchment')) {             // the reading view's placeholder paper
       img.src = parchmentDataUri(name);
       SPRITE_IMG.set(name, img);
@@ -2171,6 +2172,7 @@ function uiFontCss(weight, size, fam) {
 }
 function renderBlissUI() {
   if (!Module._bliss_ui_draw_list) return;
+  readingSheet();
   if (Module._bliss_ui_text_rev) {
     const v = Module._bliss_ui_text_rev();
     if (v !== uiTextRev) {
@@ -2187,10 +2189,15 @@ function renderBlissUI() {
   // the day the engine adds a column, every label in this loop reads its
   // neighbour's number instead — the sprite buffer's exact bug.
   const S = Module._bliss_ui_draw_stride();
+  const sheet = READING_SHEET.on ? READING_SHEET.page : -1;      // a book whose art is not here yet
   for (let i = 0; i < count; i++) {
     const o = ptr + i * S;
     const type = F[o], state = F[o + 21], nodeId = F[o + 22] | 0;
     const x = F[o+1] * d, y = F[o+2] * d, w = F[o+3] * d, h = F[o+4] * d;
+    if (nodeId === sheet) {
+      ctx.fillStyle = '#d8c8a4'; ctx.beginPath(); ctx.roundRect(x, y, w, h, 6 * d); ctx.fill();
+      continue;
+    }
     // THE SCISSOR. Slot 35 < 0 means unclipped, so an unclipped node pays one
     // float compare and no canvas state change — which is every node in every
     // UI authored before clipping existed.
@@ -3223,10 +3230,39 @@ function applyReadingLayouts() {
     else if (L.image) READING_IMAGES.add(String(L.image));
   }
   // THE CUT-OUTS FETCHED AHEAD (FP-2, 2026-12-13: "blur, no book"): a layout's image loaded only when a book was
-  // first drawn, so the first read of a form showed the world blurred and no book until it came. Fetched a few
-  // seconds after boot (not in the boot's own fetches), so a book opens on art already here.
-  setTimeout(() => { for (const n of READING_IMAGES) spriteImageByName(n); }, 4000);
+  // first drawn, so the first read of a form showed the world blurred and no book until it came. Fetched once the
+  // FIRST LOAD HAS SETTLED (2026-12-14: 11 MB of it stood in the first load's way), one at a time, so a book opens on
+  // art already here. One opened before that asks for its own at once, on a plain sheet meanwhile (readingSheet).
+  readingPrefetch();
 }
+// settled: nothing asked for or waiting in either fetch queue for 2 s (looked at twice a second); after 3 minutes, anyway
+function readingPrefetch() {
+  if (READING_FETCH.on) return;
+  READING_FETCH.on = true;
+  const t0 = performance.now();
+  let quiet = 0;
+  const busy = () => {
+    const L = typeof BlissLighting !== 'undefined' ? BlissLighting : null;
+    const a = L && L.assetStats ? L.assetStats() : null, b = L && L.streamStats ? L.streamStats() : null;
+    return (a ? a.inFlight + a.queued : 0) + (b ? b.inFlight + b.queued : 0) > 0;
+  };
+  const look = () => {
+    const now = performance.now();
+    if (now - t0 < 4000 || busy()) quiet = 0; else quiet = quiet || now;
+    if ((quiet && now - quiet >= 2000) || now - t0 > 180000) { READING_FETCH.started = now; next([...READING_IMAGES]); }
+    else setTimeout(look, 500);
+  };
+  const next = names => {
+    const n = names.shift();
+    if (n === undefined) return;
+    const img = spriteImageByName(n);
+    if (!img || img.complete) { next(names); return; }
+    const go = () => next(names);
+    img.addEventListener('load', go, { once: true }); img.addEventListener('error', go, { once: true });
+  };
+  look();
+}
+const READING_FETCH = { on: false, started: 0 };
 const READING_IMAGES = new Set();
 // A HELD book's world behind it, blurred (depth of field): a filter on the 3D canvas while the view
 // is open, gone when it closes. Presentation only.
@@ -3249,13 +3285,21 @@ function readingBookReady() {
       console.warn('[bliss] reading: the book "' + name + '" did not load; asking again (' + READING_RETRY.tries + ' of 5)');
     }
   }
-  const img = spriteImageByName(name);
+  const img = spriteImageByName(name, true);
   return !!(img && img.complete && img.naturalWidth);
 }
+// A BOOK OPENED BEFORE ITS ART IS HERE (a cold load, a slow line, art that never comes): a plain sheet of paper stands in
+// for it from the first frame, with the text on it, and the cut-out takes its place when it arrives. Never bare text over
+// the world, and never a dimmed world with nothing in it. Called once a frame, before the UI is drawn.
+const READING_SHEET = { on: false, page: -1 };
+function readingSheet() {
+  READING_SHEET.on = !!(Module._bliss_reading_is_open && Module._bliss_reading_is_open()) && !readingBookReady();
+  if (READING_SHEET.on) READING_SHEET.page = Module._bliss_reading_node(2);
+}
 function readingWorldFx() {
-  // the world blurs once the book is there to read (a blur with no book in front of it is FP-2's "blur, no book")
+  // (there is always something in front of it to read: the book, or the plain sheet until it comes)
   const fx = Module._bliss_reading_fx ? Module._bliss_reading_fx(1) : 0;
-  const b = fx > 0 && readingBookReady() ? Math.round(fx * 10) / 10 : 0;
+  const b = fx > 0 ? Math.round(fx * 10) / 10 : 0;
   if (b === readingBlur) return;
   readingBlur = b;
   glcanvas.style.filter = b > 0 ? `blur(${b}px)` : '';

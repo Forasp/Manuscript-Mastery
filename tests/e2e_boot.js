@@ -87,6 +87,70 @@ async function outlineShot(page) {
   if (after <= before + 50) r.ok('outlines: cleared, the line is gone'); else r.fail(`outlines: cleared, ${after - before} px left`);
 }
 
+// THE LETTER OPENED AT ONCE ON A COLD LOAD (bliss/shell/game.html readingSheet): its page art held back, the view must ask
+// for it straight away, have a plain sheet up on its first frame with the text on it, and show the real page when it
+// comes. The rest of the reading art must not be in the first load's way.
+async function coldLetter(browser, base) {
+  const ctx = await browser.newContext({ viewport: { width: 1280, height: 720 } });
+  await ctx.addInitScript(() => { try { localStorage.setItem('bliss:persist:mm.title', 'skip'); } catch (e) {} });
+  const p = await ctx.newPage();
+  p.on('pageerror', e => r.fail('cold letter: page error: ' + e.message));
+  const asked = []; let release;
+  const held = new Promise(go => { release = go; });
+  try {
+    await p.route(/\/reading_[^/]*\.png/, async route => { asked.push(route.request().url().split('/').pop()); await held; await route.continue().catch(() => {}); });
+    await p.goto(base + '/game.html?nolock=1');
+    await p.waitForFunction(() => typeof inGame !== 'undefined' && inGame && Module._bliss_current_tick() > 5, null, { timeout: 180000 });
+    const before = asked.length;
+    // every frame from before F: the first one with the view open must already have the sheet on it (the overlay is read
+    // after the game drew that frame), and its text within a few more
+    await p.evaluate(() => {
+      const W = window.__cold = { frames: 0, sheet: -1, text: -1, share: 0, ink: 0 };
+      const look = () => {
+        if (Module._bliss_reading_is_open() === 1) {
+          const n = Module._bliss_reading_node(2), d = devicePixelRatio, c = document.getElementById('overlay');
+          const [x, y, w, h] = [0, 1, 2, 3].map(k => Module._bliss_ui_rect(n, k) * d);
+          const x0 = Math.max(0, Math.round(x + w * 0.1)), y0 = Math.max(0, Math.round(y + h * 0.1));
+          const x1 = Math.min(c.width, Math.round(x + w * 0.9)), y1 = Math.min(c.height, Math.round(y + h * 0.9));
+          let paper = 0, ink = 0, all = 0;
+          if (x1 > x0 && y1 > y0) {
+            const q = c.getContext('2d').getImageData(x0, y0, x1 - x0, y1 - y0).data;
+            for (let i = 0; i < q.length; i += 4) { all++; if (q[i + 3] > 250) { if (Math.abs(q[i] - 216) < 12 && Math.abs(q[i + 1] - 200) < 12 && Math.abs(q[i + 2] - 164) < 12) paper++; else if (q[i] < 120) ink++; } }
+          }
+          if (W.sheet < 0 && all && paper > all * 0.5) { W.sheet = W.frames; W.share = paper / all; }
+          if (W.text < 0 && all && ink > all * 0.005) { W.text = W.frames; W.ink = ink / all; }
+          if (++W.frames > 30) return;
+        }
+        requestAnimationFrame(look);
+      };
+      requestAnimationFrame(look);
+    });
+    let open = false;
+    for (let k = 0; k < 60 && !open; k++) {
+      await p.keyboard.press('f'); await game.frames(p, 10);
+      open = await p.evaluate(() => Module._bliss_reading_is_open() === 1);
+    }
+    if (!open) { r.fail('cold letter: F did not open the letter in the hands'); return; }
+    await p.waitForFunction(() => window.__cold.frames > 30, null, { timeout: 15000 }).catch(() => {});
+    const s1 = await p.evaluate(() => ({ ...window.__cold, on: READING_SHEET.on, prefetched: READING_FETCH.started > 0 }));
+    if (s1.on && asked.length > before) r.ok(`cold letter: opened before its art came (${asked.slice(before).join(', ')} asked for at once)`);
+    else r.fail(`cold letter: the open view is not waiting for art it asked for (sheet ${s1.on}, asked ${asked.join(', ') || 'nothing'})`);
+    if (s1.sheet === 0) r.ok(`cold letter: the plain sheet is there on the first frame (${Math.round(s1.share * 100)} % of the page)`);
+    else r.fail(`cold letter: the plain sheet ${s1.sheet < 0 ? 'never came' : 'came ' + s1.sheet + ' frame(s) after the view opened'}`);
+    if (s1.text >= 0 && s1.text <= 3) r.ok(`cold letter: its text is on the sheet from frame ${s1.text}`);
+    else r.fail(`cold letter: the text ${s1.text < 0 ? 'never came' : 'came only at frame ' + s1.text}`);
+    if (before === 0 && !s1.prefetched) r.ok('cold letter: no reading art was fetched during the first load');
+    else r.fail(`cold letter: ${before} reading image(s) fetched before the first load settled`);
+    if (SHOTS) await p.screenshot({ path: path.join(SHOTS, 'cold_letter_sheet.png') });
+    release();
+    await p.waitForFunction(() => !READING_SHEET.on, null, { timeout: 20000 }).catch(() => {});
+    await game.frames(p, 6);
+    if (!(await p.evaluate(() => READING_SHEET.on))) r.ok('cold letter: the art came and took its place'); else r.fail('cold letter: the art came, but the plain sheet is still up');
+    if (SHOTS) await p.screenshot({ path: path.join(SHOTS, 'cold_letter_ready.png') });
+  } catch (e) { r.fail('cold letter: ' + String(e.message || e).split('\n')[0]); }
+  finally { release(); await ctx.close(); }
+}
+
 // THE BROWSER GATE (shell/gate.html; a shipped game's front door, the export's index.html): checked in this
 // Edge, which passes, and in pages where WebGPU is taken away, which must show the supported-browsers splash
 // and fetch nothing heavy (no engine, no wasm, no data pack, no pack, no game page).
@@ -294,6 +358,7 @@ async function gateChecks(browser, base) {
       if (SHOTS) await page.screenshot({ path: path.join(SHOTS, 'boot_reading_room.png') });
       await outlineShot(page);
     }
+    await coldLetter(browser, srv.base);
     await gateChecks(browser, srv.base);
     // THE CAUSE, checked every run: the browser refuses requests only some of the time, but a shell
     // that fires every asset at once does so every time; a bounded fetch queue never passes the cap
