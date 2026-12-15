@@ -60,9 +60,14 @@ CI has no GPU, so it cannot boot the game itself.
 
 ## The host's settings (`deploy/web/`)
 
-- `cloudflare.config.ts`: the Worker's name and settings. The domain is attached to the Worker as
-  a Custom Domain in the Cloudflare dashboard, not in this file, so the deploy token needs no
-  permission on the domain. No entrypoint, no bindings (no storage,
+- `cloudflare.config.ts`: the Worker's name and settings. The domain is attached: in Cloudflare,
+  `manuscriptmastery.app` is a Custom Domain of the `manuscript-mastery` Worker, and
+  `www.manuscriptmastery.app` is a proxied placeholder record (`AAAA 100::`) that a zone Redirect
+  Rule sends to the apex with a 301, keeping the path and query. These live in Cloudflare, not in
+  this file, so the deploy token needs no permission on the domain, and a deploy leaves them as
+  they are (cf changes custom domains or routes only when the file lists some). The `workers.dev`
+  address is off (`workersDev: false`); the `production` environment's `WEB_URL`, which the smoke
+  check reads, is `https://manuscriptmastery.app`. No entrypoint, no bindings (no storage,
   database or anything metered), observability off, preview URLs off. It holds no account details:
   those are the `production` environment's secrets.
 - **The deploy token** (`CLOUDFLARE_API_TOKEN`, with `CLOUDFLARE_ACCOUNT_ID`, both secrets of the
