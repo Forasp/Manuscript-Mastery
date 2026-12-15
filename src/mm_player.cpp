@@ -188,6 +188,7 @@ void panel_tab(int step) {                       // 0 bag, 1 crafting, 2 upgrade
 char g_up_text[4096];
 float g_frame_fade = 0.f;      // a portal journey's fade (presentation)
 int g_sel_spell = -1, g_sel_verb = -1, g_sel_object = -1;     // presentation: what the keys compose / cast
+int g_spell_pick_serial = 0;                                   // presentation: N pressed (the HUD's spell line flashes)
 bool pressed(const bliss::InputSystem& in, unsigned short a);
 
 // SPELLS from the keys: N picks the next spell you know, Q casts it at what you look at (or on
@@ -208,8 +209,10 @@ void spell_keys(const bliss::InputSystem& in, int pe, PlayerState* p, int target
     };
     if (g_sel_spell >= 0 && (g_sel_spell >= b.spell_count || !castable(g_sel_spell))) g_sel_spell = -1;
     if (g_sel_spell < 0 && b.spell_count) g_sel_spell = cycle(-1, b.spell_count, castable);
-    if (pressed(in, A.spell_next) && b.spell_count)
+    if (pressed(in, A.spell_next) && b.spell_count) {
         g_sel_spell = cycle(g_sel_spell < 0 ? -1 : g_sel_spell, b.spell_count, castable);
+        ++g_spell_pick_serial;                                 // (the HUD's spell line flashes, the same spell or not)
+    }
     const bool craft_pad = g_craft_open && (nav_now(game::NAV_RIGHT_V) || nav_now(game::NAV_LEFT_V));   // a crafting row's pick
     if ((pressed(in, A.verb_next) || (craft_pad && g_craft_sel == 1)) && b.part_count)
         g_sel_verb = cycle(g_sel_verb, b.part_count, [&](int i) { return b.parts[i].kind == PART_VERB && spells_knows_part(sv, b.parts[i].hash); });
@@ -217,7 +220,21 @@ void spell_keys(const bliss::InputSystem& in, int pe, PlayerState* p, int target
         g_sel_object = cycle(g_sel_object, b.part_count, [&](int i) { return b.parts[i].kind == PART_OBJECT && spells_knows_part(sv, b.parts[i].hash); });
     if ((pressed(in, A.compose) || (g_craft_open && g_craft_sel == 3 && nav_now(game::NAV_ACCEPT_V))) && g_sel_verb >= 0 && g_sel_object >= 0)
         game::world_cmd_game(OP_COMPOSE, pe, int(b.parts[g_sel_verb].hash), int(b.parts[g_sel_object].hash), 0, 0);
-    if (pressed(in, A.cast) && g_sel_spell >= 0) {
+    // RIGHT CLICK CASTS (the director's request, 2026-12-14; Q and 1 stay): under the pointer lock a right press; with the
+    // pointer free a right CLICK -- released within a few pixels of where it was pressed -- since a right DRAG there is
+    // the look (LookDrag, mm_look.cpp)
+    bool right_cast = false;
+    {
+        static bool r_down = false;
+        static float r_moved = 0.f;
+        if (game::world_pointer_locked()) { right_cast = in.button_pressed(2); r_down = false; }
+        else {
+            if (in.button_pressed(2)) { r_down = true; r_moved = 0.f; }
+            if (r_down) r_moved += std::fabs(in.cursor_dx()) + std::fabs(in.cursor_dy());
+            if (r_down && in.button_released(2)) { r_down = false; right_cast = r_moved < 6.f; }
+        }
+    }
+    if ((pressed(in, A.cast) || right_cast) && g_sel_spell >= 0) {
         g_hands_cast = true;                                   // (the hands' cast plays once: hands_frame)
         // a spell reaches as far as it reaches (Beckon a book down from the gallery), not as far
         // as the hands: the cast's own ray, out to its range, finds the target the hands cannot
@@ -1506,6 +1523,7 @@ int row_frame_shown() { return g_row_shown; }
 // anonymous namespace), so this is the mm:: one the header names
 void shelf_glow(int key, const int* slots, int n, float radius, float gain) { shelf_glow_at(key, slots, n, radius, gain); }
 int row_frame_kind(int slot) { Vec3fp l{}; return row_frame_at(slot, &l, nullptr); }
+int spell_pick_serial() { return g_spell_pick_serial; }   // (mm_hud.cpp: N pressed, the spell line flashes)
 bool run_ngplus_pending() { return g_run.active && g_run.ngplus; }
 bool run_finished(const LibraryState* lb) { return lb && (lb->run_end || lb->turned || lb->ending); }
 void title_ngplus_arm() { g_ngplus_after_load = true; }

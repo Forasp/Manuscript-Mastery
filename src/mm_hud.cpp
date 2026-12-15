@@ -30,7 +30,8 @@
 extern "C" unsigned bliss_frame_number();
 
 namespace mm {
-const char* reading_layout_of(int e);          // mm_player.cpp: the held reading view's layout for a thing
+const char* reading_layout_of(int e);
+int spell_pick_serial();                       // mm_player.cpp: bumps each time N is pressed          // mm_player.cpp: the held reading view's layout for a thing
 
 bool sound_panel_open();   // mm_settings.cpp: Pause > Settings is up
 int g_pause_rows = 4;      // the pause card's rows the scene has (4; 6 with Export and Import: hud_ops.py)
@@ -220,19 +221,19 @@ void set_lines(int panel, const char* text, int width_chars) {
 // pass over the text, so a button's name is never translated twice; a key with no entry is left as it is
 // MARK SHELF, SAID WHERE IT WORKS (the playtest: no one could find how to mark a shelf): while Mark Shelf is the chosen spell
 // and the hands are on a shelf -- a place on it, or a book shelved in it -- the hover line offers it, or its undoing on
-// the shelf already marked. [Q] is the Cast key (on a pad, on_pad says its button)
+// the shelf already marked. [RMB] casts (Q too; on a pad, on_pad says its button)
 const char* mark_offer(const FrameView& v, const PlayerState* p, int slot) {
     const SpellBook& b = catalog().spellbook;
     if (!p || slot < 0 || v.spell < 0 || v.spell >= b.spell_count || b.spells[v.spell].hash != fact_hash("mark")) return "";
     const SlotState* s = state_of<SlotState>(T.slot, slot);
     const SlotRule* r = s ? slot_rule(s->rule_idx) : nullptr;
     if (!r || r->kind != RULE_SHELF) return "";
-    return p->mark_slot >= 0 && same_shelf_row(p->mark_slot, slot) ? "   [Q] unmark this shelf" : "   [Q] mark this shelf";
+    return p->mark_slot >= 0 && same_shelf_row(p->mark_slot, slot) ? "   [RMB] unmark this shelf" : "   [RMB] mark this shelf";
 }
 const char* on_pad(const char* s) {
     if (!s || game::world_input_device() != game::INPUT_PAD) return s;
     static const char* const MAP[][2] = {
-        { "[X] / [Z]", "[RT] / [LT]" }, { "[LMB]", "[X]" }, { "[E]", "[X]" }, { "[F]", "[A]" }, { "[P]", "[Y]" },
+        { "[X] / [Z]", "[RT] / [LT]" }, { "[LMB]", "[X]" }, { "[RMB]", "[D-pad Left]" }, { "[E]", "[X]" }, { "[F]", "[A]" }, { "[P]", "[Y]" },
         { "[X]", "[RT]" }, { "[Z]", "[LT]" }, { "[Enter]", "[View]" }, { "[H]", "[RB]" }, { "[G]", "[B]" },
         { "[R]", "[D-pad Up]" }, { "[T]", "[D-pad Down]" }, { "[Q]", "[D-pad Left]" }, { "[N]", "[LB]" },
         { "[B]", "[D-pad Right]" }, { "[J]", "[Y]" }, { "[Esc]", "[Menu]" }, { "[K]", "[A] in the run panel" },
@@ -932,17 +933,38 @@ void hud_frame(int, HudState* h, float dt_ms) {
         }
     }
 
-    // ---- THE SPELL LINE, ONLY WHILE SWITCHING (the lead on the bot's shots, 2026-11-28: an always-on key line under the
-    //      plaque is the kind of tooltip the director called bad design): the spell chosen, or the verb and matter being composed,
-    //      for three seconds after a change; the keys are the Controls page's ----
+    // ---- THE CONTROLS PAGE SAYS RIGHT CLICK CASTS (the director, 2026-12-14): a scene authored before tools/hud_ops.py's
+    //      new line still reads "Q / N  cast, next spell"; that line is put right once a scene ----
+    {
+        static int fixed_for = -1;
+        const int st = int(game::W_comps().instance_count(u32(T.hud)));
+        if (st != fixed_for) {
+            fixed_for = st;
+            auto& ents = game::W_entities();
+            auto fix = [&](auto&& self, int e, int depth) -> void {
+                for (int c = e > 0 ? ents.first_child(e) : -1; c > 0; c = ents.next_sibling(c)) {
+                    const char* t = game::world_ui_text(c);
+                    if (t && !std::strncmp(t, "Q / N  cast", 11))
+                        game::world_ui_set_text(c, "Right click / Q  cast      N  next spell      7 8 6  compose");
+                    if (depth < 4) self(self, c, depth + 1);
+                }
+            };
+            fix(fix, find_object("HUD Controls"), 0);
+        }
+    }
+
+    // ---- THE SPELL LINE (the director, 2026-12-14: "N shows nothing", the spell chosen could not be told): while a spell is
+    //      chosen, its name and its cost per cast stay on the line, quiet; when N is pressed (the same spell or another),
+    //      or the verb and matter being composed change, the line is bright for three seconds. (Before, it showed only
+    //      while switching: an always-on KEY line had been called bad design -- this is the spell, not its keys) ----
     {
         const SpellBook& b = catalog().spellbook;
         SpellView sv = spell_view(const_cast<PlayerState*>(p));
-        static int was_spell = -2, was_verb = -2, was_object = -2;
+        static int was_spell = -2, was_verb = -2, was_object = -2, was_pick = -1;
         static float left_ms = 0.f;
-        if (v.spell != was_spell || v.verb != was_verb || v.object != was_object) {
+        if (v.spell != was_spell || v.verb != was_verb || v.object != was_object || spell_pick_serial() != was_pick) {
             if (was_spell != -2) left_ms = 3000.f;           // (not at the start: nothing was switched)
-            was_spell = v.spell; was_verb = v.verb; was_object = v.object;
+            was_spell = v.spell; was_verb = v.verb; was_object = v.object; was_pick = spell_pick_serial();
         }
         left_ms = left_ms > dt_ms ? left_ms - dt_ms : 0.f;
         int len = 0;
@@ -953,13 +975,22 @@ void hud_frame(int, HudState* h, float dt_ms) {
             text_of(pm, sizeof(pm), "spell_line.pick_matter", "a matter");
             len = std::snprintf(line, sizeof(line), "Compose: %s + %s", v.verb >= 0 ? b.parts[v.verb].name : pv,
                                 v.object >= 0 ? b.parts[v.object].name : pm);
-        } else if (left_ms > 0.f && v.spell >= 0 && v.spell < b.spell_count) {
+        } else if (v.spell >= 0 && v.spell < b.spell_count) {
             const SpellDef& s = b.spells[v.spell];
             const SpellParams pr = spells_params(s, sv);
-            len = std::snprintf(line, sizeof(line), "%s (reach %.1f m)", s.name, pr.range / 1000.0);
+            char cost[64] = "free";
+            if (pr.cost.n) {
+                int o = 0;
+                for (int k = 0; k < pr.cost.n && o < int(sizeof(cost)) - 24; ++k)
+                    o += std::snprintf(cost + o, sizeof(cost) - size_t(o), "%s%d %s", k ? ", " : "", int(pr.cost.amount[k]),
+                                       catalog().ledger.name[pr.cost.key[k]]);
+            }
+            len = left_ms > 0.f ? std::snprintf(line, sizeof(line), "Spell: %s  (%s a cast)   [N] next   [RMB] cast", s.name, cost)
+                                : std::snprintf(line, sizeof(line), "Spell: %s  (%s)", s.name, cost);
         }
         (void)len;
-        set_text(h->spell, line);
+        set_text(h->spell, on_pad(line));
+        game::world_ui_set(h->spell, bliss::UIF_FG_A, left_ms > 0.f ? 1.f : 0.55f);   // (quiet while it stays, bright on a change)
     }
 
     // ---- THE OBJECTIVE (design ruling, 2026-12-13; project/data/objectives.json): the current one on its line under the room

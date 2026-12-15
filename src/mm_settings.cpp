@@ -293,7 +293,7 @@ struct LearnedDef { const char* ability; TeachId seen; const char* key; const ch
 const LearnedDef LEARNED[] = {
     { "mark", TEACH_learned_mark, "learned.mark", "Mark Shelf",
       "I recall now: a spell to find the books that belong on a shelf, simply by touching it.",
-      "N to choose it, then Q while looking at a shelf to mark it. Q on that shelf again clears the mark.",
+      "N to choose it, then right-click (or Q) while looking at a shelf to mark it. Right-click that shelf again to clear the mark.",
       "LB to choose it, then D-pad Left while looking at a shelf to mark it. D-pad Left on that shelf again clears the mark." } };
 constexpr int NLEARNED = int(sizeof(LEARNED) / sizeof(LEARNED[0]));
 int g_learned = -1, g_learned_for = -1;

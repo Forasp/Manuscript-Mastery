@@ -36,7 +36,7 @@
   {
    "id": "tutorial.mark-shelf",
    "tutorial": true,
-   "text": "Mark a shelf: [N] to choose Mark Shelf, then [Q] while looking at a shelf.",
+   "text": "Mark a shelf: [N] to choose Mark Shelf, then [RMB] while looking at a shelf.",
    "done_text": "Marked. Its books will glow as you near them.",
    "when": {
     "flag": "marked-a-shelf"
