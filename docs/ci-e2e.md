@@ -3,57 +3,71 @@
 `.github/workflows/e2e.yml` runs the game's functional browser suites on GitHub-hosted runners, on every
 pull request and by hand (Actions > E2E > Run workflow). It needs no secrets.
 
+## Two renderers, and why
+
+A runner has Microsoft Edge (preinstalled) and no GPU, so Edge draws with SwiftShader, a CPU renderer.
+
+**WebGPU works there, slowly.** The game is WebGPU-first, and its real renderer runs on the runner without a
+validation error: lamplight, posed hands, streamed covers. Two things to know:
+- **It needs a headed browser on a virtual display** (`xvfb-run`, `BLISS_E2E_HEADED=1`). Headless Edge on Linux
+  renders a WebGPU canvas and never composites it: the HUD shows, the 3D view is black in the page and in every
+  screenshot. `tools/ci/webgpu_probe.js` checks this by colour (read back from the texture, from the canvas and
+  from a screenshot).
+- **A frame takes 1-5 s**, nearly all of it the advanced lighting model's scene pass (the simple model draws the
+  same view in about 0.15 s). `tools/ci/frame_probe.js` has the split, pass by pass. The long suites draw
+  hundreds to thousands of frames, so they would take hours.
+
+So the work is split:
+- **`webgpu`** (`tests/e2e_webgpu.js`) checks, in as few frames as it can, what only WebGPU draws.
+- **Every other suite** runs on the engine's WebGL2 renderer (`BLISS_E2E_QUERY=gpu=webgl2`, about 0.15-0.25 s a
+  frame). They prove the game's behaviour: the same build, scene, simulation, HUD, saves and co-op. They do not
+  prove how it looks to a player, because the public site plays on WebGPU only.
+
+**What the WebGL2 renderer does not do:** it draws a skinned mesh in its bind pose, with anything attached to it at
+the bind-pose socket (`bliss/docs/animation.md`), and it streams no materials. So the hands hang below the frame
+and no held cover comes. `e2e_hands` skips those checks there (the framing at three window shapes, and FP-12) and
+`e2e_boot` skips its cover checks; `e2e_webgpu` makes them on WebGPU.
+
 ## How it runs
 
-- **No GPU.** An `ubuntu-latest` runner has Microsoft Edge (preinstalled) and no GPU; Edge renders with
-  SwiftShader, a CPU renderer. WebGPU works there (a fallback adapter, "swiftshader"), but the game's house
-  costs about 5 s a frame in WebGPU on it. The suites therefore drive the engine's **WebGL2 renderer**
-  (`?gpu=webgl2`, about 0.23 s a frame), set for every page by `BLISS_E2E_QUERY=gpu=webgl2`.
-  `tools/ci/webgpu_probe.js` still prints the WebGPU adapter in each job.
-- **Builds.** One job builds the web game twice in the Emscripten container: the developer build the suites
-  drive (`build/web`) and the public build (`-DMM_PUBLIC_BUILD=ON`, `build/web-public`) the static export
-  boots. Each suite job unpacks them.
-- **LFS.** Only the runtime files (`project/**` without `project/assets/models/**`, about 1.1 GB) are pulled,
-  once, into an `actions/cache` keyed on their `git lfs ls-files` pointers; every suite job restores that cache
-  and fetches nothing. A pull over 3 GiB stops the run. On `main` (each push, and every 6 days) the job only
-  keeps the cache warm, so pull requests read it from there: a pull request that changes no runtime art pulls
-  0 MB; one that does pulls only the changed files. (The first run on `main` after this lands pulls the
-  ~1.1 GB once.)
-- **One job per suite**, in parallel. A failed suite is run once more; a pass then is reported FLAKY.
-  Screenshots are uploaded per suite (`shots-<suite>`, 14 days). The run's summary page has a line per
-  suite: its verdict and its time.
-- **Actions cache, not LFS bandwidth:** a pull request that changes runtime art saves its own copy of the
-  cache (~1.1 GB of the repository's Actions cache); main's copy stays the one pull requests read.
+- **Builds.** One job builds the web game twice: the developer build the suites drive (`build/web`) and the public
+  build (`-DMM_PUBLIC_BUILD=ON`, `build/web-public`) the static export boots. Each suite job unpacks them.
+- **LFS.** One job pulls the runtime files (`project/**` without `project/assets/models/**`, about 1.1 GB) into
+  the Actions cache, keyed on their `git lfs ls-files` pointers. Every suite job restores that cache and stops if it
+  would download anything. A pull over 3 GiB stops the run. On `main` (each push, and every 6 days) the job only
+  keeps the cache warm for pull requests to read.
+- **One job per suite**, in parallel. A failed suite is run once more; a pass then is reported FLAKY. Screenshots
+  are uploaded per suite (`shots-<suite>`, 14 days), and the run's summary has each suite's verdict and time.
+- **Waits.** `BLISS_E2E_SLOW=10` lengthens the few waits a suite sizes for a desktop GPU. It is 1 when unset.
 
 ## What runs where
 
-| Suite | In CI | The suite on the runner (the job, with setup) |
+Times vary with the runner by about half.
+
+| Suite | In CI | The suite's time there |
 |---|---|---|
-| `tests/e2e_boot.js` | yes | ~4 min (5 min) |
-| `tests/e2e_novel.js` | yes | ~5 min (5 min) |
-| `tests/e2e_coop.js` | yes | ~3.5 min (4 min) |
-| `tests/e2e_shelving.js` | yes | ~2.5 min (3.5 min) |
-| `tests/e2e_editor_rooms.js`: all 32 rooms, the save and reload, the graybox | yes | 28-41 min: open 3-5 min, edit 11-16 min, see 13-19 min (24-35 s a room) |
-| the static export of the public build, booted from a plain host with Range and without (`tools/ci/static_boot.sh`) | yes | ~1.5 min (3 min) |
-| `tests/e2e_hands.js` | informational: runs, warns, does not fail the run | ~6 min a try (it is tried twice) |
-| `tools/diag/stair_probe.js` | **local** | — |
+| `e2e_webgpu`: boots on WebGPU, the 3D view lit in two rooms, the posed hands in frame, both rooms' covers, FP-12, no WebGPU error | WebGPU | ~9 min |
+| `e2e_boot` (its cover checks skipped) | WebGL2 | ~4 min |
+| `e2e_novel` | WebGL2 | ~5 min |
+| `e2e_coop` | WebGL2 | ~4 min |
+| `e2e_shelving` | WebGL2 | ~2.5 min |
+| `e2e_hands` (framing and FP-12 skipped) | WebGL2 | ~8 min |
+| `e2e_hud_menus` | WebGL2 | ~1 min |
+| `e2e_ui_pointer` | WebGL2 | ~3 min |
+| `e2e_save_transfer` | WebGL2 | ~2 min |
+| `e2e_editor_rooms`: all 32 rooms, the save and reload, the graybox | WebGL2 | 28-41 min |
+| the public build's static export, from a plain host with Range and without (`tools/ci/static_boot.sh`) | WebGL2 | ~1.5 min |
 
-The jobs run side by side: a whole run takes 31-44 minutes (the web builds 1.5 min, then editor-rooms, the
-longest job; runners differ in speed by about half), far inside a job's 6-hour limit. LFS: the first run pulled 1,058 MB; every run after it
-pulled 0 MB (an exact cache hit, ~1.1 GB restored from the Actions cache in about 10 s a job).
+A whole run takes as long as editor-rooms: about 31-44 minutes.
 
-`BLISS_E2E_SLOW=10` lengthens the few waits a suite sizes for a desktop GPU (today: editor-rooms' inspector
-wait and its room screenshots); it is 1 when unset, so local runs are unchanged.
-
-`tools/ci/frame_probe.js` times the game's frames and screenshots at two render scales (title, then the
-Vestibule): `node tools/ci/frame_probe.js [--query gpu=webgl2]`, for when a renderer or the runner changes.
+**LFS bandwidth:** 0 MB for a run whose runtime art is already cached. New art is pulled once by the pull request and
+once more by `main` after the merge. The first run on `main` after this lands pulls the ~1.1 GB once. A pull request
+that changes art also keeps its own copy of the cache (~1.1 GB of the repository's Actions cache, not LFS).
 
 **Kept local (a machine with a real GPU):**
-- WebGPU's own rendering: CI checks the WebGL2 renderer, so whatever only WebGPU draws is checked locally.
-- `e2e_hands`' framing checks and FP-12: on the runner the held books sit below the frame (the hands at the
-  bottom edge with nothing seen in them, at every window shape, the same numbers every run), and the held
-  cover never streams in. Until a run on a real GPU with `?gpu=webgl2` says whether the WebGL2 renderer does
-  this too, the suite runs in CI for its other checks and screenshots and does not fail the run.
-- `tools/diag/stair_probe.js`: its climb allows at most 6 cm of lift a frame, which assumes a desktop frame
-  rate; at the runner's few frames a second each frame covers ~17 cm of the flight. (Its drops pass in CI.)
-- GPU memory and peaks, frame timing, boot timing, soaks and walks: all measurements, never on a CPU renderer.
+- How the game looks and runs on WebGPU beyond the smoke test: `e2e_hands` in full (the framing at three window shapes,
+  the one-shots and the stack as drawn), `e2e_boot`'s covers, the editor's rooms as WebGPU draws them, and anything
+  that changes the renderer, the shaders, the lighting or the materials.
+- `tools/diag/stair_probe.js`: its climb allows at most 6 cm of lift a frame, which assumes a desktop frame rate; on
+  the runner a frame covers ~17 cm of the flight. (Its drops pass there.)
+- GPU memory and peaks, frame and boot timing, soaks and walks: measurements, never on a CPU renderer.

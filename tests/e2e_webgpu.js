@@ -65,6 +65,7 @@ const r = L.reporter();
     };
     // a screenshot, and its middle (x 20-80 %, y 30-70 %: under the HUD, over the hands): mean luminance and colours
     const view = async (name, what) => {
+      await scale(500);
       const png = await page.screenshot({ path: path.join(SHOTS, name + '.png'), timeout: 60000 * SLOW });
       const s = await page.evaluate(async b64 => {
         const img = await createImageBitmap(await (await fetch('data:image/png;base64,' + b64)).blob());
@@ -76,6 +77,7 @@ const r = L.reporter();
         return { mean: +(sum / (px.length / 4)).toFixed(1), colours: seen.size };
       }, png.toString('base64'));
       const say = `${what}: the view's middle has mean luminance ${s.mean}, ${s.colours} colours (${name}.png) ${at()}`;
+      await scale(250);
       if (s.mean >= 8 && s.colours >= 40) r.ok(say); else r.fail(say + ' -- black or near-uniform (want >= 8 and >= 40)');
     };
     // what is held, where it is DRAWN, projected by the camera: inside the frame, as e2e_hands' window shapes
@@ -95,6 +97,26 @@ const r = L.reporter();
       else r.fail(`${what} is not in the frame: ${where} (${s.text})`);
     };
 
+    // A SMALL PICTURE, so a CPU renderer's frame stays well under 4 s: the engine keeps a material's prefetch for 4 s
+    // from its last ask (render_stream.inc PREFETCH_MS) and the hands ask once a frame, so on slower frames the held
+    // cover is never streamed. A quarter of the window's size while working, half for each picture checked
+    await page.setViewportSize({ width: 960, height: 540 });
+    const scale = async v => {
+      await page.evaluate(v => { for (const [k, x] of [['dynamic_res', 0], ['render_scale', v]]) Module.ccall('bliss_graphics_set', null, ['string', 'number'], [k, x]); }, v);
+      await game.frames(page, 4);
+    };
+    const pace = async () => page.evaluate(async () => {
+      const q = BlissWebGPU.device.queue, next = () => new Promise(res => requestAnimationFrame(res));
+      await next(); await q.onSubmittedWorkDone();
+      const t = performance.now(); let n = 0;
+      const d0 = GFX.draws; while (GFX.draws - d0 < 5) { await next(); n++; }
+      await q.onSubmittedWorkDone();
+      return Math.round((performance.now() - t) / (GFX.draws - d0));
+    });
+    await scale(250);
+    const ms = await pace();
+    console.log(`  (${ms} ms a frame at a quarter scale ${at()})`);
+    if (ms > 3500) console.log('  (near the 4 s a material prefetch lives: the held cover may not stream on this machine)');
     await game.covers(page, 'vestibule', 60000 * SLOW, r);
     await page.quiet(3000, 120000 * SLOW);
     await look(ids['Room: Vestibule'], -1.0);

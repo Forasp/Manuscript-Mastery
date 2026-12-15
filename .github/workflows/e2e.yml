@@ -1,18 +1,19 @@
 # SPDX-License-Identifier: CC-BY-NC-4.0
 # The game's functional browser tests on GitHub-hosted runners (tests/README.md, docs/ci-e2e.md).
 #
-# A runner has no GPU: Microsoft Edge (preinstalled on ubuntu-latest) gets SwiftShader (a CPU renderer). The
-# game runs on the engine's WebGL2 renderer there (BLISS_E2E_QUERY=gpu=webgl2: ~20x faster than WebGPU on
-# SwiftShader); the WebGPU adapter is still probed and printed. The suites here check behaviour, not speed:
-# WebGPU rendering, GPU memory and peaks, and frame timing stay on a machine with a real GPU.
+# A runner has no GPU: Microsoft Edge (preinstalled on ubuntu-latest) gets SwiftShader, a CPU renderer. The game is
+# WebGPU-first and WebGPU works there, at 1-5 s a frame and only in a HEADED browser on a virtual display (headless Edge
+# on Linux never composites a WebGPU canvas). So one job, `webgpu`, checks in few frames what only WebGPU draws, and the
+# long suites run on the engine's WebGL2 renderer (?gpu=webgl2, ~20x faster): they check behaviour. GPU memory and
+# peaks, frame timing and a full look at WebGPU stay on a machine with a real GPU.
 #
 #   lfs    — pulls only the runtime LFS files (project/**, not the source models: about 1.05 GB), into a
 #            cache keyed on `git lfs ls-files`. A cached run pulls nothing; a pull over the ceiling stops.
 #            On main (a push, and every 6 days) it only keeps that cache warm, so pull requests read it.
 #   web    — the Emscripten build (Release, the game compiled in), handed to the suites as an artifact.
-#   suite  — one job per suite (parallel): boot, novel, coop, shelving, editor rooms, the static export
-#            booted from a plain host (with Range and without), and hands (informational for now).
-#            Screenshots are uploaded per suite. A failed suite is run once more; a pass then is FLAKY.
+#   suite  — one job per suite (parallel), the static export booted from a plain host (with Range and
+#            without) among them. Screenshots are uploaded per suite. A failed suite is run once more; a
+#            pass then is FLAKY.
 #
 # No secrets. Runs on pull requests and by hand (Actions > E2E > Run workflow).
 name: E2E
@@ -115,39 +116,53 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        # A TRIAL ROUND (temporary): the WebGPU smoke, hands without its WebGPU-only checks, the UI suites
+        # (kept local: tools/diag/stair_probe.js, whose climb allows 6 cm of lift a frame, a desktop frame rate;
+        #  docs/ci-e2e.md lists what stays local and why)
         include:
           - name: webgpu
             run: xvfb-run -a -s "-screen 0 1400x900x24" node tests/e2e_webgpu.js --shots "$SHOTS"
             minutes: 60
             webgpu: true
-          - name: webgpu-title
-            run: xvfb-run -a -s "-screen 0 1400x900x24" node tests/e2e_webgpu.js --title --shots "$SHOTS"
+          - name: boot
+            run: node tests/e2e_boot.js --shots "$SHOTS"
+            minutes: 45
+          - name: novel
+            run: node tests/e2e_novel.js --shots "$SHOTS"
             minutes: 60
-            webgpu: true
+          - name: coop
+            run: node tests/e2e_coop.js
+            minutes: 60
+          - name: shelving
+            run: node tests/e2e_shelving.js --shots "$SHOTS"
+            minutes: 45
           - name: hands
             run: node tests/e2e_hands.js --shots "$SHOTS"
             minutes: 60
           - name: hud-menus
-            run: node tests/e2e_hud_menus.js
-            minutes: 60
+            run: node tests/e2e_hud_menus.js --shots "$SHOTS"
+            minutes: 45
           - name: ui-pointer
-            run: node tests/e2e_ui_pointer.js
+            run: node tests/e2e_ui_pointer.js --shots "$SHOTS"
             minutes: 45
           - name: save-transfer
-            run: node tests/e2e_save_transfer.js
+            run: node tests/e2e_save_transfer.js --shots "$SHOTS"
+            minutes: 45
+          - name: editor-rooms
+            run: node tests/e2e_editor_rooms.js --shots "$SHOTS"
+            minutes: 120
+          - name: static-boot
+            run: bash tools/ci/static_boot.sh "$SHOTS"
             minutes: 45
     name: e2e (${{ matrix.name }})
     timeout-minutes: ${{ matrix.minutes }}
     env:
       BLISS_CHROMIUM: /usr/bin/microsoft-edge
-      # a software WebGPU adapter: Dawn on SwiftShader's Vulkan (the runner has no GPU); WebGL on SwiftShader too
+      # SwiftShader for WebGPU (Dawn on its Vulkan) and WebGL; no watchdog: a frame that takes seconds is not a hang
       BLISS_CHROMIUM_ARGS: >-
         --enable-unsafe-webgpu --enable-features=Vulkan --use-vulkan=swiftshader --use-webgpu-adapter=swiftshader
         --use-angle=swiftshader --enable-unsafe-swiftshader --disable-vulkan-surface --disable-gpu-watchdog
-      # the engine's WebGL2 renderer (?gpu=webgl2): on this software adapter a Vestibule frame takes ~0.23 s in
-      # WebGL2 and ~5 s in WebGPU, where a screenshot waits 20-45 s. WebGPU's own rendering is checked locally.
       BLISS_E2E_HEADED: ${{ matrix.webgpu && '1' || '' }}
+      # (never '' for WebGPU here: an empty string is false in an expression, and the || would win)
       BLISS_E2E_QUERY: ${{ matrix.webgpu && 'gfxbench=0' || 'gpu=webgl2' }}
       # the waits a suite sizes for a desktop GPU, times 10 (tests/lib/e2e_game.js SLOW)
       BLISS_E2E_SLOW: '10'
@@ -191,14 +206,15 @@ jobs:
           mkdir -p build && tar -C build -xzf web-build.tgz && rm web-build.tgz
           find build/web build/web-public -type f -exec touch {} +
           ls build/web/bliss | head -40
-      - name: The browser and its WebGPU adapter
+      - name: WebGPU reaches the page (the colour drawn, read back three ways)
+        if: matrix.webgpu
         env:
           NODE_PATH: ${{ github.workspace }}/bliss/node_modules
         run: |
           "$BLISS_CHROMIUM" --version
-          # the flags in use first (they decide the exit code); then two smaller sets, for the log only
           which xvfb-run || (sudo apt-get update -qq && sudo apt-get install -y -qq xvfb > /dev/null)
-          xvfb-run -a -s "-screen 0 1400x900x24" node tools/ci/webgpu_probe.js --headed "$BLISS_CHROMIUM_ARGS"
+          xvfb-run -a -s "-screen 0 1400x900x24" node tools/ci/webgpu_probe.js --headed "$BLISS_CHROMIUM_ARGS" \
+            || echo "::warning::the WebGPU probe failed (the suite itself decides)"
       - name: ${{ matrix.name }}
         env:
           NODE_PATH: ${{ github.workspace }}/bliss/node_modules
@@ -216,10 +232,6 @@ jobs:
             if [ $rc2 -eq 0 ]; then verdict=FLAKY; else verdict=FAIL; fi
           fi
           secs=$(( $(date +%s) - t0 ))
-          if [ "$verdict" = FAIL ] && [ "${{ matrix.informational == true }}" = true ]; then
-            verdict="FAIL (informational: does not fail the run)"
-            echo "::warning::${{ matrix.name }} failed; it is informational for now (docs/ci-e2e.md)"
-          fi
           echo "| ${{ matrix.name }} | $verdict | ${secs} s |" >> "$GITHUB_STEP_SUMMARY"
           echo "${{ matrix.name }}: $verdict in ${secs} s"
           [ "$verdict" != FAIL ]
