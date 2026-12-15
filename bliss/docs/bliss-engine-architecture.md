@@ -130,8 +130,9 @@ The rules every sim system must obey — worth printing and taping to the monito
    - **Anything else** `world_render_pos` / `world_render_quat` is asked about is now blended too: an entity that
      draws nothing, like a first-person body whose mesh is hidden, is tracked from the first time it is asked
      for (up to 64, dropped after 4 s unasked).
-   - **Shared rules:** a pose changed since the tick draws raw; a teleport or a leap of more than 3 m in one
-     tick starts its blend where it landed.
+   - **Shared rules:** a pose changed since the tick draws raw; a teleport, or a move faster than anything
+     travels (90 m/s for a tracked entity, 400 m/s for sprites, lights, emitters and decals, at any tick rate),
+     starts its blend where it landed.
 
    The game's first-person camera stands on that body, so this took the view from 59% frozen frames at 60 Hz
    (78% at 165) to none (game `tests/probe_smooth.js`; `bliss_render_drawn_pose(e)` reads where an object was
