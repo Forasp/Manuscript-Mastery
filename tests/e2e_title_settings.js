@@ -202,6 +202,33 @@ const NAMES = ['Title', 'Title Row 1', 'Title Row 4', 'Title Card', 'Sound Panel
       if (await until(async () => !(await game.shown(page, pids['HUD Pause Card'])), 30)) {
         if (await handsDrawn()) r.ok('the menu closed, the hands are back'); else r.fail('the menu closed, and the hands are not drawn');
         await shot('06_in_play_again');
+        // ---- 6: SAVED, QUIT AND CONTINUED, all by the mouse: a loaded game's HUD is a new one, and its menus took no click
+        //         (a click on the card's Settings went through to the game, and only resumed it) ----
+        await page.keyboard.press('Escape'); await game.frames(page, 20);
+        const quit = (await game.ids(page, ['HUD Pause Button 3']))['HUD Pause Button 3'];
+        await click(quit);
+        if (!(await until(() => shown('Title'), 300))) r.fail('Save and quit, clicked, did not come back to the title');
+        else {
+          await page.waitForTimeout(1500);                     // (the save on storage)
+          await click(ids['Title Row 0']);
+          if (await until(async () => !(await shown('Title')), 600)) r.ok('a click on Continue plays the save');
+          else r.fail('a click on Continue did nothing');
+          await page.waitForTimeout(3000); await game.frames(page, 60);
+          const again = await game.ids(page, ['HUD Pause Card', 'HUD Pause Button 1', 'Sound Panel']);
+          await page.keyboard.press('Escape'); await game.frames(page, 20);
+          if (!(await game.shown(page, again['HUD Pause Card']))) r.fail('after Continue, Escape did not open the pause card');
+          await click(again['HUD Pause Button 1']);
+          if (await until(() => game.shown(page, again['Sound Panel']), 30)) r.ok('after Continue, the pause card still takes a click: Settings opens');
+          else r.fail('after Continue, a click on the pause card\'s Settings did not open it');
+          await shot('07_continued_settings');
+          const back2 = await byText('Back');
+          if (back2 < 0) r.fail('after Continue, Settings has no Back button');
+          else {
+            await click(back2);
+            if (await until(async () => !(await game.shown(page, again['Sound Panel'])), 30)) r.ok('...and its Back button closes it');
+            else r.fail('after Continue, Settings\' Back button did nothing');
+          }
+        }
       } else r.fail('Escape did not close the pause card');
     }
   } catch (e) {

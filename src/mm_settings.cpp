@@ -160,9 +160,10 @@ bool barred(int k) { return ROWS[k].kind == RK_BUS || ROWS[k].kind == RK_FOOTSTE
 const char* prefix(int k) { return barred(k) ? "Sound" : "Setting"; }
 
 void look_up_nodes() {
-    const int stamp = int(game::W_comps().instance_count(u32(T.hud)));
+    const int stamp = hud_stamp();
     if (g_panel != -2 && stamp == g_stamp) return;
     g_stamp = stamp;
+    g_runtime_for = -1;                               // (the last scene's rows went with it, though this panel has its number)
     g_panel = find_object("Sound Panel");
     for (int k = 0; k < AUTHORED_ROWS; ++k) {
         char nm[64];
@@ -398,7 +399,10 @@ bool learned_popup_open() { return g_learned >= 0; }
 // up -- the card waits for it to close
 bool learned_popup_frame(const bliss::InputSystem& in, int body, bool blocked) {
     if (A_SKIP == 0xFFFF) { A_SKIP = game::game_action_id("SkipText"); A_PAUSE = game::game_action_id("Pause"); A_JUMP = game::game_action_id("Jump"); }
-    if (body != g_learned_for) {                      // a new body (a load, a new run, a join): its own card state
+    static int stamp = -1;
+    if (body != g_learned_for || stamp != hud_stamp()) {   // a new body, or a new world under its number (a load, a new run, a join): its own card state
+        if (stamp != hud_stamp()) g_lp_card = -1;          // (the card went with the last scene)
+        stamp = hud_stamp();
         g_learned_for = body;
         g_learned = -1;
         for (bool& s : g_learned_sent) s = false;

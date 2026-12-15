@@ -20,6 +20,7 @@
 #include "../bliss/game/game_registry.h"
 #include "../bliss/game/world_api.h"
 
+#include <chrono>
 #include <cmath>
 #include <cstdio>
 #include <cstdlib>
@@ -48,6 +49,10 @@ void bliss_input_mouse_delta(float dx, float dy);
 void bliss_pointer_lock_feed(int locked);
 void bliss_input_button(int button, int down, float x, float y);
 void bliss_input_move(float x, float y);
+void bliss_set_viewport(float w, float h, float dpr);
+float bliss_ui_get(int e, int f);
+int bliss_ui_pointer_move(float x, float y);
+int bliss_ui_pointer_button(int down, float x, float y);
 }
 
 using namespace mm;
@@ -1182,6 +1187,37 @@ int main() {
                 bliss_input_button(2, 0, 513.f, 301.f);
                 ticks(2);
                 CHECK_EQ(message_serial(), m1);
+            }
+            // THE MENUS TAKE THE MOUSE AFTER A LOAD (this world is a scene loaded again): its HUD is the authored one, whose
+            // nodes answer no pointer until the game says so -- once a HUD, and a reloaded one was taken for the last
+            for (const char* n : { "HUD Pause Button 0", "HUD Pause Button 1", "HUD Pause Card", "HUD Medallion Bag" }) CHECK(bliss_ui_get(E(n), 1) > 0.5f);
+            // A FAST TAP IS A CLICK (issue #46): the press and its release both between two frames. The pause card opened as a
+            // player's Esc under the lock does, then Resume: by a press held over a frame, and by a tap. (A second click
+            // within 150 ms of the last is the same press seen twice, and is spent: so a wait between them)
+            {
+                bliss_set_viewport(1280.f, 720.f, 1.f);
+                const int resume = E("HUD Pause Button 0");
+                for (int tap = 0; tap < 2; ++tap) {
+                    game::world_pointer_lock(true);
+                    bliss_pointer_lock_feed(1);
+                    ticks(1);
+                    bliss_pointer_lock_feed(0);
+                    ticks(2);
+                    CHECK(pause_card_open());
+                    float b[4] = {};
+                    CHECK(game::world_ui_rect(resume, b));
+                    const float x = b[0] + b[2] / 2, y = b[1] + b[3] / 2;
+                    const auto t0 = std::chrono::steady_clock::now();
+                    while (std::chrono::steady_clock::now() - t0 < std::chrono::milliseconds(200)) {}
+                    CHECK(bliss_ui_pointer_button(1, x, y) != 0);
+                    if (!tap) bliss_frame(16.0);
+                    bliss_ui_pointer_button(0, x, y);
+                    bliss_frame(16.0);
+                    CHECK(!pause_card_open());
+                    bliss_ui_pointer_move(5.f, 5.f);
+                    ticks(2);
+                }
+                game::world_pointer_lock(false);
             }
             bliss_actions_reset();
             ticks(1);

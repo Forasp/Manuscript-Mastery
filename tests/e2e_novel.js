@@ -473,6 +473,7 @@ const hash = s => {                                          // fact_hash (src/l
         const upBefore3 = await cardUp();
         const res3 = await rectOf(ids2['HUD Pause Button 0']);
         await page.mouse.move(res3.x + res3.w / 2, res3.y + res3.h / 2); await game.frames(page, 4);
+        await page.waitForTimeout(250);                          // (the game takes two clicks within 150 ms as one: a quick machine got here sooner)
         await page.evaluate(([x, y]) => {
             const c = document.querySelector('canvas');
             const at = { clientX: x, clientY: y, button: 0, buttons: 1, pointerId: 1, pointerType: 'mouse', bubbles: true, cancelable: true };
