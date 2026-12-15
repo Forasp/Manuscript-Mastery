@@ -35,7 +35,7 @@ logs a skip for those and leaves them to the local run.
 
 ## How it runs
 
-- **Builds.** One job builds the web game twice: the developer build the suites drive (`build/web`) and the public
+- **Builds.** One job, with the runtime art in place as the deploy has it, builds the web game twice: the developer build the suites drive (`build/web`) and the public
   build (`-DMM_PUBLIC_BUILD=ON`, `build/web-public`) the static export boots. Each suite job unpacks them.
 - **When.** A nightly run stops at once when `main` is still at a commit a full run passed on; a night after a red run
   tries again. One run at a time in the whole repository: a newer one cancels the older.

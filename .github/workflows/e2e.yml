@@ -132,7 +132,7 @@ jobs:
           list | grep -v " $KEY$" | while read -r id key; do gh api -X DELETE "repos/$GITHUB_REPOSITORY/actions/caches/$id" && echo "deleted $key"; done || true
 
   web:
-    needs: gate
+    needs: [gate, lfs]
     if: needs.gate.outputs.run == 'true'
     name: web builds (e2e)
     runs-on: ubuntu-latest
@@ -140,18 +140,33 @@ jobs:
     container:
       image: emscripten/emsdk:7.0.1
     steps:
+      - name: Tools (zstd, to read the cache the lfs job wrote)
+        run: apt-get update -qq && apt-get install -y -qq --no-install-recommends git-lfs ninja-build python3-yaml zstd
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           lfs: false
+      - name: Restore the LFS cache (the lfs job filled it)
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .git/lfs/objects
+          key: ${{ needs.lfs.outputs.key }}
+          fail-on-cache-miss: true
+      - name: The runtime LFS files, from the cache (the build copies the sprites; git names the commit on the title)
+        run: |
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          git lfs pull -I "$LFS_INCLUDE" -X "$LFS_EXCLUDE"
       - name: Build (WebAssembly, Release; the developer build the suites drive)
         run: |
-          apt-get update -qq && apt-get install -y -qq --no-install-recommends ninja-build python3-yaml
           emcmake cmake -S . -B build/web -G Ninja -DCMAKE_BUILD_TYPE=Release
           cmake --build build/web -j
       - name: Build the public build too (as deploy-web.yml; the static export boots it)
         run: |
           emcmake cmake -S . -B build/web-public -G Ninja -DCMAKE_BUILD_TYPE=Release -DMM_PUBLIC_BUILD=ON
           cmake --build build/web-public -j
+      - name: No LFS pointer stands in for a file in a build (the shell draws nothing for an image it cannot read)
+        run: |
+          find build/web build/web-public -type f -size -1024c -print0 | xargs -0 -r grep -lF 'version https://git-lfs.github.com/spec' > pointers.txt || true
+          if [ -s pointers.txt ]; then echo "::error::$(wc -l < pointers.txt) LFS pointer file(s) in the build"; head pointers.txt; exit 1; fi
       - name: Pack the builds for the suites (no objects)
         run: |
           tar -C build -czf web-build.tgz --exclude=CMakeFiles --exclude='*.o' --exclude='*.a' --exclude='.ninja_*' web web-public
