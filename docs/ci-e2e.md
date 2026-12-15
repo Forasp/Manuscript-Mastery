@@ -33,13 +33,13 @@ pull request and by hand (Actions > E2E > Run workflow). It needs no secrets.
 | `tests/e2e_novel.js` | yes | ~5 min (5 min) |
 | `tests/e2e_coop.js` | yes | ~3.5 min (4 min) |
 | `tests/e2e_shelving.js` | yes | ~2.5 min (3.5 min) |
-| `tests/e2e_editor_rooms.js`: all 32 rooms, the save and reload, the graybox | yes | ~28 min (29 min): open 3.3 min, edit 11 min, see 12.7 min (~24 s a room) |
+| `tests/e2e_editor_rooms.js`: all 32 rooms, the save and reload, the graybox | yes | 28-41 min: open 3-5 min, edit 11-16 min, see 13-19 min (24-35 s a room) |
 | the static export of the public build, booted from a plain host with Range and without (`tools/ci/static_boot.sh`) | yes | ~1.5 min (3 min) |
 | `tests/e2e_hands.js` | informational: runs, warns, does not fail the run | ~6 min a try (it is tried twice) |
 | `tools/diag/stair_probe.js` | **local** | — |
 
-The jobs run side by side: a whole run takes about 31 minutes (the web builds 1.5 min, then editor-rooms is
-the longest job), far inside a job's 6-hour limit. LFS: the first run pulled 1,058 MB; every run after it
+The jobs run side by side: a whole run takes 31-44 minutes (the web builds 1.5 min, then editor-rooms, the
+longest job; runners differ in speed by about half), far inside a job's 6-hour limit. LFS: the first run pulled 1,058 MB; every run after it
 pulled 0 MB (an exact cache hit, ~1.1 GB restored from the Actions cache in about 10 s a job).
 
 `BLISS_E2E_SLOW=10` lengthens the few waits a suite sizes for a desktop GPU (today: editor-rooms' inspector
