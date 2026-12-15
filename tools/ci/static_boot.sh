@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # The static export booted from a plain host, as the release gate's "export" step (tools/release-gate.ps1):
-# the PUBLIC build (build/web-public, -DMM_PUBLIC_BUILD=ON) exported as deploy-web.yml does (packs under
+# the PUBLIC build (build/web-public, -DMM_PUBLIC_BUILD=ON) exported as deploy-web.yml does (the packs sized by project.json, under
 # 25 MiB), checked, then booted by
 # bliss/tests/static_boot.js with HTTP Range and without. CI: .github/workflows/e2e.yml.
 #   bash tools/ci/static_boot.sh <shots dir>     (needs build/web-public, the runtime LFS files, BLISS_CHROMIUM, NODE_PATH)
@@ -10,7 +10,7 @@ mkdir -p "$shots"
 out=build/web-export
 rm -rf "$out"
 BLISS_PROJECTS_DIR="$PWD/project" node bliss/tools/export_static.js --project ManuscriptMastery --engine-dir build/web-public/bliss \
-  --out "$out/bundle" --pack-mb 20 --report "$out/report.json"
+  --out "$out/bundle" --report "$out/report.json"
 rm -f "$out/bundle/.bliss-export"
 cp deploy/web/_headers "$out/bundle/_headers"
 python3 -I tools/check_web_bundle.py "$out/bundle" --config deploy/web/cloudflare.config.ts
