@@ -2909,6 +2909,22 @@ static void test_ui_interaction() {
     f.ui.pointer_button(false, 500, 500);
     CHECK(f.ui.poll_event(ev, sizeof(ev)) == 0);
     CHECK(f.ui.find_by_event("menu.new") == btn);
+    // A FAST TAP between two frames (down and up before the frame): pressed() has forgotten it,
+    // pressed_since() holds it for the next frame, then lets it go
+    f.ui.latch_frame();                                 // (the presses above: this frame's)
+    CHECK(f.ui.pressed_since() == btn);
+    f.ui.latch_frame();                                 // a frame with no press
+    CHECK(f.ui.pressed_since() == -1);
+    f.ui.pointer_button(true, 150, 120); f.ui.pointer_button(false, 150, 120);
+    CHECK(f.ui.pressed() == -1);
+    f.ui.latch_frame();
+    CHECK(f.ui.pressed_since() == btn);
+    CHECK(f.ui.pressed_since() == btn);                 // the whole frame
+    f.ui.latch_frame();
+    CHECK(f.ui.pressed_since() == -1);                  // one frame only
+    f.ui.pointer_button(true, 500, 500); f.ui.pointer_button(false, 500, 500);   // a press on nothing
+    f.ui.latch_frame();
+    CHECK(f.ui.pressed_since() == -1);
     // invisible chain blocks interaction
     f.ui.set(cv, UIF_VISIBLE, 0);
     CHECK(!f.ui.pointer_move(150, 120));
