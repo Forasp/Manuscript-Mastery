@@ -218,6 +218,17 @@ void set_lines(int panel, const char* text, int width_chars) {
 // ("[LMB] shelve it here", "[F] close the book"); with a pad in use (world_input_device) each bracketed key is said as
 // the pad's button for the same action (project.json, the director's Librarian layout: the open design questions, E2). One
 // pass over the text, so a button's name is never translated twice; a key with no entry is left as it is
+// MARK SHELF, SAID WHERE IT WORKS (the playtest: no one could find how to mark a shelf): while Mark Shelf is the chosen spell
+// and the hands are on a shelf -- a place on it, or a book shelved in it -- the hover line offers it, or its undoing on
+// the shelf already marked. [Q] is the Cast key (on a pad, on_pad says its button)
+const char* mark_offer(const FrameView& v, const PlayerState* p, int slot) {
+    const SpellBook& b = catalog().spellbook;
+    if (!p || slot < 0 || v.spell < 0 || v.spell >= b.spell_count || b.spells[v.spell].hash != fact_hash("mark")) return "";
+    const SlotState* s = state_of<SlotState>(T.slot, slot);
+    const SlotRule* r = s ? slot_rule(s->rule_idx) : nullptr;
+    if (!r || r->kind != RULE_SHELF) return "";
+    return p->mark_slot >= 0 && same_shelf_row(p->mark_slot, slot) ? "   [Q] unmark this shelf" : "   [Q] mark this shelf";
+}
 const char* on_pad(const char* s) {
     if (!s || game::world_input_device() != game::INPUT_PAD) return s;
     static const char* const MAP[][2] = {
@@ -609,8 +620,8 @@ void hud_frame(int, HudState* h, float dt_ms) {
             if (p->held >= 0)                              // the stack of four: a loose book while one is held
                 std::snprintf(line, sizeof(line), "%s      [LMB] stack it", item_title(*d));
             else
-                std::snprintf(line, sizeof(line), "%s%s%s%s      [LMB] take   [F] %s", item_title(*d), cn[0] ? "   " : "", cn, extra,
-                              L && L->examine[0] ? "examine" : "read");
+                std::snprintf(line, sizeof(line), "%s%s%s%s      [LMB] take   [F] %s%s", item_title(*d), cn[0] ? "   " : "", cn, extra,
+                              L && L->examine[0] ? "examine" : "read", mark_offer(v, p, it->mode == IM_SLOTTED ? it->slot : -1));
         }
     } else if (v.target >= 0 && v.what == Q_LAMPS) {
         const LampState* l = state_of<LampState>(T.lamp, v.target);
@@ -634,7 +645,8 @@ void hud_frame(int, HudState* h, float dt_ms) {
                 nm = place;
             }
             if (s->occupant < 0)
-                std::snprintf(line, sizeof(line), "%s      [LMB] shelve it here", (r && r->kind == RULE_SHELF) ? "Shelf" : nm);
+                std::snprintf(line, sizeof(line), "%s      [LMB] shelve it here%s", (r && r->kind == RULE_SHELF) ? "Shelf" : nm,
+                              mark_offer(v, p, v.target));
         }
     } else if (v.target >= 0 && v.what == Q_USE) {
         if (const PetState* s = state_of<PetState>(T.pet, v.target)) {       // Novel (GDD §4.15)
@@ -983,7 +995,7 @@ void hud_frame(int, HudState* h, float dt_ms) {
                 std::snprintf(obj, sizeof(obj), "%s  %d / %d", o.text, have < o.goal ? have : o.goal, int(o.goal));
             } else std::snprintf(obj, sizeof(obj), "%s", o.text);
         }
-        set_text(line_e, obj);
+        set_text(line_e, on_pad(obj));                       // (its keys said as the pad's buttons with a pad in use)
         set_text(note_e, !hide && note_ms > 0.f ? note : "");
         // THE LOOK (art-ui, 2026-12-13): a brass bookmark beside the objective, a brass check beside the note, each shown only
         // with its line's text. A new objective fades in over 0.4 s; the note fades in over 0.25 s and out over its last 0.8

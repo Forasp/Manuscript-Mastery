@@ -34,6 +34,8 @@
 namespace mm {
 
 bool sound_panel_frame(const bliss::InputSystem& in, float dt_ms);   // mm_settings.cpp: true while it has the keys
+bool learned_popup_open();                                            // mm_settings.cpp: the "learned" card is up
+bool learned_popup_frame(const bliss::InputSystem& in, int body, bool blocked);
 bool sound_panel_open();
 void sound_panel_set_open(bool on);
 bool sound_panel_open();
@@ -167,6 +169,7 @@ int g_up_sel = 0;
 // ANY MENU, PANEL, CARD OR TEXT FIELD UP ON THIS SCREEN: while one is, the mouse is the UI's (design ruling, 2026-12-10)
 static bool menu_open_now() {
     return g_title == 1 || g_title_card || g_title_credits || g_pause_open || g_controls_open || sound_panel_open() || coop_join_open() ||
+           learned_popup_open() ||
            g_bag_open || g_craft_open || g_upgrade_open || g_run_panel || g_journal || game::world_ui_focus() >= 0;
 }
 int g_craft_sel = 0;           // the crafting panel's row on a pad: 0 refine, 1 the verb, 2 the matter, 3 compose
@@ -1879,8 +1882,10 @@ bool mm_frame(double now_ms, float dt) {
             if (net_present_count() <= 1 || !on) game::world_cmd_game(OP_PAUSE, pe, on ? 1 : 0, 0, 0, 0);
             sfx_event(on ? "ui.pause" : "ui.resume");      // audio's pause mix state comes and goes with these
         };
-        if (g_lock_lost_now && !g_pause_open) set_pause(true);
-        if (pressed(in, A.pause) || (m_back && g_pause_open) || g_med_click == 0) {
+        if (g_lock_lost_now && !g_pause_open && !learned_popup_open()) set_pause(true);
+        if (learned_popup_open()) {
+            // (the "learned" card has the keys: its Esc closes it, not opens the pause card -- learned_popup_frame below)
+        } else if (pressed(in, A.pause) || (m_back && g_pause_open) || g_med_click == 0) {
             if (g_pause_open && sound_panel_open()) sound_panel_set_open(false);
             else if (g_controls_open) g_controls_open = false;
             else set_pause(!g_pause_open);
@@ -1932,7 +1937,12 @@ bool mm_frame(double now_ms, float dt) {
         if (imported) { set_pause(false); quick_load(); }             // an import finished: it is played at once
     }
     const bool settings_keys = sound_panel_frame(in, dt_ms);   // (Pause > Settings: it has the keys while it is open)
-    const bool typing = settings_keys || g_pause_open || g_title == 1 || game::world_ui_focus() >= 0;
+    // THE LEARNED CARD (mm_settings.cpp): an ability this keeper has just come to know, once, over the game; it waits for any
+    // menu, the title and the reader to close, and holds the keys while it is up
+    const bool learned_keys = learned_popup_frame(in, pe, settings_keys || g_title == 1 || g_title_card || g_pause_open ||
+                                                  g_controls_open || coop_join_open() || g_bag_open || g_craft_open || g_upgrade_open ||
+                                                  g_run_panel || g_journal || p->reading >= 0 || game::world_ui_focus() >= 0);
+    const bool typing = settings_keys || learned_keys || g_pause_open || g_title == 1 || game::world_ui_focus() >= 0;
     {   // the nav layer while a menu holds the screen (above); off in play, so the pad's buttons are the game's actions
         const bool want_nav = g_title == 1 || g_pause_open || settings_keys || g_bag_open || g_craft_open || g_upgrade_open || g_run_panel;
         if (want_nav != game::world_nav_active()) game::world_nav_set_active(want_nav);
