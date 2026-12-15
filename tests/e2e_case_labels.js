@@ -58,6 +58,8 @@ const r = L.reporter();
       if (m < 0 || !Module._bliss_comp_has(t, m)) return null;
       return [UTF8ToString(Module._bliss_table_str(Module._bliss_comp_get(t, m, 0))), Module._bliss_comp_get(t, m, f.variant2) / 1000, Module._bliss_comp_get(t, m, f.variant3) / 1000];
     }, e);
+    // how far a book's local x (a box's thin side) points up: 1 or -1 lying flat, 0 standing
+    const up = e => H.evaluate(e => { const q = [0, 1, 2, 3].map(k => Module._bliss_object_get_rot_milli(e, k) / 1000); return 2 * (q[0] * q[1] + q[3] * q[2]); }, e);
     const check = async (id, e, when) => {
       const w = await wears(e), row = ROWS[id];
       if (w && /^SM_Book_Case/.test(w[0]) && row && w[1] === row[0] && w[2] === row[1]) r.ok(`${id}, ${when}: on ${w[0]}, its own label (${row.join(', ')})`);
@@ -100,11 +102,17 @@ const r = L.reporter();
       const home = await H.evaluate(() => Module._mm_debug_home_slot ? Module._mm_debug_home_slot() : -1);
       // ---- on the floor, as it lands and turned over, from four sides each ----
       await game.cmd(H, OP.PLACE, pl, -1); await game.frames(H, 90);
+      if (tag !== 'register3' && Math.abs(await up(e)) < 0.5) {  // (it can land standing on an edge: laid flat)
+        await H.evaluate(e => {
+          const M = Module, p = [0, 1, 2].map(k => M._bliss_object_get_pos_milli(e, k));
+          M._bliss_object_set_pos_milli(e, p[0], 160, p[2]); M._bliss_object_set_rot_milli(e, 0, 0, 707, 707); M._bliss_rb_wake(e);
+        }, e);
+        await game.frames(H, 120);
+      }
       await check(id, e, 'on the floor');
       for (const way of ['landed', 'turned']) {
         if (way === 'turned') {                                 // (half a turn about its own height: the other cover up)
-          const up = () => H.evaluate(e => { const q = [0, 1, 2, 3].map(k => Module._bliss_object_get_rot_milli(e, k) / 1000); return 2 * (q[0] * q[1] + q[3] * q[2]); }, e);   // (its local x against the world's up)
-          const was = await up();
+          const was = await up(e);
           await H.evaluate(e => {
             const M = Module, q = [0, 1, 2, 3].map(k => M._bliss_object_get_rot_milli(e, k)), p = [0, 1, 2].map(k => M._bliss_object_get_pos_milli(e, k));
             M._bliss_object_set_pos_milli(e, p[0], p[1] + 60, p[2]);
@@ -112,7 +120,7 @@ const r = L.reporter();
             M._bliss_rb_wake(e);
           }, e);
           await game.frames(H, 120);
-          const now = await up();
+          const now = await up(e);
           if (tag !== 'register3') { if (was * now < -0.5) r.ok(`${id}: turned over on the floor`); else r.fail(`${id}: did not stay turned over (${was.toFixed(2)} -> ${now.toFixed(2)})`); }
         }
         const p = await game.where(H, e);

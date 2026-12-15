@@ -933,7 +933,8 @@ def case_round(coll):
     for l in f.loops:
         x, y, _ = l.vert.co
         l[uvl].uv = region_uv(R['edges'], 0.15 + 0.12 * x / lid_r, 0.5 - 0.45 * y / lid_r)
-    rl, hl, top = lid_r + LABEL_OUT, 0.046, H - 0.0  # the label round the lid's front: 4.6 cm high
+    rl, hl, top = lid_r + LABEL_OUT, 0.037, H - 0.0045  # the label round the lid's front: 3.7 cm high, 100 degrees of it: all of it
+    # shows from the front, and in the hands from a little above
     tw, nw = hl * 180 / 84, hl * 84 / 63
     start = -math.pi / 2 - (tw + nw) / rl / 2
     for region, w, at, n in ((1, tw, 0.0, 8), (2, nw, tw, 5)):
