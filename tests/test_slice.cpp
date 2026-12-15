@@ -1847,6 +1847,7 @@ static void idle_fall_check() {
     put_player(X(E("Room: Vestibule"), 0), X(E("Room: Vestibule"), 2));
     ticks(2);
 }
+#include "slice_stuck.inc"
 static const char* turning_snap_path() {
     const char* e = std::getenv("MM_SLICE_SAVE_TURNING");
     return e && *e ? e : MM_PROJECT_DIR "/../build/slice-snapshots/turning.snap";
@@ -2031,6 +2032,11 @@ int main() {
         idle_fall_check();
         std::printf("mm_slice: %d checks, %d failed\n", g_checks, g_fail);
         return g_fail;
+    }
+    if (const char* so = std::getenv("MM_SLICE_STUCK_REPRO"); so && *so == '1') {   // (the toppled chair's trap, and a save made in it)
+        g_pl = E("Librarian");
+        std::printf("mm_slice: %d walks ended stuck\n", stuck_repro());
+        return 0;
     }
     if (const char* os = std::getenv("MM_SLICE_OLD_SAVES_ONLY"); os && *os == '1') {   // (old saves alone: seconds, not a run)
         old_saves_load();
