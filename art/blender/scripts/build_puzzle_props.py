@@ -138,33 +138,42 @@ def build_display_case(coll, W=0.9, D=0.6):
         mm.add_box(bm, (-W / 2 + 0.05, sy * (D / 2 - 0.05) - 0.015, 0.12), (W / 2 - 0.05, sy * (D / 2 - 0.05) + 0.015, 0.16), OAK)
     mm.add_box(bm, (-W / 2, -D / 2, 0.72), (W / 2, D / 2, 0.86), OAK)                          # the tray
     mm.add_box(bm, (-W / 2 + 0.03, -D / 2 + 0.03, 0.86), (W / 2 - 0.03, D / 2 - 0.03, 0.865), WOOD)   # its baize floor
-    # the lid: a brass frame and lattice, closed, hinged at the back
-    lz0, lz1 = 0.865, 1.06
-    for (x0, y0, x1, y1) in ((-W / 2, -D / 2, W / 2, -D / 2 + 0.02), (-W / 2, D / 2 - 0.02, W / 2, D / 2),
-                             (-W / 2, -D / 2, -W / 2 + 0.02, D / 2), (W / 2 - 0.02, -D / 2, W / 2, D / 2)):
-        mm.add_box(bm, (x0, y0, lz0), (x1, y1, lz0 + 0.02), BRASS)
-        mm.add_box(bm, (x0, y0, lz1 - 0.02), (x1, y1, lz1), BRASS)
-    for x in (-W / 2, W / 2 - 0.02):
-        for y in (-D / 2, D / 2 - 0.02):
-            mm.add_box(bm, (x, y, lz0), (x + 0.02, y + 0.02, lz1), BRASS)
-    for k in range(1, 9):                                                                        # the lattice over the top
-        x = -W / 2 + W * k / 9
-        mm.add_box(bm, (x - 0.004, -D / 2, lz1 - 0.012), (x + 0.004, D / 2, lz1 - 0.004), BRASS)
-    for k in range(1, 6):
-        y = -D / 2 + D * k / 6
-        mm.add_box(bm, (-W / 2, y - 0.004, lz1 - 0.012), (W / 2, y + 0.004, lz1 - 0.004), BRASS)
-    for k in range(1, 9):                                                                        # and down the front
-        x = -W / 2 + W * k / 9
-        mm.add_box(bm, (x - 0.004, -D / 2 - 0.002, lz0 + 0.02), (x + 0.004, -D / 2 + 0.006, lz1 - 0.02), BRASS)
     # the lock plate on the tray's front, its keyhole dark
     mm.add_box(bm, (-0.06, -D / 2 - 0.012, 0.75), (0.06, -D / 2, 0.84), BRASS)
     mm.add_box(bm, (-0.006, -D / 2 - 0.014, 0.785), (0.006, -D / 2 - 0.011, 0.815), IRON)
     ob = finish('SM_DisplayCase', bm, coll)
-    for cn, lo, hi in container_colliders.display_case(W, D, 0.865, lz1 - 0.02, lz1):   # hollow (a prop rests inside; the lid its own box)
-        mm.collider_box(cn, lo, hi, coll)
+    mm.collider_box('COL_DisplayCase', (-W / 2, -D / 2, 0), (W / 2, D / 2, 0.865), coll)      # solid up to the baize; the lid has its own
     mm.socket('SOCKET_Book', (0, 0, 0.865), coll, holds='the one book, lying open or closed on the baize')
     mm.socket('SOCKET_Lock', (0, -D / 2 - 0.012, 0.8), coll, puzzle='dream-gallery.sleeping-lock')
-    mm.socket('SOCKET_LidHinge', (0, D / 2, lz0), coll, note='the lid opens -100 deg about X at this hinge (open state)')
+    mm.socket('SOCKET_LidHinge', (0, D / 2, 0.865), coll, holds='SM_DisplayCase_Lid', axis='x', swing_deg=100)
+    return ob
+
+
+def build_display_case_lid(coll, W=0.9, D=0.6):
+    """The display case's lid, its own piece so it can swing open: origin on the hinge (the case's SOCKET_LidHinge), the frame
+    standing forward of it (-Y). It opens -100 degrees about X."""
+    bm = bmesh.new()
+    lz0, lz1 = 0.0, 0.195
+    y0_, y1_ = -D, 0.0                                                                           # front, and the hinge
+    for (x0, y0, x1, y1) in ((-W / 2, y0_, W / 2, y0_ + 0.02), (-W / 2, y1_ - 0.02, W / 2, y1_),
+                             (-W / 2, y0_, -W / 2 + 0.02, y1_), (W / 2 - 0.02, y0_, W / 2, y1_)):
+        mm.add_box(bm, (x0, y0, lz0), (x1, y1, lz0 + 0.02), BRASS)
+        mm.add_box(bm, (x0, y0, lz1 - 0.02), (x1, y1, lz1), BRASS)
+    for x in (-W / 2, W / 2 - 0.02):
+        for y in (y0_, y1_ - 0.02):
+            mm.add_box(bm, (x, y, lz0), (x + 0.02, y + 0.02, lz1), BRASS)
+    for k in range(1, 9):                                                                        # the lattice over the top
+        x = -W / 2 + W * k / 9
+        mm.add_box(bm, (x - 0.004, y0_, lz1 - 0.012), (x + 0.004, y1_, lz1 - 0.004), BRASS)
+    for k in range(1, 6):
+        y = y0_ + D * k / 6
+        mm.add_box(bm, (-W / 2, y - 0.004, lz1 - 0.012), (W / 2, y + 0.004, lz1 - 0.004), BRASS)
+    for k in range(1, 9):                                                                        # and down the front
+        x = -W / 2 + W * k / 9
+        mm.add_box(bm, (x - 0.004, y0_ - 0.002, lz0 + 0.02), (x + 0.004, y0_ + 0.006, lz1 - 0.02), BRASS)
+    ob = finish('SM_DisplayCase_Lid', bm, coll)
+    for cn, lo, hi in container_colliders.display_case_lid(W, D):                                 # hollow: the book lies under it
+        mm.collider_box(cn, lo, hi, coll)
     return ob
 
 
@@ -338,6 +347,7 @@ def build_sea_chest(coll, W0=0.92, D0=0.48, W1=0.86, D1=0.44, H=0.42, LH=0.07):
 
 
 MODULES = [('SM_Coffer', build_coffer), ('SM_LockDial', build_lock_dial), ('SM_DisplayCase', build_display_case),
+           ('SM_DisplayCase_Lid', build_display_case_lid),
            ('SM_Satchel_Wen', build_satchel), ('SM_GrindingKit', build_grinding_kit), ('SM_ShelfRibbon', build_shelf_ribbon),
            ('SM_SeaChest', build_sea_chest)]
 

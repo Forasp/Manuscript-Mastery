@@ -219,6 +219,8 @@ def dream_gallery(S, R, bays, slots, books, special):
         gi, gpos, gyaw = R.find('SM_RegisterCase')
         R.used.add(gi)
         gr = R.piece('SM_DisplayCase', 'The Glass Case', gpos, gyaw)
+        # its lid, shut, its own object with its origin on the hinge: the sleeping lock's to swing open (+100 about its X)
+        R.piece('SM_DisplayCase_Lid', 'Glass Case Lid', S.at(gpos, gyaw, sock('SM_DisplayCase', 'SOCKET_LidHinge')), gyaw)
         inside = S.at(gpos, gyaw, sock('SM_DisplayCase', 'SOCKET_Book'))
     else:
         gr, gpos, gyaw = R.special('SM_RegisterCase', 'The Glass Case')

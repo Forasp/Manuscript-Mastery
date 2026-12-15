@@ -3,7 +3,7 @@ rebuild or rebake: the visual meshes, textures and sockets keep their bytes. The
 index order unchanged; the Bliss importer reads meshes[0] as the visual in the baked GLB); the other boxes are new
 nodes and meshes after it. Each box: 24 vertices with face normals and 36 uint16 indices, like the exporter's.
 
-    python art/tools/glb_container_colliders.py project/assets/models/SM_DisplayCase.glb [more.glb ...]
+    python art/tools/glb_container_colliders.py project/assets/models/SM_DisplayCase_Lid.glb [more.glb ...]
     python art/tools/glb_container_colliders.py --all          # every container in CONTAINERS, models/ and models/tiled/
 """
 import json
