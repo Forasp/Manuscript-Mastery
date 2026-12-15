@@ -1139,7 +1139,10 @@ int main() {
                 const float rx = -std::cos(y0), rz = std::sin(y0);   // right at the old yaw
                 CHECK(fx * rx + fz * rz < 0.f);
             }
-            bliss_pointer_lock_feed(0);                          // the pointer free: right-drag
+            // the pointer free: right-drag. GIVEN BACK by the game first: the learned card opened and closed above, and a menu
+            // that closes asks for the pointer -- one wanted and then lost is the player's Esc, which opens the pause card
+            game::world_pointer_lock(false);
+            bliss_pointer_lock_feed(0);
             ticks(1);
             bliss_input_button(2, 1, 500.f, 300.f);
             ticks(1);

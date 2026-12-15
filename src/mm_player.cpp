@@ -220,7 +220,7 @@ void spell_keys(const bliss::InputSystem& in, int pe, PlayerState* p, int target
         g_sel_object = cycle(g_sel_object, b.part_count, [&](int i) { return b.parts[i].kind == PART_OBJECT && spells_knows_part(sv, b.parts[i].hash); });
     if ((pressed(in, A.compose) || (g_craft_open && g_craft_sel == 3 && nav_now(game::NAV_ACCEPT_V))) && g_sel_verb >= 0 && g_sel_object >= 0)
         game::world_cmd_game(OP_COMPOSE, pe, int(b.parts[g_sel_verb].hash), int(b.parts[g_sel_object].hash), 0, 0);
-    // RIGHT CLICK CASTS (the director's request, 2026-12-14; Q and 1 stay): under the pointer lock a right press; with the
+    // RIGHT CLICK CASTS (Q and 1 stay): under the pointer lock a right press; with the
     // pointer free a right CLICK -- released within a few pixels of where it was pressed -- since a right DRAG there is
     // the look (LookDrag, mm_look.cpp)
     bool right_cast = false;
