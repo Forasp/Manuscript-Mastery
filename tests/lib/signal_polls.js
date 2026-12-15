@@ -15,7 +15,8 @@ function signalPolls(page, t, r) {
   };
   page.on('console', m => {
     const s = m.text();
-    if (/signal poll: no answer in \d+ ms/.test(s)) lines.push(Date.now());
+    const given = /signal poll: no answer in \d+ ms(?: \(the next waits (\d+) ms\))?/.exec(s);
+    if (given) lines.push({ at: Date.now(), next: +given[1] || 30000 });
     else if (/channel to the host open/.test(s)) joined = Date.now();
   });
   page.on('requestfinished', async q => {
@@ -28,13 +29,15 @@ function signalPolls(page, t, r) {
     const left = lines.slice();
     let own = 0;
     for (const at of aborts) {
-      const i = left.findIndex(l => Math.abs(l - at) < 2000);
+      const i = left.findIndex(l => Math.abs(l.at - at) < 2000);
       if (i >= 0) { left.splice(i, 1); own++; } else r.fail(`${t}a signal poll was aborted, and not by the game's own timeout (no line of it)`);
     }
     if (!own) return;
     console.log(`  (${t}${own} signal poll${own > 1 ? 's' : ''} given up by the game's own timeout, and asked again)`);
-    const last = aborts[aborts.length - 1];
-    if (answered < last && joined < last) r.fail(`${t}the signal polls never succeeded again after the last was given up`);
+    // (the next poll goes out about 0.3 s later and may itself wait `next`: a page closed before that has not failed to
+    //  recover. A room that closed, or that the server lost, is learnt from a poll that WAS answered)
+    const last = lines[lines.length - 1], open = Date.now() - last.at;
+    if (answered < last.at && joined < last.at && open > last.next + 1500) r.fail(`${t}the signal polls never succeeded again after the last was given up`);
   });
   return q => {
     if (!isPoll(q) || (q.failure() || {}).errorText !== 'net::ERR_ABORTED') return false;
