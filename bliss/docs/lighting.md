@@ -89,7 +89,7 @@ A change takes effect on the next drawn frame and is saved at once.
 | `particles` | 0..2000 (milli) | particle density: every emitter's rate and every burst (a burst of one stays one; 0 is none) |
 | `frame_cap` | 0, 15..240 | frames a second; 0 is the display's own rate (the browser's vsync) |
 | `shading` | 0 / 1 | 1 full: metals reflect the room, sheen, clearcoat (▸ The ambient's reflection, sheen and clearcoat). 0 simple: the ambient as it was before them, no sheen lobe, no clearcoat. The advanced model only |
-| `ssao` | 0 / 1 | screen-space ambient occlusion (▸ Ambient occlusion): creases and a book's foot darken the ambient. The advanced model only |
+| `ssao` | 0 / 1 | screen-space ambient occlusion (▸ Ambient occlusion): creases and a prop's foot darken the ambient. The advanced model only |
 
 ### The presets
 
@@ -152,36 +152,36 @@ due. The simulation's fixed tick catches up on the next drawn frame, so a cap ne
 
 ### Measured — the densest rooms, per preset
 
-A real game's published house (41–47k objects), Edge, a mid-to-high-end
-laptop GPU. The player stands in each room. Each cell is 60 frames back to back, three runs with
-the best kept, the GPU drained. WebGPU timestamps read zero in this harness, so the split below
+A large published indoor scene from a real project (41–47k objects), Edge, a mid-to-high-end
+laptop GPU. The player stands in each of five of its densest regions, A to E. Each cell is 60 frames
+back to back, three runs with the best kept, the GPU drained. WebGPU timestamps read zero in this harness, so the split below
 is the sim against the whole draw (CPU and GPU together).
 
 **A whole frame (one sim tick and one draw), 1280 × 720, ms (mean of two passes):**
 
-| room | sim | Low | Medium | High | Ultra | Low, simple model |
+| region | sim | Low | Medium | High | Ultra | Low, simple model |
 |---|---|---|---|---|---|---|
-| catalogue-hall | 22 | 24.7 | 23.4 | 24.3 | 24.5 | 23.1 |
-| chronicle-stacks | 19 | 21.3 | 22.4 | 23.1 | 21.1 | 20.2 |
-| little-theatre | 23 | 24.8 | 25.3 | 25.3 | 25.5 | 25.5 |
-| reading-room | 14 | 16.1 | 16.8 | 16.6 | 16.5 | 15.7 |
-| tablet-vault | 22 | 24.2 | 24.5 | 23.4 | 22.5 | 24.2 |
+| A | 22 | 24.7 | 23.4 | 24.3 | 24.5 | 23.1 |
+| B | 19 | 21.3 | 22.4 | 23.1 | 21.1 | 20.2 |
+| C | 23 | 24.8 | 25.3 | 25.3 | 25.5 | 25.5 |
+| D | 14 | 16.1 | 16.8 | 16.6 | 16.5 | 15.7 |
+| E | 22 | 24.2 | 24.5 | 23.4 | 22.5 | 24.2 |
 
 **The draw alone, 1920 × 1080 at device pixel ratio 2 (3840 × 2160 at full scale), ms**,
 measured in play (how, below):
 
-| room | Low (1920×1080) | Medium (2880×1620) | High (3840×2160) | Ultra |
+| region | Low (1920×1080) | Medium (2880×1620) | High (3840×2160) | Ultra |
 |---|---|---|---|---|
-| catalogue-hall | 1.5 | 2.3 | 4.1 | 4.9 |
-| chronicle-stacks | 1.8 | 2.7 | 4.7 | 5.5 |
-| little-theatre | 1.1 | 2.2 | 4.0 | 4.6 |
-| reading-room | 1.4 | 2.8 | 5.1 | 5.9 |
-| tablet-vault | 1.0 | 1.9 | 3.5 | 4.0 |
+| A | 1.5 | 2.3 | 4.1 | 4.9 |
+| B | 1.8 | 2.7 | 4.7 | 5.5 |
+| C | 1.1 | 2.2 | 4.0 | 4.6 |
+| D | 1.4 | 2.8 | 5.1 | 5.9 |
+| E | 1.0 | 1.9 | 3.5 | 4.0 |
 | **mean** | **1.37** | **2.38** | **4.29** | **4.98** |
 
 At 1280 × 720 the draw alone is 0.8–2.0 ms at every preset.
 
-*How it is measured.* The title is skipped and the player stands in each room. Each preset is
+*How it is measured.* The title is skipped and the player stands in each region. Each preset is
 set once and left **7 s to settle**. The page's own loop is held off while timing (the frame
 cap's skip), and 40 frames are drawn back to back with the GPU drained, best of two. Without the
 hold-off, the page's loop would run whole game frames inside the timing wherever no frame cap holds
@@ -189,24 +189,24 @@ it back (High and Ultra, with vsync off).
 - Right after a switch the frames read fast for a few seconds: the new shadow maps are drawn under
   the budgeted redraws (▸ No one-time hitches), so the first frames skip shadow work.
 
-- **In this measurement the house is CPU-bound in game code.** The sim is 14–23 ms of a 16–26 ms frame,
+- **In this measurement the scene is CPU-bound in game code.** The sim is 14–23 ms of a 16–26 ms frame,
   and the draw is under 6 ms at every preset, even at 4K. The presets are for the GPU-bound
   machines a web release meets: integrated GPUs and high-DPI laptop panels.
 - **There, the pixel count is the lever, and every preset costs in proportion.** At 4K, Medium
   draws 1.7 times Low for 2.25 times the pixels. High draws 1.8 times Medium for 1.78 times the
   pixels. Ultra is 1.16 times High.
-- **High's lighting, split out** (High at Medium's resolution, in two rooms): it costs 0.25–0.3 ms
+- **High's lighting, split out** (High at Medium's resolution, in two regions): it costs 0.25–0.3 ms
   over Medium's lighting, about 10%. Most of that is the 2048 px cascades (+0.15–0.25 ms). Eight
   shadow lights instead of four, 512 px cube faces, 16 shaft steps and full particles each change
-  less than the noise. The game's lamps are authored without `shadows`, so no cube map is drawn.
+  less than the noise. This scene's lamps are authored without `shadows`, so no cube map is drawn.
   High needed no rebalance.
 - A modest machine has not been measured: the auto-detect and the benchmark are there for it.
 
 ### What the new shading costs
-This covers the material polish, auto-exposure and the endings' grade, measured as above. Within
+This covers the material polish, auto-exposure and the grade, measured as above. Within
 each settled preset, 13 measurements alternate full shading, simple shading, auto-exposure off and
 the grade active, so any drift falls on every config alike. Each cell is the mean of the five
-rooms' medians, in ms.
+regions' medians, in ms.
 
 | at 3840 × 2160 (dpr 2) | Low (1920×1080) | Medium (2880×1620) | High | Ultra |
 |---|---|---|---|---|
@@ -218,14 +218,14 @@ rooms' medians, in ms.
 At 1280 × 720 every difference is under ±0.08 ms, with both signs, at every preset.
 
 - **Full shading** is the one cost that grows with the picture. It is about 2% of the draw at
-  Medium and up (about 0.01 ms per million pixels on this GPU). It shows in every room at High
+  Medium and up (about 0.01 ms per million pixels on this GPU). It shows in every region at High
   (5 of 5) and in 4 of 5 at Medium and Ultra. It is the reflection model, the sheen lobe and the clearcoat's second lobe
   (added for every light), all per pixel; they were not timed apart.
 - **Low draws simple shading** (`shading` 0). Here it is below the noise at Low's pixel count. On a
   GPU a tenth as fast, it would be about 0.2 ms of Low's picture. Low is the fallback, so it skips
   it. Medium and up keep full shading.
 - **Auto-exposure is free at any size.** It meters a fixed 64 × 64 grid in one workgroup, whatever
-  the resolution. So Low keeps it: it keeps spines and puzzle faces readable at night.
+  the resolution. So Low keeps it: it keeps small text and detail readable at night.
 - **The grade** costs next to nothing and only while a moment runs (the composite's second sample
   is taken only while the ghost is above 0), so it stays at every preset.
 
@@ -317,10 +317,10 @@ see below), `cast_shadows` (1000), `variant` (milli like every field: 1000 = var
 is the level data, as with tint.
 
 ### A room's mood — `RoomMood`
-A house has one day: the `Atmosphere`'s keys (or the scene's Environment) give the ambient, the
+A scene has one day: the `Atmosphere`'s keys (or the scene's Environment) give the ambient, the
 fog and the exposure. A room used to have no look of its own under that day except through its
-lamps. Its own Environment is ignored while an Atmosphere drives the day, so a hot stack and a cold
-one shared the hall's light, and a room whose lamps were out went to black.
+lamps. Its own Environment is ignored while an Atmosphere drives the day, so a warm room and a cold
+one shared the same light, and a room whose lamps were out went to black.
 
 A **`RoomMood`** on an object in a room **grades** whatever the day gives while the eye is in
 that room. "In a room" means under the room's Region in the tree, or inside its box. Its fields:
@@ -334,9 +334,9 @@ that room. "In a room" means under the room's Region in the tree, or inside its 
 | `exposure` | 1000 | 50..8000 | multiplies the exposure |
 | `fog_r/g/b`, `fog_density` | 120 110 100, -1 | | replaces the fog when `fog_density` ≥ 0; -1 keeps the day's |
 
-- **The floor is what keeps a room from going black.** The art bible asks for "deep umber
-  shadow that never goes black": a floor of about `40 30 20` (0.04, 0.03, 0.02) keeps an unlit
-  room's walnut and stone readable at night, whatever the hour and the lamps. The grade colours
+- **The floor is what keeps a room from going black.** A floor of about
+  `40 30 20` (0.04, 0.03, 0.02), a deep warm brown, keeps an unlit room's wood and stone
+  readable at night, whatever the hour and the lamps. The grade colours
   only the day's share; the floor adds its own colour, so a violet room stays violet at midnight.
 - **One mood in no room** (not under a Region, not inside any box) is the scene's: it applies
   wherever no room's mood does. With none, nothing changes.
@@ -394,7 +394,7 @@ A JSON file in the project's `assets/` beside the meshes and images it names:
 | `roughness`, `metallic` | `0.85`, `0` | 0..1, multiplied by the map's G / B |
 | `occlusion_strength` | `1` | 0..1: how much the map's R darkens ambient (0 for a map with no occlusion in R) |
 | `emissive`, `emissive_strength`, `emissive_map` | `[0,0,0]`, `1`, `""` | added after lighting, before fog; above white it blooms |
-| `emissive_sky` | `0` | 0..1: how much the glow follows **the sky's colour now** (an Atmosphere's hour, or the Environment's sky), multiplied in linear light. `1` for a paper-light window pane: pale at noon, warm at dusk, a faint cool note at midnight. The sky's linear value at a pale noon is about 0.8, at midnight about 0.01, so author `emissive_strength` for noon. `0` (every material until now) glows the same at every hour |
+| `emissive_sky` | `0` | 0..1: how much the glow follows **the sky's colour now** (an Atmosphere's hour, or the Environment's sky), multiplied in linear light. `1` for a translucent window pane lit by the sky: pale at noon, warm at dusk, a faint cool note at midnight. The sky's linear value at a pale noon is about 0.8, at midnight about 0.01, so author `emissive_strength` for noon. `0` (every material until now) glows the same at every hour |
 | `sheen` | unset | 0..1: cloth and leather's soft grazing glow, a lobe per light (Charlie) and the ambient rim. **Unset** keeps the old look: only the simple model's ambient rim, and none on a metal |
 | `sheen_tint` | `1` | 0..1: the sheen's colour, white (0) to the base colour (1) |
 | `clearcoat` | `0` | 0..1: a second, smooth gloss over the material (wax, varnish, a glazed tile). It lies on the **geometric** normal, smooth over the grain the normal map carves; it takes its own share of the light (Fresnel) from what is under it |
@@ -421,7 +421,7 @@ factors only over the mesh's own texture.
 
 ### The ambient's reflection, sheen and clearcoat
 There is no environment map, so the ambient stood in for one crudely: a fixed share of `f0` times
-the hemisphere colour. That made brass a dim diffuse, unlike the HUD's brass, which brightens at
+the hemisphere colour. That made brass a dim diffuse, where real brass brightens at
 its top and its grazing edges. Now a surface reflects:
 - the ambient's two colours **along its reflection** (an upturned face of brass catches the sky
   colour, a downturned one the floor's), blurred toward their mean as it roughens;
@@ -438,18 +438,18 @@ so the metal parts of an ORM map get it too.
 **Sheen** and **clearcoat** are the keys above. A material without them draws as before, except
 that metals no longer get the simple model's rim (their reflection replaces it).
 
-Per-material values for a game's families:
+Starting values for common materials:
 
-| family | keys |
+| material | keys |
 |---|---|
-| leather spines (`bind_<room>`) | `roughness 0.66`, `sheen 0.55`, `sheen_tint 0.6` |
-| cloth spines | `roughness 0.85`, `sheen 0.7`, `sheen_tint 0.8` |
-| gilt spine bands (`bind_bands`) | `roughness 0.4` and metal in the gilt variants' ORM (B = 1), `sheen 0.2` |
-| polished brass (cage, candlesticks, plates) | `metallic 1`, `roughness 0.32–0.42`, base about `[0.84, 0.66, 0.32]` (the gilt of the style bible) |
+| leather | `roughness 0.66`, `sheen 0.55`, `sheen_tint 0.6` |
+| cloth | `roughness 0.85`, `sheen 0.7`, `sheen_tint 0.8` |
+| gilt trim, as variants | `roughness 0.4` and metal in the gilt variants' ORM (B = 1), `sheen 0.2` |
+| polished brass (fittings, plates) | `metallic 1`, `roughness 0.32–0.42`, base about `[0.84, 0.66, 0.32]` |
 | aged brass | `metallic 1`, `roughness 0.55–0.65` |
-| paper, catalogue cards | `roughness 0.92`, `sheen 0.3`, `sheen_tint 0.2` |
+| paper, card | `roughness 0.92`, `sheen 0.3`, `sheen_tint 0.2` |
 | vellum | `roughness 0.75`, `sheen 0.4`, `sheen_tint 0.3` |
-| waxed wood (desks, lecterns, cases) | `clearcoat 0.35`, `clearcoat_roughness 0.22`, its own roughness from the ORM |
+| waxed wood (desks, cabinets) | `clearcoat 0.35`, `clearcoat_roughness 0.22`, its own roughness from the ORM |
 
 The editor's material inspector edits every key. The optional ones show "default" until set,
 and "×" unsets them.
@@ -530,9 +530,9 @@ written. Verified by `tests/e2e_atlas.js`:
 `bliss_smoke` ("lights OK") pins the clamp at 1023.
 
 ### Material regions — one mesh, three looks
-A shelved volume has three looks on one body: the spine (the work's tile), the bands (their
-state), and the numeral plate (its cell). A variant picks one tile per material, so the volume
-used to be three objects: three renderers, and three draws per thickness class. Now it can be one
+A labelled prop can have three looks on one body: its cover (one tile of many), a trim band (its
+state), and a number plate (its cell). A variant picks one tile per material, so such a prop
+used to be three objects: three renderers, and three draws per mesh size. Now it can be one
 mesh, one renderer, one instanced draw. The UV says which face belongs to which look:
 
 - a face whose **U lies in [0, 1)** is the **body**: the material itself, at `MeshRenderer.variant`;
@@ -541,8 +541,8 @@ mesh, one renderer, one instanced draw. The UV says which face belongs to which 
 - the body material names its regions:
 
 ```json
-{ "bmat": 1, "base_maps": ["bind_reading-room_00.jpg", "…"], "atlas": [4, 2], "atlas_pad": 4,
-  "regions": ["bind_bands", "bind_numerals"] }
+{ "bmat": 1, "base_maps": ["cover_00.jpg", "…"], "atlas": [4, 2], "atlas_pad": 4,
+  "regions": ["trim_bands", "number_plates"] }
 ```
 
 - each object picks each region's look: `MeshRenderer.variant2` (region 1) and `variant3`
@@ -575,7 +575,7 @@ regions draws the body on all three strips.
 
 ### Glass — seeing through
 Until now every material was opaque, so "clear" glass drew as a smooth white panel, and a display
-case or a lectern's lid hid what it held. A material with **`opacity` under 1** is glass:
+case or a cabinet's glass lid hid what it held. A material with **`opacity` under 1** is glass:
 
 - **Drawn last, blended.** After every opaque mesh and the decals. Each glass instance in view is
   sorted **far to near** (its bounding sphere's distance from the eye), so a pane seen through a
@@ -704,7 +704,7 @@ pixel for pixel. Its negative control, the ellipsoid baked with uncorrected norm
   material's custom properties) may carry `emissive_sky`, `cast_shadows`, `wrap`, `uv_scale`,
   `atlas` and `atlas_pad`, and `sheen`, `sheen_tint`,
   `clearcoat` and `clearcoat_roughness`. Each is checked by type and range, and then taken over what was
-  inferred. So a re-import keeps what the art set: a paper-light pane's `emissive_sky`, a pane
+  inferred. So a re-import keeps what the art set: a translucent pane's `emissive_sky`, a pane
   that should cast a shadow after all. Other extras are ignored, and an invalid value is reported
   and skipped. Verified by `tests/bmat_extras.js` (node, no browser).
 
@@ -760,8 +760,8 @@ GPU pass names in the Performance capture: `gpu.shadow_sun`, `gpu.shadow_cube`,
 `gpu.bright`, `gpu.blur_h`, `gpu.blur_v`, `gpu.composite`, `gpu.outline` (when something is outlined).
 
 ### Ambient occlusion
-A room's ambient and bounce fill used to reach every surface alike, so a book's foot sat on the
-shelf as if pasted there and the angle of a wall and floor read flat. **Screen-space ambient
+A room's ambient and bounce fill used to reach every surface alike, so a prop's foot sat on its
+support as if pasted there and the angle of a wall and floor read flat. **Screen-space ambient
 occlusion** darkens the ambient where geometry crowds it:
 
 - **The passes.** When it is on, the opaque view is drawn depth-only first (the same culled
@@ -773,8 +773,8 @@ occlusion** darkens the ambient where geometry crowds it:
 - **Ambient only.** It scales the hemisphere ambient, the bounce fill and the ambient's reflection
   (`envS`/`envC`). **Lamps, the sun and emissive are untouched**: a lamp's own light in a crease
   is the lamp's shadow's business, not the AO's.
-- **The floor is kept.** A room's mood sets an ambient floor (`RoomMood`, the umber the keeper
-  never sees below): occlusion never takes the ambient under it, so a dark corner still reads.
+- **The floor is kept.** A room's mood sets an ambient floor (`RoomMood`, the darkest the player
+  ever sees): occlusion never takes the ambient under it, so a dark corner still reads.
 - **Presets.** Graphics key `ssao` (0/1): off on **Low**, on at Medium, High and Ultra. It is the
   engine's choice, by tier (▸ Graphics quality), not a player setting.
 - **Project keys.** `lighting.ao_strength` (0.8; 0 turns it off for the game, up to 2) and
@@ -789,7 +789,7 @@ Verified by `tests/e2e_ssao.js` (Edge, the published player page):
 
 ### Specular anti-aliasing
 A glossy surface seen at a distance covers many bumps per pixel, and a highlight that lands on
-one of them makes a single pixel blaze, then the next frame another: gilt titles, brass rims and
+one of them makes a single pixel blaze, then the next frame another: gilt lettering, brass rims and
 a bumpy glaze **sparkle** as the camera moves. The shader now widens the roughness where the
 surface turns faster than a pixel can show:
 
@@ -797,7 +797,7 @@ surface turns faster than a pixel can show:
   distant pixel covers; the shorter that average, the wider they spread. It is steady from frame
   to frame (derivatives of the bumped normal flicker themselves, and made the shimmer worse).
 - **The surface's own curvature** (Kaplanyan, Hill, Patney & Lefohn 2016): screen derivatives of
-  the smooth normal, for a brass edge or a spine's curve.
+  the smooth normal, for a brass edge or a tightly rounded corner.
 - Their sum is added to the roughness's square (capped at 0.18): `α' = sqrt(α² + min(2σ², 0.18))`.
   A surface seen close and flat keeps its own roughness.
 - **Every preset**, no graphics key. `lighting.specular_aa` (true; false turns it off for the
@@ -811,7 +811,7 @@ near floor and the mean brightness stay close.
 ### Depth prepass
 The ambient occlusion needs the view's depth before the scene is shaded, so it draws the opaque view
 depth-only first and the scene pass then tests less-equal against it: **each pixel is shaded once**,
-however many surfaces overlap it. A wall of books, a stack seen end-on or a gallery's shelving is
+however many surfaces overlap it. A wall of small props, a row of racks seen end-on or a furnished gallery is
 overdrawn many times, and where shading is costly (lamps with shadows, a weak GPU) that one-shade rule
 saves far more than the extra geometry pass costs. So the prepass also runs **on its own**:
 
@@ -823,46 +823,45 @@ saves far more than the extra geometry pass costs. So the prepass also runs **on
 - Its time is in `gpu.ao` (with the AO passes when those run). `BlissLighting.stats.prepass` says
   whether it ran this frame.
 
-Measured by `tests/perf_ssao_books.js` (the bighall fixture, 3,000 books then 50,000; three views;
+Measured by `tests/perf_ssao_books.js` (the bighall fixture, 3,000 small props then 50,000; three views;
 24 shadowed lamps, shafts; small casters 0.3). Five interleaved rounds, each configuration compared with
 the same round's all-off, the GPU's own pass timestamps tagged to the configuration that drew them.
 The run was on the laptop's **integrated GPU** (AMD RDNA2, the one headless Edge is offered while the
 discrete one sleeps): the Low preset's class of machine. 1280×720:
 
-| books (in view) | all off | depth prepass alone | SSAO (its prepass + AO) | specular AA |
+| small props (in view) | all off | depth prepass alone | SSAO (its prepass + AO) | specular AA |
 |---|---|---|---|---|
 | 3,000 (2,200–2,800) | 47–54 ms | **−17 to −21 ms** (−40%; the prepass 0.7–1.1 ms) | −13 to −18 ms (the AO passes 4–4.5 ms more) | −0.4 to +0.5 ms |
 | 50,000 (37,000–44,600) | 161–194 ms | **−110 to −139 ms** (−70%; the prepass 5.5–6 ms) | −104 to −133 ms | +0.2 to +1.7 ms |
 
-The scene pass itself falls from 39–46 ms to 20–25 ms at 3,000 books, and from 153–187 ms to 37–42 ms
-at 50,000. Specular AA stays within the noise at any book count. (A first, untagged run read the
+The scene pass itself falls from 39–46 ms to 20–25 ms at 3,000 props, and from 153–187 ms to 37–42 ms
+at 50,000. Specular AA stays within the noise at any prop count. (A first, untagged run read the
 asynchronous timestamps against the wrong configuration and is not used.)
 
-In the game's house:
-
-The game's house the same integrated GPU, the method of ▸ What they cost below (the page's
+In a large indoor scene from a real project (the one of ▸ Measured — the densest rooms, per preset,
+same region letters), on the same integrated GPU, by the method of ▸ What they cost below (the page's
 loop held, wall time with the GPU drained, the configurations alternated three times, medians):
 
-| preset (3D picture) | room | all off | prepass alone | SSAO (prepass + AO) |
+| preset (3D picture) | region | all off | prepass alone | SSAO (prepass + AO) |
 |---|---|---|---|---|
-| Low (640×360) | chronicle stacks | 30.5 ms | −13.5 ms | −12.1 ms |
-| Low | reading room | 12.7 ms | −3.5 ms | −2.0 ms |
-| Low | tablet vault | 44.6 ms | −4.5 ms | −1.5 ms |
-| Medium (960×540) | chronicle stacks | 46.2 ms | −8.5 ms | −15.5 ms |
-| Medium | reading room | 84.0 ms | −12.9 ms | −24.7 ms |
-| Medium | tablet vault | 52.1 ms | −17.3 ms | −0.2 ms |
+| Low (640×360) | B | 30.5 ms | −13.5 ms | −12.1 ms |
+| Low | D | 12.7 ms | −3.5 ms | −2.0 ms |
+| Low | E | 44.6 ms | −4.5 ms | −1.5 ms |
+| Medium (960×540) | B | 46.2 ms | −8.5 ms | −15.5 ms |
+| Medium | D | 84.0 ms | −12.9 ms | −24.7 ms |
+| Medium | E | 52.1 ms | −17.3 ms | −0.2 ms |
 
-These rooms hold a few thousand instances in view, and the prepass alone is faster in every one of them
+These regions hold a few thousand instances in view, and the prepass alone is faster in every one of them
 (Low −7 ms on average, a quarter of the frame). On the discrete GPU the whole SSAO, prepass included,
 cost +0.13 to +0.23 ms (▸ What they cost). So the auto threshold is low, **1,000 instances in view**:
 Low, where SSAO is off, still gets the prepass in any furnished room. A project that measures otherwise
 sets `prepass_instances`, or `depth_prepass` false.
 
 
-### What they cost — measured in the house
+### What they cost — measured in a large indoor scene
 
-The game's house in headless Edge at 1280×720, the keeper in four of its densest
-rooms, each preset's own render scale. The draw alone (the page's loop held, the GPU drained), 60
+The same scene in headless Edge at 1280×720, the player in four of its densest
+regions, each preset's own render scale. The draw alone (the page's loop held, the GPU drained), 60
 frames back to back, two runs, best kept, the four configurations alternated three times within a
 preset and the median kept. The same machine as ▸ What the new shading costs (frames there are
 1.1–1.9 ms here, so a tenth of a millisecond is real but small).
@@ -878,12 +877,12 @@ preset and the median kept. The same machine as ▸ What the new shading costs (
   scale (Low's quarter of the pixels costs as much), so it is most likely the depth prepass, which
   is per instance (not timed apart). The AO and blur passes are half resolution. Low leaves it off.
 - **Specular AA is free**: within the run-to-run noise at every preset (a few more operations a pixel, no extra pass).
-- In the house, at `ao_strength` 0.8 and `ao_radius` 0.4 (the engine's defaults), the occlusion is
+- In this scene, at `ao_strength` 0.8 and `ao_radius` 0.4 (the engine's defaults), the occlusion is
   real but faint. Its blurred target averages 0.98 over a room, and the picture moves only one to
-  three grey levels: the lamps and the sun carry most of the house's light, and they are never
-  occluded. At **1.5 and 0.6 m** (recommended for Manuscript Mastery) the shelf backs, the
-  bookcases' feet and the gap under a fallen book read as grounded, and the cost is unchanged
-  (the same taps).
+  three grey levels: the lamps and the sun carry most of the scene's light, and they are never
+  occluded. At **1.5 and 0.6 m** the backs of the racks, the furniture's feet and the gap under a
+  fallen prop read as grounded, and the cost is unchanged (the same taps). Raise both for dense,
+  lamp-lit interiors.
 
 
 ### Bloom
@@ -985,7 +984,7 @@ then works on the awake room:
 
 The fixture `tests/fixtures/projects/bighall` (built by `make_bighall_assets.py` and
 `build_bighall.js`): a 19 × 10 m hall (190 m²), 7.5 m high, a U-shaped gallery at 3.5 m on
-columns, 18 shelving units holding **3,000 small props** (three prop meshes with `_LOD1`, 16
+columns, 18 racks holding **3,000 small props** (three prop meshes with `_LOD1`, 16
 variants of one material), **60 lights** (40 small flickering point lights and 8 lamps that
 all ask for a shadow, 24 shadow slots at 256², 12 unshadowed spots), and the evening sun
 through five windows with light shafts (24 steps). 3,158 mesh instances, 1920 × 1080, 4×
@@ -1001,7 +1000,7 @@ per-instance culling.
 |  | after | **3.24** | 3.09 / 0.08 | 2,722 / 3,158 | 37,608 | 4,252 | 60, 37 |
 | along the gallery | before | **4.54** | 4.33 / 0.16 | 3,158 / 3,158 | 151,560 | 9,354 | 57, 37 |
 |  | after | **4.11** | 3.97 / 0.09 | 2,005 / 3,158 | 30,972 | 5,141 | 57, 37 |
-| at the windows (shelving behind) | before | **1.87** | 1.75 / 0.08 | 3,158 / 3,158 | 151,560 | 9,354 | 48, 30 |
+| at the windows (racks behind) | before | **1.87** | 1.75 / 0.08 | 3,158 / 3,158 | 151,560 | 9,354 | 48, 30 |
 |  | after | **1.86** | 1.76 / 0.06 | 9 / 3,158 | 1,116 | 3,160 | 48, 30 |
 | the whole hall from the high corner | before | **3.84** | 3.68 / 0.12 | 3,158 / 3,158 | 151,560 | 9,354 | 60, 38 |
 |  | after | **3.14** | 3.04 / 0.06 | 2,783 / 3,158 | 38,496 | 3,309 | 60, 38 |
@@ -1045,81 +1044,82 @@ mode, unchanged code, read 126 ms instead of 3.6 ms), so no timing from that run
 anything. Re-run `tests/e2e_bigroom.js --alternate` on an unlocked machine. (`tests/perf_beam.js`
 later read `gpu.shafts` at 0.25 ms in the same hall with 24 steps: `docs/atmosphere.md` ▸ Beams.)
 
-### Books at scale
-Manuscript Mastery's house holds about 18,000–35,000 volumes, about 1,000 a room, and test scenes
-reach 50,000. A book is a MeshRenderer: one of a few meshes, one material per room, its look a
-variant (and its bands and numeral plate material regions, above). What keeps that cheap:
+### Small props at scale
+A large indoor scene can hold about 18,000–35,000 small props, about 1,000 a region, and test scenes
+reach 50,000. Each prop is a MeshRenderer: one of a few meshes, one material per region, its look a
+variant (and its trim and number plate material regions, above). What keeps that cheap:
 
 - **Instancing.** Every object of one mesh + material is one instanced draw, its variant and
-  colour per instance. 50,000 books on three meshes draw in about 55 calls, the same as 3,000.
-- **Culling.** A dormant room (regions, docs/regions.md) is not emitted at all: the game's house
-  with 45,000 extra books spread over its rooms emits only the awake room's 2–3,000, and the
-  instance build, which still steps over every MeshRenderer, stays at 0.1–0.25 ms. In the awake room,
+  colour per instance. 50,000 props on three meshes draw in about 55 calls, the same as 3,000.
+- **Culling.** A dormant room (regions, docs/regions.md) is not emitted at all: the large
+  indoor scene with 45,000 extra props spread over its regions emits only the awake region's 2–3,000, and
+  the instance build, which still steps over every MeshRenderer, stays at 0.1–0.25 ms. In the awake room,
   each instance is culled per pass, as above.
 - **Copies by runs.** The survivors of each pass are copied into the compacted buffer a run of
-  consecutive instances at a time (a shelf of books in one bucket is one copy), not 16 floats at a
-  time. At 50,000 books in view the renderer's JS went from 12.7 ms to 5.5 ms.
+  consecutive instances at a time (a row of props in one bucket is one copy), not 16 floats at a
+  time. At 50,000 props in view the renderer's JS went from 12.7 ms to 5.5 ms.
 - **Small casters** (`lighting.small_caster`, metres, 0 off; `small_caster_reach`, 1.5). A caster
   whose bounding radius is under `small_caster` casts **no sun shadow**, and into a lamp's cube
-  **only within `small_caster_reach` of the lamp**. A book's shadow inside a bookcase is the
-  case's own; the sun sees the case. A candle on the shelf still throws the books beside it. The
-  C++ light list counts the same casters for a cube's "is it still good?" test, so a book moved
-  across the room redraws no lamp's cube it does not reach. **0.3 suits a house of books**: it
-  takes the volumes (radius 0.15–0.26 m) and leaves furniture.
+  **only within `small_caster_reach` of the lamp**. A small prop's shadow inside a rack is the
+  rack's own; the sun sees the rack. A candle on a board still throws the props beside it. The
+  C++ light list counts the same casters for a cube's "is it still good?" test, so a prop moved
+  across the room redraws no lamp's cube it does not reach. **0.3 suits an interior dense with small props**:
+  it takes the props (radius 0.15–0.26 m there) and leaves furniture.
 - **The light list's casters, compacted, and small casters on a grid.** The cube-dirty test walks a
   list of the casters, not every instance, once per shadowed light. With `small_caster` on, the small
   ones go into a coarse spatial grid (1 m cells, by their origin) and each shadowed lamp looks only at
   the cells within its reach of them; a caster's hash and sphere are made the first time a lamp
-  counts it. Measured in a Release build at 50,000 books: the light list 2.5–2.7 ms -> 1.7–2.0 ms with
+  counts it. Measured in a Release build at 50,000 props: the light list 2.5–2.7 ms -> 1.7–2.0 ms with
   `small_caster` 0.3. Without small casters the grid is not built and every caster is walked as
   before; that path costs 0.3–0.6 ms more than it did at 50,000 casters (3.8–4.1 ms) and about 0.1 ms
   at 3,000: the price of sorting the casters each frame.
 - **Draw buckets** are found through a small hash table, not a search over up to 256 buckets per
   instance.
 
-**Measured: 50,000 books in ONE awake hall** (`tests/e2e_books.js`: the bighall fixture and 47,000
-books in tall double-sided stacks, 1920 × 1080, 24 shadowed lights, Edge, a mid-to-high-end laptop
+**Measured: 50,000 small props in ONE awake hall** (`tests/e2e_books.js`: the bighall fixture and 47,000
+more in tall double-sided stacks, 1920 × 1080, 24 shadowed lights, Edge, a mid-to-high-end laptop
 GPU; ms):
 
 | | instances | draw calls | instance build | light list | renderer JS | GPU | frame |
 |---|---|---|---|---|---|---|---|
-| 3,000 books | 3,158 | 46 | 0.12 | 0.27 | 1.5 | 1.9 | 2.1–2.6 |
-| 50,000 books, before the culling and batching work | 50,158 | 55 | 1.8–2.4 | 4.1–4.6 | 11.6–13.2 | 6.6–8.1 | 19–23 |
-| 50,000 books | 50,158 | 55 | 1.6–1.8 | 3.7–4.2 | 6.4–7.1 | 7.0–8.3 | 12.7–14.8 |
-| 50,000 books, `small_caster` 0.3 | 50,158 | 36–55 | 1.6–1.8 | 3.0–3.2 | 4.4–5.2 | 6.4–8.1 | 10.8–12.3 |
+| 3,000 props | 3,158 | 46 | 0.12 | 0.27 | 1.5 | 1.9 | 2.1–2.6 |
+| 50,000 props, before the culling and batching work | 50,158 | 55 | 1.8–2.4 | 4.1–4.6 | 11.6–13.2 | 6.6–8.1 | 19–23 |
+| 50,000 props | 50,158 | 55 | 1.6–1.8 | 3.7–4.2 | 6.4–7.1 | 7.0–8.3 | 12.7–14.8 |
+| 50,000 props, `small_caster` 0.3 | 50,158 | 36–55 | 1.6–1.8 | 3.0–3.2 | 4.4–5.2 | 6.4–8.1 | 10.8–12.3 |
 
 With small casters, a full redraw of every shadow map draws 5,301 instances instead of 269,430.
 
-**Measured: the game's house with 45,000 more books** (spread over its 32 rooms, `small_caster`
-0.3), the densest rooms, the draw alone (the sim held; ms):
+**Measured: the large indoor scene with 45,000 more small props** (spread over its 32 regions,
+`small_caster` 0.3), three of its densest regions (the letters of the tables above), the draw alone (the
+sim held; ms):
 
-| preset (3D picture) | room | instances emitted | in view | draw calls | instance build | light list | renderer JS | draw |
+| preset (3D picture) | region | instances emitted | in view | draw calls | instance build | light list | renderer JS | draw |
 |---|---|---|---|---|---|---|---|---|
-| Low (960 × 540) | Chronicle Stacks | 3,224 | 873 | 436 | 0.11 | 0.09 | 0.90 | 2.0 |
-| Medium (1440 × 810) | Chronicle Stacks | 3,224 | 947 | 440 | 0.13 | 0.11 | 1.03 | 2.4 |
-| High (1920 × 1080) | Chronicle Stacks | 3,224 | 1,032 | 441 | 0.25 | 0.22 | 2.06 | 4.1 |
-| Ultra (1920 × 1080) | Chronicle Stacks | 3,224 | 1,032 | 442 | 0.21 | 0.19 | 1.76 | 3.6 |
-| Low | Catalogue Hall | 3,165 | 466 | 369 | 0.11 | 0.10 | 0.79 | 1.6 |
-| High | Catalogue Hall | 3,165 | 501 | 375 | 0.25 | 0.25 | 1.81 | 4.2 |
-| Low | Reading Room | 2,640 | 311 | 352 | 0.14 | 0.17 | 1.02 | 2.5 |
-| High | Reading Room | 2,640 | 375 | 353 | 0.15 | 0.16 | 1.15 | 2.8 |
+| Low (960 × 540) | B | 3,224 | 873 | 436 | 0.11 | 0.09 | 0.90 | 2.0 |
+| Medium (1440 × 810) | B | 3,224 | 947 | 440 | 0.13 | 0.11 | 1.03 | 2.4 |
+| High (1920 × 1080) | B | 3,224 | 1,032 | 441 | 0.25 | 0.22 | 2.06 | 4.1 |
+| Ultra (1920 × 1080) | B | 3,224 | 1,032 | 442 | 0.21 | 0.19 | 1.76 | 3.6 |
+| Low | A | 3,165 | 466 | 369 | 0.11 | 0.10 | 0.79 | 1.6 |
+| High | A | 3,165 | 501 | 375 | 0.25 | 0.25 | 1.81 | 4.2 |
+| Low | D | 2,640 | 311 | 352 | 0.14 | 0.17 | 1.02 | 2.5 |
+| High | D | 2,640 | 375 | 353 | 0.15 | 0.16 | 1.15 | 2.8 |
 
-- **The draw-call budget is the buckets, not the books.** 350–440 calls a frame at every preset,
-  every pass counted (the view, the cascades, the cube faces redrawn). That is the house's meshes ×
-  materials × levels of detail, three renderers per volume as it stands. Merging the volume into
-  one mesh with material regions takes the bands' and the plates' buckets out. Keep the awake room
+- **The draw-call budget is the buckets, not the props.** 350–440 calls a frame at every preset,
+  every pass counted (the view, the cascades, the cube faces redrawn). That is the scene's meshes ×
+  materials × levels of detail, three renderers per prop as measured (cover, trim, plate). Merging the prop
+  into one mesh with material regions takes the trim's and the plates' buckets out. Keep the awake region
   under about 600 calls.
-- **The awake room's book count is what costs**: about 0.1 µs of renderer JS a book at 50,000 (with
-  small casters), and the GPU's pixels. The house's rooms are 1–2 ms of renderer JS at High. The
-  house's total does not matter.
-- The 50,000-book table above was measured with the test build (`-O1`); a Release build's C++
+- **The awake region's prop count is what costs**: about 0.1 µs of renderer JS a prop at 50,000 (with
+  small casters), and the GPU's pixels. The regions above are 1–2 ms of renderer JS at High. The
+  scene's total does not matter.
+- The 50,000-prop table above was measured with the test build (`-O1`); a Release build's C++
   parts are a little faster (the light list 3.2–3.8 ms without small casters, 1.7–2.0 ms with).
 - Not done: every caster is still sorted once a frame (about 1 ms at 50,000 in one room); only
   change tracking per caster would avoid that. There is no occlusion culling: a stack behind a
   stack is drawn (the GPU's depth test discards it).
 
 ### Occlusion — measured, not needed
-There is no occlusion culling: an instance in the view's frustum is drawn even if a bookcase hides
+There is no occlusion culling: an instance in the view's frustum is drawn even if a rack hides
 it. Whether that costs anything was measured before building one. **The occlusion probe**
 (`BlissLighting.probeOcclusion()`, a measuring tool): on the next frame every instance the view
 drew is drawn again alone, with an occlusion query against the finished depth, and those with no
@@ -1131,14 +1131,14 @@ lighting settings, `small_caster` 0.3), three views. GPU ms, everything in view 
 
 | | Low | Medium | High | Ultra |
 |---|---|---|---|---|
-| **6,000 books** (3,000 on the walls, 3,000 in four stacks): 3,100–5,800 in view, 12–48% seen | 0.64–1.14, saved −0.02–0.10 | 1.37–2.84, saved −0.26–0.04 | 2.48–5.29, saved −0.50–(−0.04) | 2.92–6.71, saved −0.47–(−0.04) |
-| **50,000 books** (58 tall double-sided stacks): 37,000–44,700 in view, 6–22% seen | 1.47–2.01, saved 0.26–0.64 | 3.28–3.93, saved 0.43–1.19 | 6.28–7.37, saved 0.70–2.46 | 7.08–8.13, saved 0.80–2.45 |
+| **6,000 props** (3,000 on the walls, 3,000 in four stacks): 3,100–5,800 in view, 12–48% seen | 0.64–1.14, saved −0.02–0.10 | 1.37–2.84, saved −0.26–0.04 | 2.48–5.29, saved −0.50–(−0.04) | 2.92–6.71, saved −0.47–(−0.04) |
+| **50,000 props** (58 tall double-sided stacks): 37,000–44,700 in view, 6–22% seen | 1.47–2.01, saved 0.26–0.64 | 3.28–3.93, saved 0.43–1.19 | 6.28–7.37, saved 0.70–2.46 | 7.08–8.13, saved 0.80–2.45 |
 
-- **In a room of a few thousand books, hidden geometry costs nothing measurable**, even when
+- **In a room of a few thousand small props, hidden geometry costs nothing measurable**, even when
   80–90% of it is hidden: the depth test throws a hidden fragment away before it is shaded, and the
   vertices are few. The frame's GPU time is the pixels that are seen.
-- **Only 50,000 books in one hall** costs something, at most 0.6 ms on Low and 1.2 ms on Medium
-  here; a room is never that (the house's rooms are 1,000–3,000 books, and a dormant room is not
+- **Only 50,000 props in one hall** costs something, at most 0.6 ms on Low and 1.2 ms on Medium
+  here; a room is never that (the large scene's regions hold 1,000–3,000 props, and a dormant region is not
   drawn at all).
 - So no occlusion culling is built: below the 2 ms on Low or Medium that would pay for one. If a
   room ever holds tens of thousands of drawn things, the cheapest fix is a coarse room-cell
@@ -1222,7 +1222,8 @@ the top levels are kept only where they can be seen.
   only ever seen far, but the maps are AVIF, WebP and JPEG: making them means re-encoding lossy images,
   which is not done.
 - **Budget.** `lighting.texture_budget_mb` (1024): one total for every texture resident at once, the
-  materials' and the streamed meshes' own (▸ Mesh texture residency). There is no per-room cap; the art keeps props sized "by size". Once a second, if the total exceeds it:
+  materials' and the streamed meshes' own (▸ Mesh texture residency). There is no per-room cap:
+  size each prop's images to the prop. Once a second, if the total exceeds it:
   materials no drawn room used in the last scan are released, oldest first; then mesh textures not
   drawn nor wanted for 2 s, oldest first, ahead of their 30 s idle release; then the farthest drawn
   materials step down to tier 2 and stay there until the player comes within 1.5N or usage falls under
@@ -1339,7 +1340,7 @@ reads for a mesh with no material) is released once the mesh has been neither wa
 1, the same list materials follow) nor in the draw list for 30 s, and fetched again (the `.bmesh`, an HTTP-cache
 hit) as soon as a room wants it or the draw list draws it; meanwhile it draws white, as one whose texture has
 not arrived. Its geometry stays. Before this, every mesh texture made stayed for the whole session: a 44-minute
-walk grew them from 154 to 552 MB (walk E). `window.BLISS_MESH_TEX_IDLE_MS` sets the 30 s (0 = never
+walk grew them from 154 to 552 MB. `window.BLISS_MESH_TEX_IDLE_MS` sets the 30 s (0 = never
 release); `BLISS_STREAM.meshTex.stats` counts what was released and reloaded. WebGPU only; meshes embedded in
 a single-file page are never released.
 
@@ -1351,7 +1352,7 @@ Three kinds of work used to land, all at once, in whatever frame first needed th
   had an emitter or a decal. A pipeline created at that moment stalls the frame on a cold shader
   cache: measured 100 ms to over 1 s on first use.
 - **Texture uploads in the promise that delivered the image.** That meant one copy plus one
-  render pass per mip level, per variant layer. A room's covers arrive dozens at a time, so one
+  render pass per mip level, per variant layer. A room's images arrive dozens at a time, so one
   frame could take all of them.
 - **Cube shadows redrawn wholesale.** Every mesh and every texture that landed called
   `invalidate()`, which marked every cube shadow dirty. The redraws were capped by count
@@ -1393,7 +1394,7 @@ What the engine does now:
 
 **`tests/e2e_hitches.js`** (Edge, vsync on). Six cold rooms with no portals between them, so
 nothing is prefetched. Each room has:
-- 40 books on 30 × 3 cover layers of 512 px;
+- 40 small props on 30 × 3 image layers of 512 px;
 - 20 props, each with its own mesh;
 - four shadowed lamps;
 - from room 1 on, the level's first smoke.
@@ -1408,11 +1409,11 @@ is cheap, so the queue mostly protects slower machines.
 Under the budget their first draws spread over two frames. With no limit they all go in one.
 When a mesh by one lamp lands, only that lamp's map redraws.
 
-**The game's house** (Edge, vsync off): no room's first visit has a frame over 33 ms in the
-seven rooms probed (the longest is 10–23 ms). The first frame in the game is 86–105 ms with no
+**A large indoor scene from a real project** (Edge, vsync off): no region's first visit has a frame over
+33 ms in the seven regions probed (the longest is 10–23 ms). The first frame in the game is 86–105 ms with no
 shader or pipeline created in it (the first tick, ~60 ms, and the first render's bind groups and
 culling, ~45 ms); the boot's other long tasks are the engine's start (~470 ms) and the start scene
-with its audio prewarm (~430 ms), both under the loading screen. A 15 s walk through two rooms,
+with its audio prewarm (~430 ms), both under the loading screen. A 15 s walk through two regions,
 logging every frame over 50 ms, finds none. Isolated 100 ms–1 s stalls on first use depend on a cold
 driver shader cache, which is where moving pipeline creation to the boot counts.
 
@@ -1420,7 +1421,7 @@ driver shader cache, which is where moving pipeline creation to the boot counts.
 frames that are not the page's, so rerun it alone before believing a failure.
 
 ## Moments: the grade and the lamp wave
-Two presentation pieces for a game's set pieces: an ending, a held breath, a revelation.
+Two presentation pieces for a game's set pieces: an ending, a pause, a reveal.
 `shell/render_moment.inc` holds both. They run on the presentation clock: neither is sim state,
 neither is hashed, and a peer may see them a frame apart. Never read them back into the sim.
 
@@ -1435,14 +1436,14 @@ player on the Simple setting sees the same moments).
 |---|---|---|---|
 | `saturation` | 1 | 0..2 | 0 is grey; 0.35 is "the colour drained" |
 | `exposure` | 1 | 0..8 | a multiplier on the scene's own; 2 is "the light doubled", 0 is black (a fade to black) |
-| `tint_r` `tint_g` `tint_b` | 1 | 0..4 | per channel, before the tone curve (warm page-light ≈ 1.08 1.0 0.86) |
-| `edge` | 0 | 0..1 | the frame's edges darken: a rectangle with soft corners (a page's edges), **never a circle** |
+| `tint_r` `tint_g` `tint_b` | 1 | 0..4 | per channel, before the tone curve (a warm light ≈ 1.08 1.0 0.86) |
+| `edge` | 0 | 0..1 | the frame's edges darken: a rectangle with soft corners, **never a circle** |
 | `ghost` | 0 | 0..1 | a fainter second image (35 % at 1), offset by `ghost_dx` / `ghost_dy` |
 | `ghost_dx` `ghost_dy` | 0.012 0.006 | ±0.2 | the ghost's offset, a share of the screen's height (a hand's width ≈ 0.014) |
 | `particle_time` | 1 | 0..4 | 0 freezes every particle where it is, emission included |
 
 Text, HUD and menus are drawn over the 3D canvas and are not graded. Coloured text on
-an ending's card keeps its colour.
+a card over the picture keeps its colour.
 
 ### The lamp wave
 
@@ -1459,13 +1460,13 @@ same beat, in ticks.
 
 ### Presets (the editor's asset browser ▸ Effects)
 
-- **Ink Lift:** iron-gall motes lifting off a shelf bay. A box of half-size `extent`; they rise
+- **Ink Lift:** dark motes lifting off a surface. A box of half-size `extent`; they rise
   (gravity +0.18), drift and fade over 5 s, 0.04 → 0.025 m.
 - **Green Points:** small green points (#2E6E46) that stay put with a faint glow of their own.
 
 ### ParticleEmitter capacity
 
-The capacity is 2048 (it was 256). A 32-room house gave each of its effect props its own FX emitter and
+The capacity is 2048 (it was 256). A scene of 32 regions gave each of its effect props its own FX emitter and
 filled all 256, so a new emitter could not be attached at all. Only awake rooms' emitters are listed
 and drawn (256 at a time), so the larger pool costs memory (about 100 bytes each), not frames.
 
@@ -1524,7 +1525,7 @@ Verified by `bliss_smoke --outline` (the list, the limits, the pulse, the tick h
 hiding, showing through, touching objects, nothing left behind).
 
 ## Auto-exposure: the eye adapting
-A house lit for mood is dark at dawn and in its stacks. Exposure was a fixed number (the day's
+An interior lit for mood is dark at dawn and in its windowless rooms. Exposure was a fixed number (the day's
 keys, a room's mood), so a dark room stayed dark. **Auto-exposure** meters the picture and brings
 it toward a target, slowly, the way an eye adapts. It is off unless a project turns it on. It
 works under both lighting models and is presentation only.
@@ -1549,7 +1550,7 @@ scene is display-referred, so it meters against 2.5 × the key.
 - auto-exposure;
 - the grade's (`world_grade "exposure"`).
 
-So an ending's fade to black still goes to black, and the authored exposures stay as compensation.
+So the grade's fade to black still goes to black, and the authored exposures stay as compensation.
 
 **Keys** (`project.json "lighting"`; Project ▸ Settings ▸ LIGHTING):
 
@@ -1565,12 +1566,12 @@ So an ending's fade to black still goes to black, and the authored exposures sta
 `BlissWebGPU.autoExposure()` reads it back for tests and tools: exposure, mean, target and
 frames. `autoExposureReset()` snaps to the target.
 
-### Tuned against a real game's house (Edge)
+### An example: tuned for a large indoor scene (Edge)
 
-The shots are at dawn, noon, vespers and night in four rooms: an entrance hall, a reading room, a dark
-vault and an ember-lit stack. The lamps are dark by day and lit at vespers and night.
+The shots are at dawn, noon, evening and night in four rooms of a real project: an entrance hall, a
+furnished room, a dark vault and a red-lit room. The lamps are dark by day and lit in the evening and at night.
 
-The house's scene is dark in linear terms: noon meters around −5.6 stops and the vault at dawn
+The scene is dark in linear terms: noon meters around −5.6 stops and the vault at dawn
 around −9. With the generic key, the exposure pinned at its maximum everywhere and acted as a
 constant gain. A full adaptation (strength 1) evened every room to the same brightness, and the
 lamp-lit nights lost their difference from the day. The settings that keep both readability and
@@ -1583,21 +1584,21 @@ mood:
 
 The median brightness of the 3D picture (0–255) before → after:
 
-| | dawn | noon | vespers | night |
+| | dawn | noon | evening | night |
 |---|---|---|---|---|
 | entrance hall | 13 → 34 | 22 → 44 | 27 → 49 | 29 → 53 |
-| reading room | 13 → 35 | 20 → 41 | 49 → 70 | 19 → 41 |
+| furnished room | 13 → 35 | 20 → 41 | 49 → 70 | 19 → 41 |
 | vault | 7 → 16 | 12 → 33 | 16 → 50 | 15 → 44 |
-| ember-lit stack | 14 → 37 | 16 → 41 | 29 → 57 | 32 → 61 |
+| red-lit room | 14 → 37 | 16 → 41 | 29 → 57 | 32 → 61 |
 
 - Pixels crushed to near-black (under 6) fall from up to 38 % to 11 % at most.
-- Spines and shelves read at every hour.
+- Small props and furniture read at every hour.
 - The HUD is drawn over the 3D canvas, unaffected and readable.
-- The mood holds: dawn is still the dimmest, vespers is warm, the vault stays dark at dawn and
-  green at night, and the ember-lit stack stays red.
+- The mood holds: dawn is still the dimmest, evening is warm, the vault stays dark at dawn and
+  green at night, and the red-lit room stays red.
 - The vault's green at night is its authored lamps, made more visible, not the exposure's doing.
 
-**Not checked:** puzzle faces close up (no puzzle was framed in these views).
+**Not checked:** small detailed surfaces close up (none was framed in these views).
 
 Verified by `tests/e2e_autoexposure.js` (Edge):
 - off is 1;

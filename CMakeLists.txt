@@ -213,6 +213,9 @@ if(NOT EMSCRIPTEN)
     target_link_libraries(mm_slice bliss_engine)
     add_dependencies(mm_slice bliss_serial_tables)
     add_test(NAME mm_slice COMMAND mm_slice)
+    # THE MODEL THE GAME DRAWS IS THE ONE THE ROOMS WERE LAID OUT FOR: each tiled model has its plain one's sockets, and no book
+    # in a slot of its own is cut by its furniture's dividers (the Register Case was drawn in an older design): exit 1 naming them
+    add_test(NAME mm_tiled_models COMMAND ${Python3_EXECUTABLE} "${CMAKE_CURRENT_SOURCE_DIR}/tests/test_tiled_models.py")
     # NO OVERLAPPING CASES OR FURNITURE in art's layouts (the playtest 2026-11-27b #3): exit code = pairs
     add_test(NAME mm_layout_overlaps COMMAND ${Python3_EXECUTABLE} "${CMAKE_CURRENT_SOURCE_DIR}/tools/check_overlaps.py")
     # EVERY BOOK'S MESH AGREES WITH ITS DATA AND THE BOOK CONVENTION (the playtest 2026-11-27c: "some books are authored

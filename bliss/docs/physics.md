@@ -96,8 +96,8 @@ hull golden in `bliss_tests` produced identically by native clang and wasm.
 
 **ColliderOffset** (2026-11-28) — the `Collider` on the same object sits this far from the object's
 origin, in the object's own frame, scaled with it: `offset_x`, `offset_y`, `offset_z` (milli
-units). A book whose origin is its base, standing on a shelf, carries its box half its height up
-on the book itself instead of on a child object, which is one object fewer a volume. It is
+units). A small prop whose origin is its base carries its box half its height up on the prop
+itself instead of on a child object, which is one object fewer a prop. It is
 composed as a child's local position is, so the two pose the box alike (`bliss_smoke
 --house-physics` drops one of each and they come to rest together). The advanced model and every
 physics query honour it. The simple model's collision pass does not, as with capsules and hulls.
@@ -176,7 +176,7 @@ EventBus& W_sim_bus();   // subscribe CH_COLLISION (CollisionEvent) and CH_PHYSI
 distance, or the fraction of a sweep), the point and the normal (facing the query). A collider
 with no RigidBody above it is on layer 0. Queries see the colliders as the last physics pass left
 them (a query before the first pass of a scene gathers the scene itself), and they do not see
-dormant rooms (`docs/regions.md`). The float `world_raycast` stays for picking.
+dormant regions (`docs/regions.md`). The float `world_raycast` stays for picking.
 
 **A sweep that starts touching** (2026-11-28). A shape that starts a sweep overlapping a collider is
 hit by it at `t` = 0.
@@ -185,11 +185,11 @@ hit by it at `t` = 0.
   straight move out of a convex shape cannot come back into it, so nothing gets through.
 - **Why a character controller wants it:** a walking body often ends a step touching something: a
   stair's edge, a chair's back, a gallery's underside above a raised floor. Without the flag it
-  stands frozen there; the house-size walkability audit found these all over a 31-room house.
+  stands frozen there; a walkability audit found these all over a 31-room indoor scene.
 - **Tested in** `bliss_tests` ▸ "queries": along the floor and up off it the move is free; down into
   the floor it is a hit at once; along the floor into a box it stops at the box.
 
-**Freeze and thaw: an item in a slot.** An item snapped into a slot (a shelf, a rack, an inventory
+**Freeze and thaw: an item in a slot.** An item snapped into a slot (a rack, an inventory
 socket) is collidable but not movable; full rigid-body physics applies only out of the slot
 (the advanced model).
 
@@ -205,7 +205,7 @@ bodies costs less than a row of sleeping ones (300: about 0.3 ms a tick native).
 **Carrying, the intended use.** On the "grab" command: raycast from the eye, `world_rb_hold` the
 hit body at the hit point with the hand as target. Every tick: `world_rb_hold_move` to where the
 hand is now (the target is interpolated across the substeps, so motion is smooth). The held body
-is still a body: shelves and walls stop it (contacts are solved after the hold every substep, and
+is still a body: boards and walls stop it (contacts are solved after the hold every substep, and
 `max_force` caps what the hand can pull with, so it can be pinned against a wall but never pulled
 through one); `world_rb_hold_error` tells you how far behind it is. "Drop" is
 `world_rb_release`, "throw" is `world_rb_throw`. Pass the held body as `ignore_body` to the
@@ -278,19 +278,19 @@ physics stays off until the project raises `"heaps": {"sim": ...}` or lowers its
 
 ### Awake budgets
 
-The solver need not be sized for the whole scene. Dormant rooms are not gathered
+The solver need not be sized for the whole scene. Dormant regions are not gathered
 (`docs/regions.md`), and since 2026-11-28 a sleeping body nothing reaches is not stepped at all
 (below: Stepping what moves). So the caps mean:
 
 - **`caps.physics_bodies`**: the bodies the solver steps in one tick. That is what moves (awake,
   pushed, held, a kinematic given a move), what it reaches, and a few that are always stepped
-  (jointed, nested). It is not every body in an awake room. 2048 holds a house of 1,000-book
-  rooms with room to spare. With more to step than that (a console line says so), the bodies the
+  (jointed, nested). It is not every body in an awake region. 2048 holds a scene of 1,000-body
+  regions with room to spare. With more to step than that (a console line says so), the bodies the
   game touched this tick (held, woken, pushed, given a force) go first, then the ones left out
   longest, and the rest wait a tick standing still with their velocity kept, taking turns
   (2026-12-06; before, the same last bodies in attach order were left out every tick, for good:
-  round 41's pushed book kept 3.35 m/s and never moved).
-- **`physics_colliders`**: every live collider (every one in an awake room, sleeping or not; the
+  one pushed body kept 3.35 m/s and never moved).
+- **`physics_colliders`**: every live collider (every one in an awake region, sleeping or not; the
   queries read them all). It sizes the query world: about 740 B a collider.
 - **`physics_solver_colliders`** (2026-11-30): the colliders the solver steps at once (what moves,
   what it reaches, the statics in reach). 0 or absent is `physics_colliders`, the sizing before.
@@ -306,31 +306,31 @@ When the buffers are made, the console names each part and what it takes:
 
 So size `physics_bodies`, `physics_solver_colliders` and `physics_pairs` from the solver's
 high-water marks (`bliss_physics_stat` 23, 24, 25), and `physics_colliders` from the live colliders'
-(26), each with headroom. A solver sized for the whole house is mostly empty: at 40,960 bodies,
+(26), each with headroom. A solver sized for a whole large scene is mostly empty: at 40,960 bodies,
 65,536 colliders and 131,072 pairs the buffers took 227 MB, 125 MB of them pairs.
 
 0 (or absent) is the pool's own size, the old behaviour. Past a budget the gather stops in attach
 order, the bodies and colliders after it are not simulated that tick, and the console says once
 which cap to raise; `bliss_physics_stat(10)` reports it.
 
-Measured on 32 rooms of 625 resting bodies with one room awake: the advanced model's buffers took
-94 MB of the sim heap sized for every room, and 21 MB with `physics_bodies` 4096,
-`physics_colliders` 8192, `physics_pairs` 16384. On the house at 40 rooms of 1,000 books
+Measured on 32 regions of 625 resting bodies with one awake: the advanced model's buffers took
+94 MB of the sim heap sized for every region, and 21 MB with `physics_bodies` 4096,
+`physics_colliders` 8192, `physics_pairs` 16384. On 40 regions of 1,000 bodies
 (`bliss_smoke --house-physics`), 138.5 MB at the pool's own sizes and 28.9 MB with
 `physics_bodies` 2048 and `physics_pairs` 16384. `docs/scale.md` has the whole case.
 
-## Stepping what moves (2026-11-28, the house at 35k volumes)
+## Stepping what moves (2026-11-28, measured at 35k bodies)
 
-Manuscript Mastery's rooms hold 1,000 or more books each: 30-40k rigid bodies in the house. A
-dormant room cost nothing, but an awake one still put every sleeping book in the solver every
+A large indoor scene can hold 1,000 or more small bodies a region: 30-40k rigid bodies in all. A
+dormant region cost nothing, but an awake one still put every sleeping body in the solver every
 tick: a full `RbBody` slot, its colliders sorted and swept, its write-back, against the
-`physics_bodies` budget. A room of 10,000 sleeping books took 6.4 ms of physics a tick natively,
-and a room bigger than the budget had books left out of the world. The pass now gathers two worlds
+`physics_bodies` budget. A region of 10,000 sleeping bodies took 6.4 ms of physics a tick natively,
+and a region bigger than the budget had bodies left out of the world. The pass now gathers two worlds
 (`shell/main.cpp` ▸ physics_gather):
 
 - **The query world** is every live collider, posed exactly as the solver poses it (the body's
   COM, then the collider about it). Raycasts, sweeps and overlaps read it, in attach order, so they
-  answer as they always did, and a sleeping book is still there to be looked at and reached for.
+  answer as they always did, and a sleeping body is still there to be looked at and reached for.
 - **The solver world** is only what can change this tick:
   - the ACTIVE bodies (awake, disturbed, held, pushed, given a force, moved by the game, or a
     kinematic given a move) and the triggers;
@@ -342,9 +342,9 @@ and a room bigger than the budget had books left out of the world. The pass now 
 
   A sleeping body nothing reaches is left out. rb_step does not touch a passive body that pairs
   with nothing, and its write-back is then the identity, so leaving it out changes no bit.
-- **Settled in place.** A body that is due its first write-back (a room just woken, a scene just
+- **Settled in place.** A body that is due its first write-back (a region just woken, a scene just
   built), and that nothing reaches, has exactly what the pass would write written by the gather
-  (the turn cleared, its last pose, its hold target). So waking a room steps none of its books.
+  (the turn cleared, its last pose, its hold target). So waking a region steps none of its bodies.
 - **The pose cache.** A resting collider's world pose and bounds, and its body's COM, are kept
   from the tick that computed them while every input is the same. The inputs are its world
   transform and its body's, its shape, the body's mass and kind, and the pools' layout. The cache
@@ -357,21 +357,21 @@ and a room bigger than the budget had books left out of the world. The pass now 
 hash in `bliss_smoke` (the default run, `--scene-capacity`, `--library-stress`,
 `--physics-scale`, `--wake-scale`, `--web-perf`, `--saves`) is the one the engine gave before, and
 the rigid goldens in `bliss_tests` are unchanged. The one changed lane is `--library-stress budget`
-with every room held awake. Before, the gather stopped at `physics_bodies` 4096 and left 16,000
-sleeping books out of the world. Now all 20,000 are in it and none is stepped, so that phase's
+with every region held awake. Before, the gather stopped at `physics_bodies` 4096 and left 16,000
+sleeping bodies out of the world. Now all 20,000 are in it and none is stepped, so that phase's
 hash differs, and the lane now checks the new behaviour.
 
-**The proof** is `bliss_smoke --house-physics` (ctest `house_physics`), on 40 rooms × 1,000 books.
+**The proof** is `bliss_smoke --house-physics` (ctest `house_physics`), on 40 regions × 1,000 bodies.
 One scripted session:
 
-- a book pulled out by the hold and thrown;
-- a shelf woken by a tremor;
+- a body pulled out of its row by the hold and thrown;
+- a row woken all at once;
 - a kinematic cart driven through a row;
-- a drawer on a slider with books on it;
+- a drawer on a slider with bodies on it;
 - a tray carrying a body;
 - a two-part body;
-- books thrown into a trigger;
-- the keeper walking into the next room;
+- bodies thrown into a trigger;
+- the player walking into the next region;
 - a snapshot restored mid-run.
 
 It runs with the solver gathering everything (`bliss_set_physics_full_gather`: the pass as it
@@ -382,18 +382,18 @@ four.
 
 | | before | now |
 |---|---:|---:|
-| a room of 10,000 sleeping books awake (native, physics per tick) | 6.36 ms (gather 1.86, step 3.15, contacts 1.10) | 1.66 ms (gather 1.39, step 0.00, contacts 0.26) |
-| a room of 1,000 at rest (physics) | 0.32-0.45 ms | 0.08-0.10 ms |
-| 32 rooms × 625 all awake, all asleep (physics) | 12.5 ms | 4.3-5.2 ms |
-| the house session, 40 × 1,000 (physics per tick, scripted) | 0.94 ms | 0.61 ms |
-| bodies stepped in the house session, at most | 1,008 | 108 |
+| an awake region of 10,000 sleeping bodies (native, physics per tick) | 6.36 ms (gather 1.86, step 3.15, contacts 1.10) | 1.66 ms (gather 1.39, step 0.00, contacts 0.26) |
+| a region of 1,000 at rest (physics) | 0.32-0.45 ms | 0.08-0.10 ms |
+| 32 regions × 625 all awake, all asleep (physics) | 12.5 ms | 4.3-5.2 ms |
+| the scripted session, 40 × 1,000 (physics per tick) | 0.94 ms | 0.61 ms |
+| bodies stepped in the scripted session, at most | 1,008 | 108 |
 | its solver buffers (`physics_bodies` 2048, `physics_pairs` 16384) | 138.5 MB at the pool's size | 28.9 MB |
 
 ## Only what changed: the gather, the contacts and the hash (2026-11-28)
 
 The section above still walked every live body and collider each tick. It cost about 140 ns per
-live book natively, and the tick hash folded every awake body's 504 bytes on top: a 10,000-book
-room spent 0.8 ms on the gather and 0.9 ms on the hash with nothing moving. All three walks are now
+live body natively, and the tick hash folded every awake body's 504 bytes on top: a 10,000-body
+region spent 0.8 ms on the gather and 0.9 ms on the hash with nothing moving. All three walks are now
 bounded by what changed.
 
 - **Tracked state** (`ComponentTypeDef::track_writes`, `engine/scene/components.h`).
@@ -416,7 +416,7 @@ bounded by what changed.
     turned on or off, an overrun change log, or an edited ConvexHull or ColliderOffset. The solver
     then looks only at those bodies and at last pass's.
   - **The rings.** Each source stabs a kept x order of the query world (wide colliders apart),
-    unless the sources are a large share of it (a room woken at once): then every collider asks
+    unless the sources are a large share of it (a region woken at once): then every collider asks
     the sources, as before.
 - **The contacts, bounded.** Only the swept colliders' lists and their partners' can change
   (contacts are symmetric), and they are walked in instance order, so events come out in the
@@ -439,14 +439,14 @@ advanced-model replay values must be re-pinned once. Nothing else moves:
 `g_full_walks`, which rebuilds the query world and walks every contact list each tick. The state
 hash and every query's answer must agree bit for bit.
 
-**Three faults the packed curse rooms found (2026-11-30).** A late joiner's checks at 1,200 loose books
-a room disagreed with the host on the first tick it stepped. The joiner builds its query world afresh;
-the host had kept its own. The three faults behind it, and the lane's step that now holds each one:
-- **A query took the pass's list.** Game code woke a book and then cast a ray before the pass. The
+**Three faults found in densely packed regions (2026-11-30).** A late joiner's checks at 1,200 loose
+bodies a region disagreed with the host on the first tick it stepped. The joiner builds its query world
+afresh; the host had kept its own. The three faults behind it, and the lane's step that now holds each one:
+- **A query took the pass's list.** Game code woke a body and then cast a ray before the pass. The
   ray's gather brought the world up to date and moved the write serial on, and the list of bodies
-  written since was dropped. The pass never looked at the woken book, so its `wake` sat set until a
+  written since was dropped. The pass never looked at the woken body, so its `wake` sat set until a
   rebuild stepped it, which a joiner's first tick is. A query's list is now kept until a pass has looked
-  (`g_qb_cand_owed`). Lane: at tick 72, six books are woken and a ray is cast before the tick.
+  (`g_qb_cand_owed`). Lane: at tick 72, six bodies are woken and a ray is cast before the tick.
 - **A mark left behind.** `q_update` gives up for a rebuild when an object turns on or off. Colliders it
   had marked before giving up stayed marked, and a marked collider is never listed again, so it kept
   the pose it had then. Lane: a lamp goes out while two static lifts rise, ticks 74–86.
@@ -458,28 +458,27 @@ Each was put back by itself and the lane failed on it.
 
 | native, the solver sized for what moves | before | now |
 |---|---:|---:|
-| a room of 10,000 books at rest: gather / hash / physics | 0.78 / 0.84 / 0.97 ms | 0.03 / 0.20 / 0.25 ms |
-| 40 rooms × 1,000, one awake: physics / hash / tick | 0.18 / 0.09 / 0.30 ms | 0.007 / 0.028 / 0.08 ms |
-| 40 rooms × 1,000, every room held awake (asleep): physics / hash / tick | 7.5 / 3.9 / 14.0 ms | 2.6 / 0.8 / 4.7 ms |
-| a room of 1,000 woken at once | 4.3 ms | 4.1 ms |
+| a region of 10,000 bodies at rest: gather / hash / physics | 0.78 / 0.84 / 0.97 ms | 0.03 / 0.20 / 0.25 ms |
+| 40 regions × 1,000, one awake: physics / hash / tick | 0.18 / 0.09 / 0.30 ms | 0.007 / 0.028 / 0.08 ms |
+| 40 regions × 1,000, every region held awake (asleep): physics / hash / tick | 7.5 / 3.9 / 14.0 ms | 2.6 / 0.8 / 4.7 ms |
+| a region of 1,000 woken at once | 4.3 ms | 4.1 ms |
 
-The game's own types (MMItem, MMSlot: about 5 MB at 35k volumes) can opt into tracked state too.
-Their hash would change the same way, once, and their per-tick read loops would need the `_c`
-accessors to gain from it.
+A project's own component types can opt into tracked state too. Their hash would change the
+same way, once, and their per-tick read loops would need the `_c` accessors to gain from it.
 
-## A stored room: what physics needs from residency (2026-11-30)
+## A stored region: what physics needs from residency (2026-11-30)
 
-Per-room residency keeps only occupied rooms' objects in the pools. It takes a dormant room's components
+Residency keeps only occupied regions' objects in the pools. It takes a dormant region's components
 out and keeps its entity ids (`docs/residency.md`). Physics' side of it:
 
-1. **A stored object reads as frozen.** Residency parks every id of a stored room, on every peer at
+1. **A stored object reads as frozen.** Residency parks every id of a stored region, on every peer at
    the same tick: `bliss_entity_park(e, 1)`, and `bliss_entity_park(e, 0)` after putting it back.
    The region gate folds parked ids into the frozen set (value 3, beside 1 frozen and 2 a dormant
-   Region). So everything that already honours dormancy honours a stored room:
+   Region). So everything that already honours dormancy honours a stored region:
    - a contact or a touch across into it is suspended, not ended;
    - a joint with an end in it waits, never re-bound to the world;
    - game code's `world_region_frozen` says frozen;
-   - the tick hash passes over it, because the stored room's record is hashed in its place.
+   - the tick hash passes over it, because the stored region's record is hashed in its place.
 
    `scene_new` clears the marks: after a load, residency parks again from its records.
    `bliss_entity_parked(e)` and `bliss_parked_count()` read them.
@@ -494,27 +493,27 @@ out and keeps its entity ids (`docs/residency.md`). Physics' side of it:
 
 `bliss_smoke --house-physics` holds 1, 3 and 4 with the parked check:
 - two boxes rest touching across two Regions, a slider joint from A to B;
-- with B's room dormant, B is stored (detached, taken out of the room's tree, parked);
+- with B's region dormant, B is stored (detached, taken out of the region's tree, parked);
 - A must not move and must keep its contact with B;
 - put back and woken, with A then shoved into B, a world restored from a snapshot taken as B came back
   (what a joiner builds: every pool and the query world afresh) must run to the same tick hash;
 - and both must end exactly where a run that never stored B has them;
 - with the park left out, the contact is ended and the check fails.
 
-A put-back room is rebuilt from the pools as they are: the query world in attach order with ties by
-index, the solver from it. Putting a room back appends to the pools, so their order differs from a run
+A put-back region is rebuilt from the pools as they are: the query world in attach order with ties by
+index, the solver from it. Putting a region back appends to the pools, so their order differs from a run
 that never stored it. Every peer must therefore store and load at the same ticks; a snapshot carries
 the order to a joiner.
 
 **Looking at a stored body (2026-12-07).** `world_rb_frozen`, `_kinematic`, `_asleep`, `_velocity` and
-`_angular_velocity` on a stored room's body read its record. On the web, and natively under
+`_angular_velocity` on a stored region's body read its record. On the web, and natively under
 `bliss_residency_offload_test`, the record's bytes are packed out of the heap.
-- **Before:** every look unpacked the whole room and walked it.
+- **Before:** every look unpacked the whole region and walked it.
 - **Now:**
-  - The room is unpacked once into a one-room cache. The cache is keyed by the send-out (`off_seq`), so any edit, store or staging sends the bytes out anew and invalidates it.
-  - The entry is found by binary search over the room's keys, which now carry each entry's offset.
+  - The region is unpacked once into a one-region cache. The cache is keyed by the send-out (`off_seq`), so any edit, store or staging sends the bytes out anew and invalidates it.
+  - The entry is found by binary search over the region's keys, which now carry each entry's offset.
 - **Counters:** `bliss_residency_unpacks(i)` counts unpacks by caller: the last tick's for 0–6, all of them for 7–13. 14–16 count reads, cache hits and offset misses. `bliss_residency_unpack_name(i)` names the callers.
-- **Trace:** `BLISS_TRACE_UNPACK=1` prints each unpack, with its tick, entity, room and caller.
+- **Trace:** `BLISS_TRACE_UNPACK=1` prints each unpack, with its tick, entity, region and caller.
 - **Check:** `--house-physics`' stored-read check runs with the bytes packed out of the heap and with them kept in it. It holds:
   - live and stored answers equal, the cached and the old unpack-every-call path agreeing;
   - verbs on a stored body seen at once;
@@ -524,8 +523,8 @@ the order to a joiner.
 **The RigidBody pool** follows `colliders` unless the project sizes it apart:
 `"caps": {"components": {"RigidBody": 12288}}` (any component type takes the same override).
 
-**Sizing for resident rooms.** `physics_colliders` holds the live colliders: with residency, the
-resident rooms' and no more. Past any budget the console names what the scene wanted, for example:
+**Sizing for resident regions.** `physics_colliders` holds the live colliders: with residency, the
+resident regions' and no more. Past any budget the console names what the scene wanted, for example:
 
 ```
 [bliss] physics: 1021 colliders are live at once and physics_colliders holds 256 — 765 are left out of the
@@ -546,7 +545,7 @@ world; raise project.json "caps": {"physics_colliders": ...} to at least 1021
   pose (`lp*`, `lq*`) equal to its transform, exactly what its first settle write-back would give it.
   So a body at rest matches the build except where it has moved, and a save can predict its last
   pose from its transform (the last pose of a body at rest always equals its transform). Waking a
-  room writes nothing back. A sleeper never stepped, moved by a direct transform write (not a verb),
+  region writes nothing back. A sleeper never stepped, moved by a direct transform write (not a verb),
   now reads as moved and wakes, as a stepped one always did. Kinematic bodies are left as built, and
   so is the simple model. **The hash changed, once, with this reason:** every advanced-model tick and
   replay hash differs from the build before. Nothing pinned moves: the simple-model pins and the
@@ -634,12 +633,12 @@ game, or bumped, jumped onto their edges:
 - **How long.** The bit stays while any such contact still overlaps at the end of a tick, and
   clears when the body sleeps.
 
-**A push is a wake too** (2026-11-28, the curse stress run). The bit was given only to a body woken
+**A push is a wake too** (2026-11-28, found by a stress run). The bit was given only to a body woken
 STILL. A sleeper woken with a velocity, a force or the hold had its whole old overlap pushed out
-in one substep. One case: a book authored 5 cm into a case top, pushed sideways at 0.8 m/s by a
-curse, left upward at 11 m/s and flew 3.6 m. Now every body woken from sleep carries
+in one substep. One case: a thin box authored 5 cm into a static top, pushed sideways at 0.8 m/s by
+game code, left upward at 11 m/s and flew 3.6 m. Now every body woken from sleep carries
 `RB_OVERLAP_SLOW`, and only a still wake is also `RB_REST_WOKEN`. `bliss_tests` ▸ "a sleeper in
-old overlap, woken by a push, leaves at the push's speed" pushes a book 50 mm into a case top:
+old overlap, woken by a push, leaves at the push's speed" pushes a thin box 50 mm into a static top:
 0.98 m/s at most now, 3.9 m/s with no limit on the push-out. The rigid goldens, the smoke pins,
 `--physics-scale` and `--wake-scale` are unchanged. Hashes move only where a pushed sleeper's
 `sleep_ticks` now holds the bit for its first solved tick (`--house-physics`'s own digest).
@@ -658,10 +657,10 @@ flat, and the run replays exactly. With the limit off, the same heaps reach 84°
 their edges at 90° (bumped).
 
 **Any old overlap, 1 m/s at most (2026-12-04).** `RB_OVERLAP_SLOW` covers only a body woken from
-sleep. A body already awake (a book in hand set down into a neighbour), or one teleported into
+sleep. A body already awake (a held box set down into a neighbour), or one teleported into
 place, had all of the overlap it started a substep with pushed out in that substep: depth / h.
-A late-join set-down trace caught one case: the Hearth Hall's letter and the book beside it were
-flung 19 m into the Vestibule in 12 ticks.
+A late-join set-down trace caught one case: a thin sheet and the box beside it were flung 19 m, into
+another region, in 12 ticks.
 - **The rule.** Every contact's overlap at the start of a substep, past `depen_slop`, now comes out
   at no more than `RbConfig::depen_max`. The shell sets 1 m/s. A body let go at 1 m/s rises 5 cm,
   and at 2 m/s it rises 20. An `RB_OVERLAP_SLOW` body keeps its lower `depen_speed`.
@@ -669,7 +668,7 @@ flung 19 m into the Vestibule in 12 ticks.
   still resolved in full.
 - **The default.** `RbConfig`'s default is 0 (no limit), so the rigid goldens hold. Every
   advanced-model game's hashes move with the shell's setting.
-- **The proof.** `--house-physics` ▸ depen. Three pairs of books are put 25–30 mm into each other:
+- **The proof.** `--house-physics` ▸ depen. Three pairs of bodies are put 25–30 mm into each other:
   - one set down from above, both awake;
   - one teleported into a sleeper;
   - one from the side.
@@ -681,8 +680,8 @@ flung 19 m into the Vestibule in 12 ticks.
 **Jammed bodies rest (2026-11-28).** Some overlap can never come out. A box authored partly inside
 a stair's solid ramp, a static wedge lying on the floor, is pushed down by the ramp and up by the
 floor. Pushed on, it rocked at 0.2–0.5 rad/s and crept along the ramp's foot. It stayed awake for
-ever, with its island and its cost. At house size, 3 rooms of 31 each had one such box after their
-mess was woken.
+ever, with its island and its cost. In a 31-room indoor scene, 3 of the rooms each had one such box
+after their loose bodies were woken.
 - **The rule.** While `RB_OVERLAP_SLOW` lasts, `sleep_ticks` counts its ticks (bits 20–27). After
   `RbConfig::depen_ticks` (the shell sets two seconds of ticks, at most 255) a body still in that
   overlap is jammed and carries `RB_OVERLAP_KEPT`.
@@ -719,8 +718,8 @@ WebAssembly is about three times slower because it emulates the 128-bit multipli
 on. The budget is a tick every 100 ms; a game that keeps the awake count in the tens (items
 asleep in place until touched) is comfortably inside it.
 
-Through the whole engine path (`bliss_smoke`, native Release): 300 thin boxes on 10 shelves,
-`start_asleep`, with two knocked loose per shelf, average 0.22 ms a tick and peak at 1.6 ms with
+Through the whole engine path (`bliss_smoke`, native Release): 300 thin boxes on 10 boards,
+`start_asleep`, with two knocked loose per board, average 0.22 ms a tick and peak at 1.6 ms with
 20 bodies awake at most. Asleep they cost 0.10 ms a tick. Before 2026-11-26 it was 2.2 ms average
 and 19 ms peak, because a body touching a sleeping row woke the whole row.
 
@@ -777,12 +776,12 @@ with the contacts it had, and it does: `world_serialize` carries them, and the l
 the list (a contact with an object that did not come back is dropped).
 
 **The simple model.** It already skipped pairs of two still boxes, but its sweep still visited
-them: on a wall of shelves every box's x-range overlaps hundreds of others. A still box now
+them: on a wall of racks every box's x-range overlaps hundreds of others. A still box now
 walks only the colliders that are not still boxes, through a skip list
 (`engine/sim/collision.cpp`). The pairs come out in exactly the same order, and the pinned hashes
 do not move.
 
-**Numbers: 1000 thin boxes packed upright on 20 shelves**, face to face, every one a rigid body
+**Numbers: 1000 thin boxes packed upright on 20 boards**, face to face, every one a rigid body
 asleep (colliders only, in the simple model). Native is `bliss_smoke --physics-scale` (release
 build). Edge is `tests/e2e_physics_scale.js` (WebAssembly, 30 Hz, Edge 158). "Before" is the
 engine before this change (ccbd157).
@@ -791,7 +790,7 @@ engine before this change (ccbd157).
 |---|---:|---:|
 | advanced, all asleep — native | 1.29 ms/tick (1980 pairs) | 0.34 ms/tick (0 pairs) |
 | advanced, all asleep — Edge, 30 Hz | 2.6 ms/tick (physics 1.6–1.9, hash 0.7–0.8) | 0.87 ms/tick (physics 0.5, hash 0.1) |
-| pulling one box out — native | 7.8 ms/tick, 100 awake, the shelf never sleeps again | 0.40 ms/tick, 3 awake, asleep 1 tick after |
+| pulling one box out — native | 7.8 ms/tick, 100 awake, the row never sleeps again | 0.40 ms/tick, 3 awake, asleep 1 tick after |
 | pulling one box out — Edge, 30 Hz | (not measurable: no hold export) | 0.87 ms/tick avg, 1.9–2.3 max, 3 awake |
 | simple model, all still — native | 0.52 ms/tick | 0.23 ms/tick |
 | snapshot of the room | 773 KB | 291–352 KB |
@@ -804,7 +803,7 @@ was not in them, and everything they replay is awake.
 - no pair made at rest, and a bit-still world;
 - the pull wakes at most 3 bodies, the neighbours move under 2 mm and 1°, and every other box
   stays bit-still;
-- the shelf sleeps again;
+- the row sleeps again;
 - the pull replays identically, and a snapshot and a save taken mid-pull resume exact;
 - the simple model makes no pairs at rest.
 
@@ -813,7 +812,7 @@ press" holds the solver alone.
 
 ## Waking a room (2026-11-27)
 
-A scripted event, a tremor or a co-op mishap can wake a whole shelf, or a whole room, at once.
+A scripted event, a tremor or a co-op mishap can wake a whole row, or a whole room, at once.
 Settling a thousand packed bodies costs about 30 ms a tick natively and 75–90 ms in the browser,
 and it lasts the half-second each body needs to be still before it sleeps. Two rules keep it
 inside the tick:
@@ -830,7 +829,7 @@ is no limit; `RbConfig::awake_budget`, whose own default is 0; `bliss_set_physic
 - **Turns.** When more bodies are awake than the budget, whole islands are solved in turn, the
   longest-waiting first (ties go to the island's lowest index). The rest wait the tick standing
   still: immovable to the solver, as if asleep, with their velocity kept.
-- **Big islands.** The first island that does not fit in what is left of the budget is solved in part, filling it: its longest-waiting bodies first, then index order. (Before 2026-12-06 only an island that came first was split, so behind a held body's island, which comes first every tick, a big pile was deferred for good: round 41's Of Sparks.)
+- **Big islands.** The first island that does not fit in what is left of the budget is solved in part, filling it: its longest-waiting bodies first, then index order. (Before 2026-12-06 only an island that came first was split, so behind a held body's island, which comes first every tick, a big pile was deferred for good.)
 - **Held bodies.** A held body is always solved.
 - **The queue is state.** Each body's turn is `RigidBodyState::settle_wait`, which is hashed,
   saved and carried by snapshots and join packages, so every peer picks the same islands.
@@ -843,21 +842,21 @@ is no limit; `RbConfig::awake_budget`, whose own default is 0; `bliss_set_physic
   are worked out only for the pairs actually solved, so the waiting bodies' pairs cost little.
 - **What it costs.** `bliss_physics_stat(14)` is how many bodies waited this tick.
 
-**Numbers: 1,000 thin boxes on 20 shelves**, packed face to face, woken at 30 Hz. Native is
+**Numbers: 1,000 thin boxes on 20 boards**, packed face to face, woken at 30 Hz. Native is
 `bliss_smoke --wake-scale` (release build). Edge is `tests/e2e_physics_scale.js` (WebAssembly,
 Edge 158). "Before" is the engine before this change (5e41990). "Woken" is the game's wake alone;
 "pushed" adds a small random (deterministic) push to each body.
 
 | | before (native) | after (native) | after (Edge, three runs) |
 |---|---:|---:|---:|
-| a shelf (100) woken | 5.0 ms avg, 6.3 max, 16 ticks | 3.1 ms, 1 tick | 10–12 ms, 1 tick |
-| a shelf (100) pushed | 7.3 ms avg, 8.5 max, 17 ticks | 4.0 avg, 4.2 max, 17 ticks | 11–13 avg, 12–16 max |
+| a row (100) woken | 5.0 ms avg, 6.3 max, 16 ticks | 3.1 ms, 1 tick | 10–12 ms, 1 tick |
+| a row (100) pushed | 7.3 ms avg, 8.5 max, 17 ticks | 4.0 avg, 4.2 max, 17 ticks | 11–13 avg, 12–16 max |
 | a room (1000) woken | 48 ms avg, 58 max, 16 ticks | 3.6 avg, 3.9 max, 10 ticks | 10–13 avg, 11–18 max |
 | a room (1000) pushed | 71 ms avg, 85 max, 18 ticks | 5.4 avg, 7.6 max, 61 ticks | 14–20 avg, 16.5–27.3 max, 59 ticks (2 s) |
 
 **Tick times vary; the work does not.** The e2e prints the slowest ticks with the work each did,
 which is deterministic. A pushed room's slowest ticks all solved 100 bodies and 792 contacts (two
-shelf islands), and took 16.5 to 27.3 ms depending on what else the machine was doing. One run
+row islands), and took 16.5 to 27.3 ms depending on what else the machine was doing. One run
 on a machine busy with other builds saw a single 41 ms tick doing that same ordinary work.
 
 The budget changes how long settling takes, not where the room settles. A pushed room under the
@@ -889,8 +888,8 @@ The single worst tick is not a check on its own (2026-11-28). Under a loaded swe
 about 1.5× slow and one tick took 34.5 ms, doing the same work as the rest.
 `BLISS_TICK_BUDGET_MS` lowers the budget, to exercise the second measurement.
 
-**Rooms nobody is in cost (almost) nothing** (2026-11-26, `docs/regions.md`). Put each room under
-a `Region`. A dormant room is not gathered at all, so its colliders leave the broad phase too.
+**Regions nobody is in cost (almost) nothing** (2026-11-26, `docs/regions.md`). Put each room under
+a `Region`. A dormant region is not gathered at all, so its colliders leave the broad phase too.
 Its bodies keep every bit while they wait: pose, velocity, sleep, hold, contacts. Both models
 honour it, and so do the physics queries.
 
@@ -959,7 +958,7 @@ a hull's vertices the proxy's and every proxy vertex inside the hull — re-walk
 the importer's own placement. How far an artist's proxies stand from the DRAWING is reported, not
 judged: proxies are simplified on purpose. On a furniture kit of five models (2026-11-25) — 25
 colliders, 6 of them hulls — the colliders are their proxies to 0.0013 mm in both placements; a
-thin box rests on a shelf board, on a desk top and on a sloping hull top; two models made bodies
+thin box rests on a board, on a desk top and on a sloping hull top; two models made bodies
 fall as hull compounds and come to rest on the floor, all at 30 Hz. (Reported for the art, not
 failed: one model's feet proxy stood up to 116 mm from the drawn feet, others 24 mm and 18 mm.)
 Also: a synthetic model with a turned part, a scaled part, a capsule and a convex tag, where every
@@ -981,4 +980,4 @@ physics materials (friction and restitution are the body's); the velocity cap fr
 `project.json`. And one known weakness: a large messy heap — 400 randomly yawed
 boxes dropped four deep — stays stable but most of it does not go to sleep within 20 s (boxes
 resting corner-on-edge keep their island awake), so it keeps costing its awake price. Neat stacks
-and boxes packed on shelves sleep in about half a second.
+and boxes packed on boards sleep in about half a second.

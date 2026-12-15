@@ -9,13 +9,16 @@
 //   * the page: the build's game.html as index.html, with the project's title and icon.
 //
 // FEW FILES. Static hosts often cap or slow down large file counts and differ in how they
-// serve compressed files. So everything the page fetch()es goes into a few PACKS (data/<n>.pack,
-// --pack-mb each) listed in data/dir.json, and shell/static_fetch.js, loaded first, answers the
+// serve compressed files. So everything the page fetch()es goes into a few PACKS (data/<hash>.pack,
+// --pack-mb each) listed in data/dir-<hash>.json, and shell/static_fetch.js, loaded first, answers the
 // page's fetches from them: by Range request where the host supports it, else whole packs.
 // A member is stored gzipped when that saves 10% or more (the page decompresses it), so the
 // bundle never depends on the host's Content-Encoding. Sprites stay plain files (the shells
 // draw them through <img>). Boot-critical members (the wasm, the index, the start scene, the
 // fonts) go in the first pack, so a host without Range still boots after one pack.
+//
+// NAMED BY CONTENT (2026-12-15; docs/shipping.md ▸ A page open across a release): a pack's name is a hash of its
+// bytes, and the directory's of its own, so a page still open on an older build can never read a newer one's.
 //
 // It never touches the project: scenes are compiled into the bundle only (publish writeBack
 // false). Nothing is uploaded anywhere.
@@ -30,7 +33,7 @@
 //     to look inside.
 // project.json "export" (all optional): { "title": "...", "icon": "<path in the project, .png
 //   or .svg, or a data: URI>", "entry": "index.html", "signal_url": "<co-op signaling URL>",
-//   "pack_mb": 24, "cache_mb": 96, "first_load": "<path in the project>.json" }. Title falls back to project.json "title", then the project name.
+//   "pack_mb": 24, "pack_salt": "", "cache_mb": 96, "first_load": "<path in the project>.json" }. Title falls back to project.json "title", then the project name.
 // THE HOST'S PER-FILE CAP (2026-12-14): the export fails when any file it wrote is 25 MiB or more
 // (tools/check_file_cap.js; Cloudflare's static assets refuse such a file). So the default pack is
 // 24 MB (it was 32, itself past the cap), and a member bigger than a pack, which gets a pack to itself,
@@ -54,6 +57,8 @@ const TYPES = {
   '.mp3': 'audio/mpeg', '.wav': 'audio/wav', '.ttf': 'font/ttf', '.otf': 'font/otf', '.woff': 'font/woff',
   '.woff2': 'font/woff2',
 };
+
+const sha = (...parts) => { const h = require('crypto').createHash('sha256'); for (const p of parts) h.update(p); return h.digest('hex').slice(0, 20); };
 
 const walk = (dir, out = [], rel = '') => {
   for (const e of fs.readdirSync(path.join(dir, rel), { withFileTypes: true })) {
@@ -281,7 +286,7 @@ async function exportStatic({ project, engineDir, out, zip = null, packMb = null
     // ROOM BY ROOM (2026-11-28): each file goes with the nearest room that uses it, counted in
     // portals from the start scene's awake rooms (what is under no room counts as distance 0), so
     // the files a room needs sit together and a host's Range read fetches one room at a time
-    // (data/dir.json "rooms": a room's spans; shell/static_fetch.js ▸ prefetch). Other scenes'
+    // (the directory's "rooms": a room's spans; shell/static_fetch.js ▸ prefetch). Other scenes'
     // rooms come after the start scene's; files no scene names, last, by type.
     const staged = new Set(packable);
     const filesOf = (name, kind) => {
@@ -357,11 +362,22 @@ async function exportStatic({ project, engineDir, out, zip = null, packMb = null
     const cmp = (x, y) => { for (let i = 0; i < 6; i++) if (x[i] !== y[i]) return x[i] < y[i] ? -1 : 1; return 0; };
     packable.sort((a, c) => cmp(key(a), key(c)));
     const files = {};
-    const packs = [];
+    const packs = [], sizes = [];
     const rows = [];                                  // the report: one row per shipped member/file
     let cur = null, firstPacks = 0;                   // the packs of the boot files and the first load: 0..firstPacks-1
     fs.mkdirSync(path.join(outDir, 'data'), { recursive: true });
-    const flush = () => { if (cur) { fs.closeSync(cur.fd); cur = null; } };
+    // THE SALT (project.json export.pack_salt): a few bytes after a pack's last member, which no member lists. They
+    // change every pack's bytes, and so its name, for a host that keeps files by content and holds a bad copy of one
+    const salt = ex.pack_salt ? Buffer.from('\nbliss pack salt: ' + ex.pack_salt + '\n') : null;
+    const flush = () => {
+      if (!cur) return;
+      if (salt) { fs.writeSync(cur.fd, salt); cur.hash.update(salt); cur.size += salt.length; }
+      fs.closeSync(cur.fd);
+      const name = `data/${cur.hash.digest('hex').slice(0, 20)}.pack`;
+      fs.renameSync(cur.tmp, path.join(outDir, name));
+      packs[cur.n] = name; sizes[cur.n] = cur.size;
+      cur = null;
+    };
     for (const r of packable) {
       const raw = fs.readFileSync(path.join(stage, r));
       let body = raw, gz = 0;
@@ -374,12 +390,13 @@ async function exportStatic({ project, engineDir, out, zip = null, packMb = null
       const sec = section(r);
       if (!cur || cur.sec !== sec || (cur.size > 0 && cur.size + body.length > packBytes)) {
         flush();
-        const name = `data/${packs.length}.pack`;
-        packs.push(name);
-        cur = { fd: fs.openSync(path.join(outDir, name), 'w'), size: 0, n: packs.length - 1, sec };
+        const tmp = path.join(outDir, 'data', `${packs.length}.writing`);
+        packs.push(tmp);                                // its name comes with its last byte (flush)
+        cur = { fd: fs.openSync(tmp, 'w'), tmp, hash: require('crypto').createHash('sha256'), size: 0, n: packs.length - 1, sec };
       }
       if (sec === '0' || sec === '1') firstPacks = packs.length;
       fs.writeSync(cur.fd, body);
+      cur.hash.update(body);
       files[r] = [cur.n, cur.size, body.length, gz, TYPES[path.extname(r).toLowerCase()] || 'application/octet-stream'];
       cur.size += body.length;
       rows.push({ rel: r, raw: raw.length, shipped: body.length, gz });
@@ -408,7 +425,10 @@ async function exportStatic({ project, engineDir, out, zip = null, packMb = null
       }
       rooms[nm] = out;
     }
-    if (layout === 'packs') fs.writeFileSync(path.join(outDir, 'data', 'dir.json'), JSON.stringify({ version: 2, files, rooms, ...(firstAt.size ? { first_packs: firstPacks } : {}) }));
+    // (it names its packs, so its own hash is this exact set's)
+    const dirJson = JSON.stringify({ version: 3, packs, sizes, files, rooms, ...(firstAt.size ? { first_packs: firstPacks } : {}) });
+    const dirName = `data/dir-${sha(dirJson)}.json`;
+    if (layout === 'packs') fs.writeFileSync(path.join(outDir, dirName), dirJson);
     // what boot reads: the boot files and what the start rooms (distance 0) use
     const bootBytes = Object.entries(files).reduce((s, [f, m]) => s + (bootFile(f) || (home.has(f) && home.get(f).order === 0) ? m[2] : 0), 0);
     const roomSizes = Object.entries(rooms).map(([nm, sp]) => [nm, sp.reduce((s, x) => s + x[2], 0)]).sort((x, y) => y[1] - x[1]);
@@ -428,7 +448,7 @@ async function exportStatic({ project, engineDir, out, zip = null, packMb = null
       ...(pj.web ? { BLISS_WEB: pj.web } : {}),
       BLISS_GAME_TITLE: title,
       BLISS_AUDIO_FILES: idx.audio || {},
-      ...(layout === 'packs' ? { BLISS_STATIC: { dir: 'data/dir.json', packs, boot_rooms: bootRooms, ...(ex.cache_mb ? { cache_mb: +ex.cache_mb } : {}) } } : {}),
+      ...(layout === 'packs' ? { BLISS_STATIC: { dir: dirName, packs, boot_rooms: bootRooms, ...(ex.cache_mb ? { cache_mb: +ex.cache_mb } : {}) } } : {}),
       ...(ex.signal_url ? { BLISS_SIGNAL_URL: String(ex.signal_url) } : {}),
       // co-op across networks: STUN/TURN for WebRTC (none = players on one LAN; docs/signaling.md)
       ...(Array.isArray(ex.ice_servers) && ex.ice_servers.length ? { BLISS_ICE_SERVERS: ex.ice_servers } : {}),
@@ -480,7 +500,7 @@ async function exportStatic({ project, engineDir, out, zip = null, packMb = null
       zipBytes = writeZip(outDir, shippedFiles.filter(r => r !== MARKER), zf);
     }
     const nShip = shippedFiles.filter(r => r !== MARKER).length;
-    const rep = { project, title, entry, layout, packs: packs.length, files: nShip, bytes: total,
+    const rep = { project, title, entry, layout, packs: packs.length, ...(layout === 'packs' ? { dir: dirName } : {}), files: nShip, bytes: total,
                   rooms: { count: Object.keys(rooms).length, boot_bytes: bootBytes, largest: roomSizes.slice(0, 5) },
                   zip: zip ? { file: path.resolve(zip), bytes: zipBytes } : null, categories: cats, largest,
                   published: { scenes: idx.scenes, start: idx.start, meshes: (idx.assets || []).length,
@@ -508,7 +528,14 @@ async function exportStatic({ project, engineDir, out, zip = null, packMb = null
   }
 }
 
-module.exports = { exportStatic, writeZip };
+// a bundle's directory file: data/dir-<hash>.json (data/dir.json before 2026-12-15); null when it has none
+function bundleDirFile(bundle) {
+  const d = path.join(bundle, 'data');
+  const f = fs.existsSync(d) ? fs.readdirSync(d).filter(n => /^dir(-[0-9a-f]+)?\.json$/.test(n)) : [];
+  return f.length === 1 ? path.join(d, f[0]) : null;
+}
+
+module.exports = { exportStatic, writeZip, bundleDirFile };
 
 if (require.main === module) {
   const arg = (n, d) => { const i = process.argv.indexOf('--' + n); return i >= 0 ? process.argv[i + 1] : d; };

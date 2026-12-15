@@ -1040,6 +1040,16 @@ void world_set_sim_paused(bool on);
 // Is the page hidden right now (game_registry.h ▸ the page)? Presentation state, this peer only:
 // never decide anything the sim hashes from it.
 bool world_page_hidden();
+// THE GAME'S ANSWER, inside a PAGE_SAVE_ASKED hook (game_registry.h ▸ the page): the player pressed save.
+// ok: the save was made (the file or persist writes are done; the shell waits until they are on storage
+// before it tells the player so). Not ok: it was not, and `why` (a sentence, optional) is shown to the player.
+// No answer at all counts as not saved.
+void world_page_saved(bool ok, const char* why = nullptr);
+void world_page_nothing_to_save();                      // a title screen: the page just reloads
+// THE PAGE'S BUILD IS NO LONGER SERVED (docs/shipping.md ▸ A page open across a release): a release replaced it, so
+// what is not loaded yet will not load. The shell has told the player, with a button that saves and reloads; a
+// game may also say it on a screen of its own. Once true it stays true; never sim state, this peer only.
+bool world_build_gone();
 bool world_sim_paused();
 bool world_sim_hold_allowed();         // true alone; false while anyone else is in the session
 

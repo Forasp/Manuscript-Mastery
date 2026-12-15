@@ -66,4 +66,31 @@ function highPerfGpu() {
 }
 highPerfGpu();
 
+// EXTRA FLAGS FROM THE ENVIRONMENT (CI, 2026-12-14): BLISS_CHROMIUM_ARGS, space-separated, added to every launch a
+// script makes after requiring this file (the same channel hook as above). A GPU-less CI runner sets a software
+// WebGPU adapter here (--enable-unsafe-webgpu, SwiftShader); a flag already in a launch's args is not repeated.
+function extraArgs() {
+  const extra = (process.env.BLISS_CHROMIUM_ARGS || '').split(/\s+/).filter(Boolean);
+  if (!extra.length) return;
+  let pw;
+  try { pw = require('playwright'); } catch (e) { return; }
+  const c = pw.chromium;
+  if (!c || c.__blissExtraArgs) return;
+  c.__blissExtraArgs = true;
+  const name = a => a.split('=')[0];
+  const withArgs = o => {
+    o = Object.assign({}, o);
+    o.args = (o.args || []).filter(a => !extra.some(x => name(x) === name(a))).concat(extra);
+    return o;
+  };
+  const ch = c._channel;
+  if (!ch) throw new Error('chromium_path: this Playwright has no BrowserType channel; update the BLISS_CHROMIUM_ARGS hook');
+  c._channel = new Proxy(ch, { get(t, k) {
+    const v = Reflect.get(t, k);
+    if (k === 'launch' || k === 'launchPersistentContext') return (params, ...rest) => v.call(t, withArgs(params), ...rest);
+    return v;
+  } });
+}
+extraArgs();
+
 module.exports = resolve();

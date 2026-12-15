@@ -14,6 +14,13 @@ Every `tests/e2e_*.js` runs in Edge; the table lists the main suites, and `docs/
 
 Browsers: **Edge only** (`BLISS_CHROMIUM`); the suites do not use a downloaded Chromium or Chrome.
 
+**In CI:** `.github/workflows/e2e.yml` runs the functional browser suites every night and on demand. GitHub's runners have
+no GPU: `e2e_webgpu.js` checks the WebGPU renderer there in few frames, the other suites run on the engine's WebGL2
+renderer. `docs/ci-e2e.md` says which suites run there, what that does not prove, and what stays local.
+`BLISS_CHROMIUM_ARGS` (more browser flags), `BLISS_E2E_QUERY` (more query for every page), `BLISS_E2E_HEADED` (Linux: a
+headed browser, under Xvfb) and `BLISS_E2E_SLOW` (a factor on desktop-sized waits) are how CI sets them; all are unset
+locally.
+
 ## The release gate
 
 `tools/release-gate.ps1` (after `. .\tools\dev-env.ps1`) runs every check a release must pass and

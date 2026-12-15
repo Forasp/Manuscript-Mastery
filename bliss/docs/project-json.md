@@ -15,7 +15,7 @@ kept in the file and ignored.
 | `name` | string | the project's folder name | dev server, editor | the project's id. The server writes it on every settings save and on a rename; the listing fills it from the folder. The editor passes it to `bliss_actions_begin` |
 | `title` | string | the start scene's name | build_game.py, editor | the page title of a built game and the name on its boot curtain |
 | `icon` | string | none | build_game.py, export_static.js, editor | a `data:image/...` URI, the built page's favicon. Anything else is ignored (an export also takes a file, under `export`) |
-| `web` | object | none | the player shell, publish_project.js, build_game.py, export_static.js | the player page's messages: `theme` (`background`, `text`, `accent`, `backdrop`, `font`) and `require_webgpu` (default true for an advanced-lighting project: ask before falling back to WebGL2); see `docs/shipping.md` ▸ Robustness |
+| `web` | object | none | the player shell, publish_project.js, build_game.py, export_static.js | the player page's messages: `theme` (`background`, `text`, `accent`, `backdrop`, `font`) and `require_webgpu` (default true for an advanced-lighting project: ask before falling back to WebGL2); see `docs/shipping.md` ▸ Robustness. `build_gone`: the words of the notice a page shows when a release has replaced its build (▸ A page open across a release), each with a default: `title`, `message`, `message_save` (when the game can save), `save`, `reload`, `keep`, `saving`, `failed`, `not_saved`, `retry`, `reload_anyway` |
 | `docview` | object | none | publish_project.js, build_game.py, the player shell | the document view's `forms` (a name and its scale in the hand) and `fonts` (a name and its family list); see `docs/docview.md` ▸ Forms and fonts |
 | `export` | object | none | export_static.js | the static web bundle's title, icon, entry page, co-op signaling URL and pack size; see **Export** |
 | `default_scene` | string | none (a publish takes the first scene) | publish_project.js, dev server (`/api/build`, scene create / rename / delete), editor | the scene a game boots into and the editor opens, as a file name (`main.bscene`). A build with no start scene, or one whose name does not end in `.bscene`, is refused. The server sets it when the first scene is created and keeps it in step on a rename |
@@ -219,7 +219,7 @@ reads none of them. Reference: `docs/lighting.md`, `docs/atmosphere.md`.
 | `ae_comp` | 0 | -8..8 | a bias on the target, in stops |
 | `ae_strength` | 1 | 0..1 | how far it adapts: 1 brings every scene to the key; below 1 a dark room is lifted but stays darker than a bright one |
 | `shadow_work` | 12000 | 0..1000000 | the most casting geometry those redraws cover in one frame (casters reached × 6 faces; the first redraw always goes; 0: no limit) |
-| `small_caster` | 0 | 0..2 (metres) | a caster whose bounding radius is under this casts no sun shadow, and into a lamp's cube only within `small_caster_reach` of it: books on shelves (docs/lighting.md ▸ Books at scale); 0: off |
+| `small_caster` | 0 | 0..2 (metres) | a caster whose bounding radius is under this casts no sun shadow, and into a lamp's cube only within `small_caster_reach` of it: small props on racks (docs/lighting.md ▸ Small props at scale); 0: off |
 | `small_caster_reach` | 1.5 | 0..20 (metres) | how near a lamp a small caster still casts into its cube |
 | `ao_strength` | 0.8 | 0..2 | screen-space ambient occlusion's depth (docs/lighting.md ▸ Ambient occlusion); 0: off. The player's graphics `ssao` switches it per machine (off on Low) |
 | `ao_radius` | 0.4 | 0.05..2 (metres) | how far the occlusion reaches: a book's foot, a shelf's underside |
@@ -433,6 +433,7 @@ What `tools/export_static.js` gives the static web bundle (`docs/shipping.md`), 
 | `entry` | `"index.html"` | the page's file name (a plain `.html` name) |
 | `signal_url` | none | where drop-in co-op signals (`window.BLISS_SIGNAL_URL`). Without it a bundle plays single-player only: a static host has no `/api/signal` |
 | `pack_mb` | 32 | the size of each pack (`--pack-mb` overrides it) |
+| `pack_salt` | `""` | any text: gives every pack other bytes and another name, to replace a bad copy a host keeps by content (`docs/shipping.md` ▸ A page open across a release) |
 | `cache_mb` | 96 | how many MB of fetched room blocks the page keeps (`docs/shipping.md` ▸ Room by room) |
 
 The dev server keeps the block on a settings save; nothing else reads it.

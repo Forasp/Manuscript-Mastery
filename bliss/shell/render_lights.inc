@@ -71,7 +71,7 @@ static int g_shadow_budget = 4;
 static int g_shadow_updates = 4;
 static int g_shadow_work = 12000;                // caster faces redrawn a frame at most (0: no limit)
 static int g_shadow_work_last = 0;               // what the last build handed out (tests, the profiler)
-// SMALL CASTERS (2026-11-28, docs/lighting.md ▸ Books at scale): a caster whose bounding radius is under
+// SMALL CASTERS (2026-11-28, docs/lighting.md ▸ Small props at scale): a caster whose bounding radius is under
 // g_small_caster metres casts into a lamp's cube only within g_small_reach metres of the lamp (and no sun
 // shadow: the shell's cull). 0 = off. The shell sets both from project.json lighting (setModel) and
 // culls with the same rule, so a book moving across the room redraws no lamp's cube it does not reach.
@@ -120,7 +120,7 @@ BLISS_EXPORT void bliss_render_mesh_bounds(int t_idx, float cx, float cy, float 
     float* b = g_mesh_bounds + usize(t_idx) * 4;
     b[0] = cx; b[1] = cy; b[2] = cz; b[3] = r;
 }
-// small casters (docs/lighting.md ▸ Books at scale): radius and reach in milli-metres; 0 radius = off
+// small casters (docs/lighting.md ▸ Small props at scale): radius and reach in milli-metres; 0 radius = off
 BLISS_EXPORT void bliss_set_small_caster(int radius_milli, int reach_milli) {
     g_small_caster = radius_milli > 0 ? float(radius_milli) / 1000.f : 0.f;
     g_small_reach = reach_milli >= 0 ? float(reach_milli) / 1000.f : 1.5f;
@@ -335,7 +335,7 @@ BLISS_EXPORT float* bliss_render_lights(double time_ms) {
     static u32* cast_idx = nullptr;
     static u32 cast_cap = 0;
     if (ninst > cast_cap) { std::free(cast_idx); cast_cap = ninst + 1024; cast_idx = static_cast<u32*>(std::malloc(sizeof(u32) * cast_cap)); }
-    // THE CASTERS (2026-11-28, docs/lighting.md ▸ Books at scale). Once a frame each caster is sorted
+    // THE CASTERS (2026-11-28, docs/lighting.md ▸ Small props at scale). Once a frame each caster is sorted
     // cheaply (its radius from the mesh's bounds): a SMALL one (under small_caster) only ever counts
     // within small_caster_reach of a lamp, so it goes into a coarse spatial grid, by its origin; any
     // other into a list every slot walks. Its hash and world sphere are made LAZILY, the first time a
@@ -597,8 +597,7 @@ static void light_cache_carriers() {
             if (e < 0 || u32(e) >= ENTITY_CAP || g_spr_stamp[e] == g_spr_tick) continue;
             float c[7]; pose_floats(g_entities.world(e), c);
             float* cur = g_spr_curr[e]; float* prv = g_spr_prev[e];
-            const float dx = c[0] - cur[0], dy = c[1] - cur[1], dz = c[2] - cur[2];
-            const bool fresh = g_spr_stamp[e] != g_spr_tick - 1 || dx * dx + dy * dy + dz * dz > 40.f * 40.f;
+            const bool fresh = g_spr_stamp[e] != g_spr_tick - 1 || pose_leapt(cur, c, LEAP_SPRITE_MPS);
             for (int k = 0; k < 7; ++k) { prv[k] = fresh ? c[k] : cur[k]; cur[k] = c[k]; }
             g_spr_stamp[e] = g_spr_tick;
         }

@@ -36,7 +36,7 @@ const char* reading_layout_of(int e);          // mm_player.cpp: the held readin
 
 bool sound_panel_open();   // mm_settings.cpp: Pause > Settings is up
 int spell_pick_serial();   // mm_player.cpp: bumps each time N is pressed
-int g_pause_rows = 4;      // the pause card's rows the scene has (4; 6 with Export and Import: hud_ops.py)
+int g_pause_rows = 4;      // the pause card's rows the scene has (4; 6 with Export and Import: hud_ops.py; 7 with I'm stuck, made here)
 int pause_row_count() { return g_pause_rows; }
 namespace {
 
@@ -72,7 +72,7 @@ int g_med_tip[6], g_med_tip_t[6], g_med_tip_d[6], g_med_badge[6], g_med_badge_t[
 // should control the UI"): the title's rows, the difficulty card's options, the pause card's buttons, made hit-testable at
 // run time as the medallions are (the scene needs no re-author), and the two cards themselves (a click on a card between
 // its rows is the card's, not a click back into the game). hud_menu_row_at names them for mm_player.cpp
-int g_title_row_ids[7] = { -1, -1, -1, -1, -1, -1, -1 }, g_title_opt_ids[3] = { -1, -1, -1 }, g_pause_btn_ids[6] = { -1, -1, -1, -1, -1, -1 };
+int g_title_row_ids[7] = { -1, -1, -1, -1, -1, -1, -1 }, g_title_opt_ids[3] = { -1, -1, -1 }, g_pause_btn_ids[7] = { -1, -1, -1, -1, -1, -1, -1 };
 int g_title_card_id = -1, g_pause_card_id = -1;
 static void make_hit(int e) { if (e >= 0) game::world_ui_set(e, bliss::UIF_INTERACTIVE, 1.f); }
 // A LINE'S NODES BY SLOT (the run panel's design C, the lead 2026-12-11): slot 0 the icon at the line's left end, slot 1 a
@@ -1104,7 +1104,7 @@ void hud_frame(int, HudState* h, float dt_ms) {
         };
         enum { N_MENU, N_ALM, N_DIAL, N_HAND, N_MARK, N_RNAME, N_RFILL, N_RPROG, N_PERIOD, N_CLOCK, N_DATE, N_RUN, N_PAUSED,
                N_DIFF, N_DIFF_T, N_PAUSE, N_PCARD, N_PTITLE, N_CONTROLS, N_DIV, N_COUNT };
-        static int med[6], med_g[6], chip[4], chip_t[4], res[5], res_i[5], res_t[5], pbtn[6], pbtn_t[6];
+        static int med[6], med_g[6], chip[4], chip_t[4], res[5], res_i[5], res_t[5], pbtn[7], pbtn_t[7];
         static int stamp = -1;
         const int st = hud_stamp();
         if (st != stamp) {
@@ -1129,8 +1129,36 @@ void hud_frame(int, HudState* h, float dt_ms) {
                 std::snprintf(nm, sizeof(nm), "HUD Pause Button %d Text", k); pbtn_t[k] = find_object(nm);
             }
             g_pause_rows = (pbtn[4] >= 0 && pbtn[5] >= 0) ? 6 : 4;
-            for (int k = 0; k < 6; ++k) { g_pause_btn_ids[k] = k < g_pause_rows ? pbtn[k] : -1; make_hit(g_pause_btn_ids[k]); }
             g_pause_card_id = find_object("HUD Pause Card");
+            // I'M STUCK: the card's last row (the v0.1.2 playtest's ruling), made here under the authored ones, in their style
+            // and at their spacing, the card a row taller. Offsets from its right and bottom are measured inward
+            pbtn[6] = pbtn_t[6] = -1;
+            if (g_pause_rows == 6 && g_pause_card_id >= 0) {
+                pbtn[6] = game::world_ui_add(g_pause_card_id, bliss::UI_PANEL);
+                if (pbtn[6] >= 0) {
+                    const float b[][2] = { { bliss::UIF_ANCHOR_MIN_X, 0.f }, { bliss::UIF_ANCHOR_MIN_Y, 0.f }, { bliss::UIF_ANCHOR_MAX_X, 0.f },
+                                           { bliss::UIF_ANCHOR_MAX_Y, 0.f }, { bliss::UIF_OFFSET_L, 60.f }, { bliss::UIF_OFFSET_T, 393.1f },
+                                           { bliss::UIF_OFFSET_R, -310.f }, { bliss::UIF_OFFSET_B, -433.1f }, { bliss::UIF_BG_A, 0.f },
+                                           { bliss::UIF_BORDER_W, 1.f }, { bliss::UIF_RADIUS, 4.f }, { bliss::UIF_VISIBLE, 1.f } };
+                    for (const auto& kv : b) game::world_ui_set(pbtn[6], int(kv[0]), kv[1]);
+                    pbtn_t[6] = game::world_ui_add(pbtn[6], bliss::UI_TEXT);
+                    if (pbtn_t[6] >= 0) {
+                        const float t[][2] = { { bliss::UIF_ANCHOR_MIN_X, 0.f }, { bliss::UIF_ANCHOR_MIN_Y, 0.f }, { bliss::UIF_ANCHOR_MAX_X, 1.f },
+                                               { bliss::UIF_ANCHOR_MAX_Y, 1.f }, { bliss::UIF_OFFSET_L, 0.f }, { bliss::UIF_OFFSET_T, 11.7f },
+                                               { bliss::UIF_OFFSET_R, 0.f }, { bliss::UIF_OFFSET_B, 0.f }, { bliss::UIF_TEXT_SIZE, 14.3f },
+                                               { bliss::UIF_ALIGN, 1.f }, { bliss::UIF_BG_A, 0.f }, { bliss::UIF_VISIBLE, 1.f } };
+                        for (const auto& kv : t) game::world_ui_set(pbtn_t[6], int(kv[0]), kv[1]);
+                        game::world_ui_set_font(pbtn_t[6], "Cinzel");
+                        game::world_ui_set(pbtn_t[6], bliss::UIF_TEXT_WEIGHT, 400.f);
+                        char ls[48];
+                        set_text(pbtn_t[6], text_of(ls, sizeof(ls), "pause.stuck", "I'm stuck"));
+                    }
+                    game::world_ui_set(g_pause_card_id, bliss::UIF_OFFSET_T, -235.9f);
+                    game::world_ui_set(g_pause_card_id, bliss::UIF_OFFSET_B, -235.9f);
+                    g_pause_rows = 7;
+                }
+            }
+            for (int k = 0; k < 7; ++k) { g_pause_btn_ids[k] = k < g_pause_rows ? pbtn[k] : -1; make_hit(g_pause_btn_ids[k]); }
             make_hit(g_pause_card_id);
             for (int k = 0; k < 5; ++k) {
                 std::snprintf(nm, sizeof(nm), "HUD Resource %d", k); res[k] = find_object(nm);
@@ -2232,7 +2260,7 @@ int hud_menu_row_at(int node, int* row) {
     auto is = [&](int id) { return id >= 0 && (node == id || up == id); };
     for (int k = 0; k < 7; ++k) if (is(g_title_row_ids[k])) { *row = k; return MROW_TITLE; }
     for (int k = 0; k < 3; ++k) if (is(g_title_opt_ids[k])) { *row = k; return MROW_TITLE_OPTION; }
-    for (int k = 0; k < 6; ++k) if (is(g_pause_btn_ids[k])) { *row = k; return MROW_PAUSE; }
+    for (int k = 0; k < 7; ++k) if (is(g_pause_btn_ids[k])) { *row = k; return MROW_PAUSE; }
     if (is(g_title_card_id) || is(g_pause_card_id)) return MROW_CARD;
     return MROW_NONE;
 }
