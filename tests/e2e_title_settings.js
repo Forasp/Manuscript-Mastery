@@ -97,6 +97,11 @@ const NAMES = ['Title', 'Title Row 1', 'Title Row 4', 'Title Card', 'Sound Panel
 
     if (await until(() => shown('Title'), 3600)) r.ok('the title is up');
     else throw new Error('the title never showed');
+    // the corner says which build this is: a release's tag, or "dev" and the commit (tools/version.cmake)
+    const stampId = (await game.ids(page, ['Title Stamp']))['Title Stamp'];
+    const stamp = stampId === undefined ? '' : await text(stampId);
+    if (/^(v\d+\.\d+\S*|dev \u00b7 [0-9a-f]{7,})$/.test(stamp)) r.ok(`the corner names the build: "${stamp}"`);
+    else r.fail(`the corner does not name the build: "${stamp}"`);
     await game.frames(page, 20);
     await shot('00_title');
     // ---- 1: open by a click; change two settings by clicks; close by Back ----

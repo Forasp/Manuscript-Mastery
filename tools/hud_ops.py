@@ -459,7 +459,7 @@ def hud_ops(op, obj, has_rich, has_fonts=False):
         ntext(f'$tcred{k}', '', dict(TL, offset_l=0, offset_t=d(30 * k), offset_r=d(704), offset_b=d(30 * k + 28), text_size=d(20),
                                      **col('fg', TXT)), parent='$title_cred_body')
     # the build stamp, bottom right (the bottom edge otherwise clear)
-    ntext('$title_stamp', 'v0.1 · build', dict({'anchor_min_x': 1, 'anchor_min_y': 1, 'anchor_max_x': 1, 'anchor_max_y': 1},
+    ntext('$title_stamp', 'dev', dict({'anchor_min_x': 1, 'anchor_min_y': 1, 'anchor_max_x': 1, 'anchor_max_y': 1},
                                                     offset_l=-d(300), offset_t=-d(40), offset_r=-d(24), offset_b=-d(14), text_size=d(18),
                                                     align=2, **col('fg', TXT_LO, 0.55)), parent='$title', name='Title Stamp')
     obj('HUD', (0, 0, 0), {'MMHud': {**hud_extra, 'crosshair': '$cross', 'target': '$target', 'status': '$status', 'ledger': '$ledger',
