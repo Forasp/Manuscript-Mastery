@@ -26,7 +26,7 @@ browser setting can turn them on.
 - Never a merge or a pull request.
 
 Before tagging, run the local gate on the commit: `tools/export-web.ps1` exports the same bundle
-(packs of 20 MB) and boots it in a browser from a plain static server, with and without HTTP Range.
+(the same packs) and boots it in a browser from a plain static server, with and without HTTP Range.
 CI has no GPU, so it cannot boot the game itself.
 
 ## What the workflow does (`.github/workflows/deploy-web.yml`)
@@ -36,7 +36,8 @@ CI has no GPU, so it cannot boot the game itself.
      fonts), restoring earlier pulls from the Actions cache, so only changed art is fetched. A pull
      over 3 GB stops the build;
    - builds the web engine (Emscripten, Release);
-   - exports the bundle in packs of 20 MB (Cloudflare allows 25 MiB a file);
+   - exports the bundle in packs of the size `project/project.json` sets (`export.pack_mb`; Cloudflare
+     allows 25 MiB a file);
    - copies `deploy/web/_headers` into it;
    - checks it with `tools/check_web_bundle.py`: no file of 25 MiB or more, under 90,000 files, no
      source maps or source files, `data/dir.json` consistent, the host config assets-only, and no
