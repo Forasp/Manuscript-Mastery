@@ -1228,6 +1228,9 @@ void light_row(int held) {
 // reach across the floor, and only one above the eye loses some to height. PRESENTATION: a bright line
 // round the book's edges (world_outline_set), steady -- it was a warm tint, which barely showed on a floor book.
 // The books are found once a mark is set (the house's home pass, cached), and again every few seconds
+// ON EASY THROUGH EVERYTHING (the director's ruling): a book of the marked shelf shows its whole outline through walls,
+// furniture and the books on it; on Normal and Hard only what is in view. The house's own difficulty says which (the host's,
+// in co-op), so it follows a Continue or a new run by itself; the reach and the same-room rule are the same on all
 int g_mark_glow_n = 0;                            // (tests: books glowing this frame, mm_debug_mark_glow)
 void mark_glow_frame(int pe, const PlayerState* p) {
     static std::vector<int> books, lit;
@@ -1288,7 +1291,10 @@ void mark_glow_frame(int pe, const PlayerState* p) {
     // set as a book comes into reach, and again if the engine has let it go (a load, a new run: a new world has nothing
     // outlined); cleared as it leaves. The outline is its own line round the book: the hover's and the hint's tints are theirs
     for (int x : lit) if (std::find(now.begin(), now.end(), x) == now.end()) game::world_outline_clear(x);
-    for (int x : now) if (!game::world_outlined(x)) game::world_outline_set(x, 1.f, 0.8f, 0.2f, 1.f, 3.f, 0);
+    static int as_set = 0;
+    const int flags = difficulty_now() == DIFF_EASY ? game::OUTLINE_THROUGH : 0;
+    for (int x : now) if (flags != as_set || !game::world_outlined(x)) game::world_outline_set(x, 1.f, 0.8f, 0.2f, 1.f, 3.f, flags);
+    as_set = flags;
     lit.swap(now);
     g_mark_glow_n = int(lit.size());
 }
@@ -2963,6 +2969,18 @@ extern "C" EMSCRIPTEN_KEEPALIVE int mm_debug_ui_high() { return int(game::W_enti
 namespace mm { extern char g_objective_dbg[480]; }
 // (e2e: the objectives -- the HUD's line and note this frame -- and how many books Mark Shelf has glowing)
 extern "C" EMSCRIPTEN_KEEPALIVE const char* mm_debug_objective() { return mm::g_objective_dbg; }
+// (e2e_mark_easy: the shelf `item` belongs on, marked, with the whole room's reach or the spell's first)
+extern "C" EMSCRIPTEN_KEEPALIVE int mm_debug_mark_home(int item, int whole_room) {
+    using namespace mm;
+    auto* p = state_of<PlayerState>(T.player, local_player());
+    const int home = item >= 0 && state_of<ItemState>(T.item, item) ? shelf_home_slot(item) : -1;
+    if (!p) return -1;
+    p->mark_slot = home;
+    const i32 ids[2] = { i32(fact_hash("mark.ten")), i32(fact_hash("mark.room")) };
+    for (i32& u : p->upgrades) if (u == ids[0] || u == ids[1]) u = 0;
+    if (whole_room) for (i32 id : ids) for (i32& u : p->upgrades) if (!u) { u = id; break; }
+    return home;
+}
 extern "C" EMSCRIPTEN_KEEPALIVE int mm_debug_mark_glow() { return mm::g_mark_glow_n; }   // (e2e_hands: what the hands play and hold)
 // (e2e_hands, FP-12: the held book's sharp cover, "<wanted>|<set>": wanted "" -- none published; set "" -- not yet streamed)
 extern "C" EMSCRIPTEN_KEEPALIVE const char* mm_debug_held_material() { return mm::g_held_material; }
