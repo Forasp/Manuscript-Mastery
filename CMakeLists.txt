@@ -174,6 +174,12 @@ if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/bliss/engine/ui/rich_text.h")
     endif()
 endif()
 
+# The public web build (MM_PUBLIC_BUILD, set by the deploy) ships the engine's public runtime too: the
+# exports that write game state from the page are left out of it (bliss/CMakeLists.txt BLISS_PUBLIC,
+# bliss/docs/shipping.md > The public build).
+if(MM_PUBLIC_BUILD)
+    set(BLISS_PUBLIC ON CACHE BOOL "Also build the public runtime (public/)" FORCE)
+endif()
 add_subdirectory(bliss)
 
 # ---- native tests ------------------------------------------------------------------------

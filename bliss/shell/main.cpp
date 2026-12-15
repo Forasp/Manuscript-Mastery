@@ -89,6 +89,23 @@ static float rich_js_measure(const bliss::RichFont& f, const char* s, int len, v
 #else
 #define BLISS_EXPORT extern "C"
 #endif
+// THE PUBLIC RUNTIME (2026-12-14; CMakeLists BLISS_PUBLIC, docs/shipping.md > The public build): the
+// exports that write state from the page are BLISS_DEV_EXPORT. A public runtime (BLISS_PUBLIC) leaves
+// them out of the wasm; every other build exports them as before. tools/check_public_exports.js
+// keeps the list (and fails a public wasm that has any of them).
+#if defined(__EMSCRIPTEN__) && defined(BLISS_PUBLIC)
+#define BLISS_DEV_EXPORT extern "C"
+#else
+#define BLISS_DEV_EXPORT BLISS_EXPORT
+#endif
+// 1 in the public runtime: the shells leave out what it does not offer (shell/game.html: ?host / ?join)
+BLISS_EXPORT int bliss_public_build() {
+#ifdef BLISS_PUBLIC
+    return 1;
+#else
+    return 0;
+#endif
+}
 
 using namespace bliss;
 
@@ -1369,7 +1386,7 @@ static bool nudge_of(i32 e, float* d) {
         for (u32 k = 0; k < g_nudge_n; ++k) if (g_nudge_e[k] == x) { d[0] = g_nudge_d[k][0]; d[1] = g_nudge_d[k][1]; d[2] = g_nudge_d[k][2]; return true; }
     return false;
 }
-BLISS_EXPORT void bliss_set_predict_local(int on) { g_predict_local = on != 0; }
+BLISS_DEV_EXPORT void bliss_set_predict_local(int on) { g_predict_local = on != 0; }
 BLISS_EXPORT int bliss_predict_local() { return g_predict_local ? 1 : 0; }
 
 // TELEPORTED THIS TICK (world_teleport): meshes at or under these arrive — their blend starts
@@ -4674,7 +4691,7 @@ BLISS_EXPORT int bliss_bsb_load_additive(int byte_len, const char* id) {
 // else. Returns 0 when no scene is loaded under that id — which a caller may
 // legitimately ignore, since "make sure the shop is not up" is a reasonable
 // thing to ask twice.
-BLISS_EXPORT int bliss_scene_unload(const char* id) {
+BLISS_DEV_EXPORT int bliss_scene_unload(const char* id) {
     const int i = loaded_find(id);
     if (i < 0) return 0;
     for (i32 k = g_loaded[i].root_count; k > 0; --k)
@@ -4976,8 +4993,8 @@ BLISS_EXPORT int bliss_snapshot_check(int byte_len) {
 BLISS_EXPORT const char* bliss_snapshot_error() { return g_load_error; }
 
 // ---- object exports ---------------------------------------------------------
-BLISS_EXPORT void bliss_scene_new(const char* name) { scene_new(name); }
-BLISS_EXPORT void bliss_scene_finish() { scene_finish(); }
+BLISS_DEV_EXPORT void bliss_scene_new(const char* name) { scene_new(name); }
+BLISS_DEV_EXPORT void bliss_scene_finish() { scene_finish(); }
 BLISS_EXPORT void bliss_sim_reset() { g_engine.reset_sim(); }
 BLISS_EXPORT const char* bliss_scene_name() { return g_scene_name; }
 BLISS_EXPORT void bliss_set_scene_name(const char* n) {
@@ -5292,7 +5309,7 @@ BLISS_EXPORT int bliss_attach(int t, int e) { return g_comps.attach(u32(t), e); 
 BLISS_EXPORT void bliss_detach(int t, int e) { g_comps.detach(u32(t), e); }
 BLISS_EXPORT int bliss_comp_has(int t, int e) { return g_comps.has(u32(t), e) ? 1 : 0; }
 BLISS_EXPORT int bliss_comp_get(int t, int e, int f) { return g_comps.get_field(u32(t), e, u32(f)); }
-BLISS_EXPORT void bliss_comp_set(int t, int e, int f, int v) { g_comps.set_field(u32(t), e, u32(f), v); }
+BLISS_DEV_EXPORT void bliss_comp_set(int t, int e, int f, int v) { g_comps.set_field(u32(t), e, u32(f), v); }
 BLISS_EXPORT int bliss_comp_count(int t) { return int(g_comps.instance_count(u32(t))); }
 BLISS_EXPORT int bliss_comp_instance_entity(int t, int i) {
     return g_comps.instance_entity(u32(t), u32(i));
@@ -5713,7 +5730,7 @@ BLISS_EXPORT int bliss_frame_hook_violation() {
 // ---- command exports --------------------------------------------------------
 // The engine has no verbs of its own: every command is the game's, on the game channel, with
 // an op the game defines (game_register_cmd_range) — applied at the tick boundary.
-BLISS_EXPORT void bliss_cmd_game(int op, int entity, int a, int b, int c, int d) {
+BLISS_DEV_EXPORT void bliss_cmd_game(int op, int entity, int a, int b, int c, int d) {
     submit_cmd({ entity, a, b, c, d, 0, 0, 1000, 4, u8(op) });
 }
 
@@ -6287,7 +6304,7 @@ BLISS_EXPORT const float* bliss_cursor_plane(float px, float py, float plane_y) 
 BLISS_EXPORT int bliss_selection_count() { return game::player_selection_count(); }
 BLISS_EXPORT const int* bliss_selection_list() { return game::player_selection_list(); }
 BLISS_EXPORT unsigned bliss_selection_version() { return game::player_selection_version(); }
-BLISS_EXPORT void bliss_select_single(int e) { game::player_select_single(e); }
+BLISS_DEV_EXPORT void bliss_select_single(int e) { game::player_select_single(e); }
 BLISS_EXPORT void bliss_select_toggle(int e) { game::player_select_toggle(e); }
 BLISS_EXPORT void bliss_select_clear() { game::player_select_clear(); }
 
@@ -7466,7 +7483,7 @@ BLISS_EXPORT int bliss_game_escape() { return game::world_escape_offer(); }
 // ---- services a game's screens call: the shell side (game.html drains these) ----
 BLISS_EXPORT int bliss_sim_held() { return g_sim_held ? 1 : 0; }
 // the game's world_set_sim_paused, for a shell or a test (a joiner's hold is refused the same way)
-BLISS_EXPORT void bliss_set_sim_paused(int on) { game::world_set_sim_paused(on != 0); }
+BLISS_DEV_EXPORT void bliss_set_sim_paused(int on) { game::world_set_sim_paused(on != 0); }
 // a joiner's shell: the host has held (1) or released (0) its sim (bliss_net.js 'pause'). A pause
 // holds only alone, so a host with joiners never holds; kept for a host that still says so.
 BLISS_EXPORT void bliss_net_shell_host_paused(int on) { g_net_host_paused = on != 0; }
