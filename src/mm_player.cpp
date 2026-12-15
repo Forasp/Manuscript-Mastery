@@ -2963,6 +2963,36 @@ extern "C" EMSCRIPTEN_KEEPALIVE int mm_debug_home_slot() {
     return p && p->held >= 0 ? mm::shelf_home_slot(p->held) : -1;
 }
 // (the hands' shots: their cast once, as Q would play it, without a spell to hand)
+// (e2e_pick_stack: what the hands would take; the k-th loose thing of a mesh in the keeper's room, the nearest first; and
+//  one laid on its side at a place, its height along +X, as a pile has it)
+extern "C" EMSCRIPTEN_KEEPALIVE int mm_debug_target() { return mm::g_view.what == mm::Q_ITEMS ? mm::g_view.target : -1; }
+extern "C" EMSCRIPTEN_KEEPALIVE int mm_debug_loose_of_mesh(int kind, int k) {
+    using namespace mm;
+    static const char* const MESHES[] = { "SM_Book_CaseBox", "SM_Vol_Octavo_36", "SM_Vol_Octavo_20", "SM_Vol_Quarto_45", "SM_Vol_Folio_45" };
+    if (kind < 0 || kind >= 5) return -1;
+    const char* mesh = MESHES[kind];
+    const int pe = local_player();
+    auto& comps = game::W_comps();
+    std::vector<std::pair<i64, int>> found;
+    if (pe < 0 || T.item < 0 || T.mesh < 0) return -1;
+    for (u32 i = 0, n = comps.instance_count(u32(T.item)); i < n; ++i) {
+        const int e = comps.instance_entity(u32(T.item), i);
+        const auto* it = static_cast<const ItemState*>(comps.instance_state(u32(T.item), i));
+        if (it->mode != IM_LOOSE || !in_world(e) || !comps.has(u32(T.mesh), e)) continue;
+        const char* m = game::W_table().get_str(u32(comps.get_field(u32(T.mesh), e, 0)));
+        if (!m || std::strcmp(m, mesh)) continue;
+        if (it->cat < 0 || catalog().items[it->cat].curse >= 0 || catalog().items[it->cat].forbidden != FB_NONE) continue;
+        found.push_back({ i64(fp_milli(bliss::fp_length(world_pos(e) - world_pos(pe)))), e });
+    }
+    std::sort(found.begin(), found.end());
+    return k >= 0 && k < int(found.size()) ? found[size_t(k)].second : -1;
+}
+extern "C" EMSCRIPTEN_KEEPALIVE void mm_debug_lay(int e, int x_milli, int y_milli, int z_milli) {
+    using namespace mm;
+    if (state_of<ItemState>(T.item, e))
+        physics().teleport(e, Vec3fp{ milli_fp(x_milli), milli_fp(y_milli), milli_fp(z_milli) },
+                           bliss::Quatfp{ fp::from_int(0), fp::from_int(0), milli_fp(-707), milli_fp(707) });
+}
 extern "C" EMSCRIPTEN_KEEPALIVE int mm_debug_page_is_held() { return mm::g_page_is_held ? 1 : 0; }
 extern "C" EMSCRIPTEN_KEEPALIVE void mm_debug_hands_cast() { mm::g_hands_cast = true; }
 // (e2e_hands: the reader's page turn, as PageNext turns it -- world_reading_turn and the hands' read_turn; 1 when it turned)
