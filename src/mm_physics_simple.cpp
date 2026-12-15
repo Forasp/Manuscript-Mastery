@@ -564,9 +564,21 @@ public:
         const fp dt = fp::from_ratio(1, hz);
         game::WorldPhysHit g;
         const Vec3fp down{ fp::from_int(0), fp::from_int(-1), fp::from_int(0) };
-        const Vec3fp ro{ at.x, at.y + step, at.z };
+        // A BODY STANDING STILL NEVER STEPS UP. A walk looks for ground from a step above the feet, and so climbs stairs; a still
+        // body looked for it there too would climb on its own: up a case's shelves (0.34 m apart, less than a step), or up
+        // through anything solid it is inside (the ray hits at once, at its own start). Pressed to a case the body's centre is
+        // a radius off and neither can happen, but one can be put there, by a load onto a room whose furniture has moved. So a
+        // still body settles by a few centimetres at most, and inside something solid it stays; a walk climbs out, as ever
+        const bool still = !delta.x.raw && !delta.z.raw;
+        const fp rise = still ? milli_fp(UM(60)) : step;
+        const Vec3fp ro{ at.x, at.y + rise, at.z };
         const fp below = milli_fp(UM(600));
-        if (game::world_phys_raycast(ro, down, step + below, MASK_STATIC, &g, -1) && (!vy || *vy >= 0 || g.point.y >= at.y - milli_fp(UM(60)))) {
+        const bool ground = game::world_phys_raycast(ro, down, rise + below, MASK_STATIC, &g, -1);
+        if (still && ground && g.t.raw <= 0) {
+            if (vy) *vy = 0;
+            return from;
+        }
+        if (ground && (!vy || *vy >= 0 || g.point.y >= at.y - milli_fp(UM(60)))) {
             at.y = g.point.y;
             if (vy) *vy = 0;
         } else if (vy) {

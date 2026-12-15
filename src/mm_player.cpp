@@ -1649,7 +1649,8 @@ static Vec3fp pred_step(const PlayerState* p, int packed, u32 yaw, Vec3fp at, i3
     int f = 0, s = 0; bool cr = false;
     unpack_intent(packed, &f, &s, &cr);
     const bool sprinting = intent_sprint(packed) && !cr;
-    if (f == 0 && s == 0) return at;                       // player_motion moves (and falls) only while walking
+    if (f == 0 && s == 0)                                  // a still body has the ground under it checked too, as in player_motion
+        return physics().move_character_vy(at, Vec3fp{ fp::from_int(0), fp::from_int(0), fp::from_int(0) }, milli_fp(p->radius), vy);
     const Vec3fp fwd = { bliss::fp_sin(yaw), fp::from_int(0), bliss::fp_cos(yaw) };
     Vec3fp dir = fwd * milli_fp(f * 1000) + right_of(yaw) * milli_fp(s * 1000);
     dir = bliss::fp_normalize(dir);
@@ -2764,6 +2765,13 @@ void player_motion(u64) {
             const fp step = fp::from_ratio(speed, 1000 * i64(hz));
             bliss::Transform& t = game::W_entities().local(e);
             t.pos = physics().move_character(e, t.pos, dir * step, milli_fp(p->radius));
+        } else {
+            // STANDING STILL, THE GROUND STILL COUNTS (found by the trapdoor check): gravity and the
+            // ground check ran only for a walking body, so a keeper idle on a floor that went (the Undercroft trapdoor
+            // opening, any surface deactivated), or who let go of the keys mid-fall, hung in the air until a key was pressed.
+            // No move, the same check: it stands where it stands, or falls
+            bliss::Transform& t = game::W_entities().local(e);
+            t.pos = physics().move_character(e, t.pos, Vec3fp{ fp::from_int(0), fp::from_int(0), fp::from_int(0) }, milli_fp(p->radius));
         }
         game::W_entities().local(e).rot = yaw_quat(u32(p->yaw));
         // the eye eases to its height (crouching is not a teleport)

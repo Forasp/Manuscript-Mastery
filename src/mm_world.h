@@ -282,7 +282,8 @@ void run_finish(uint32_t ending = 0);
 
 // ---- simulacra and peers (mm_player.cpp, mm_peers.cpp) ----------------------------------------
 int simulacrum_join(int slot);                       // a body for this peer slot, host curses split into it; -1
-void simulacrum_leave(int slot);                     // its curses merge back into the host, the body goes
+void simulacrum_leave(int slot);
+void object_shown_set(int e, bool on);               // a puzzle's activate / deactivate effect on an object (tests drive it)                     // its curses merge back into the host, the body goes
 int body_for_slot(int slot);
 void copies_restore();                         // after a load, at its first tick: each saved copy's peer and is_host from copy_slot
 void quick_save_now();                          // the host's quick save to mm/quick.sav (+ mm/quick.scene)
