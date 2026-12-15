@@ -1459,6 +1459,15 @@ void hud_frame(int, HudState* h, float dt_ms) {
                     set_text(row_n[0], text_of(b, sizeof(b), "title_menu.rows.continue_newer", "from a newer version"));
                 set_text(row_n[2], title_row_enabled(2) ? "" : text_of(b, sizeof(b), "title_menu.rows.new_game_plus_after_ending", "after an ending"));
                 set_text(row_n[3], "");                           // (its code panel: mm_coop.cpp)
+                // NO CO-OP OFFERED (the public site, coop_offered): Join's row hidden, Settings and Credits close the gap,
+                // each into the row above's place (slice.bscene's Title Rows 3 and 4: top 533.3 / 591.7, bottom -580 / -638.3)
+                if (!coop_offered()) {
+                    static const float TOP[2] = { 533.3f, 591.7f }, BOT[2] = { -580.f, -638.3f };
+                    for (int k = 4; k <= 5; ++k) if (rows[k] >= 0) {
+                        game::world_ui_set(rows[k], bliss::UIF_OFFSET_T, TOP[k - 4]);
+                        game::world_ui_set(rows[k], bliss::UIF_OFFSET_B, BOT[k - 4]);
+                    }
+                }
                 static const char* const DK[3] = { "easy", "normal", "hard" };
                 static const char* const DN[3] = { "Easy", "Normal", "Hard" };
                 static const char* const DL[3] = { "Your Commonplace Book notes each room for you. Hints are free.",
@@ -1488,7 +1497,8 @@ void hud_frame(int, HudState* h, float dt_ms) {
             const int sel = title_sel(), cs = title_card();
             for (int k = 0; k < 7; ++k) {
                 const bool en = title_row_enabled(k);
-                if (rows[k] >= 0) game::world_ui_set(rows[k], bliss::UIF_VISIBLE, k == 6 ? 0.f : 1.f);   // (Quit: desktop builds)
+                // (Quit: desktop builds; Join co-op: where co-op is offered, coop_offered)
+                if (rows[k] >= 0) game::world_ui_set(rows[k], bliss::UIF_VISIBLE, k == 6 || (k == 3 && !coop_offered()) ? 0.f : 1.f);
                 const bool on = en && k == sel && cs < 0 && !title_credits();
                 const bool opened = en && k == sel && (cs >= 0 || title_credits());
                 rgb(rows[k], bliss::UIF_BG_R, acc, opened ? 1.f : on ? 0.22f : 0.f);

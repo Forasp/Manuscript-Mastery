@@ -1256,6 +1256,10 @@ std::vector<unsigned char> g_load_buf;
 // on, and the save was laid over the played-on world): the load is a request performed frames later; watched until the
 // engine says how it went, a refusal shows, so no one plays on in a world they think was loaded
 int g_load_watch = 0;
+// THE TITLE'S NEW GAME PLUS, FROM THE SAVE (the public-build review): the row once opened on a
+// browser pref (mm.finished) and began NG+ from the house behind the title; now it loads the quick save and, once that
+// has landed, begins NG+ from it only if its run has finished (an ending tried, a Turning, the run's end)
+bool g_ngplus_after_load = false;
 void quick_save() {
     // the save is the host's (GDD §4.9): a joiner's world is a copy, and the engine refuses its writes
     if (!net_is_host()) { message(MSG_WARN, "Only the librarian keeps the save."); return; }
@@ -1500,6 +1504,28 @@ int row_frame_shown() { return g_row_shown; }
 void shelf_glow(int key, const int* slots, int n, float radius, float gain) { shelf_glow_at(key, slots, n, radius, gain); }
 int row_frame_kind(int slot) { Vec3fp l{}; return row_frame_at(slot, &l, nullptr); }
 bool run_ngplus_pending() { return g_run.active && g_run.ngplus; }
+bool run_finished(const LibraryState* lb) { return lb && (lb->run_end || lb->turned || lb->ending); }
+void title_ngplus_arm() { g_ngplus_after_load = true; }
+bool title_ngplus_choose() {
+    if (const char* no = quick_load_refusal()) { message(MSG_WARN, "%s", no); return false; }
+    title_ngplus_arm();
+    quick_load();
+    return true;
+}
+int title_ngplus_landed(double now_ms) {
+    if (!g_ngplus_after_load) return -1;
+    g_ngplus_after_load = false;
+    if (run_finished(library())) { request_run(true, now_ms); return 1; }
+    say(MSG_INFO, "endings.ngplus.after_ending", "New Game Plus opens once an ending has been tried.");
+    return 0;
+}
+bool run_pending_carries_exemplar() {
+    const PlayerState* ex = state_of<PlayerState>(T.player, body_for_slot(0));
+    return g_run.active && ex && !std::memcmp(g_run.known, ex->known, sizeof(g_run.known)) &&
+           !std::memcmp(g_run.journal, ex->journal, sizeof(g_run.journal)) && !std::memcmp(g_run.parts, ex->parts, sizeof(g_run.parts)) &&
+           !std::memcmp(g_run.spells, ex->spells, sizeof(g_run.spells)) && !std::memcmp(g_run.upgrades, ex->upgrades, sizeof(g_run.upgrades)) &&
+           g_run.bag_slots == ex->bag_slots;
+}
 int run_pending_turned() { return g_run.active ? g_run.turned : 0; }
 void run_pending_drop() { g_run.active = false; }
 namespace {
@@ -1664,12 +1690,14 @@ bool mm_frame(double now_ms, float dt) {
             // in its scenes, so no one plays on in a half-laid save (game core, 2026-12-08)
             message(MSG_WARN, "Could not load: %s. The house is as it was built.", game::world_serial_error());
             g_load_watch = 0;
+            g_ngplus_after_load = false;
             game::world_scene_go(game::world_scene_id(0));
             L.synced = false;
         }
         else if (st > 0) {
             g_load_watch = 0;
             save_after_load(quick_save_version());        // its version's migrations, then this build's house (mm_save_compat.cpp)
+            title_ngplus_landed(now_ms);
         }
         else --g_load_watch;
     }
@@ -1820,7 +1848,10 @@ bool mm_frame(double now_ms, float dt) {
                     else { close_title(); quick_load(); }
                 }
                 else if (s == 1) { g_title_card = true; g_title_card_sel = 1; }
-                else if (s == 2) { close_title(); request_run(true, now_ms); }
+                else if (s == 2) {                 // New Game Plus: the save's own run, once it has finished (above)
+                    if (const char* no = quick_load_refusal()) message(MSG_WARN, "%s", no);
+                    else { close_title(); title_ngplus_choose(); }
+                }
                 else if (s == 3) coop_join_set_open(true);
                 else if (s == 4) sound_panel_set_open(true);
                 else if (s == 5) g_title_credits = true;
@@ -2184,10 +2215,7 @@ bool mm_frame(double now_ms, float dt) {
             const LibraryState* lb = library();
             if (!lb || !lb->turning) turning_held = -1.0;
             else turning_held = turning_held < 0.0 ? 0.0 : turning_held + double(dt) * 1000.0;
-            // NEW GAME PLUS AFTER ANY ENDING (design ruling, 2026-11-28: "After any ending"): the first ending tried opens the
-            // title's NG+ row for this browser from then on
-            static bool told = false;
-            if (lb && lb->ending && !told) { told = true; game::world_persist_set("mm.finished", "1"); }
+            // (NEW GAME PLUS AFTER ANY ENDING, a design ruling: the title's NG+ row reads it from the save, g_ngplus_after_load)
             if (lb && lb->turning && !g_run.active && net_is_host() && turning_held >= TURNING_BEAT_MS) request_run(true, now_ms);
         }
         // the bag of holding: holding something puts it in; empty hands take the last out
@@ -2442,15 +2470,14 @@ bool dev_mode() {
 int title_sel() { return g_title_sel; }
 int title_card() { return g_title_card ? g_title_card_sel : -1; }
 bool title_credits() { return g_title_credits; }
-// a title row that can be chosen: Continue with a save, NG+ once a run has finished at the Turning (this browser has
-// seen one), Join co-op (its code panel, mm_coop.cpp), Quit only on a desktop build
+// a title row that can be chosen: Continue with a save, NG+ with a save (it begins only if that save's run has finished),
+// Join co-op (its code panel, mm_coop.cpp), Quit only on a desktop build
 bool title_row_enabled(int k) {
-    char b[8] = "";
     switch (k) {
     case 0: return game::world_file_size("mm/quick.sav") > 0;
     case 1: return true;
-    case 2: return game::world_persist_get("mm.finished", b, int(sizeof(b))) > 0 && b[0] == '1';
-    case 3: return true;                                  // Join co-op (mm_coop.cpp: the code panel; engine mm/coop-signal)
+    case 2: return game::world_file_size("mm/quick.sav") > 0;   // (the save says whether its run finished, on loading)
+    case 3: return coop_offered();                        // Join co-op (mm_coop.cpp: the code panel; engine mm/coop-signal)
     case 4: case 5: return true;
     default: return false;
     }
@@ -2696,6 +2723,7 @@ double pred_stat(int k) {
 
 #ifdef __EMSCRIPTEN__
 #include <emscripten.h>
+#if !defined(MM_PUBLIC_BUILD)   // (the test hooks: never on the public site, docs/hosting.md)
 extern "C" EMSCRIPTEN_KEEPALIVE void mm_debug_look(int yaw_milli, int pitch_milli) { mm::look_set(yaw_milli, pitch_milli); }
 // THE AIM, AS THE HANDS HAVE IT (e2e_shelving): the slot a press of LMB would place into this frame (-1 none), and the
 // held book's home slot (-1 none or nothing held)
@@ -2874,4 +2902,5 @@ extern "C" EMSCRIPTEN_KEEPALIVE int mm_debug_identify_room() {
 // tests (probe_smooth.js): local prediction's counters. 0 corrections, 1 their mean size (m), 2 the largest,
 // 3 frames predicted, 4 snaps; 9 resets them
 extern "C" EMSCRIPTEN_KEEPALIVE double mm_pred_stat(int k) { return mm::pred_stat(k); }
+#endif  // !MM_PUBLIC_BUILD
 #endif
