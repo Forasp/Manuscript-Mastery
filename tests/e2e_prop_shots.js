@@ -3,6 +3,8 @@
 //
 // Targets: a JSON list [{name, x, y, z, yaw, dist?, look_y?}] in engine metres / degrees (the object's front is its local
 // -Z turned by yaw: art's -Y). tools/prop_shot_targets.py writes it from the scene for a list of object names.
+// shelve: <percent> puts that share of the room's books home first (the debug door), and books: {n, half, high} then
+// fails unless n books stand within `half` m of the object and under `high` m: a case is shot full, or the run says it is not.
 //
 //   node tests/e2e_prop_shots.js --targets <json> [--shots build/review-shots/props] [--web build/web/bliss] [--no-publish]
 'use strict';
@@ -36,6 +38,20 @@ const r = L.reporter();
       const cx = t.x + fx * d, cz = t.z + fz * d;
       await game.cmd(page, OP.GOTO, pl, Math.round(cx * 1000), Math.round((t.floor || 0) * 1000), Math.round(cz * 1000));
       await game.frames(page, 40);
+      if (t.shelve) { await game.cmd(page, 121, pl, 0, t.shelve); await game.frames(page, 90); }
+      if (t.books) {
+        const n = await page.evaluate(([x, y, z, half, high]) => {
+          const c = COMPID.MMItem[0], H = typeof HEAPF32 !== 'undefined' ? HEAPF32 : Module.HEAPF32;
+          let n = 0;
+          for (let i = 0, m = Module._bliss_comp_count(c); i < m; i++) {
+            const b = Module._bliss_entity_view() / 4 + Module._bliss_comp_instance_entity(c, i) * 10;
+            if (Math.hypot(H[b] - x, H[b + 2] - z) <= half && H[b + 1] >= y && H[b + 1] <= y + high) n++;
+          }
+          return n;
+        }, [t.x, t.y, t.z, t.books.half, t.books.high]);
+        if (n !== t.books.n) r.fail(`${t.name}: ${n} books in it, not ${t.books.n}`);
+        else r.ok(`${t.name}: ${n} books in it`);
+      }
       const eye = (t.floor || 0) + 1.6, aimY = t.look_y !== undefined ? t.look_y : t.y + 0.4;
       await look(Math.atan2(-fx, -fz), Math.atan2(eye - aimY, d));
       await game.frames(page, 20);
