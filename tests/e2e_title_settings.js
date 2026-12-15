@@ -6,7 +6,9 @@
 //   * a click on the Text setting's value steps it; a click on the Master bar sets the level where it lands;
 //   * a click on the panel's Back button closes it, back on the title;
 //   * SETTINGS again, then Escape closes it; SETTINGS again, then a click off the panel closes it;
-//   * the title still works after: a click on NEW GAME opens the difficulty card.
+//   * the title still works after: a click on NEW GAME opens the difficulty card;
+//   * the panel READS, from the title and from the pause card: its card stands behind every row and button, every button
+//     has a size, the pause's dim is up over the HUD, and no hands or held letter are drawn (nor behind the pause card).
 // A screenshot at each step goes to --shots (default build/review-shots/title_settings). Fails on any console or page
 // error, failed request or HTTP error (tests/lib/e2e_game.js watchedPage).
 //
@@ -64,6 +66,29 @@ const NAMES = ['Title', 'Title Row 1', 'Title Row 4', 'Title Card', 'Sound Panel
       else r.fail(`${why}: a click on SETTINGS: panel ${await shown('Sound Panel')}, title still up ${await shown('Title')}`);
       return ok;
     };
+    // the panel reads: its card (the panel's own rectangle) holds every one of its nodes, the buttons have a size, the dim is
+    // up with the pause card out of the way, and the hands are not drawn
+    const handsDrawn = async () => page.evaluate(() => !/not drawn/.test(UTF8ToString(Module._mm_debug_hands_text())));
+    const reads = async from => {
+      const bad = await page.evaluate(panel => {
+        const R = e => [0, 1, 2, 3].map(k => Module._bliss_ui_rect(e, k));
+        const [px, py, pw, ph] = R(panel), out = [];
+        if (pw < 300 || ph < 300) out.push(`the card is ${pw.toFixed(0)} x ${ph.toFixed(0)}`);
+        for (let i = 0, e; (e = Module._bliss_ui_at(i)) >= 0 && i < 100000; i++) {
+          if (Module._bliss_ui_parent(e) !== panel || Module._bliss_ui_get(e, 0) < 0.5) continue;
+          const [x, y, w, h] = R(e), t = Module._bliss_ui_text(e), n = t ? UTF8ToString(t) : '#' + e;
+          if (w <= 0 || h <= 0) out.push(`"${n}" is ${w.toFixed(0)} x ${h.toFixed(0)}`);
+          else if (x < px - 1 || y < py - 1 || x + w > px + pw + 1 || y + h > py + ph + 1) out.push(`"${n}" stands outside the card`);
+        }
+        return out;
+      }, ids['Sound Panel']);
+      if (bad.length) r.fail(`${from}: the Settings panel does not read: ${bad.slice(0, 6).join('; ')}${bad.length > 6 ? ` (+${bad.length - 6})` : ''}`);
+      else r.ok(`${from}: the Settings card stands behind every row and button`);
+      const pause = await game.ids(page, ['HUD Pause', 'HUD Pause Card']);
+      if (await game.shown(page, pause['HUD Pause']) && !(await game.shown(page, pause['HUD Pause Card']))) r.ok(`${from}: the dim is up behind Settings, the pause card aside`);
+      else r.fail(`${from}: no dim behind Settings, or the pause card shows through it`);
+      if (await handsDrawn()) r.fail(`${from}: the hands are drawn behind Settings`); else r.ok(`${from}: no hands or held letter behind Settings`);
+    };
     const backOnTitle = async how => {
       const ok = await until(async () => !(await shown('Sound Panel')) && (await shown('Title')), 30);
       if (ok) r.ok(`${how} closes Settings, back on the title`);
@@ -76,7 +101,12 @@ const NAMES = ['Title', 'Title Row 1', 'Title Row 4', 'Title Card', 'Sound Panel
     await shot('00_title');
     // ---- 1: open by a click; change two settings by clicks; close by Back ----
     if (await openSettings('first')) {
+      await reads('from the title');
       await shot('01_settings');
+      await page.setViewportSize({ width: 960, height: 720 }); await game.frames(page, 20);
+      await reads('from the title at 4:3');
+      await shot('01b_settings_4x3');
+      await page.setViewportSize({ width: 1280, height: 720 }); await game.frames(page, 20);
       const t0 = await text(ids['Setting: Text Value']);
       await click(ids['Setting: Text Value']);
       const t1 = await text(ids['Setting: Text Value']);
@@ -121,9 +151,13 @@ const NAMES = ['Title', 'Title Row 1', 'Title Row 4', 'Title Card', 'Sound Panel
     else r.fail('NEW GAME did not start the game');
     await game.frames(page, 30);
     const pids = await game.ids(page, ['HUD Pause Card', 'HUD Pause Button 1']);
+    if (await handsDrawn()) r.ok('in play the hands are drawn'); else r.fail('in play the hands are not drawn');
+    await shot('05a_in_play');
     await page.keyboard.press('Escape'); await game.frames(page, 6);
     if (!(pids['HUD Pause Card'] !== undefined && await game.shown(page, pids['HUD Pause Card']))) r.fail('Escape in play did not open the pause card');
     else {
+      if (await handsDrawn()) r.fail('the hands are drawn behind the pause card'); else r.ok('no hands behind the pause card');
+      await shot('05b_pause');
       await click(pids['HUD Pause Button 1']);
       if (await until(() => shown('Sound Panel'), 30)) r.ok('from the pause card, a click on Settings opens the panel');
       else r.fail('from the pause card, a click on Settings did not open the panel');
@@ -132,12 +166,18 @@ const NAMES = ['Title', 'Title Row 1', 'Title Row 4', 'Title Card', 'Sound Panel
       const p1 = await text(ids['Setting: Text Value']);
       if (p1 && p1 !== p0) r.ok(`from the pause card, a click on the Text setting steps it ("${p0}" -> "${p1}")`);
       else r.fail(`from the pause card, a click on the Text setting did nothing ("${p0}" -> "${p1}")`);
+      await reads('from the pause card');
       await shot('05_pause_settings');
       const back = await byText('Back');
       if (back >= 0) await click(back);
       if (await until(async () => !(await shown('Sound Panel')) && await game.shown(page, pids['HUD Pause Card']), 30))
         r.ok('...and Back returns to the pause card');
       else r.fail('...Back did not return to the pause card');
+      await page.keyboard.press('Escape');
+      if (await until(async () => !(await game.shown(page, pids['HUD Pause Card'])), 30)) {
+        if (await handsDrawn()) r.ok('the menu closed, the hands are back'); else r.fail('the menu closed, and the hands are not drawn');
+        await shot('06_in_play_again');
+      } else r.fail('Escape did not close the pause card');
     }
   } catch (e) {
     r.fail('the run stopped: ' + (e && e.stack || e));

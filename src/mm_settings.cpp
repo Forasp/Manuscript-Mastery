@@ -94,10 +94,13 @@ void add_runtime_rows() {
     const float foot = first + float(extra) * 42.f + (help >= 0 ? 40.f : 4.f) + 44.f;   // the panel's height (+ Back)
     const float half = foot / 2.f > 256.f ? foot / 2.f : 256.f;
     game::world_ui_set(g_panel, bliss::UIF_OFFSET_T, -half);
-    game::world_ui_set(g_panel, bliss::UIF_OFFSET_B, half);
+    // (the right and bottom offsets are measured INWARD from their anchors, as everywhere in mm_hud.cpp: negated. They were
+    //  not, here: the panel's bottom came out on its top and its card was a line, and the run-time rows' buttons and Back
+    //  were inside out, so they drew no frames)
+    game::world_ui_set(g_panel, bliss::UIF_OFFSET_B, -half);
     if (help >= 0) {
         game::world_ui_set(help, bliss::UIF_OFFSET_T, 2.f * half - 78.f);
-        game::world_ui_set(help, bliss::UIF_OFFSET_B, 2.f * half - 56.f);
+        game::world_ui_set(help, bliss::UIF_OFFSET_B, -(2.f * half - 56.f));
     }
     auto button = [&](float l, float t, float r, float b, const char* label) {
         const int e = game::world_ui_add(g_panel, bliss::UI_BUTTON);
@@ -105,12 +108,13 @@ void add_runtime_rows() {
         game::world_ui_set(e, bliss::UIF_ANCHOR_MIN_X, 0.f); game::world_ui_set(e, bliss::UIF_ANCHOR_MIN_Y, 0.f);
         game::world_ui_set(e, bliss::UIF_ANCHOR_MAX_X, 0.f); game::world_ui_set(e, bliss::UIF_ANCHOR_MAX_Y, 0.f);
         game::world_ui_set(e, bliss::UIF_OFFSET_L, l); game::world_ui_set(e, bliss::UIF_OFFSET_T, t);
-        game::world_ui_set(e, bliss::UIF_OFFSET_R, r); game::world_ui_set(e, bliss::UIF_OFFSET_B, b);
+        game::world_ui_set(e, bliss::UIF_OFFSET_R, -r); game::world_ui_set(e, bliss::UIF_OFFSET_B, -b);
         game::world_ui_set(e, bliss::UIF_BG_R, 0.25f); game::world_ui_set(e, bliss::UIF_BG_G, 0.2f); game::world_ui_set(e, bliss::UIF_BG_B, 0.15f);
         game::world_ui_set(e, bliss::UIF_BG_A, 1.f);
         game::world_ui_set(e, bliss::UIF_FG_R, 0.81f); game::world_ui_set(e, bliss::UIF_FG_G, 0.89f); game::world_ui_set(e, bliss::UIF_FG_B, 1.f);
         game::world_ui_set(e, bliss::UIF_FG_A, 1.f); game::world_ui_set(e, bliss::UIF_TEXT_SIZE, 16.f);
         game::world_ui_set(e, bliss::UIF_INTERACTIVE, 1.f); game::world_ui_set(e, bliss::UIF_VISIBLE, 1.f);
+        game::world_ui_set_font(e, "Cormorant");             // (the authored rows' face: hud_ops.py's body)
         game::world_ui_set_text(e, label);
         return e;
     };
@@ -123,11 +127,12 @@ void add_runtime_rows() {
             game::world_ui_set(e, bliss::UIF_ANCHOR_MIN_X, 0.f); game::world_ui_set(e, bliss::UIF_ANCHOR_MIN_Y, 0.f);
             game::world_ui_set(e, bliss::UIF_ANCHOR_MAX_X, 0.f); game::world_ui_set(e, bliss::UIF_ANCHOR_MAX_Y, 0.f);
             game::world_ui_set(e, bliss::UIF_OFFSET_L, l); game::world_ui_set(e, bliss::UIF_OFFSET_T, y);
-            game::world_ui_set(e, bliss::UIF_OFFSET_R, r); game::world_ui_set(e, bliss::UIF_OFFSET_B, y + 24.f);
+            game::world_ui_set(e, bliss::UIF_OFFSET_R, -r); game::world_ui_set(e, bliss::UIF_OFFSET_B, -(y + 24.f));
             game::world_ui_set(e, bliss::UIF_TEXT_SIZE, size); game::world_ui_set(e, bliss::UIF_ALIGN, float(align));
             game::world_ui_set(e, bliss::UIF_FG_R, fr); game::world_ui_set(e, bliss::UIF_FG_G, fg); game::world_ui_set(e, bliss::UIF_FG_B, fb);
             game::world_ui_set(e, bliss::UIF_FG_A, 1.f); game::world_ui_set(e, bliss::UIF_BG_A, 0.f);
             game::world_ui_set(e, bliss::UIF_VISIBLE, 1.f);
+            game::world_ui_set_font(e, "Cormorant");
             return e;
         };
         g_label[k] = text(20.f, 250.f, 15.f, bliss::UI_ALIGN_LEFT, 0.9f, 0.88f, 0.8f);
