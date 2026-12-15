@@ -14,11 +14,12 @@
 //        [--timeout 120] [--shot file.png] [--entry index.html]
 //   const { staticBoot } = require('./static_boot.js');
 'use strict';
+const fs = require('fs');
 const path = require('path');
 const { chromium } = require('playwright');
 const { startStaticServer } = require('../tools/static_server.js');
 
-async function staticBoot({ dir, range = true, ticks = 60, timeoutS = 120, shot = null, entry = 'index.html', log = console.log }) {
+async function staticBoot({ dir, range = true, ticks = 60, timeoutS = 120, shot = null, entry = 'index.html', reads = null, log = console.log }) {
   const srv = await startStaticServer({ root: dir, port: 0, range });
   const browser = await chromium.launch({ executablePath: require('./chromium_path.js') });
   const problems = [];
@@ -77,6 +78,10 @@ async function staticBoot({ dir, range = true, ticks = 60, timeoutS = 120, shot 
     const api = srv.requests.filter(r => r.path.startsWith('/api/'));
     for (const r of api) problems.push(`asked the host for an API: ${r.method} ${r.path}`);
     const bytes = srv.requests.reduce((s, r) => s + r.bytes, 0);
+    // --reads <file>: every member the page read (static_fetch's stats.reads) and every request the host
+    // answered, for working out what a layout costs a host without Range (docs/shipping.md > Packs)
+    if (reads) fs.writeFileSync(reads, JSON.stringify({ range, tick: info.tick, reads: (info.stats && info.stats.reads) || [],
+      requests: srv.requests.map(r => [r.path, r.range, r.status, r.bytes]) }));
     const res = { ok: problems.length === 0, problems, bootMs, tick: info.tick, title: info.title, stats: info.stats,
                   requests: srv.requests.length, ranged: srv.requests.filter(r => r.status === 206).length,
                   bytes, colours: spread, range };
@@ -97,8 +102,8 @@ module.exports = { staticBoot };
 if (require.main === module) {
   const arg = (n, d) => { const i = process.argv.indexOf('--' + n); return i >= 0 ? process.argv[i + 1] : d; };
   const dir = process.argv[2];
-  if (!dir || dir.startsWith('--')) { console.error('usage: node tests/static_boot.js <bundle dir> [--no-range] [--ticks N]'); process.exit(2); }
+  if (!dir || dir.startsWith('--')) { console.error('usage: node tests/static_boot.js <bundle dir> [--no-range] [--ticks N] [--reads <file.json>]'); process.exit(2); }
   staticBoot({ dir, range: !process.argv.includes('--no-range'), ticks: +arg('ticks', 60), timeoutS: +arg('timeout', 120),
-               shot: arg('shot', null), entry: arg('entry', 'index.html') })
+               shot: arg('shot', null), entry: arg('entry', 'index.html'), reads: arg('reads', null) })
     .then(r => process.exit(r.ok ? 0 : 1), e => { console.error('FAIL: ' + (e && e.stack || e)); process.exit(1); });
 }
