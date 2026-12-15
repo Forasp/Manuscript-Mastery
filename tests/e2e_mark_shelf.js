@@ -157,13 +157,16 @@ const r = L.reporter();
     // ---- 3. look at a shelf: the offer; right click: marked ----
     if (lastSlot < 0) r.fail('no shelf to look at');
     else {
+      // (the pointer to where the right click will be BEFORE the look is set: it is free here, and a right button held turns
+      //  the view by the mouse's movement in the same frame -- a jump just before the click swung it to the shelf above)
+      await H.mouse.move(640, 360); await game.frames(H, 20);
       await game.standBy(H, pl, lastSlot, centre);
       await lookAtPoint(await game.where(H, lastSlot)); await game.frames(H, 10);
       if (await waitHud(/\[RMB\] mark this shelf/, 30)) r.ok('looking at a shelf, the hover line offers "[RMB] mark this shelf"');
       else r.fail(`looking at a shelf: no "[RMB] mark this shelf" (${(await game.hud(H)).join(' | ').slice(0, 300)})`);
       await shot('03_offer');
-      await H.mouse.move(640, 360); await game.frames(H, 2);
-      await H.mouse.click(640, 360, { button: 'right' }); await game.frames(H, 10);
+      // (down and up where the pointer already is: mouse.click would send a move first)
+      await H.mouse.down({ button: 'right' }); await game.frames(H, 2); await H.mouse.up({ button: 'right' }); await game.frames(H, 10);
       if (await waitHud(/The shelf is marked/, 30)) r.ok('a right click: "The shelf is marked."');
       else r.fail(`a right click: no "The shelf is marked" (${(await game.hud(H)).join(' | ').slice(0, 300)})`);
       if (await waitHud(/\[RMB\] unmark this shelf/, 30)) r.ok('...and the hover line now offers "[RMB] unmark this shelf"');
