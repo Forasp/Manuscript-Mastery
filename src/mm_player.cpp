@@ -2892,6 +2892,33 @@ extern "C" EMSCRIPTEN_KEEPALIVE int mm_debug_loose_volume_near() {
     }
     return best;
 }
+// (e2e_mark_shelf and probe_mark_on_shelve: the nearest PLAIN loose book in the keeper's room whose own home is in that
+//  room too -- any form, not only the volumes above -- so a test can shelve the tutorial's ten as a player would; no
+//  cursed or forbidden one, whose shelving would act on the keeper. `skip` books already tried are passed as a count of
+//  how many nearest to pass over)
+extern "C" EMSCRIPTEN_KEEPALIVE int mm_debug_plain_book_near(int skip) {
+    using namespace mm;
+    const int pe = local_player();
+    if (pe < 0 || T.item < 0) return -1;
+    auto& comps = game::W_comps();
+    const Vec3fp me = world_pos(pe);
+    const int here = room_idx_at(me);
+    std::vector<std::pair<i64, int>> found;
+    for (u32 i = 0, n = comps.instance_count(u32(T.item)); i < n; ++i) {
+        const auto* it = static_cast<const ItemState*>(comps.instance_state(u32(T.item), i));
+        if (it->mode != IM_LOOSE || it->cat < 0 || !catalog().items[it->cat].is_book) continue;
+        if (catalog().items[it->cat].curse >= 0 || catalog().items[it->cat].forbidden != FB_NONE) continue;
+        const int e = comps.instance_entity(u32(T.item), i);
+        if (!in_world(e) || room_idx_at(world_pos(e)) != here) continue;
+        const int home = shelf_home_slot(e);
+        if (home < 0 || room_idx_at(world_pos(home)) != here) continue;
+        const Vec3fp d = world_pos(e) - me;
+        const i64 dx = fp_milli(d.x), dz = fp_milli(d.z);
+        found.push_back({ dx * dx + dz * dz, e });
+    }
+    std::sort(found.begin(), found.end());
+    return skip >= 0 && skip < int(found.size()) ? found[size_t(skip)].second : -1;
+}
 extern "C" EMSCRIPTEN_KEEPALIVE int mm_debug_shelved_book_near() {
     using namespace mm;
     const int pe = local_player();

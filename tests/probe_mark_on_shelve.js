@@ -35,14 +35,14 @@ const r = L.reporter();
     const lines = async () => new Set((await game.hud(H)).map(s => s.trim()).filter(Boolean));
     if (await held() >= 0) { await game.cmd(H, OP.PLACE, pl, -1); await game.frames(H, 30); }
     console.log(`  (before any shelving: ${await objective()})`);
-    let shelved = 0;
+    let shelved = 0, skip = 0;
     for (let attempt = 0; attempt < 40 && shelved < 15; attempt++) {
-      const b = await H.evaluate(() => Module._mm_debug_loose_volume_near());
-      if (b < 0) { console.log('  (no loose volume left near the keeper)'); break; }
+      const b = await H.evaluate(k => Module._mm_debug_plain_book_near(k), skip);
+      if (b < 0) { console.log('  (no plain loose book with a home in this room left)'); break; }
       await game.standBy(H, pl, b, centre);
       await game.cmd(H, OP.GRAB, pl, b); await game.frames(H, 30);
       const h = await homeOf();
-      if (h < 0) { await game.cmd(H, OP.PLACE, pl, -1); await game.frames(H, 20); continue; }
+      if (h < 0) { skip++; await game.cmd(H, OP.PLACE, pl, -1); await game.frames(H, 20); continue; }
       await game.standBy(H, pl, h, centre);
       const before = await lines();
       await game.cmd(H, OP.PLACE, pl, h);
@@ -52,7 +52,7 @@ const r = L.reporter();
         await game.frames(H, 10);
         for (const s of await lines()) if (!before.has(s)) seen.add(s);
       }
-      if (await held() >= 0) { console.log(`  (volume ${b} was not shelved at its home ${h})`); await game.cmd(H, OP.PLACE, pl, -1); await game.frames(H, 20); continue; }
+      if (await held() >= 0) { skip++; console.log(`  (volume ${b} was not shelved at its home ${h})`); await game.cmd(H, OP.PLACE, pl, -1); await game.frames(H, 20); continue; }
       shelved++;
       console.log(`  shelving ${shelved} (volume ${b} at slot ${h}): new lines ${JSON.stringify([...seen])}; ${await objective()}`);
       const marky = [...seen].filter(s => /mark/i.test(s));

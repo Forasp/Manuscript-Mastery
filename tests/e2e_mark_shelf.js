@@ -46,17 +46,17 @@ const r = L.reporter();
     if (await held() >= 0) { await game.cmd(H, OP.PLACE, pl, -1); await game.frames(H, 30); }
 
     // ---- 1. shelve until Mark Shelf is learned: the card shows ----
-    let shelved = 0, lastSlot = -1, card = false;
+    let shelved = 0, lastSlot = -1, card = false, skip = 0;
     for (let attempt = 0; attempt < 40 && !card; attempt++) {
-      const b = await H.evaluate(() => Module._mm_debug_loose_volume_near());
+      const b = await H.evaluate(k => Module._mm_debug_plain_book_near(k), skip);
       if (b < 0) break;
       await game.standBy(H, pl, b, centre);
       await game.cmd(H, OP.GRAB, pl, b); await game.frames(H, 30);
       const h = await homeOf();
-      if (h < 0) { await game.cmd(H, OP.PLACE, pl, -1); await game.frames(H, 20); continue; }
+      if (h < 0) { skip++; await game.cmd(H, OP.PLACE, pl, -1); await game.frames(H, 20); continue; }
       await game.standBy(H, pl, h, centre);
       await game.cmd(H, OP.PLACE, pl, h); await game.frames(H, 40);
-      if (await held() >= 0) { await game.cmd(H, OP.PLACE, pl, -1); await game.frames(H, 20); continue; }
+      if (await held() >= 0) { skip++; await game.cmd(H, OP.PLACE, pl, -1); await game.frames(H, 20); continue; }
       shelved++; lastSlot = h;
       card = await waitHud(/You remember: Mark Shelf/, 60);
     }
