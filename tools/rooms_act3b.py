@@ -48,8 +48,10 @@ def hand_wheel(S, parent, local, name, group, faces, answer, start, tint=(1.2, 1
           parent=parent, ref=ref, yaw=0 if mesh == 'SM_LetterDial' else 90)
     if mesh in S.KIT:
         # a clock hand turns about its own Z (the dial's normal: the wheel's X once it is yawed back); a letter dial about X
-        S.obj(f'{name} Hand', (0, 0, 0), {'MeshRenderer': {'mesh': S.KIT[mesh]['parts'][0]}}, parent=ref,
+        hand = S.newref(f'{name} Hand')
+        S.obj(f'{name} Hand', (0, 0, 0), {'MeshRenderer': {'mesh': S.KIT[mesh]['parts'][0]}}, parent=ref, ref=hand,
               yaw=0 if mesh == 'SM_LetterDial' else -90)
+        S.rest_of(hand, mesh)
     else:
         S.obj(f'{name} Hand', (0, 0.12, 0), {'MeshRenderer': {'mesh': S.KIT['SM_Quill']['parts'][0], 'vis_scale': 2.5, 'tint_r': tint[0],
                                                               'tint_g': tint[1], 'tint_b': tint[2]}}, parent=ref, rot=[0.7071, 0, 0, 0.7071])
@@ -62,7 +64,7 @@ def automaton_workshop(S, R, bays, slots, books, special):
                                comps={'MMUse': {'use': 'automaton-workshop.model-latch', 'kind': 0, 'radius': 0.9}})
     slot(S, R, slots, 'automaton-workshop.returns-model', S.at(mpos, myaw, sock('SM_ReturnsDoorModel', 'SOCKET_Card')), myaw,
          'id:the-returns-model-card', radius=0.15)
-    card(S, R, "Flett's Line (the model)", S.at(mpos, myaw, (0.1, 0.12, 0.2)), myaw, False, tint=(0.75, 0.75, 0.72))
+    card(S, R, "Flett's Line (the model)", S.at(mpos, myaw, (0.1, 0.08, 0.2)), myaw, False, tint=(0.75, 0.75, 0.72))
     # the clocks wall: each clock's hour hand a dial of thirteen hours (the thirteenth: "the hour after the last")
     clocks = [i for i, p in enumerate(R.L['pieces']) if p['mesh'] == 'SM_ClockFace_Wall']
     for k, i in enumerate(clocks):
@@ -111,7 +113,7 @@ def chapel_of_rites(S, R, bays, slots, books, special):
     # (fp-art-ui 2026-12-08, SM_CenotaphPlinth: an empty tomb's plinth, its bed at 1.12 m, the slot's height, where the lectern stood in)
     R.piece('SM_CenotaphPlinth' if 'SM_CenotaphPlinth' in S.KIT else 'SM_Lectern', 'The Cenotaph Plinth', cpos, cyaw)
     slot(S, R, slots, 'Cenotaph Plinth', S.at(cpos, cyaw, (0, 1.12, 0)), cyaw, 'id:chapel-of-rites.flett-bookmark', radius=0.14)
-    card(S, R, 'Cenotaph Inscription', S.at(cpos, cyaw, (0, 1.2, 0.15)), cyaw, False, tint=(0.8, 0.8, 0.8))
+    card(S, R, 'Cenotaph Inscription', S.at(cpos, cyaw, (0, 1.12, 0.15)), cyaw, False, tint=(0.8, 0.8, 0.8))
     # the memorial candles: the eleven of the registers (lamps), and the first of the long unlit row, which lights green
     lit = [i for i, p in enumerate(R.L['pieces']) if p['mesh'] == 'SM_CandleStand' and 'lit' in (p.get('note') or '') and 'unlit' not in p['note']]
     row = [i for i, p in enumerate(R.L['pieces']) if p['mesh'] == 'SM_CandleStand' and 'unlit' in (p.get('note') or '')]
@@ -161,7 +163,7 @@ def music_room(S, R, bays, slots, books, special):
     rack = R.E(0, -2.0, 0.0)
     R.piece('SM_ReadingDesk', 'The Music Rack', rack, 180)
     for k, (key, _) in enumerate(KEYS):
-        slot(S, R, slots, f'Rack Clip: {key}', S.at(rack, 180, (-0.42 + 0.14 * k, 0.86, 0.05)), 180,
+        slot(S, R, slots, f'Rack Clip: {key}', S.at(rack, 180, (-0.42 + 0.14 * k, 0.764, 0.05)), 180,
              f'id:music-room.score-{KEYS[k][1]}', radius=0.08, counted=False, run='music-room.rack', order=k)
     R.lights({})
     R.portals({'music-room.south-door': 'Chapel Door (south)', 'music-room.green-room-door': 'Little Theatre Door (green room)'})
@@ -180,37 +182,41 @@ def little_theatre(S, R, bays, slots, books, special):
     table = R.E(0.0, 7.4, 1.0)
     R.piece('SM_ReadingDesk', 'Stage Table', table, 180)
     for k, what in enumerate(('bread', 'whiskey', 'port'), 1):
-        slot(S, R, slots, f'Stage: Table {k}', S.at(table, 180, (-0.35 + 0.35 * (k - 1), 0.8, 0)), 180, f'id:little-theatre.{what}',
+        slot(S, R, slots, f'Stage: Table {k}', S.at(table, 180, (-0.35 + 0.35 * (k - 1), 0.764, 0)), 180, f'id:little-theatre.{what}',
              radius=0.12)
     rng_ = R.E(4.0, 8.6, 1.0)
     R.piece('SM_Fireplace', 'Stage Range', rng_, 180, colliders=False)
-    hand_wheel(S, R.root, (rng_[0], rng_[1] + 1.4, rng_[2] - 0.2), 'Stage Clock', 'little-theatre.clock', 12, 4, 9)
+    hand_wheel(S, R.root, (rng_[0], rng_[1] + 1.4, rng_[2] - 0.017), 'Stage Clock', 'little-theatre.clock', 12, 4, 9)
     # the prompt desk in the wings
     wi, wpos, wyaw = by_note(R, 'SM_Screen_Lattice_2m', 'the wings')
-    desk = (wpos[0], wpos[1], wpos[2] - 1.2)
+    # (beside the screen, on the boards: 1.2 m in front of its middle, it stood half over the stage's edge)
+    desk = (wpos[0] - 0.5, wpos[1], wpos[2] - 0.4)
     # (fp-art-ui 2026-12-08, SM_PromptDesk: a prompter's flat-topped, hooded desk; the lectern's slant left the list hanging)
     R.piece('SM_PromptDesk' if 'SM_PromptDesk' in S.KIT else 'SM_Lectern', 'The Prompt Desk', desk, wyaw)
-    slot(S, R, slots, 'little-theatre.prompt-desk', S.at(desk, wyaw, (0, 1.12, 0)), wyaw, 'id:the-property-list', radius=0.15)
+    slot(S, R, slots, 'little-theatre.prompt-desk', S.at(desk, wyaw, (0, 1.102, 0)), wyaw, 'id:the-property-list', radius=0.15)
     # the portrait corridor: eleven hooks along the wall art hung its four frames on; the Seventh's stays empty
     frames = [i for i, p in enumerate(R.L['pieces']) if p['mesh'] == 'SM_PortraitFrame']
     for i in frames:
         R.used.add(i)
     p0 = R.L['pieces'][frames[0]]
-    hx, hy, hz = p0['pos']
+    hz = p0['pos'][2]
+    # (eight along the long wall, inside the corridor's ends and clear of its two lamp brackets, and the last three round the
+    #  corner on the end wall: at 1.1 m apart along the one wall, three were past its end, outside the room)
+    HOOKS = [(-20.0, y, p0['yaw'] + 180) for y in (-5.4, -4.52, -3.45, -2.47, -1.49, -0.51, 0.51, 1.39)] + [(x, 1.85, 0) for x in (-19.2, -18.2, -17.2)]
     for k in range(1, 12):
+        hx, hy, hyaw = HOOKS[k - 1]
         # THE ELEVEN HOOKS, SEEN (fp-art-ui 2026-12-08, SM_PictureHook: a brass hook over the paler patch where a portrait
         # hung; the Seventh's too, its patch as bare as the rest): the slots hung in plain plaster
         if 'SM_PictureHook' in S.KIT:
             # (turned to the room, 6 mm proud of the plaster (art's front is -Y, engine local -Z: tools/kit_layout.to_engine); the slot's own yaw faces the wall)
-            R.piece('SM_PictureHook', f'Portrait Hook {k} (hook)', S.at(R.E(hx, hy + (k - 1) * 1.1 - 1.0, hz), p0['yaw'] + 180, (0, 0, -0.006)),
-                    p0['yaw'] + 180, colliders=False)
+            R.piece('SM_PictureHook', f'Portrait Hook {k} (hook)', S.at(R.E(hx, hy, hz), hyaw, (0, 0, -0.006)), hyaw, colliders=False)
         if k == 7:
             continue
         # FACING THE ROOM (fp-art-ui's shots, 2026-12-08): a slotted thing takes its slot's turn (mm_hands.cpp place_in_slot),
         # and art's front is local -Z; at the frames' own yaw (-90) a hung portrait faced the plaster, its 6.5 cm depth in
         # the wall. Turned half round, as art turned its hook props
-        slot(S, R, slots, f'Portrait Hook {k}', R.E(hx, hy + (k - 1) * 1.1 - 1.0, hz), p0['yaw'] + 180, f'id:little-theatre.portrait-{k}', radius=0.3)
-    card(S, R, 'The Eleventh Canvas (pencil)', R.E(hx - 0.05, hy + 10 * 1.1 - 1.0, hz + 0.3), p0['yaw'], False, tint=(0.7, 0.7, 0.7))
+        slot(S, R, slots, f'Portrait Hook {k}', R.E(hx, hy, hz), hyaw, f'id:little-theatre.portrait-{k}', radius=0.3)
+    card(S, R, 'The Eleventh Canvas (pencil)', S.at(R.E(hx, hy, hz + 0.3), hyaw, (0, 0, -0.02)), hyaw, False, tint=(0.7, 0.7, 0.7))
     # the footlights (the floats), and the backcloth that flies in when every one burns
     bi, bpos, byaw = R.find('SM_Backdrop_8m')
     R.used.add(bi)
@@ -235,7 +241,7 @@ def catalogue_hall(S, R, bays, slots, books, special):
     for k in range(1, 5):
         slot(S, R, slots, f'Lectern: Volume {k}', S.at(lpos, lyaw, (cx - 0.3 + 0.2 * (k - 1), cy, cz)), lyaw,
              f'id:the-complete-catalogue-{k}', radius=0.1, counted=False, run='catalogue-hall.lectern', order=k - 1)
-    card(S, R, 'Both Names (green)', S.at(lpos, lyaw, (0, 1.25, 0.25)), lyaw, False, tint=(0.4, 1.0, 0.5))
+    card(S, R, 'Both Names (green)', S.at(lpos, lyaw, (0, 1.072, 0.25)), lyaw, False, tint=(0.4, 1.0, 0.5))
     # the circle: four of the cases dragged in toward the lectern go back along their scrapes (bodies), the rest stay
     ring = [i for i, p in enumerate(R.L['pieces']) if p['mesh'] == 'SM_Bookcase_Standard' and p.get('note') == 'pulled toward the centre']
     R.cases = []
@@ -248,10 +254,10 @@ def catalogue_hall(S, R, bays, slots, books, special):
         slot(S, R, slots, f'Case Socket {k}', R.E(*home), p['yaw'], f'id:catalogue-hall.case-{k}', radius=0.9, counted=False)
         R.cases.append((k, R.E(bx, by, bz), p['yaw']))
     mpos = R.E(*next(m for m in R.L['markers'] if m['id'] == 'catalogue-hall.circle-centre')['pos'])
-    slot(S, R, slots, 'catalogue-hall.circle-centre', (mpos[0] + 0.9, 0.02, mpos[2]), 0, 'id:the-card-at-the-centre', radius=0.2)
-    special['the-card-at-the-centre'] = ('catalogue-hall', 'at', (mpos[0] + 0.7, 0.02, mpos[2] + 0.6), 30,
+    slot(S, R, slots, 'catalogue-hall.circle-centre', (mpos[0] + 0.9, S.FLOOR_LIFT, mpos[2]), 0, 'id:the-card-at-the-centre', radius=0.2)
+    special['the-card-at-the-centre'] = ('catalogue-hall', 'at', (mpos[0] + 0.7, S.FLOOR_LIFT, mpos[2] + 0.6), 30,
                                          {'extra': {'MMReveal': {'shown_at_start': 0}}})
-    S.obj("Flett's Pencil Stub", (mpos[0] + 0.5, 0.02, mpos[2] + 0.8),
+    S.obj("Flett's Pencil Stub", (mpos[0] + 0.5, S.FLOOR_LIFT, mpos[2] + 0.8),
           {'MeshRenderer': {'mesh': S.KIT['SM_Quill']['parts'][0], 'tint_r': 0.6, 'tint_g': 0.5, 'tint_b': 0.4},
            'MMReveal': {'shown_at_start': 0}}, parent=R.root)
     R.lights({})
@@ -274,19 +280,19 @@ def keepers_quarters(S, R, bays, slots, books, special):
     for k, ch in enumerate(SELVAR):
         at_ = sock('SM_SeaChest', f'SOCKET_Dial_{k + 1}') if sea else (-0.25 + 0.1 * k, 0.8, -0.52)   # on the chest's front
         hand_wheel(S, cr, at_, f'Chest Dial {k + 1}', 'keepers-quarters.chest', 26, ord(ch) - ord('A'), CHEST_START[k], mesh='SM_LetterDial')
-    slot(S, R, slots, 'keepers-quarters.sea-chest', S.at(cpos, cyaw, (0, 0.5, 0)), cyaw, 'id:the-letter-drafts', radius=0.25)
-    special['the-letter-drafts'] = ('keepers-quarters', 'at', S.at(cpos, cyaw, (0.15, 0.55, 0.05)), cyaw, {'extra': {'MMReveal': {'shown_at_start': 0}}})
-    special['flett-reckonings'] = ('keepers-quarters', 'at', S.at(cpos, cyaw, (-0.15, 0.55, 0.05)), cyaw, {'extra': {'MMReveal': {'shown_at_start': 0}}})
+    slot(S, R, slots, 'keepers-quarters.sea-chest', S.at(cpos, cyaw, (0, 0.492, 0)), cyaw, 'id:the-letter-drafts', radius=0.25)
+    special['the-letter-drafts'] = ('keepers-quarters', 'at', S.at(cpos, cyaw, (0.15, 0.492, 0.05)), cyaw, {'extra': {'MMReveal': {'shown_at_start': 0}}})
+    special['flett-reckonings'] = ('keepers-quarters', 'at', S.at(cpos, cyaw, (-0.15, 0.492, 0.05)), cyaw, {'extra': {'MMReveal': {'shown_at_start': 0}}})
     # the desk (locked: the lamp-room key opens it), the study wall's chart, the kitchen table's note
     di, dpos, dyaw = R.find('SM_ReadingDesk')
     R.used.add(di)
     R.piece('SM_ReadingDesk', "Flett's Desk", dpos, dyaw)
     slot(S, R, slots, "Flett's Desk Lock", S.at(dpos, dyaw, (0.4, 0.7, -0.3)), dyaw, 'id:keepers-quarters.lamp-room-key', radius=0.15, counted=False)
-    slot(S, R, slots, 'keepers-quarters.desk', S.at(dpos, dyaw, (0, 0.8, 0)), dyaw, 'id:the-last-leaf', radius=0.2)
+    slot(S, R, slots, 'keepers-quarters.desk', S.at(dpos, dyaw, (0, 0.764, 0)), dyaw, 'id:the-last-leaf', radius=0.2)
     # both kept well clear of the desk's own place (radius 0.2): laid flat, a book's body is centred on its spot, and the
     # house log at 0.25 came to rest inside it and took the place from the last leaf
-    special['the-last-leaf'] = ('keepers-quarters', 'at', S.at(dpos, dyaw, (0.36, 0.8, 0.05)), dyaw, {'extra': {'MMReveal': {'shown_at_start': 0}}})
-    special['the-house-log-last-leaves'] = ('keepers-quarters', 'at', S.at(dpos, dyaw, (-0.42, 0.8, 0.05)), dyaw,
+    special['the-last-leaf'] = ('keepers-quarters', 'at', S.at(dpos, dyaw, (0.36, 0.764, 0.05)), dyaw, {'extra': {'MMReveal': {'shown_at_start': 0}}})
+    special['the-house-log-last-leaves'] = ('keepers-quarters', 'at', S.at(dpos, dyaw, (-0.42, 0.764, 0.05)), dyaw,
                                             {'extra': {'MMReveal': {'shown_at_start': 0}}})
     slot(S, R, slots, 'keepers-quarters.study-wall', S.at(dpos, dyaw, (0, 1.6, 0.55)), dyaw, 'id:the-study-chart', radius=0.25)
     # the kitchen: the range (the kettle's place), the table by it for the note
@@ -374,7 +380,7 @@ def place_extras(S, rooms, rng, floors):
     for (key, kid), p in zip(KEYS, S.scatter(rng, MR, floors[MR.id], len(KEYS))):
         name = 'music-room.dais-drawer' if kid == 'fsharp' else f'A Score in {key}'   # the seventh: in the drawer the Little Book shows
         if kid == 'fsharp':
-            p = (MR.music_rack[0], 0.45, MR.music_rack[2] + 0.2)
+            p = (MR.music_rack[0], S.FLOOR_LIFT, MR.music_rack[2] + 0.2)   # under the rack, on the dais
         thing(MR, name, f'music-room.score-{kid}', 'SM_ScoreFolio', None, (0.12, 0.01, 0.16), 0.1, p,
               extra=None)                     # the dais drawer opens by hand (writing 9e08284: the reveals-slot boon is cut)
     props = (('A Delft Plate', 'delft', 'SM_DelftPlate', None), ('Cut Bread', 'bread', 'SM_Bread_Cut', None),
@@ -399,4 +405,4 @@ def place_extras(S, rooms, rng, floors):
     S.rigid_item(KQ, "Flett's Chair", 'keepers-quarters.chair', 'SM_Chair', {'mesh': K['SM_Chair']['parts'][0]}, (hpos[0] + 1.1, 0.0, hpos[2] - 1.5),
                  hyaw + 100, (0.25, 0.45, 0.25), 6.0, radius=0.6)
     S.rigid_item(KQ, 'The Lamp-Room Key', 'keepers-quarters.lamp-room-key', 'SM_Key_LampRoom', {'mesh': K['SM_Key_LampRoom']['parts'][0]},
-                 (KQ.peg[0], 0.9, KQ.peg[2] + 0.25), 0, (0.05, 0.015, 0.02), 0.1, radius=0.1, extra={'MMReveal': {'shown_at_start': 0}})
+                 (KQ.peg[0], S.FLOOR_LIFT, KQ.peg[2] + 0.25), 0, (0.05, 0.015, 0.02), 0.1, radius=0.1, extra={'MMReveal': {'shown_at_start': 0}})

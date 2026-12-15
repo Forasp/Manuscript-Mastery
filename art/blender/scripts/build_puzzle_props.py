@@ -170,12 +170,14 @@ def build_display_case(coll, W=0.9, D=0.6):
 
 def build_satchel(coll, W=0.36, T=0.11, Hb=0.28, drop=0.3):
     """Wen's Satchel (bindery.satchel, "a satchel on a peg, split along one seam. Thread, paste, leather"): a leather
-    satchel hung by its strap. Origin at the hang point (the peg's top), the body below it, its front toward -Y. The
+    satchel. Origin at the bag's base, like any loose thing's (it lies on the floor, then on the press), its strap
+    standing over it up to the hang point (SOCKET_Hang), its front toward -Y. The
     right-hand side seam is split open from the bottom: a dark gap, and out of it a skein of green thread hanging
     loose, a leather offcut and the paste pot's rim."""
     bm = bmesh.new()
-    z1 = -drop
-    z0 = z1 - Hb
+    z0 = 0.0
+    z1 = Hb
+    top = Hb + drop            # the hang point: the strap's top
     mm.add_box(bm, (-W / 2, -T / 2, z0 + 0.02), (W / 2 - 0.05, T / 2, z1), LEATHER)                 # the body, left part
     # the split: the right 5 cm of the body is a torn-open corner, its front panel peeled forward and down
     mm.add_box(bm, (W / 2 - 0.05, -T / 2 + 0.01, z0 + 0.1), (W / 2, T / 2, z1), LEATHER)
@@ -191,12 +193,12 @@ def build_satchel(coll, W=0.36, T=0.11, Hb=0.28, drop=0.3):
     mm.add_box(bm, (-0.02, -T / 2 - 0.016, z1 - 0.185), (0.02, -T / 2 - 0.011, z1 - 0.155), BRASS)       # buckle
     # the strap: from each top corner up to the peg, over it
     for sx in (-1, 1):
-        mm.add_cylinder_between(bm, (sx * (W / 2 - 0.02), 0, z1 + 0.004), (sx * 0.02, 0, -0.012), 0.012, 6, LEATHER)
-    mm.add_cylinder_between(bm, (-0.025, 0.0, -0.012), (0.025, 0.0, -0.012), 0.014, 8, LEATHER)
-    # the spill from the split: thread hanging in loops, the offcut, the paste pot's rim inside
+        mm.add_cylinder_between(bm, (sx * (W / 2 - 0.02), 0, z1 + 0.004), (sx * 0.02, 0, top - 0.012), 0.012, 6, LEATHER)
+    mm.add_cylinder_between(bm, (-0.025, 0.0, top - 0.012), (0.025, 0.0, top - 0.012), 0.014, 8, LEATHER)
+    # the spill from the split: thread trailing on the ground, the offcut, the paste pot's rim inside
     tx, ty = W / 2 - 0.02, -T / 2 - 0.02
-    pts = [(tx, ty + 0.02, z0 + 0.06), (tx + 0.02, ty, z0 + 0.0), (tx + 0.005, ty - 0.01, z0 - 0.07),
-           (tx + 0.03, ty - 0.005, z0 - 0.12), (tx + 0.015, ty - 0.015, z0 - 0.19)]
+    pts = [(tx, ty + 0.02, z0 + 0.06), (tx + 0.02, ty, z0 + 0.008), (tx + 0.005, ty - 0.07, z0 + 0.007),
+           (tx + 0.04, ty - 0.11, z0 + 0.007), (tx + 0.015, ty - 0.17, z0 + 0.007)]
     for a, b in zip(pts, pts[1:]):
         mm.add_cylinder_between(bm, a, b, 0.007, 6, THREAD)
     mm.add_cylinder_between(bm, (tx - 0.01, ty + 0.025, z0 + 0.04), (tx + 0.035, ty + 0.025, z0 + 0.04), 0.024, 10, THREAD)  # the skein
@@ -204,7 +206,7 @@ def build_satchel(coll, W=0.36, T=0.11, Hb=0.28, drop=0.3):
     mm.add_cylinder_between(bm, (W / 2 - 0.03, 0.0, z0 + 0.025), (W / 2 - 0.03, 0.0, z0 + 0.075), 0.03, 10, PASTE)
     ob = finish('SM_Satchel_Wen', bm, coll)
     mm.collider_box('COL_Satchel_Wen', (-W / 2, -T / 2 - 0.02, z0), (W / 2 + 0.03, T / 2, z1 + 0.01), coll)
-    mm.socket('SOCKET_Hang', (0, 0, 0), coll, note='the hang point: put it on the peg rail\'s peg')
+    mm.socket('SOCKET_Hang', (0, 0, top), coll, note='the hang point: put it on the peg rail\'s peg')
     mm.socket('SOCKET_Split', (W / 2 - 0.01, -T / 2 - 0.03, z0 + 0.06), coll, puzzle='bindery.satchel',
               note='the split seam, where thread, paste and leather show; a mended state can hide the spill')
     return ob

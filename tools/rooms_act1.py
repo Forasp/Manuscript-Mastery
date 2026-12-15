@@ -212,11 +212,11 @@ def map_gallery(S, R, bays, slots, books, special):
           rot=[round(c, 6) for c in q_axis((0, 0, 1), 23.5)])
     for n, (ans, start) in enumerate(((6, 3), (1, 7), (1, 4)), 1):    # 1611 under an engraved 1: 6 / 1 / 1
         wheel(S, R, gpos, gyaw, sock('SM_GlobeStand', f'SOCKET_DateWheel_{n}'), f'Date Wheel {n}', 'map-gallery.globe', ans, start)
-    plate = S.at(gpos, gyaw, (0.3, 0.55, -0.45))
+    plate = S.at(gpos, gyaw, (0.3, S.FLOOR_LIFT, -0.6))   # on the floor at the stand's foot
     S.obj('Globe Plate', plate, {'MMSlot': {'rule': 'id:the-great-globe-makers-plate', 'radius': 0.2}}, parent=R.root, yaw=gyaw)
     slots['Globe Plate'] = (plate, gyaw)
     special['the-great-globe-makers-plate'] = ('map-gallery', 'slot', 'Globe Plate')
-    hidden_item(S, R, 'A Brass Spyglass', 'map-gallery.spyglass', 'SM_Lantern', S.at(gpos, gyaw, (0.55, 0.02, -0.55)), gyaw,
+    hidden_item(S, R, 'A Brass Spyglass', 'map-gallery.spyglass', 'SM_Lantern', S.at(gpos, gyaw, (0.55, S.FLOOR_LIFT, -0.55)), gyaw,
                 (0.04, 0.04, 0.18), 0.6, mr={'tint_r': 1.3, 'tint_g': 1.0, 'tint_b': 0.4})
     # the plan chest in the alcove: drawer four stuck half open, the drowned coast's chart in it
     pc, ppos, pyaw = R.special('SM_MapChest', 'Plan Chest')
@@ -233,7 +233,7 @@ def map_gallery(S, R, bays, slots, books, special):
             special['a-chart-of-the-drowned-coast'] = ('map-gallery', 'slot', 'Drawer Four')
         else:
             R.piece('SM_MapDrawer', f'Plan Chest Drawer {n}', S.at(ppos, pyaw, ds), pyaw, colliders=False)
-    hidden_item(S, R, "Tull's Map of the House", 'map-gallery.tulls-map', 'SM_CatalogueCard', S.at(ppos, pyaw, (0, 0.96, 0)), pyaw,
+    hidden_item(S, R, "Tull's Map of the House", 'map-gallery.tulls-map', 'SM_CatalogueCard', S.at(ppos, pyaw, (0, 0.942, 0)), pyaw,
                 (0.1, 0.01, 0.07), 0.05)
     # the chart rail: five hooks, the room's special storage for the Selvar sheets (west to east)
     cr, cpos, cyaw = R.special('SM_ChartRail', 'Chart Rail')
@@ -308,8 +308,8 @@ def scriptorium(S, R, bays, slots, books, special):
         if not pushed:
             S.obj('Fourth Seat', S.at(sdpos, sdy, (st[0], 0.45, st[2])),
                   {'MMUse': {'use': 'scriptorium.fourth-seat', 'kind': 0, 'radius': 0.6}}, parent=R.root)
-            card(S, R, 'Green Note on the Desk', S.at(sdpos, sdy, (st[0], 0.82, -0.1)), sdy, False, tint=(0.55, 0.9, 0.6))
-    hidden_item(S, R, 'Tuscan Oak-and-Copper Ink', 'scriptorium.ink-oak-copper', 'SM_Inkwell', S.at(sdpos, sdy, (0.25, 0.83, 0.0)), 0,
+            card(S, R, 'Green Note on the Desk', S.at(sdpos, sdy, (st[0], 0.757, -0.1)), sdy, False, tint=(0.55, 0.9, 0.6))
+    hidden_item(S, R, 'Tuscan Oak-and-Copper Ink', 'scriptorium.ink-oak-copper', 'SM_Inkwell', S.at(sdpos, sdy, (0.25, 0.93, 0.3)), 0,
                 (0.035, 0.03, 0.035), 0.3)
     # the ink rack: four wells, one per stratum (the well that never dries)
     ir, irpos, iry = R.special('SM_InkRack', 'Ink Rack')
@@ -319,7 +319,7 @@ def scriptorium(S, R, bays, slots, books, special):
         S.obj(nm, w, {'MMSlot': {'rule': f'id:scriptorium.ink-{ink}', 'run': 'scriptorium.ink-rack', 'order': k, 'radius': 0.06}},
               parent=R.root, yaw=iry)
         slots[nm] = (w, iry)
-    cardp = S.at(irpos, iry, (0.0, 0.3, -0.06))
+    cardp = S.at(irpos, iry, (0.0, S.FLOOR_LIFT, -0.16))   # at the rack's foot
     S.obj('Ink Rack Card', cardp, {'MMSlot': {'rule': 'id:the-four-inks-card', 'radius': 0.12}}, parent=R.root, yaw=iry)
     slots['Ink Rack Card'] = (cardp, iry)
     special['the-four-inks-card'] = ('scriptorium', 'slot', 'Ink Rack Card')
@@ -331,10 +331,13 @@ def scriptorium(S, R, bays, slots, books, special):
             comps={'MMReveal': {'shown_at_start': 0}}, mr={'tint_r': 0.55, 'tint_g': 0.38, 'tint_b': 0.22})
     _, d1, d1y = R.find('SM_ScribeDesk', 0)
     _, d2, d2y = R.find('SM_ScribeDesk', 1)
-    S.obj('Ink Cupboard', S.at(d1, d1y, (0, 0.82, 0)), {'MeshRenderer': {'mesh': S.KIT['SM_Inkwell']['parts'][0]},
-                                                     'MMUse': {'use': 'scriptorium.ink-cupboard', 'kind': 0, 'radius': 0.6}}, parent=R.root)
-    S.obj('Card Box', S.at(d2, d2y, (0, 0.82, 0)), {'MeshRenderer': {'mesh': S.KIT['SM_DocumentBox']['parts'][0], 'vis_scale': 0.6},
-                                                  'MMUse': {'use': 'scriptorium.card-box', 'kind': 0, 'radius': 0.6}}, parent=R.root)
+    ink, box = S.newref('Ink Cupboard'), S.newref('Card Box')
+    S.obj('Ink Cupboard', S.at(d1, d1y, (0, 0.928, 0.3)), {'MeshRenderer': {'mesh': S.KIT['SM_Inkwell']['parts'][0]},
+                                                     'MMUse': {'use': 'scriptorium.ink-cupboard', 'kind': 0, 'radius': 0.6}}, parent=R.root, ref=ink)
+    S.rest_of(ink, 'SM_Inkwell')
+    S.obj('Card Box', S.at(d2, d2y, (0, 0.928, 0.3)), {'MeshRenderer': {'mesh': S.KIT['SM_DocumentBox']['parts'][0], 'vis_scale': 0.6},
+                                                  'MMUse': {'use': 'scriptorium.card-box', 'kind': 0, 'radius': 0.6}}, parent=R.root, ref=box)
+    S.rest_of(box, 'SM_DocumentBox', {'vis_scale': 0.6})
     R.lights({})
     R.portals({'scriptorium.stair-head': 'Reading Room Back Stair Door', 'scriptorium.press-door': 'Cipher Cabinet Door'})
     bays.room(R, books)
@@ -366,10 +369,12 @@ def chronicle_stacks(S, R, bays, slots, books, special):
     # on the seat, not in it (round 41: the layout's bundle lay 0.21 m down in the arm chair's seat collider, 0.66 m high)
     lp = R.E(*R.L['pieces'][li]['pos'])
     special['flett-letters-1'] = ('chronicle-stacks', 'at', (lp[0], max(lp[1], chpos[1] + 0.67), lp[2]), chy, {'mesh': 'SM_LetterBundle'})
+    drawer = S.newref('chronicle-stacks.chair-drawer')
     S.obj('chronicle-stacks.chair-drawer', S.at(chpos, chy, (0, 0.12, -0.38)),
           {'MeshRenderer': {'mesh': S.KIT['SM_MapDrawer']['parts'][0]},
            'MMUse': {'use': 'chronicle-stacks.chair-drawer', 'kind': 0, 'radius': 0.6},
-           'MMReveal': {'shown_at_start': 1}}, parent=R.root, yaw=chy)   # always there now (the lighthouse's reveals-slot boon is cut)
+           'MMReveal': {'shown_at_start': 1}}, parent=R.root, yaw=chy, ref=drawer)   # always there now (the lighthouse's reveals-slot boon is cut)
+    S.rest_of(drawer, 'SM_MapDrawer')
     card(S, R, 'Pencil Note on the Chair Arm', S.at(chpos, chy, (0.36, 0.64, 0.0)), chy, False, tint=(0.85, 0.85, 0.85))
     S.SPECIAL_LAMPS.setdefault('Cage Lamp', {'fuel': 'kindle', 'light': {'shadows': 1, 'intensity': 2.0, 'range': 7}})
     for n in range(1, 5):
