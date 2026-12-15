@@ -294,8 +294,8 @@ Record it again when the start changes, or when one of these says so:
 An old list breaks nothing: a file missing from it loads from its room's pack, at the cost of that pack.
 
 **Reading-view art is not part of the first load.** The page fetches it one image at a time once both fetch queues
-have been quiet for 2 s. A book opened before that asks for its own art at once. Until it comes the page is not
-drawn (never bare text over the world); after 2.5 s a plain sheet stands in, and the art replaces it when it arrives.
+have been quiet for 2 s. A book opened before that asks for its own art at once. Until it
+comes a plain sheet of paper stands in from the first frame, with the text on it, and the art replaces it.
 
 ## Exporting
 
