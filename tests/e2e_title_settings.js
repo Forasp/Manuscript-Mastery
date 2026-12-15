@@ -214,7 +214,13 @@ const NAMES = ['Title', 'Title Row 0', 'Title Row 1', 'Title Row 4', 'Title Card
           if (await until(async () => !(await shown('Title')), 600)) r.ok('a click on Continue plays the save');
           else r.fail('a click on Continue did nothing');
           await page.waitForTimeout(3000); await game.frames(page, 60);
-          const again = await game.ids(page, ['HUD Pause Card', 'HUD Pause Button 1', 'Sound Panel']);
+          const again = await game.ids(page, ['HUD Pause Card', 'HUD Pause Button 1', 'Sound Panel', 'HUD Paused Chip', 'HUD Run Line']);
+          // ...and the house runs (it was saved from the pause card, paused): no PAUSED chip, the run's timer counting
+          const run0 = await text(again['HUD Run Line']);
+          await page.waitForTimeout(2500); await game.frames(page, 10);
+          const run1 = await text(again['HUD Run Line']), paused = await game.shown(page, again['HUD Paused Chip']);
+          if (!paused && run0 && run1 !== run0) r.ok(`after Continue the house runs on ("${run0}" -> "${run1}")`);
+          else r.fail(`after Continue the house stands still (PAUSED ${paused}, the run "${run0}" -> "${run1}")`);
           await page.keyboard.press('Escape'); await game.frames(page, 20);
           if (!(await game.shown(page, again['HUD Pause Card']))) r.fail('after Continue, Escape did not open the pause card');
           await click(again['HUD Pause Button 1']);

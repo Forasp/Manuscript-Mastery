@@ -1761,6 +1761,9 @@ bool mm_frame(double now_ms, float dt) {
         else if (st > 0) {
             g_load_watch = 0;
             save_after_load(quick_save_version());        // its version's migrations, then this build's house (mm_save_compat.cpp)
+            // A SAVE MADE FROM THE PAUSE CARD (Save and quit, the usual one) HOLDS A PAUSED HOUSE: played on from, its clock
+            // and its run timer stood still until the card was opened and closed again. It runs, unless a card is up here
+            if (!g_pause_open && g_title != 1) game::world_cmd_game(OP_PAUSE, body_for_slot(0), 0, 0, 0, 0);
             title_ngplus_landed(now_ms);
         }
         else --g_load_watch;
