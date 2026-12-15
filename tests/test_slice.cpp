@@ -286,7 +286,53 @@ static void go_to(int e) {
     if (len > 0.01f) { dx /= len; dz /= len; } else { dz = -1; }
     // its floor: the storey (3 m each: a gallery, a loft, a landing of the Long Stair) it stands on
     const float y = X(e, 1) > 2.6f ? 3.0f * std::floor((X(e, 1) + 0.4f) / 3.0f) : 0.0f;
+    // A CLEAR SPOT (an idle keeper now gets the ground check every tick, and one set inside a bookcase climbs out onto
+    // its top -- the slice's 78 "out of reach" on the idle-gravity branch): 0.9 m off toward the room's centre as before,
+    // unless the keeper's body would stand in something there; then the other way, then either side
+    // (and with FLOOR under it, within a step: "the other way" from a book on a wall is through the wall, outside the
+    //  house, where a keeper falls through nothing -- the keep-going run on 1ac1cc75: keepers 1.3 to 4.1 m under the
+    //  floor by the chart hooks and the letter cards. The room is woken first, the keeper stood at the old spot, so its
+    //  colliders are there to ask)
     put_player3(ex + dx * 0.9f, y, ez + dz * 0.9f);
+    ticks(1);
+    auto clear = [&](float px, float pz) {
+        for (float h : { 0.4f, 1.0f, 1.6f })
+            if (physics().overlaps_static(Vec3fp{ milli_fp(mu(px)), milli_fp(mu(y + h)), milli_fp(mu(pz)) }, milli_fp(mu(0.28f)))) return false;
+        game::WorldPhysHit g{};
+        return game::world_phys_raycast(Vec3fp{ milli_fp(mu(px)), milli_fp(mu(y + 0.38f)), milli_fp(mu(pz)) },
+                                        Vec3fp{ fp::from_int(0), fp::from_int(-1), fp::from_int(0) }, milli_fp(mu(0.8f)), 1u, &g, -1);
+    };
+    // (and the keeper STAYS there: stood on it for three ticks, still at the storey's height)
+    auto stays = [&](float px, float pz) {
+        put_player3(px, y, pz);
+        ticks(3);
+        return std::fabs(X(g_pl, 1) - y) < 0.1f;
+    };
+    // ALL ROUND IT, THE ROOM'S SIDE FIRST. Four spots at one distance were not enough: beside the Ash Stack's wide, angled
+    // cases all four stood in a case's own panels, and the keeper went to the first of them all the same and climbed the
+    // panel (its top, 2.4 m, is where three shelvings found the keeper). Sixteen ways at five distances, and only where the
+    // eye is within the hands' reach of the thing
+    static const float DIST[] = { 0.9f, 1.1f, 1.3f, 0.7f, 1.5f };
+    const float reach = float(P(g_pl)->reach) / 1000.f / UNITS_PER_METRE, rise = X(e, 1) - (y + 1.6f);
+    float bx = ex + dx * 0.9f, bz = ez + dz * 0.9f, bd = 0.9f;
+    int turn = -1;                                              // sixteenths of a turn from the room's side; -1 none found
+    for (float d : DIST) {
+        if (d != 0.9f && d * d + rise * rise > (reach - 0.1f) * (reach - 0.1f)) continue;
+        for (int k = 0; k < 16 && turn < 0; ++k) {
+            const int t = (k & 1) ? (k + 1) / 2 : -(k / 2);     // 0, 1, -1, 2, -2 .. 8
+            const float a = float(t) * 6.2831853f / 16.f, c = std::cos(a), n = std::sin(a);
+            const float px = ex + (dx * c - dz * n) * d, pz = ez + (dx * n + dz * c) * d;
+            if (!clear(px, pz) || !stays(px, pz)) continue;
+            turn = t < 0 ? -t : t; bx = px; bz = pz; bd = d;
+        }
+        if (turn >= 0) break;
+    }
+    static int told = 0, none = 0;
+    if (turn < 0)                                               // (every one of these said: a silent one cost a round)
+        std::printf("  (go_to %s: NOWHERE TO STAND round it at height %.1f -- the spot on the room's side all the same; %d so far)\n", object_name(e), y, ++none);
+    else if ((turn > 0 || bd != 0.9f) && told++ < 400)
+        std::printf("  (go_to %s: not the spot on the room's side at height %.1f: %d/16 of a turn round, %.1f m off)\n", object_name(e), y, turn, double(bd));
+    put_player3(bx, y, bz);
 }
 static void use(int e) { go_to(e); game::world_cmd_game(OP_GRAB, g_pl, e, 0, 0, 0); ticks(1); }
 // a dropped thing set on the floor at the keeper's feet: where a drop lands depends on what the room has near the hand
@@ -1646,6 +1692,161 @@ static int loop_stack_jump_in(const char* path) {
 // good for the build whose components wrote it
 static int slice_from_turning();
 static int old_saves_load();
+// AN IDLE KEEPER FALLS WHEN THE FLOOR GOES (found by the trapdoor check): the keeper and a co-op
+// copy stand still on the closed Undercroft trapdoor, then it opens as its puzzle opens it (vestibule.trapdoor-opens:
+// the leaf deactivated, the open one activated) with no key pressed by either. Both must drop down the shaft -- gravity
+// and the ground check were applied only while a body walked, so they hung in the air until a key was pressed
+// EVERY PLACE THE GAME PUTS A KEEPER IS ON THE GROUND (the idle fall's gate review): a door's arrival point (its threshold,
+// `spawn` in front along its -Z, at the door's own height: mm_hands.cpp's through) and the keeper's start must have
+// floor under them within a step -- else a keeper arriving there drops (and before the idle fall, hung in the air until
+// a key was pressed). Each one that has not is named, with how far down the floor is
+static void arrivals_survey() {
+    auto& comps = game::W_comps();
+    // (stood there, as a traveller is: the room under it wakes with a body in it -- a sleeping room has no colliders to
+    //  ask -- and a keeper with no floor under it drops within the ticks)
+    auto floor_gap = [&](const Vec3fp& at, float* gap) {
+        const float ax = float(fp_milli(at.x)) / 1000.f / UNITS_PER_METRE, ay = float(fp_milli(at.y)) / 1000.f / UNITS_PER_METRE,
+                    az = float(fp_milli(at.z)) / 1000.f / UNITS_PER_METRE;
+        put_player3(ax, ay, az, 0);
+        ticks(15);                                            // (half a second: a fall of over a metre)
+        *gap = ay - X(g_pl, 1);
+        return *gap < 0.3f;
+    };
+    int doors = 0, bad = 0;
+    for (u32 i = 0, n = T.door >= 0 ? comps.instance_count(u32(T.door)) : 0; i < n; ++i) {
+        const int e = comps.instance_entity(u32(T.door), i);
+        const auto* d = static_cast<const DoorState*>(comps.instance_state(u32(T.door), i));
+        bool paired = false;                                   // an arrival only where the other end exists
+        for (u32 j = 0; j < n && !paired; ++j) {
+            const auto* o = static_cast<const DoorState*>(comps.instance_state(u32(T.door), j));
+            paired = j != i && o->door == d->door && o->end != d->end;
+        }
+        if (!paired) continue;
+        ++doors;
+        const bliss::Transform& w = game::W_entities().world(e);
+        const Vec3fp back = bliss::q_rotate(w.rot, Vec3fp{ fp::from_int(0), fp::from_int(0), fp::from_int(-1) });
+        Vec3fp at = w.pos + back * milli_fp(d->spawn);
+        at.y = w.pos.y;
+        float gap = 0.f;
+        if (!floor_gap(at, &gap)) {
+            ++bad;
+            std::printf("  (an arrival in the air: through to %s, the keeper arrives at %.2f %.2f %.2f and drops %.2f m in half a second)\n",
+                        object_name(e), float(fp_milli(at.x)) / 1000.f / UNITS_PER_METRE, float(fp_milli(at.y)) / 1000.f / UNITS_PER_METRE,
+                        float(fp_milli(at.z)) / 1000.f / UNITS_PER_METRE, gap);
+        }
+    }
+    put_player(X(E("Room: Vestibule"), 0), X(E("Room: Vestibule"), 2));
+    ticks(2);
+    std::printf("arrivals: %d door arrivals, %d with no floor under them\n", doors, bad);
+    CHECK_EQ(bad, 0);                                          // no door puts the keeper in the air
+}
+// A KEEPER AGAINST A BOOKCASE STAYS ON THE FLOOR (the ground check's ray hits at once when it starts inside something solid,
+// which reads as ground a step up; and a case's shelves are less than a step apart: each tick a step, and the keeper is on
+// the case's top). Walked into the Vestibule's cases
+// at five angles and left standing there, a keeper never leaves the floor; and one PUT inside a case, as a load onto a moved
+// layout could, is not lifted while still
+static void pressed_to_case_check() {
+    auto& comps = game::W_comps();
+    const int vest = E("Room: Vestibule");
+    std::vector<int> low;
+    for (u32 i = 0, n = comps.instance_count(u32(T.slot)); i < n; ++i) {
+        const int se = comps.instance_entity(u32(T.slot), i);
+        const SlotRule* r = slot_rule(S(se)->rule_idx);
+        if (r && r->kind == RULE_SHELF && X(se, 1) < 1.2f && room_of(se) == vest) low.push_back(se);
+    }
+    CHECK(low.size() >= 20);
+    if (low.size() < 20) return;
+    int presses = 0, touched = 0;
+    float high = 0.f, put_high = 0.f;
+    for (int k = 0; k < 8; ++k) {
+        const int se = low[low.size() * size_t(k) / 8];
+        for (int a = -60; a <= 60; a += 30) {
+            go_to(se);
+            const float x0 = X(g_pl, 0), z0 = X(g_pl, 2);
+            const float yaw = std::atan2(X(se, 0) - x0, X(se, 2) - z0) * 57.29578f + float(a);
+            walk(1, 0, yaw, 40);                               // into it, sliding along it, for over a second
+            const float moved = std::hypot(X(g_pl, 0) - x0, X(g_pl, 2) - z0);
+            if (moved < 2.5f) ++touched;                       // (a free walk of 40 ticks is over 3 m: it met the case)
+            high = std::max(high, X(g_pl, 1));
+            ticks(20);                                         // and left there, no key pressed
+            high = std::max(high, X(g_pl, 1));
+            ++presses;
+        }
+        put_player3(X(se, 0), 0.f, X(se, 2));                  // put inside the case
+        ticks(20);
+        put_high = std::max(put_high, X(g_pl, 1));
+    }
+    std::printf("a keeper pressed to the Vestibule's cases: %d presses (%d stopped by one), the highest %.3f m; put inside one and still, %.3f m\n",
+                presses, touched, high, put_high);
+    CHECK(touched > presses / 2);
+    CHECK(high < 0.39f);                                       // (a step up at most: a plinth, a book on the floor)
+    CHECK(put_high < 0.07f);                                   // (no step up without a key: not the plinth, not a shelf)
+    put_player(X(vest, 0), X(vest, 2));
+    ticks(2);
+}
+static void idle_fall_check() {
+    // (standing at every door's arrival takes hours of the house's day: the clock is put back as these end, so a later check
+    //  that waits for an hour -- the dusk line's beam -- starts from the hour it always has)
+    struct ClockKept {
+        decltype(LibraryState::clock_ticks) at = library()->clock_ticks;
+        ~ClockKept() {
+            LibraryState* lib = library();
+            std::printf("the idle keeper's checks: the house's clock ran from %02d:00 to %02d:00, and is put back\n", int(clock_now(clock_rules(), at).hour),
+                        int(clock_now(clock_rules(), lib->clock_ticks).hour));
+            lib->clock_ticks = at;
+        }
+    } kept;
+    arrivals_survey();
+    pressed_to_case_check();
+    const int td = E("Undercroft Trapdoor"), open_leaf = E("Undercroft Trapdoor (open)");
+    CHECK(td >= 0 && open_leaf >= 0 && active(td) && !active(open_leaf));
+    if (td < 0 || open_leaf < 0) return;
+    CHECK(simulacrum_join(1) >= 0);
+    ticks(2);
+    const int sim = body_for_slot(1);
+    CHECK(sim >= 0);
+    if (sim < 0) return;
+    put_player3(X(td, 0), 0.3f, X(td, 2) + 1.2f, 0);              // the keeper on the leaf (it runs 1.8 m from its hinge)
+    game::world_set_pos_milli(sim, mu(X(td, 0)), mu(0.3f), mu(X(td, 2) + 0.6f));   // the copy beside it, idle too
+    P(sim)->vy = 0;
+    game::world_cmd_game(OP_INTENT, sim, pack_intent(0, 0, false), 0, 0, 0);
+    ticks(10);
+    const float k0 = X(g_pl, 1), s0 = X(sim, 1);
+    CHECK(k0 > -0.1f && s0 > -0.1f);                              // the closed leaf holds them both
+    object_shown_set(td, false);                                  // the trapdoor opens under them
+    object_shown_set(open_leaf, true);
+    ticks(60);                                                    // two seconds, nobody touching a key
+    const float k1 = X(g_pl, 1), s1 = X(sim, 1);
+    // (the shaft open under the leaf? A scene whose Vestibule ground is one box over its floor covers the shaft too, and
+    //  the keepers rightly stand on it: then the trapdoor's fall cannot be checked here, and the mid-air check below
+    //  carries the fix alone)
+    game::WorldPhysHit under{};
+    const bool floored = game::world_phys_raycast(Vec3fp{ milli_fp(mu(X(td, 0))), milli_fp(mu(0.3f)), milli_fp(mu(X(td, 2) + 0.9f)) },
+                                                  Vec3fp{ fp::from_int(0), fp::from_int(-1), fp::from_int(0) }, milli_fp(mu(1.0f)), 1u, &under, -1);
+    std::printf("an idle keeper over the opened trapdoor: the keeper %.2f m -> %.2f m, the co-op copy %.2f m -> %.2f m%s\n", k0, k1, s0, s1,
+                floored ? " (the shaft is floored in this scene: the Vestibule's ground covers it -- not checked)" : "");
+    // (each leaves the leaf's height for what is under it: the shaft holds the hatch spiral, whose top tread is only a step
+    //  down by the hinge -- a trial merge with the opened shaft: the keeper 2.23 m down, the copy 0.13 m onto the spiral)
+    if (!floored) {
+        CHECK(k1 < k0 - 0.1f);
+        CHECK(s1 < s0 - 0.1f);
+    }
+    // (put back: the trapdoor closed, the copy gone, the keeper in the Vestibule)
+    object_shown_set(open_leaf, false);
+    object_shown_set(td, true);
+    simulacrum_leave(1);
+    put_player(X(E("Room: Vestibule"), 0), X(E("Room: Vestibule"), 2));
+    ticks(2);
+    // LET GO IN MID-AIR (any scene): the keeper 3 m above the Vestibule's floor with no key pressed must come down
+    put_player3(X(E("Room: Vestibule"), 0), 3.0f, X(E("Room: Vestibule"), 2), 0);
+    const float a0 = X(g_pl, 1);
+    ticks(45);
+    const float a1 = X(g_pl, 1);
+    std::printf("an idle keeper let go 3 m up in the Vestibule: %.2f m -> %.2f m\n", a0, a1);
+    CHECK(a1 < a0 - 1.0f);
+    put_player(X(E("Room: Vestibule"), 0), X(E("Room: Vestibule"), 2));
+    ticks(2);
+}
 static const char* turning_snap_path() {
     const char* e = std::getenv("MM_SLICE_SAVE_TURNING");
     return e && *e ? e : MM_PROJECT_DIR "/../build/slice-snapshots/turning.snap";
@@ -1825,6 +2026,12 @@ int main() {
     CHECK(bliss_physics_heap_bytes() > 0.0);               // the solver's buffers fit the sim heap (physics is ON)
     std::printf("advanced physics: %.1f MB of the sim heap\n", bliss_physics_heap_bytes() / (1024.0 * 1024.0));
     CHECK(library() && library()->started);
+    if (const char* fo = std::getenv("MM_SLICE_IDLE_FALL_ONLY"); fo && *fo == '1') {   // (the idle fall alone: seconds)
+        g_pl = E("Librarian");
+        idle_fall_check();
+        std::printf("mm_slice: %d checks, %d failed\n", g_checks, g_fail);
+        return g_fail;
+    }
     if (const char* os = std::getenv("MM_SLICE_OLD_SAVES_ONLY"); os && *os == '1') {   // (old saves alone: seconds, not a run)
         old_saves_load();
         std::printf("mm_slice: %d checks, %d failed\n", g_checks, g_fail);
@@ -3051,6 +3258,29 @@ int main() {
                 put_player3(x0, 3.05f, zs, 0);
                 walk(1, 0, 0, 40);                                       // down the stair from its head
                 CHECK(X(g_pl, 1) < 0.1f && X(g_pl, 2) > z0 - 1.0f);
+                // A KEEPER STANDING STILL ON THE STAIR STAYS PUT (an idle body now gets the ground
+                // check every tick): on the ramp's foot (the toe's edge), half-way up, and at its head (the gallery's lip),
+                // after a step of settling, 5 s idle must not creep, slide or jitter -- every sample within 1 mm of the first
+                auto idle_still = [&](const char* where, int up_ticks) {
+                    put_player3(x0, 0.25f, z0 - 0.4f, 180);
+                    if (up_ticks) walk(1, 0, 180, up_ticks);
+                    ticks(3);
+                    const float x1 = X(g_pl, 0), y1 = X(g_pl, 1), z1 = X(g_pl, 2);
+                    float worst = 0.f;
+                    for (int k = 0; k < 15; ++k) {
+                        ticks(bliss_sim_hz() / 3);                       // 15 samples over 5 s
+                        const float d = std::max({ std::fabs(X(g_pl, 0) - x1), std::fabs(X(g_pl, 1) - y1), std::fabs(X(g_pl, 2) - z1) });
+                        worst = std::max(worst, d);
+                    }
+                    std::printf("  (an idle keeper on the scriptorium stair, %s: at height %.3f m, the most it moved in 5 s %.1f mm)\n",
+                                where, y1, worst * 1000.f);
+                    CHECK(worst <= 0.001f);
+                };
+                idle_still("the ramp's foot", 0);
+                idle_still("half-way up the ramp", 12);
+                idle_still("the stair's head", 30);
+                put_player(x0, z0 + 2.0f);
+                ticks(2);
             }
         }
         // THE CHRONICLE STACKS' STAIR HALL (art ffd99e0: a landing at each storey, joined to the east gallery): floor ->
@@ -3117,6 +3347,7 @@ int main() {
             }
             put_player(X(E("Room: Vestibule"), 0), X(E("Room: Vestibule"), 2));
             ticks(2);
+            idle_fall_check();                                     // ... and when it opens, an idle keeper falls
         }
         // THE THRESHOLDS' BRASS RINGS (the playtest 2026-11-27b #10): hidden, and shown only with the debug line on
         {
@@ -3811,6 +4042,16 @@ int main() {
         CHECK_EQ(shelve_room("map-gallery"), 0);
         CHECK_EQ(room_pct("map-gallery"), 100);
         through("Map Gallery Loft Ladder (foot)");
+        {   // (the ladder's top: where the keeper arrives, and what is under it -- the idle-gravity gate found the keeper
+            //  under 2.8 m here, the first time a keeper standing still there gets the ground check)
+            const int top = E("Map Gallery Loft Ladder (top)");
+            game::WorldPhysHit under{};
+            const bool floor = game::world_phys_raycast(Vec3fp{ milli_fp(mu(X(g_pl, 0))), milli_fp(mu(X(g_pl, 1) + 0.5f)), milli_fp(mu(X(g_pl, 2))) },
+                                                        Vec3fp{ fp::from_int(0), fp::from_int(-1), fp::from_int(0) }, milli_fp(mu(6.0f)), 1u, &under, -1);
+            std::printf("  (the loft ladder: the keeper at %.2f %.2f %.2f; the top door at %.2f %.2f %.2f; the floor under the keeper %s %.2f m down)\n",
+                        X(g_pl, 0), X(g_pl, 1), X(g_pl, 2), top >= 0 ? X(top, 0) : 0.f, top >= 0 ? X(top, 1) : 0.f, top >= 0 ? X(top, 2) : 0.f,
+                        floor ? "found" : "NOT found within 6 m:", floor ? float(fp_milli(under.t)) / 1000.f / UNITS_PER_METRE - 0.5f : 6.f);
+        }
         CHECK(X(g_pl, 1) > 2.8f);
         through("Map Gallery Loft Ladder (top)");
         CHECK(X(g_pl, 1) < 0.3f);
