@@ -1,0 +1,20 @@
+{
+ "bmat": 1,
+ "base_color": [
+  1,
+  1,
+  1
+ ],
+ "base_maps": [
+  "case_numerals_00.jpg"
+ ],
+ "atlas": [
+  16,
+  8
+ ],
+ "atlas_pad": 4,
+ "wrap": "clamp",
+ "roughness": 0.9,
+ "metallic": 0.0,
+ "source": "art/tools/case_labels.py"
+}
