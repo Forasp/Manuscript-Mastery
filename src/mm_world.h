@@ -228,6 +228,7 @@ bool in_world(int e);
 void ensure_started();
 // after a body has moved between rooms: what it holds goes to its hand, in its new room
 void bring_held_along(PlayerState* p, int pe);
+void set_at_feet(PlayerState* p, int pe, int item, int k);   // a loose thing let down by the body's feet, the k-th of a few
 void place_in_slot_now(int pe, int item, int slot_e);   // a place into this slot, no walk and no reach (the slice's bulk shelving)
 void notes_refresh(int item, int body);    // which margin notes show to this body now; musings and clues found
 int musings_found_count();
@@ -247,6 +248,11 @@ int title_sel();                           // its chosen row (0 Continue .. 6 Qu
 int title_card();                          // the difficulty card's chosen option (0 Easy .. 2 Hard), -1 shut
 bool title_credits();                      // the credits are open over it
 bool title_row_enabled(int row);           // a row that can be chosen now
+// THE BOOK DROP'S HOPPER (the drop room): its lid is shut over what has come in, and opens at a press, for good
+int  drop_hopper();                        // the hopper, or -1
+bool drop_lid_shut(int e);                 // `e` is the hopper or its lid (or a part of either), and the lid is shut
+bool drop_hopper_part(int e);              // `e` is the hopper, its lid, or a part of either
+void drop_lid_tick(LibraryState* lib);     // the swing, and its place after a load
 bool controls_open();                      // Pause > Controls
 // CO-OP BY ROOM CODE (mm_coop.cpp): the title's Join co-op panel and the pause card's host line (presentation)
 // CO-OP OFFERED AT ALL (the public-build review): not on the public site until it has a signalling server and co-op command

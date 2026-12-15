@@ -105,7 +105,7 @@
   },
   {
    "id": "book.page_turn",
-   "when": "a page or a spread is turned in the reading view (world_reading_turn, or the drive's Left/Right)",
+   "when": "a page or a spread is turned in the reading view (world_docview_turn, or the drive's Left/Right)",
    "clip": "sfx_page_turn",
    "bus": "sfx",
    "where": "listener",
@@ -127,7 +127,7 @@
   },
   {
    "id": "read.scroll.open",
-   "when": "the reading view opens a scroll (world_reading_open with a scroll layout); then apply mix_states.reading",
+   "when": "the reading view opens a scroll (world_docview_open with a scroll layout); then apply mix_states.reading",
    "clip": "sfx_scroll_open",
    "bus": "sfx",
    "where": "listener",
@@ -145,7 +145,7 @@
   },
   {
    "id": "read.scroll.creak",
-   "when": "a scroll is scrolled (the wheel, Up/Down, world_reading_turn): its rollers creak",
+   "when": "a scroll is scrolled (the wheel, Up/Down, world_docview_turn): its rollers creak",
    "clip": "sfx_scroll_creak",
    "bus": "sfx",
    "where": "listener",

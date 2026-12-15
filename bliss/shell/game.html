@@ -955,13 +955,13 @@ function spriteDataUri(packed) {
 function spriteImage(nameIdx) {
   return spriteImageByName(UTF8ToString(Module._bliss_table_str(nameIdx | 0)) || 'square');
 }
-// THE READING VIEW'S PLACEHOLDER PAPER (shell/reading.inc): sprites named "@parchment_spread"
-// (an open book, 1600 x 1000) and "@parchment_scroll" (a sheet between two rollers, 900 x 1400) are
-// painted here, procedurally and the same every time, until art's backgrounds replace them in a
+// THE DOCUMENT VIEW'S PLACEHOLDER PAPER (shell/docview.inc): sprites named "@paper_spread"
+// (two facing pages, 1600 x 1000) and "@paper_single" (one sheet, 900 x 1400) are
+// painted here, procedurally and the same every time, until a project's own backgrounds replace them in a
 // layout's "image". The same block is in shell/game.html and shell/editor.html.
-function parchmentDataUri(name) {
-  const scroll = name === '@parchment_scroll';
-  const W = scroll ? 900 : 1600, H = scroll ? 1400 : 1000;
+function paperDataUri(name) {
+  const single = name === '@paper_single';
+  const W = single ? 900 : 1600, H = single ? 1400 : 1000;
   const c = document.createElement('canvas'); c.width = W; c.height = H;
   const g = c.getContext('2d');
   let seed = 0x9e3779b9;                                 // a fixed seed: the same paper every time
@@ -992,8 +992,8 @@ function parchmentDataUri(name) {
     g.fillStyle = u; g.fillRect(x, y, w, h);
     g.restore();
   };
-  if (!scroll) {
-    g.fillStyle = 'rgba(40,24,12,0.9)';                  // the boards under the pages
+  if (!single) {
+    g.fillStyle = 'rgba(40,24,12,0.9)';                  // the cover under the pages
     g.beginPath(); g.roundRect(40, 30, W - 80, H - 60, 18); g.fill();
     for (let k = 3; k >= 0; k--) {                       // the page block's edges
       g.fillStyle = `rgb(${200 - k * 12},${182 - k * 12},${140 - k * 12})`;
@@ -1006,22 +1006,7 @@ function parchmentDataUri(name) {
     gut.addColorStop(0.5, 'rgba(40,22,10,0.45)'); gut.addColorStop(0.55, 'rgba(60,35,15,0.28)'); gut.addColorStop(1, 'rgba(60,35,15,0)');
     g.fillStyle = gut; g.fillRect(W / 2 - 90, 46, 180, H - 98);
   } else {
-    paper(110, 120, W - 220, H - 240, 4);
-    const roller = (y) => {                              // a wooden roller with its knobs
-      const r = g.createLinearGradient(0, y - 34, 0, y + 34);
-      r.addColorStop(0, '#2a170b'); r.addColorStop(0.35, '#7a4a24'); r.addColorStop(0.55, '#5a3418'); r.addColorStop(1, '#1e1007');
-      g.fillStyle = r; g.beginPath(); g.roundRect(70, y - 34, W - 140, 68, 30); g.fill();
-      for (const kx of [48, W - 48]) {
-        const k = g.createRadialGradient(kx - 8, y - 8, 4, kx, y, 30);
-        k.addColorStop(0, '#a8763f'); k.addColorStop(1, '#2a170b');
-        g.fillStyle = k; g.beginPath(); g.arc(kx, y, 30, 0, Math.PI * 2); g.fill();
-      }
-      const curl = g.createLinearGradient(0, y < H / 2 ? y + 34 : y - 90, 0, y < H / 2 ? y + 90 : y - 34);   // the paper curling onto it
-      curl.addColorStop(0, y < H / 2 ? 'rgba(70,40,15,0.35)' : 'rgba(70,40,15,0)');
-      curl.addColorStop(1, y < H / 2 ? 'rgba(70,40,15,0)' : 'rgba(70,40,15,0.35)');
-      g.fillStyle = curl; g.fillRect(110, y < H / 2 ? y + 34 : y - 90, W - 220, 56);
-    };
-    roller(120); roller(H - 120);
+    paper(40, 40, W - 80, H - 80, 8);
   }
   return c.toDataURL('image/png');
 }
@@ -1029,9 +1014,9 @@ function parchmentDataUri(name) {
 function spriteImageByName(name, urgent) {
   if (!SPRITE_IMG.has(name)) {
     const img = new Image();
-    if (urgent) img.fetchPriority = 'high';          // ahead of the packs still coming (a book opened on a cold load)
-    if (name.startsWith('@parchment')) {             // the reading view's placeholder paper
-      img.src = parchmentDataUri(name);
+    if (urgent) img.fetchPriority = 'high';          // ahead of the packs still coming (a document opened on a cold load)
+    if (name.startsWith('@paper')) {             // the document view's placeholder paper
+      img.src = paperDataUri(name);
       SPRITE_IMG.set(name, img);
       return img;
     }
@@ -1758,7 +1743,7 @@ function richPage(node) {
   return (RICH_CACHE[node] = { rev, page, styles, frags });
 }
 function drawRich(c2, node, x, y, d) {
-  // INK ON PAPER (UiRichText "blend", the reading view): the letters multiply what is under them
+  // INK ON PAPER (UiRichText "blend", the document view): the letters multiply what is under them
   if (Module._bliss_ui_rich_blend && Module._bliss_ui_rich_blend(node)) {
     c2.save(); c2.globalCompositeOperation = 'multiply';
     try { drawRichPage(c2, node, x, y, d); } finally { c2.restore(); }
@@ -2192,7 +2177,7 @@ function uiFontCss(weight, size, fam) {
 }
 function renderBlissUI() {
   if (!Module._bliss_ui_draw_list) return;
-  readingSheet();
+  docviewSheet();
   if (Module._bliss_ui_text_rev) {
     const v = Module._bliss_ui_text_rev();
     if (v !== uiTextRev) {
@@ -2209,7 +2194,7 @@ function renderBlissUI() {
   // the day the engine adds a column, every label in this loop reads its
   // neighbour's number instead — the sprite buffer's exact bug.
   const S = Module._bliss_ui_draw_stride();
-  const sheet = READING_SHEET.on ? READING_SHEET.page : -1;      // a book whose art is not here yet
+  const sheet = DOCVIEW_SHEET.on ? DOCVIEW_SHEET.page : -1;      // a document whose background is not here yet
   for (let i = 0; i < count; i++) {
     const o = ptr + i * S;
     const type = F[o], state = F[o + 21], nodeId = F[o + 22] | 0;
@@ -2316,7 +2301,7 @@ function renderBlissUI() {
         ctx.fillText(txt, tx, y + h / 2 + size * 0.05);
       }
     }
-    if (F[o+38] > 0 && !(Module._bliss_reading_node && Module._bliss_reading_node(3) === (F[o+22] | 0)))   // (a reading scroll: its rollers are its bar)
+    if (F[o+38] > 0 && !(Module._bliss_docview_node && Module._bliss_docview_node(3) === (F[o+22] | 0)))   // (the document view's scroll: no bar over its page)
       drawUiScrollbar(ctx, x, y, w, h, d, F[o+38] * d, F[o+40] * d);
     if (clipped) ctx.restore();
     if (turned) ctx.restore();
@@ -3249,36 +3234,40 @@ function actionsList() {
 //   actions     the project's input action table (replaces the engine's built-in one)
 //   caps        the engine's pool sizes, set before boot
 //   heaps       the engine's heap budgets (MB), set before boot (built pages: BLISS_HEAPS)
-// THE READING VIEW'S LAYOUTS (docs/reading.md ▸ Layouts): a project's assets/reading/<name>.json,
-// carried in the published index (a built page's BLISS_PROJECT), defined in the engine by name.
-// ART'S SIDECAR -> a layout: normalised [x0, y0, x1, y1] rects to the image's pixels; "spread" is a
-// book, "page" and "tablet" a page, "scroll" (or "scroll": true) a scroll; its ink and font are
-// HINTS, and a "text" block of the layout's own wins over them.
-// HELD by default (design ruling, 2026-11-30: the book is held in front of the camera, the world behind it):
-// "fit": "cover" or "contain" for a full-screen view. A held book is sized by its FORM ("form":
-// duodecimo .. folio, else the name's: reading_octavo.png is an octavo; or a "scale" of its own) at "hold" of the screen's height (0.8), its centre
+// THE DOCUMENT VIEW'S LAYOUTS (docs/docview.md ▸ Layouts): a project's assets/docview/<name>.json and its
+// backgrounds' sidecars, carried in the published index (a built page's BLISS_PROJECT) and defined in the engine by name.
+// A BACKGROUND'S SIDECAR -> a layout: normalised [x0, y0, x1, y1] rects to the image's pixels; "spread" is
+// two facing pages, "scroll" (or "scroll": true) one long page in a window, anything else a single page. Its
+// ink and font are HINTS, and a "text" block of the layout's own wins over them.
+// HELD by default (design ruling, 2026-11-30: a document is held in front of the camera, the world behind it):
+// "fit": "cover" or "contain" for a full-screen view. A held one is sized by its FORM: the project's own names and
+// scales (project.json "docview": { "forms": { "<form>": scale } }), by the sidecar's "form" or else the last part of the
+// image's name ("page_pocket" is a "pocket"), or a "scale" of its own, at "hold" of the screen's height (0.8), its centre
 // "hold_y" below the middle (0.04); "dim" (0.18) and "blur" (2.5 px at 1080 lines) for the world
 // behind, "sway" (1; 0 still), "grips" [[x, y], [x, y]] for the hands, fractions of the image.
+// The sidecar's "font" is a name in the project's table ("docview": { "fonts": { "<name>": "<families>" } }), or a family.
 // The type's size, when nothing gives one, follows the image's height: held, 2.6% over the form's
-// scale (so a small book holds fewer words, not smaller ones); full screen, 2.2% for a page, 2.6% for
+// scale (so a small form holds fewer words, not smaller ones); full screen, 2.2% for a page, 2.6% for
 // a scroll.
-const READING_FONTS = { garamond: '"EB Garamond", Garamond, "Palatino Linotype", "Book Antiqua", Georgia, serif',
-                        fell: '"IM Fell English", "EB Garamond", Garamond, "Palatino Linotype", Georgia, serif' };
-const READING_FORMS = { duodecimo: 0.75, octavo: 0.88, quarto: 0.95, folio: 1.08, ledger: 1.04, scroll: 1.15, tablet: 0.85 };
-function readingFromArt(A) {
+function docviewCfg(table, key) {
+  const t = (projectCfg('docview') || {})[table];
+  if (!t || typeof t !== 'object') return undefined;
+  const k = Object.keys(t).find(n => n.toLowerCase() === String(key).toLowerCase());
+  return k === undefined ? undefined : t[k];
+}
+function docviewFromSidecar(A) {
   const w = +(A.size && A.size[0]) || 0, h = +(A.size && A.size[1]) || 0;
-  const kind = (A.scroll === true || A.kind === 'scroll') ? 'scroll' : A.kind === 'spread' ? 'book' : 'page';
-  const pages = A.rects.slice(0, kind === 'book' ? 2 : 1)
+  const kind = (A.scroll === true || A.kind === 'scroll') ? 'scroll' : A.kind === 'spread' ? 'spread' : 'single';
+  const pages = A.rects.slice(0, kind === 'spread' ? 2 : 1)
     .map(r => [r[0] * w, r[1] * h, (r[2] - r[0]) * w, (r[3] - r[1]) * h]);
   const hint = {};
   if (A.ink) hint.ink = A.ink;
-  if (A.font) hint.font = READING_FONTS[String(A.font).toLowerCase()] || `"${A.font}", Garamond, Georgia, serif`;
+  if (A.font) hint.font = docviewCfg('fonts', A.font) || `"${A.font}", Georgia, serif`;
   const fit = A.fit || 'held';
-  // the form: the sidecar's "form", else its name's (art ships them as reading_<form>.png)
-  const form = String(A.form || (/^reading_([a-z]+)$/i.exec(String(A.image || '')) || [])[1] || '').toLowerCase();
-  const scale = +A.scale > 0 ? +A.scale : (READING_FORMS[form] || 1);
+  const form = A.form || String(A.image || '').split('_').pop();
+  const scale = +A.scale > 0 ? +A.scale : (+docviewCfg('forms', form) || 1);
   hint.size = fit === 'held' ? h * 0.026 / scale : h * (kind === 'scroll' ? 0.026 : 0.022);
-  // RULED pages (a ledger): "rule_pitch" and "rule_first", fractions of the image's height, one for
+  // RULED pages: "rule_pitch" and "rule_first", fractions of the image's height, one for
   // all pages or one per page; baselines then sit on the rules
   const perPage = v => (Array.isArray(v) ? v : [v, v]).map(x => (+x || 0) * h);
   return { kind, image: A.image, size: [w, h], pages, text: Object.assign(hint, A.text || {}),
@@ -3286,9 +3275,9 @@ function readingFromArt(A) {
            hold: A.hold, hold_y: A.hold_y, scale, blur: A.blur, sway: A.sway, grips: A.grips,
            rule_pitch: A.rule_pitch ? perPage(A.rule_pitch) : null, rule_first: A.rule_first ? perPage(A.rule_first) : null };
 }
-function applyReadingLayouts() {
-  const all = projectCfg('reading');
-  if (!all || typeof all !== 'object' || !Module._bliss_reading_define) return;
+function applyDocviewLayouts() {
+  const all = (projectCfg('docview') || {}).layouts;
+  if (!all || typeof all !== 'object' || !Module._bliss_docview_define) return;
   const rgba = (h, fallback) => {
     if (Array.isArray(h) && h.length === 4) return h.map(Number);
     const m = /^#?([0-9a-f]{6})([0-9a-f]{2})?$/i.exec(String(h || ''));
@@ -3298,7 +3287,7 @@ function applyReadingLayouts() {
   };
   for (const [name, L0] of Object.entries(all)) {
     if (!L0 || typeof L0 !== 'object') continue;
-    const L = Array.isArray(L0.rects) ? readingFromArt(L0) : L0;
+    const L = Array.isArray(L0.rects) ? docviewFromSidecar(L0) : L0;
     const t = L.text || {}, pages = Array.isArray(L.pages) ? L.pages : [], size = L.size || [0, 0];
     const rect = i => (Array.isArray(pages[i]) && pages[i].length === 4 ? pages[i] : [0, 0, 0, 0]).map(Number);
     const nums = [+size[0] || 0, +size[1] || 0, ...rect(0), ...rect(1),
@@ -3307,26 +3296,26 @@ function applyReadingLayouts() {
       ...rgba(t.ink, [0, 0, 0, 0]), ...rgba(L.backdrop, [0, 0, 0, -1]),
       ({ cover: 1, held: 2 })[L.fit] ?? 0,
       ...(Array.isArray(L.rule_pitch) ? L.rule_pitch : [0, 0]).map(Number), ...(Array.isArray(L.rule_first) ? L.rule_first : [0, 0]).map(Number),
-      // the held book (each < 0 or 0 = the engine's default)
+      // held (each < 0 or 0 = the engine's default)
       +L.hold || 0, L.hold_y !== undefined ? +L.hold_y : -1, +L.scale || 0, L.blur !== undefined ? +L.blur : -1, L.sway !== undefined ? +L.sway : -1,
       ...[0, 1].flatMap(g => Array.isArray(L.grips) && Array.isArray(L.grips[g]) ? L.grips[g].slice(0, 2).map(Number) : [-1, -1]), 0];
-    Module.HEAPF32.set(nums.map(Number), Module._bliss_reading_scratch() >> 2);
-    const ok = Module.ccall('bliss_reading_define', 'number', ['string', 'number', 'string', 'string', 'number', 'number'],
-      [name, ({ book: 0, page: 1, scroll: 2 })[L.kind] ?? 0, String(L.image || ''), String(t.font || ''),
-       Module._bliss_reading_scratch(), nums.length]);
-    if (!ok) console.warn('[bliss] reading layout "' + name + '" refused (its size, or a book without two pages)');
-    else if (L.image) READING_IMAGES.add(String(L.image));
+    Module.HEAPF32.set(nums.map(Number), Module._bliss_docview_scratch() >> 2);
+    const ok = Module.ccall('bliss_docview_define', 'number', ['string', 'number', 'string', 'string', 'number', 'number'],
+      [name, ({ spread: 0, single: 1, scroll: 2 })[L.kind] ?? 0, String(L.image || ''), String(t.font || ''),
+       Module._bliss_docview_scratch(), nums.length]);
+    if (!ok) console.warn('[bliss] document view: layout "' + name + '" refused (its size, or a spread without two pages)');
+    else if (L.image) DOCVIEW_IMAGES.add(String(L.image));
   }
-  // THE CUT-OUTS FETCHED AHEAD (FP-2, 2026-12-13: "blur, no book"): a layout's image loaded only when a book was
-  // first drawn, so the first read of a form showed the world blurred and no book until it came. Fetched once the
-  // FIRST LOAD HAS SETTLED (2026-12-14: 11 MB of it stood in the first load's way), one at a time, so a book opens on
-  // art already here. One opened before that asks for its own at once, on a plain sheet meanwhile (readingSheet).
-  readingPrefetch();
+  // THE BACKGROUNDS FETCHED AHEAD (2026-12-13): a layout's image loaded only when a document was first drawn, so the
+  // first of a form showed the world blurred and nothing in front of it until it came. Fetched once the
+  // FIRST LOAD HAS SETTLED (2026-12-14: 11 MB of it stood in the first load's way), one at a time, so a document opens
+  // on an image already here. One opened before that asks for its own at once, on a plain sheet meanwhile (docviewSheet).
+  docviewPrefetch();
 }
 // settled: nothing asked for or waiting in either fetch queue for 2 s (looked at twice a second); after 3 minutes, anyway
-function readingPrefetch() {
-  if (READING_FETCH.on) return;
-  READING_FETCH.on = true;
+function docviewPrefetch() {
+  if (DOCVIEW_FETCH.on) return;
+  DOCVIEW_FETCH.on = true;
   const t0 = performance.now();
   let quiet = 0;
   const busy = () => {
@@ -3337,7 +3326,7 @@ function readingPrefetch() {
   const look = () => {
     const now = performance.now();
     if (now - t0 < 4000 || busy()) quiet = 0; else quiet = quiet || now;
-    if ((quiet && now - quiet >= 2000) || now - t0 > 180000) { READING_FETCH.started = now; next([...READING_IMAGES]); }
+    if ((quiet && now - quiet >= 2000) || now - t0 > 180000) { DOCVIEW_FETCH.started = now; next([...DOCVIEW_IMAGES]); }
     else setTimeout(look, 500);
   };
   const next = names => {
@@ -3350,46 +3339,46 @@ function readingPrefetch() {
   };
   look();
 }
-const READING_FETCH = { on: false, started: 0 };
-const READING_IMAGES = new Set();
-// A HELD book's world behind it, blurred (depth of field): a filter on the 3D canvas while the view
+const DOCVIEW_FETCH = { on: false, started: 0 };
+const DOCVIEW_IMAGES = new Set();
+// A HELD document's world behind it, blurred (depth of field): a filter on the 3D canvas while the view
 // is open, gone when it closes. Presentation only.
-let readingBlur = 0;
-const READING_RETRY = { name: '', at: 0, tries: 0 };
-// The open view's book, drawable yet? A cut-out that failed to load is cached as missing (null) and was never asked
-// for again: tried again here every 2 s, 5 times a name, while a view wants it (FP-2).
-function readingBookReady() {
-  if (!Module._bliss_reading_node || !Module._bliss_ui_image) return true;
-  const node = Module._bliss_reading_node(2);
+let docviewBlur = 0;
+const DOCVIEW_RETRY = { name: '', at: 0, tries: 0 };
+// The open view's background, drawable yet? An image that failed to load is cached as missing (null) and was never asked
+// for again: tried again here every 2 s, 5 times a name, while a view wants it.
+function docviewImageReady() {
+  if (!Module._bliss_docview_node || !Module._bliss_ui_image) return true;
+  const node = Module._bliss_docview_node(2);
   if (node < 0) return true;
   const name = UTF8ToString(Module._bliss_ui_image(node));
   if (!name) return true;
   if (SPRITE_IMG.get(name) === null) {
     const now = performance.now();
-    if (READING_RETRY.name !== name) { READING_RETRY.name = name; READING_RETRY.tries = 0; READING_RETRY.at = 0; }
-    if (READING_RETRY.tries < 5 && now - READING_RETRY.at > 2000) {
-      READING_RETRY.tries++; READING_RETRY.at = now;
+    if (DOCVIEW_RETRY.name !== name) { DOCVIEW_RETRY.name = name; DOCVIEW_RETRY.tries = 0; DOCVIEW_RETRY.at = 0; }
+    if (DOCVIEW_RETRY.tries < 5 && now - DOCVIEW_RETRY.at > 2000) {
+      DOCVIEW_RETRY.tries++; DOCVIEW_RETRY.at = now;
       SPRITE_IMG.delete(name);
-      console.warn('[bliss] reading: the book "' + name + '" did not load; asking again (' + READING_RETRY.tries + ' of 5)');
+      console.warn('[bliss] document view: the background "' + name + '" did not load; asking again (' + DOCVIEW_RETRY.tries + ' of 5)');
     }
   }
   const img = spriteImageByName(name, true);
   return !!(img && img.complete && img.naturalWidth);
 }
-// A BOOK OPENED BEFORE ITS ART IS HERE (a cold load, a slow line, art that never comes): a plain sheet of paper stands in
-// for it from the first frame, with the text on it, and the cut-out takes its place when it arrives. Never bare text over
-// the world, and never a dimmed world with nothing in it. Called once a frame, before the UI is drawn.
-const READING_SHEET = { on: false, page: -1 };
-function readingSheet() {
-  READING_SHEET.on = !!(Module._bliss_reading_is_open && Module._bliss_reading_is_open()) && !readingBookReady();
-  if (READING_SHEET.on) READING_SHEET.page = Module._bliss_reading_node(2);
+// A DOCUMENT OPENED BEFORE ITS BACKGROUND IS HERE (a cold load, a slow line, an image that never comes): a plain sheet of
+// paper stands in for it from the first frame, with the text on it, and the image takes its place when it arrives. Never
+// bare text over the world, and never a dimmed world with nothing in it. Called once a frame, before the UI is drawn.
+const DOCVIEW_SHEET = { on: false, page: -1 };
+function docviewSheet() {
+  DOCVIEW_SHEET.on = !!(Module._bliss_docview_is_open && Module._bliss_docview_is_open()) && !docviewImageReady();
+  if (DOCVIEW_SHEET.on) DOCVIEW_SHEET.page = Module._bliss_docview_node(2);
 }
-function readingWorldFx() {
-  // (there is always something in front of it to read: the book, or the plain sheet until it comes)
-  const fx = Module._bliss_reading_fx ? Module._bliss_reading_fx(1) : 0;
+function docviewWorldFx() {
+  // (there is always something in front of it to read: the document, or the plain sheet until it comes)
+  const fx = Module._bliss_docview_fx ? Module._bliss_docview_fx(1) : 0;
   const b = fx > 0 ? Math.round(fx * 10) / 10 : 0;
-  if (b === readingBlur) return;
-  readingBlur = b;
+  if (b === docviewBlur) return;
+  docviewBlur = b;
   glcanvas.style.filter = b > 0 ? `blur(${b}px)` : '';
 }
 function projectCfg(key) {
@@ -4329,13 +4318,13 @@ function bootEngine(idx) {
     filesReady.then(() => bootMark('files')).then(loadIndex)
       .then(() => bootMark('index')).then(applyProjectConfig)
       .then(webgpuGate)            // no WebGPU for an advanced-lighting project: the player decides
-      .then(applyReadingLayouts)
+      .then(applyDocviewLayouts)
       // the project's fonts load beside the start scene and its assets; the first frame waits
       // for them FONTS_WAIT_MS at most, and a font that never comes falls back (loadProjectFonts)
       .then(() => { bootMark('config');
-        // FONTS AFTER THE BOOT (2026-12-13, MM's lead: the reading and margin faces must not delay the first view): an
+        // FONTS AFTER THE BOOT (2026-12-13: a face only a document or a margin note uses must not delay the first view): an
         // entry with "after_boot": true is not waited for here; it is fetched once the first frame is up (below), and
-        // the rich text lays out again when it lands (loadProjectFonts invalidates; reading.inc re-places the pages)
+        // the rich text lays out again when it lands (loadProjectFonts invalidates; docview.inc re-places the pages)
         const allFonts = projectCfg('fonts'), bootFonts = Array.isArray(allFonts) ? allFonts.filter(f => !(f && f.after_boot)) : allFonts;
         LATE_FONTS = Array.isArray(allFonts) ? allFonts.filter(f => f && f.after_boot) : [];
         BOOT_FONTS = Promise.race([loadProjectFonts(bootFonts, gameFontBytes).catch(e => console.warn('[bliss] fonts:', e)),
@@ -4406,7 +4395,7 @@ function bootEngine(idx) {
       if (!catching || now - CATCHUP_DRAWN >= 250) {
         if (catching) CATCHUP_DRAWN = now;
         renderViewport();
-        readingWorldFx();
+        docviewWorldFx();
         gfxFrame(now);
       }
       requestAnimationFrame(loop);

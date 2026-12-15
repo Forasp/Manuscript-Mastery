@@ -684,7 +684,7 @@ void rich_layout(const char* markup, const RichBase& base, float box_w, float bo
             const float dw = M.width(dst, out.plain.data() + s0.start, k - s0.start);
             dropf = RichFrag{ 0.f, 0.f, dw, dst, s0.start, k - s0.start, RICH_FRAG_DROP, 0 };
             // the gap after it grows with the cap: a big serif's arm reaches past its advance (a T's,
-            // an F's) and would cover the next letter (2026-11-30, the held reading view's shots)
+            // an F's) and would cover the next letter (2026-11-30, the held document view's shots)
             drop_w = dw + body * 0.25f + ds.size * 0.05f;
             has_drop = true;
             s0.len -= k - s0.start; s0.start = k;
