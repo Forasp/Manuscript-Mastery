@@ -2,11 +2,12 @@
 //
 //   BLISS_PORT=8318 BLISS_CHROMIUM=<edge> node tests/e2e_scale.js
 //
-// The synthetic house of bliss_smoke --scale (shell/scale_house.inc: 33 rooms x 1800 volumes, two
-// objects a volume, 120,055 objects, 120,060 unique strings) built in the PLAYER PAGE of a scratch
-// copy of `sample` whose project.json carries the caps and heaps such a house needs, then measured
+// Needs a FIXTURE build (-DBLISS_TEST_FIXTURES=ON): no shipped engine carries the world's builder.
+// The synthetic world of bliss_smoke --scale (shell/scale_world.inc: 33 regions x 1800 bodies, two
+// objects a body, 120,055 objects, 120,060 unique strings) built in the PLAYER PAGE of a scratch
+// copy of `sample` whose project.json carries the caps and heaps such a world needs, then measured
 // where the game runs:
-//   1. it builds, and frames keep coming with the keeper in one room (32 dormant): the frame cost;
+//   1. it builds, and frames keep coming with the player in one region (32 dormant): the frame cost;
 //   2. the .bsb: written, its size raw and gzipped (what the export's download costs), loaded back,
 //      the same object count;
 //   3. a snapshot: written, its size raw and gzipped, restored, the same tick hash;
@@ -21,13 +22,13 @@ const { BASE } = require('./lib/env.js');
 const { login } = require('./lib/login.js');
 const { cloneProject, sweepScratch } = require('./lib/scratch_project.js');
 
-const ROOMS = 33, BOOKS = 1800;
+const REGIONS = 33, BODIES = 1800;
 sweepScratch();
 const scratch = cloneProject('sample', 'scale');
 process.on('exit', () => scratch.cleanup());
 const pjPath = path.join(scratch.dir, 'project.json');
 const pj = JSON.parse(fs.readFileSync(pjPath, 'utf8'));
-// what a 120k-object house asks of a project (docs/scale.md ▸ What a project sets at 120k)
+// what a 120k-object world asks of a project (docs/scale.md ▸ What a project sets at 120k)
 pj.caps = Object.assign({}, pj.caps || {}, {
   entities: 262144, colliders: 131072, collider_pairs: 131072, renders: 65536,
   scene_kb: 32768, save_kb: 49152,
@@ -57,19 +58,21 @@ fs.writeFileSync(pjPath, JSON.stringify(pj, null, 2) + '\n');
   const frames = n => page.evaluate(n => new Promise(r => { let k = 0; const f = () => (++k >= n ? r() : requestAnimationFrame(f)); requestAnimationFrame(f); }), n);
   const stats = () => page.evaluate(() => JSON.parse(UTF8ToString(Module._bliss_stats_json())));
 
-  // ---- 1. build, and frames with 32 rooms dormant ----
+  // ---- 1. build, and frames with 32 regions dormant ----
+  if (!(await page.evaluate(() => !!Module._bliss_test_scale_world)))
+    await fail('no bliss_test_scale_world: run against an engine built with -DBLISS_TEST_FIXTURES=ON');
   const built = await page.evaluate(([r, b]) => {
     const t0 = performance.now();
-    const n = Module._bliss_test_scale_house(r, b);
-    return { n, want: Module._bliss_test_scale_house_objects(r, b), ms: performance.now() - t0,
+    const n = Module._bliss_test_scale_world(r, b, 1);
+    return { n, want: Module._bliss_test_scale_world_objects(r, b), ms: performance.now() - t0,
              strings: Module._bliss_table_count ? Module._bliss_table_count() : -1 };
-  }, [ROOMS, BOOKS]);
-  if (built.n !== built.want) await fail(`the house made ${built.n} objects, want ${built.want}`);
+  }, [REGIONS, BODIES]);
+  if (built.n !== built.want) await fail(`the world made ${built.n} objects, want ${built.want}`);
   await frames(30);
   const costs = [];
   for (let k = 0; k < 30; k++) { await frames(1); costs.push((await stats()).frame_cost_ms); }
   costs.sort((a, b) => a - b);
-  ok(`built ${built.n} objects (${built.strings} strings) in ${built.ms.toFixed(0)} ms; frames keep coming, bliss_frame median ${costs[15].toFixed(2)} ms with 32 rooms dormant`);
+  ok(`built ${built.n} objects (${built.strings} strings) in ${built.ms.toFixed(0)} ms; frames keep coming, bliss_frame median ${costs[15].toFixed(2)} ms with 32 regions dormant`);
 
   // ---- 2. the scene file ----
   const bsb = await page.evaluate(async () => {
@@ -116,16 +119,16 @@ fs.writeFileSync(pjPath, JSON.stringify(pj, null, 2) + '\n');
   const mem = await page.evaluate(() => ({ wasm: Module.HEAPU8.length, js: performance.memory ? performance.memory.usedJSHeapSize : 0 }));
   if (mem.wasm > 1.6 * 1024 * 1024 * 1024) await fail(`the wasm memory is ${(mem.wasm / 1048576).toFixed(0)} MB, too near the 2 GB cap`);
   ok(`save ${save.n > 0 ? (save.n / 1024).toFixed(1) + ' KB in ' + save.ms.toFixed(0) + ' ms' : '(no export)'}; wasm memory ${(mem.wasm / 1048576).toFixed(0)} MB, JS heap ${(mem.js / 1048576).toFixed(0)} MB`);
-  // ---- 5. four players in four rooms (the multiplayer case) ----
-  const extra = await page.evaluate(r => Module._bliss_test_scale_house_players(r, 4), ROOMS);
-  if (extra !== 3) await fail('the other three keepers were not made');
+  // ---- 5. four players in four regions (the multiplayer case) ----
+  const extra = await page.evaluate(r => Module._bliss_test_scale_world_add_players(r, 4), REGIONS);
+  if (extra !== 3) await fail('the other three players were not made');
   await frames(20);
   const c4 = [];
   for (let k = 0; k < 30; k++) { await frames(1); c4.push((await stats()).frame_cost_ms); }
   c4.sort((a, b) => a - b);
   const mem4 = await page.evaluate(() => ({ wasm: Module.HEAPU8.length, js: performance.memory ? performance.memory.usedJSHeapSize : 0 }));
   if (mem4.wasm > 1.6 * 1024 * 1024 * 1024) await fail(`with four players the wasm memory is ${(mem4.wasm / 1048576).toFixed(0)} MB`);
-  ok(`four keepers in four rooms: bliss_frame median ${c4[15].toFixed(2)} ms; wasm memory ${(mem4.wasm / 1048576).toFixed(0)} MB, JS heap ${(mem4.js / 1048576).toFixed(0)} MB`);
+  ok(`four players in four regions: bliss_frame median ${c4[15].toFixed(2)} ms; wasm memory ${(mem4.wasm / 1048576).toFixed(0)} MB, JS heap ${(mem4.js / 1048576).toFixed(0)} MB`);
   await frames(10);
   if (errors.length) await fail('page errors: ' + errors.slice(0, 5).join(' | '));
   console.log('E2E SCALE: PASS');

@@ -110,7 +110,8 @@ target_compile_definitions(bliss_engine PUBLIC BLISS_MAX_COMPONENT_TYPES=${BLISS
 file(GLOB BLISS_SCRIPT_SOURCES CONFIGURE_DEPENDS game/scripts/*.cpp)
 # THE E2E FIXTURE GAME (tests/fixtures/game): test scaffolding the browser suites need — a
 # mover driven by game commands, numbers to edit, an entity field, buttons that change the
-# scene. OFF by default so no shipped build carries it; the e2e build turns it on.
+# scene. OFF by default so no shipped build carries it; the e2e build turns it on. The shell's own
+# test exports (bliss_test_*, shell/scale_world.inc) come with it, in the full runtime only.
 option(BLISS_TEST_FIXTURES "Compile the e2e suites' fixture game (tests/fixtures/game) in" OFF)
 if(BLISS_TEST_FIXTURES)
     file(GLOB _fixture_game CONFIGURE_DEPENDS tests/fixtures/game/*.cpp)
@@ -214,6 +215,9 @@ if(EMSCRIPTEN)
         add_executable(${tgt} shell/main.cpp ${BLISS_GAME_SOURCES})
         target_link_libraries(${tgt} bliss_engine)
         target_include_directories(${tgt} PRIVATE "${BLISS_SERIAL_DIR}")
+        if(BLISS_TEST_FIXTURES AND NOT tgt STREQUAL "bliss_public")
+            target_compile_definitions(${tgt} PRIVATE BLISS_TEST_FIXTURES=1)
+        endif()
         add_dependencies(${tgt} bliss_serial_tables)
         set_target_properties(${tgt} PROPERTIES OUTPUT_NAME "bliss" SUFFIX ".js")
         target_link_options(${tgt} PRIVATE
