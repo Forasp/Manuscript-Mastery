@@ -48,7 +48,7 @@ Times vary with the runner by about half.
 
 | Suite | In CI | The suite's time there |
 |---|---|---|
-| `e2e_webgpu`: boots on WebGPU, the 3D view lit in two rooms, the posed hands in frame, both rooms' covers, FP-12, no WebGPU error | WebGPU | 4-5 min |
+| `e2e_webgpu`: boots on WebGPU, the 3D view lit in two rooms, the posed hands in frame, both rooms' covers, FP-12, no WebGPU error | WebGPU | 4-7 min |
 | `e2e_boot` (its cover checks skipped) | WebGL2 | ~4 min |
 | `e2e_novel` | WebGL2 | ~5 min |
 | `e2e_coop` | WebGL2 | ~4 min |
