@@ -78,7 +78,9 @@ jobs:
       image: emscripten/emsdk:7.0.1
     steps:
       - name: Tools
-        run: apt-get update -qq && apt-get install -y -qq --no-install-recommends git-lfs ninja-build python3-yaml
+        # (zstd: the cache action compresses with it when it is there, and only then can this job read the cache
+        #  e2e.yml keeps on main. A tag's own cache is readable from that tag alone)
+        run: apt-get update -qq && apt-get install -y -qq --no-install-recommends git-lfs ninja-build python3-yaml zstd
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           lfs: false
