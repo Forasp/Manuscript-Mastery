@@ -111,9 +111,13 @@ jobs:
           path: .git/lfs/objects
           key: lfs-web-${{ steps.key.outputs.hash }}
       - name: Build the web engine (Release, the game compiled in, no developer mode)
+        # MM_VERSION: the release tag, shown on the title screen (a run from a branch shows "dev" and the commit)
         run: |
-          emcmake cmake -S . -B build/web -G Ninja -DCMAKE_BUILD_TYPE=Release -DMM_PUBLIC_BUILD=ON
+          emcmake cmake -S . -B build/web -G Ninja -DCMAKE_BUILD_TYPE=Release -DMM_PUBLIC_BUILD=ON "-DMM_VERSION=$GITHUB_REF_NAME"
           cmake --build build/web -j
+          if [ "$GITHUB_REF_TYPE" = tag ] && ! grep -qaF "$GITHUB_REF_NAME" build/web/bliss/bliss.wasm; then
+            echo "::error::the build does not carry its version, $GITHUB_REF_NAME"; exit 1
+          fi
       - name: Export the static bundle (packs under 25 MiB)
         env:
           BLISS_PROJECTS_DIR: ${{ github.workspace }}/project
