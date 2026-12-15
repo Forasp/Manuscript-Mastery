@@ -1974,6 +1974,7 @@ bool mm_frame(double now_ms, float dt) {
                 else if (g_pause_sel == 2) g_controls_open = true;
                 else if (g_pause_sel == 4) save_export(true);          // (rows 4 and 5 once the scene has them: hud_ops.py)
                 else if (g_pause_sel == 5) save_import();
+                else if (g_pause_sel == 6) { game::world_cmd_game(OP_UNSTICK, pe, 0, 0, 0, 0); set_pause(false); }   // I'm stuck
                 else {
                     // SAVE AND QUIT (the playtest, 2026-12-11: "save and quit when I click with mouse does nothing" -- it saved and
                     // said so in a line the card hid, and stayed). Alone in a browser it saves and goes back to the title,
@@ -2607,6 +2608,7 @@ void player_on_start(int e, PlayerState* p) {
     }
 }
 
+bool find_clear_place(int e, const PlayerState* p, Vec3fp* out);   // "I'm stuck" (below)
 void player_cmd(int op, int e, int a, int b, int c) {
     PlayerState* p = state_of<PlayerState>(T.player, e);
     if (!p) return;
@@ -2634,6 +2636,19 @@ void player_cmd(int op, int e, int a, int b, int c) {
     if (op == OP_DISMISS) {
         if (p->is_host > 500) return;
         simulacrum_leave(p->peer);
+    }
+    if (op == OP_UNSTICK) {                     // "I'm stuck": the books, the bag, the run and all else as they are
+        Vec3fp at;
+        if (!find_clear_place(e, p, &at)) return;
+#if MM_HAVE_REGIONS
+        game::world_teleport(e, -1, at, game::W_entities().world(e).rot, false);
+#else
+        game::W_entities().local(e).pos = at;
+#endif
+        p->vy = 0;
+        bring_held_along(p, e);
+        if (e == local_player()) say(MSG_INFO, "stuck.freed", "You are back on clear floor.");
+        return;
     }
     if (op == OP_GOTO) {                        // the debug door: a body put at a point (milli METRES), in the tick
         const Vec3fp at{ milli_fp(UM(a)), milli_fp(UM(b)), milli_fp(UM(c)) };
@@ -2752,7 +2767,70 @@ void simulacrum_leave(int slot) {
     game::world_destroy_object(e);
 }
 
+// "I'M STUCK" (the v0.1.2 playtest's ruling: a way out of a thing like the toppled chair "without having to start the game
+// over"). In the sim, for the body that asked alone, and nothing but its place changes. A place will do when the body's own
+// capsule is clear there, a floor is under its feet, and from there it can walk half a metre most ways
+bool can_stand(const Vec3fp& near_, fp radius, Vec3fp* out) {
+    const fp up = milli_fp(UM(300));
+    const Vec3fp down{ fp::from_int(0), fp::from_int(-1), fp::from_int(0) };
+    const fp d = physics().cast_static(near_ + Vec3fp{ fp::from_int(0), up, fp::from_int(0) }, down, up + milli_fp(UM(600)));
+    if (d.raw <= 0 || d >= up + milli_fp(UM(600))) return false;       // inside something, or nothing under it
+    const Vec3fp at{ near_.x, near_.y + up - d, near_.z };
+    if (!physics().body_fits(at, radius)) return false;
+    int ways = 0;
+    for (u32 k = 0; k < 8; ++k) {
+        const u32 y = k << 29;
+        Vec3fp p = at;
+        i32 vy = 0;
+        for (int t = 0; t < 8; ++t) p = physics().move_character_vy(p, Vec3fp{ bliss::fp_sin(y), fp::from_int(0), bliss::fp_cos(y) } * milli_fp(UM(80)), radius, &vy);
+        const Vec3fp went{ p.x - at.x, fp::from_int(0), p.z - at.z };
+        if (bliss::fp_length(went) >= milli_fp(UM(400)) && p.y > at.y - milli_fp(UM(600))) ++ways;
+    }
+    if (ways < 5) return false;
+    *out = at;
+    return true;
+}
+bool find_clear_place(int e, const PlayerState* p, Vec3fp* out) {
+    const Vec3fp here = world_pos(e);
+    const fp radius = milli_fp(p->radius);
+    const int room = room_idx_at(here);
+    auto far_enough = [&](const Vec3fp& q) { return bliss::fp_length(q - here) > milli_fp(UM(400)); };   // (else it would be no help)
+    // 1. where it last walked freely, in this room (or wherever, when it is in none: under a floor, outside the walls)
+    if (p->free_set) {
+        const Vec3fp f{ milli_fp(p->free_x), milli_fp(p->free_y), milli_fp(p->free_z) };
+        if ((room < 0 || room_idx_at(f) == room) && far_enough(f) && can_stand(f, radius, out)) return true;
+    }
+    // 2. just inside one of this room's doors, the nearest first; 3. the nearest clear floor round about, in this room
+    auto& comps = game::W_comps();
+    std::vector<std::pair<i64, Vec3fp>> doors;
+    Vec3fp vestibule{};
+    bool have_vestibule = false;
+    const int vest = catalog().find_room("vestibule");
+    for (u32 i = 0, n = T.door >= 0 ? comps.instance_count(u32(T.door)) : 0; i < n; ++i) {
+        const int de = comps.instance_entity(u32(T.door), i);
+        const auto* d = static_cast<const DoorState*>(comps.instance_state(u32(T.door), i));
+        const bliss::Transform& w = game::W_entities().world(de);
+        Vec3fp at = w.pos + bliss::q_rotate(w.rot, Vec3fp{ fp::from_int(0), fp::from_int(0), fp::from_int(-1) }) * milli_fp(d->spawn);
+        at.y = w.pos.y;
+        const int dr = room_idx_at(at);
+        if (dr == vest && !have_vestibule) { vestibule = at; have_vestibule = true; }
+        if (room >= 0 && dr == room) doors.push_back({ i64(fp_milli(bliss::fp_length(at - here))), at });
+    }
+    std::stable_sort(doors.begin(), doors.end(), [](const auto& a, const auto& b) { return a.first < b.first; });
+    for (const auto& d : doors) if (far_enough(d.second) && can_stand(d.second, radius, out)) return true;
+    for (int r = 1; room >= 0 && r <= 10; ++r)
+        for (u32 k = 0; k < 12; ++k) {
+            const u32 y = k * 357913941u;
+            const Vec3fp q = here + Vec3fp{ bliss::fp_sin(y), fp::from_int(0), bliss::fp_cos(y) } * milli_fp(UM(400) * r + UM(100));
+            if (room_idx_at(q) == room && can_stand(q, radius, out)) return true;
+        }
+    // 4. the Vestibule, inside its first door (its floor cannot be asked while it sleeps: test_slice asks it)
+    if (have_vestibule) { *out = vestibule; return true; }
+    return false;
+}
+
 void player_motion(u64) {
+    const LibraryState* lib = library();
     auto& comps = game::W_comps();
     if (T.player < 0) return;
     const int hz = game::world_sim_hz() > 0 ? game::world_sim_hz() : 10;
@@ -2782,7 +2860,18 @@ void player_motion(u64) {
             const i64 speed = base * p->speed_milli / 1000;
             const fp step = fp::from_ratio(speed, 1000 * i64(hz));
             bliss::Transform& t = game::W_entities().local(e);
+            const Vec3fp was = t.pos;
             t.pos = physics().move_character(e, t.pos, dir * step, milli_fp(p->radius));
+            // where it walks freely, noted three times a second: the whole step taken, the feet on a floor, the body clear.
+            // By the run's own ticks, not the world's: those are other numbers in a replay, and it would part from its hashes
+            if (lib && lib->tick_count % (hz >= 3 ? hz / 3 : 1) == 0 && !p->vy) {
+                const Vec3fp went{ t.pos.x - was.x, fp::from_int(0), t.pos.z - was.z };
+                if (bliss::fp_length(went) * fp::from_int(10) >= step * fp::from_int(9) && physics().body_fits(t.pos, milli_fp(p->radius)) &&
+                    physics().cast_static(t.pos + Vec3fp{ fp::from_int(0), milli_fp(UM(50)), fp::from_int(0) },
+                                          Vec3fp{ fp::from_int(0), fp::from_int(-1), fp::from_int(0) }, milli_fp(UM(100))) < milli_fp(UM(100))) {
+                    p->free_x = fp_milli(t.pos.x); p->free_y = fp_milli(t.pos.y); p->free_z = fp_milli(t.pos.z); p->free_set = 1;
+                }
+            }
         } else {
             // STANDING STILL, THE GROUND STILL COUNTS (found by the trapdoor check): gravity and the
             // ground check ran only for a walking body, so a keeper idle on a floor that went (the Undercroft trapdoor

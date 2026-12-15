@@ -766,7 +766,7 @@ static void mm_cmd(int op, int entity, int a, int b, int c, int d, int, int, int
     if (op == OP_SUMMON || op == OP_GOTO || op == OP_DEBUG_SHELVE) return;
 #endif
     if (!replay_on_cmd(op, entity, a, b, c, d)) return;   // a replay is playing: live commands wait
-    if (op == OP_INTENT || op == OP_SUMMON || op == OP_DISMISS || op == OP_GOTO || op == OP_DEBUG_SHELVE) player_cmd(op, entity, a, b, c);
+    if (op == OP_INTENT || op == OP_SUMMON || op == OP_DISMISS || op == OP_GOTO || op == OP_DEBUG_SHELVE || op == OP_UNSTICK) player_cmd(op, entity, a, b, c);
     else if (op == OP_DIFFICULTY || op == OP_NEW_RUN || op == OP_CARRY || op == OP_REFINE || op == OP_SLEEP || op == OP_PAUSE ||
              op == OP_HINT)
         library_cmd(op, entity, a, b, c, d);
