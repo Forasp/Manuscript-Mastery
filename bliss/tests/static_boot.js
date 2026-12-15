@@ -18,6 +18,7 @@ const fs = require('fs');
 const path = require('path');
 const { chromium } = require('playwright');
 const { startStaticServer } = require('../tools/static_server.js');
+const { bundleDirFile } = require('../tools/export_static.js');
 
 async function staticBoot({ dir, range = true, ticks = 60, timeoutS = 120, shot = null, entry = 'index.html', reads = null, record = null, log = console.log }) {
   const srv = await startStaticServer({ root: dir, port: 0, range });
@@ -83,12 +84,12 @@ async function staticBoot({ dir, range = true, ticks = 60, timeoutS = 120, shot 
     if (reads) fs.writeFileSync(reads, JSON.stringify({ range, tick: info.tick, reads: (info.stats && info.stats.reads) || [],
       requests: srv.requests.map(r => [r.path, r.range, r.status, r.bytes]) }));
     // THE FIRST-LOAD LIST (project.json export.first_load, docs/shipping.md > Packs and the first load): what this boot
-    // read that the list did not have, from the bundle's own layout (dir.json first_packs); --record-first-load writes it
+    // read that the list did not have, from the bundle's own layout (its directory's first_packs); --record-first-load writes it
     const readList = (info.stats && info.stats.reads) || [];
     const seenAt = new Map(); for (const r of readList) if (!seenAt.has(r[0])) seenAt.set(r[0], r);
     let first = null;
     try {
-      const dir2 = JSON.parse(fs.readFileSync(path.join(dir, 'data', 'dir.json'), 'utf8'));
+      const dir2 = JSON.parse(fs.readFileSync(bundleDirFile(dir), 'utf8'));
       if (dir2.first_packs) {
         const miss = [...seenAt.values()].filter(r => r[1] >= dir2.first_packs);
         first = { read: seenAt.size, unlisted: miss.length, unlistedMB: +(miss.reduce((s, r) => s + r[3], 0) / 1048576).toFixed(1),

@@ -40,7 +40,7 @@ CI has no GPU, so it cannot boot the game itself.
      allows 25 MiB a file);
    - copies `deploy/web/_headers` into it;
    - checks it with `tools/check_web_bundle.py`: no file of 25 MiB or more, under 90,000 files, no
-     source maps or source files, `data/dir.json` consistent, the host config assets-only, and no
+     source maps or source files, the packs' directory (`data/dir-<hash>.json`) consistent and every pack named by its own content, the host config assets-only, and no
      personal data (`tools/prepush_scan.py`).
 2. **Deploy** (the `production` environment):
    - `cf deploy --dry-run`, then `cf deploy`, which uploads only the files Cloudflare does not

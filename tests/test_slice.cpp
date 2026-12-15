@@ -2033,6 +2033,12 @@ int main() {
         std::printf("mm_slice: %d checks, %d failed\n", g_checks, g_fail);
         return g_fail;
     }
+    if (const char* tr = std::getenv("MM_SLICE_TRAPS"); tr && *tr == '1') {   // (every low piece in the house, walked over)
+        g_pl = E("Librarian");
+        CHECK_EQ(house_traps(), 0);
+        std::printf("mm_slice: %d checks, %d failed\n", g_checks, g_fail);
+        return g_fail;
+    }
     if (const char* sk = std::getenv("MM_SLICE_STUCK_ONLY"); sk && *sk == '1') {   // (the same, checked: seconds)
         g_pl = E("Librarian");
         stuck_check();

@@ -10,7 +10,7 @@
 #   - play.html answers 200 (after Cloudflare's redirect of /play.html to /play) with the game itself (the shipped page, titled Manuscript Mastery, with
 #     the bundle's BLISS_BUILD_ID), not an engine or editor page;
 #   - no editor or engine page answers (editor.html, game.html);
-#   - data/dir.json answers 200 and parses;
+#   - the packs' directory (data/dir-<hash>.json) answers 200 with the bundle's own bytes;
 #   - every pack answers GET 200 with the bundle's Content-Length (read from the response
 #     headers only: curl stops before the body; Workers static assets send no length on HEAD);
 #   - one pack is asked for a Range: Workers static assets always answer 200 with the whole file
@@ -61,17 +61,27 @@ headers=$(curl -fsSL --max-time 20 -D - -o /dev/null "$base/" || true)
 grep -qi '^x-content-type-options: *nosniff' <<<"$headers" || bad "_headers not in effect (no X-Content-Type-Options)"
 grep -qiE '^cross-origin-(opener|embedder)-policy:' <<<"$headers" && bad "a COOP/COEP header is sent"
 
-if [ -f "$bundle/data/dir.json" ]; then
-  curl -fsS --max-time 30 "$base/data/dir.json" | python3 -c 'import json,sys; json.load(sys.stdin)' \
-    || bad "data/dir.json does not answer or does not parse"
+if [ -d "$bundle/data" ]; then
+  dir=$(cd "$bundle" && ls data/dir-*.json 2>/dev/null | head -1 || true)
+  if [ -z "$dir" ]; then bad "the bundle has no data/dir-<hash>.json"
+  else
+    tmp=$(mktemp)
+    code=$(curl -sS --max-time 30 -o "$tmp" -w '%{http_code}' "$base/$dir" 2>/dev/null || true)
+    if [ "$code" != 200 ]; then bad "$dir: HTTP ${code:-no answer}"
+    elif ! cmp -s "$tmp" "$bundle/$dir"; then bad "$dir: HTTP 200, but not the bundle's bytes"; fi
+    rm -f "$tmp"
+  fi
   first=""
   for f in "$bundle"/data/*.pack; do
     rel="data/$(basename "$f")"
     want=$(wc -c < "$f" | tr -d ' ')
     # GET, stopped by --max-filesize once the headers say how long the body is (curl exits 63)
-    got=$(curl -sS --max-time 30 -D - -o /dev/null --max-filesize 1 "$base/$rel" 2>/dev/null \
-            | tr -d '\r' | awk 'tolower($1)=="content-length:"{print $2}' | tail -1 || true)
-    [ "$got" = "$want" ] || bad "$rel: Content-Length '${got:-none}', expected $want"
+    read -r code got < <(curl -sS --max-time 30 -D - -o /dev/null --max-filesize 1 "$base/$rel" 2>/dev/null \
+            | tr -d '\r' | awk '/^HTTP\//{c=$2; n="none"} tolower($1)=="content-length:"{n=$2} END{print (c?c:"none"), (n?n:"none")}') || true
+    if [ "$code" != 200 ]; then
+      # a host that keeps files by their content can hold a bad copy of one: export.pack_salt (bliss/docs/shipping.md)
+      bad "$rel: HTTP $code, Content-Length $got (expected 200, $want)"
+    elif [ "$got" != "$want" ]; then bad "$rel: HTTP 200, Content-Length $got, expected $want"; fi
     [ -n "$first" ] || first="$rel"
   done
   if [ -n "$first" ]; then

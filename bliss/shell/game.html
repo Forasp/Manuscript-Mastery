@@ -189,22 +189,39 @@ function webgpuGate() {
                 { id: 'reload', label: 'Try again', run: () => location.reload() }] }));
   });
 }
-// THE GPU DEVICE WAS LOST (a driver reset, the GPU process restarting, memory pressure): the game
-// saves (PAGE_SAVE_NOW), the store and the persisted slots are written out, and the player is
-// told to reload. Rebuilding every GPU resource in place is not attempted.
-function pageSaveNow() {
-  if (typeof engineReady === 'undefined' || !engineReady || !Module._bliss_page_event) return;
-  try { Module._bliss_page_event(3); } catch (e) { console.warn('[bliss] the save-now hook failed:', e); }
-  try { filesFlush(); persistFlush(); } catch (e) { console.warn('[bliss] writing the save out failed:', e); }
+// WHAT THE GAME ALREADY WROTE, written out now (the page is going, or has lost its device). Nothing is saved
+// that the player did not save: the game hears nothing of this
+function storesFlush() {
+  if (typeof engineReady === 'undefined' || !engineReady) return;
+  try { filesFlush(); persistFlush(); } catch (e) { console.warn('[bliss] writing the stores out failed:', e); }
 }
+// THE PLAYER ASKED FOR A SAVE (PAGE_SAVE_ASKED), and then what came of it (save_slots.inc > bliss_page_save_result):
+// 1 on storage, 2 nothing to save, -1 not saved, -2 no answer from the game; with a -1, the game's own sentence when
+// it gave one. 0 is never given: 20 s is a failure
+function pageSaveAndWait(then) {
+  const from = performance.now();
+  filesRetryAt = 0; persistRev = -1;                  // a write that was backing off, or failed, goes now
+  try { Module._bliss_page_save_asked(); } catch (e) { console.warn('[bliss] the save hook failed:', e); }
+  storesFlush();
+  const look = () => {
+    filesFlush();
+    const r = Module._bliss_page_save_result();
+    if (r === 0 && performance.now() - from < 20000) return void setTimeout(look, 100);
+    then(r === 0 || (r > 0 && persistBad) ? -1 : r, UTF8ToString(Module._bliss_page_save_why()));
+  };
+  look();
+}
+// THE GPU DEVICE WAS LOST (a driver reset, the GPU process restarting, memory pressure): the picture is gone, the
+// world and its stores are not, so the player is offered a save and a reload (▸ SAVE AND RELOAD, below). Rebuilding
+// every GPU resource in place is not attempted.
 function onDeviceLost(info) {
-  pageSaveNow();
+  storesFlush();
   if (typeof BlissDiag === 'undefined') { toast('graphics device lost: reload'); return; }
-  BlissDiag.fatal('device-lost', { title: 'The graphics device was reset',
-    message: ['The browser lost the connection to the graphics card (' + (info && info.message || 'device lost') + '). ' +
-              'Your game was saved. Reload to continue.'],
+  saveNotice({ kind: 'device-lost', title: 'The graphics device was reset',
+    lead: 'The browser lost the connection to the graphics card (' + (info && info.message || 'device lost') + '). ',
     hints: ['If this keeps happening, update the graphics driver or close other GPU-heavy tabs.'],
-    actions: [BlissDiag.reload] });
+    message: inGame ? 'Anything since your last save is not saved. Reload to go back to it.' : 'Reload to continue.',
+    message_save: 'Anything since your last save is not saved yet.', skip: true });
 }
 // ---- THE TAB HIDDEN (2026-11-28) -----------------------------------------------------------------
 // The game hears it (PAGE_HIDDEN / PAGE_VISIBLE; a single-player game holds its sim). The browser
@@ -232,8 +249,8 @@ document.addEventListener('visibilitychange', () => {
   Module._bliss_page_event(hidden ? 1 : 2);
   if (hidden && Module._bliss_net_active && Module._bliss_net_active()) hiddenPumpStart(); else hiddenPumpStop();
 });
-// the tab closing or navigating away: a last chance to save
-addEventListener('pagehide', () => pageSaveNow());
+// the tab closing or navigating away: what the game wrote goes out; it is not asked to save (the player does that)
+addEventListener('pagehide', storesFlush);
 function pickBackend(builtins, initWebGL2) {
   const want = new URLSearchParams(location.search).get('gpu');
   GL.meshes = [];
@@ -1526,6 +1543,7 @@ const PERSIST_PREFIX = 'bliss:persist:';
 const PERSIST_MEM = new Map();
 let persistRev = -1;
 let persistWarned = false;
+let persistBad = false;        // the last write of the list left something unwritten
 
 function persistStore() {
   try { return window.localStorage; } catch (e) { return null; }
@@ -1545,9 +1563,10 @@ function persistReadAll() {
 function persistWrite(slot, text) {
   PERSIST_MEM.set(slot, text);
   const ls = persistStore();
-  if (!ls) return;
+  if (!ls) { persistBad = true; return; }
   try { ls.setItem(PERSIST_PREFIX + slot, text); }
   catch (e) {
+    persistBad = true;
     // QuotaExceeded is the realistic one. Said once, then never again: a save
     // that cannot be written every half second must not fill the console.
     if (!persistWarned) { persistWarned = true; console.warn('persist: storage refused the write', e); }
@@ -1572,6 +1591,7 @@ function persistFlush() {
   const v = Module._bliss_persist_rev();
   if (v === persistRev) return;
   persistRev = v;
+  persistBad = false;
   const n = Module._bliss_persist_count();
   for (let i = 0; i < n; i++)
     persistWrite(UTF8ToString(Module._bliss_persist_key(i)),
@@ -2500,6 +2520,69 @@ addEventListener('keyup', e => {
 });
 addEventListener('blur', () => engineReady && Module._bliss_input_release_all());
 
+// ============================= SAVE AND RELOAD =============================
+// A MESSAGE THAT ENDS IN A RELOAD, with a save the player can ask for first: a lost GPU device, and a build that is no
+// longer served. It comes up over anything on the page, with the pointer let go and the keys kept from the game.
+// NOTHING HERE SAVES OR RELOADS BY ITSELF: the player presses the button, the game saves (PAGE_SAVE_ASKED), and the
+// page reloads only once the write is on storage. If it cannot be, the message says so and stays.
+//   n: { kind, title, lead, hints, message, message_save (when the game can save), keep: may be put away,
+//        skip: offer the reload without a save from the start }
+const NOTICE = { up: false, at: 0 };
+function noticeShow(n, message, actions) {
+  NOTICE.up = true; NOTICE.at = performance.now();
+  if (engineReady) Module._bliss_input_release_all();
+  if (plockHeld()) plockExit(false);
+  // (a click meant for the game, in the moment the message comes up, presses nothing)
+  const run = f => () => { if (performance.now() - NOTICE.at > 500) f(); };
+  const text = [].concat(message);
+  BlissDiag.show(n.kind, { title: n.title, message: [(n.lead || '') + text[0], ...text.slice(1)], hints: n.hints,
+                           actions: actions.filter(Boolean).map(a => Object.assign({}, a, { run: run(a.run) })) });
+}
+function saveNotice(n) {
+  const again = { id: 'reload', primary: true, label: noticeText('reload'), run: () => location.reload() };
+  const anyway = { id: 'reload', label: noticeText('reload_anyway'), run: () => location.reload() };
+  const keep = n.keep && inGame && { id: 'continue', label: noticeText('keep'), run: () => { NOTICE.up = false; BlissDiag.hide(); } };
+  const save = label => ({ id: 'save', label: noticeText(label), primary: true, run: () => {
+    noticeShow(n, noticeText('saving'), []);
+    pageSaveAndWait((r, why) => {
+      if (r > 0) return location.reload();
+      noticeShow(n, [noticeText(r === -2 ? 'not_saved' : 'failed')].concat(why || []), [save('retry'), keep, anyway]);
+    });
+  } });
+  if (engineReady && inGame && Module._bliss_page_save_offered && Module._bliss_page_save_offered())
+    noticeShow(n, n.message_save, [save('save'), keep, n.skip && anyway]);
+  else noticeShow(n, n.message, [again, keep]);
+}
+// the message's keys are the message's (Tab, Enter and Space on its buttons still work: only the game does not hear them)
+for (const ev of ['keydown', 'keyup'])
+  addEventListener(ev, e => { if (NOTICE.up) e.stopImmediatePropagation(); }, { capture: true });
+
+// THE BUILD IS GONE: a release replaced this page's build on its host (shell/static_fetch.js ▸ 'bliss:build-gone';
+// docs/shipping.md ▸ A page open across a release). What is loaded plays on, what is not will not load; the player is
+// told once. The words, here and on the buttons of both messages, are the project's: project.json "web": { "build_gone" }.
+const NOTICE_TEXT = {
+  title: 'A new version is out',
+  message: 'This page is running an older version, and the rest of it can no longer be loaded. Reload to get the new one.',
+  message_save: 'This page is running an older version, and the rest of it can no longer be loaded. Save and reload to carry on in the new one.',
+  save: 'Save and reload', reload: 'Reload', keep: 'Keep playing', saving: 'Saving…',
+  failed: 'Your game could not be saved, so the page has not been reloaded.',
+  not_saved: 'The game did not save just now, so the page has not been reloaded.',
+  retry: 'Try again', reload_anyway: 'Reload without saving',
+};
+function noticeText(k) {
+  const t = (projectCfg('web') || window.BLISS_WEB || {}).build_gone;
+  return t && typeof t[k] === 'string' && t[k] ? t[k] : NOTICE_TEXT[k];
+}
+let BUILD_GONE_TOLD = false;
+function buildGone() {
+  if (engineReady && Module._bliss_build_gone_feed) Module._bliss_build_gone_feed();
+  if (BUILD_GONE_TOLD || typeof BlissDiag === 'undefined') return;
+  if (BlissDiag.shown === 'device-lost' || BlissDiag.shown === 'engine-abort') return;       // the page is already over
+  BUILD_GONE_TOLD = true;
+  saveNotice({ kind: 'build-gone', title: noticeText('title'), message: noticeText('message'), message_save: noticeText('message_save'), keep: true });
+}
+addEventListener('bliss:build-gone', buildGone);
+
 // ============================== POINTER LOCK ===============================
 // The game ASKS (world_pointer_lock); this page performs it, because only a browser can, and a
 // browser grants a lock only to a page the player has just pressed something on. Once a frame,
@@ -2510,6 +2593,7 @@ addEventListener('blur', () => engineReady && Module._bliss_input_release_all())
 // (a browser refuses it otherwise, and a game that keeps asking would spin on the refusals).
 // Raw input first (unadjustedMovement: no OS mouse acceleration), plain where unsupported.
 // shell/editor.html carries the same block for Play mode and built games.
+// (SAVE AND RELOAD is above this block so that its key guard is heard first)
 const PLOCK = { pending: false, exiting: false, raw: true, gesture: 0, userEnd: 0, requests: 0,
                 // AUTOMATION NEVER TAKES THE REAL POINTER (design ruling, 2026-11-28): a page driven by a test
                 // or an agent (navigator.webdriver), or opened with ?nolock=1, never asks for a lock.
@@ -2538,7 +2622,8 @@ function plockRequest() {
 }
 function plockSync() {
   if (!engineReady || !Module._bliss_pointer_lock_wanted) return;
-  const want = Module._bliss_pointer_lock_wanted() === 1, held = plockHeld();
+  // never while a SAVE AND RELOAD message is up: its buttons need the pointer
+  const want = Module._bliss_pointer_lock_wanted() === 1 && !NOTICE.up, held = plockHeld();
   // never while an exit is in flight: the element is still held until the change event says not
   if (want && !held && !PLOCK.pending && !PLOCK.exiting && PLOCK.gesture > PLOCK.userEnd) plockRequest();
   else if (!want && held && !PLOCK.exiting) plockExit(false);
@@ -2705,7 +2790,7 @@ async function sceneRequestApply(reqs) {
       }
     } catch (e) {
       console.warn('scene "' + r.name + '" failed', e);
-      toast('scene "' + r.name + '" failed: ' + e.message);
+      if (!(e && e.buildGone)) toast('scene "' + r.name + '" failed: ' + e.message);     // (the notice says it: buildGone)
     }
   }
 }
@@ -2850,6 +2935,7 @@ async function loadStartScene() {
 // Retry and the details, instead of an empty world behind a loading screen.
 function loadFailed(e) {
   if (typeof BlissDiag === 'undefined') return;
+  if (window.BLISS_STATIC_API && BLISS_STATIC_API.gone) return buildGone();     // a reload gets the new build
   BlissDiag.fatal('load-failed', { title: 'The game could not load',
     message: ['Part of the game did not download: ' + (e && e.message || e) + '.',
               'Check the connection and try again.'],
@@ -3845,8 +3931,9 @@ async function loadAssets() {
 // to prefetch its block in one request per pack (BLISS_STATIC_API.prefetch; shell/static_fetch.js).
 const STREAM = { idx: null, owned: new Set(), mats: new Set(), lods: new Map(), known: new Set(),
                  state: new Map(),            // "kind:name" -> 'loading' | 'loaded' | 'failed'
+                 defs: new Map(),             // a material's name -> its .bmat (which maps it names)
                  rooms: new Map(),            // a room's name -> the prio it was last prefetched at
-                 bootWanted: 0, bootDone: 0, lastTick: 0, every: 250,
+                 bootWanted: 0, bootDone: 0, lastTick: 0, every: 250, retryMs: 30000,
                  stats: { requested: 0, loaded: 0, failed: 0, late: 0 } };
 window.BLISS_STREAM = STREAM;
 function streamWants() {
@@ -3866,11 +3953,15 @@ const fetchQ = (url, prio, label, kind) => typeof BlissLighting !== 'undefined' 
   : fetch(url).then(r => r.ok ? (kind === 'json' ? r.json() : r.arrayBuffer()) : null)
       .catch(() => { console.warn('asset fetch failed', label); return null; });
 // One asset, once: kind 1 a mesh (and its levels of detail), kind 0 a material (its .bmat; its
-// images stream in rhi_lighting.js). Resolves when it is in (or has failed for good).
+// images stream in rhi_lighting.js). Resolves when it is in, or has failed: to true then. A FAILURE IS NOT FOR GOOD
+// (2026-12-15: a host that served a pack empty for a while left its meshes out until a reload): while a room still
+// wants it, it is asked for again after STREAM.retryMs (30 s), then twice as long, five times.
 function streamRequest(name, kind, prio) {
-  const key = kind + ':' + name;
-  if (STREAM.state.has(key)) return STREAM.state.get(key).promise;
-  let promise = Promise.resolve();
+  const key = kind + ':' + name, was = STREAM.state.get(key);
+  const gone = window.BLISS_STATIC_API && BLISS_STATIC_API.gone;       // (this page's build: asking again cannot help)
+  if (was && (gone || !was.retryAt || performance.now() < was.retryAt)) return was.promise;
+  const tries = was ? was.tries + 1 : 0;
+  let promise = Promise.resolve(false);
   if (kind === 1) {
     const names = [name, ...(STREAM.lods.get(name) || [])].filter(n => STREAM.known.has(n) || !STREAM.idx);
     promise = Promise.all(names.map(n => {
@@ -3878,7 +3969,7 @@ function streamRequest(name, kind, prio) {
       const url = STREAM.owned.has(n) ? PUB_BASE + 'assets/' + n + '.bmesh' : '/api/assets/' + n + '.bmesh';
       STREAM.stats.requested++;
       return fetchQ(url, prio, n + '.bmesh', 'buffer').then(buf => {
-        if (!buf) { STREAM.stats.failed++; return; }
+        if (!buf) { STREAM.stats.failed++; return true; }
         try {
           meshIds[n] = loadBmesh(buf); STREAM.stats.loaded++;
           if (loadBmesh.lastKey) MESHTEX.key.set(n, loadBmesh.lastKey);
@@ -3888,27 +3979,48 @@ function streamRequest(name, kind, prio) {
             tableMeshCache = {};
             if (typeof BlissLighting !== 'undefined' && BlissLighting.invalidate) BlissLighting.invalidate();
           }
-        } catch (e) { STREAM.stats.failed++; console.warn('asset failed', n, e); }
+        } catch (e) { STREAM.stats.failed++; console.warn('asset failed', n, e); }      // (it came, and is not a mesh: not asked for again)
       });
-    }));
+    })).then(r => r.includes(true));
   } else if (kind === 0 && STREAM.mats.has(name) && typeof BlissLighting !== 'undefined') {
     STREAM.stats.requested++;
     // MATERIALS (.bmat and their maps) are staged beside the project's meshes by the publish; their
     // images stream on their own queue (texture streaming) once a drawn room wants them
     promise = fetchQ(PUB_BASE + 'assets/' + name + '.bmat', prio, name + '.bmat', 'json').then(def => {
-      if (!def) { STREAM.stats.failed++; return; }
-      STREAM.stats.loaded++;
+      if (!def) { STREAM.stats.failed++; return true; }
+      STREAM.stats.loaded++; STREAM.defs.set(name, def);
       BlissLighting.loadMaterial(name, def, f => PUB_BASE + 'assets/' + encodeURIComponent(f), { lazy: true });
       // MATERIAL REGIONS (docs/lighting.md): the materials a .bmat's "regions" names draw on its faces, so
       // they come with it, at its priority (at most two, as rhi_lighting.js reads them; theirs not followed).
       // No room wants them by name: without this a streamed page never had them (e2e_regions).
       const rs = Array.isArray(def.regions) ? def.regions.slice(0, 2).filter(r => typeof r === 'string' && r !== name) : [];
-      return Promise.all(rs.map(r => streamRequest(r, 0, prio)));
+      return Promise.all(rs.map(r => streamRequest(r, 0, prio))).then(r => r.includes(true));
     });
   }
-  STREAM.state.set(key, { promise });
+  const st = { promise, tries, retryAt: 0 };
+  STREAM.state.set(key, st);
+  promise.then(failed => { st.failed = !!failed; if (failed && tries < 5) st.retryAt = performance.now() + STREAM.retryMs * (1 << tries); });
   return promise;
 }
+// A PACK IS BACK (shell/static_fetch.js ▸ 'bliss:pack-back'): what failed while the host was not ready with it is asked for
+// again, at once if a room still wants it. A mesh and a material by name; a map by the material that names it (loaded
+// again, its other maps too); a clip that failed is no longer remembered as silent.
+addEventListener('bliss:pack-back', e => {
+  const files = new Set((e.detail && e.detail.files) || []), pre = PUB_BASE + 'assets/';
+  // (one still being asked for is left to it: the pack is there now)
+  const again = key => { const s = STREAM.state.get(key); if (s && s.failed) STREAM.state.delete(key); };
+  for (const f of files) {
+    if (f.endsWith('.bmesh')) {                          // (a level of detail's failure is its first mesh's)
+      const n = f.slice(pre.length, -6);
+      again('1:' + n);
+      for (const [first, lods] of STREAM.lods) if (lods.includes(n)) again('1:' + first);
+    } else if (f.endsWith('.bmat')) again('0:' + f.slice(pre.length, -5));
+  }
+  for (const [name, def] of STREAM.defs) if (matImages(def).some(i => files.has(pre + i))) STREAM.state.delete('0:' + name);
+  for (const [name, clip] of AUDIO.clips) if (clip === null && audioUrls(name).some(u => files.has(u))) AUDIO.clips.delete(name);
+});
+const matImages = def => ['base', 'normal', 'orm', 'emissive'].flatMap(k => [def[k + '_map'], ...(Array.isArray(def[k + '_maps']) ? def[k + '_maps'] : [])])
+  .filter(f => typeof f === 'string' && f);
 // Called from the frame loop: every STREAM.every ms, what the rooms want now. A room that has just
 // become drawn (a door walked through) has its assets asked for at the front of the queue; one that
 // has just come within a portal, behind them. The clips follow the same rooms (bliss_audio.js).
