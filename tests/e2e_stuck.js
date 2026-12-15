@@ -5,7 +5,7 @@
 //   * a held W walks out of it;
 //   * back in it, Esc and a CLICK on the pause card's "I'm stuck" closes the card, says its line, and the keeper is elsewhere
 //     in the room and walks; what is held, the teja and the run's timer are as they were;
-//   * the same by the keys (Up to the last row, Enter);
+//   * the same by the keys (Down to the last row, Enter), and by a gamepad (the D-pad to it, A; a simulated pad);
 //   * saved while in it (Save and quit), then Continue: the row takes a click there too.
 // A screenshot at each step goes to --shots (default build/review-shots/stuck). Fails on any console or page error, failed
 // request or HTTP error (tests/lib/e2e_game.js watchedPage).
@@ -107,6 +107,21 @@ const IN_CHAIR = [-2570, 0, 1128];                           // (milli metres: w
     await shot('04_chosen_by_the_keys');
     await H.keyboard.press('Enter'); await game.frames(H, 6);
     await freed('the keys', h0, t0, '05_freed_by_the_keys');
+    // ---- 3b. by a gamepad: navigator.getGamepads stands in for one, as bliss/tests/e2e_gamepad.js's ----
+    await trap(); await pause();
+    await H.evaluate(() => {
+      window.__pad = {};
+      navigator.getGamepads = () => [{ id: 'Test pad (STANDARD GAMEPAD Vendor: 045e Product: 02ea)', index: 0, connected: true, mapping: 'standard',
+        timestamp: performance.now(), axes: [0, 0, 0, 0],
+        buttons: Array.from({ length: 17 }, (_, k) => ({ pressed: !!window.__pad[k], touched: !!window.__pad[k], value: window.__pad[k] ? 1 : 0 })) }];
+    });
+    const padTap = async k => { await H.evaluate(k => { window.__pad[k] = 1; }, k); await game.frames(H, 4); await H.evaluate(k => { window.__pad[k] = 0; }, k); await game.frames(H, 4); };
+    await game.frames(H, 10);
+    for (let k = 0; k < 6; k++) await padTap(13);               // (D-pad down)
+    await shot('05b_chosen_by_the_pad');
+    await padTap(0);                                            // (A)
+    await H.evaluate(() => { navigator.getGamepads = () => []; });
+    await freed('a gamepad', h0, t0, '05c_freed_by_the_pad');
     // ---- 4. saved in it, and continued ----
     await trap(); await pause();
     await clickOn(ids['HUD Pause Button 3']);
