@@ -815,7 +815,7 @@ void hands_frame(int pe, const PlayerState* p, const float* eye, float yaw, floa
         if (bodies_gen != g_hands_scene_gen) {            // a load: adopt each body's state (bug 1, as the hands below)
             bodies_gen = g_hands_scene_gen;
             const LibraryState* lb0 = library();
-            for (int j = 0; j < 16; ++j) { once_left[j] = 0.f; place_seen[j] = lb0 ? lb0->place_serial : 0; fit_was[j] = 1; spell_was[j] = 1; }
+            for (int j = 0; j < 16; ++j) { once_left[j] = 0.f; place_seen[j] = lb0 ? lb0->place_serial : 0; fit_was[j] = 1; spell_was[j] = 1; last_clip[j] = 0; }   // (its clip stopped with the old world)
         }
         if (!mine) {
             const LibraryState* lb = library();
@@ -841,7 +841,7 @@ void hands_frame(int pe, const PlayerState* p, const float* eye, float yaw, floa
         }
         // its held book at the waist (SOCKET_Carry); the local player's goes to the hands below
         const int want = (!mine && bp->held >= 0) ? bp->held : -1;
-        if (carried[i] != want) {
+        if (carried[i] != want || (want >= 0 && game::world_attached_to(want) != body)) {   // (or let go of by a load: the same book, held before it and after)
             if (carried[i] >= 0 && game::world_attached_to(carried[i]) == body) each_drawn_part(carried[i], [](int x) { game::world_detach(x); });
             if (want >= 0) {
                 const Held hd = held_of(want);
@@ -1026,7 +1026,8 @@ void hands_frame(int pe, const PlayerState* p, const float* eye, float yaw, floa
     static bool in_grip = false;
     static Held in_hand_dims{ 0.028f, 0.23f, false };
     const int want = p->held >= 0 ? p->held : -1;
-    if (in_hand != want || reseat || in_grip != grip) {
+    // (or let go of by a load, the same thing held before it and after: an attachment goes with the world it was made in)
+    if (in_hand != want || reseat || in_grip != grip || (want >= 0 && game::world_attached_to(want) != hands)) {
         if (in_hand >= 0 && game::world_attached_to(in_hand) == hands) each_drawn_part(in_hand, [](int x) { game::world_detach(x); });
         in_hand_dims = held_of(want);
         const char* sock = grip ? "SOCKET_Grip_R" : contract && in_hand_dims.doc ? "SOCKET_Letter" : stack_socket;
@@ -1052,6 +1053,8 @@ void hands_frame(int pe, const PlayerState* p, const float* eye, float yaw, floa
     {
         static int held_e = -1;
         static std::string held_shown, stand_shown[3];
+        static int covers_gen = -1;                        // (a load: every book is in its own cover again)
+        if (covers_gen != g_hands_scene_gen) { covers_gen = g_hands_scene_gen; held_e = -1; held_shown.clear(); for (std::string& s : stand_shown) s.clear(); }
         if (held_e != want) { if (held_e >= 0 && !held_shown.empty()) game::world_mesh_material(held_e, ""); held_shown.clear(); held_e = want; }
         held_cover_apply(want, want >= 0 ? held_cover_of(want) : "", held_shown);
         std::snprintf(g_held_material, sizeof(g_held_material), "%s|%s", want >= 0 ? held_cover_of(want) : "", held_shown.c_str());
@@ -1758,6 +1761,9 @@ bool mm_frame(double now_ms, float dt) {
         else if (st > 0) {
             g_load_watch = 0;
             save_after_load(quick_save_version());        // its version's migrations, then this build's house (mm_save_compat.cpp)
+            // A SAVE MADE FROM THE PAUSE CARD (Save and quit, the usual one) HOLDS A PAUSED HOUSE: played on from, its clock
+            // and its run timer stood still until the card was opened and closed again. It runs, unless a card is up here
+            if (!g_pause_open && g_title != 1) game::world_cmd_game(OP_PAUSE, body_for_slot(0), 0, 0, 0, 0);
             title_ngplus_landed(now_ms);
         }
         else --g_load_watch;
@@ -1831,7 +1837,8 @@ bool mm_frame(double now_ms, float dt) {
     {
         static int ui_pressed_was = -1;
         static double last_click_ms = -1e9;
-        const int ui_p = game::world_ui_pressed();
+        // (a fast tap -- pressed and released between two frames -- is the latched press: issue #46)
+        const int ui_p = game::world_ui_pressed() >= 0 ? game::world_ui_pressed() : game::world_ui_pressed_since();
         if (!game::world_pointer_locked()) {
             int k = -1;
             if (ui_p >= 0 && ui_p != ui_pressed_was) k = ui_p;
@@ -1999,7 +2006,8 @@ bool mm_frame(double now_ms, float dt) {
     // menu, the title and the reader to close, and holds the keys while it is up
     const bool learned_keys = learned_popup_frame(in, pe, settings_keys || g_title == 1 || g_title_card || g_pause_open ||
                                                   g_controls_open || coop_join_open() || g_bag_open || g_craft_open || g_upgrade_open ||
-                                                  g_run_panel || g_journal || p->reading >= 0 || game::world_ui_focus() >= 0);
+                                                  g_run_panel || g_journal || p->reading >= 0 || game::world_ui_focus() >= 0 ||
+                                                  (library() && library()->turning));   // (not over the Turning: the next turn shows it)
     const bool typing = settings_keys || learned_keys || g_pause_open || g_title == 1 || game::world_ui_focus() >= 0;
     {   // the nav layer while a menu holds the screen (above); off in play, so the pad's buttons are the game's actions
         const bool want_nav = g_title == 1 || g_pause_open || settings_keys || g_bag_open || g_craft_open || g_upgrade_open || g_run_panel;
@@ -2219,6 +2227,22 @@ bool mm_frame(double now_ms, float dt) {
     const bool ui_spent = ui_click != -1 || (menu_up && in.button_pressed(0));
     const bool click_spent = !typing && (look_click_takes_lock(pressed(in, A.grab) && !ui_spent && !menu_up) || g_click_resumed);
     g_click_resumed = false;
+    // THE TURNING: the library complete, the house goes dark: the host begins the next turn (NG+), the bridge room
+    // first; a few seconds first, for the last shelf's beat (writing's endings check G14: the card stands there).
+    // NOT A KEY'S: it was among the verbs below, so anything that had the keys (the learned card, come up in a world just
+    // loaded) held the house in the dark for as long as it stood. It waits only with the house: paused, or under the title
+    {
+        // (the beat by the frames' own time, not the wall clock: a run driven faster than real time, the slice's, holds
+        //  it as long in its own time; a load begins it again)
+        static double turning_held = -1.0;
+        static int turning_stamp = -1;
+        if (turning_stamp != hud_stamp()) { turning_stamp = hud_stamp(); turning_held = -1.0; }
+        const LibraryState* lb = library();
+        if (!lb || !lb->turning) turning_held = -1.0;
+        else if (!lb->paused && g_title != 1) turning_held = turning_held < 0.0 ? 0.0 : turning_held + double(dt) * 1000.0;
+        // (NEW GAME PLUS AFTER ANY ENDING, a design ruling: the title's NG+ row reads it from the save, g_ngplus_after_load)
+        if (lb && lb->turning && !lb->paused && g_title != 1 && !g_run.active && net_is_host() && turning_held >= TURNING_BEAT_MS) request_run(true, now_ms);
+    }
     if (!typing && !click_spent) {
         if (pressed(in, A.grab) && !ui_spent) {
             if (!holding && v.target >= 0) game::world_cmd_game(OP_GRAB, pe, v.target, 0, 0, 0);
@@ -2277,18 +2301,6 @@ bool mm_frame(double now_ms, float dt) {
             const LibraryState* lb = library();
             if (lb && (lb->run_end || lb->turned || lb->ending)) request_run(true, now_ms);
             else say(MSG_INFO, "endings.ngplus.after_ending", "New Game Plus opens once an ending has been tried.");
-        }
-        // THE TURNING: the library complete, the house goes dark: the host begins the next turn (NG+), the bridge room
-        // first; a few seconds first, for the last shelf's beat (writing's endings check G14: the card stands there)
-        {
-            // (the beat by the frames' own time, not the wall clock: a run driven faster than real time, the slice's, holds
-            //  it as long in its own time)
-            static double turning_held = -1.0;
-            const LibraryState* lb = library();
-            if (!lb || !lb->turning) turning_held = -1.0;
-            else turning_held = turning_held < 0.0 ? 0.0 : turning_held + double(dt) * 1000.0;
-            // (NEW GAME PLUS AFTER ANY ENDING, a design ruling: the title's NG+ row reads it from the save, g_ngplus_after_load)
-            if (lb && lb->turning && !g_run.active && net_is_host() && turning_held >= TURNING_BEAT_MS) request_run(true, now_ms);
         }
         // the bag of holding: holding something puts it in; empty hands take the last out
         // THE BAG (B) and CRAFTING (Y) PANELS (the director's HUD: the menu panels in its style): B opens the bag's list, Up/Down
@@ -2525,6 +2537,7 @@ void run_panel_set_open(bool on) { g_run_panel = on; }
 bool upgrade_panel_open() { return g_upgrade_open; }
 bool pause_card_open() { return g_pause_open; }
 bool title_open() { return g_title == 1; }
+int hud_stamp() { return g_scene_epoch * 4 + int(game::W_comps().instance_count(u32(T.hud))); }
 bool menu_holds_screen() {
     return pause_card_open() || controls_open() || sound_panel_open() || upgrade_panel_open() || bag_panel_open() ||
            craft_panel_open() || g_run_panel || title_open();

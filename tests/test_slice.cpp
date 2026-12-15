@@ -6291,6 +6291,26 @@ static int slice_from_turning() {
         lib->turning = 1;                                     // (the save restored above is the completed library)
         ticks(2);
         CHECK(!run_ngplus_pending());                          // the Turning's held moment first (the last shelf's beat)
+        // A TURNING UNDER WAY, SAVED PAUSED AND LOADED (Save and quit in its nine seconds): it waits while the house is
+        // paused, for longer than the beat, and goes on when the pause comes off
+        {
+            lib->paused = 1;
+            const int n = bliss_serialize();
+            const std::vector<unsigned char> mid(bliss_serialized(), bliss_serialized() + (n > 0 ? n : 0));
+            load_scene();
+            CHECK(n > 0 && bliss_deserialize_now(mid.data(), n) != 0);
+            g_pl = E("Librarian");
+            lib = library();
+            CHECK(lib->turning == 1 && lib->paused == 1);
+            ticks(T10(120));
+            CHECK(!run_ngplus_pending());
+            game::world_cmd_game(OP_PAUSE, g_pl, 0, 0, 0, 0);
+            ticks(2);
+            CHECK(lib->paused == 0 && lib->turning == 1);
+            game::world_cmd_game(OP_PAUSE, g_pl, 0, 0, 0, 0);     // (taken off again, as a load does: a house that runs is not paused by it)
+            ticks(2);
+            CHECK_EQ(lib->paused, 0);
+        }
         for (int k = 0; k < T10(200) && !run_ngplus_pending(); ++k) ticks(1);   // (9 s, by time: 92 ticks was 3 s at 30 Hz)
         CHECK(run_ngplus_pending() && run_pending_turned() == i32(fact_hash("write-back")));
         load_scene();                                         // the house as built: the next turn's mess

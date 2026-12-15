@@ -72,8 +72,9 @@ void ink(int e, float r, float g, float b, float size, int align, const char* fo
 // the join panel, under the Title (the settings panel's look: near-black, a brass border, brass heading)
 void build_panel() {
     const int parent = find_object("Title");
-    if (parent < 0 || parent == g_parent) return;
-    g_parent = parent;
+    static int stamp = -1;
+    if (parent < 0 || (parent == g_parent && stamp == hud_stamp())) return;
+    g_parent = parent; stamp = hud_stamp();
     g_panel = game::world_ui_add(parent, bliss::UI_PANEL);
     if (g_panel < 0) return;
     game::world_ui_set(g_panel, bliss::UIF_ANCHOR_MIN_X, 0.5f); game::world_ui_set(g_panel, bliss::UIF_ANCHOR_MIN_Y, 0.5f);
@@ -158,8 +159,9 @@ void draw() {
 // the pause card's line: how to open the house, or its code
 void host_line() {
     const int parent = find_object("HUD Pause Card");
-    if (parent >= 0 && parent != g_host_parent) {
-        g_host_parent = parent;
+    static int stamp = -1;
+    if (parent >= 0 && (parent != g_host_parent || stamp != hud_stamp())) {
+        g_host_parent = parent; stamp = hud_stamp();
         g_host_line = node(parent, bliss::UI_TEXT, 0.f, 0.f, 0.f, 0.f);
         if (g_host_line >= 0) {                        // along the card's bottom edge, inside it
             game::world_ui_set(g_host_line, bliss::UIF_ANCHOR_MIN_X, 0.f); game::world_ui_set(g_host_line, bliss::UIF_ANCHOR_MIN_Y, 1.f);
