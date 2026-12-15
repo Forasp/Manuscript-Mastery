@@ -401,6 +401,26 @@ a CMake cache value the game sets with FORCE; an older game's CMake never clears
 still expects a pack (and the stale, gzipped one it cannot read). Going from a pack head to an older
 head, configure `build/web` from clean or run `cmake -U BLISS_DATA_PACK build/web`.
 
+## The public build (2026-12-14)
+
+A build for a public site leaves out the exports that write game state from the page: component
+fields (`bliss_comp_set`), game commands (`bliss_cmd_game`), the sim's pause (`bliss_set_sim_paused`),
+local prediction (`bliss_set_predict_local`), building and unloading scenes (`bliss_scene_new`,
+`bliss_scene_finish`, `bliss_scene_unload`) and selection (`bliss_select_single`). They are marked
+`BLISS_DEV_EXPORT` in `shell/main.cpp`.
+
+- **The build:** CMake `-DBLISS_PUBLIC=ON` (a game sets it from its own public-build option) makes a
+  second runtime, `public/bliss.js` and `public/bliss.wasm`, from the same sources with `BLISS_PUBLIC`
+  defined. The full `bliss.js` beside it is still built: the node tools (publish, the scene compiler)
+  boot it and need those exports. `tools/check_public_exports.js` reads the public wasm's exports
+  after each link and fails if any of them is there.
+- **The export** ships `public/`'s runtime when the build has one (and checks it again); everything
+  else is unchanged.
+- **The page** asks `bliss_public_build()`: the public runtime offers no co-op, so the game page
+  ignores `?host=` and `?join=`.
+- Local prediction stays at its default (on) in the public runtime: a project that turns
+  `predict_local` off gets it on there.
+
 ## Hosting it yourself
 
 **The per-file cap** (2026-12-14). Some static hosts refuse a file past a size: Cloudflare's static

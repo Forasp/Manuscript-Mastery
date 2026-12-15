@@ -38,8 +38,8 @@ function resolve() {
                   'Do not download one.');
 }
 
-// THE DISCRETE GPU, FOR PERF RUNS (opt-in, 2026-11-30). On a laptop with two GPUs (the dev machine: an AMD Radeon 610M
-// and an NVIDIA RTX 5070 Ti) headless Edge is given the integrated one, whatever the page asks for (a WebGPU
+// THE DISCRETE GPU, FOR PERF RUNS (opt-in, 2026-11-30). On a laptop with integrated and discrete GPUs
+// headless Edge is given the integrated one, whatever the page asks for (a WebGPU
 // powerPreference "high-performance" request, or --use-webgpu-power-preference, changes nothing). Chromium's
 // --force_high_performance_gpu does it, for WebGPU and WebGL alike. BLISS_HIGH_PERF_GPU=1 adds it to every
 // chromium.launch / launchPersistentContext a script makes after requiring this file. Perf measurements opt

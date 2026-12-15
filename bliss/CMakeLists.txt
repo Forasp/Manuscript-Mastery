@@ -202,55 +202,76 @@ endforeach()
 
 if(EMSCRIPTEN)
     # --- WASM shell -----------------------------------------------------------
-    add_executable(bliss shell/main.cpp ${BLISS_GAME_SOURCES})
-    target_link_libraries(bliss bliss_engine)
-    target_include_directories(bliss PRIVATE "${BLISS_SERIAL_DIR}")
-    add_dependencies(bliss bliss_serial_tables)
-    set_target_properties(bliss PROPERTIES OUTPUT_NAME "bliss" SUFFIX ".js")
-    target_link_options(bliss PRIVATE
-        # THE 2 GB HARD CAP (Â§3.1). Keeping MAXIMUM_MEMORY at exactly 2 GB keeps
-        # every pointer below 2^31 â†’ faster pointer code, and growth halts at
-        # the cap. Do not raise this: it is an optimization, not just a limit.
-        "-sINITIAL_MEMORY=128MB"
-        "-sALLOW_MEMORY_GROWTH=1"
-        "-sMAXIMUM_MEMORY=2GB"
-        # web,node: the same bliss.js powers the browser editor AND the
-        # headless node scene compiler (tools/scene_compiler.js).
-        "-sENVIRONMENT=web,node"
-        # HEAP* are typed views the JS side reads directly (scene_compiler.js
-        # pulls the .bsb out of HEAPU8; the shells read vertex/matrix data out
-        # of HEAPF32/HEAP32). Emscripten stopped attaching them to Module by
-        # default, so they must be named here or they arrive undefined.
-        "-sEXPORTED_RUNTIME_METHODS=UTF8ToString,ccall,HEAPU8,HEAP32,HEAPF32"
-        "-sALLOW_TABLE_GROWTH=0"
-        "-sASSERTIONS=0"
-    )
-    if(BLISS_SINGLE_FILE)
-        target_link_options(bliss PRIVATE "-sSINGLE_FILE=1")
-    endif()
-    if(BLISS_SHIP AND CMAKE_BUILD_TYPE STREQUAL "Release")
-        # the link optimises too (wasm-opt at BLISS_SHIP_OPT), across the whole program (LTO);
-        # the source map is made beside the wasm and moved out by ship_finish.js
-        target_link_options(bliss PRIVATE ${BLISS_SHIP_OPT} -flto "-gsource-map")
-    endif()
-    # THE DATA PACK (docs/shipping.md ▸ The data pack): a game that ships its data files beside
-    # the wasm names the .bdp it wrote (tools/data_pack.py) in BLISS_DATA_PACK. It is copied beside
-    # bliss.js as game_data.bdp, and the build says it expects one (bliss_data_pack_expected), so
-    # the shell fetches it before bliss_init, and only when there is one.
     set(BLISS_DATA_PACK "" CACHE FILEPATH "A game's data pack (.bdp) shipped beside the wasm (web)")
-    if(BLISS_DATA_PACK)
-        if(NOT EXISTS "${BLISS_DATA_PACK}")
-            message(FATAL_ERROR "Bliss: BLISS_DATA_PACK names ${BLISS_DATA_PACK}, which does not exist")
+    # THE PUBLIC RUNTIME (2026-12-14; docs/shipping.md > The public build): BLISS_PUBLIC builds a
+    # second engine, bliss_public (public/bliss.js + .wasm), from the same sources with BLISS_PUBLIC
+    # defined, so the exports that write state from the page (BLISS_DEV_EXPORT in shell/main.cpp:
+    # component fields, game commands, the sim's pause, scene building, selection) are not in it.
+    # `bliss` keeps them: the node tools (publish, the scene compiler) boot it. The static export
+    # ships public/'s runtime when it is there (tools/export_static.js).
+    option(BLISS_PUBLIC "Also build the public runtime (public/): no state-writing exports" OFF)
+    function(bliss_web_target tgt)
+        add_executable(${tgt} shell/main.cpp ${BLISS_GAME_SOURCES})
+        target_link_libraries(${tgt} bliss_engine)
+        target_include_directories(${tgt} PRIVATE "${BLISS_SERIAL_DIR}")
+        add_dependencies(${tgt} bliss_serial_tables)
+        set_target_properties(${tgt} PROPERTIES OUTPUT_NAME "bliss" SUFFIX ".js")
+        target_link_options(${tgt} PRIVATE
+            # THE 2 GB HARD CAP (Â§3.1). Keeping MAXIMUM_MEMORY at exactly 2 GB keeps
+            # every pointer below 2^31 â†’ faster pointer code, and growth halts at
+            # the cap. Do not raise this: it is an optimization, not just a limit.
+            "-sINITIAL_MEMORY=128MB"
+            "-sALLOW_MEMORY_GROWTH=1"
+            "-sMAXIMUM_MEMORY=2GB"
+            # web,node: the same bliss.js powers the browser editor AND the
+            # headless node scene compiler (tools/scene_compiler.js).
+            "-sENVIRONMENT=web,node"
+            # HEAP* are typed views the JS side reads directly (scene_compiler.js
+            # pulls the .bsb out of HEAPU8; the shells read vertex/matrix data out
+            # of HEAPF32/HEAP32). Emscripten stopped attaching them to Module by
+            # default, so they must be named here or they arrive undefined.
+            "-sEXPORTED_RUNTIME_METHODS=UTF8ToString,ccall,HEAPU8,HEAP32,HEAPF32"
+            "-sALLOW_TABLE_GROWTH=0"
+            "-sASSERTIONS=0"
+        )
+        if(BLISS_SINGLE_FILE)
+            target_link_options(${tgt} PRIVATE "-sSINGLE_FILE=1")
         endif()
-        target_compile_definitions(bliss PRIVATE BLISS_HAS_DATA_PACK=1)
-        # ...and bliss.js starts fetching it as it runs, alongside the wasm (shell/data_pack_pre.js)
-        target_link_options(bliss PRIVATE "--pre-js=${CMAKE_CURRENT_SOURCE_DIR}/shell/data_pack_pre.js")
-        set_property(TARGET bliss APPEND PROPERTY LINK_DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/shell/data_pack_pre.js")
+        if(BLISS_SHIP AND CMAKE_BUILD_TYPE STREQUAL "Release")
+            # the link optimises too (wasm-opt at BLISS_SHIP_OPT), across the whole program (LTO);
+            # the source map is made beside the wasm and moved out by ship_finish.js
+            target_link_options(${tgt} PRIVATE ${BLISS_SHIP_OPT} -flto "-gsource-map")
+        endif()
+        # THE DATA PACK (docs/shipping.md ▸ The data pack): a game that ships its data files beside
+        # the wasm names the .bdp it wrote (tools/data_pack.py) in BLISS_DATA_PACK. It is copied beside
+        # bliss.js as game_data.bdp, and the build says it expects one (bliss_data_pack_expected), so
+        # the shell fetches it before bliss_init, and only when there is one.
+        if(BLISS_DATA_PACK)
+            if(NOT EXISTS "${BLISS_DATA_PACK}")
+                message(FATAL_ERROR "Bliss: BLISS_DATA_PACK names ${BLISS_DATA_PACK}, which does not exist")
+            endif()
+            target_compile_definitions(${tgt} PRIVATE BLISS_HAS_DATA_PACK=1)
+            # ...and bliss.js starts fetching it as it runs, alongside the wasm (shell/data_pack_pre.js)
+            target_link_options(${tgt} PRIVATE "--pre-js=${CMAKE_CURRENT_SOURCE_DIR}/shell/data_pack_pre.js")
+            set_property(TARGET ${tgt} APPEND PROPERTY LINK_DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/shell/data_pack_pre.js")
+        endif()
+    endfunction()
+    bliss_web_target(bliss)
+    if(BLISS_DATA_PACK)
         # (bliss.js is written to this directory: the target sets no output directory of its own)
         add_custom_command(OUTPUT "${CMAKE_CURRENT_BINARY_DIR}/game_data.bdp"
             COMMAND ${CMAKE_COMMAND} -E copy_if_different "${BLISS_DATA_PACK}" "${CMAKE_CURRENT_BINARY_DIR}/game_data.bdp"
             DEPENDS "${BLISS_DATA_PACK}" COMMENT "the data pack beside bliss.js")
         add_custom_target(bliss_data_pack ALL DEPENDS "${CMAKE_CURRENT_BINARY_DIR}/game_data.bdp")
+    endif()
+    if(BLISS_PUBLIC)
+        bliss_web_target(bliss_public)
+        target_compile_definitions(bliss_public PRIVATE BLISS_PUBLIC=1)
+        set_target_properties(bliss_public PROPERTIES RUNTIME_OUTPUT_DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}/public")
+        # ...and it is checked: none of the dropped exports may be in its wasm
+        add_custom_command(TARGET bliss_public POST_BUILD
+            COMMAND ${CMAKE_CROSSCOMPILING_EMULATOR} "${CMAKE_CURRENT_SOURCE_DIR}/tools/check_public_exports.js" "$<TARGET_FILE_DIR:bliss_public>/bliss.wasm"
+            COMMENT "the public runtime has no state-writing exports")
     endif()
     # THE BUILD ID: a hash of the source (tools/build_id.py), beside bliss.js; every build
     # (an unchanged tree rewrites nothing)

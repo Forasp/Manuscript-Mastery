@@ -152,7 +152,7 @@ due. The simulation's fixed tick catches up on the next drawn frame, so a cap ne
 
 ### Measured — the densest rooms, per preset
 
-A real game's published house (41–47k objects), Edge, an RTX 5070 Ti
+A real game's published house (41–47k objects), Edge, a mid-to-high-end
 laptop GPU. The player stands in each room. Each cell is 60 frames back to back, three runs with
 the best kept, the GPU drained. WebGPU timestamps read zero in this harness, so the split below
 is the sim against the whole draw (CPU and GPU together).
@@ -911,7 +911,7 @@ in this browser build):
 | advanced, all 4 cubes (24 faces) redrawn every frame | 0.69 |
 | CPU (engine frame + light list + encoding) | 0.19 |
 
-Measured on an RTX 5070 Ti **laptop** GPU — well above the "mid-range" target. A mid-range
+Measured on a mid-to-high-end **laptop** GPU — well above the "mid-range" target. A mid-range
 part (GTX 1650 / RTX 3050 laptop / recent iGPU) is roughly 5–10× slower in fill rate, which
 puts this scene at about 3–7 ms: inside 16.6 ms with room, but **not yet measured on such
 a GPU**.
@@ -989,7 +989,7 @@ columns, 18 shelving units holding **3,000 small props** (three prop meshes with
 variants of one material), **60 lights** (40 small flickering point lights and 8 lamps that
 all ask for a shadow, 24 shadow slots at 256², 12 unshadowed spots), and the evening sun
 through five windows with light shafts (24 steps). 3,158 mesh instances, 1920 × 1080, 4×
-MSAA, Edge 158, RTX 5070 Ti laptop GPU. GPU = WebGPU timestamps (Edge reports them only with
+MSAA, Edge 158, a mid-to-high-end laptop GPU. GPU = WebGPU timestamps (Edge reports them only with
 `--enable-dawn-features=allow_unsafe_apis --enable-webgpu-developer-features
 --disable-dawn-features=timestamp_quantization`; without them every timestamp reads 0).
 "Before" = every instance in every pass at level 0 with no room fit, the renderer before
@@ -1078,7 +1078,7 @@ variant (and its bands and numeral plate material regions, above). What keeps th
   instance.
 
 **Measured: 50,000 books in ONE awake hall** (`tests/e2e_books.js`: the bighall fixture and 47,000
-books in tall double-sided stacks, 1920 × 1080, 24 shadowed lights, Edge, an RTX 5070 Ti laptop
+books in tall double-sided stacks, 1920 × 1080, 24 shadowed lights, Edge, a mid-to-high-end laptop
 GPU; ms):
 
 | | instances | draw calls | instance build | light list | renderer JS | GPU | frame |
@@ -1126,7 +1126,7 @@ drew is drawn again alone, with an occlusion query against the finished depth, a
 sample passing are the hidden ones. `BlissLighting.setDebug({ visibleOnly: true })` then draws only
 the seen ones (the camera still), so the frame can be timed with and without what is hidden.
 
-The bighall fixture in Edge (a Release build, RTX 5070 Ti laptop GPU; each preset's resolution and
+The bighall fixture in Edge (a Release build, a mid-to-high-end laptop GPU; each preset's resolution and
 lighting settings, `small_caster` 0.3), three views. GPU ms, everything in view -> only the seen:
 
 | | Low | Medium | High | Ultra |
@@ -1401,7 +1401,7 @@ nothing is prefetched. Each room has:
 On every first visit the longest frame is 16.8–17.5 ms (none over 50) and no pipeline or shader
 module is created. At most 20 upload jobs run in one frame (3.7 ms), and the cube redraws stay
 within the work budget. The control is the last room with the upload budget lifted: its 90
-layers land at most 30 to a frame (5.7 ms). On an RTX 5070 Ti laptop an image copy
+layers land at most 30 to a frame (5.7 ms). On a mid-to-high-end laptop GPU an image copy
 is cheap, so the queue mostly protects slower machines.
 
 **`bliss_smoke` "shadow work OK"** has four shadowed lamps, two of them over 1500 casters each.
