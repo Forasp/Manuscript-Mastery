@@ -11,7 +11,9 @@
 #   --sizes-only    files by status and length, not content (the bundle was rebuilt since the deploy)
 #   --wait SECONDS  how long to keep asking for what is not right yet (default 900)
 #
-# Checks, against the live site, that it serves THIS bundle:
+# Checks, against the live site, that it serves THIS bundle. What is expected always comes from the
+# bundle on disk, never from the site: while a deployment spreads, the site's own file list
+# (data/dir.json) can be one version's and its packs the other's. Every check is retried.
 #   - play.html is this build: its project_commit and BLISS_BUILD_ID are the bundle's. First, because
 #     for some seconds after a deployment changes the version before it still answers;
 #   - every file of the bundle answers 200 with the bundle's bytes (tools/smoke_files.py). Only the
@@ -51,9 +53,9 @@ case "$base" in
   *) echo "FAIL the base url must be https:// (the game is HTTPS only): $base"; exit 1 ;;
 esac
 retry_s="${SMOKE_RETRY_S:-20}"
-fail=0
 say() { printf '%s\n' "$*"; }
-bad() { say "FAIL $*"; fail=1; }
+wrong=()
+bad() { wrong+=("$*"); }
 
 hdr=()
 if [ -n "$version" ]; then
@@ -85,6 +87,8 @@ while :; do
   if [ "$SECONDS" -ge "$deadline" ]; then say "FAIL $base does not serve this build after $wait_s s"; exit 1; fi
   sleep 5
 done
+grep -q 'window.BLISS_SHIPPED = 1' <<<"$page" || { say "FAIL play.html is not the shipped game page (no BLISS_SHIPPED)"; exit 1; }
+grep -q '<title>Manuscript Mastery</title>' <<<"$page" || { say "FAIL play.html is not titled Manuscript Mastery"; exit 1; }
 say "play.html is commit $want_commit${version:+ (version $version)}"
 
 # 2. every file is right
@@ -92,33 +96,49 @@ left=$(( deadline - SECONDS )); [ "$left" -ge 30 ] || left=30
 python3 -I "$(dirname "$0")/smoke_files.py" "$base" "$bundle" --wait "$left" --every "$retry_s" \
   ${files_args[@]+"${files_args[@]}"} || { say "FAIL the site does not serve every file"; exit 1; }
 
-# 3. the pages and headers
-grep -q 'window.BLISS_SHIPPED = 1' <<<"$page" || bad "play.html is not the shipped game page (no BLISS_SHIPPED)"
-grep -q '<title>Manuscript Mastery</title>' <<<"$page" || bad "play.html is not titled Manuscript Mastery"
-gate=$(get -fL "$base/" || true)
-grep -q 'window.BLISS_GATE = ' <<<"$gate" || bad "/ is not the browser gate (no BLISS_GATE)"
-grep -q '"play":"play.html"' <<<"$gate" || bad "/ does not go on to play.html"
-grep -q 'id="bliss-unsupported"' <<<"$gate" || bad "/ has no supported-browsers splash"
-grep -q 'supported browsers' <<<"$gate" || bad "/ has no supported-browsers splash text"
-grep -q '<title>Manuscript Mastery</title>' <<<"$gate" || bad "/ is not titled Manuscript Mastery"
-for p in editor.html game.html index.html/editor.html; do
-  code=$(get -L -o /dev/null -w '%{http_code}' "$base/$p" || true)   # after any trailing-slash redirect
-  [ "$code" = "404" ] || bad "/$p answered $code (only the game ships)"
+# 3. the pages and headers. Asked again too: while a deployment spreads, one answer can be a 500 or
+# come from the other version, and after the switch to 100% one such answer must not undo a release.
+range_note=""
+check_pages() {
+  wrong=()
+  local gate headers code p
+  gate=$(get -fL "$base/" || true)
+  grep -q 'window.BLISS_GATE = ' <<<"$gate" || bad "/ is not the browser gate (no BLISS_GATE)"
+  grep -q '"play":"play.html"' <<<"$gate" || bad "/ does not go on to play.html"
+  grep -q 'id="bliss-unsupported"' <<<"$gate" || bad "/ has no supported-browsers splash"
+  grep -q 'supported browsers' <<<"$gate" || bad "/ has no supported-browsers splash text"
+  grep -q '<title>Manuscript Mastery</title>' <<<"$gate" || bad "/ is not titled Manuscript Mastery"
+  for p in editor.html game.html index.html/editor.html; do
+    code=$(get -L -o /dev/null -w '%{http_code}' "$base/$p" || true)   # after any trailing-slash redirect
+    [ "$code" = "404" ] || bad "/$p answered $code (only the game ships)"
+  done
+
+  headers=$(get -fL -D - -o /dev/null "$base/" || true)
+  grep -qi '^x-content-type-options: *nosniff' <<<"$headers" || bad "_headers not in effect (no X-Content-Type-Options)"
+  grep -qiE '^cross-origin-(opener|embedder)-policy:' <<<"$headers" && bad "a COOP/COEP header is sent"
+
+  local f first=""
+  for f in "$bundle"/data/*.pack; do [ ! -f "$f" ] || first="data/$(basename "$f")"; break; done
+  if [ -n "$first" ]; then
+    code=$(get --max-time 60 -o /dev/null -w '%{http_code}' -H 'Range: bytes=0-99' "$base/$first" || true)
+    case "$code" in
+      200|206) range_note="note: $first answers a Range request with $code (200 = whole packs, expected on this host)" ;;
+      *) bad "$first: a Range request answered $code" ;;
+    esac
+  fi
+}
+left=$(( deadline - SECONDS )); [ "$left" -ge 60 ] || left=60
+pages_end=$(( SECONDS + left )); last=""
+while :; do
+  check_pages
+  [ "${#wrong[@]}" -gt 0 ] || break
+  now="${wrong[*]}"
+  [ "$now" = "$last" ] || printf '  not right yet: %s\n' "${wrong[@]}"
+  last="$now"
+  if [ $(( SECONDS + retry_s )) -gt "$pages_end" ]; then printf 'FAIL %s\n' "${wrong[@]}"; exit 1; fi
+  sleep "$retry_s"
 done
-
-headers=$(get -fL -D - -o /dev/null "$base/" || true)
-grep -qi '^x-content-type-options: *nosniff' <<<"$headers" || bad "_headers not in effect (no X-Content-Type-Options)"
-grep -qiE '^cross-origin-(opener|embedder)-policy:' <<<"$headers" && bad "a COOP/COEP header is sent"
-
-first=""
-for f in "$bundle"/data/*.pack; do [ ! -f "$f" ] || first="data/$(basename "$f")"; break; done
-if [ -n "$first" ]; then
-  code=$(get --max-time 60 -o /dev/null -w '%{http_code}' -H 'Range: bytes=0-99' "$base/$first" || true)
-  case "$code" in
-    200|206) say "note: $first answers a Range request with $code (200 = whole packs, expected on this host)" ;;
-    *) bad "$first: a Range request answered $code" ;;
-  esac
-fi
+[ -z "$range_note" ] || say "$range_note"
 
 host="${base#http*://}"; host="${host%%/*}"
 case "$host" in
@@ -130,5 +150,4 @@ case "$host" in
      esac ;;
 esac
 
-[ "$fail" = 0 ] && say "ok: $base serves commit $want_commit, build $want_id${version:+ as version $version}"
-exit "$fail"
+say "ok: $base serves commit $want_commit, build $want_id${version:+ as version $version}"

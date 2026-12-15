@@ -236,7 +236,8 @@ jobs:
               --versions "[{\"version_id\":\"$NEW\",\"percentage\":100}]"
       - name: Short check of the live site, as a player gets it
         if: ${{ !inputs.smoke_only && steps.prev.outputs.version != '' }}
-        run: bash tools/smoke_web.sh "${{ vars.WEB_URL }}" "$RUNNER_TEMP/web/bundle" --first-load --wait 180
+        # (10 minutes: the switch to 100% spreads like the upload did, and a stray answer must not undo it)
+        run: bash tools/smoke_web.sh "${{ vars.WEB_URL }}" "$RUNNER_TEMP/web/bundle" --first-load --wait 600
       - name: Full check of the live site (the first ever deploy)
         if: ${{ !inputs.smoke_only && steps.prev.outputs.version == '' }}
         run: bash tools/smoke_web.sh "${{ vars.WEB_URL }}" "$RUNNER_TEMP/web/bundle"

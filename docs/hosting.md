@@ -55,7 +55,10 @@ CI has no GPU, so it cannot boot the game itself.
      few fresh files for some minutes, so the files that are wrong are asked for again every 20
      seconds, for up to 15 minutes in all, and reported with their status and length;
    - only when every file is right does the new version get 100%. A short check without the header
-     follows: the pages, the headers, the first-load packs and every file that is not a pack;
+     follows: the pages, the headers, the first-load packs and every file that is not a pack. It
+     asks again for up to 10 minutes, because this switch spreads like the first one;
+   - what is expected always comes from the bundle the run built, never from the live site: while a
+     deployment spreads, the site can give one version's `data/dir.json` and the other's packs;
    - on a failure or a cancelled run the old version is at 100%, alone, and the run fails.
 
    The check runs from one place (the GitHub runner), so it cannot prove that every Cloudflare
