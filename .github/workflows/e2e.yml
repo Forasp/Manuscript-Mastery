@@ -80,6 +80,7 @@ jobs:
           key: ${{ steps.key.outputs.key }}
 
   web:
+    name: web builds (e2e)
     if: github.event_name == 'pull_request' || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     timeout-minutes: 60
@@ -143,7 +144,6 @@ jobs:
             informational: true
     name: e2e (${{ matrix.name }})
     timeout-minutes: ${{ matrix.minutes }}
-    continue-on-error: ${{ matrix.informational == true }}
     env:
       BLISS_CHROMIUM: /usr/bin/microsoft-edge
       # a software WebGPU adapter: Dawn on SwiftShader's Vulkan (the runner has no GPU); WebGL on SwiftShader too
@@ -219,6 +219,10 @@ jobs:
             if [ $rc2 -eq 0 ]; then verdict=FLAKY; else verdict=FAIL; fi
           fi
           secs=$(( $(date +%s) - t0 ))
+          if [ "$verdict" = FAIL ] && [ "${{ matrix.informational == true }}" = true ]; then
+            verdict="FAIL (informational: does not fail the run)"
+            echo "::warning::${{ matrix.name }} failed; it is informational for now (docs/ci-e2e.md)"
+          fi
           echo "| ${{ matrix.name }} | $verdict | ${secs} s |" >> "$GITHUB_STEP_SUMMARY"
           echo "${{ matrix.name }}: $verdict in ${secs} s"
           [ "$verdict" != FAIL ]
