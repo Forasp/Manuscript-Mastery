@@ -10,6 +10,7 @@ core names the ones the puzzles use and adds their components, at the sockets ar
 S is the author_slice module (its helpers: obj, at, Room.piece, rigid_item ...).
 """
 import math
+import re
 
 import kit_sockets
 
@@ -63,16 +64,47 @@ def strata_by_floor(R, z=0.0):
     return out
 
 
+def loft_side(R, i, h):
+    """Which way along the ladder's own z its loft lies (+1, -1) and how far the loft's edge is (m): the first point, out
+    from the ladder, over one of the room's decks at the loft's height h (art's block-out: a mezzanine or a floor tile,
+    a square its name sizes, set square to the room). (None, None) when neither side has one."""
+    p = R.L['pieces'][i]
+    x0, y0 = p['pos'][0], p['pos'][1]
+    t = math.radians(p['yaw'])
+    dx, dy = -math.sin(t), math.cos(t)                    # the ladder's local +z, in the block-out's plan (x east, y north)
+    decks = []
+    for q in R.L['pieces']:
+        m = re.search(r'_(\d+)m(?:_|$)', q['mesh'])
+        if q['mesh'].startswith(('SM_Mezzanine', 'SM_Floor')) and m and abs(q['pos'][2] - h) < 0.1:
+            decks.append((q['pos'][0], q['pos'][1], int(m.group(1)) / 2))
+    best = (None, None)
+    for side in (1, -1):
+        for k in range(1, 61):                                # out to 3 m, 5 cm a step
+            d = k * 0.05
+            x, y = x0 + side * dx * d, y0 + side * dy * d
+            if any(abs(x - cx) <= hh + 1e-6 and abs(y - cy) <= hh + 1e-6 for cx, cy, hh in decks):   # (a ladder on two tiles' seam)
+                if best[1] is None or d < best[1]:
+                    best = (side, d)
+                break
+    return best
+
+
 def ladder(S, R, door, mesh_n=0):
-    """A loft ladder: a portal within the room (the keeper does not climb), its foot and its top."""
-    _, lad, lady = R.find('SM_Ladder_Fixed_3m', mesh_n)
+    """A loft ladder: a portal within the room (the keeper does not climb), its foot and its top. The top end puts the
+    keeper on the loft, 0.8 m past its edge (game core's arrivals survey: the Map Gallery's and the Chandlery's ladders
+    stand with their lofts behind them, so a top end in front of the ladder landed him off the loft, 3 m up)."""
+    i, lad, lady = R.find('SM_Ladder_Fixed_3m', mesh_n)
     foot = S.at(lad, lady, (0, 0, -0.9))
-    top = S.at(lad, lady, (0, 3.0, 1.2))
+    side, edge = loft_side(R, i, 3.0)
+    side, edge = (side, edge) if side else (1, 0.0)
+    arrive = edge + 0.8
+    tyaw = lady % 360 if side > 0 else (lady + 180) % 360  # the top door's -z (its arrival) points back onto the loft
+    top = S.at(lad, lady, (0, 3.0, side * (arrive + 0.6)))
     S.obj('Loft Ladder (foot)' if R.id == 'bindery' else f'{R.title} Loft Ladder (foot)', foot,
           {'MMDoor': {'door': door, 'end': 0, 'spawn': 0.3, 'radius': 1.2, 'face': (lady + 180) % 360}},
           parent=R.root, yaw=(lady + 180) % 360)
     S.obj('Loft Ladder (top)' if R.id == 'bindery' else f'{R.title} Loft Ladder (top)', top,
-          {'MMDoor': {'door': door, 'end': 1, 'spawn': 0.6, 'radius': 1.2, 'face': lady % 360}}, parent=R.root, yaw=lady)
+          {'MMDoor': {'door': door, 'end': 1, 'spawn': 0.6, 'radius': 1.2, 'face': tyaw}}, parent=R.root, yaw=tyaw)
 
 
 def wheel(S, R, piece_pos, piece_yaw, local, name, group, answer, start, faces=10, face0=0.0):
