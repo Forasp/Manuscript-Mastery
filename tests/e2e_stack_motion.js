@@ -1,7 +1,7 @@
 // A TALL STACK IN MOTION (filmed on the v0.1.5 build: the reach of a pickup or a shelving swung three case boxes up over the
-// crosshair). In headless MICROSOFT EDGE with ?nolock=1, three case boxes in hand: a fourth is taken from the floor, shelved,
-// and taken back off the shelf. No reach is played, and the hands ease to the new height; one thin book in empty hands is
-// still reached for. A picture every few frames goes to --shots (default build/review-shots/stack_motion), for the eye.
+// crosshair). In headless MICROSOFT EDGE with ?nolock=1, with one case box in hand and then with three, another is taken from
+// the floor, shelved, and taken back off the shelf. No reach is played, and the hands ease to the new height; one thin book in
+// empty hands is still reached for. A picture every few frames goes to --shots (default build/review-shots/stack_motion), for the eye.
 //
 //   node tests/e2e_stack_motion.js [--web build/web/bliss] [--no-publish] [--shots <dir>]
 'use strict';
@@ -46,17 +46,10 @@ const BOX = 0, OCTAVO = 1, THIN = 2, QUARTO = 3, FOLIO = 4;   // (mm_debug_loose
     await empty();
     await stand();
 
-    // ---- three case boxes in hand, then a fourth, filmed ----
+    // ---- one case box in hand, then a second, filmed; three, then a fourth ----
     const take = async e => { await game.standBy(H, pl, e, centre); await game.cmd(H, OP.GRAB, pl, e); await game.frames(H, 70); return (await held()) === e; };
     const drop = () => H.evaluate(() => Module._mm_debug_hands_drop());
     const hands = () => H.evaluate(() => UTF8ToString(Module._mm_debug_hands_text()));
-    let n = 0;
-    for (let k = 0; k < 12 && n < 3; k++) {
-      const e = await loose(BOX, 0);
-      if (e < 0) break;
-      if (await take(e)) n++; else await lay(e, centre[0] + 6, 0.06, centre[2]);
-    }
-    if (n !== 3) throw new Error(`only ${n} case boxes could be carried`);
     // what the hands play and how low they are, frame by frame; a picture every sixth
     const film = async (name, act, end) => {
       const from = await drop();
@@ -75,18 +68,26 @@ const BOX = 0, OCTAVO = 1, THIN = 2, QUARTO = 3, FOLIO = 4;   // (mm_debug_loose
       if (Math.abs(lows[59] - end) <= 8) r.ok(`${name}: the hands end ${lows[59]} mm down (from ${from}), at most ${jump} mm a step`);
       else r.fail(`${name}: the hands end ${lows[59]} mm down, not ${end}: ${lows.join(' ')}`);
     };
-    const fourth = await loose(BOX, 0);
-    if (fourth < 0) throw new Error('no fourth case box');
-    await game.standBy(H, pl, fourth, centre);
-    await lookAt(await game.where(H, fourth)); await game.frames(H, 30);
-    await film('1_floor_pickup', () => game.cmd(H, OP.GRAB, pl, fourth), 300);
-    const home = await H.evaluate(() => Module._mm_debug_home_slot());
-    if (home < 0) r.fail('the box in hand has no slot of its own');
-    else {
+    let n = 0;
+    for (const want of [1, 3]) {
+      for (let k = 0; k < 12 && n < want; k++) {
+        const e = await loose(BOX, 0);
+        if (e < 0) break;
+        if (await take(e)) n++; else await lay(e, centre[0] + 6, 0.06, centre[2]);
+      }
+      if (n !== want) throw new Error(`only ${n} case boxes could be carried`);
+      const tag = `boxes_${want + 1}`, low = 100 * want, next = await loose(BOX, 0);
+      if (next < 0) throw new Error('no case box left to take');
+      await game.standBy(H, pl, next, centre);
+      await lookAt(await game.where(H, next)); await game.frames(H, 30);
+      await film(`${tag}_1_floor_pickup`, () => game.cmd(H, OP.GRAB, pl, next), low);
+      const home = await H.evaluate(() => Module._mm_debug_home_slot());
+      if (home < 0) { r.fail(`${tag}: the box in hand has no slot of its own`); n++; continue; }
       await game.standBy(H, pl, home, centre);
       await lookAt(await game.where(H, home)); await game.frames(H, 30);
-      await film('2_shelving', () => game.cmd(H, OP.PLACE, pl, home), 200);
-      await film('3_shelf_pickup', () => game.cmd(H, OP.GRAB, pl, fourth), 300);
+      await film(`${tag}_2_shelving`, () => game.cmd(H, OP.PLACE, pl, home), low - 100);
+      await film(`${tag}_3_shelf_pickup`, () => game.cmd(H, OP.GRAB, pl, next), low);
+      n++;
     }
     // ---- and one book in empty hands is still reached for ----
     await empty(); await stand();
