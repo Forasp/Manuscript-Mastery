@@ -23,7 +23,8 @@ const TYPES = {
   '.otf': 'font/otf', '.woff': 'font/woff', '.woff2': 'font/woff2', '.ico': 'image/x-icon',
 };
 
-function startStaticServer({ root, port = 0, range = true, log = false } = {}) {
+// answer(path): a test's own answer for one request ({ status, body }), or nothing for the file itself
+function startStaticServer({ root, port = 0, range = true, log = false, answer = null } = {}) {
   const base = path.resolve(root);
   const requests = [];
   const server = http.createServer((req, res) => {
@@ -39,6 +40,8 @@ function startStaticServer({ root, port = 0, range = true, log = false } = {}) {
       if (log) console.log(`${status} ${req.method} ${u.pathname}${rec.range ? ' ' + rec.range : ''} ${rec.bytes}`);
     };
     if (req.method !== 'GET' && req.method !== 'HEAD') return done(405, {}, null);
+    const own = answer && answer(u.pathname);
+    if (own) return done(own.status, { 'Content-Type': own.type || 'text/html' }, Buffer.from(own.body || ''));
     if (!file.startsWith(base + path.sep) && file !== base) return done(403, {}, null);
     let st = null;
     try { st = fs.statSync(file); } catch (e) { st = null; }

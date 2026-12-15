@@ -16,9 +16,9 @@ bliss.js            the engine's loader, and the shell scripts:
 rhi_webgpu.js  rhi_lighting.js  bliss_net.js  bliss_audio.js
 icon.svg|png        the page icon, when the project names one
 sprites/            sprites, as plain files (the shells draw them through <img>)
-data/dir.json       every packed file: [pack, offset, length, gzipped, content type];
-                    every room's spans (Room by room, below)
-data/0.pack ...     everything else: bliss.wasm, the game's data pack (game_data.bdp, when
+data/dir-<hash>.json  every packed file: [pack, offset, length, gzipped, content type];
+                    the packs by name and size; every room's spans (Room by room, below)
+data/<hash>.pack    everything else: bliss.wasm, the game's data pack (game_data.bdp, when
                     its build has one), published/ (index, scenes, meshes, materials and
                     their maps, fonts), audio/
 ```
@@ -26,7 +26,7 @@ data/0.pack ...     everything else: bliss.wasm, the game's data pack (game_data
 **Packs: few files.** Static hosts often cap or slow down large file counts, and
 a game's publish is thousands of files (meshes, material maps, clips). So the bundle packs
 everything the page fetches into a few packs of `--pack-mb` each (default 24 MB), and lists every
-member in `data/dir.json`. Loaded first, `static_fetch.js` answers the page's own `fetch()` of a
+member in the directory, `data/dir-<hash>.json`. Loaded first, `static_fetch.js` answers the page's own `fetch()` of a
 listed path from its pack. Anything not listed goes to the network unchanged.
 - **Range or whole.** A member is read with an HTTP Range request. If the host ignores Range
   (it answers 200 with the whole pack), every pack is then fetched whole, once, and kept. The
@@ -59,7 +59,7 @@ file, so no host re-encodes it.
 - among rooms equally far, or where a game joins its rooms by doors of its own and the scene has
   no Portal, rooms nearer in space to the start come first;
 - the start scene's rooms come before other scenes' rooms, and files no scene names come last;
-- `data/dir.json` (version 2) lists every room's byte spans: `"rooms": { "<room>": [[pack, offset, length], ...] }`.
+- the directory (`data/dir-<hash>.json`, version 3) lists every room's byte spans: `"rooms": { "<room>": [[pack, offset, length], ...] }`.
 
 **The reads.**
 - When a room becomes wanted, the page asks `BLISS_STATIC_API.prefetch(room, prio)`. That fetches
@@ -279,7 +279,7 @@ The export lays packs out in sections, and a pack never holds two:
 3. **each room:** the files of one room not in the first two, nearest the start first;
 4. **the rest:** what no scene names.
 
-`data/dir.json` says how many packs the first two take (`first_packs`).
+The directory says how many packs the first two take (`first_packs`).
 
 **The list is recorded, never edited.** Export the project, then:
 
@@ -296,6 +296,52 @@ An old list breaks nothing: a file missing from it loads from its room's pack, a
 **Reading-view art is not part of the first load.** The page fetches it one image at a time once both fetch queues
 have been quiet for 2 s. A book opened before that asks for its own art at once. Until it
 comes a plain sheet of paper stands in from the first frame, with the text on it, and the art replaces it.
+
+## A page open across a release (2026-12-15)
+
+A page stays open while its host is given a new release, and it goes on fetching packs as rooms are needed. Packs used
+to be numbered (`data/3.pack`), so an open page could read the new release's bytes at the old offsets.
+
+**Names are content.** A pack's name is a hash of its bytes. The directory lists the packs and their sizes, and is named
+by its own hash; the page names them both. So a name holds these bytes or nothing. A pack that did not change between
+two releases keeps its name, and an old page goes on reading it.
+
+**What the page does** (`shell/static_fetch.js`):
+- every answer is checked against the size the directory gives, which catches a host that answers a missing file with a
+  page of its own;
+- a pack that is missing or the wrong size is asked for again after 0.7 s and 2 s, since a release on its way out can
+  answer either way for a moment;
+- if it is still missing, the page asks for its own directory. Gone too: **the build is gone**, and the window gets one
+  `bliss:build-gone` event. Still there: an ordinary failure, as is any other HTTP error, and the next read asks again.
+
+**What the player sees.** One notice, over everything on the page. The pointer is let go, and the keys stay with the
+notice. Nothing reloads by itself. What is already loaded plays on behind "Keep playing".
+- **Save and reload** sends `PAGE_SAVE_NOW` and waits until what the game wrote is on storage, then reloads. If the write
+  fails, or the game wrote nothing, the notice says so and stays.
+- A game with **no page hook** gets "Reload" in place of it, since nothing would be saved. A hook with nothing worth
+  saving (a title screen) calls `world_page_nothing_to_save()`.
+- The notice is for a mouse, a finger or the keyboard (Tab, Enter). A gamepad cannot press it.
+- The words are the project's: `project.json` `"web": { "build_gone": { ... } }` (`docs/project-json.md`).
+- `world_build_gone()` (`world_api.h`) says the same to the game, for a screen of its own.
+
+**The save is safe from a room that did not load.** A scene's bytes are fetched whole before the world is touched, so a
+failed fetch changes nothing.
+
+**The salt.** Some hosts keep files by their content, and can hold a bad copy of one: that file then answers with an error
+on every deploy, because the same bytes find the same copy. Set `export.pack_salt` to any new text to give every pack
+other bytes (a few after the last member, which no member lists) and another name. Use it for that only: it makes every
+returning player fetch every pack again. Sprites, scripts and pages are not salted.
+
+**The same input gives the same names,** on one machine and toolchain. Between machines it depends on the tools that
+compress: the export gzips with Node's own zlib, and a game's data pack with Python's, which differs between Python
+builds. The packs that hold those files can then differ in name though they unpack to the same data.
+
+**Limits.**
+- A page already open on an export made before this keeps the old loader. At the next release it gets a failed load, not
+  another build's bytes, and no notice.
+- Sprites and scripts keep plain names, so an old page can draw a newer sprite, or miss one.
+
+**Proved:** `tests/e2e_stale_bundle.js` (Edge) exports two releases, swaps them under an open page and checks all of it.
 
 ## Exporting
 
@@ -338,6 +384,7 @@ node bliss/tools/export_static.js --project <name> --engine-dir build/web-ship/b
 | `signal_url` | where drop-in co-op signals (`shell/bliss_net.js`): the URL of a `server/signal_server.py` someone on the players' network runs (co-op is LAN only; docs/signaling.md has the server, room codes and how to run it). A static host has none, so without this, hosting and joining a session do not work from the bundle (`NET_ERR_NO_SERVER`); single-player is unaffected. The export also writes `BLISS_BUILD_ID` (the build's source hash: ▸ The build ID), so only the same source joins |
 | `ice_servers` | STUN/TURN servers for co-op across networks (an array of RTCIceServer objects). None (the default) = players on one LAN |
 | `pack_mb` | the pack size, as `--pack-mb` (which wins over it) |
+| `pack_salt` | any text; empty by default. Changes every pack's name and bytes (▸ A page open across a release) |
 | `first_load` | a project file listing what a first load reads (▸ Packs and the first load) |
 | `cache_mb` | how many MB of fetched room blocks the page keeps (default 96) |
 
@@ -490,7 +537,7 @@ between frames, on this peer only:
 - **`PAGE_VISIBLE`**: the tab is shown again. Let go of the hold the hook took, not one a menu took.
 - **`PAGE_SAVE_NOW`**: the page is about to stop (the device lost, the tab closing). Save now with
   `world_serialize` + `world_file_write` and `world_persist_set`. The shell writes both out right
-  after.
+  after. Also sent by "Save and reload" (▸ A page open across a release).
 
 `world_page_hidden()` reads the current state.
 

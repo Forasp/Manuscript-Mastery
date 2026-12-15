@@ -186,7 +186,7 @@ BLISS_EXPORT void bliss_files_flush_done(int ok, const char* error_name) {
         g_files.swap(keep);
         g_store_status = 0; g_store_error_name[0] = 0;
     } else {
-        g_store_status = -1;
+        g_store_status = -1; g_page_write_failed = true;
         std::snprintf(g_store_error_name, sizeof(g_store_error_name), "%s", error_name && *error_name ? error_name : "UnknownError");
     }
     saves_after_flush(ok != 0);
@@ -238,6 +238,7 @@ BLISS_EXPORT int bliss_save_import_commit(const char* slot, int cancelled) {
 static bool save_write_file(const std::string& slot, const std::vector<u8>& file) {
     using game::file_writes_refused;
     if (file_writes_refused()) return false;
+    ++g_page_writes;
     SaveSlotState& s = *save_state(slot, true);
     s.tmp_gen = save_put(save_path(slot, ".tmp"), file.data(), file.size(), true)->gen;
     s.phase = 1; s.status = 1; s.error.clear(); s.recovered = false;
@@ -279,8 +280,27 @@ BLISS_EXPORT int bliss_save_file_size(const char* slot) {
     return f ? int(f->data.size()) : -1;
 }
 
+static bool save_write_any(const char* slot, const unsigned char* data, int len, const char* label);
+// WHAT CAME OF THE LAST PAGE_SAVE_NOW, for the shell's message: 1 everything written since is on storage, 2 the
+// game said there was nothing to save, 0 still on its way, -1 a write was refused or failed, -2 nothing was written
+BLISS_EXPORT int bliss_page_save_result() {
+    if (g_page_write_refused) return -1;
+    if (g_page_writes == g_page_writes_from) return g_page_save_none ? 2 : -2;
+    bool busy = false;
+    for (auto& f : g_files) busy |= f.dirty || f.inflight;
+    for (auto& s : g_saves) busy |= s.phase != 0;
+    return !busy ? 1 : g_page_write_failed ? -1 : 0;     // (failed since this event: an older failure is being retried)
+}
+
 namespace game {
 bool world_save_write(const char* slot, const unsigned char* data, int len, const char* label) {
+    const bool ok = save_write_any(slot, data, len, label);
+    if (!ok) g_page_write_refused = true;
+    return ok;
+}
+} // namespace game
+static bool save_write_any(const char* slot, const unsigned char* data, int len, const char* label) {
+    using game::file_writes_refused;
     if (!save_slot_ok(slot) || len < 0 || (len > 0 && !data) || u32(len) > SAVE_MAX_RAW || file_writes_refused()) return false;
     std::vector<u8> file = save_file_encode(data, usize(len), g_game_id.c_str(), label ? label : "", save_wall_ms());
     // a save that would not come back is never written: unpack it and compare
@@ -293,10 +313,12 @@ bool world_save_write(const char* slot, const unsigned char* data, int len, cons
     }
     return save_write_file(slot, file);
 }
+namespace game {
 bool world_save_world(const char* slot, const char* label) {
     const int n = serialize_world();
     if (n <= 0) {
         if (save_slot_ok(slot)) { SaveSlotState& s = *save_state(slot, true); s.status = -1; s.error = g_ser_error; }
+        g_page_write_refused = true;
         return false;
     }
     return world_save_write(slot, g_ser.data(), n, label);

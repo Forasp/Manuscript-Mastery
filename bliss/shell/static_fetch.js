@@ -3,7 +3,7 @@
 // A bundle made by tools/export_static.js runs from any static host, or from a zip a host
 // unpacks, with no server API. Static hosts often cap or slow down many files
 // and differ in how they serve compressed ones. So the bundle keeps its many small files in a
-// few PACKS (data/<n>.pack) and lists every member in a directory (data/dir.json):
+// few PACKS (data/<hash>.pack) and lists every member in a directory (data/dir-<hash>.json):
 //   "published/slice.bsb": [pack, offset, length, gzip ? 1 : 0, "content type"]
 // This script, loaded before anything else on the page, answers the page's own fetch() of
 // any listed path from its pack. Everything else goes to the network unchanged.
@@ -15,9 +15,16 @@
 //     10% or more) is decompressed here (DecompressionStream). The page never depends on the
 //     host's Content-Encoding, which differs between hosts and is not documented for all.
 //   * Sprites stay plain files: the shells draw them through <img>, which no fetch() sees.
+//   * A PACK IS NEVER READ AS ANOTHER BUILD'S (2026-12-15; docs/shipping.md ▸ A page open across a
+//     release). A page stays open while its host is given a new release. Packs and the directory are
+//     named by their content, so a name holds these bytes or nothing, and every answer is checked
+//     against the size the directory gives. A pack that is missing or the wrong size is asked for
+//     again a few times; if this page's own directory is not served either, the BUILD IS GONE:
+//     window gets one 'bliss:build-gone' event (and BLISS_STATIC_API.gone), the shell tells the player,
+//     and a pack that is missing fails at once from then on.
 //
-// window.BLISS_STATIC = { dir: 'data/dir.json', packs: ['data/0.pack', ...] }, written into
-// the page's <head> by the export. Without it this script does nothing.
+// window.BLISS_STATIC = { dir: 'data/dir-<hash>.json', packs: ['data/<hash>.pack', ...] }, written
+// into the page's <head> by the export. Without it this script does nothing.
 (function () {
   'use strict';
   const cfg = window.BLISS_STATIC;
@@ -26,11 +33,52 @@
   const root = new URL('.', document.baseURI);       // the bundle is the page's directory
   const at = rel => new URL(rel, root).href;
 
-  let dirP = null;
-  const dir = () => dirP || (dirP = realFetch(at(cfg.dir)).then(r => {
+  // THE BUILD IS GONE: what this page asks for is no longer on its host
+  const GONE = { is: false, why: '' };
+  const missing = new Set();                         // packs found gone, not asked for again
+  const pause = ms => new Promise(r => setTimeout(r, ms));
+  const goneError = what => Object.assign(new Error(what + ': this build is no longer served'), { buildGone: true });
+  const isMissing = st => st === 404 || st === 410;
+  function setGone(why) {
+    if (GONE.is) return;
+    GONE.is = true; GONE.why = why;
+    console.warn('[static] this page\'s build is no longer served (' + why + ')');
+    window.dispatchEvent(new CustomEvent('bliss:build-gone', { detail: { why } }));
+  }
+  // is this page's own directory still served? (its name is this build's alone). A host that cannot be
+  // reached, or answers with a server error, says nothing about the build: still served, as far as is known
+  async function buildServed() {
+    try {
+      const r = await realFetch(at(cfg.dir), { cache: 'no-store' });
+      if (isMissing(r.status)) return false;
+      if (!r.ok) return true;
+      const t = await r.json().catch(() => null);    // a host may answer a missing file with a page of its own
+      return !!(t && t.files);
+    } catch (e) { return true; }
+  }
+  const RETRY_MS = Array.isArray(cfg.retry_ms) ? cfg.retry_ms : [700, 2000];
+  // run ask() until it gives something other than 'bad' (missing, or not the bytes this build has). A
+  // release on its way out can answer either way for a moment, so one refusal decides nothing.
+  async function insist(what, ask) {
+    for (let i = 0; ; i++) {
+      const r = await ask();
+      if (r !== 'bad') return r;
+      const last = i >= RETRY_MS.length;
+      if ((last || GONE.is) && !(await buildServed())) { setGone(what); throw goneError(what); }
+      if (last) throw new Error(what + ': missing from the host, or not the size this build has');
+      await pause(RETRY_MS[i]);
+    }
+  }
+
+  let dirP = null, D = null;
+  const dir = () => dirP || (dirP = insist(cfg.dir, async () => {
+    const r = await realFetch(at(cfg.dir));
+    if (isMissing(r.status)) return 'bad';
     if (!r.ok) throw new Error('bundle directory ' + cfg.dir + ': HTTP ' + r.status);
-    return r.json();
-  }));
+    const t = await r.json().catch(() => null);
+    return t && t.files ? t : 'bad';
+  }).then(d => (D = d), e => { dirP = null; throw e; }));
+  const sizeOf = p => (D && D.sizes && D.sizes[p]) || 0;   // 0: a bundle from before the sizes were listed
 
   // RANGE OR WHOLE. null: not known yet (the first request finds out, alone).
   let range = cfg.range === false ? false : null;
@@ -42,32 +90,48 @@
   stats.reads = [];
   window.BLISS_STATIC_STATS = stats;
 
-  function wholePack(p) {
+  // a whole pack, checked; `r`: an answer already on its way (a host that ignored Range)
+  function wholePack(p, r) {
     if (!whole.has(p)) {
       stats.wholePacks++;
-      whole.set(p, realFetch(at(cfg.packs[p])).then(r => {
-        if (!r.ok) throw new Error(cfg.packs[p] + ': HTTP ' + r.status);
-        return r.arrayBuffer();
-      }));
+      const name = cfg.packs[p];
+      const ask = async () => {
+        if (missing.has(p)) return 'bad';
+        const q = r || await realFetch(at(name));
+        r = null;
+        if (isMissing(q.status)) return 'bad';
+        if (!q.ok) throw new Error(name + ': HTTP ' + q.status);
+        const b = await q.arrayBuffer();
+        return sizeOf(p) && b.byteLength !== sizeOf(p) ? 'bad' : b;
+      };
+      const got = insist(name, ask);
+      whole.set(p, got);
+      // a failure is not kept: the next read asks again (a pack of a build that is gone: not asked for again)
+      got.catch(e => { if (e.buildGone) missing.add(p); if (whole.get(p) === got) whole.delete(p); });
     }
     return whole.get(p);
   }
+  // [off, off + len) of a pack by Range: the bytes, or null when the host does not do ranges as asked (then
+  // the whole pack is on its way)
   async function ranged(p, off, len) {
-    const r = await realFetch(at(cfg.packs[p]), { headers: { Range: 'bytes=' + off + '-' + (off + len - 1) } });
-    if (r.status === 206) {
-      const b = await r.arrayBuffer();
-      if (b.byteLength === len) { range = true; stats.ranged++; return b; }
-      range = false;                                 // a 206 of another length: trust nothing partial
+    const name = cfg.packs[p];
+    return insist(name, async () => {
+      if (missing.has(p)) return 'bad';
+      const r = await realFetch(at(name), { headers: { Range: 'bytes=' + off + '-' + (off + len - 1) } });
+      if (r.status === 206) {
+        const total = /\/(\d+)\s*$/.exec(r.headers.get('Content-Range') || '');
+        if (total && sizeOf(p) && +total[1] !== sizeOf(p)) return 'bad';
+        const b = await r.arrayBuffer();
+        if (b.byteLength === len) { range = true; return b; }
+        range = false;                               // a 206 of another length: trust nothing partial
+        return null;
+      }
+      if (isMissing(r.status) || r.status === 416) return 'bad';
+      if (!r.ok) throw new Error(name + ': HTTP ' + r.status);
+      range = false;                                 // 200: the host sent the whole pack: kept, checked
+      wholePack(p, r);
       return null;
-    }
-    if (r.ok) {                                      // 200: the host sent the whole pack
-      range = false;
-      stats.wholePacks++;
-      const all = r.arrayBuffer();
-      whole.set(p, all);
-      return (await all).slice(off, off + len);
-    }
-    throw new Error(cfg.packs[p] + ': HTTP ' + r.status);
+    }).catch(e => { if (e.buildGone) missing.add(p); throw e; });
   }
   // ROOM BLOCKS (2026-11-28). The export lays each room's files out together, nearest the start
   // first, and lists every room's byte spans (dir.rooms: name -> [[pack, offset, length], ...]).
@@ -94,20 +158,8 @@
     if (spanOf(p, off, len)) return;
     const s = { p, off, len, size: 0, used: performance.now() };
     inflight++;
-    s.data = realFetch(at(cfg.packs[p]), { headers: { Range: 'bytes=' + off + '-' + (off + len - 1) } }).then(async r => {
-      if (r.status === 206) {
-        const b = await r.arrayBuffer();
-        if (b.byteLength !== len) throw new Error('short span');
-        range = true;
-        return b;
-      }
-      if (r.ok) {                                    // the host sent the whole pack: keep it whole
-        range = false; stats.wholePacks++;
-        const all = r.arrayBuffer(); whole.set(p, all);
-        return (await all).slice(off, off + len);
-      }
-      throw new Error(cfg.packs[p] + ': HTTP ' + r.status);
-    }).then(b => { s.size = b.byteLength; spanBytes += s.size; stats.spanBytes += s.size; evict(); return b; },
+    s.data = ranged(p, off, len).then(async b => b || (await wholePack(p)).slice(off, off + len))
+      .then(b => { s.size = b.byteLength; spanBytes += s.size; stats.spanBytes += s.size; evict(); return b; },
             e => { const i = spans.indexOf(s); if (i >= 0) spans.splice(i, 1); throw e; })
       .finally(() => { inflight--; if (s.queued) pinflight--; pump(); });
     s.data.catch(() => null);
@@ -171,7 +223,7 @@
     stats.roomPrefetches++;
     for (const [p, off, len] of list) {
       if (whole.has(p) || spanOf(p, off, len)) continue;
-      if (range === false) { wholePack(p); continue; }
+      if (range === false) { wholePack(p).catch(() => null); continue; }
       for (const [q, o, l] of pieces(d, p, off, len)) {
         if (spanOf(q, o, l)) continue;
         (prio > 0 ? later : now).push([q, o, l]);
@@ -180,7 +232,7 @@
     pump();
     return true;
   }
-  window.BLISS_STATIC_API = { prefetch, stats };
+  window.BLISS_STATIC_API = { prefetch, stats, get gone() { return GONE.is; } };
   // THE START ROOMS AT ONCE (2026-11-28; docs/shipping.md ▸ Boot): the export names them, so their
   // blocks are read now, while the wasm compiles and the engine starts, instead of once the start
   // scene is built and asks (game.html ▸ streamPrefetchRooms then finds them here)
@@ -207,11 +259,11 @@
       // the first request finds out alone; if it fails outright the next caller probes again
       probe = ranged(p, off, len);
       const b = await probe.finally(() => { if (range === null) probe = null; });
-      if (b) return b;
+      if (b) { stats.ranged++; return b; }
     }
     if (range) {
       const b = await ranged(p, off, len);
-      if (b) return b;
+      if (b) { stats.ranged++; return b; }
     }
     return (await wholePack(p)).slice(off, off + len);
   }

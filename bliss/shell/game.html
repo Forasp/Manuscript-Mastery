@@ -1526,6 +1526,7 @@ const PERSIST_PREFIX = 'bliss:persist:';
 const PERSIST_MEM = new Map();
 let persistRev = -1;
 let persistWarned = false;
+let persistBad = false;        // the last write of the list left something unwritten
 
 function persistStore() {
   try { return window.localStorage; } catch (e) { return null; }
@@ -1545,9 +1546,10 @@ function persistReadAll() {
 function persistWrite(slot, text) {
   PERSIST_MEM.set(slot, text);
   const ls = persistStore();
-  if (!ls) return;
+  if (!ls) { persistBad = true; return; }
   try { ls.setItem(PERSIST_PREFIX + slot, text); }
   catch (e) {
+    persistBad = true;
     // QuotaExceeded is the realistic one. Said once, then never again: a save
     // that cannot be written every half second must not fill the console.
     if (!persistWarned) { persistWarned = true; console.warn('persist: storage refused the write', e); }
@@ -1572,6 +1574,7 @@ function persistFlush() {
   const v = Module._bliss_persist_rev();
   if (v === persistRev) return;
   persistRev = v;
+  persistBad = false;
   const n = Module._bliss_persist_count();
   for (let i = 0; i < n; i++)
     persistWrite(UTF8ToString(Module._bliss_persist_key(i)),
@@ -2500,6 +2503,71 @@ addEventListener('keyup', e => {
 });
 addEventListener('blur', () => engineReady && Module._bliss_input_release_all());
 
+// ============================ THE BUILD IS GONE ============================
+// A release replaced this page's build on its host (shell/static_fetch.js ▸ 'bliss:build-gone'; docs/shipping.md ▸
+// A page open across a release): what is loaded plays on, what is not will not load. The player is told once, over
+// anything on the page, with the pointer let go and the keys kept from the game. NOTHING HERE RELOADS BY ITSELF: the
+// player presses the button, the game saves (PAGE_SAVE_NOW), and the page reloads only once the write is on storage.
+// If it cannot be, the notice says so and stays. The words are the project's: project.json "web": { "build_gone": {...} }.
+const BUILD_GONE = { up: false, told: false, at: 0, saving: 0 };
+const BUILD_GONE_TEXT = {
+  title: 'A new version is out',
+  message: 'This page is running an older version, and the rest of it can no longer be loaded. Reload to get the new one.',
+  message_save: 'This page is running an older version, and the rest of it can no longer be loaded. Save and reload to carry on in the new one.',
+  save: 'Save and reload', reload: 'Reload', keep: 'Keep playing', saving: 'Saving…',
+  failed: 'Your game could not be saved, so the page has not been reloaded.',
+  not_saved: 'The game did not save just now, so the page has not been reloaded.',
+  retry: 'Try again', reload_anyway: 'Reload without saving',
+};
+function buildGoneText(k) {
+  const t = (projectCfg('web') || window.BLISS_WEB || {}).build_gone;
+  return t && typeof t[k] === 'string' && t[k] ? t[k] : BUILD_GONE_TEXT[k];
+}
+function buildGoneShow(message, actions) {
+  BUILD_GONE.up = true; BUILD_GONE.at = performance.now();
+  if (engineReady) Module._bliss_input_release_all();
+  if (plockHeld()) plockExit(false);
+  // (a click meant for the game, in the moment the notice comes up, presses nothing)
+  const run = f => () => { if (performance.now() - BUILD_GONE.at > 500) f(); };
+  BlissDiag.show('build-gone', { title: buildGoneText('title'), message, actions: actions.map(a => Object.assign({}, a, { run: run(a.run) })) });
+}
+function buildGoneHide() { BUILD_GONE.up = false; BlissDiag.hide(); }
+function buildGone() {
+  if (engineReady && Module._bliss_build_gone_feed) Module._bliss_build_gone_feed();
+  if (BUILD_GONE.told || typeof BlissDiag === 'undefined') return;
+  if (BlissDiag.shown === 'device-lost' || BlissDiag.shown === 'engine-abort') return;       // the page is already over
+  BUILD_GONE.told = true;
+  const reload = { id: 'reload', label: buildGoneText('reload'), primary: true, run: () => location.reload() };
+  const keep = { id: 'continue', label: buildGoneText('keep'), run: buildGoneHide };
+  if (!inGame) buildGoneShow(buildGoneText('message'), [reload]);                             // nothing to save or keep yet
+  else if (Module._bliss_page_save_hooked && Module._bliss_page_save_hooked())
+    buildGoneShow(buildGoneText('message_save'), [{ id: 'save', label: buildGoneText('save'), primary: true, run: buildGoneSave }, keep]);
+  else buildGoneShow(buildGoneText('message'), [reload, keep]);
+}
+function buildGoneSave() {
+  const turn = ++BUILD_GONE.saving, from = performance.now();
+  filesRetryAt = 0; persistRev = -1;                  // a write that was backing off, or failed, goes now
+  buildGoneShow(buildGoneText('saving'), []);
+  pageSaveNow();
+  const look = () => {
+    if (turn !== BUILD_GONE.saving) return;
+    filesFlush();
+    let r = Module._bliss_page_save_result();
+    if (r === 0 && performance.now() - from < 20000) return void setTimeout(look, 100);
+    if (r > 0 && persistBad) r = -1;
+    if (r > 0) return location.reload();
+    buildGoneShow([buildGoneText(r === -2 ? 'not_saved' : 'failed')],
+      [{ id: 'save', label: buildGoneText('retry'), primary: true, run: buildGoneSave },
+       { id: 'continue', label: buildGoneText('keep'), run: buildGoneHide },
+       { id: 'reload', label: buildGoneText('reload_anyway'), run: () => location.reload() }]);
+  };
+  setTimeout(look, 0);
+}
+// the notice's keys are the notice's (Tab, Enter and Space on its buttons still work: only the game does not hear them)
+for (const ev of ['keydown', 'keyup'])
+  addEventListener(ev, e => { if (BUILD_GONE.up) e.stopImmediatePropagation(); }, { capture: true });
+addEventListener('bliss:build-gone', buildGone);
+
 // ============================== POINTER LOCK ===============================
 // The game ASKS (world_pointer_lock); this page performs it, because only a browser can, and a
 // browser grants a lock only to a page the player has just pressed something on. Once a frame,
@@ -2510,6 +2578,7 @@ addEventListener('blur', () => engineReady && Module._bliss_input_release_all())
 // (a browser refuses it otherwise, and a game that keeps asking would spin on the refusals).
 // Raw input first (unadjustedMovement: no OS mouse acceleration), plain where unsupported.
 // shell/editor.html carries the same block for Play mode and built games.
+// (the notice itself: ▸ THE BUILD IS GONE, above the pointer lock so that its key guard is heard first)
 const PLOCK = { pending: false, exiting: false, raw: true, gesture: 0, userEnd: 0, requests: 0,
                 // AUTOMATION NEVER TAKES THE REAL POINTER (design ruling, 2026-11-28): a page driven by a test
                 // or an agent (navigator.webdriver), or opened with ?nolock=1, never asks for a lock.
@@ -2538,7 +2607,8 @@ function plockRequest() {
 }
 function plockSync() {
   if (!engineReady || !Module._bliss_pointer_lock_wanted) return;
-  const want = Module._bliss_pointer_lock_wanted() === 1, held = plockHeld();
+  // never while the build-gone notice is up: its buttons need the pointer
+  const want = Module._bliss_pointer_lock_wanted() === 1 && !BUILD_GONE.up, held = plockHeld();
   // never while an exit is in flight: the element is still held until the change event says not
   if (want && !held && !PLOCK.pending && !PLOCK.exiting && PLOCK.gesture > PLOCK.userEnd) plockRequest();
   else if (!want && held && !PLOCK.exiting) plockExit(false);
@@ -2705,7 +2775,7 @@ async function sceneRequestApply(reqs) {
       }
     } catch (e) {
       console.warn('scene "' + r.name + '" failed', e);
-      toast('scene "' + r.name + '" failed: ' + e.message);
+      if (!(e && e.buildGone)) toast('scene "' + r.name + '" failed: ' + e.message);     // (the notice says it: buildGone)
     }
   }
 }
@@ -2850,6 +2920,7 @@ async function loadStartScene() {
 // Retry and the details, instead of an empty world behind a loading screen.
 function loadFailed(e) {
   if (typeof BlissDiag === 'undefined') return;
+  if (window.BLISS_STATIC_API && BLISS_STATIC_API.gone) return buildGone();     // a reload gets the new build
   BlissDiag.fatal('load-failed', { title: 'The game could not load',
     message: ['Part of the game did not download: ' + (e && e.message || e) + '.',
               'Check the connection and try again.'],

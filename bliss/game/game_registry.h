@@ -64,11 +64,14 @@ void game_peer_event(int slot, bool joined, unsigned long long tick);   // the s
 //                  closing. Save NOW (world_serialize + world_file_write, world_persist_set): the
 //                  shell writes the file store and the persisted slots out right after the hook
 //                  returns, then shows its message. Keep it short and never wait on anything.
+//                  The shell says "saved" only when a write it made then reached storage; with
+//                  nothing to save (a title screen) call world_page_nothing_to_save() (world_api.h).
 // Up to 8 hooks, called in registration order. world_page_hidden() says the current state.
 enum GamePageEvent : int { PAGE_HIDDEN = 1, PAGE_VISIBLE = 2, PAGE_SAVE_NOW = 3 };
 using GamePageHook = void (*)(int event);
 void game_register_page_hook(GamePageHook fn);
 void game_page_event(int event);   // the shim
+int  game_page_hook_count();        // how many games registered one (0: nobody saves on PAGE_SAVE_NOW)
 
 // ---- presentation types the engine's renderers read (game_env.cpp) ------------
 struct EnvironmentState {               // one per scene: the sky

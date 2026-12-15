@@ -7499,10 +7499,16 @@ BLISS_EXPORT int bliss_net_leave_reason(int slot) { return game::world_net_leave
 // THE PAGE (2026-11-28): the player shell says when the tab is hidden or shown, and when the page
 // is about to stop (game_registry.h ▸ the page). Between frames only; this peer only.
 static bool g_page_hidden = false;
+// what came of the last PAGE_SAVE_NOW (bliss_page_save_result): writes asked of the stores, counted since it
+static u32 g_page_writes = 0, g_page_writes_from = 0;
+static bool g_page_write_refused = false, g_page_write_failed = false, g_page_save_none = false, g_build_gone = false;
+BLISS_EXPORT void bliss_build_gone_feed() { g_build_gone = true; }
+BLISS_EXPORT int bliss_page_save_hooked() { return game::game_page_hook_count() > 0 ? 1 : 0; }
 // the shell's page events: 1 hidden, 2 visible, 3 save now (game::GamePageEvent)
 BLISS_EXPORT void bliss_page_event(int ev) {
     if (ev == game::PAGE_HIDDEN) g_page_hidden = true;
     else if (ev == game::PAGE_VISIBLE) g_page_hidden = false;
+    else if (ev == game::PAGE_SAVE_NOW) { g_page_writes_from = g_page_writes; g_page_write_refused = g_page_write_failed = g_page_save_none = false; }
     game::game_page_event(ev);
 }
 BLISS_EXPORT int bliss_shell_req_count() { return g_req_count; }
@@ -8418,6 +8424,7 @@ int world_persist_get(const char* slot, char* out, int cap) {
 }
 
 void world_persist_set(const char* slot, const char* text) {
+    ++g_page_writes;
     const int i = persist_find(slot, true);
     if (i < 0) return;
     const char* src = text ? text : "";
@@ -8462,6 +8469,8 @@ void world_set_sim_paused(bool on) {
 bool world_sim_hold_allowed() { return !net_others_present(); }
 bool world_sim_paused() { return g_sim_held; }
 bool world_page_hidden() { return g_page_hidden; }
+void world_page_nothing_to_save() { g_page_save_none = true; }
+bool world_build_gone() { return g_build_gone; }
 int world_snapshot_take() { const int n = bliss_snapshot_write(); return n > 0 ? n : 0; }
 const unsigned char* world_snapshot_buffer() { return reinterpret_cast<const unsigned char*>(bliss_snapshot_buffer()); }
 void world_snapshot_restore(const unsigned char* bytes, int len) {
@@ -8503,7 +8512,8 @@ const char* world_serial_scene(const unsigned char* bytes, int len, int i) {
 // per-player profile, say — opts in with world_net_allow_joiner_files(true).
 static bool file_writes_refused() { return g_world_foreign && !g_joiner_files_allowed; }
 bool world_file_write(const char* name, const unsigned char* data, int len) {
-    if (file_writes_refused()) return false;
+    if (file_writes_refused()) { g_page_write_refused = true; return false; }
+    ++g_page_writes;
     if (!name || !name[0] || len < 0 || (len > 0 && !data)) return false;
     FileRec* f = file_find(name);
     if (!f) { g_files.push_back(FileRec{}); f = &g_files.back(); f->name = name; }
