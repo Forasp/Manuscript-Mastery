@@ -757,7 +757,7 @@ from `project.json` into the page.
 
 GPU pass names in the Performance capture: `gpu.shadow_sun`, `gpu.shadow_cube`,
 `gpu.cluster`, `gpu.ao` (the depth prepass, AO pass and blur, when `ssao` is on), `gpu.scene`, `gpu.shafts`,
-`gpu.bright`, `gpu.blur_h`, `gpu.blur_v`, `gpu.composite`.
+`gpu.bright`, `gpu.blur_h`, `gpu.blur_v`, `gpu.composite`, `gpu.outline` (when something is outlined).
 
 ### Ambient occlusion
 A room's ambient and bounce fill used to reach every surface alike, so a book's foot sat on the
@@ -1475,6 +1475,53 @@ Verified by:
 - `tests/e2e_moments.js` (Edge): saturation 0.35 leaves 32 % of the colour; exposure 2 and 0;
   the edges; the ghost; particles frozen and moving again; the wave far to near, then out, then back;
   the simple model taking the grade.
+
+## Outlines
+
+A bright line of constant width round an object's silhouette: what a player has marked, can use or has
+to find. It is not a tint: the surface keeps its look, and the line is drawn over the finished picture
+(after the tone curve and the grade), so its colour on screen is exactly the one asked for.
+
+```cpp
+world_outline_set(entity, 1.0f, 0.8f, 0.2f, 1.0f, /*width_px*/ 3.0f, OUTLINE_PULSE);
+world_outline_clear(entity);          // or world_outline_clear_all()
+```
+
+- **One silhouette per object.** Its mesh and those of everything under it count as one shape. An
+  outlined child of an outlined object keeps its own line. Two outlined objects that touch have one line
+  between them.
+- **Width** is in CSS pixels, up to 8, whatever the distance and the render scale (never under one pixel
+  of the canvas).
+- **What stands in front hides it.** Only the part in view is outlined, along the edge of whatever hides
+  the rest. `OUTLINE_THROUGH` outlines the whole shape through anything.
+- **`OUTLINE_PULSE`** breathes between 45 % and full over 1.6 s. Reduced motion holds it at full.
+- **Limits:** 1,024 objects. WebGPU only, under both lighting models; WebGL2 draws none. Under the simple
+  model a skinned mesh is outlined in its bind pose, as it is drawn.
+- Presentation only: not sim state, not hashed, not saved. It goes with its object, and a new world
+  starts with none.
+
+**How it is drawn** (`shell/render_outline.inc`, `shell/rhi_webgpu.js`). The outlined instances are drawn
+once more, at the level of detail the view used, into a mask that holds each object's number; a pixel
+behind the scene's depth is left out. A second pass looks round each pixel for another object's number
+within that object's width. Both passes are cut to the outlined objects' box on the screen.
+
+**Cost.** With nothing outlined: one check a frame, no pass, no memory (the mask, 2 bytes a pixel, is made
+on first use and let go after 240 frames without an outline). Measured by `tests/outline_page.js` at
+1920 x 1080 on a mid-to-high-end laptop GPU, 50 objects over 56 % of the screen:
+
+| width | `gpu.outline` |
+|---|---|
+| 2 px | 0.09 ms |
+| 3 px | 0.15 ms |
+| 4 px | 0.23 ms |
+| 8 px | 0.75 ms |
+
+One object on 4 % of the screen, 3 px: 0.02 ms. The cost follows the area and the square of the width, not
+the number of objects.
+
+Verified by `bliss_smoke --outline` (the list, the limits, the pulse, the tick hash unchanged) and
+`tests/outline_page.js` (both models, pixels read back: the same width near and far, the exact colour,
+hiding, showing through, touching objects, nothing left behind).
 
 ## Auto-exposure: the eye adapting
 A house lit for mood is dark at dawn and in its stacks. Exposure was a fixed number (the day's

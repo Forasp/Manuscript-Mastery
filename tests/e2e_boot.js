@@ -44,6 +44,49 @@ const MIN_HUD = +L.arg('min-hud', 150);             // the ledger line's yellow 
 const EDGE = L.edge();
 const r = L.reporter();
 
+// SILHOUETTE OUTLINES (world_outline_set, bliss/docs/lighting.md > Outlines) on the real room: the books in view, or
+// whatever is drawn there if none is, get a bright line; its exact colour is on the screen, and gone when cleared
+async function outlineShot(page) {
+  const GOLD = [255, 204, 51];
+  const gold = async file => {
+    const png = await page.screenshot(file && SHOTS ? { path: path.join(SHOTS, file) } : {});
+    return page.evaluate(async ([b64, c]) => {
+      const img = await createImageBitmap(await (await fetch('data:image/png;base64,' + b64)).blob());
+      const g = new OffscreenCanvas(img.width, img.height).getContext('2d'); g.drawImage(img, 0, 0);
+      const d = g.getImageData(0, 0, img.width, img.height).data; let n = 0;
+      for (let i = 0; i < d.length; i += 4) if (Math.abs(d[i] - c[0]) < 10 && Math.abs(d[i + 1] - c[1]) < 10 && Math.abs(d[i + 2] - c[2]) < 10) n++;
+      return n;
+    }, [png.toString('base64'), GOLD]);
+  };
+  const backend = await page.evaluate(() => (typeof GL !== 'undefined' && GL.backend) || 'none');
+  if (backend !== 'webgpu') { r.ok(`outlines: not on ${backend} (WebGPU only)`); return; }
+  const before = await gold();
+  const set = await page.evaluate(() => {
+    const F = Module.HEAPF32, ep = Module._bliss_camera_eye() >> 2, eye = [F[ep], F[ep + 1], F[ep + 2]];
+    const bp = Module._bliss_camera_basis() >> 2, fwd = [F[bp + 6], F[bp + 7], F[bp + 8]];
+    const near = [];
+    for (let e = 1, hi = Module._bliss_high_index(); e < hi; e++) {
+      const p = Module._bliss_render_drawn_pose(e) >> 2, H = Module.HEAPF32;
+      if (Number.isNaN(H[p])) continue;
+      const d = [H[p] - eye[0], H[p + 1] - eye[1], H[p + 2] - eye[2]], len = Math.hypot(...d);
+      if (len < 0.8 || len > 14 || (d[0] * fwd[0] + d[1] * fwd[1] + d[2] * fwd[2]) / len < 0.8) continue;
+      near.push({ e, len, book: /book|volume|codex/i.test(UTF8ToString(Module._bliss_object_name(e))) });
+    }
+    const books = near.filter(o => o.book), use = (books.length ? books : near).sort((a, b) => a.len - b.len).slice(0, 40);
+    for (const o of use) Module._bliss_outline_set(o.e, 1, 0.8, 0.2, 1, 3, 0);
+    return { n: use.length, books: books.length };
+  });
+  await game.frames(page, 30);
+  const during = await gold('outline_books.png');
+  const st = await page.evaluate(() => BlissWebGPU.outlineStats);
+  if (set.n && st.drawn && during > before + 100) r.ok(`outlines: ${st.drawn} drawn of ${set.n} (${set.books} books in view), ${during - before} px of the line's own colour`);
+  else r.fail(`outlines: set on ${set.n} (${set.books} books in view), ${st.drawn} drawn, ${during - before} px of the colour`);
+  await page.evaluate(() => Module._bliss_outline_clear_all());
+  await game.frames(page, 10);
+  const after = await gold();
+  if (after <= before + 50) r.ok('outlines: cleared, the line is gone'); else r.fail(`outlines: cleared, ${after - before} px left`);
+}
+
 // THE BROWSER GATE (shell/gate.html; a shipped game's front door, the export's index.html): checked in this
 // Edge, which passes, and in pages where WebGPU is taken away, which must show the supported-browsers splash
 // and fetch nothing heavy (no engine, no wasm, no data pack, no pack, no game page).
@@ -207,6 +250,7 @@ async function gateChecks(browser, base) {
       await page.quiet(3000);
       await seen('the Reading Room after the portal');          // the portal's fade (0.45 s) long gone
       if (SHOTS) await page.screenshot({ path: path.join(SHOTS, 'boot_reading_room.png') });
+      await outlineShot(page);
     }
     await gateChecks(browser, srv.base);
     // THE CAUSE, checked every run: the browser refuses requests only some of the time, but a shell
