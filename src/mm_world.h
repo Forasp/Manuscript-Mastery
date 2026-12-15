@@ -237,6 +237,7 @@ int library_pct_now();                     // the house so far: every room's pla
 bool upgrade_panel_open();                 // the upgrade panel (U) is open on this screen (presentation)
 bool pause_card_open();                    // the pause card (Esc): presentation
 bool menu_holds_screen();                  // a menu or a panel holds the screen (not a page, the journal or a prompt)
+void held_size(int item, float* thick_m, float* tall_m);   // the size a book is drawn at in the hands (tests)
 bool title_open();                         // the title and main menu is up (presentation; once a page load)
 // WHICH HUD THIS IS: changes when a scene is loaded (a save, a new run), whose HUD is the authored one again: what was set
 // on its nodes as the game ran (which take the mouse, the rows and buttons made) is to be done again. The number of HUDs
@@ -317,6 +318,7 @@ bool hands_shelve(int pe, int item, int slot);       // into a slot from anywher
 // fit the slot's clear space -- its height, width and depth? A slot without authored sizes (0) takes anything. The aim,
 // the home marker, the row glow and the shelving all ask it: a book that does not fit is never offered, never placed
 bool slot_fits(int slot, int item);
+bool book_fit_size(int item, i32* h, i32* d, i32* w);   // a book's height, depth and thickness, mm, by its mesh (the shelves' table); false: not one
 bool book_fit_size(int item, i32* h, i32* d, i32* w);   // its height, depth and thickness, mm (false: not measured)
 // the holder lets go (keeps the item where it is); into_bag: into the holder's bag, which counts as held (design ruling,
 // 2026-11-27): its curses go on working on that body
