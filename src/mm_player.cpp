@@ -1743,9 +1743,9 @@ static void pred_frame(int pe, PlayerState* p, int now_packed, u32 now_yaw, floa
     for (int k = 0; k < MM_STACK_CAP; ++k) if (p->stack_items[k] >= 0) game::world_render_nudge(p->stack_items[k], nd[0], nd[1], nd[2]);
 }
 
-// the loose thing in the Book Drop's hopper nearest the line of sight, -1 none; holding, a book to stack on a book
-static int hopper_item(const float* eye, const float* fwd, int held) {
-    const int hopper = drop_hopper();
+// the loose thing in an open container (open_container: the hopper, the Glass Case) nearest the line of sight, -1 none;
+// holding, a book to stack on a book
+static int container_item(int hopper, const float* eye, const float* fwd, int held) {
     auto& comps = game::W_comps();
     const ItemState* hi = state_of<ItemState>(T.item, held);
     if (hopper < 0 || T.item < 0 || (held >= 0 && !(hi && hi->cat >= 0 && (catalog().items[hi->cat].is_book || catalog().items[hi->cat].text >= 0)))) return -1;
@@ -1756,7 +1756,7 @@ static int hopper_item(const float* eye, const float* fwd, int held) {
         const int e = comps.instance_entity(u32(T.item), i);
         const auto* it = static_cast<const ItemState*>(comps.instance_state(u32(T.item), i));
         if (e == held || it->mode != IM_LOOSE || !in_world(e) || (held >= 0 && !(it->cat >= 0 && catalog().items[it->cat].is_book))) continue;
-        const Vec3fp l = bliss::q_rotate(bliss::q_conjugate(w.rot), world_pos(e) - w.pos);          // (0.75 by 0.55 and 0.85 deep)
+        const Vec3fp l = bliss::q_rotate(bliss::q_conjugate(w.rot), world_pos(e) - w.pos);          // (the hopper 0.75 by 0.55 and 0.85 deep, the case no larger)
         if (bliss::fp_abs(l.x) > milli_fp(UM(375)) || bliss::fp_abs(l.z) > milli_fp(UM(275)) || l.y < fp::from_int(0) || l.y > milli_fp(UM(1000))) continue;
         const float* o = game::world_render_pos(e);
         const float dx = o[0] - eye[0], dy = o[1] - eye[1], dz = o[2] - eye[2], t = dx * fwd[0] + dy * fwd[1] + dz * fwd[2];
@@ -2158,10 +2158,10 @@ bool mm_frame(double now_ms, float dt) {
     // THE BOOK DROP'S LID, shut: the hopper or the lid under the crosshair is to be opened, by full hands too (before the
     // forgiving pick: the diary lying on the lid is taken by looking at it)
     if (any_hit && hit.what == Q_STATIC && drop_lid_shut(hit.entity)) { v.target = drop_hopper(); v.what = Q_USE; }
-    // ...and OPEN, what lies in it is taken by pointing at the hopper: it is deep, and a book on its floor shows only to a
+    // ...and OPEN, what lies in it is taken by pointing at the hopper (and what lies in the Glass Case, once that is open): it is deep, and a book on its floor shows only to a
     // keeper leaning right over it. The thing in it nearest the line of sight
-    else if (any_hit && hit.what == Q_STATIC && v.what != Q_ITEMS && drop_hopper_part(hit.entity)) {
-        const int in_it = hopper_item(eye, fwd, p->held);
+    else if (const int box = any_hit && hit.what == Q_STATIC && v.what != Q_ITEMS ? open_container(hit.entity) : -1; box >= 0) {
+        const int in_it = container_item(box, eye, fwd, p->held);
         if (in_it >= 0) { v.target = in_it; v.what = Q_ITEMS; }
     }
     if (!holding && v.what != Q_ITEMS && v.what != Q_LAMPS && v.what != Q_USE &&
