@@ -7,20 +7,25 @@
 # long suites run on the engine's WebGL2 renderer (?gpu=webgl2, ~20x faster): they check behaviour. GPU memory and
 # peaks, frame timing and a full look at WebGPU stay on a machine with a real GPU.
 #
-#   lfs    — pulls only the runtime LFS files (project/**, not the source models: about 1.05 GB), into a
+#   gate   — a nightly run stops here when main is still at a commit a full run already passed on.
+#   lfs    — pulls only the runtime LFS files (project/**, not the source models: about 1.1 GB), into a
 #            cache keyed on `git lfs ls-files`. A cached run pulls nothing; a pull over the ceiling stops.
-#            The nightly run on main keeps that cache warm, and a run by hand on any branch reads it.
+#            deploy-web.yml computes the same key, so a release reads the cache this keeps on main. One
+#            copy is kept there: GitHub's caches hold 10 GB in all.
 #   web    — the Emscripten build (Release, the game compiled in), handed to the suites as an artifact.
 #   suite  — one job per suite (parallel), the static export booted from a plain host (with Range and
 #            without) among them. Screenshots are uploaded per suite. A failed suite is run once more; a
 #            pass then is FLAKY.
+#   report — the run's summary: each job's result, and what a green run does NOT prove.
 #
 # No secrets. Runs every night on main, and by hand on any branch: Actions > E2E > Run workflow, or
 #   gh workflow run e2e.yml --ref <branch>
-# Not on every pull request, and not a required check.
+# Not on every pull request, and not a required check. One run at a time, in the whole repository: a newer one
+# cancels the older.
 name: E2E
 
 on:
+  pull_request:
   workflow_dispatch:
   schedule:
     - cron: '41 5 * * *'
@@ -29,7 +34,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: e2e-${{ github.ref }}
+  group: e2e
   cancel-in-progress: true
 
 env:
@@ -39,9 +44,37 @@ env:
   LFS_PULL_CEILING_MB: '3072'
 
 jobs:
+  gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      actions: read
+    outputs:
+      run: ${{ steps.gate.outputs.run }}
+    steps:
+      - name: Has a full run already passed on this commit? (nightly runs only)
+        id: gate
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          run=true
+          if [ "$GITHUB_EVENT_NAME" = schedule ]; then
+            # a skipped night is green too, but it only ever follows a full green run on the same commit
+            green=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/e2e.yml/runs?head_sha=$GITHUB_SHA&status=success&per_page=1" --jq .total_count) || green=0
+            if [ "${green:-0}" -gt 0 ]; then
+              run=false
+              echo "Skipped: main has not changed since a green run (${GITHUB_SHA::8})." | tee -a "$GITHUB_STEP_SUMMARY"
+            fi
+          fi
+          echo "run=$run" >> "$GITHUB_OUTPUT"
+
   lfs:
+    needs: gate
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    permissions:
+      contents: read
+      actions: write          # only to delete the cache copies this job replaces on main
     outputs:
       key: ${{ steps.key.outputs.key }}
     steps:
@@ -50,16 +83,18 @@ jobs:
           lfs: false
       - name: LFS cache key (the runtime files' pointers)
         id: key
-        run: echo "key=lfs-e2e-$(git lfs ls-files -l -I "$LFS_INCLUDE" -X "$LFS_EXCLUDE" | sha256sum | cut -c1-16)" >> "$GITHUB_OUTPUT"
-      - name: Restore the LFS cache
+        run: echo "key=lfs-web-$(git lfs ls-files -l -I "$LFS_INCLUDE" -X "$LFS_EXCLUDE" | sha256sum | cut -c1-16)" >> "$GITHUB_OUTPUT"
+      - name: Restore the LFS cache (on a skipped night too: GitHub drops a cache nobody reads for 7 days)
         id: cache
         uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: .git/lfs/objects
           key: ${{ steps.key.outputs.key }}
-          restore-keys: lfs-e2e-
+          restore-keys: |
+            lfs-web-
+            lfs-e2e-
       - name: Pull only the runtime LFS files the cache lacks
-        if: steps.cache.outputs.cache-hit != 'true'
+        if: needs.gate.outputs.run == 'true' && steps.cache.outputs.cache-hit != 'true'
         run: |
           before=$(du -sm .git/lfs/objects 2>/dev/null | cut -f1 || echo 0)
           git lfs pull -I "$LFS_INCLUDE" -X "$LFS_EXCLUDE"
@@ -72,14 +107,35 @@ jobs:
       - name: Cache hit (nothing pulled)
         if: steps.cache.outputs.cache-hit == 'true'
         run: echo "LFS pulled 0 MB (exact cache hit, $(du -sm .git/lfs/objects | cut -f1) MB restored)" | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Drop the objects this commit no longer names (else every changed scene stays in the cache)
+        if: needs.gate.outputs.run == 'true' && steps.cache.outputs.cache-hit != 'true'
+        run: |
+          git lfs ls-files -l -I "$LFS_INCLUDE" -X "$LFS_EXCLUDE" | cut -d' ' -f1 | sort -u > "$RUNNER_TEMP/named"
+          test -s "$RUNNER_TEMP/named"
+          find .git/lfs/objects -type f | awk -F/ 'NR==FNR { keep[$1]; next } !($NF in keep)' "$RUNNER_TEMP/named" - > "$RUNNER_TEMP/stale"
+          echo "$(wc -l < "$RUNNER_TEMP/stale") stale object(s) dropped"
+          xargs -r -d '\n' rm -f -- < "$RUNNER_TEMP/stale"
       - name: Save the LFS cache
-        if: steps.cache.outputs.cache-hit != 'true'
+        id: save
+        if: needs.gate.outputs.run == 'true' && steps.cache.outputs.cache-hit != 'true'
         uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: .git/lfs/objects
           key: ${{ steps.key.outputs.key }}
+      - name: Keep one copy on main (the older ones are superseded)
+        if: steps.save.outcome == 'success' && github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          KEY: ${{ steps.key.outputs.key }}
+        run: |
+          list() { gh api "repos/$GITHUB_REPOSITORY/actions/caches?ref=refs/heads/main&key=lfs-web-&per_page=100" --jq '.actions_caches[] | "\(.id) \(.key)"'; }
+          # nothing is deleted unless the new copy is there
+          list | grep -q " $KEY$" || { echo "the new copy is not listed yet: the older ones stay"; exit 0; }
+          list | grep -v " $KEY$" | while read -r id key; do gh api -X DELETE "repos/$GITHUB_REPOSITORY/actions/caches/$id" && echo "deleted $key"; done || true
 
   web:
+    needs: gate
+    if: needs.gate.outputs.run == 'true'
     name: web builds (e2e)
     runs-on: ubuntu-latest
     timeout-minutes: 60
@@ -121,41 +177,8 @@ jobs:
             run: xvfb-run -a -s "-screen 0 1400x900x24" node tests/e2e_webgpu.js --shots "$SHOTS"
             minutes: 60
             webgpu: true
-          - name: boot
-            run: node tests/e2e_boot.js --shots "$SHOTS"
-            minutes: 45
-          - name: novel
-            run: node tests/e2e_novel.js --shots "$SHOTS"
-            minutes: 60
-          - name: coop
-            run: node tests/e2e_coop.js
-            minutes: 60
-          - name: shelving
-            run: node tests/e2e_shelving.js --shots "$SHOTS"
-            minutes: 45
-          - name: hands
-            run: node tests/e2e_hands.js --shots "$SHOTS"
-            minutes: 60
           - name: hud-menus
             run: node tests/e2e_hud_menus.js --shots "$SHOTS"
-            minutes: 45
-          - name: ui-pointer
-            run: node tests/e2e_ui_pointer.js --shots "$SHOTS"
-            minutes: 45
-          - name: title-settings
-            run: node tests/e2e_title_settings.js --shots "$SHOTS"
-            minutes: 45
-          - name: reading-sheet
-            run: node tests/e2e_reading_sheet.js --shots "$SHOTS"
-            minutes: 45
-          - name: save-transfer
-            run: node tests/e2e_save_transfer.js --shots "$SHOTS"
-            minutes: 45
-          - name: editor-rooms
-            run: node tests/e2e_editor_rooms.js --shots "$SHOTS"
-            minutes: 120
-          - name: static-boot
-            run: bash tools/ci/static_boot.sh "$SHOTS"
             minutes: 45
     name: e2e (${{ matrix.name }})
     timeout-minutes: ${{ matrix.minutes }}
@@ -236,7 +259,7 @@ jobs:
             if [ $rc2 -eq 0 ]; then verdict=FLAKY; else verdict=FAIL; fi
           fi
           secs=$(( $(date +%s) - t0 ))
-          echo "| ${{ matrix.name }} | $verdict | ${secs} s |" >> "$GITHUB_STEP_SUMMARY"
+          echo "**${{ matrix.name }}**: $verdict in ${secs} s" >> "$GITHUB_STEP_SUMMARY"
           echo "${{ matrix.name }}: $verdict in ${secs} s"
           [ "$verdict" != FAIL ]
       - name: Screenshots
@@ -247,3 +270,46 @@ jobs:
           path: build/ci-shots/${{ matrix.name }}
           if-no-files-found: ignore
           retention-days: 14
+
+  report:
+    needs: [gate, lfs, web, suite]
+    if: ${{ !cancelled() && needs.gate.outputs.run == 'true' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      actions: read
+    steps:
+      - name: The summary
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          {
+            echo "## Browser suites at ${GITHUB_SHA::8}"
+            echo
+            echo "| Job | Result | Minutes, with setup |"
+            echo "|---|---|---|"
+            gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/jobs?per_page=100" --jq '.jobs[] | select(.status == "completed" and .name != "gate")
+              | "| \(.name) | \(.conclusion) | \(((.completed_at | fromdate) - (.started_at | fromdate)) / 6 | round / 10) |"'
+            echo
+            echo "## What a green run does NOT prove"
+            echo
+            echo "- **How the game looks.** All but \`webgpu\` run on the WebGL2 renderer; players get WebGPU. \`webgpu\` is a smoke test of two rooms and the hands."
+            echo "- **How fast it is.** There is no GPU here: every frame is drawn by the CPU."
+            echo "- **How much GPU memory it uses**, or its peaks."
+            echo
+            echo "Those are checked locally on a real GPU, and the local tests stay the gate for merging. See docs/ci-e2e.md."
+          } >> "$GITHUB_STEP_SUMMARY"
+
+  can-deploy-read-it:
+    needs: lfs
+    runs-on: ubuntu-latest
+    container:
+      image: emscripten/emsdk:7.0.1
+    steps:
+      - run: apt-get update -qq && apt-get install -y -qq --no-install-recommends git-lfs ninja-build python3-yaml zstd
+      - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .git/lfs/objects
+          key: ${{ needs.lfs.outputs.key }}
+          fail-on-cache-miss: true
+      - run: du -sh .git/lfs/objects; find .git/lfs/objects -type f | wc -l
