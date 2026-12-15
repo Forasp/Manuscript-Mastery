@@ -1,48 +1,221 @@
 # SPDX-License-Identifier: CC-BY-NC-4.0
-# A MEASURING ROUND (temporary; the suites' workflow comes back after it): which browser setup gets a WebGPU canvas
-# onto the page on a runner with no GPU. No LFS, no build.
+# The game's functional browser tests on GitHub-hosted runners (tests/README.md, docs/ci-e2e.md).
+#
+# A runner has no GPU: Microsoft Edge (preinstalled on ubuntu-latest) gets SwiftShader (a CPU renderer). The
+# game runs on the engine's WebGL2 renderer there (BLISS_E2E_QUERY=gpu=webgl2: ~20x faster than WebGPU on
+# SwiftShader); the WebGPU adapter is still probed and printed. The suites here check behaviour, not speed:
+# WebGPU rendering, GPU memory and peaks, and frame timing stay on a machine with a real GPU.
+#
+#   lfs    — pulls only the runtime LFS files (project/**, not the source models: about 1.05 GB), into a
+#            cache keyed on `git lfs ls-files`. A cached run pulls nothing; a pull over the ceiling stops.
+#            On main (a push, and every 6 days) it only keeps that cache warm, so pull requests read it.
+#   web    — the Emscripten build (Release, the game compiled in), handed to the suites as an artifact.
+#   suite  — one job per suite (parallel): boot, novel, coop, shelving, editor rooms, the static export
+#            booted from a plain host (with Range and without), and hands (informational for now).
+#            Screenshots are uploaded per suite. A failed suite is run once more; a pass then is FLAKY.
+#
+# No secrets. Runs on pull requests and by hand (Actions > E2E > Run workflow).
 name: E2E
+
 on:
   pull_request:
+  workflow_dispatch:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '41 5 */6 * *'
+
 permissions:
   contents: read
+
 concurrency:
   group: e2e-${{ github.ref }}
   cancel-in-progress: true
+
+env:
+  # the runtime art only, as deploy-web.yml: not the source models (project/assets/models, 2.3 GB)
+  LFS_INCLUDE: 'project/**'
+  LFS_EXCLUDE: 'project/assets/models/**'
+  LFS_PULL_CEILING_MB: '3072'
+
 jobs:
-  probe:
+  lfs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
-    env:
-      BLISS_CHROMIUM: /usr/bin/microsoft-edge
-      PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: '1'
-      NODE_PATH: ${{ github.workspace }}/bliss/node_modules
+    outputs:
+      key: ${{ steps.key.outputs.key }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           lfs: false
+      - name: LFS cache key (the runtime files' pointers)
+        id: key
+        run: echo "key=lfs-e2e-$(git lfs ls-files -l -I "$LFS_INCLUDE" -X "$LFS_EXCLUDE" | sha256sum | cut -c1-16)" >> "$GITHUB_OUTPUT"
+      - name: Restore the LFS cache
+        id: cache
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .git/lfs/objects
+          key: ${{ steps.key.outputs.key }}
+          restore-keys: lfs-e2e-
+      - name: Pull only the runtime LFS files the cache lacks
+        if: steps.cache.outputs.cache-hit != 'true'
+        run: |
+          before=$(du -sm .git/lfs/objects 2>/dev/null | cut -f1 || echo 0)
+          git lfs pull -I "$LFS_INCLUDE" -X "$LFS_EXCLUDE"
+          after=$(du -sm .git/lfs/objects | cut -f1)
+          pulled=$(( after - ${before:-0} ))
+          echo "LFS pulled ${pulled} MB (cache held ${before:-0} MB)" | tee -a "$GITHUB_STEP_SUMMARY"
+          if [ "$pulled" -gt "$LFS_PULL_CEILING_MB" ]; then
+            echo "::error::LFS pull of ${pulled} MB is over the ${LFS_PULL_CEILING_MB} MB ceiling"; exit 1
+          fi
+      - name: Cache hit (nothing pulled)
+        if: steps.cache.outputs.cache-hit == 'true'
+        run: echo "LFS pulled 0 MB (exact cache hit, $(du -sm .git/lfs/objects | cut -f1) MB restored)" | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Save the LFS cache
+        if: steps.cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .git/lfs/objects
+          key: ${{ steps.key.outputs.key }}
+
+  web:
+    name: web builds (e2e)
+    if: github.event_name == 'pull_request' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    container:
+      image: emscripten/emsdk:7.0.1
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          lfs: false
+      - name: Build (WebAssembly, Release; the developer build the suites drive)
+        run: |
+          apt-get update -qq && apt-get install -y -qq --no-install-recommends ninja-build python3-yaml
+          emcmake cmake -S . -B build/web -G Ninja -DCMAKE_BUILD_TYPE=Release
+          cmake --build build/web -j
+      - name: Build the public build too (as deploy-web.yml; the static export boots it)
+        run: |
+          emcmake cmake -S . -B build/web-public -G Ninja -DCMAKE_BUILD_TYPE=Release -DMM_PUBLIC_BUILD=ON
+          cmake --build build/web-public -j
+      - name: Pack the builds for the suites (no objects)
+        run: |
+          tar -C build -czf web-build.tgz --exclude=CMakeFiles --exclude='*.o' --exclude='*.a' --exclude='.ninja_*' web web-public
+          ls -la web-build.tgz
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: web-build
+          path: web-build.tgz
+          retention-days: 3
+
+  suite:
+    needs: [lfs, web]
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        # A MEASURING ROUND (temporary): WebGPU headed under Xvfb
+        include:
+          - name: frame-webgpu
+            run: xvfb-run -a -s "-screen 0 1400x900x24" node tools/ci/frame_probe.js --shots "$SHOTS"
+            minutes: 45
+          - name: frame-webgpu-aniso1
+            run: xvfb-run -a -s "-screen 0 1400x900x24" node tools/ci/frame_probe.js --aniso 1 --shots "$SHOTS"
+            minutes: 45
+          - name: boot-webgpu
+            run: xvfb-run -a -s "-screen 0 1400x900x24" node tests/e2e_boot.js --shots "$SHOTS"
+            minutes: 45
+    name: e2e (${{ matrix.name }})
+    timeout-minutes: ${{ matrix.minutes }}
+    env:
+      BLISS_CHROMIUM: /usr/bin/microsoft-edge
+      # a software WebGPU adapter: Dawn on SwiftShader's Vulkan (the runner has no GPU); WebGL on SwiftShader too
+      BLISS_CHROMIUM_ARGS: >-
+        --enable-unsafe-webgpu --enable-features=Vulkan --use-vulkan=swiftshader --use-webgpu-adapter=swiftshader
+        --use-angle=swiftshader --enable-unsafe-swiftshader --disable-vulkan-surface
+      # the engine's WebGL2 renderer (?gpu=webgl2): on this software adapter a Vestibule frame takes ~0.23 s in
+      # WebGL2 and ~5 s in WebGPU, where a screenshot waits 20-45 s. WebGPU's own rendering is checked locally.
+      BLISS_E2E_HEADED: '1'
+      # the waits a suite sizes for a desktop GPU, times 10 (tests/lib/e2e_game.js SLOW)
+      BLISS_E2E_SLOW: '10'
+      PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: '1'
+      SHOTS: ${{ github.workspace }}/build/ci-shots/${{ matrix.name }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          lfs: false
+      - name: Restore the LFS cache (the lfs job filled it)
+        id: cache
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .git/lfs/objects
+          key: ${{ needs.lfs.outputs.key }}
+          fail-on-cache-miss: true
+      - name: The runtime LFS files, from the cache (the cache is complete, so this fetches nothing)
+        run: |
+          before=$(du -sm .git/lfs/objects | cut -f1)
+          git lfs pull -I "$LFS_INCLUDE" -X "$LFS_EXCLUDE"
+          after=$(du -sm .git/lfs/objects | cut -f1)
+          echo "LFS objects ${before} MB before, ${after} MB after"
+          if [ "$after" -gt $(( before + 1 )) ]; then echo "::error::the LFS checkout downloaded $(( after - before )) MB"; exit 1; fi
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: '24'
-      - run: npm ci --no-audit --no-fund
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Playwright (the driver library only; no browser download)
         working-directory: bliss
-      - name: The probe, SwiftShader then lavapipe, headless then headed
+        run: npm ci --no-audit --no-fund
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: web-build
+      - name: Unpack the web build
+        # the checkout is newer than the build (made in another job): the build's files are dated now, so the
+        # writing check's "a source newer than the pack" means an edit, not the job order (the pack is also
+        # compared byte for byte)
         run: |
+          mkdir -p build && tar -C build -xzf web-build.tgz && rm web-build.tgz
+          find build/web build/web-public -type f -exec touch {} +
+          ls build/web/bliss | head -40
+      - name: The browser and its WebGPU adapter
+        env:
+          NODE_PATH: ${{ github.workspace }}/bliss/node_modules
+        run: |
+          "$BLISS_CHROMIUM" --version
+          # the flags in use first (they decide the exit code); then two smaller sets, for the log only
           which xvfb-run || (sudo apt-get update -qq && sudo apt-get install -y -qq xvfb > /dev/null)
-          sets=(
-            "--enable-unsafe-webgpu --enable-features=Vulkan --use-vulkan=swiftshader --use-webgpu-adapter=swiftshader --use-angle=swiftshader --enable-unsafe-swiftshader --disable-vulkan-surface"
-            "--enable-unsafe-webgpu --enable-features=Vulkan --use-vulkan=swiftshader --use-webgpu-adapter=swiftshader --use-angle=vulkan --disable-vulkan-surface"
-            "--enable-unsafe-webgpu --enable-features=Vulkan --use-vulkan=native --use-webgpu-adapter=swiftshader --use-angle=vulkan --disable-vulkan-surface"
-            "--enable-unsafe-webgpu --enable-features=Vulkan --use-angle=vulkan"
-            "--enable-unsafe-webgpu --enable-features=Vulkan,VulkanFromANGLE,DefaultANGLEVulkan --use-angle=vulkan --use-webgpu-adapter=swiftshader"
-            "--enable-unsafe-webgpu --use-webgpu-adapter=swiftshader --use-gl=angle --use-angle=swiftshader"
-            "--enable-unsafe-webgpu --use-webgpu-adapter=swiftshader --disable-gpu-compositing"
-            "--enable-unsafe-webgpu")
-          go() { echo; echo "######## $1"; node tools/ci/webgpu_probe.js "${sets[@]}" || true
-                 xvfb-run -a -s "-screen 0 1400x900x24" node tools/ci/webgpu_probe.js --headed "${sets[@]}" || true; }
-          go "SwiftShader as shipped"
-          sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends mesa-vulkan-drivers > /dev/null
-          go "Mesa installed beside it"
-          d=$(dirname "$(readlink -f "$BLISS_CHROMIUM")"); lvp=$(find /usr/lib/x86_64-linux-gnu -name libvulkan_lvp.so | head -1)
-          sudo mv "$d/libvk_swiftshader.so" "$d/libvk_swiftshader.so.orig" && sudo ln -s "$lvp" "$d/libvk_swiftshader.so"
-          go "lavapipe in SwiftShader's place"
+          xvfb-run -a -s "-screen 0 1400x900x24" node tools/ci/webgpu_probe.js --headed "$BLISS_CHROMIUM_ARGS"
+      - name: ${{ matrix.name }}
+        env:
+          NODE_PATH: ${{ github.workspace }}/bliss/node_modules
+        run: |
+          mkdir -p "$SHOTS"
+          t0=$(date +%s)
+          set +e
+          ${{ matrix.run }}
+          rc=$?
+          verdict=PASS
+          if [ $rc -ne 0 ]; then
+            echo "::warning::${{ matrix.name }} failed (exit $rc); running it once more"
+            ${{ matrix.run }}
+            rc2=$?
+            if [ $rc2 -eq 0 ]; then verdict=FLAKY; else verdict=FAIL; fi
+          fi
+          secs=$(( $(date +%s) - t0 ))
+          if [ "$verdict" = FAIL ] && [ "${{ matrix.informational == true }}" = true ]; then
+            verdict="FAIL (informational: does not fail the run)"
+            echo "::warning::${{ matrix.name }} failed; it is informational for now (docs/ci-e2e.md)"
+          fi
+          echo "| ${{ matrix.name }} | $verdict | ${secs} s |" >> "$GITHUB_STEP_SUMMARY"
+          echo "${{ matrix.name }}: $verdict in ${secs} s"
+          [ "$verdict" != FAIL ]
+      - name: Screenshots
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: shots-${{ matrix.name }}
+          path: build/ci-shots/${{ matrix.name }}
+          if-no-files-found: ignore
+          retention-days: 14

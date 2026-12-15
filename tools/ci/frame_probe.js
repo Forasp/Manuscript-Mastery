@@ -4,7 +4,7 @@
 // drawn, the GPU's own time per pass (timestamps, where the device has them) and one screenshot. Variants change one
 // thing each from the base (Low, 1280x720, scale 500): the scale, the window, the lighting model, the sun's shadow maps,
 // the distance cull. Every step is time-boxed. Exit 0 unless the game does not boot.
-//   node tools/ci/frame_probe.js [--no-publish] [--query gpu=webgl2] [--frames 6] [--step-timeout 120] [--shots DIR]
+//   node tools/ci/frame_probe.js [--no-publish] [--query gpu=webgl2] [--frames 6] [--step-timeout 120] [--aniso 1] [--shots DIR]
 'use strict';
 const fs = require('fs');
 const path = require('path');
@@ -42,6 +42,25 @@ const VARIANTS = [
   if (SHOTS) fs.mkdirSync(SHOTS, { recursive: true });
   const srv = await L.serve(WEB);
   const browser = await L.launch(EDGE);
+  // the page's own device kept (a frame is timed to the GPU's end, not the submit); --aniso N caps every sampler's anisotropy
+  const newContext = browser.newContext.bind(browser);
+  browser.newContext = async o => {
+    const c = await newContext(o);
+    await c.addInitScript(aniso => {
+      if (typeof GPUAdapter === 'undefined') return;
+      const rd = GPUAdapter.prototype.requestDevice;
+      GPUAdapter.prototype.requestDevice = async function (...a) { const d = await rd.apply(this, a); window.__dev = d; return d; };
+      if (aniso) { const cs = GPUDevice.prototype.createSampler;
+        GPUDevice.prototype.createSampler = function (d) { return cs.call(this, d && d.maxAnisotropy > aniso ? Object.assign({}, d, { maxAnisotropy: aniso }) : d); }; }
+    }, +L.arg('aniso', 0));
+    return c;
+  };
+  const drawn = (page, n) => page.evaluate(async n => {   // n frames, each to the end of the GPU's work
+    for (let i = 0; i < n; i++) {
+      await new Promise(res => requestAnimationFrame(() => requestAnimationFrame(res)));
+      if (window.__dev && GL.backend === 'webgpu') await window.__dev.queue.onSubmittedWorkDone();
+    }
+  }, n);
   const t0 = Date.now();
   const T = () => `[${((Date.now() - t0) / 1000).toFixed(0)} s]`;
   const errors = new Map();
@@ -71,10 +90,10 @@ const VARIANTS = [
           const cfg = projectCfg('lighting');
           if (cfg) cfg.cull_pixels = cull;
         }, [v, v.cull || cull0 || 2]), 'the settings');
-        await within(game.frames(page, 4), 'settling');
+        await within(drawn(page, 3), 'settling');
         await page.evaluate(() => { window.__gpu.length = 0; });
         const a = Date.now();
-        await within(game.frames(page, FRAMES), `${FRAMES} frames`);
+        await within(drawn(page, FRAMES), `${FRAMES} frames`);
         const ms = (Date.now() - a) / FRAMES;
         const m = await within(page.evaluate(() => {
           const n = window.__gpu.length, sum = {};
@@ -89,7 +108,7 @@ const VARIANTS = [
           await page.screenshot({ timeout: STEP_MS, path: SHOTS ? path.join(SHOTS, label.replace(/\W+/g, '_') + '.png') : undefined });
           shot = `${Date.now() - b} ms`;
         } catch (e) { shot = `none in ${STEP_MS / 1000} s`; }
-        console.log(`${T()} VARIANT ${label}: ${ms.toFixed(0)} ms a frame; screenshot ${shot}; canvas ${m.size} at ${m.cur}; ` +
+        console.log(`${T()} VARIANT ${label}: ${ms.toFixed(0)} ms a frame (two rAFs to the GPU's end); screenshot ${shot}; canvas ${m.size} at ${m.cur}; ` +
           `visible ${m.visible}, tris ${m.tris}, sun passes ${m.sunPasses}; GPU (${m.n} timed) ${m.passes.map(p => p.join(' ')).join(', ') || '-'}`);
       } catch (e) { console.log(`${T()} VARIANT ${label}: ${e.message.split('\n')[0]}`); }
     }

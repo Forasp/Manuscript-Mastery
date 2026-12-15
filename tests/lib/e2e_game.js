@@ -43,8 +43,11 @@ async function launch(EDGE) {
   // .github/workflows/e2e.yml). A flag given there replaces a default of the same name (e.g. --use-angle).
   const extra = (process.env.BLISS_CHROMIUM_ARGS || '').split(/\s+/).filter(Boolean);
   const name = a => a.split('=')[0];
+  // BLISS_E2E_HEADED=1 (Linux only: CI under Xvfb): headless Edge on Linux never composites a WebGPU canvas (the 3D view
+  // is black in the page and in every screenshot); a headed one on a virtual display does (tools/ci/webgpu_probe.js)
+  const headed = process.platform === 'linux' && process.env.BLISS_E2E_HEADED === '1';
   return chromium.launch({
-    executablePath: EDGE, headless: true,
+    executablePath: EDGE, headless: !headed,
     // a page that is not in front keeps its frames (a co-op peer must keep ticking)
     args: ['--allow-insecure-localhost', '--enable-unsafe-webgpu', '--enable-gpu', '--ignore-gpu-blocklist', '--use-angle=d3d11',
            '--disable-background-timer-throttling', '--disable-renderer-backgrounding', '--disable-backgrounding-occluded-windows']
