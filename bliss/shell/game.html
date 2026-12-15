@@ -308,7 +308,8 @@ function initWebGL2() {
     out vec4 frag;
     void main() {
       // a face of a material's REGION (docs/lighting.md ▸ Material regions): this model has none, and draws the body only
-      if (uRegions > 0.5 && vUV.x >= 1.0 && vUV.x < 3.0) discard;
+      // (just past 1: a body face may run to U = 1 exactly, and its edge pixels round up to it)
+      if (uRegions > 0.5 && vUV.x > 1.0001 && vUV.x < 3.0) discard;
       vec3 n = normalize(vN);
       vec3 l = normalize(uLightDir);
       vec3 v = normalize(uEye - vW);
