@@ -3,6 +3,26 @@
 // must then show some part of itself, within reach of the eye, from one of those places, with no static piece between. Other
 // items do not count as hiding it (they can be lifted off). What opens is opened first: the Book Drop's lid. Every item that
 // fails is named, with what stands before it. MM_SLICE_REACH=1; included by test_slice.cpp
+// a run's seed, set on the house as it stands: each room's floor is laid out by it as the room is next awake (a run begun
+// from a seed, New Game Plus)
+static void shuffle_house(i32 seed) {
+    auto& comps = game::W_comps();
+    library()->run_seed = seed;
+    library()->mess_done = 0;
+    for (u32 r = 0; r < comps.instance_count(u32(T.room)); ++r) static_cast<RoomState*>(comps.instance_state(u32(T.room), r))->mess_run = 0;
+}
+// a book that has slipped through the floor comes back to where it last lay
+static void lost_and_found() {
+    const int e = item_named("shelf-list-2");
+    const float x = X(e, 0), y = X(e, 1), z = X(e, 2);
+    physics().teleport(e, Vec3fp{ milli_fp(mu(x)), milli_fp(mu(-12.f)), milli_fp(mu(z)) }, game::W_entities().local(e).rot);
+    ticks(4);
+    const float down = X(e, 1);
+    ticks(60);
+    std::printf("a book under the floor: at %.1f m, then at %.2f %.2f %.2f, where it lay at %.2f %.2f %.2f\n", down, X(e, 0), X(e, 1), X(e, 2), x, y, z);
+    CHECK(down < -10.f);
+    CHECK(std::fabs(X(e, 1) - y) < 0.3f && std::hypot(X(e, 0) - x, X(e, 2) - z) < 0.6f);
+}
 static int house_reach() {
     auto& comps = game::W_comps();
     auto& ents = game::W_entities();
@@ -35,7 +55,7 @@ static int house_reach() {
     for (const Room& r : rooms) {
         const auto t0 = std::chrono::steady_clock::now();
         put_player3(stuck_f(r.in[0].x), stuck_f(r.in[0].y), stuck_f(r.in[0].z));
-        ticks(6);
+        ticks(library()->run_seed ? 40 : 6);                  // (a shuffled floor settles first)
         std::vector<Vec3fp> places;
         std::unordered_map<i64, int> have;
         for (const Vec3fp& in : r.in) {
