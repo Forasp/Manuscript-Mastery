@@ -115,16 +115,27 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        # A MEASURING ROUND (temporary): WebGPU headed under Xvfb
+        # A TRIAL ROUND (temporary): the WebGPU smoke, hands without its WebGPU-only checks, the UI suites
         include:
-          - name: frame-webgpu
-            run: xvfb-run -a -s "-screen 0 1400x900x24" node tools/ci/frame_probe.js --shots "$SHOTS"
+          - name: webgpu
+            run: xvfb-run -a -s "-screen 0 1400x900x24" node tests/e2e_webgpu.js --shots "$SHOTS"
+            minutes: 60
+            webgpu: true
+          - name: webgpu-title
+            run: xvfb-run -a -s "-screen 0 1400x900x24" node tests/e2e_webgpu.js --title --shots "$SHOTS"
+            minutes: 60
+            webgpu: true
+          - name: hands
+            run: node tests/e2e_hands.js --shots "$SHOTS"
+            minutes: 60
+          - name: hud-menus
+            run: node tests/e2e_hud_menus.js
+            minutes: 60
+          - name: ui-pointer
+            run: node tests/e2e_ui_pointer.js
             minutes: 45
-          - name: frame-webgpu-aniso1
-            run: xvfb-run -a -s "-screen 0 1400x900x24" node tools/ci/frame_probe.js --aniso 1 --shots "$SHOTS"
-            minutes: 45
-          - name: boot-webgpu
-            run: xvfb-run -a -s "-screen 0 1400x900x24" node tests/e2e_boot.js --shots "$SHOTS"
+          - name: save-transfer
+            run: node tests/e2e_save_transfer.js
             minutes: 45
     name: e2e (${{ matrix.name }})
     timeout-minutes: ${{ matrix.minutes }}
@@ -133,10 +144,11 @@ jobs:
       # a software WebGPU adapter: Dawn on SwiftShader's Vulkan (the runner has no GPU); WebGL on SwiftShader too
       BLISS_CHROMIUM_ARGS: >-
         --enable-unsafe-webgpu --enable-features=Vulkan --use-vulkan=swiftshader --use-webgpu-adapter=swiftshader
-        --use-angle=swiftshader --enable-unsafe-swiftshader --disable-vulkan-surface
+        --use-angle=swiftshader --enable-unsafe-swiftshader --disable-vulkan-surface --disable-gpu-watchdog
       # the engine's WebGL2 renderer (?gpu=webgl2): on this software adapter a Vestibule frame takes ~0.23 s in
       # WebGL2 and ~5 s in WebGPU, where a screenshot waits 20-45 s. WebGPU's own rendering is checked locally.
-      BLISS_E2E_HEADED: '1'
+      BLISS_E2E_HEADED: ${{ matrix.webgpu && '1' || '' }}
+      BLISS_E2E_QUERY: ${{ matrix.webgpu && '' || 'gpu=webgl2' }}
       # the waits a suite sizes for a desktop GPU, times 10 (tests/lib/e2e_game.js SLOW)
       BLISS_E2E_SLOW: '10'
       PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: '1'

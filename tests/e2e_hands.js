@@ -543,9 +543,13 @@ const BOOT = { timeout: 240000 };                            // (the re-cut hous
       const where = s.pts.map(p => (p.s ? `${(p.s[0] * 100).toFixed(0)}%,${(p.s[1] * 100).toFixed(0)}%` : 'undrawn')).join(' ');
       console.log(`  (${label}: canvas ${s.canvas.join(' x ')}, vertical fov ${(s.fov * 180 / Math.PI).toFixed(1)} deg; hands drawn ${s.hands}; ` +
                   `the held book and the stack on screen (across, down): ${where})`);
+      // (WebGL2 and the simple model draw a skinned mesh's BIND pose, and what is attached at the bind socket, below the
+      //  frame: bliss/docs/animation.md. The framing is the posed hands', so it is WebGPU's to pass; tests/e2e_webgpu.js in CI)
+      const posed = await H.evaluate(() => GL.backend === 'webgpu');
       const out = s.pts.filter(p => !p.s || p.s[0] < 0.02 || p.s[0] > 0.98 || p.s[1] < 0.02 || p.s[1] > 0.97);
       if (!s.hands) r.fail(`${label}: the hands not drawn`);
       else if (s.pts.length < 4) r.fail(`${label}: ${s.pts.length} of the four books found in the hands`);
+      else if (!posed) console.log(`  skip ${label}: the framing of the posed hands: no WebGPU here (the bind pose is drawn)`);
       else if (out.length) r.fail(`${label}: ${out.length} of the books in the hands off the frame or at its edge (${where})`);
       else r.ok(`${label}: the hands and the four books in them inside the frame`);
       if (w === 2000) {                                        // the reading view at the director's shape, opened the player's way
@@ -614,7 +618,9 @@ const BOOT = { timeout: 240000 };                            // (the re-cut hous
         await shot(H, 'hands_5b_held_cover', 'the Register held alone, close from the eye: its sharp held cover (FP-12)');
         const [want, set] = hm.split('|');
         console.log(`  (FP-12 held cover: wanted "${want}", set "${set}")`);
-        if (!want) r.fail(`FP-12: no held cover published for the Register (${hm})`);
+        // (streamed materials are WebGPU's: the shell's materialSync answers only there)
+        if (!await H.evaluate(() => GL.backend === 'webgpu')) console.log('  skip FP-12: no WebGPU here (no streamed materials)');
+        else if (!want) r.fail(`FP-12: no held cover published for the Register (${hm})`);
         else if (set !== want) r.fail(`FP-12: the Register's held cover ${want} never streamed in (set "${set}")`);
         else r.ok(`FP-12: the Register wears ${want}`);
         await game.cmd(H, OP.PLACE, pl, -1); await game.frames(H, 30);
