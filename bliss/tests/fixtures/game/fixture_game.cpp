@@ -558,8 +558,8 @@ void fixture_peer(int slot, bool joined, unsigned long long) {
 
 // ---- the page (e2e_web_robust): what a game does when the browser hides or stops it ---------
 // Hidden: a single-player game holds its sim (a session keeps running: the shell ticks it behind
-// the tab); shown: it lets go of the hold it took (never one a menu took). Save now: a file in the
-// store. Every event is appended to the persisted slot "test.page" (H, V, S), for the suite to read.
+// the tab); shown: it lets go of the hold it took (never one a menu took). A save asked for: a file in
+// the store. Every event is appended to the persisted slot "test.page" (H, V, S), for the suite to read.
 bool g_page_paused = false;
 void fixture_page(int ev) {
     char seen[64] = {0};
@@ -571,9 +571,15 @@ void fixture_page(int ev) {
         game::world_set_sim_paused(true); g_page_paused = true;
     } else if (ev == game::PAGE_VISIBLE && g_page_paused) {
         game::world_set_sim_paused(false); g_page_paused = false;
-    } else if (ev == game::PAGE_SAVE_NOW) {
+    } else if (ev == game::PAGE_SAVE_ASKED) {
         static const unsigned char save[] = "fixture autosave";
+        // (a test asks for another answer through the persisted slot "test.page.answer")
+        char want[16] = {0};
+        game::world_persist_get("test.page.answer", want, int(sizeof(want)));
+        if (!std::strcmp(want, "refuse")) { game::world_page_saved(false, "The fixture is busy."); return; }
+        if (!std::strcmp(want, "none")) { game::world_page_nothing_to_save(); return; }
         game::world_file_write("autosave.sav", save, int(sizeof(save) - 1));
+        if (std::strcmp(want, "silent")) game::world_page_saved(true);
     }
 }
 
