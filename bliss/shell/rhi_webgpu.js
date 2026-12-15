@@ -1577,6 +1577,7 @@ const BlissWebGPU = (() => {
     for (let k = 0; k < OL.n; k++) {
       const o = k * OL_STRIDE, slot = Q[o], m = meshOf(slot);
       if (!m || !m.vb || m.pendingUpload) continue;
+      if (skin && m.skin && m.skinVB && !OL.skinPipe) continue;   // posed only: never its bind pose while that pipeline compiles
       const j = list.length, s = slot * INST_FLOATS, f = j * INST_FLOATS, r = j * OL_STRIDE;
       for (let q = 0; q < INST_FLOATS; q++) F[f + q] = inst[s + q];
       let id = ids.get(Q[o + 1]);
