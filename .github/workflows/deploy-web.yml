@@ -118,12 +118,12 @@ jobs:
           if [ "$GITHUB_REF_TYPE" = tag ] && ! grep -qaF "$GITHUB_REF_NAME" build/web/bliss/bliss.wasm; then
             echo "::error::the build does not carry its version, $GITHUB_REF_NAME"; exit 1
           fi
-      - name: Export the static bundle (packs under 25 MiB)
+      - name: Export the static bundle (pack size from project/project.json, under 25 MiB)
         env:
           BLISS_PROJECTS_DIR: ${{ github.workspace }}/project
         run: |
           node bliss/tools/export_static.js --project ManuscriptMastery --engine-dir build/web/bliss \
-               --out build/web-export/bundle --pack-mb 20 --report build/web-export/report.json
+               --out build/web-export/bundle --report build/web-export/report.json
           rm -f build/web-export/bundle/.bliss-export
           cp deploy/web/_headers build/web-export/bundle/_headers
       - name: Check the bundle (file sizes, count, sources, dir.json, assets-only config, scan)
