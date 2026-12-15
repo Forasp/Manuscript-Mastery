@@ -1785,6 +1785,17 @@ static void pressed_to_case_check() {
     ticks(2);
 }
 static void idle_fall_check() {
+    // (standing at every door's arrival takes hours of the house's day: the clock is put back as these end, so a later check
+    //  that waits for an hour -- the dusk line's beam -- starts from the hour it always has)
+    struct ClockKept {
+        decltype(LibraryState::clock_ticks) at = library()->clock_ticks;
+        ~ClockKept() {
+            LibraryState* lib = library();
+            std::printf("the idle keeper's checks: the house's clock ran from %02d:00 to %02d:00, and is put back\n", int(clock_now(clock_rules(), at).hour),
+                        int(clock_now(clock_rules(), lib->clock_ticks).hour));
+            lib->clock_ticks = at;
+        }
+    } kept;
     arrivals_survey();
     pressed_to_case_check();
     const int td = E("Undercroft Trapdoor"), open_leaf = E("Undercroft Trapdoor (open)");
