@@ -1143,6 +1143,10 @@ int main() {
             // that closes asks for the pointer -- one wanted and then lost is the player's Esc, which opens the pause card
             game::world_pointer_lock(false);
             bliss_pointer_lock_feed(0);
+            {   // (a spell to cast, for the drag and the click below: this world's keeper starts with none)
+                body_learn(P(g_pl), fact_hash("beckon"), "");
+                CHECK(spells_knows(spell_view(P(g_pl)), fact_hash("beckon")));
+            }
             ticks(1);
             bliss_input_button(2, 1, 500.f, 300.f);
             ticks(1);
@@ -1154,8 +1158,31 @@ int main() {
             bliss_input_move(500.f, 300.f);                      // and back 40 px right: it turns right
             ticks(1);
             CHECK(look_yaw_now() - y1 < -0.05f);
-            bliss_input_button(2, 0, 500.f, 300.f);
-            ticks(1);
+            // A DRAG NEVER CASTS, A CLICK DOES (right click casts; with the pointer free a right drag is the look): the drag
+            // above ends where it began, and is a drag all the same. A cast says something, done or refused
+            {
+                const int m0 = message_serial();
+                bliss_input_button(2, 0, 500.f, 300.f);          // the drag let go, on the spot it was pressed
+                ticks(2);
+                CHECK_EQ(message_serial(), m0);
+                bliss_input_button(2, 1, 500.f, 300.f);          // a press, a little under a hand's shake, a release: a click
+                ticks(1);
+                bliss_input_move(503.f, 301.f);
+                ticks(1);
+                CHECK_EQ(message_serial(), m0);                  // (nothing until it is let go: it may yet be a drag)
+                bliss_input_button(2, 0, 503.f, 301.f);
+                ticks(2);
+                CHECK_EQ(message_serial(), m0 + 1);
+                std::printf("a right click with the pointer free casts: \"%s\"\n", message_text(0, nullptr));
+                const int m1 = message_serial();
+                bliss_input_button(2, 1, 503.f, 301.f);          // 10 px, a short drag: the look, no cast
+                ticks(1);
+                bliss_input_move(513.f, 301.f);
+                ticks(1);
+                bliss_input_button(2, 0, 513.f, 301.f);
+                ticks(2);
+                CHECK_EQ(message_serial(), m1);
+            }
             bliss_actions_reset();
             ticks(1);
         }
