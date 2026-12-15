@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
-"""The labels on the books kept in cases (form c: SM_Book_CaseBox, SM_Book_CaseRound): the work's short title, large, with its call
-number small under it, and the volume's numeral. Done as the volumes' bands and numeral plates are (bindings.py): the case's label
+"""The labels on the books kept in cases (form c: SM_Book_CaseBox, SM_Book_CaseRound): the work's short title, large, with its
+division and mark small under it (the call number without its stratum, which a book hides until it is identified), and the
+volume's numeral. Done as the volumes' bands and numeral plates are (bindings.py): the case's label
 faces are the two regions of its material (bliss/docs/lighting.md, Material regions), each a small atlas every case shares.
 
   project/assets/case_titles.bmat      region 1 (MeshRenderer.variant2): a tile a title and call number. Tile 0 is blank paper
@@ -116,7 +117,7 @@ def atlas(tiles, grid, name):
 
 
 def volumes(writing):
-    """[(item id, short title, call number, numeral)] of every volume kept in a case, in order."""
+    """[(item id, short title, division and mark, numeral)] of every volume kept in a case, in order."""
     import yaml
     import author_slice as A
     A.load_book_tables()
@@ -138,7 +139,10 @@ def volumes(writing):
                 numeral = re.search(r'(?:^|[ ,])((?:[IVXLC]+\.)?\d+|[IVXLC]+)$', b['title']).group(1)
             if not title:
                 raise SystemExit(f'{work}: no spine lettering: give it one in OWN')
-            out.append((b['id'], title, b['call'], numeral))
+            # (never the stratum, the call number's first part: it is hidden until the book is identified, as a volume's band is
+            #  rubbed until then: writing/keepers-order.md)
+            call = ' · '.join(b['call'].split(' · ')[1:3])
+            out.append((b['id'], title, call, numeral))
     return sorted(out)
 
 
