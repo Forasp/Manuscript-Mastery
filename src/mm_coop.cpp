@@ -48,14 +48,14 @@ bool pressed(const bliss::InputSystem& in, unsigned short a) {
     return false;
 }
 
-// a node at (l, t)-(r, b) px from its parent's top-left
+// a node at (l, t)-(r, b) px from its parent's top-left (the engine measures the right and bottom offsets inward: negated)
 int node(int parent, int type, float l, float t, float r, float b) {
     const int e = game::world_ui_add(parent, type);
     if (e < 0) return -1;
     game::world_ui_set(e, bliss::UIF_ANCHOR_MIN_X, 0.f); game::world_ui_set(e, bliss::UIF_ANCHOR_MIN_Y, 0.f);
     game::world_ui_set(e, bliss::UIF_ANCHOR_MAX_X, 0.f); game::world_ui_set(e, bliss::UIF_ANCHOR_MAX_Y, 0.f);
     game::world_ui_set(e, bliss::UIF_OFFSET_L, l); game::world_ui_set(e, bliss::UIF_OFFSET_T, t);
-    game::world_ui_set(e, bliss::UIF_OFFSET_R, r); game::world_ui_set(e, bliss::UIF_OFFSET_B, b);
+    game::world_ui_set(e, bliss::UIF_OFFSET_R, -r); game::world_ui_set(e, bliss::UIF_OFFSET_B, -b);
     game::world_ui_set(e, bliss::UIF_VISIBLE, 1.f);
     return e;
 }
@@ -79,7 +79,7 @@ void build_panel() {
     game::world_ui_set(g_panel, bliss::UIF_ANCHOR_MIN_X, 0.5f); game::world_ui_set(g_panel, bliss::UIF_ANCHOR_MIN_Y, 0.5f);
     game::world_ui_set(g_panel, bliss::UIF_ANCHOR_MAX_X, 0.5f); game::world_ui_set(g_panel, bliss::UIF_ANCHOR_MAX_Y, 0.5f);
     game::world_ui_set(g_panel, bliss::UIF_OFFSET_L, -250.f); game::world_ui_set(g_panel, bliss::UIF_OFFSET_T, -120.f);
-    game::world_ui_set(g_panel, bliss::UIF_OFFSET_R, 250.f); game::world_ui_set(g_panel, bliss::UIF_OFFSET_B, 120.f);
+    game::world_ui_set(g_panel, bliss::UIF_OFFSET_R, -250.f); game::world_ui_set(g_panel, bliss::UIF_OFFSET_B, -120.f);
     game::world_ui_set(g_panel, bliss::UIF_BG_R, 0.047f); game::world_ui_set(g_panel, bliss::UIF_BG_G, 0.047f);
     game::world_ui_set(g_panel, bliss::UIF_BG_B, 0.063f); game::world_ui_set(g_panel, bliss::UIF_BG_A, 0.96f);
     game::world_ui_set(g_panel, bliss::UIF_BORDER_R, 0.831f); game::world_ui_set(g_panel, bliss::UIF_BORDER_G, 0.698f);
@@ -165,7 +165,7 @@ void host_line() {
             game::world_ui_set(g_host_line, bliss::UIF_ANCHOR_MIN_X, 0.f); game::world_ui_set(g_host_line, bliss::UIF_ANCHOR_MIN_Y, 1.f);
             game::world_ui_set(g_host_line, bliss::UIF_ANCHOR_MAX_X, 1.f); game::world_ui_set(g_host_line, bliss::UIF_ANCHOR_MAX_Y, 1.f);
             game::world_ui_set(g_host_line, bliss::UIF_OFFSET_L, 16.f); game::world_ui_set(g_host_line, bliss::UIF_OFFSET_T, -34.f);
-            game::world_ui_set(g_host_line, bliss::UIF_OFFSET_R, -16.f); game::world_ui_set(g_host_line, bliss::UIF_OFFSET_B, -10.f);
+            game::world_ui_set(g_host_line, bliss::UIF_OFFSET_R, 16.f); game::world_ui_set(g_host_line, bliss::UIF_OFFSET_B, 10.f);
             ink(g_host_line, 0.831f, 0.698f, 0.416f, 13.f, bliss::UI_ALIGN_CENTER, "Cinzel");
         }
     }
