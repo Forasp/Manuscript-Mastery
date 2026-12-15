@@ -290,20 +290,6 @@ async function watchedPage(browser, base, query, tag, r, opts = {}) {
 // ---- the game in a page (all through the engine's exports) ----
 const game = {
   frames: (page, n) => page.evaluate(k => new Promise(res => { let i = 0; const f = () => (++i >= k ? res() : requestAnimationFrame(f)); requestAnimationFrame(f); }), n),
-  // WHAT IS PAINTED, not what the layout says: the share (0..1) of a screen rectangle's pixels, as a player sees them, within
-  // `tol` of a colour. A panel can have its size, its place and its visible flag and still not be drawn
-  painted: async (page, [x, y, width, height], rgb, tol = 16) => {
-    const png = (await page.screenshot({ clip: { x, y, width, height } })).toString('base64');
-    return page.evaluate(async ([png, rgb, tol]) => {
-      const img = await createImageBitmap(new Blob([Uint8Array.from(atob(png), c => c.charCodeAt(0))], { type: 'image/png' }));
-      const g = new OffscreenCanvas(img.width, img.height).getContext('2d');
-      g.drawImage(img, 0, 0);
-      const d = g.getImageData(0, 0, img.width, img.height).data;
-      let n = 0;
-      for (let i = 0; i < d.length; i += 4) if (Math.abs(d[i] - rgb[0]) <= tol && Math.abs(d[i + 1] - rgb[1]) <= tol && Math.abs(d[i + 2] - rgb[2]) <= tol) n++;
-      return n / (d.length / 4);
-    }, [png, rgb, tol]);
-  },
   // a UI node shown (UIF_VISIBLE, field 0) and every parent with it
   shown: (page, e) => page.evaluate(e => {
     for (let k = e; k > 0 && k !== 0xFFFFFFFF; k = Module._bliss_ui_parent ? Module._bliss_ui_parent(k) : -1) {
@@ -323,6 +309,20 @@ const game = {
     }
     return out;
   }),
+  // WHAT IS PAINTED, not what the layout says: the share (0..1) of a screen rectangle's pixels, as a player sees them, within
+  // `tol` of a colour. A panel can have its size, its place and its visible flag and still not be drawn
+  painted: async (page, [x, y, width, height], rgb, tol = 16) => {
+    const png = (await page.screenshot({ clip: { x, y, width, height } })).toString('base64');
+    return page.evaluate(async ([png, rgb, tol]) => {
+      const img = await createImageBitmap(new Blob([Uint8Array.from(atob(png), c => c.charCodeAt(0))], { type: 'image/png' }));
+      const g = new OffscreenCanvas(img.width, img.height).getContext('2d');
+      g.drawImage(img, 0, 0);
+      const d = g.getImageData(0, 0, img.width, img.height).data;
+      let n = 0;
+      for (let i = 0; i < d.length; i += 4) if (Math.abs(d[i] - rgb[0]) <= tol && Math.abs(d[i + 1] - rgb[1]) <= tol && Math.abs(d[i + 2] - rgb[2]) <= tol) n++;
+      return n / (d.length / 4);
+    }, [png, rgb, tol]);
+  },
   async waitHud(page, re, secs) {
     let lines = [];
     for (let i = 0; i < secs * 4 && !lines.some(s => re.test(s)); i++) { await page.waitForTimeout(250); lines = await game.hud(page); }

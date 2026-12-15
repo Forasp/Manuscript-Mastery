@@ -30,10 +30,10 @@
 extern "C" unsigned bliss_frame_number();
 
 namespace mm {
-const char* reading_layout_of(int e);
-int spell_pick_serial();                       // mm_player.cpp: bumps each time N is pressed          // mm_player.cpp: the held reading view's layout for a thing
+const char* reading_layout_of(int e);          // mm_player.cpp: the held reading view's layout for a thing
 
 bool sound_panel_open();   // mm_settings.cpp: Pause > Settings is up
+int spell_pick_serial();   // mm_player.cpp: bumps each time N is pressed
 int g_pause_rows = 4;      // the pause card's rows the scene has (4; 6 with Export and Import: hud_ops.py)
 int pause_row_count() { return g_pause_rows; }
 namespace {
