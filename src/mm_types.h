@@ -337,6 +337,9 @@ struct LibraryState {
     SERIALIZED i32 objectives_done[96] = {};
     SERIALIZED i32 objective_serial = 0;
     SERIALIZED i32 objective_last = 0;
+    // ---- APPENDED: THE BOOK DROP'S LID (a playtest: the Seventh's register lay under it and nothing opened it):
+    //      how far it stands open, 0 shut .. 1000 (mm_hands.cpp drop_lid_tick); it stays open. 0 in every save before it ----
+    SERIALIZED i32 drop_lid = 0;
 };
 enum PlaceOutcome : i32 { PLACE_WRONG = 0, PLACE_ROW = 1, PLACE_HOME = 2, PLACE_DOC = 3 };   // LibraryState.last_place_outcome
 

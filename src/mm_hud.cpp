@@ -677,6 +677,9 @@ void hud_frame(int, HudState* h, float dt_ms) {
             std::snprintf(line, sizeof(line), "%s      [LMB] %s%s", nm, act, L && L->examine[0] ? "   [F] examine" : "");
         } else if (state_of<DoorState>(T.door, v.target)) {
             std::snprintf(line, sizeof(line), "%s      [LMB] go through", display_name(v.target));
+        } else if (drop_lid_shut(v.target)) {
+            char act[64];
+            std::snprintf(line, sizeof(line), "%s      [LMB] %s   [F] examine", display_name(v.target), text_of(act, sizeof(act), "drop.open_lid", "open the lid"));
         }
     }
     // HOVER IS NAME + ACTION (design ruling, 2026-11-27: "Display case  [LMB] open"); a prompt's words are its EXAMINE line (F)
