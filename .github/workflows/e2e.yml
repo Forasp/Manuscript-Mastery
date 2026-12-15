@@ -25,7 +25,6 @@
 name: E2E
 
 on:
-  pull_request:
   workflow_dispatch:
   schedule:
     - cron: '41 5 * * *'
