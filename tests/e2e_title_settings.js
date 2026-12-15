@@ -25,7 +25,7 @@ const WEB = path.resolve(L.arg('web', path.join(L.ROOT, 'build', 'web', 'bliss')
 const SHOTS = path.resolve(L.arg('shots', path.join(L.ROOT, 'build', 'review-shots', 'title_settings')));
 const EDGE = L.edge();
 const r = L.reporter();
-const NAMES = ['Title', 'Title Row 1', 'Title Row 4', 'Title Card', 'Sound Panel', 'Setting: Text Value', 'Sound: Master Value'];
+const NAMES = ['Title', 'Title Row 0', 'Title Row 1', 'Title Row 4', 'Title Card', 'Sound Panel', 'Setting: Text Value', 'Sound: Master Value'];
 
 (async () => {
   fs.mkdirSync(SHOTS, { recursive: true });
@@ -58,7 +58,7 @@ const NAMES = ['Title', 'Title Row 1', 'Title Row 4', 'Title Card', 'Sound Panel
       await page.mouse.move(x, y); await game.frames(page, 4);
       await page.mouse.down(); await game.frames(page, 2); await page.mouse.up(); await game.frames(page, 6);
     };
-    const click = async e => { const [x, y, w, h] = await rect(e); await clickAt(x + w / 2, y + h / 2); };
+    const click = async e => { if (e === undefined) throw new Error('a click on a node this test never looked up (NAMES)'); const [x, y, w, h] = await rect(e); await clickAt(x + w / 2, y + h / 2); };
     const openSettings = async why => {
       await click(ids['Title Row 4']);
       const ok = await until(async () => (await shown('Sound Panel')) && !(await shown('Title')), 30);
@@ -202,6 +202,46 @@ const NAMES = ['Title', 'Title Row 1', 'Title Row 4', 'Title Card', 'Sound Panel
       if (await until(async () => !(await game.shown(page, pids['HUD Pause Card'])), 30)) {
         if (await handsDrawn()) r.ok('the menu closed, the hands are back'); else r.fail('the menu closed, and the hands are not drawn');
         await shot('06_in_play_again');
+        // ---- 6: SAVED, QUIT AND CONTINUED, all by the mouse: a loaded game's HUD is a new one, and its menus took no click
+        //         (a click on the card's Settings went through to the game, and only resumed it) ----
+        await page.keyboard.press('Escape'); await game.frames(page, 20);
+        const quit = (await game.ids(page, ['HUD Pause Button 3']))['HUD Pause Button 3'];
+        await click(quit);
+        if (!(await until(() => shown('Title'), 300))) r.fail('Save and quit, clicked, did not come back to the title');
+        else {
+          await page.waitForTimeout(1500);                     // (the save on storage)
+          await click(ids['Title Row 0']);
+          if (await until(async () => !(await shown('Title')), 600)) r.ok('a click on Continue plays the save');
+          else r.fail('a click on Continue did nothing');
+          await page.waitForTimeout(3000); await game.frames(page, 60);
+          const again = await game.ids(page, ['HUD Pause Card', 'HUD Pause Button 1', 'Sound Panel', 'HUD Paused Chip', 'HUD Run Line']);
+          // ...and the house runs (it was saved from the pause card, paused): no PAUSED chip, the run's timer counting
+          const run0 = await text(again['HUD Run Line']);
+          await page.waitForTimeout(2500); await game.frames(page, 10);
+          const run1 = await text(again['HUD Run Line']), paused = await game.shown(page, again['HUD Paused Chip']);
+          if (!paused && run0 && run1 !== run0) r.ok(`after Continue the house runs on ("${run0}" -> "${run1}")`);
+          else r.fail(`after Continue the house stands still (PAUSED ${paused}, the run "${run0}" -> "${run1}")`);
+          await page.keyboard.press('Escape'); await game.frames(page, 20);
+          if (!(await game.shown(page, again['HUD Pause Card']))) r.fail('after Continue, Escape did not open the pause card');
+          await click(again['HUD Pause Button 1']);
+          if (await until(() => game.shown(page, again['Sound Panel']), 30)) r.ok('after Continue, the pause card still takes a click: Settings opens');
+          else r.fail('after Continue, a click on the pause card\'s Settings did not open it');
+          await shot('07_continued_settings');
+          const back2 = await byText('Back');
+          if (back2 < 0) r.fail('after Continue, Settings has no Back button');
+          else {
+            await click(back2);
+            if (await until(async () => !(await game.shown(page, again['Sound Panel'])), 30)) r.ok('...and its Back button closes it');
+            else r.fail('after Continue, Settings\' Back button did nothing');
+          }
+          // ...and what was held before the load and after it (the letter) is in the hands, not left where the scene had it
+          await page.keyboard.press('Escape'); await game.frames(page, 40);
+          const ht = await page.evaluate(() => UTF8ToString(Module._mm_debug_hands_text()));
+          const at = /^hands (\d+),.* held (-?\d+) .* attached to (-?\d+) /.exec(ht);
+          if (at && at[2] !== '-1' && at[1] === at[3] && !/not drawn/.test(ht)) r.ok('after Continue, the held letter is in the hands');
+          else r.fail(`after Continue, the held letter is not in the hands (${ht})`);
+          await shot('08_continued_in_play');
+        }
       } else r.fail('Escape did not close the pause card');
     }
   } catch (e) {

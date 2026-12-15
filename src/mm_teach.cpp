@@ -128,7 +128,9 @@ const char* teach_line() { return g_now; }
 void teach_frame(const FrameView& v, float dt_ms) {
     if (!g_teach_on) return;
     const PlayerState* p = state_of<PlayerState>(T.player, v.player);
-    if (v.player != g_body) {                 // a new body (a load, a new run): what it has been taught is its own
+    static int stamp = -1;
+    if (v.player != g_body || stamp != hud_stamp()) {   // a new body, or a new world's under its number (a load, a new run): what it has been taught is its own
+        stamp = hud_stamp();
         g_body = v.player;
         std::memset(g_local, 0, sizeof(g_local));
         g_qn = 0; g_now[0] = 0; g_now_id = -1;
