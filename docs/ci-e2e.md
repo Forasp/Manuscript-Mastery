@@ -30,8 +30,8 @@ So the work is split:
 the bind-pose socket (`bliss/docs/animation.md`), and it streams no materials. So the hands hang below the frame
 and no held cover comes. `e2e_hands` skips those checks there (the framing at three window shapes, and FP-12) and
 `e2e_boot` skips its cover checks; `e2e_webgpu` makes them on WebGPU.
-Its picture is also duller, so `e2e_hud_menus` cannot always tell there that a dark panel opened over a dark one; it
-logs a skip for those and leaves them to the local run.
+Its picture is also duller, so where a dark panel opens over a dark one, the HUD check looks for a flat panel there
+instead of for enough change.
 
 ## How it runs
 

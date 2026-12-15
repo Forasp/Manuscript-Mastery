@@ -368,21 +368,30 @@ const game = {
     const q = await page.evaluate(e => { const c = document.querySelector('canvas').getBoundingClientRect();
       return [c.left + Module._bliss_ui_rect(e, 0), c.top + Module._bliss_ui_rect(e, 1), Module._bliss_ui_rect(e, 2), Module._bliss_ui_rect(e, 3)]; }, e);
     const after = await page.screenshot();
-    const share = await page.evaluate(async ([a, b, q]) => {
+    const [share, flat] = await page.evaluate(async ([a, b, q]) => {
       const px = async s => { const i = await createImageBitmap(new Blob([Uint8Array.from(atob(s), c => c.charCodeAt(0))], { type: 'image/png' }));
         const x0 = Math.max(0, Math.floor(q[0])), y0 = Math.max(0, Math.floor(q[1])), w = Math.min(i.width, Math.ceil(q[0] + q[2])) - x0, h = Math.min(i.height, Math.ceil(q[1] + q[3])) - y0;
         if (w < 1 || h < 1) return null;
         const g = new OffscreenCanvas(i.width, i.height).getContext('2d'); g.drawImage(i, 0, 0); return g.getImageData(x0, y0, w, h).data; };
       const A = await px(a), B = await px(b);
-      if (!A || !B) return 0;
+      if (!A || !B) return [0, [0, 0]];
+      const oneColour = d => {                                   // the share within 8 of the commonest colour
+        const seen = new Map(); let best = 0, top = 0;
+        for (let i = 0; i < d.length; i += 4) { const k = d[i] << 16 | d[i + 1] << 8 | d[i + 2], c = (seen.get(k) || 0) + 1; seen.set(k, c); if (c > top) { top = c; best = k; } }
+        let n = 0;
+        for (let i = 0; i < d.length; i += 4) if (Math.abs(d[i] - (best >> 16)) <= 8 && Math.abs(d[i + 1] - (best >> 8 & 255)) <= 8 && Math.abs(d[i + 2] - (best & 255)) <= 8) n++;
+        return n / (d.length / 4);
+      };
       let n = 0;
       for (let i = 0; i < A.length; i += 4) if (Math.max(Math.abs(A[i] - B[i]), Math.abs(A[i + 1] - B[i + 1]), Math.abs(A[i + 2] - B[i + 2])) > 24) n++;
-      return n / (A.length / 4);
+      return [n / (A.length / 4), [oneColour(A), oneColour(B)]];
     }, [before.toString('base64'), after.toString('base64'), q]);
     if (share > 0.25) r.ok(`${what}: it is on the screen (${Math.round(share * 100)} % of its place changed as it opened)`);
     // (off WebGPU the room behind is dull and already dimmed: a dark panel over the dark pause card changes most pixels by
-    //  less than 24, so between the two it cannot tell. Next to nothing changed is still a failure)
-    else if (share > 0.05 && await page.evaluate(() => GL.backend !== 'webgpu')) console.log(`  skip ${what}: ${Math.round(share * 100)} % of its place changed, too little to tell without WebGPU`);
+    //  less than 24. There its place must have become a panel: most of it one flat colour, as it was not before. Measured:
+    //  a drawn panel 87-94 %, the room 1-40 %)
+    else if (flat[1] >= 0.7 && flat[0] < 0.7 && await page.evaluate(() => GL.backend !== 'webgpu'))
+      r.ok(`${what}: it is on the screen (${Math.round(flat[0] * 100)} -> ${Math.round(flat[1] * 100)} % of its place one flat colour as it opened)`);
     else r.fail(`${what}: opened, and not to be seen: ${Math.round(share * 100)} % of its place on the screen changed (${q.map(v => Math.round(v)).join(' ')})`);
   },
   // (THE UI BAND TOO, bliss 90f1abf: a scene whose HUD is marked ui="1" keeps it in [ui_base, ui_high), past high_index --
