@@ -99,8 +99,24 @@ const { cloneProject } = require('./lib/scratch_project.js');
       });
       if (!st.files.includes('autosave.sav')) fail('the game\'s save-now hook did not run before the message (files: ' + st.files + ')');
       if (!st.page.includes('S')) fail('PAGE_SAVE_NOW was not delivered (events: ' + st.page + ')');
-      ok('device lost: the game saved first (autosave.sav in the store, PAGE_SAVE_NOW), then "The graphics device was reset" with Reload');
+      const says = (q, re) => q.waitForFunction(s => new RegExp(s).test((document.getElementById('bliss-diag') || {}).textContent || '') &&
+        !!document.querySelector('#bliss-diag button[data-action=reload]'), re, W);
+      await says(p, 'Your game was saved\\.');
       await b.close();
+      // the message never promises a save that did not happen: a store that refuses it, and a game that writes nothing
+      for (const how of ['the store refuses', 'no write']) {
+        const n = await page('');
+        await booted(n.p);
+        await n.p.evaluate(h => {
+          if (h === 'no write') { const ev = Module._bliss_page_event; Module._bliss_page_event = e => { if (e !== 3) ev(e); }; }
+          else window.__filesFail = 'QuotaExceededError';
+          BlissWebGPU.simulateDeviceLoss();
+        }, how);
+        await says(n.p, 'could not be saved just now');
+        if (await n.p.evaluate(() => /was saved/.test(document.getElementById('bliss-diag').textContent))) fail(`device lost, ${how}: it still says the game was saved`);
+        await n.b.close();
+      }
+      ok('device lost: the game saved first (autosave.sav in the store, PAGE_SAVE_NOW), then "The graphics device was reset" with Reload; "Your game was saved" only once it is, and "could not be saved" when the store refuses it or the game writes nothing');
     }
 
     // ---- 3. the tab hidden, and a frozen page --------------------------------------------------
