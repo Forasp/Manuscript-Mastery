@@ -403,7 +403,7 @@ async function serveFrom(blissDir, web, projDir) {
         if (!inp) return null;
         const c = +inp.dataset.c, f = +inp.dataset.f, e = [...selection][0];
         return { c, f, e, before: Module._bliss_comp_get(c, e, f), val: inp.value, sel: `input[type="number"].compfield[data-c="${c}"][data-f="${f}"]` };
-      }, null, { timeout: 3000, polling: 50 }).then(h => h.jsonValue()).catch(() => null);
+      }, null, { timeout: 3000 * L.SLOW, polling: 50 }).then(h => h.jsonValue()).catch(() => null);
       tick('inspector');
       if (!field) { r.fail(`${tag}: the inspector shows no numeric component field for "${mv.name}"`); continue; }
       const next = String(Math.round((+field.val + (Math.abs(+field.val) > 0.5 ? -0.25 : 0.25)) * 1000) / 1000);
@@ -437,7 +437,7 @@ async function serveFrom(blissDir, web, projDir) {
       }, [room.pos, room.half]);
       await L.game.frames(page, FRAMES);
       const file = path.join(SHOTS, room.name.replace(/[^\w]+/g, '_') + '.png');
-      const png = await page.locator('#viewwrap').screenshot({ path: file });
+      const png = await page.locator('#viewwrap').screenshot({ path: file, timeout: 30000 * L.SLOW });
       viewMs.push(Date.now() - tv);
       const st = pngStats(png);
       const blank = st.sd < 6 || st.top > 0.9 || st.colours < 24;

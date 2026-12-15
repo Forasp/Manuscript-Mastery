@@ -255,6 +255,8 @@ const LOCK_STUB = () => {
   // a trusted Escape under a lock is the browser's first (registered before any page script): it ends the lock
   addEventListener('keydown', e => { if (e.code === 'Escape' && el) release(); }, true);
 };
+// BLISS_E2E_SLOW: a factor on the waits a suite sizes for a desktop GPU (default 1; CI's CPU renderer: 10)
+const SLOW = Math.max(1, +process.env.BLISS_E2E_SLOW || 1);
 // BLISS_E2E_QUERY: more query for every game and editor page a suite opens (CI: "gpu=webgl2", the engine's WebGL2
 // renderer, ~20x faster than WebGPU on a GPU-less runner's software adapter; .github/workflows/e2e.yml)
 function withQuery(url) {
@@ -521,4 +523,4 @@ const game = {
   },
 };
 
-module.exports = { ROOT, PROJECT, SLICE_ROOMS, OP, arg, flag, reporter, edge, launch, checkWriting, checkPack, readPack, publish, serve, keyHome, withQuery, watchedPage, game };
+module.exports = { ROOT, PROJECT, SLICE_ROOMS, OP, arg, flag, reporter, edge, launch, checkWriting, checkPack, readPack, publish, serve, keyHome, SLOW, withQuery, watchedPage, game };
