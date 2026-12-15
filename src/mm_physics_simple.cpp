@@ -543,10 +543,23 @@ public:
         const fp lift = step + radius + hs;
         Vec3fp move = { delta.x, fp::from_int(0), delta.z };
         Vec3fp at = from;
+        bool inside = false;                                  // it begins inside something solid
         for (int pass = 0; pass < 2 && (move.x.raw || move.z.raw); ++pass) {
-            const Vec3fp c0 = { at.x, at.y + lift, at.z };
+            Vec3fp c0 = { at.x, at.y + lift, at.z };
             game::WorldPhysHit h;
             if (!game::world_phys_sweep_capsule(c0, id, radius, hs, c0 + move, MASK_STATIC, &h, -1)) { at = at + move; break; }
+            // STUCK (v0.1.2's playtest, the Vestibule's toppled chair; and any save made so): a body that begins inside something
+            // is stopped at once whichever way it goes, for good. Walking, it is lifted clear, by a step at most and to
+            // the first height it fits at -- it was over the thing's low parts -- and goes on from there; where no height
+            // will do it may go any way that does not take it deeper. Neither can take it through a wall or a floor
+            if (!pass && h.t.raw <= 0) {
+                inside = true;
+                const fp inch = milli_fp(UM(20));
+                for (fp up = inch; up <= step; up = up + inch)
+                    if (body_fits(Vec3fp{ from.x, from.y + up, from.z }, radius)) { at.y = from.y + up; inside = false; break; }
+                c0.y = at.y + lift;
+                if (!game::world_phys_sweep_capsule(c0, id, radius, hs, c0 + move, MASK_STATIC, &h, -1, inside)) { at = at + move; break; }
+            }
             const fp len = bliss::fp_length(move);
             fp frac = h.t - (len.raw ? skin / len : fp::from_int(0));
             if (frac.raw < 0) frac = fp::from_int(0);
@@ -573,6 +586,17 @@ public:
         const fp rise = still ? milli_fp(UM(60)) : step;
         const Vec3fp ro{ at.x, at.y + rise, at.z };
         const fp below = milli_fp(UM(600));
+        // NO STEP, UP OR DOWN, TO WHERE THE BODY DOES NOT FIT: the ground is found by one ray at its middle, and the capsule
+        // starts a step above the feet -- so stepping off a toppled chair's back (0.13 m) onto the floor between its legs put
+        // the capsule's foot in the legs and the seat, and there it stayed. It rests at the height it had, on what it would
+        // have gone into, until the way down is clear
+        const fp height = at.y;
+        auto settle = [&]() {
+            if (at.y.raw == height.raw || inside || body_fits(at, radius)) return;
+            if (!body_fits(Vec3fp{ at.x, height, at.z }, radius)) return;        // (no better there: as it was)
+            at.y = height;
+            if (vy) *vy = 0;
+        };
         const bool ground = game::world_phys_raycast(ro, down, rise + below, MASK_STATIC, &g, -1);
         if (still && ground && g.t.raw <= 0) {
             if (vy) *vy = 0;
@@ -590,7 +614,15 @@ public:
             if (game::world_phys_raycast(Vec3fp{ at.x, at.y, at.z }, down, at.y - ny + skin, MASK_STATIC, &l, -1)) { ny = l.point.y; *vy = 0; }
             at.y = ny;
         }
+        settle();
         return at;
+    }
+    bool body_fits(const Vec3fp& feet, fp radius) override {
+        const fp step = milli_fp(UM(380)), top = milli_fp(UM(1750)), hs = (top - step - radius - radius) / fp::from_int(2);
+        const Quatfp id{ fp::from_int(0), fp::from_int(0), fp::from_int(0), fp::from_int(1) };
+        const Vec3fp c{ feet.x, feet.y + step + radius + hs, feet.z };
+        game::WorldPhysHit h;
+        return !game::world_phys_sweep_capsule(c, id, radius, hs, c + Vec3fp{ fp::from_int(0), milli_fp(1), fp::from_int(0) }, MASK_STATIC, &h, -1) || h.t.raw > 0;
     }
 
     bool overlaps_static(const Vec3fp& c, fp radius) override {
