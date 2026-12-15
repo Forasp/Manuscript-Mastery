@@ -306,6 +306,10 @@ class Room:
             stair_colliders(mesh, ref)
             if parent is None and pos[1] < 0.5:
                 self.avoid_proxies(mesh, pos, yaw)
+        elif colliders and k['colliders'] and mesh in SPIRAL_STOREY:
+            spiral_colliders(mesh, ref)
+            if parent is None and pos[1] < 0.5:
+                self.avoid_proxies(mesh, pos, yaw)
         elif colliders and k['colliders']:
             op({'op': 'collider.from_mesh', 'id': ref})
             if parent is None and pos[1] < 0.5:
@@ -360,10 +364,8 @@ class Room:
         """THE COLLIDER BUDGET (the engine's cap; the advanced model's solver heap): the ground floor's
         tiles stand on ONE box (the floor under them is flat and walked, holes are not on the ground), and
         each straight run of free-capacity cases (side by side, one carcass deep) is ONE box."""
-        if ground:
-            x0 = min(g[0] for g in ground); x1 = max(g[1] for g in ground)
-            z0 = min(g[2] for g in ground); z1 = max(g[3] for g in ground)
-            obj(f'{self.title} Ground', ((x0 + x1) / 2, -0.1, (z0 + z1) / 2),
+        for n, (x0, x1, z0, z1) in enumerate(ground_boxes(ground, getattr(self, 'below_floor', ()))):
+            obj(f'{self.title} Ground' + (f' {n + 1}' if n else ''), ((x0 + x1) / 2, -0.1, (z0 + z1) / 2),
                 {'Collider': {'shape': 1, 'half_x': round((x1 - x0) / 2, 3), 'half_y': 0.1, 'half_z': round((z1 - z0) / 2, 3)}},
                 parent=self.root)
         runs = {}
@@ -412,6 +414,8 @@ class Room:
                                              'SM_OilLamp_Desk', 'SM_BookDrop_Plate'))
             if colliders and mesh.startswith('SM_Bookcase'):
                 colliders = 'box'                  # free capacity: its carcass, not its boards
+            if p['pos'][2] < -0.5:                       # built below the ground floor (a shaft, its stair): its plan point
+                self.__dict__.setdefault('below_floor', []).append((pos[0], pos[2]))
             if mesh.startswith('SM_Floor') and abs(p['pos'][2]) < 0.01:
                 h = 2.0 if '_4m' in mesh else 1.0                 # a ground tile: the room's one ground box
                 ground.append((pos[0] - h, pos[0] + h, pos[2] - h, pos[2] + h))
@@ -1493,6 +1497,42 @@ def COLLIDER_PROXIES(mesh):
     return _PROXIES[mesh]
 
 
+def ground_boxes(tiles, below=()):
+    """The ground's boxes from its floor tiles (x0, x1, z0, z1): ONE box over all of them (the collider budget), unless
+    a gap the tiles leave opens onto something built BELOW the floor (`below`: the plan points of the room's pieces under
+    it, a shaft and its stair; the Vestibule's Undercroft: the stair probe met the one box 1.94 m over the
+    hatch spiral with the trapdoor open). Then the box is cut into a few rectangles round those holes. Every other gap
+    (a room that is no rectangle, a pit nothing stands in) stays covered, as before."""
+    if not tiles:
+        return []
+    xs = sorted({v for t in tiles for v in (round(t[0], 4), round(t[1], 4))})
+    zs = sorted({v for t in tiles for v in (round(t[2], 4), round(t[3], 4))})
+    nx, nz = len(xs) - 1, len(zs) - 1
+    cov = [[any(t[0] - 1e-4 <= (xs[i] + xs[i + 1]) / 2 <= t[1] + 1e-4 and t[2] - 1e-4 <= (zs[j] + zs[j + 1]) / 2 <= t[3] + 1e-4
+                for t in tiles) for j in range(nz)] for i in range(nx)]
+    hole = {(i, j) for i in range(nx) for j in range(nz) if not cov[i][j]
+            and any(xs[i] < bx < xs[i + 1] and zs[j] < bz < zs[j + 1] for bx, bz in below)}
+    solid = [[(i, j) not in hole for j in range(nz)] for i in range(nx)]
+    if all(all(col) for col in solid):
+        return [(xs[0], xs[-1], zs[0], zs[-1])]
+    boxes, used = [], [[False] * nz for _ in range(nx)]
+    for i in range(nx):                                   # greedy: a run along z, then as far along x as it holds
+        for j in range(nz):
+            if not solid[i][j] or used[i][j]:
+                continue
+            j1 = j
+            while j1 + 1 < nz and solid[i][j1 + 1] and not used[i][j1 + 1]:
+                j1 += 1
+            i1 = i
+            while i1 + 1 < nx and all(solid[i1 + 1][k] and not used[i1 + 1][k] for k in range(j, j1 + 1)):
+                i1 += 1
+            for a in range(i, i1 + 1):
+                for b in range(j, j1 + 1):
+                    used[a][b] = True
+            boxes.append((xs[i], xs[i1 + 1], zs[j], zs[j1 + 1]))
+    return boxes
+
+
 # THE KEEPER WALKS THE RAMP, A THING RESTS ON THE TREADS (FP-4, the playtest 2026-12-12: a candlestick dropped on the
 # stair stood sunk in a step, its feet out of the riser; the flight's one collider is a wedge under the step noses, half a
 # riser below the front of every tread). The ramp stays for the keeper (his sweep and his ground ray, MASK_STATIC: layer
@@ -1551,6 +1591,116 @@ def stair_colliders(mesh, ref):
     for i in range(n):                                   # a riser-high slab a step: the tread's top (i + 1) r
         obj(f'Tread {i + 1}', (0, (i + 0.5) * r, (i + 0.5) * go),
             {'Collider': {'shape': 1, 'half_x': round(W / 2, 4), 'half_y': round(r / 2, 4), 'half_z': round(go / 2, 4)}}, parent=treads)
+
+
+# THE SPIRAL STAIRS' RAMP (FP-4 follow-up): a spiral's colliders were its treads, one hull a step
+# (18.75 cm on the oak spiral, 21.4 cm on the iron ones), and the keeper's ground ray popped him up a riser at every
+# step. Now it is split as the straight flights are: the step hulls go on an immovable body on the treads' layer (30:
+# items rest on them, the keeper's queries never see them), and under the keeper is a helical ramp, a run of thin
+# slanted slabs, SPIRAL_SUB to a step, on an immovable layer-0 body whose mask leaves out the items' layer. The ramp
+# runs along the treads' BACK edges, h = r p at p steps round from the first step's leading edge: from the floor at the
+# first step to the storey (SPIRAL_STOREY) at the last step's back edge, never above a tread's top, so a thing resting
+# on a tread is never inside it (the slice's inside-statics check, an earlier gate: the Long Stair's spectacles inside the
+# nose-line ramp's slab). Where the treads stop short of the storey (the hatch spiral: the floor's edge is its last
+# step) the ramp runs on round to it. Each slab is planar (its outer edge exact, the axis at the mean: a seam of
+# r / SPIRAL_SUB at the column, nothing at the rim), and every slab of the same slope is one hull string, turned into
+# place, so a spiral adds one or two hulls to the cache.
+SPIRAL_STOREY = {'SM_Stair_Spiral': 3.0, 'SM_Stair_Spiral_Iron': 3.0, 'SM_Stair_Spiral_Iron_Hatch': 3.0}
+SPIRAL_SUB, SPIRAL_SLAB = 4, 0.12
+
+
+def q_rotate(q, p):
+    """A point turned by an (x, y, z, w) quaternion."""
+    x, y, z, w = q
+    px, py, pz = p
+    tx, ty, tz = 2 * (y * pz - z * py), 2 * (z * px - x * pz), 2 * (x * py - y * px)
+    return (px + w * tx + y * tz - z * ty, py + w * ty + z * tx - x * tz, pz + w * tz + x * ty - y * tx)
+
+
+def hull_string(V, F):
+    """A ConvexHull string (micrometres) from points and face loops, each loop wound outward (Newell's normal)."""
+    cen = [sum(v[k] for v in V) / len(V) for k in range(3)]
+    loops = []
+    for f in F:
+        n = [0.0, 0.0, 0.0]
+        for i in range(len(f)):
+            a, b = V[f[i]], V[f[(i + 1) % len(f)]]
+            n[0] += (a[1] - b[1]) * (a[2] + b[2]); n[1] += (a[2] - b[2]) * (a[0] + b[0]); n[2] += (a[0] - b[0]) * (a[1] + b[1])
+        fc = [sum(V[j][k] for j in f) / len(f) for k in range(3)]
+        loops.append(list(f) if sum(n[k] * (fc[k] - cen[k]) for k in range(3)) > 0 else list(reversed(f)))
+    return (' '.join(f'{round(v[0] * 1e6)} {round(v[1] * 1e6)} {round(v[2] * 1e6)}' for v in V) + ' | '
+            + ', '.join(' '.join(map(str, f)) for f in loops))
+
+
+def spiral_steps(mesh):
+    """A spiral's treads from its proxies, in the piece's frame: (r, outer radius, the first step's leading angle, the
+    signed turn a step, the number of steps)."""
+    steps = []
+    for c in COLLIDER_PROXIES(mesh):
+        m = re.match(r'COL_.*_(\d+)$', c['name'])
+        if not m or not c.get('hull'):
+            continue
+        n = [int(v) for v in c['hull'].split('|')[0].split()]
+        q = c.get('rot') or (0, 0, 0, 1)
+        P = [tuple(c['pos'][k] + q_rotate(q, (n[i] / 1e6, n[i + 1] / 1e6, n[i + 2] / 1e6))[k] for k in range(3))
+             for i in range(0, len(n), 3)]
+        steps.append((int(m.group(1)), P))
+    steps.sort()
+    Ps = [P for _, P in steps]
+    R = max(math.hypot(p[0], p[2]) for P in Ps for p in P)
+    r = max(p[1] for p in Ps[0]) - min(p[1] for p in Ps[0])
+
+    def angles(P):
+        return sorted({round(math.atan2(p[2], p[0]), 6) for p in P if math.hypot(p[0], p[2]) > 0.5 * R})
+
+    def mid(P):
+        a = [math.atan2(p[2], p[0]) for p in P if math.hypot(p[0], p[2]) > 0.5 * R]
+        return math.atan2(sum(math.sin(t) for t in a), sum(math.cos(t) for t in a))
+
+    turn = math.atan2(math.sin(mid(Ps[1]) - mid(Ps[0])), math.cos(mid(Ps[1]) - mid(Ps[0])))   # the signed turn a step
+    a0 = mid(Ps[0]) - turn / 2                                                                  # the first leading edge
+    return r, R, a0, turn, len(Ps)
+
+
+def spiral_colliders(mesh, ref):
+    proxies = COLLIDER_PROXIES(mesh)
+    steps = [c for c in proxies if re.match(r'COL_.*_\d+$', c['name'])]
+    rest = [c for c in proxies if c not in steps]
+    if rest:                                              # the iron spirals' column: the world's, for everyone
+        op({'op': 'collider.from_mesh', 'id': ref, 'colliders': rest})
+    treads = newref('Stair Treads')
+    obj('Stair Treads', (0, 0, 0), {'RigidBody': {'mass': 0, 'friction': 0.6, 'layer': TREAD_LAYER / 1000, 'start_asleep': 1}},
+        parent=ref, ref=treads)
+    for c in steps:
+        obj(c['name'], c['pos'], {'Collider': {'shape': 3, 'half_x': c['half'][0], 'half_y': c['half'][1], 'half_z': c['half'][2]},
+                                  'ConvexHull': {'points': c['hull']}}, parent=treads, rot=c.get('rot'))
+    spiral_ramp(mesh, ref)
+
+
+def spiral_ramp(mesh, ref):
+    r, R, a0, turn, n = spiral_steps(mesh)
+    H = SPIRAL_STOREY[mesh]
+    body = newref('Spiral Ramp')
+    obj('Spiral Ramp', (0, 0, 0), {'RigidBody': {'mass': 0, 'layer': 0, 'mask': bitmask(~(1 << ITEM_LAYER)), 'start_asleep': 1}},
+        parent=ref, ref=body)
+    h = lambda p: min(r * p, H)
+    d = turn / SPIRAL_SUB
+    for j in range(round(H / r) * SPIRAL_SUB):            # from the floor at the first step's leading edge to the storey
+        p0, p1 = j / SPIRAL_SUB, (j + 1) / SPIRAL_SUB
+        hA, hB = h(p0), h(p1)
+        top = [(0.0, (hA + hB) / 2 - hA, 0.0), (R, 0.0, 0.0), (R * math.cos(d), hB - hA, R * math.sin(d))]
+        V = top + [(x, y - SPIRAL_SLAB, z) for x, y, z in top]
+        lo = [min(v[k] for v in V) for k in range(3)]
+        hi = [max(v[k] for v in V) for k in range(3)]
+        c = [(lo[k] + hi[k]) / 2 for k in range(3)]
+        V = [tuple(v[k] - c[k] for k in range(3)) for v in V]
+        hull = hull_string(V, [(0, 1, 2), (3, 4, 5), (0, 1, 4, 3), (1, 2, 5, 4), (2, 0, 3, 5)])
+        yaw = -math.degrees(a0 + p0 * turn)              # its A edge onto the angle p0 reaches (rot2: atan2 turns by -yaw)
+        cx, cz = rot2(c[0], c[2], yaw)
+        obj(f'Ramp {j + 1}', (round(cx, 5), round(hA + c[1], 5), round(cz, 5)),
+            {'Collider': {'shape': 3, 'half_x': round((hi[0] - lo[0]) / 2, 4), 'half_y': round((hi[1] - lo[1]) / 2, 4),
+                          'half_z': round((hi[2] - lo[2]) / 2, 4)},
+             'ConvexHull': {'points': hull}}, parent=body, yaw=yaw)
 
 
 def rot2(x, z, deg):

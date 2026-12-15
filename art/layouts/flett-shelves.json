@@ -821,13 +821,14 @@
    "yaw": 135
   },
   {
-   "mesh": "SM_Gallery_Round_R9",
+   "mesh": "SM_Gallery_Round_R9_Well",
    "pos": [
     0,
     0,
     3
    ],
-   "yaw": 225
+   "yaw": 225,
+   "note": "the well over the spiral below (build_props_9_24.WELL_VARIANTS)"
   },
   {
    "mesh": "SM_Gallery_Round_R9",
@@ -935,13 +936,14 @@
    "yaw": 90
   },
   {
-   "mesh": "SM_Gallery_Round_R9",
+   "mesh": "SM_Gallery_Round_R9_Well",
    "pos": [
     0,
     0,
     6
    ],
-   "yaw": 135
+   "yaw": 135,
+   "note": "the well over the spiral below (build_props_9_24.WELL_VARIANTS)"
   },
   {
    "mesh": "SM_Gallery_Round_R9",
@@ -1069,13 +1071,14 @@
    "yaw": 0
   },
   {
-   "mesh": "SM_Gallery_Round_R9",
+   "mesh": "SM_Gallery_Round_R9_Well_B",
    "pos": [
     0,
     0,
     9
    ],
-   "yaw": 45
+   "yaw": 45,
+   "note": "the well over the spiral below (build_props_9_24.WELL_VARIANTS)"
   },
   {
    "mesh": "SM_Gallery_Round_R9",
@@ -1228,7 +1231,7 @@
     -5.374,
     3
    ],
-   "yaw": 0,
+   "yaw": 270,
    "note": "the spiral up to the next ring"
   },
   {
@@ -1238,7 +1241,7 @@
     5.374,
     6
    ],
-   "yaw": 0,
+   "yaw": 60,
    "note": "the spiral up to the next ring"
   },
   {

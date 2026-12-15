@@ -5894,6 +5894,28 @@ static int old_saves_load() {
                     held >= 0 ? catalog().items[I(held)->cat].id : "nothing", lo, hi, nrooms ? sum / nrooms : 0,
                     rep.layout_changed ? "changed since" : "the same", rep.hashes_renamed, rep.slots_emptied, rep.rehomed, rep.reseated,
                     rep.loosened, rep.hands_cleared, bad1);
+        // THE UNDERCROFT SHAFT, OPEN IN A SAVE THAT HAS IT OPEN (for the ground cut round the
+        // shaft): the save after the ending has the Cellar Archive unlocked, so the trapdoor's leaf is put away (its collider,
+        // COL_Trapdoor_Shaft, a child of it, with it) and a keeper stepping onto the shaft's cell goes down it -- the Vestibule's
+        // ground no longer covers the cell (author_slice ground_boxes)
+        if (name.find("after-ending") != std::string::npos) {
+            const int leaf = E("Undercroft Trapdoor"), hatch = E("Vestibule Stair_Spiral_Iron_Hatch 1");
+            const bool open = leaf >= 0 && !game::W_entities().active_world(leaf);
+            CHECK(open);
+            if (hatch >= 0 && open) {
+                // (he falls only while he moves: player_motion's move_character is the keeper's gravity, and a body standing
+                //  still is not moved -- an earlier gate set him there and waited, and he stood on air at 0.05. So he walks:
+                //  15 ticks along -z from 0.6 m +x +z of the spiral's column, clear of the column and 0.1 m inside the shaft's
+                //  walls, over the ramp 1.7 to 0.8 m down; the first version walked +z and left the 2 m cell onto the floor)
+                const float top = X(hatch, 1) + 3.0f;                     // the Vestibule's floor, over the shaft
+                put_player3(X(hatch, 0) + 0.6f, top + 0.05f, X(hatch, 2) + 0.6f);
+                walk(1, 0, 180.f, 15);
+                const float y = X(g_pl, 1);
+                std::printf("  (old save %s: the trapdoor open; a keeper walking onto the shaft's cell at %.2f is at %.2f after 15 ticks)\n",
+                            name.c_str(), top, y);
+                CHECK(y < top - 0.5f);                                    // down the open shaft, not held at the floor
+            }
+        }
     }
     // ... and with no quick save the title's Continue and New Game Plus rows are not offered
     game::world_file_delete("mm/quick.sav");
