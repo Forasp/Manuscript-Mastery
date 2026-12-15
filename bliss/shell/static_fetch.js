@@ -22,6 +22,10 @@
 //     again a few times; if this page's own directory is not served either, the BUILD IS GONE:
 //     window gets one 'bliss:build-gone' event (and BLISS_STATIC_API.gone), the shell tells the player,
 //     and a pack that is missing fails at once from then on.
+//   * A PACK THAT IS NOT READY (served empty, or with an error: a host can need minutes to have a fresh file
+//     everywhere) is asked for in the background, with growing pauses, for about a quarter of an hour. Its
+//     members fail at once meanwhile, so they hold up nobody else's, and when it comes the window gets a
+//     'bliss:pack-back' event naming the members that failed: the shell asks for them again.
 //
 // window.BLISS_STATIC = { dir: 'data/dir-<hash>.json', packs: ['data/<hash>.pack', ...] }, written
 // into the page's <head> by the export. Without it this script does nothing.
@@ -33,6 +37,11 @@
   const root = new URL('.', document.baseURI);       // the bundle is the page's directory
   const at = rel => new URL(rel, root).href;
 
+  const stats = { ranged: 0, wholePacks: 0, members: 0, bytes: 0 };
+  // every member read, in order: [path, pack, offset, length] (a host without Range fetches whole packs, so
+  // which packs a first load needs is a function of this list and the layout; tests/static_boot.js --reads)
+  stats.reads = [];
+  window.BLISS_STATIC_STATS = stats;
   // THE BUILD IS GONE: what this page asks for is no longer on its host
   const GONE = { is: false, why: '' };
   const missing = new Set();                         // packs found gone, not asked for again
@@ -70,6 +79,39 @@
     }
   }
 
+  // THE PACKS NOT READY: pack -> { files that failed for it }. One asker each, at pauses of HEAL_S seconds
+  const HEAL_S = Array.isArray(cfg.heal_s) ? cfg.heal_s : [1, 2, 4, 8, 15, 30, ...Array(14).fill(60)];
+  const bad = new Map();
+  stats.packsBad = 0; stats.packsBack = 0;
+  async function heal(p) {
+    if (bad.has(p) || whole.has(p) || GONE.is) return;
+    const b = { files: new Set() };
+    bad.set(p, b); stats.packsBad++;
+    const name = cfg.packs[p], size = sizeOf(p);
+    console.warn('[static] ' + name + ' is not ready on the host: asked for again in the background');
+    for (const s of HEAL_S) {
+      await pause(s * 1000);
+      let back = false;
+      try {
+        // (one byte, where the host answers ranges: its Content-Range gives the pack's size; else the pack itself)
+        const r = await realFetch(at(name), range ? { cache: 'no-store', headers: { Range: 'bytes=0-0' } } : { cache: 'no-store' });
+        if (r.status === 206) { const t = /\/(\d+)\s*$/.exec(r.headers.get('Content-Range') || ''); await r.arrayBuffer(); back = !size || !t || +t[1] === size; }
+        else if (r.ok) {
+          const all = await r.arrayBuffer();
+          back = size ? all.byteLength === size : all.byteLength > 0;
+          if (back) { stats.wholePacks++; whole.set(p, Promise.resolve(all)); }
+        } else if (isMissing(r.status) && !(await buildServed())) { setGone(name); break; }
+      } catch (e) { /* not reached: asked again */ }
+      if (back) {
+        bad.delete(p); stats.packsBack++;
+        console.log('[static] ' + name + ' is back (' + b.files.size + ' files waited for it)');
+        window.dispatchEvent(new CustomEvent('bliss:pack-back', { detail: { files: [...b.files] } }));
+        return;
+      }
+    }
+    bad.delete(p);                                   // given up, or gone: the next read asks for itself
+  }
+
   let dirP = null, D = null;
   const dir = () => dirP || (dirP = insist(cfg.dir, async () => {
     const r = await realFetch(at(cfg.dir));
@@ -84,11 +126,6 @@
   let range = cfg.range === false ? false : null;
   let probe = null;
   const whole = new Map();                           // pack -> Promise<ArrayBuffer>
-  const stats = { ranged: 0, wholePacks: 0, members: 0, bytes: 0 };
-  // every member read, in order: [path, pack, offset, length] (a host without Range fetches whole packs, so
-  // which packs a first load needs is a function of this list and the layout; tests/static_boot.js --reads)
-  stats.reads = [];
-  window.BLISS_STATIC_STATS = stats;
 
   // a whole pack, checked; `r`: an answer already on its way (a host that ignored Range)
   function wholePack(p, r) {
@@ -222,7 +259,7 @@
     if (!list) return false;
     stats.roomPrefetches++;
     for (const [p, off, len] of list) {
-      if (whole.has(p) || spanOf(p, off, len)) continue;
+      if (whole.has(p) || bad.has(p) || spanOf(p, off, len)) continue;
       if (range === false) { wholePack(p).catch(() => null); continue; }
       for (const [q, o, l] of pieces(d, p, off, len)) {
         if (spanOf(q, o, l)) continue;
@@ -247,6 +284,7 @@
   })();
 
   async function bytesOf(p, off, len) {
+    if (bad.has(p) && !whole.has(p) && !spanOf(p, off, len)) throw new Error(cfg.packs[p] + ': not ready on the host yet');
     if (whole.has(p)) return (await whole.get(p)).slice(off, off + len);
     let s = spanOf(p, off, len);
     if (!s && range && pull(p, off, len)) { s = spanOf(p, off, len); stats.pulled = (stats.pulled || 0) + 1; }
@@ -287,7 +325,11 @@
     if (!m) return realFetch(input, init);           // not in a pack: the host answers (a 404 stays one)
     memberInflight++;
     let buf;
-    try { buf = await bytesOf(m[0], m[1], m[2]); } finally { memberInflight--; pump(); }
+    try { buf = await bytesOf(m[0], m[1], m[2]); }
+    catch (e) {
+      if (!(e && e.buildGone)) { heal(m[0]); if (bad.has(m[0])) bad.get(m[0]).files.add(rel); }
+      throw e;
+    } finally { memberInflight--; pump(); }
     if (m[3]) buf = await gunzip(buf);
     stats.members++; stats.bytes += buf.byteLength;
     if (stats.reads.length < 50000) stats.reads.push([rel, m[0], m[1], m[2]]);

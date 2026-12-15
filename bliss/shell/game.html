@@ -3931,6 +3931,7 @@ async function loadAssets() {
 // to prefetch its block in one request per pack (BLISS_STATIC_API.prefetch; shell/static_fetch.js).
 const STREAM = { idx: null, owned: new Set(), mats: new Set(), lods: new Map(), known: new Set(),
                  state: new Map(),            // "kind:name" -> 'loading' | 'loaded' | 'failed'
+                 defs: new Map(),             // a material's name -> its .bmat (which maps it names)
                  rooms: new Map(),            // a room's name -> the prio it was last prefetched at
                  bootWanted: 0, bootDone: 0, lastTick: 0, every: 250, retryMs: 30000,
                  stats: { requested: 0, loaded: 0, failed: 0, late: 0 } };
@@ -3987,7 +3988,7 @@ function streamRequest(name, kind, prio) {
     // images stream on their own queue (texture streaming) once a drawn room wants them
     promise = fetchQ(PUB_BASE + 'assets/' + name + '.bmat', prio, name + '.bmat', 'json').then(def => {
       if (!def) { STREAM.stats.failed++; return true; }
-      STREAM.stats.loaded++;
+      STREAM.stats.loaded++; STREAM.defs.set(name, def);
       BlissLighting.loadMaterial(name, def, f => PUB_BASE + 'assets/' + encodeURIComponent(f), { lazy: true });
       // MATERIAL REGIONS (docs/lighting.md): the materials a .bmat's "regions" names draw on its faces, so
       // they come with it, at its priority (at most two, as rhi_lighting.js reads them; theirs not followed).
@@ -3998,9 +3999,28 @@ function streamRequest(name, kind, prio) {
   }
   const st = { promise, tries, retryAt: 0 };
   STREAM.state.set(key, st);
-  promise.then(failed => { if (failed && tries < 5) st.retryAt = performance.now() + STREAM.retryMs * (1 << tries); });
+  promise.then(failed => { st.failed = !!failed; if (failed && tries < 5) st.retryAt = performance.now() + STREAM.retryMs * (1 << tries); });
   return promise;
 }
+// A PACK IS BACK (shell/static_fetch.js ▸ 'bliss:pack-back'): what failed while the host was not ready with it is asked for
+// again, at once if a room still wants it. A mesh and a material by name; a map by the material that names it (loaded
+// again, its other maps too); a clip that failed is no longer remembered as silent.
+addEventListener('bliss:pack-back', e => {
+  const files = new Set((e.detail && e.detail.files) || []), pre = PUB_BASE + 'assets/';
+  // (one still being asked for is left to it: the pack is there now)
+  const again = key => { const s = STREAM.state.get(key); if (s && s.failed) STREAM.state.delete(key); };
+  for (const f of files) {
+    if (f.endsWith('.bmesh')) {                          // (a level of detail's failure is its first mesh's)
+      const n = f.slice(pre.length, -6);
+      again('1:' + n);
+      for (const [first, lods] of STREAM.lods) if (lods.includes(n)) again('1:' + first);
+    } else if (f.endsWith('.bmat')) again('0:' + f.slice(pre.length, -5));
+  }
+  for (const [name, def] of STREAM.defs) if (matImages(def).some(i => files.has(pre + i))) STREAM.state.delete('0:' + name);
+  for (const [name, clip] of AUDIO.clips) if (clip === null && audioUrls(name).some(u => files.has(u))) AUDIO.clips.delete(name);
+});
+const matImages = def => ['base', 'normal', 'orm', 'emissive'].flatMap(k => [def[k + '_map'], ...(Array.isArray(def[k + '_maps']) ? def[k + '_maps'] : [])])
+  .filter(f => typeof f === 'string' && f);
 // Called from the frame loop: every STREAM.every ms, what the rooms want now. A room that has just
 // become drawn (a door walked through) has its assets asked for at the front of the queue; one that
 // has just come within a portal, behind them. The clips follow the same rooms (bliss_audio.js).

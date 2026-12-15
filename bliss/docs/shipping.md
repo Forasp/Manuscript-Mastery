@@ -313,8 +313,14 @@ two releases keeps its name, and an old page goes on reading it.
   answer either way for a moment;
 - if it is still missing, the page asks for its own directory. Gone too: **the build is gone**, and the window gets one
   `bliss:build-gone` event. Still there: an ordinary failure, as is any other HTTP error, and the next read asks again.
-- a mesh or material that failed is asked for again while a room still wants it, after 30 s, then twice as long, five
-  times. A pack the host served empty for a while so comes back without a reload.
+- **a pack that is not ready** (empty, the wrong size, or an error) is asked for in the background after 1, 2, 4, 8, 15
+  and 30 s, then once a minute, for about a quarter of an hour. A host can need minutes to have a fresh file everywhere:
+  a deploy was seen to serve two packs empty for about eight. Meanwhile its members fail at once, so they hold up no
+  other download, and the game plays on in what is loaded;
+- when it comes, the window gets a `bliss:pack-back` event with the members that had failed, and the shell asks for them
+  again: meshes, materials, their maps and sounds. No reload, no notice;
+- a mesh or material that failed for another reason is asked for again while a room still wants it, after 30 s, then
+  twice as long, five times.
 
 **What the player sees.** One notice, over everything on the page. The pointer is let go, and the keys stay with the
 notice. Nothing reloads by itself. What is already loaded plays on behind "Keep playing".
@@ -330,7 +336,8 @@ notice. Nothing reloads by itself. What is already loaded plays on behind "Keep 
 **The save is safe from a room that did not load.** A scene's bytes are fetched whole before the world is touched, so a
 failed fetch changes nothing.
 
-**The salt.** Some hosts keep files by their content, and can hold a bad copy of one: that file then answers with an error
+**The salt.** A pack that answers wrongly after a deploy is usually a fresh file the host does not have everywhere yet: wait
+first, it comes by itself, and the page waits for it too. Some hosts keep files by their content, and can hold a bad copy of one: that file then answers with an error
 on every deploy, because the same bytes find the same copy. Set `export.pack_salt` to any new text to give every pack
 other bytes (a few after the last member, which no member lists) and another name. Use it for that only: it makes every
 returning player fetch every pack again. Sprites, scripts and pages are not salted.

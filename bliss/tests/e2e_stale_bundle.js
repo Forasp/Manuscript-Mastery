@@ -199,29 +199,52 @@ const check = (c, m) => { if (!c) throw new Error(m); };
       u.host.answer = q => (q === pack ? { status: 500 } : null);
       check((await loadHall(u.page)).same && await shown(u.page) === null, 'a host answering 500 was taken for a release');
       u.host.answer = null;
+      await u.page.waitForFunction(() => BLISS_STATIC_STATS.packsBack > 0, null, W);      // (asked for in the background)
       check(!(await loadHall(u.page)).same, 'the pack was not asked for again once the host recovered');
       ok('a pack missing for a moment loads on the next try; HTTP 500 fails without a notice, and loads once the host recovers');
       await u.close();
     }
-    // ---- 4. a pack served empty (a host's bad copy): no notice, nothing kept of it, and what it held comes back ----
+    // ---- 4. packs served empty for a while (a host not ready with a fresh file): no notice, the rest of the game
+    // goes on loading, and what they held comes back by itself, with no reload ----
     {
       const t = await open();
       const p = t.page;
-      const mesh = Object.keys(da.files).find(f => f.endsWith('.bmesh')), name = path.basename(mesh, '.bmesh'), pack = '/' + da.packs[da.files[mesh][0]];
-      check(mesh, 'the fixture has no mesh');
+      const mesh = Object.keys(da.files).find(f => f.endsWith('.bmesh')), clip = 'audio/ui_click.wav';
+      check(mesh && da.files[clip], 'the fixture has no mesh or clip');
+      const name = path.basename(mesh, '.bmesh'), empty = new Set([mesh, clip].map(f => '/' + da.packs[da.files[f][0]]));
       let asked = 0;
-      t.host.answer = q => (q === pack && ++asked ? { status: 200, body: '' } : null);
-      // as when its room first wants it: not here, not asked for
-      await p.evaluate(n => { STREAM.retryMs = 1000; delete meshIds[n]; STREAM.state.delete('1:' + n); streamRequest(n, 1, 0); }, name);
-      const failed = n => STREAM.state.get('1:' + n).retryAt > 0 && meshIds[n] === undefined;
-      await p.waitForFunction(failed, name, { timeout: 90000 });
+      t.host.answer = q => (empty.has(q) && ++asked ? { status: 200, body: '' } : null);
+      // as when its room first wants it; the page's own slow retry put out of the way, so that only the pack's return is seen
+      await p.evaluate(([n, c]) => { STREAM.retryMs = 1e9; delete meshIds[n]; STREAM.state.delete('1:' + n);
+        fetch(c).catch(() => AUDIO.clips.set('ui_click', null)); }, [name, clip]);
+      await p.waitForFunction(n => (STREAM.state.get('1:' + n) || {}).failed && AUDIO.clips.get('ui_click') === null, name, { timeout: 90000 });
+      const t0 = Date.now();
+      await p.evaluate(m => fetch(m).catch(() => 0), mesh);
+      check(Date.now() - t0 < 500, 'a read of a pack known not to be ready waited ' + (Date.now() - t0) + ' ms');
       check(await shown(p) === null, 'an empty pack raised the notice');
       t.host.answer = null;
-      const n0 = asked;
-      await p.waitForFunction(n => { streamRequest(n, 1, 0); return meshIds[n] !== undefined; }, name, W);
-      check(n0 >= 3 && await shown(p) === null, `the empty pack was asked for ${n0} times`);
-      ok(`a pack served empty (asked for ${n0} times): no notice, and its mesh loads once the host sends it`);
+      await p.waitForFunction(n => meshIds[n] !== undefined && !AUDIO.clips.has('ui_click'), name, { timeout: 90000 });
+      check(await shown(p) === null, 'the packs came back with a notice');
+      ok(`packs served empty (${asked} answers): no notice, reads of them fail at once, and the mesh and the clip come back by themselves`);
+      // a map that failed: the material that names it is loaded again, and no other
+      const left = await p.evaluate(() => {
+        STREAM.defs.set('t_a', { base_map: 'a.png' }); STREAM.defs.set('t_b', { normal_maps: ['b0.png', 'b1.png'] }); STREAM.defs.set('t_c', { orm_map: 'c.png' });
+        for (const n of ['t_a', 't_b', 't_c']) STREAM.state.set('0:' + n, { promise: Promise.resolve(false), tries: 0, retryAt: 0 });
+        dispatchEvent(new CustomEvent('bliss:pack-back', { detail: { files: ['published/assets/a.png', 'published/assets/b1.png'] } }));
+        return ['t_a', 't_b', 't_c'].filter(n => STREAM.state.has('0:' + n));
+      });
+      check(left.join() === 't_c', 'a map that came back: still remembered as loaded: ' + left);
       await t.close();
+      // ...and on a host without Range, where a whole pack is one answer
+      const u = await open({ range: false });
+      const pack = '/' + da.packs[da.files[HALL][0]];
+      u.host.answer = q => (q === pack ? { status: 200, body: '' } : null);
+      check((await loadHall(u.page)).same && await shown(u.page) === null, 'no Range: an empty pack was taken for a scene, or raised the notice');
+      u.host.answer = null;
+      await u.page.waitForFunction(() => BLISS_STATIC_STATS.packsBack > 0, null, W);
+      check(!(await loadHall(u.page)).same, 'no Range: the pack came back and its scene did not load');
+      ok('the same on a host without Range; and a map that comes back has its material loaded again');
+      await u.close();
     }
     console.log('E2E stale bundle: ALL PASS');
   } catch (e) { console.error('FAIL: ' + (e && e.stack || e)); process.exitCode = 1; }
