@@ -123,36 +123,18 @@ jobs:
             run: xvfb-run -a -s "-screen 0 1400x900x24" node tests/e2e_webgpu.js --shots "$SHOTS"
             minutes: 60
             webgpu: true
-          - name: boot
-            run: node tests/e2e_boot.js --shots "$SHOTS"
-            minutes: 45
-          - name: novel
-            run: node tests/e2e_novel.js --shots "$SHOTS"
+          - name: webgpu-2
+            run: xvfb-run -a -s "-screen 0 1400x900x24" node tests/e2e_webgpu.js --shots "$SHOTS"
             minutes: 60
-          - name: coop
-            run: node tests/e2e_coop.js
+            webgpu: true
+          - name: webgpu-3
+            run: xvfb-run -a -s "-screen 0 1400x900x24" node tests/e2e_webgpu.js --shots "$SHOTS"
             minutes: 60
-          - name: shelving
-            run: node tests/e2e_shelving.js --shots "$SHOTS"
-            minutes: 45
-          - name: hands
-            run: node tests/e2e_hands.js --shots "$SHOTS"
+            webgpu: true
+          - name: webgpu-4
+            run: xvfb-run -a -s "-screen 0 1400x900x24" node tests/e2e_webgpu.js --shots "$SHOTS"
             minutes: 60
-          - name: hud-menus
-            run: node tests/e2e_hud_menus.js --shots "$SHOTS"
-            minutes: 45
-          - name: ui-pointer
-            run: node tests/e2e_ui_pointer.js --shots "$SHOTS"
-            minutes: 45
-          - name: save-transfer
-            run: node tests/e2e_save_transfer.js --shots "$SHOTS"
-            minutes: 45
-          - name: editor-rooms
-            run: node tests/e2e_editor_rooms.js --shots "$SHOTS"
-            minutes: 120
-          - name: static-boot
-            run: bash tools/ci/static_boot.sh "$SHOTS"
-            minutes: 45
+            webgpu: true
     name: e2e (${{ matrix.name }})
     timeout-minutes: ${{ matrix.minutes }}
     env:

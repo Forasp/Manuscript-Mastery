@@ -19,6 +19,8 @@ validation error: lamplight, posed hands, streamed covers. Two things to know:
 
 So the work is split:
 - **`webgpu`** (`tests/e2e_webgpu.js`) checks, in as few frames as it can, what only WebGPU draws.
+  It keeps its picture small: the engine holds a material's prefetch for 4 s from its last ask, and the game asks
+  once a frame, so on frames longer than that a held cover never streams in.
 - **Every other suite** runs on the engine's WebGL2 renderer (`BLISS_E2E_QUERY=gpu=webgl2`, about 0.15-0.25 s a
   frame). They prove the game's behaviour: the same build, scene, simulation, HUD, saves and co-op. They do not
   prove how it looks to a player, because the public site plays on WebGPU only.
