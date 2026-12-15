@@ -1346,6 +1346,16 @@ static void rows_roll() {
     g_rows_moved_n = 0; g_rows_moved_all = false; g_rows_rolled_n = n;
 }
 
+// A LEAP, NOT A MOVE (the pose caches below): an object that covered more in one tick than anything travels (a jump
+// drive, a respawn, a portal) starts its blend where it landed, instead of streaking there. A SPEED, so it means
+// the same at any tick rate (it was metres a tick: the same jump blended at 60 Hz and not at 30).
+static constexpr float LEAP_SPRITE_MPS = 400.f;    // sprites, lights, emitters, decals: 40 m a tick at 10 Hz
+static constexpr float LEAP_TRACKED_MPS = 90.f;    // what world_render_pos tracks (a body, a camera): 3 m a tick at 30 Hz
+static bool pose_leapt(const float* from, const float* to, float mps) {
+    const float most = mps * float(g_engine.sim_dt_ms()) / 1000.f;
+    const float dx = to[0] - from[0], dy = to[1] - from[1], dz = to[2] - from[2];
+    return dx * dx + dy * dy + dz * dz > most * most;
+}
 static void ensure_sprite_cache() {
     if (g_engine.current_tick() == g_spr_seen_tick) return;    // rolled already for this tick
     BLISS_PROF_SCOPE("render.cache_sprites");
@@ -1363,8 +1373,7 @@ static void cache_sprite_poses() {
         float c[7]; pose_floats(g_entities.world(e), c);
         float* cur = g_spr_curr[e]; float* prv = g_spr_prev[e];
         // fresh (not cached last tick) or a leap (a jump drive, a respawn): no blend from where it was
-        const float dx = c[0] - cur[0], dy = c[1] - cur[1], dz = c[2] - cur[2];
-        const bool fresh = g_spr_stamp[e] != g_spr_tick - 1 || dx * dx + dy * dy + dz * dz > 40.f * 40.f;
+        const bool fresh = g_spr_stamp[e] != g_spr_tick - 1 || pose_leapt(cur, c, LEAP_SPRITE_MPS);
         for (int k = 0; k < 7; ++k) { prv[k] = fresh ? c[k] : cur[k]; cur[k] = c[k]; }
         g_spr_stamp[e] = g_spr_tick;
     }
@@ -7496,15 +7505,31 @@ BLISS_EXPORT void bliss_net_shell_arriving(int n) {
 BLISS_EXPORT int bliss_sim_hold_allowed() { return game::world_sim_hold_allowed() ? 1 : 0; }
 BLISS_EXPORT int bliss_net_host_paused() { return game::world_net_host_paused() ? 1 : 0; }
 BLISS_EXPORT int bliss_net_leave_reason(int slot) { return game::world_net_leave_reason(slot); }
-// THE PAGE (2026-11-28): the player shell says when the tab is hidden or shown, and when the page
-// is about to stop (game_registry.h ▸ the page). Between frames only; this peer only.
+// THE PAGE (2026-11-28): the player shell says when the tab is hidden or shown, and when the
+// player asks it for a save (game_registry.h ▸ the page). Between frames only; this peer only.
 static bool g_page_hidden = false;
-// the shell's page events: 1 hidden, 2 visible, 3 save now (game::GamePageEvent)
+// the last PAGE_SAVE_ASKED: the game's answer (0 none, 1 saved, 2 nothing to save, -1 not saved), and whether a
+// write it made was refused or failed (bliss_page_save_result)
+static int g_page_save_answer = 0;
+static std::string g_page_save_why;
+static bool g_page_write_refused = false, g_page_write_failed = false, g_build_gone = false;
+BLISS_EXPORT void bliss_build_gone_feed() { g_build_gone = true; }
+// may a message offer to save? Not without a hook to answer it, nor where saves are refused (a joiner's world is the
+// host's: world_net_may_save)
+BLISS_EXPORT int bliss_page_save_offered() { return game::game_page_hook_count() > 0 && game::world_net_may_save() ? 1 : 0; }
+// the shell's page events: 1 hidden, 2 visible (game::GamePageEvent; a save asked for: bliss_page_save_asked)
 BLISS_EXPORT void bliss_page_event(int ev) {
     if (ev == game::PAGE_HIDDEN) g_page_hidden = true;
     else if (ev == game::PAGE_VISIBLE) g_page_hidden = false;
     game::game_page_event(ev);
 }
+// PAGE_SAVE_ASKED: the player pressed save on a message of the shell's
+BLISS_EXPORT void bliss_page_save_asked() {
+    g_page_save_answer = 0; g_page_save_why.clear();
+    g_page_write_refused = g_page_write_failed = false;
+    game::game_page_event(game::PAGE_SAVE_ASKED);
+}
+BLISS_EXPORT const char* bliss_page_save_why() { return g_page_save_why.c_str(); }
 BLISS_EXPORT int bliss_shell_req_count() { return g_req_count; }
 BLISS_EXPORT int bliss_shell_req_kind(int i) { return (i >= 0 && i < g_req_count) ? g_reqs[i].kind : 0; }
 BLISS_EXPORT int bliss_shell_req_arg(int i) { return (i >= 0 && i < g_req_count) ? g_reqs[i].arg : 0; }
@@ -8170,12 +8195,13 @@ static i32 g_trk_e[TRACK_MAX];
 static float g_trk_prev[TRACK_MAX][7], g_trk_curr[TRACK_MAX][7];
 static u64 g_trk_tick[TRACK_MAX], g_trk_asked[TRACK_MAX];
 static u32 g_trk_n = 0;
-static constexpr float TRACK_LEAP_M = 3.f;    // more than this in one tick is a jump, not a walk (90 m/s at 30 Hz)
+static constexpr u32 TRACK_IDLE_S = 4;        // an entry nobody has asked for in this long gives up its place
 static void track_roll() {
+    const u64 idle = u64(TRACK_IDLE_S) * u64(g_engine.sim_hz());
     for (u32 i = 0; i < g_trk_n; ) {
         const i32 e = g_trk_e[i];
-        // not asked for in 4 seconds' worth of ticks, or gone: its place goes to the last entry
-        if (!g_entities.alive(e) || g_spr_tick - g_trk_asked[i] > 120) {
+        // not asked for in TRACK_IDLE_S, or gone: its place goes to the last entry
+        if (!g_entities.alive(e) || g_spr_tick - g_trk_asked[i] > idle) {
             --g_trk_n;
             if (i != g_trk_n) {
                 g_trk_e[i] = g_trk_e[g_trk_n]; g_trk_tick[i] = g_trk_tick[g_trk_n]; g_trk_asked[i] = g_trk_asked[g_trk_n];
@@ -8186,8 +8212,7 @@ static void track_roll() {
         }
         float c[7]; pose_floats(g_entities.world(e), c);
         float* cur = g_trk_curr[i]; float* prv = g_trk_prev[i];
-        const float dx = c[0] - cur[0], dy = c[1] - cur[1], dz = c[2] - cur[2];
-        const bool fresh = g_trk_tick[i] != g_spr_tick - 1 || dx * dx + dy * dy + dz * dz > TRACK_LEAP_M * TRACK_LEAP_M ||
+        const bool fresh = g_trk_tick[i] != g_spr_tick - 1 || pose_leapt(cur, c, LEAP_TRACKED_MPS) ||
                            (g_snap_n && snap_wanted(e));
         for (int k = 0; k < 7; ++k) { prv[k] = fresh ? c[k] : cur[k]; cur[k] = c[k]; }
         g_trk_tick[i] = g_spr_tick;
@@ -8462,6 +8487,9 @@ void world_set_sim_paused(bool on) {
 bool world_sim_hold_allowed() { return !net_others_present(); }
 bool world_sim_paused() { return g_sim_held; }
 bool world_page_hidden() { return g_page_hidden; }
+void world_page_saved(bool ok, const char* why) { g_page_save_answer = ok ? 1 : -1; g_page_save_why = !ok && why ? why : ""; }
+void world_page_nothing_to_save() { g_page_save_answer = 2; g_page_save_why.clear(); }
+bool world_build_gone() { return g_build_gone; }
 int world_snapshot_take() { const int n = bliss_snapshot_write(); return n > 0 ? n : 0; }
 const unsigned char* world_snapshot_buffer() { return reinterpret_cast<const unsigned char*>(bliss_snapshot_buffer()); }
 void world_snapshot_restore(const unsigned char* bytes, int len) {
@@ -8503,7 +8531,7 @@ const char* world_serial_scene(const unsigned char* bytes, int len, int i) {
 // per-player profile, say — opts in with world_net_allow_joiner_files(true).
 static bool file_writes_refused() { return g_world_foreign && !g_joiner_files_allowed; }
 bool world_file_write(const char* name, const unsigned char* data, int len) {
-    if (file_writes_refused()) return false;
+    if (file_writes_refused()) { g_page_write_refused = true; return false; }
     if (!name || !name[0] || len < 0 || (len > 0 && !data)) return false;
     FileRec* f = file_find(name);
     if (!f) { g_files.push_back(FileRec{}); f = &g_files.back(); f->name = name; }
@@ -9816,6 +9844,7 @@ static const char* g_argv0 = "bliss_smoke";   // the lanes that run themselves a
 #include "reading_test.inc"       // bliss_smoke --reading
 #include "material_prefetch_test.inc"   // bliss_smoke --material-prefetch
 #include "outline_test.inc"             // bliss_smoke --outline
+#include "leap_test.inc"                // bliss_smoke --leap
 
 int main(int argc, char** argv) {
     using namespace game;
@@ -9841,6 +9870,7 @@ int main(int argc, char** argv) {
     if (argc > 1 && !std::strcmp(argv[1], "--reading")) return reading_test();
     if (argc > 1 && !std::strcmp(argv[1], "--material-prefetch")) return material_prefetch_test();
     if (argc > 1 && !std::strcmp(argv[1], "--outline")) return outline_test();
+    if (argc > 1 && !std::strcmp(argv[1], "--leap")) return leap_test();
     if (argc > 1 && !std::strcmp(argv[1], "--scene-capacity")) {
         const int rc = scene_capacity();
         if (rc) std::fprintf(stderr, "scene capacity: FAILED\n");
@@ -13376,6 +13406,9 @@ int main(int argc, char** argv) {
         scene_finish();
         g_engine.reset_sim();
         for (int f = 0; f < 10; ++f) bliss_frame(16.6667);
+        // the shell's save button (docs/shipping.md ▸ A page open across a release): offered with a page hook, not to a joiner
+        game::game_register_page_hook([](int) {});
+        if (!bliss_page_save_offered()) { std::fprintf(stderr, "rules: solo is not offered a save\n"); return 1; }
         if (game::world_net_host_paused() || !game::world_net_may_save()) { std::fprintf(stderr, "rules: solo is paused or may not save\n"); return 1; }
         if (!bliss_net_host(0)) { std::fprintf(stderr, "rules: host did not open\n"); return 1; }
         const u64 base = g_engine.current_tick();
@@ -13428,6 +13461,7 @@ int main(int argc, char** argv) {
         nseen = 0;
         size_t next = 0;
         if (game::world_net_may_save()) { std::fprintf(stderr, "rules: a joiner may save the host's world\n"); return 1; }
+        if (bliss_page_save_offered()) { std::fprintf(stderr, "rules: a joiner is offered a save it may not make\n"); return 1; }
         game::world_net_allow_joiner_files(true);
         const bool opted = game::world_net_may_save();
         game::world_net_allow_joiner_files(false);

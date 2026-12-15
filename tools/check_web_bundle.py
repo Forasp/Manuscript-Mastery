@@ -11,13 +11,14 @@ Fails (exit 1) on any of:
   - the pages: index.html must be the browser gate (window.BLISS_GATE going on to play.html, the
     supported-browsers splash, the game's title); play.html must be the shipped game page
     (BLISS_SHIPPED, the static packs, the title); no other page (editor.html, game.html, a dev
-    page) ships; no _headers; a data/dir.json that does not parse, names a pack the bundle
+    page) ships; no _headers; a data/dir-<hash>.json that is missing or does not parse, names a pack the bundle
     lacks, or puts a member past the end of its pack;
   - a config that names an entrypoint or any binding (the host must stay assets-only: no code,
     nothing metered);
   - any finding of tools/prepush_scan.py over the bundle (personal data, local paths, secrets).
 Prints a one-line summary on success.
 """
+import hashlib
 import json
 import os
 import re
@@ -93,29 +94,47 @@ def main(argv):
     if '_headers' not in files:
         problems.append('no _headers (copy deploy/web/_headers into the bundle)')
 
-    dir_json = os.path.join(root, 'data', 'dir.json')
-    if os.path.exists(dir_json):
+    # the packs' directory, named by its content (data/dir-<hash>.json); the page names it
+    data = os.path.join(root, 'data')
+    dirs = [n for n in (os.listdir(data) if os.path.isdir(data) else []) if re.fullmatch(r'dir(-[0-9a-f]+)?\.json', n)]
+    if os.path.isdir(data) and len(dirs) != 1:
+        problems.append(f'data/ holds {len(dirs)} pack directories (dir-<hash>.json), not one')
+    for name in dirs:
+        rel_dir = 'data/' + name
+        dir_json = os.path.join(data, name)
         try:
             with open(dir_json, encoding='utf-8') as f:
                 d = json.load(f)
         except ValueError as e:
-            problems.append(f'data/dir.json does not parse: {e}')
-            d = None
-        if isinstance(d, dict):
-            members = d.get('files') or {}
-            sizes = {}
-            for rel, m in members.items():
-                if not (isinstance(m, list) and len(m) >= 3):
-                    problems.append(f'data/dir.json: member {rel} is not [pack, offset, length, ...]')
-                    continue
-                pack = f'data/{m[0]}.pack'
-                if pack not in sizes:
-                    full = os.path.join(root, pack)
-                    sizes[pack] = os.path.getsize(full) if os.path.exists(full) else None
-                    if sizes[pack] is None:
-                        problems.append(f'data/dir.json names {pack}, which the bundle lacks')
-                if sizes[pack] is not None and m[1] + m[2] > sizes[pack]:
-                    problems.append(f'data/dir.json: {rel} ends past the end of {pack}')
+            problems.append(f'{rel_dir} does not parse: {e}')
+            continue
+        packs, want = d.get('packs'), d.get('sizes')
+        if not (isinstance(packs, list) and isinstance(want, list) and len(packs) == len(want)):
+            problems.append(f'{rel_dir} does not list its packs and their sizes')
+            continue
+        play = os.path.join(root, 'play.html')
+        if os.path.exists(play):
+            with open(play, encoding='utf-8', errors='replace') as f:
+                page = f.read()
+            for n in [rel_dir] + packs:
+                if f'"{n}"' not in page:
+                    problems.append(f'play.html does not name {n}')
+        for pack, size in zip(packs, want):
+            full = os.path.join(root, pack)
+            if not os.path.exists(full):
+                problems.append(f'{rel_dir} names {pack}, which the bundle lacks')
+                continue
+            if os.path.getsize(full) != size:
+                problems.append(f'{pack} is {os.path.getsize(full)} bytes; {rel_dir} says {size}')
+            with open(full, 'rb') as f:
+                digest = hashlib.sha256(f.read()).hexdigest()
+            if os.path.basename(pack) != digest[:20] + '.pack':
+                problems.append(f'{pack} is not named by its content ({digest[:20]})')
+        for rel, m in (d.get('files') or {}).items():
+            if not (isinstance(m, list) and len(m) >= 3 and 0 <= m[0] < len(packs)):
+                problems.append(f'{rel_dir}: member {rel} is not [pack, offset, length, ...]')
+            elif m[1] + m[2] > want[m[0]]:
+                problems.append(f'{rel_dir}: {rel} ends past the end of {packs[m[0]]}')
 
     if config:
         with open(config, encoding='utf-8') as f:

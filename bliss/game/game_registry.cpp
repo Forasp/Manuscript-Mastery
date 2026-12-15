@@ -99,6 +99,7 @@ void game_register_page_hook(GamePageHook fn) {
     for (int i = 0; i < g_page_hook_count; ++i) if (g_page_hooks[i] == fn) return;
     if (g_page_hook_count < 8) g_page_hooks[g_page_hook_count++] = fn;
 }
+int game_page_hook_count() { return g_page_hook_count; }
 void game_page_event(int event) {
     for (int i = 0; i < g_page_hook_count; ++i) g_page_hooks[i](event);
 }
