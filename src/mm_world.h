@@ -254,6 +254,7 @@ int  open_container(int e);                // `e` is (a part of) the open Book D
 int  drop_hopper();                        // the hopper, or -1
 bool drop_lid_shut(int e);                 // `e` is the hopper or its lid (or a part of either), and the lid is shut
 bool drop_hopper_part(int e);              // `e` is the hopper, its lid, or a part of either
+void glass_lid_tick(LibraryState* lib);    // the Glass Case's lid, thrown back once its puzzle opens it
 void drop_lid_tick(LibraryState* lib);     // the swing, and its place after a load
 bool controls_open();                      // Pause > Controls
 // CO-OP BY ROOM CODE (mm_coop.cpp): the title's Join co-op panel and the pause card's host line (presentation)

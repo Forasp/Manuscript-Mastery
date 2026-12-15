@@ -29,6 +29,11 @@ static int house_reach() {
         if (!flag("case-open")) for (int f = 0; f < MM_FLAG_CAP; ++f) if (!library()->flags[f]) { library()->flags[f] = i32(name_hash("case-open")); break; }
     }
     ticks(3);
+    if (const int lid = find_object("Glass Case Lid"); lid >= 0) {   // (a lid of its own: thrown back, or the book under it is shut in)
+        const bliss::Transform& w = game::W_entities().world(lid);
+        const Vec3fp edge = bliss::q_rotate(w.rot, Vec3fp{ fp::from_int(0), fp::from_int(0), fp::from_int(-1) });   // from its hinge to its front edge
+        CHECK(stuck_f(edge.y) > 0.9f);
+    }
     const float reach = float(P(g_pl)->reach) / 1000.f, eye_h = float(P(g_pl)->eye_height) / 1000.f;
     std::unordered_map<int, int> seen_in;                     // (every item is looked for once; what is in no room is said)
     int bad = 0, looked = 0, waiting = 0, n_forgiven = 0, by_spell = 0;

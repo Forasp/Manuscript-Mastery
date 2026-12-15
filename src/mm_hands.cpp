@@ -1555,19 +1555,31 @@ bool drop_hopper_part(int e) {
     for (int k = e; k > 0 && ents.is_object(k); k = ents.parent(k)) if (k == hopper || k == lid) return true;
     return false;
 }
+static bool glass_case_open(const LibraryState* lib) {
+    static const u32 open = name_hash("case-open");             // (dream-gallery.sleeping-lock)
+    for (int f = 0; f < MM_FLAG_CAP; ++f) if (u32(lib->flags[f]) == open) return true;
+    return false;
+}
 int open_container(int e) {
     const LibraryState* lib = library();
     if (!lib || e < 0) return -1;
     if (lib->drop_lid > 0 && drop_hopper_part(e)) return drop_hopper();
-    const int glass = find_object("The Glass Case");
+    const int glass = find_object("The Glass Case"), lid = find_object("Glass Case Lid");
     auto& ents = game::W_entities();
     for (int k = e; glass >= 0 && k > 0 && ents.is_object(k); k = ents.parent(k))
-        if (k == glass) {
-            static const u32 open = name_hash("case-open");     // (dream-gallery.sleeping-lock: "the glass case stands open")
-            for (int f = 0; f < MM_FLAG_CAP; ++f) if (u32(lib->flags[f]) == open) return glass;
-            return -1;
-        }
+        if (k == glass || k == lid) return glass_case_open(lib) ? glass : -1;
     return -1;
+}
+// THE GLASS CASE'S LID (the Dream Gallery; a thing of its own, its origin on its hinge): thrown back 100 degrees about the
+// hinge, its collider with it, once the night is slept (the flag "case-open", saved). Nobody is there to see it swing, so
+// it is simply found open, and after a load too
+void glass_lid_tick(LibraryState* lib) {
+    const int lid = find_object("Glass Case Lid"), glass = find_object("The Glass Case");
+    if (lid < 0 || glass < 0 || !glass_case_open(lib)) return;
+    const u32 half = u32(i64(50) * 4294967296LL / 360LL);       // half of 100 degrees
+    const bliss::Quatfp want = bliss::q_mul(game::W_entities().local(glass).rot, bliss::Quatfp{ bliss::fp_sin(half), fp::from_int(0), fp::from_int(0), bliss::fp_cos(half) });
+    bliss::Quatfp& at = game::W_entities().local(lid).rot;
+    if (at.x.raw != want.x.raw || at.y.raw != want.y.raw || at.z.raw != want.z.raw || at.w.raw != want.w.raw) at = want;
 }
 void drop_lid_tick(LibraryState* lib) {
     if (lib->drop_lid <= 0) return;
