@@ -6,6 +6,13 @@ read what they teach, work out their curses and combinations, and put the
 library right, room by room. The game is built on its own C++/WebGPU engine,
 Bliss, which lives in `bliss/`.
 
+## Status
+
+The game is in early development. It is playable at
+https://manuscriptmastery.app in a browser with WebGPU. Most of the writing
+(books, lore, interface text) and art in this repository is placeholder,
+standing in while the game's systems are built, and will be replaced.
+
 ## Repository layout
 
 | Path | What |
