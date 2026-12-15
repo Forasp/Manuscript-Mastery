@@ -1873,7 +1873,11 @@ def flett_shelves():
         for k in range(8):
             if z == 3 and k == 4:
                 continue                                              # open over the entrance
-            r.put('SM_Gallery_Round_R9', 0, 0, z, 45 * k)
+            # the segment over each spiral below has a well (build_props_9_24.WELL_VARIANTS: the last spiral turns the
+            # other way round its well, clear of the 9 m ring's case)
+            well = 45 * k == (225 - 90 * (ring)) % 360
+            r.put(('SM_Gallery_Round_R9_Well_B' if ring == 2 else 'SM_Gallery_Round_R9_Well') if well else 'SM_Gallery_Round_R9',
+                  0, 0, z, 45 * k)
         for k in range(8):
             a = math.radians(45 * k + 15 * ring + 22.5)
             if z == 3 and abs(math.degrees(a) % 360 - 180) < 25:
@@ -1883,7 +1887,8 @@ def flett_shelves():
             r.cases['SM_Bookcase_Standard'] = r.cases.get('SM_Bookcase_Standard', 0) + 1
     for k, a in enumerate((135, 225, 315)):
         rad = math.radians(a)
-        r.put('SM_Stair_Spiral_Iron', 7.6 * math.sin(rad), 7.6 * math.cos(rad), 3 * k, 0, note='the spiral up to the next ring')
+        r.put('SM_Stair_Spiral_Iron', 7.6 * math.sin(rad), 7.6 * math.cos(rad), 3 * k, (0, 270, 60)[k],
+              note='the spiral up to the next ring')            # turned to land on its well's floor
     r.put('SM_Lectern', 0, 0, 0, 0, note='the logbook lectern (1937 missing)')
     r.marker('flett-shelves.logbook', 0, 0, 1.1, 0, 'the logbook: a gap where 1937 should continue (C-27)')
     r.light(0, 0, 11.0, kind='spot', colour='#FFE9C0', intensity=3.0, rng=14, note='the lamp-room light')
