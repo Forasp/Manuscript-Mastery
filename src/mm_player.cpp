@@ -2006,7 +2006,8 @@ bool mm_frame(double now_ms, float dt) {
     // menu, the title and the reader to close, and holds the keys while it is up
     const bool learned_keys = learned_popup_frame(in, pe, settings_keys || g_title == 1 || g_title_card || g_pause_open ||
                                                   g_controls_open || coop_join_open() || g_bag_open || g_craft_open || g_upgrade_open ||
-                                                  g_run_panel || g_journal || p->reading >= 0 || game::world_ui_focus() >= 0);
+                                                  g_run_panel || g_journal || p->reading >= 0 || game::world_ui_focus() >= 0 ||
+                                                  (library() && library()->turning));   // (not over the Turning: the next turn shows it)
     const bool typing = settings_keys || learned_keys || g_pause_open || g_title == 1 || game::world_ui_focus() >= 0;
     {   // the nav layer while a menu holds the screen (above); off in play, so the pad's buttons are the game's actions
         const bool want_nav = g_title == 1 || g_pause_open || settings_keys || g_bag_open || g_craft_open || g_upgrade_open || g_run_panel;
@@ -2226,6 +2227,22 @@ bool mm_frame(double now_ms, float dt) {
     const bool ui_spent = ui_click != -1 || (menu_up && in.button_pressed(0));
     const bool click_spent = !typing && (look_click_takes_lock(pressed(in, A.grab) && !ui_spent && !menu_up) || g_click_resumed);
     g_click_resumed = false;
+    // THE TURNING: the library complete, the house goes dark: the host begins the next turn (NG+), the bridge room
+    // first; a few seconds first, for the last shelf's beat (writing's endings check G14: the card stands there).
+    // NOT A KEY'S: it was among the verbs below, so anything that had the keys (the learned card, come up in a world just
+    // loaded) held the house in the dark for as long as it stood. It waits only with the house: paused, or under the title
+    {
+        // (the beat by the frames' own time, not the wall clock: a run driven faster than real time, the slice's, holds
+        //  it as long in its own time; a load begins it again)
+        static double turning_held = -1.0;
+        static int turning_stamp = -1;
+        if (turning_stamp != hud_stamp()) { turning_stamp = hud_stamp(); turning_held = -1.0; }
+        const LibraryState* lb = library();
+        if (!lb || !lb->turning) turning_held = -1.0;
+        else if (!lb->paused && g_title != 1) turning_held = turning_held < 0.0 ? 0.0 : turning_held + double(dt) * 1000.0;
+        // (NEW GAME PLUS AFTER ANY ENDING, a design ruling: the title's NG+ row reads it from the save, g_ngplus_after_load)
+        if (lb && lb->turning && !lb->paused && g_title != 1 && !g_run.active && net_is_host() && turning_held >= TURNING_BEAT_MS) request_run(true, now_ms);
+    }
     if (!typing && !click_spent) {
         if (pressed(in, A.grab) && !ui_spent) {
             if (!holding && v.target >= 0) game::world_cmd_game(OP_GRAB, pe, v.target, 0, 0, 0);
@@ -2284,18 +2301,6 @@ bool mm_frame(double now_ms, float dt) {
             const LibraryState* lb = library();
             if (lb && (lb->run_end || lb->turned || lb->ending)) request_run(true, now_ms);
             else say(MSG_INFO, "endings.ngplus.after_ending", "New Game Plus opens once an ending has been tried.");
-        }
-        // THE TURNING: the library complete, the house goes dark: the host begins the next turn (NG+), the bridge room
-        // first; a few seconds first, for the last shelf's beat (writing's endings check G14: the card stands there)
-        {
-            // (the beat by the frames' own time, not the wall clock: a run driven faster than real time, the slice's, holds
-            //  it as long in its own time)
-            static double turning_held = -1.0;
-            const LibraryState* lb = library();
-            if (!lb || !lb->turning) turning_held = -1.0;
-            else turning_held = turning_held < 0.0 ? 0.0 : turning_held + double(dt) * 1000.0;
-            // (NEW GAME PLUS AFTER ANY ENDING, a design ruling: the title's NG+ row reads it from the save, g_ngplus_after_load)
-            if (lb && lb->turning && !g_run.active && net_is_host() && turning_held >= TURNING_BEAT_MS) request_run(true, now_ms);
         }
         // the bag of holding: holding something puts it in; empty hands take the last out
         // THE BAG (B) and CRAFTING (Y) PANELS (the director's HUD: the menu panels in its style): B opens the bag's list, Up/Down
