@@ -126,7 +126,7 @@ before `damaged_text` is replaced by `text` (see below).
 | `text` | R unless tome | block string | The book's readable text, in the markup below. |
 | `chapters` | R if tome | list | `- { title: "I. Of Lamps", text: \| ... }`. Each chapter ≤ 900 words, and a whole tome is 1,000–4,000 words. |
 | `damaged_text` | | block string | Shown instead of `text` while `physical.condition` is `torn`, `burned` or `water-damaged` and the book is unmended. It should be a recognisably broken version of `text`, using `{illegible}`. |
-| `drop_cap` | | bool | Default `true`: a drop cap on the first paragraph of the text and of each chapter. |
+| `drop_cap` | | bool | Default `true` for a book, `false` for a `kind: document`: a drop cap on the first paragraph of the text and of each chapter. |
 | `still` | | bool | Stratum III only: its future has become impossible, so the text no longer rearranges and the band loses its glow (keepers-order.md § 1). Default `false`. A still book has no `variants`. |
 | `variants` | | list | Stratum III `text-rearranges` only: `- { paragraph: 3, text: "…" }`. Alternate versions of a paragraph (1-based, as for marginalia). Each time the book is opened, the renderer picks the original or one variant. A variant must be the same passage, subtly rewritten, not a new one. |
 | `whole` | | bool | **Never cut into volumes**: the book is one item holding all its paragraphs, because a puzzle counts it at one named home (Wen's five-slot shelf, the Map Gallery's chart hooks). Set it on every member of such a set. |

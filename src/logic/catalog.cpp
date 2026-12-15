@@ -540,6 +540,7 @@ bool load_items(Catalog& cat, const JDoc& d, const JVal* arr, bool books, char* 
         if (*d.str(c, "book")) { it.book_hash = fact_hash(d.str(c, "book")); it.primary = d.flag(c, "primary", false); }
         it.secret = d.flag(c, "secret", false);
         it.bulky = d.flag(c, "bulky", false);
+        it.no_drop_cap = !d.flag(c, "drop_cap", true);
         it.torn = d.flag(c, "torn", false) || !std::strcmp(d.str(c, "condition"), "torn");
         for (const JVal* sv = d.first(d.get(c, "seasons")); sv; sv = d.next(sv)) {
             int sn;

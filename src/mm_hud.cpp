@@ -24,6 +24,7 @@
 #include <cstdio>
 #include <cstdlib>
 #include <cstring>
+#include <string>
 #include <vector>
 
 // the engine's frame counter (bliss shell/main.cpp, both builds): source_of's read table, once a frame
@@ -314,7 +315,9 @@ void define_book_styles() {
     static bool done = false;
     if (done) return;
     done = true;
-    game::world_ui_text_style("title", "size=135% b align=center after=4");
+    // (drop=0: a title never takes a drop cap. The reading view gives one to a text's first paragraph when that paragraph
+    //  says nothing of its own, and the first paragraph here is always the title)
+    game::world_ui_text_style("title", "size=135% b align=center after=4 drop=0");
     game::world_ui_text_style("byline", "i align=center after=2");
     game::world_ui_text_style("call", "size=85% align=center color=#9a8a6a after=14");
     game::world_ui_text_style("heading", "size=120% b align=center before=8 after=6");
@@ -322,6 +325,7 @@ void define_book_styles() {
     game::world_ui_text_style("quote", "i indent=24 after=6");
     game::world_ui_text_style("body", "align=justify indent=18 lh=1.35 after=4");
     game::world_ui_text_style("first", "align=justify lh=1.35 after=4 drop=3 dropcolor=#8a1c1c");
+    game::world_ui_text_style("plain", "align=justify lh=1.35 after=4 drop=0");   // the first paragraph of a text with no drop cap
     // each hand writes in its own face and ink (project/data/wheel.json "hands"). The Commonplace Book is NOT written
     // in the green hand: who writes green is inference only, never engineered (the lead, 2026-11-28)
     const Catalog& cat = catalog();
@@ -1951,6 +1955,11 @@ void hud_frame(int, HudState* h, float dt_ms) {
         // layout is defined (the native shell, a form art has none for), the panel as before
         static int held_item = -1, held_mask = -1;
         static bool held_open = false;
+        // A LOOSE SHEET HAS A BACK: its even pages (0, 2, ..) are on the front and its odd ones on the back. The two layouts
+        // differ only in the paper, so the text falls on the same pages and a turn opens it again on the other side
+        static bool sheet = false;
+        static std::string sheet_text;                         // (g_rich is the journal's and others' too)
+        const auto sheet_side = [](int page) { return (page & 1) ? "reading_sheet_back" : "reading_sheet"; };
         if (held_open && (!d || held_item != p->reading)) {
             game::world_reading_close();
             held_open = false;
@@ -1983,8 +1992,12 @@ void hud_frame(int, HudState* h, float dt_ms) {
                     if (tv) std::snprintf(g_withnotes, sizeof(g_withnotes), "%s", catalog().text.data() + d->turned_text);
                     else text_with_notes(catalog(), it->cat, u32(p->reading_notes), g_withnotes, int(sizeof(g_withnotes)), true);
                     markup_to_rich(g_withnotes, g_rich + n, int(sizeof(g_rich)) - n);
-                    const char* layout = reading_layout_of(p->reading);
+                    if (d->no_drop_cap)                              // (the tags are the same length: changed in place)
+                        if (char* f = std::strstr(g_rich + n, "<p=first>")) std::memcpy(f, "<p=plain>", 9);
                     const int keep = held_open ? game::world_reading_page() : 0;     // a margin note shown: the same page
+                    const char* layout = reading_layout_of(p->reading);
+                    sheet = !std::strcmp(layout, "reading_sheet");
+                    if (sheet) layout = sheet_side(keep);
                     g_reading_spread = 0;
                     g_reading_pages = 0;
                     bool opened = false;
@@ -2025,6 +2038,7 @@ void hud_frame(int, HudState* h, float dt_ms) {
                         held_open = true;
                         held_item = p->reading;
                         held_mask = p->reading_notes;
+                        if (sheet) sheet_text = g_rich;
                         set_text(h->reader_rich, "");
                     } else {
                         held_open = false;
@@ -2063,7 +2077,8 @@ void hud_frame(int, HudState* h, float dt_ms) {
                         if (!dir) continue;
                         const int before = game::world_reading_page();
                         game::world_reading_turn(dir);
-                        if (game::world_reading_page() != before) {
+                        if (const int now = game::world_reading_page(); now != before) {
+                            if (sheet && ((now ^ before) & 1)) game::world_reading_open(sheet_side(now), sheet_text.c_str(), now);
                             g_hands_turn = true;              // the hands turn it too (read_turn, the book's width)
                             if (hf == FORM_SCROLL) sfx_event("read.scroll.creak");
                             else if (hf == FORM_FOLIO) sfx_event("book.page_turn_folio");

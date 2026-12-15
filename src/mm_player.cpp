@@ -590,8 +590,9 @@ Held held_of(int e) {
 bool g_hands_turn = false;
 int g_hands_scene_gen = 0;
 
-// THE HELD READING VIEW'S LAYOUT for a thing (art's cut-outs, reading_<form>.png): its form by its mesh (SM_Vol_<Form>_<mm>),
-// a sheet (SM_Doc_*) on the octavo's page; "" when it has no mesh to say
+// THE HELD READING VIEW'S LAYOUT for a thing (art's cut-outs, reading_<form>.png): its form by its mesh (SM_Vol_<Form>_<mm>);
+// a letter or any loose document (SM_Doc_*) is a single sheet of paper, reading_sheet (its back, reading_sheet_back, is
+// mm_hud's as the page turns), but for the few documents that are bound; "" when it has no mesh to say
 const char* reading_layout_of(int e) {
     auto& comps = game::W_comps();
     static int f_mesh = -2;
@@ -603,6 +604,15 @@ const char* reading_layout_of(int e) {
     if (T.mesh < 0 || f_mesh < 0 || e < 0 || !comps.has(u32(T.mesh), e)) return "";
     const char* m = game::W_table().get_str(u32(comps.get_field(u32(T.mesh), e, u32(f_mesh))));
     if (!m) return "";
+    // (by the whole name, before the forms below: "The Ledger of Returns" is not a form's name that happens to match)
+    static const struct { const char* mesh; const char* layout; } BOUND[] = {
+        { "SM_Doc_TheLedgerOfReturns", "reading_ledger" }, { "SM_Doc_TheRecordOfTheEleventhWorld", "reading_ledger" },
+        { "SM_Doc_TheRegisterBegun", "reading_quarto" }, { "SM_Doc_AChildsNotebookInGreen", "reading_octavo" },
+        { "SM_Doc_TheCommissionersMinorityReport", "reading_octavo" } };
+    for (const auto& b : BOUND) if (!std::strcmp(m, b.mesh)) return b.layout;
+    if (!std::strncmp(m, "SM_Doc_", 7)) return "reading_sheet";
+    if (const ItemState* it = state_of<ItemState>(T.item, e))      // a document with no art of its own (a card, a bundle's mesh)
+        if (it->cat >= 0 && !std::strcmp(catalog().items[it->cat].kind, "document")) return "reading_sheet";
     static const struct { const char* mesh; const char* layout; } FORMS[] = {
         { "Duodecimo", "reading_duodecimo" }, { "Octavo", "reading_octavo" }, { "Quarto", "reading_quarto" },
         { "Folio", "reading_folio" }, { "Scroll", "reading_scroll" }, { "Tablet", "reading_tablet" }, { "Ledger", "reading_ledger" } };
@@ -618,11 +628,12 @@ namespace {
 constexpr bool READ_CLIPS_BY_FORM = true;
 const char* read_hold_clip(const char* layout) {
     if (!READ_CLIPS_BY_FORM || !layout) return "read_hold";
-    if (!std::strcmp(layout, "reading_duodecimo") || !std::strcmp(layout, "reading_scroll") || !std::strcmp(layout, "reading_tablet"))
+    if (!std::strcmp(layout, "reading_duodecimo") || !std::strcmp(layout, "reading_scroll") || !std::strcmp(layout, "reading_tablet") ||
+        !std::strncmp(layout, "reading_sheet", 13))
         return "read_hold_narrow";
     if (!std::strcmp(layout, "reading_quarto") || !std::strcmp(layout, "reading_ledger")) return "read_hold_wide";
     if (!std::strcmp(layout, "reading_folio")) return "read_hold_folio";
-    return "read_hold";                                                   // the octavo (and a sheet on its page)
+    return "read_hold";                                                   // the octavo
 }
 // THE PAGE TURN (the lead, round 44: art made read_turn and a turn for each width, and the game played none): from and back
 // to its width's hold, as hands-spec.md's clip table pairs them
