@@ -1,5 +1,5 @@
 // THE LABELS ON BOOKS KEPT IN CASES, SHOWN (project/data/case_labels.json): a plain case box, and the Register of Keepers in its
-// box (the First) and its round case (the Third), each in the hands, on the floor (from two sides) and on its own shelf; two
+// box (the First) and its round case (the Third), each in the hands, on the floor (both ways up) and on its own shelf; two
 // plain boxes and the round case carried as a stack; and the First's label before and after it is identified, which must not
 // change it. The pictures are for a person to look at: is the title the right way up, sharp, and whole? What is checked here:
 // each book is drawn on a case, wears its own row, and went where the shot says it is. Microsoft Edge, no pointer lock
@@ -98,13 +98,28 @@ const r = L.reporter();
         await shot(`${tag}_hand_${name}`, `${id} in the hands`);
       }
       const home = await H.evaluate(() => Module._mm_debug_home_slot ? Module._mm_debug_home_slot() : -1);
-      // ---- on the floor, from two sides ----
+      // ---- on the floor, as it lands and turned over, from four sides each ----
       await game.cmd(H, OP.PLACE, pl, -1); await game.frames(H, 90);
-      const p = await game.where(H, e);
       await check(id, e, 'on the floor');
-      for (const [name, dx, dz] of [['a', 0, 0.9], ['b', 0, -0.9], ['c', 0.9, 0], ['d', -0.9, 0]]) {
-        await goTo(p[0] + dx, 0, p[2] + dz); await lookAt(p);
-        await shot(`${tag}_floor_${name}`, `${id} on the floor`);
+      for (const way of ['landed', 'turned']) {
+        if (way === 'turned') {                                 // (half a turn about its own height: the other cover up)
+          const up = () => H.evaluate(e => { const q = [0, 1, 2, 3].map(k => Module._bliss_object_get_rot_milli(e, k) / 1000); return 2 * (q[0] * q[1] + q[3] * q[2]); }, e);   // (its local x against the world's up)
+          const was = await up();
+          await H.evaluate(e => {
+            const M = Module, q = [0, 1, 2, 3].map(k => M._bliss_object_get_rot_milli(e, k)), p = [0, 1, 2].map(k => M._bliss_object_get_pos_milli(e, k));
+            M._bliss_object_set_pos_milli(e, p[0], p[1] + 60, p[2]);
+            M._bliss_object_set_rot_milli(e, -q[2], q[3], q[0], -q[1]);
+            M._bliss_rb_wake(e);
+          }, e);
+          await game.frames(H, 120);
+          const now = await up();
+          if (tag !== 'register3') { if (was * now < -0.5) r.ok(`${id}: turned over on the floor`); else r.fail(`${id}: did not stay turned over (${was.toFixed(2)} -> ${now.toFixed(2)})`); }
+        }
+        const p = await game.where(H, e);
+        for (const [name, dx, dz] of [['a', 0, 0.9], ['b', 0, -0.9], ['c', 0.9, 0], ['d', -0.9, 0]]) {
+          await goTo(p[0] + dx, 0, p[2] + dz); await lookAt(p);
+          await shot(`${tag}_floor_${way}_${name}`, `${id} on the floor, ${way}`);
+        }
       }
       // ---- on its own shelf: seen from in front of the slot (a slot faces its local -z) ----
       if (home < 0) { r.fail(`${id}: no home slot to shelve it in`); continue; }
