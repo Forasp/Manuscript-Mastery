@@ -17,4 +17,10 @@ camera. What kinds of document there are is the game's own data.
   loose sheet's two sides, with a scale of their own. `art/tools/reading_rects.py` and `reading_sheet.py` write the
   sidecars; `reading_mock.py` shows a text on one.
 - **Which thing uses which layout:** `reading_layout_of` (`src/mm_player.cpp`).
+  - A loose document (a mesh named `SM_Doc_*`, or any item of kind `document`) reads on `reading_sheet`, its second
+    pages on `reading_sheet_back`.
+  - Five documents that are bound keep a book's layout; that function lists them.
+  - A book's form comes from its mesh's name. `reading_octavo` is the fallback.
+- **Drop caps** are set by the text, in `src/mm_hud.cpp`, not by the sidecars. A text with `drop_cap: false` opens
+  without one, a document has none unless it asks, and a title never takes one.
 - **Checks:** `tests/e2e_hands.js`, `tests/e2e_reading_sheet.js` and `tests/e2e_boot.js` (a letter opened on a cold load).
