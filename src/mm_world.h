@@ -249,6 +249,7 @@ int title_card();                          // the difficulty card's chosen optio
 bool title_credits();                      // the credits are open over it
 bool title_row_enabled(int row);           // a row that can be chosen now
 // THE BOOK DROP'S HOPPER (the drop room): its lid is shut over what has come in, and opens at a press, for good
+int  open_container(int e);                // `e` is (a part of) the open Book Drop hopper or the opened Glass Case: which; else -1
 int  drop_hopper();                        // the hopper, or -1
 bool drop_lid_shut(int e);                 // `e` is the hopper or its lid (or a part of either), and the lid is shut
 bool drop_hopper_part(int e);              // `e` is the hopper, its lid, or a part of either
@@ -335,6 +336,9 @@ void shelf_home_slots_all(std::vector<int>& out, int only_room = -1);   // every
 // to this build's and the reconciliation with this build's house; what each did
 struct SaveLoadReport { int from = 0, hashes_renamed = 0, slots_emptied = 0, rehomed = 0, loosened = 0, hands_cleared = 0, reseated = 0, objectives_caught_up = 0, reshelved = 0, shelved_before = 0, shelved_after = 0, correct_before = 0, correct_after = 0; bool layout_changed = false; };
 SaveLoadReport save_after_load(int file_version);
+// THINGS NOBODY COULD GET AT (mm_save_compat.cpp): those the scene lays behind a case, past a wall or on a landing no stair
+// climbs to are brought to a place a keeper walks, if they still lie where they were laid. At a game's start and after a load
+int  bring_out_strays();
 i32 save_layout_hash();                               // the house's shelf slots as this build lays them (key, rule, place)
 void save_reconcile(SaveLoadReport& r);
 void item_flags_changed();     // an item's shelved flag or catalogue entry changed (item_shelved's index is built again)

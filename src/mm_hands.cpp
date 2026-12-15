@@ -1549,6 +1549,20 @@ bool drop_hopper_part(int e) {
     for (int k = e; k > 0 && ents.is_object(k); k = ents.parent(k)) if (k == hopper || k == lid) return true;
     return false;
 }
+int open_container(int e) {
+    const LibraryState* lib = library();
+    if (!lib || e < 0) return -1;
+    if (lib->drop_lid > 0 && drop_hopper_part(e)) return drop_hopper();
+    const int glass = find_object("The Glass Case");
+    auto& ents = game::W_entities();
+    for (int k = e; glass >= 0 && k > 0 && ents.is_object(k); k = ents.parent(k))
+        if (k == glass) {
+            static const u32 open = name_hash("case-open");     // (dream-gallery.sleeping-lock: "the glass case stands open")
+            for (int f = 0; f < MM_FLAG_CAP; ++f) if (u32(lib->flags[f]) == open) return glass;
+            return -1;
+        }
+    return -1;
+}
 void drop_lid_tick(LibraryState* lib) {
     if (lib->drop_lid <= 0) return;
     const int hopper = drop_hopper(), lid = find_object("Hopper Lid");
