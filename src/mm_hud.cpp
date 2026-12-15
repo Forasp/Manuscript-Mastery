@@ -1440,7 +1440,11 @@ void hud_frame(int, HudState* h, float dt_ms) {
             };
             if (!texts) {                                  // the words, once
                 texts = true;
-                if (const int stamp_e = find_object("Title Stamp"); stamp_e >= 0) set_text(stamp_e, BUILD_VERSION);
+                if (const int stamp_e = find_object("Title Stamp"); stamp_e >= 0) {
+                    // (the menus' Cormorant writes its figures at the small letters' height: its 0 reads as an o, "vo.1.1")
+                    game::world_ui_set_font(stamp_e, "EB Garamond");
+                    set_text(stamp_e, BUILD_VERSION);
+                }
                 static const char* const KEYS[7] = { "title_menu.rows.continue", "title_menu.rows.new_game", "title_menu.rows.new_game_plus",
                                                      "title_menu.rows.join", "title_menu.rows.settings", "title_menu.rows.credits",
                                                      "title_menu.rows.quit" };
