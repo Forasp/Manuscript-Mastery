@@ -1594,7 +1594,8 @@ static Vec3fp pred_step(const PlayerState* p, int packed, u32 yaw, Vec3fp at, i3
     int f = 0, s = 0; bool cr = false;
     unpack_intent(packed, &f, &s, &cr);
     const bool sprinting = intent_sprint(packed) && !cr;
-    if (f == 0 && s == 0) return at;                       // player_motion moves (and falls) only while walking
+    if (f == 0 && s == 0)                                  // a still body has the ground under it checked too, as in player_motion
+        return physics().move_character_vy(at, Vec3fp{ fp::from_int(0), fp::from_int(0), fp::from_int(0) }, milli_fp(p->radius), vy);
     const Vec3fp fwd = { bliss::fp_sin(yaw), fp::from_int(0), bliss::fp_cos(yaw) };
     Vec3fp dir = fwd * milli_fp(f * 1000) + right_of(yaw) * milli_fp(s * 1000);
     dir = bliss::fp_normalize(dir);

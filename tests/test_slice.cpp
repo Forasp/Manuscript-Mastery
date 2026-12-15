@@ -1740,8 +1740,53 @@ static void arrivals_survey() {
     std::printf("arrivals: %d door arrivals, %d with no floor under them\n", doors, bad);
     CHECK_EQ(bad, 0);                                          // no door puts the keeper in the air
 }
+// A KEEPER AGAINST A BOOKCASE STAYS ON THE FLOOR (the ground check's ray hits at once when it starts inside something solid,
+// which reads as ground a step up; and a case's shelves are less than a step apart: each tick a step, and the keeper is on
+// the case's top). Walked into the Vestibule's cases
+// at five angles and left standing there, a keeper never leaves the floor; and one PUT inside a case, as a load onto a moved
+// layout could, is not lifted while still
+static void pressed_to_case_check() {
+    auto& comps = game::W_comps();
+    const int vest = E("Room: Vestibule");
+    std::vector<int> low;
+    for (u32 i = 0, n = comps.instance_count(u32(T.slot)); i < n; ++i) {
+        const int se = comps.instance_entity(u32(T.slot), i);
+        const SlotRule* r = slot_rule(S(se)->rule_idx);
+        if (r && r->kind == RULE_SHELF && X(se, 1) < 1.2f && room_of(se) == vest) low.push_back(se);
+    }
+    CHECK(low.size() >= 20);
+    if (low.size() < 20) return;
+    int presses = 0, touched = 0;
+    float high = 0.f, put_high = 0.f;
+    for (int k = 0; k < 8; ++k) {
+        const int se = low[low.size() * size_t(k) / 8];
+        for (int a = -60; a <= 60; a += 30) {
+            go_to(se);
+            const float x0 = X(g_pl, 0), z0 = X(g_pl, 2);
+            const float yaw = std::atan2(X(se, 0) - x0, X(se, 2) - z0) * 57.29578f + float(a);
+            walk(1, 0, yaw, 40);                               // into it, sliding along it, for over a second
+            const float moved = std::hypot(X(g_pl, 0) - x0, X(g_pl, 2) - z0);
+            if (moved < 2.5f) ++touched;                       // (a free walk of 40 ticks is over 3 m: it met the case)
+            high = std::max(high, X(g_pl, 1));
+            ticks(20);                                         // and left there, no key pressed
+            high = std::max(high, X(g_pl, 1));
+            ++presses;
+        }
+        put_player3(X(se, 0), 0.f, X(se, 2));                  // put inside the case
+        ticks(20);
+        put_high = std::max(put_high, X(g_pl, 1));
+    }
+    std::printf("a keeper pressed to the Vestibule's cases: %d presses (%d stopped by one), the highest %.3f m; put inside one and still, %.3f m\n",
+                presses, touched, high, put_high);
+    CHECK(touched > presses / 2);
+    CHECK(high < 0.39f);                                       // (a step up at most: a plinth, a book on the floor)
+    CHECK(put_high < 0.07f);                                   // (no step up without a key: not the plinth, not a shelf)
+    put_player(X(vest, 0), X(vest, 2));
+    ticks(2);
+}
 static void idle_fall_check() {
     arrivals_survey();
+    pressed_to_case_check();
     const int td = E("Undercroft Trapdoor"), open_leaf = E("Undercroft Trapdoor (open)");
     CHECK(td >= 0 && open_leaf >= 0 && active(td) && !active(open_leaf));
     if (td < 0 || open_leaf < 0) return;
