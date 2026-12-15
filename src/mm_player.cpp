@@ -1171,16 +1171,17 @@ void light_row(int held) {
     g_row_shown = here && !near_row && g_glow_handle[SHELF_GLOW_HOME] >= 0 ? g_row_slot : -1;
 }
 
-// MARK SHELF'S GLOW (design ruling, 2026-12-13): while the local keeper has a shelf marked (PlayerState.mark_slot), each book whose
-// home is on that shelf (the whole bookcase with mark.case), and is not home -- loose, or on any slot but its own -- glows
+// MARK SHELF'S OUTLINE (design ruling, 2026-12-13): while the local keeper has a shelf marked (PlayerState.mark_slot), each book whose
+// home is on that shelf (the whole bookcase with mark.case), and is not home -- loose, or on any slot but its own -- stands
+// outlined in gold
 // when it is within the spell's reach of the keeper, straight-line from the keeper's body, feet to eye (4.5 ft; 7.5 ft
 // and 15 ft with the upgrades -- each half again on the playtest's "it kicks in at about 2 ft"; the whole room with the
 // major). Measured to the nearest point of that segment, so a book anywhere from the floor to eye height gets the whole
-// reach across the floor, and only one above the eye loses some to height. PRESENTATION: the drawn tint, warm and slowly breathing,
-// over the book's authored one, and given back as it leaves the reach; the hover's highlight and the hint's mark win.
+// reach across the floor, and only one above the eye loses some to height. PRESENTATION: a bright line
+// round the book's edges (world_outline_set), steady -- it was a warm tint, which barely showed on a floor book.
 // The books are found once a mark is set (the house's home pass, cached), and again every few seconds
 int g_mark_glow_n = 0;                            // (tests: books glowing this frame, mm_debug_mark_glow)
-void mark_glow_frame(int pe, const PlayerState* p, double now_ms) {
+void mark_glow_frame(int pe, const PlayerState* p) {
     static std::vector<int> books, lit;
     static int for_slot = -2, frames = 0;
     static bool for_case = false;
@@ -1236,19 +1237,10 @@ void mark_glow_frame(int pe, const PlayerState* p, double now_ms) {
             now.push_back(e);
         }
     }
-    auto base = [&](int x) {
-        if (x < 0 || T.mesh < 0 || !comps.has(u32(T.mesh), x) || x == L.highlighted || (p && x == p->hint_book)) return;
-        game::world_mesh_tint(x, comps.get_field(u32(T.mesh), x, 1), comps.get_field(u32(T.mesh), x, 2), comps.get_field(u32(T.mesh), x, 3));
-    };
-    for (int x : lit) if (std::find(now.begin(), now.end(), x) == now.end()) base(x);
-    // the warm glow: candle-gold over the book's own colour, breathing once in 2.4 s
-    const float k = 0.5f + 0.5f * std::sin(float(std::fmod(now_ms, 2400.0)) / 2400.f * 6.2832f);
-    for (int x : now) {
-        if (T.mesh < 0 || !comps.has(u32(T.mesh), x) || x == L.highlighted || (p && x == p->hint_book)) continue;
-        auto warm = [&](int c, int add) { const int v = c * 5 / 4 + int(float(add) * (0.7f + 0.3f * k)); return v > 2000 ? 2000 : v; };
-        game::world_mesh_tint(x, warm(comps.get_field(u32(T.mesh), x, 1), 420), warm(comps.get_field(u32(T.mesh), x, 2), 260),
-                              warm(comps.get_field(u32(T.mesh), x, 3), 40));
-    }
+    // set as a book comes into reach, and again if the engine has let it go (a load, a new run: a new world has nothing
+    // outlined); cleared as it leaves. The outline is its own line round the book: the hover's and the hint's tints are theirs
+    for (int x : lit) if (std::find(now.begin(), now.end(), x) == now.end()) game::world_outline_clear(x);
+    for (int x : now) if (!game::world_outlined(x)) game::world_outline_set(x, 1.f, 0.8f, 0.2f, 1.f, 3.f, 0);
     lit.swap(now);
     g_mark_glow_n = int(lit.size());
 }
@@ -2168,7 +2160,7 @@ bool mm_frame(double now_ms, float dt) {
                                   up(comps.get_field(u32(T.mesh), want, 3), 120));
         }
     }
-    mark_glow_frame(pe, p, now_ms);                    // Mark Shelf's books, glowing near the keeper
+    mark_glow_frame(pe, p);                            // Mark Shelf's books, outlined near the keeper
     teach_frame(v, dt_ms);                             // the first hour's prompts (writing/teaching.yaml)
 
     // ---- verbs ----

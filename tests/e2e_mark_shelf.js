@@ -5,7 +5,8 @@
 //   * the "learned" card shows ("You remember: Mark Shelf"), and Enter dismisses it;
 //   * N: the HUD's spell line names Mark Shelf;
 //   * looking at a shelf: the hover line offers "[RMB] mark this shelf";
-//   * a right click: "The shelf is marked." -- and the hover line then offers "[RMB] unmark this shelf".
+//   * a right click: "The shelf is marked." -- and the hover line then offers "[RMB] unmark this shelf";
+//   * a book of that shelf set down at the keeper's feet is outlined, and back in its place is not.
 // A screenshot at each step goes to --shots (default build/review-shots/mark_shelf). Fails on any console or page error,
 // failed request or HTTP error (tests/lib/e2e_game.js watchedPage).
 //
@@ -46,7 +47,7 @@ const r = L.reporter();
     if (await held() >= 0) { await game.cmd(H, OP.PLACE, pl, -1); await game.frames(H, 30); }
 
     // ---- 1. shelve until Mark Shelf is learned: the card shows ----
-    let shelved = 0, lastSlot = -1, card = false, skip = 0;
+    let shelved = 0, lastSlot = -1, lastBook = -1, card = false, skip = 0;
     for (let attempt = 0; attempt < 40 && !card; attempt++) {
       const b = await H.evaluate(k => Module._mm_debug_plain_book_near(k), skip);
       if (b < 0) break;
@@ -57,7 +58,7 @@ const r = L.reporter();
       await game.standBy(H, pl, h, centre);
       await game.cmd(H, OP.PLACE, pl, h); await game.frames(H, 40);
       if (await held() >= 0) { skip++; await game.cmd(H, OP.PLACE, pl, -1); await game.frames(H, 20); continue; }
-      shelved++; lastSlot = h;
+      shelved++; lastSlot = h; lastBook = b;
       card = await waitHud(/You remember: Mark Shelf/, 60);
     }
     if (card) {
@@ -136,6 +137,25 @@ const r = L.reporter();
       if (await waitHud(/\[RMB\] unmark this shelf/, 30)) r.ok('...and the hover line now offers "[RMB] unmark this shelf"');
       else r.fail('...the hover line does not offer the unmark');
       await shot('04_marked');
+
+      // ---- 4. its books: outlined while they are not home ----
+      const lines = () => H.evaluate(() => [Module._mm_debug_mark_glow(), Module._bliss_render_outline_set_count()]);
+      const waitLines = async (ok, frames) => { let v = await lines(); for (let k = 0; k < frames && !ok(v); k += 5) { await game.frames(H, 5); v = await lines(); } return v; };
+      const home = await lines();
+      await game.cmd(H, OP.GRAB, pl, lastBook); await game.frames(H, 60);
+      await game.cmd(H, OP.PLACE, pl, -1); await game.frames(H, 60);
+      const out = await waitLines(v => v[0] > home[0], 240);
+      await lookAtPoint(await game.where(H, lastBook)); await game.frames(H, 20);
+      await shot('05_outlined');
+      if (out[0] === home[0] + 1 && out[1] === out[0]) r.ok(`a book of the marked shelf set down at the keeper's feet is outlined (${home[0]} -> ${out[0]} books)`);
+      else r.fail(`the marked shelf's book on the floor: ${out[0]} books marked (want ${home[0] + 1}), ${out[1]} outlines`);
+      await game.standBy(H, pl, lastBook, centre);
+      await game.cmd(H, OP.GRAB, pl, lastBook); await game.frames(H, 30);
+      await game.standBy(H, pl, lastSlot, centre);
+      await game.cmd(H, OP.PLACE, pl, lastSlot);
+      const back = await waitLines(v => v[0] === home[0] && v[1] === home[0], 240);
+      if (back[0] === home[0] && back[1] === home[0]) r.ok('...and back in its place it is not');
+      else r.fail(`back in its place: ${back[0]} books marked (want ${home[0]}), ${back[1]} outlines`);
     }
   } catch (e) {
     r.fail('the run stopped: ' + (e && e.stack || e));
