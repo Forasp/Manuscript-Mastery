@@ -3611,6 +3611,10 @@ const BlissLighting = (() => {
     if (++ST.frame - ST.lastScan < ST.scanEvery) return;
     ST.lastScan = ST.frame;
     const now = performance.now();
+    // A DETAIL-ONLY RELOAD needs every other map already in: it gives the material a new record on the GPU side, which
+    // drops what the old one was still waiting for, so a base map in flight was lost and the material drew without it
+    // until its next whole reload. Still loading: reload it whole (the files come from the HTTP cache).
+    const mapsIn = e => e.state === 'resident' && BlissWebGPU.materialReady(e.name);
     const one = (e, prio, d) => {
       e.lastWanted = now; e.scan = ST.frame;
       const tier = tierFor(e, d, now);
@@ -3623,7 +3627,7 @@ const BlissLighting = (() => {
       }
       if (e.state === 'cold') msLoad(e, prio, tier, false, dtier);
       else if (tier !== (e.tier | 0)) { ST.tierChanges++; msLoad(e, Math.min(prio, e.prio), tier, true, dtier); }
-      else if (dtier !== (e.dtier | 0)) { ST.detailChanges = (ST.detailChanges || 0) + 1; msLoad(e, Math.min(prio, e.prio), tier, true, dtier, true); }
+      else if (dtier !== (e.dtier | 0)) { ST.detailChanges = (ST.detailChanges || 0) + 1; msLoad(e, Math.min(prio, e.prio), tier, true, dtier, mapsIn(e)); }
       else {                                                                // waiting: a better priority, and the use's distance now
         const better = prio < e.prio; if (better) e.prio = prio;
         for (const it of e.items) tqSetPrio(it, better ? prio : Infinity, d);
