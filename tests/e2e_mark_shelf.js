@@ -62,7 +62,37 @@ const r = L.reporter();
     }
     if (card) r.ok(`after ${shelved} books shelved, the learned card shows: "You remember: Mark Shelf"`);
     else r.fail(`no learned card after ${shelved} books shelved`);
+    await game.frames(H, 10);
     await shot('01_learned_card');
+    // DRAWN, not only up (the first card had its text and its visible flag and no size at all, and this test passed): the
+    // card has a card's size, all of it is on the screen, and each line of it lies inside it with text that fits its box
+    if (card) {
+      const m = await H.evaluate(() => {
+        const M = Module, rect = e => [0, 1, 2, 3].map(k => M._bliss_ui_rect(e, k));
+        let title = -1;
+        for (let i = 0, e; (e = M._bliss_ui_at(i)) >= 0 && i < 100000 && title < 0; i++) {
+          const p = M._bliss_ui_text(e);
+          if (p && /^You remember: Mark Shelf/.test(UTF8ToString(p))) title = e;
+        }
+        if (title < 0) return null;
+        const cardNode = M._bliss_ui_parent(title), kids = [];
+        for (let i = 0, e; (e = M._bliss_ui_at(i)) >= 0 && i < 100000; i++)
+          if (M._bliss_ui_parent(e) === cardNode) {
+            const p = M._bliss_ui_text(e);
+            // (wrapped text on one page: more than one and its last lines are not shown)
+            kids.push({ text: p ? UTF8ToString(p).slice(0, 60) : '', rect: rect(e), pages: M._bliss_ui_rich_page_count ? M._bliss_ui_rich_page_count(e) : 1 });
+          }
+        const c = document.querySelector('canvas').getBoundingClientRect();
+        return { card: rect(cardNode), kids, screen: [c.width, c.height] };
+      });
+      console.log(`  (the card: ${JSON.stringify(m)})`);
+      const inside = (a, b) => a[0] >= b[0] - 1 && a[1] >= b[1] - 1 && a[0] + a[2] <= b[0] + b[2] + 1 && a[1] + a[3] <= b[1] + b[3] + 1;
+      if (m && m.card[2] > 300 && m.card[3] > 120 && inside(m.card, [0, 0, ...m.screen])) r.ok(`the card is drawn, ${Math.round(m.card[2])} x ${Math.round(m.card[3])} px, on the screen`);
+      else r.fail(`the card is not drawn on the screen (${m ? m.card.map(Math.round) : 'not found'})`);
+      const bad = m ? m.kids.filter(k => k.rect[2] < 40 || k.rect[3] < 12 || k.pages > 1 || !inside(k.rect, m.card)) : [];
+      if (m && m.kids.length >= 4 && !bad.length) r.ok('its title, line, how-to and button all lie inside it, their text whole');
+      else r.fail(`the card's parts: ${m ? m.kids.length : 0} of 4, out of it or cut: ${JSON.stringify(bad)}`);
+    }
     if (card) {
       await H.keyboard.press('Enter');
       let gone = false;                                       // (up to 60 frames: a wait counted in game frames, not paint)
