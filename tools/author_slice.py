@@ -402,6 +402,7 @@ class Room:
         """Every layout piece game core has not taken over, as art placed it."""
         counts = {}
         ground = []
+        stairs_below = [self.E(*q['pos']) for q in self.L['pieces'] if q['pos'][2] < -0.5 and q['mesh'].startswith('SM_Stair')]
         for i, p in enumerate(self.L['pieces']):
             if i in self.used or p.get('stratum') is not None and p['mesh'].startswith('SM_Bookcase'):
                 continue
@@ -432,6 +433,13 @@ class Room:
             # Flett's lamp lens (art d70a2685): its parts cast no shadow, so it never cuts its own beam's spot
             no_shadow = {'cast_shadows': 0} if mesh == 'SM_LampRoom_Lens' else None
             label = 'Bookcase' if p.get('design') else mesh[3:]   # (the string table: one name for every themed case)
+            trims = wall_trims(mesh, pos, p['yaw'], stairs_below) if colliders is True and mesh.startswith('SM_Wall') \
+                and abs(p['pos'][2]) < 0.01 and stairs_below else None
+            if trims:
+                colliders = False
+                for centre, (hx, hy, hz) in trims:
+                    obj(f'{self.title} Wall Collider', centre, {'Collider': {'shape': 1, 'half_x': hx, 'half_y': hy, 'half_z': hz}},
+                        parent=self.root, yaw=p['yaw'])
             ref = self.piece(mesh, f'{self.title} {label}' + (f' {counts[mesh]}' if named else ''), pos, p['yaw'], colliders=colliders,
                              mr=no_shadow)
             zone = REVERB_ZONES.get(mesh)
@@ -1495,6 +1503,38 @@ def COLLIDER_PROXIES(mesh):
         except (OSError, ValueError):
             _PROXIES[mesh] = []
     return _PROXIES[mesh]
+
+
+# A WALL OVER A SHAFT (the Vestibule: its west and south panelled walls stand on the Undercroft shaft's edges, and their
+# collision, 0.15 m each side of the wall line, reached into the shaft over the hatch spiral: a keeper on the spiral's outer
+# band hit it): over a 2 m cell that holds a stair built below the floor, a thin wall's box keeps only its far side of the
+# wall line; the rest of the wall is as before. (centre, half) per box, in the room's frame
+SHAFT_CELL = 1.0
+
+
+def wall_trims(mesh, pos, yaw, stairs_below):
+    pr = COLLIDER_PROXIES(mesh)
+    if len(pr) != 1 or pr[0].get('shape') != 'box' or pr[0]['half'][2] > 0.2 or abs(pr[0]['pos'][0]) > 1e-6 \
+            or abs(pr[0]['pos'][2]) > 1e-6:
+        return None
+    hx, hy, hz = pr[0]['half']
+    py = pr[0]['pos'][1]
+    spans = []
+    for s in stairs_below:
+        lx, _, lz = rot_y(-yaw, (s[0] - pos[0], 0.0, s[2] - pos[2]))
+        a, b = max(-hx, lx - SHAFT_CELL), min(hx, lx + SHAFT_CELL)
+        if abs(lz) <= SHAFT_CELL + 0.3 and b > a + 1e-6:
+            spans.append((a, b, -1 if lz > 0 else 1))         # keep the side away from the shaft
+    if not spans:
+        return None
+    cuts = sorted({-hx, hx, *[v for a, b, _ in spans for v in (a, b)]})
+    out = []
+    for a, b in zip(cuts, cuts[1:]):
+        m = (a + b) / 2
+        side = next((sg for a0, b0, sg in spans if a0 <= m <= b0), 0)
+        lz, h = (side * hz / 2, hz / 2) if side else (0.0, hz)
+        out.append((at(pos, yaw, (m, py, lz)), (round((b - a) / 2, 4), hy, round(h, 4))))
+    return out
 
 
 def ground_boxes(tiles, below=()):
