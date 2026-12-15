@@ -246,7 +246,7 @@ A project raises its own caps. The ones this world needs:
 | memory | sim heap 198 MB | wasm 883 MB of the 2 GB cap, JS heap 71 MB |
 | four players in four regions (4 awake, 29 dormant) | a frame 3.5 ms, sim heap 198 MB, snapshot 34.8 MB | `bliss_frame` 2.0 ms, wasm 883 MB |
 
-Measured again natively on 2026-12-15 (a faster machine, the same world): a frame with one region awake
+Measured again natively on 2026-12-14 (a faster machine, the same world): a frame with one region awake
 0.15 ms, four players in four regions 0.53 ms, sim heap 188 MB, snapshot 35.6 MB. A save after the player
 has visited every region is now under 0.1 MB, where the table says 30.6 MB: resting bodies no longer add to it.
 The Edge column has not been measured again.
