@@ -289,17 +289,25 @@ static void go_to(int e) {
     // A CLEAR SPOT (an idle keeper now gets the ground check every tick, and one set inside a bookcase climbs out onto
     // its top -- the slice's 78 "out of reach" on the idle-gravity branch): 0.9 m off toward the room's centre as before,
     // unless the keeper's body would stand in something there; then the other way, then either side
+    // (and with FLOOR under it, within a step: "the other way" from a book on a wall is through the wall, outside the
+    //  house, where a keeper falls through nothing -- the keep-going run on 1ac1cc75: keepers 1.3 to 4.1 m under the
+    //  floor by the chart hooks and the letter cards. The room is woken first, the keeper stood at the old spot, so its
+    //  colliders are there to ask)
+    put_player3(ex + dx * 0.9f, y, ez + dz * 0.9f);
+    ticks(1);
     auto clear = [&](float px, float pz) {
         for (float h : { 0.4f, 1.0f, 1.6f })
             if (physics().overlaps_static(Vec3fp{ milli_fp(mu(px)), milli_fp(mu(y + h)), milli_fp(mu(pz)) }, milli_fp(mu(0.28f)))) return false;
-        return true;
+        game::WorldPhysHit g{};
+        return game::world_phys_raycast(Vec3fp{ milli_fp(mu(px)), milli_fp(mu(y + 0.38f)), milli_fp(mu(pz)) },
+                                        Vec3fp{ fp::from_int(0), fp::from_int(-1), fp::from_int(0) }, milli_fp(mu(0.8f)), 1u, &g, -1);
     };
     const float cand[4][2] = { { dx, dz }, { -dx, -dz }, { -dz, dx }, { dz, -dx } };
     int pick = 0;
     while (pick < 4 && !clear(ex + cand[pick][0] * 0.9f, ez + cand[pick][1] * 0.9f)) ++pick;
     static int told = 0;
     if (pick > 0 && told++ < 30)
-        std::printf("  (go_to %s: 0.9 m toward the room's centre is inside something at height %.1f; %s)\n", object_name(e), y,
+        std::printf("  (go_to %s: 0.9 m toward the room's centre is inside something, or over no floor, at height %.1f; %s)\n", object_name(e), y,
                     pick < 4 ? (pick == 1 ? "the other way is clear" : "a side is clear") : "nowhere clear: the old spot");
     if (pick >= 4) pick = 0;
     put_player3(ex + cand[pick][0] * 0.9f, y, ez + cand[pick][1] * 0.9f);
