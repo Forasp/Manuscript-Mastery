@@ -9170,8 +9170,10 @@ int world_phys_overlap_box(const Vec3fp& c, const Quatfp& rot, const Vec3fp& hal
 #include "data_pack.inc"
 // ACCESSIBILITY (both builds): captions, reduced motion, readable text
 #include "accessibility.inc"
-// THE SYNTHETIC HOUSE AT 120k OBJECTS (both builds): bliss_smoke --scale, tests/e2e_scale.js
-#include "scale_house.inc"
+// A SYNTHETIC WORLD AT 120k OBJECTS, test code: bliss_smoke --scale, and tests/e2e_scale.js in a fixture web build
+#if !defined(__EMSCRIPTEN__) || defined(BLISS_TEST_FIXTURES)
+#include "scale_world.inc"
+#endif
 // THE READING VIEW (both builds): a page background with the text laid into it
 #include "reading.inc"
 
