@@ -85,7 +85,7 @@ async function openPeer(browser, base, query, tag) {
     if (/\[net\]|\[bliss\] (joined|resynced)/.test(s)) page.logs.push([Date.now(), s]);
     if (m.type() === 'error') r.fail(t + 'console error: ' + s.slice(0, 240));
   });
-  const polls = L.signalPolls(page, t, r);
+  const polls = require('./lib/signal_polls.js')(page, t, r);
   page.on('requestfailed', q => { if (!polls(q)) r.fail(`${t}request failed: ${q.url().replace(base, '')} (${(q.failure() || {}).errorText})`); });
   page.on('response', q => { if (q.status() >= 400) r.fail(`${t}HTTP ${q.status()}: ${q.url().replace(base, '')}`); });
   page.opened = Date.now();
