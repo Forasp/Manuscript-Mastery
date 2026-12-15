@@ -430,4 +430,6 @@ else()
     add_test(NAME reading COMMAND bliss_smoke --reading)
     # silhouette outlines (docs/lighting.md > Outlines): the list the renderer reads, and no sim state in it
     add_test(NAME outline COMMAND bliss_smoke --outline)
+    # a leap is a speed, the same at any tick rate (drawn poses between ticks)
+    add_test(NAME leap COMMAND bliss_smoke --leap)
 endif()

@@ -597,8 +597,7 @@ static void light_cache_carriers() {
             if (e < 0 || u32(e) >= ENTITY_CAP || g_spr_stamp[e] == g_spr_tick) continue;
             float c[7]; pose_floats(g_entities.world(e), c);
             float* cur = g_spr_curr[e]; float* prv = g_spr_prev[e];
-            const float dx = c[0] - cur[0], dy = c[1] - cur[1], dz = c[2] - cur[2];
-            const bool fresh = g_spr_stamp[e] != g_spr_tick - 1 || dx * dx + dy * dy + dz * dz > 40.f * 40.f;
+            const bool fresh = g_spr_stamp[e] != g_spr_tick - 1 || pose_leapt(cur, c, LEAP_SPRITE_MPS);
             for (int k = 0; k < 7; ++k) { prv[k] = fresh ? c[k] : cur[k]; cur[k] = c[k]; }
             g_spr_stamp[e] = g_spr_tick;
         }
