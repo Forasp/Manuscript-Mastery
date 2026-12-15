@@ -322,14 +322,17 @@ bool lp_alive() {                                     // the card made before is
     return g_lp_card >= 0 && ents.is_object(g_lp_card) && ents.parent(g_lp_card) == g_lp_canvas &&
            g_lp_title >= 0 && ents.is_object(g_lp_title) && ents.parent(g_lp_title) == g_lp_card;
 }
-void lp_build() {                                     // a card in the pause card's style, centred, over everything
-    const int pause = find_object("HUD Pause Card");
+void lp_build() {                                     // a card in the pause card's style, over everything
+    // on the CANVAS itself: the pause card's own parent, "HUD Pause", is hidden whenever the game is not paused, and all in
+    // it with it (the second card: its size right, its flag up, inside something that was not)
+    const int card = find_object("HUD Pause Card"), pause = card >= 0 ? game::W_entities().parent(card) : -1;
     const int canvas = pause >= 0 ? game::W_entities().parent(pause) : -1;
     if (canvas >= 0 && canvas == g_lp_canvas && lp_alive()) return;
     g_lp_canvas = canvas;
     g_lp_card = g_lp_title = g_lp_text = g_lp_how = g_lp_button = -1;
     if (g_lp_canvas < 0) return;
-    g_lp_card = lp_node(g_lp_canvas, bliss::UI_PANEL, 0.5f, -320.f, -130.f, 320.f, 130.f);
+    // (its foot just below the screen's middle: the sound captions stand under that, and draw over the game's own UI)
+    g_lp_card = lp_node(g_lp_canvas, bliss::UI_PANEL, 0.5f, -320.f, -250.f, 320.f, 10.f);
     if (g_lp_card < 0) return;
     lp_rgba(g_lp_card, bliss::UIF_BG_R, 0.082f, 0.075f, 0.059f, 0.97f);
     lp_rgba(g_lp_card, bliss::UIF_BORDER_R, 0.831f, 0.698f, 0.416f, 1.f);
@@ -410,10 +413,10 @@ bool learned_popup_frame(const bliss::InputSystem& in, int body, bool blocked) {
         }
         return false;
     }
-    // A CARD NO ONE CAN SEE NEVER HOLDS THE KEYS: gone with the HUD it was made in, or with no size on the screen for half a
-    // second, it lets go (not marked seen: it is shown again after the next load)
+    // A CARD NO ONE CAN SEE NEVER HOLDS THE KEYS: gone with the HUD it was made in, inside something hidden, or with no size
+    // on the screen, for half a second, it lets go (not marked seen: it is shown again after the next load)
     float rc[4] = {};
-    g_lp_unseen = lp_alive() && game::world_ui_rect(g_lp_card, rc) && rc[2] > 1.f && rc[3] > 1.f ? 0 : g_lp_unseen + 1;
+    g_lp_unseen = lp_alive() && game::world_ui_visible_rect(g_lp_card, rc) ? 0 : g_lp_unseen + 1;
     if (g_lp_unseen > 30) { g_learned_sent[g_learned] = true; g_learned = -1; return false; }
     const int live = game::world_ui_pressed(), pr = live >= 0 ? live : game::world_ui_pressed_since();
     const bool clicked = pr >= 0 && pr != g_lp_press_was && pr == g_lp_button;

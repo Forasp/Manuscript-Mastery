@@ -73,6 +73,8 @@ const r = L.reporter();
     await shot('01_learned_card');
     // DRAWN, not only up (the first card had its text and its visible flag and no size at all, and this test passed): the
     // card has a card's size, all of it is on the screen, and each line of it lies inside it with text that fits its box
+    const CARD = [21, 19, 15];                                // (the card's ground, mm_settings.cpp lp_build: 0.082 0.075 0.059)
+    let cardRect = null;
     if (card) {
       const m = await H.evaluate(() => {
         const M = Module, rect = e => [0, 1, 2, 3].map(k => M._bliss_ui_rect(e, k));
@@ -96,6 +98,13 @@ const r = L.reporter();
       const inside = (a, b) => a[0] >= b[0] - 1 && a[1] >= b[1] - 1 && a[0] + a[2] <= b[0] + b[2] + 1 && a[1] + a[3] <= b[1] + b[3] + 1;
       if (m && m.card[2] > 300 && m.card[3] > 120 && inside(m.card, [0, 0, ...m.screen])) r.ok(`the card is drawn, ${Math.round(m.card[2])} x ${Math.round(m.card[3])} px, on the screen`);
       else r.fail(`the card is not drawn on the screen (${m ? m.card.map(Math.round) : 'not found'})`);
+      if (m) {
+        const c = await H.evaluate(() => { const q = document.querySelector('canvas').getBoundingClientRect(); return [q.left, q.top]; });
+        cardRect = [c[0] + m.card[0], c[1] + m.card[1], m.card[2], m.card[3]];
+        const share = await game.painted(H, cardRect, CARD);
+        if (share > 0.6) r.ok(`the card is PAINTED: ${Math.round(share * 100)} % of its place is the card's ground`);
+        else r.fail(`the card is not painted: only ${Math.round(share * 100)} % of its place is the card's ground (01_learned_card.png)`);
+      }
       const bad = m ? m.kids.filter(k => k.rect[2] < 40 || k.rect[3] < 12 || k.pages > 1 || !inside(k.rect, m.card)) : [];
       if (m && m.kids.length >= 4 && !bad.length) r.ok('its title, line, how-to and button all lie inside it, their text whole');
       else r.fail(`the card's parts: ${m ? m.kids.length : 0} of 4, out of it or cut: ${JSON.stringify(bad)}`);
@@ -112,7 +121,8 @@ const r = L.reporter();
         return -1;
       });
       for (let k = 0; k < 12 && !gone; k++) { await game.frames(H, 5); gone = cardText < 0 || !(await game.shown(H, cardText)); }
-      if (gone) r.ok('Enter dismisses the card');
+      const left = cardRect ? await game.painted(H, cardRect, CARD) : 1;
+      if (gone && left < 0.3) r.ok(`Enter dismisses the card (${Math.round(left * 100)} % of its place still that dark)`);
       else r.fail('Enter did not dismiss the learned card');
     }
 
