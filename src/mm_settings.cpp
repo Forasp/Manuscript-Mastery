@@ -359,7 +359,8 @@ void lp_build() {                                     // a card in the pause car
     if (g_lp_button >= 0) {
         lp_rgba(g_lp_button, bliss::UIF_BG_R, 0.831f, 0.698f, 0.416f, 1.f);
         lp_rgba(g_lp_button, bliss::UIF_FG_R, 0.082f, 0.075f, 0.059f, 1.f);
-        game::world_ui_set(g_lp_button, bliss::UIF_TEXT_SIZE, 16.f); game::world_ui_set(g_lp_button, bliss::UIF_INTERACTIVE, 1.f);
+        game::world_ui_set_font(g_lp_button, "Cormorant");                  // (the house's face, not the UI's fallback sans)
+        game::world_ui_set(g_lp_button, bliss::UIF_TEXT_SIZE, 18.f); game::world_ui_set(g_lp_button, bliss::UIF_INTERACTIVE, 1.f);
     }
     game::world_ui_set(g_lp_card, bliss::UIF_VISIBLE, 0.f);
 }
