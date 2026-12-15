@@ -148,7 +148,7 @@ jobs:
       # the engine's WebGL2 renderer (?gpu=webgl2): on this software adapter a Vestibule frame takes ~0.23 s in
       # WebGL2 and ~5 s in WebGPU, where a screenshot waits 20-45 s. WebGPU's own rendering is checked locally.
       BLISS_E2E_HEADED: ${{ matrix.webgpu && '1' || '' }}
-      BLISS_E2E_QUERY: ${{ matrix.webgpu && '' || 'gpu=webgl2' }}
+      BLISS_E2E_QUERY: ${{ matrix.webgpu && 'gfxbench=0' || 'gpu=webgl2' }}
       # the waits a suite sizes for a desktop GPU, times 10 (tests/lib/e2e_game.js SLOW)
       BLISS_E2E_SLOW: '10'
       PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: '1'
