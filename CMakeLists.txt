@@ -228,6 +228,9 @@ if(NOT EMSCRIPTEN)
     # EVERY COMMITTED MESH IS WHAT ITS GLB COMPILES TO (the lead, round 43: the hands and SM_Orrery-1 were days stale behind
     # their glbs): exit 1 naming the stale meshes; pieces unchanged since they passed are skipped (build/bmesh-fresh-cache.json)
     add_test(NAME mm_bmesh_fresh COMMAND ${Python3_EXECUTABLE} "${CMAKE_CURRENT_SOURCE_DIR}/tools/check_bmesh_fresh.py")
+    # NO WALL SHOWS BEHIND A BOOKCASE'S SHELVES: every case's back is closed to its frame (tools/case_backs.py): exit 1 naming
+    # the open ones
+    add_test(NAME mm_case_backs COMMAND ${Python3_EXECUTABLE} "${CMAKE_CURRENT_SOURCE_DIR}/tests/test_case_backs.py")
 endif()
 
 # (every program with the game in it waits for the version's file)

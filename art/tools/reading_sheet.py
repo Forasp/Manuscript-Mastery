@@ -9,7 +9,7 @@ a shade dimmer, the creases where they were.
 
     python art/tools/reading_sheet.py [--out project/assets/sprites] [--scale 1.3]
 
-Writes reading_sheet.png, reading_sheet_back.png and their .reading.json sidecars (kind "page", one text rect, the
+Writes reading_sheet.png, reading_sheet_back.png and their .docview.json sidecars (kind "page", one text rect, the
 form's scale given in the sidecar).
 """
 import argparse
@@ -78,7 +78,7 @@ def main():
     for name, im in (('reading_sheet', front), ('reading_sheet_back', back)):
         p = os.path.join(a.out, name + '.png')
         im.save(p, optimize=True)
-        with open(os.path.join(a.out, name + '.reading.json'), 'w', encoding='utf-8', newline='\n') as f:
+        with open(os.path.join(a.out, name + '.docview.json'), 'w', encoding='utf-8', newline='\n') as f:
             json.dump(side, f, indent=1)
             f.write('\n')
         print(p, im.size)

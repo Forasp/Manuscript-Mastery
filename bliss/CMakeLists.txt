@@ -431,7 +431,7 @@ else()
     add_test(NAME accessibility COMMAND bliss_smoke --accessibility)
     add_test(NAME ui_text_area COMMAND bliss_smoke --ui-text-area)
     add_test(NAME scale COMMAND bliss_smoke --scale)
-    add_test(NAME reading COMMAND bliss_smoke --reading)
+    add_test(NAME docview COMMAND bliss_smoke --docview)
     # silhouette outlines (docs/lighting.md > Outlines): the list the renderer reads, and no sim state in it
     add_test(NAME outline COMMAND bliss_smoke --outline)
     # a leap is a speed, the same at any tick rate (drawn poses between ticks)
