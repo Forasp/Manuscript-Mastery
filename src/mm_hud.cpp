@@ -1427,7 +1427,9 @@ void hud_frame(int, HudState* h, float dt_ms) {
             for (int k = 0; k < 3; ++k) make_hit(g_title_opt_ids[k] = opt[k]);
             make_hit(g_title_card_id = card);
         }
-        const bool want = title_open() && root >= 0;
+        // (Settings opened from the title draws in the title's place: the title screen stood over it, so the panel that
+        //  had the keys could not be seen -- the live build's "frozen" title)
+        const bool want = title_open() && !sound_panel_open() && root >= 0;
         if (root >= 0 && want != shown) { game::world_ui_set(root, bliss::UIF_VISIBLE, want ? 1.f : 0.f); shown = want; }
         if (want) {
             static const float acc[3] = { 0.831f, 0.698f, 0.416f }, ink[3] = { 0.082f, 0.075f, 0.059f }, txt[3] = { 0.937f, 0.910f, 0.839f };

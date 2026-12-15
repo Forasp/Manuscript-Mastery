@@ -1815,7 +1815,10 @@ bool mm_frame(double now_ms, float dt) {
         };
         bool admitted = false;
         if (sound_panel_open()) {
-            // Settings has the keys (sound_panel_frame below); Esc there closes it back to the title
+            // Settings has the keys and the pointer (sound_panel_frame below). BACK TO THE TITLE: Esc or the pad's B here;
+            // Back or a click off the panel there (the live build froze here: Settings opened from the title under the title's own screen, and nothing
+            // on this path closed it -- the arrows moved a panel no one could see, and every other key and click was lost)
+            if (pressed(in, A.pause) || m_back) sound_panel_set_open(false);   // (a click off the panel: mm_settings.cpp)
         } else if (coop_join_frame(in, pressed(in, A.pause), &admitted) || admitted) {
             // the join panel has the keys (mm_coop.cpp). Admitted, this page is a joiner in the host's house: the title
             // goes without a command (this world was replaced; the host's is not ours to unpause)

@@ -71,6 +71,9 @@ int g_text = 0;                                      // 0 Auto, 1 Normal, 2 Quic
 const char* const TEXT_NAMES[] = { "Auto", "Normal", "Quick" };
 int g_row = 0;
 int g_panel = -2, g_label[NROWS], g_fill[NROWS], g_value[NROWS];
+// THE MOUSE, EVERY ROW (the live title's Settings: nothing but the arrows reached it): a run-time row's < / > buttons,
+// a bus's bar (its track: the fill's parent) to click or drag, and the panel's Back button; a press seen once
+int g_less[NROWS], g_more[NROWS], g_bar[NROWS], g_back = -1, g_press_was = -1;
 unsigned short A_SETTINGS = 0xFFFF, A_UP, A_DOWN, A_LEFT, A_RIGHT;
 int g_stamp = -1;
 int g_runtime_for = -1;                              // the panel the run-time rows were made under
@@ -88,14 +91,30 @@ void add_runtime_rows() {
     const int extra = NROWS - AUTHORED_ROWS;
     const int help = find_object("Sound: Help");
     const float first = help >= 0 ? 52.f + float(AUTHORED_ROWS) * 42.f : 512.f;     // the first run-time row's top
-    const float foot = first + float(extra) * 42.f + (help >= 0 ? 40.f : 4.f);     // the panel's height
+    const float foot = first + float(extra) * 42.f + (help >= 0 ? 40.f : 4.f) + 44.f;   // the panel's height (+ Back)
     const float half = foot / 2.f > 256.f ? foot / 2.f : 256.f;
     game::world_ui_set(g_panel, bliss::UIF_OFFSET_T, -half);
     game::world_ui_set(g_panel, bliss::UIF_OFFSET_B, half);
     if (help >= 0) {
-        game::world_ui_set(help, bliss::UIF_OFFSET_T, 2.f * half - 34.f);
-        game::world_ui_set(help, bliss::UIF_OFFSET_B, 2.f * half - 12.f);
+        game::world_ui_set(help, bliss::UIF_OFFSET_T, 2.f * half - 78.f);
+        game::world_ui_set(help, bliss::UIF_OFFSET_B, 2.f * half - 56.f);
     }
+    auto button = [&](float l, float t, float r, float b, const char* label) {
+        const int e = game::world_ui_add(g_panel, bliss::UI_BUTTON);
+        if (e < 0) return -1;
+        game::world_ui_set(e, bliss::UIF_ANCHOR_MIN_X, 0.f); game::world_ui_set(e, bliss::UIF_ANCHOR_MIN_Y, 0.f);
+        game::world_ui_set(e, bliss::UIF_ANCHOR_MAX_X, 0.f); game::world_ui_set(e, bliss::UIF_ANCHOR_MAX_Y, 0.f);
+        game::world_ui_set(e, bliss::UIF_OFFSET_L, l); game::world_ui_set(e, bliss::UIF_OFFSET_T, t);
+        game::world_ui_set(e, bliss::UIF_OFFSET_R, r); game::world_ui_set(e, bliss::UIF_OFFSET_B, b);
+        game::world_ui_set(e, bliss::UIF_BG_R, 0.25f); game::world_ui_set(e, bliss::UIF_BG_G, 0.2f); game::world_ui_set(e, bliss::UIF_BG_B, 0.15f);
+        game::world_ui_set(e, bliss::UIF_BG_A, 1.f);
+        game::world_ui_set(e, bliss::UIF_FG_R, 0.81f); game::world_ui_set(e, bliss::UIF_FG_G, 0.89f); game::world_ui_set(e, bliss::UIF_FG_B, 1.f);
+        game::world_ui_set(e, bliss::UIF_FG_A, 1.f); game::world_ui_set(e, bliss::UIF_TEXT_SIZE, 16.f);
+        game::world_ui_set(e, bliss::UIF_INTERACTIVE, 1.f); game::world_ui_set(e, bliss::UIF_VISIBLE, 1.f);
+        game::world_ui_set_text(e, label);
+        return e;
+    };
+    g_back = button(168.f, 2.f * half - 44.f, 288.f, 2.f * half - 12.f, "Back");
     for (int k = AUTHORED_ROWS; k < NROWS; ++k) {
         const float y = first + float(k - AUTHORED_ROWS) * 42.f;
         auto text = [&](float l, float r, float size, int align, float fr, float fg, float fb) {
@@ -112,9 +131,13 @@ void add_runtime_rows() {
             return e;
         };
         g_label[k] = text(20.f, 250.f, 15.f, bliss::UI_ALIGN_LEFT, 0.9f, 0.88f, 0.8f);
-        g_value[k] = text(260.f, 436.f, 14.f, bliss::UI_ALIGN_CENTER, 0.8f, 0.8f, 0.75f);
+        g_value[k] = text(290.f, 408.f, 14.f, bliss::UI_ALIGN_CENTER, 0.8f, 0.8f, 0.75f);
         if (g_label[k] >= 0) game::world_ui_set_text(g_label[k], ROWS[k].label);
+        for (int e : { g_label[k], g_value[k] }) if (e >= 0) game::world_ui_set(e, bliss::UIF_INTERACTIVE, 1.f);
+        g_less[k] = button(260.f, y, 286.f, y + 26.f, "<");
+        g_more[k] = button(412.f, y, 438.f, y + 26.f, ">");
         g_fill[k] = -1;
+        g_bar[k] = -1;
     }
 }
 
@@ -143,7 +166,13 @@ void look_up_nodes() {
         g_fill[k] = barred(k) ? find_object(nm) : -1;
         std::snprintf(nm, sizeof(nm), "%s: %s Value", prefix(k), ROWS[k].label);
         g_value[k] = find_object(nm);
+        g_less[k] = g_more[k] = -1;
+        g_bar[k] = g_fill[k] >= 0 ? game::W_entities().parent(g_fill[k]) : -1;
+        for (int e : { g_label[k], g_value[k], g_bar[k] })     // a row's label, value and bar answer the pointer
+            if (e >= 0) game::world_ui_set(e, bliss::UIF_INTERACTIVE, 1.f);
     }
+    if (g_runtime_for != g_panel)                     // (no stale nodes on the run-time rows before they are made)
+        for (int k = AUTHORED_ROWS; k < NROWS; ++k) g_label[k] = g_value[k] = g_fill[k] = g_less[k] = g_more[k] = g_bar[k] = -1;
     add_runtime_rows();                               // once per panel (a new scene's panel gets its own)
     A_SETTINGS = game::game_action_id("Settings");
     A_UP = game::game_action_id("LookUp");
@@ -276,6 +305,49 @@ bool sound_panel_frame(const bliss::InputSystem& in, float) {
     if (pressed(in, A_LEFT) || nav(game::NAV_LEFT_V)) nudge(g_row, -1);
     if (pressed(in, A_RIGHT) || nav(game::NAV_RIGHT_V) || nav(game::NAV_ACCEPT_V)) nudge(g_row, 1);
     if (nav(game::NAV_BACK_V)) { g_open = false; draw(); return false; }   // the pad's B: back out (Esc's own path is mm_player's)
+    // THE POINTER (from the title as from the pause card): hovering a row picks it; a press -- held, or a fast tap the
+    // engine latched (world_ui_pressed_since) -- on a < / > steps it, on a row's label or value steps a setting, on a
+    // bus's bar sets the level where it lands (and follows a drag), on Back closes; a click off the panel closes too
+    {
+        auto row_of = [&](int e) {
+            if (e < 0) return -1;
+            for (int k = 0; k < NROWS; ++k)
+                if (e == g_label[k] || e == g_value[k] || e == g_less[k] || e == g_more[k] || e == g_bar[k] || e == g_fill[k]) return k;
+            return -1;
+        };
+        auto level_at = [&](int k, float x) {
+            float r[4];
+            if (g_bar[k] < 0 || !game::world_ui_rect(g_bar[k], r) || r[2] <= 0.f) return;
+            float t = (x - r[0]) / r[2];
+            t = t < 0.f ? 0.f : t > 1.f ? 1.f : t;
+            const float v = float(int(t * TOP * 10.f + 0.5f)) / 10.f;
+            if (ROWS[k].kind == RK_FOOTSTEPS) footstep_set_level(v);
+            else game::world_audio_set_bus_volume(ROWS[k].bus, v, 60);
+        };
+        const int hov = row_of(game::world_ui_hover());
+        if (hov >= 0) g_row = hov;
+        const int live = game::world_ui_pressed(), p = live >= 0 ? live : game::world_ui_pressed_since();
+        if (p >= 0 && p != g_press_was) {                     // a new press
+            const int k = row_of(p);
+            if (p == g_back) { g_open = false; g_press_was = live; draw(); return false; }
+            if (k >= 0) {
+                g_row = k;
+                if (p == g_less[k]) nudge(k, -1);
+                else if (p == g_more[k]) nudge(k, 1);
+                else if (p == g_bar[k] || p == g_fill[k]) { level_at(k, in.cursor_x()); sfx_event("ui.click"); }
+                else if (!barred(k)) nudge(k, 1);             // a setting's label or value: the next value
+            }
+        } else if (live >= 0) {                               // held: a drag along a bar
+            const int k = row_of(live);
+            if (k >= 0 && (live == g_bar[k] || live == g_fill[k])) level_at(k, in.cursor_x());
+        }
+        g_press_was = live;
+        float pr[4];
+        if (in.button_pressed(0) && g_panel >= 0 && game::world_ui_rect(g_panel, pr)) {   // (the game's press: off every node)
+            const float x = in.cursor_x(), y = in.cursor_y();
+            if (x < pr[0] || y < pr[1] || x > pr[0] + pr[2] || y > pr[1] + pr[3]) { g_open = false; draw(); return false; }
+        }
+    }
     // the buttons (the pointer free): "sound.<row>.down" / ".up". Only while open, so the shell's own
     // menu keeps every event it is owed the rest of the time (world_api.h: one consumer)
     char ev[48];
