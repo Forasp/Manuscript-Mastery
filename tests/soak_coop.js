@@ -110,7 +110,9 @@ const RECORDER = () => {
       if (/\[net\]|\[bliss\] (joined|resynced|sim hold)/.test(s)) p.logs.push([Date.now(), s]);
       if (m.type() === 'error') r.fail(`${tag}: console error: ${s.slice(0, 240)}`);
     });
-    p.on('requestfailed', q => { if (!p.closing) r.fail(`${tag}: request failed: ${q.url().replace(srv.base, '')} (${(q.failure() || {}).errorText})`); });
+    const failed = q => { if (!p.closing) r.fail(`${tag}: request failed: ${q.url().replace(srv.base, '')} (${(q.failure() || {}).errorText})`); };
+    const gaveUp = L.signalGiveUps(p, tag, failed);          // (a poll the page gave up on itself: printed, not a failure)
+    p.on('requestfailed', q => { if (!p.closing && !gaveUp(q)) failed(q); });
     p.on('response', q => { if (q.status() >= 400) r.fail(`${tag}: HTTP ${q.status()}: ${q.url().replace(srv.base, '')}`); });
     p.opened = Date.now();
     await p.goto(srv.base + '/game.html' + noLock(query));

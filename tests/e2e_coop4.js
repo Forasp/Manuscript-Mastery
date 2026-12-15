@@ -85,7 +85,9 @@ async function openPeer(browser, base, query, tag) {
     if (/\[net\]|\[bliss\] (joined|resynced)/.test(s)) page.logs.push([Date.now(), s]);
     if (m.type() === 'error') r.fail(t + 'console error: ' + s.slice(0, 240));
   });
-  page.on('requestfailed', q => r.fail(`${t}request failed: ${q.url().replace(base, '')} (${(q.failure() || {}).errorText})`));
+  const failed = q => r.fail(`${t}request failed: ${q.url().replace(base, '')} (${(q.failure() || {}).errorText})`);
+  const gaveUp = L.signalGiveUps(page, tag, failed);          // (a poll the page gave up on itself: printed, not a failure)
+  page.on('requestfailed', q => { if (!gaveUp(q)) failed(q); });
   page.on('response', q => { if (q.status() >= 400) r.fail(`${t}HTTP ${q.status()}: ${q.url().replace(base, '')}`); });
   page.opened = Date.now();
   await page.goto(base + '/game.html' + query + (query.includes('?') ? '&' : '?') + 'nolock=1');   // (no pointer lock under a driver)

@@ -250,6 +250,33 @@ const LOCK_STUB = () => {
   // a trusted Escape under a lock is the browser's first (registered before any page script): it ends the lock
   addEventListener('keydown', e => { if (e.code === 'Escape' && el) release(); }, true);
 };
+// A CO-OP POLL THE PAGE GAVE UP ON IS NOT A FAILED REQUEST (bliss/shell/bliss_net.js sigPollAll): a poll with no answer
+// within its limit (5 s, doubling to 30) is aborted by the page itself, which says so ("signal poll: no answer in N ms")
+// and asks again. Chromium reports that abort as a failed request. Each such line excuses ONE aborted poll, whichever
+// of the two is heard first; an abort with no line within 3 s of it, and any other failed request, fails the test as ever.
+// A give-up is never silent: a page that stalls gives up on polls too, so each one is printed.
+//   page.on('requestfailed', q => { if (!gaveUp(q)) r.fail(...) })   with   const gaveUp = signalGiveUps(page, tag, fail)
+function signalGiveUps(page, tag, fail) {
+  const t = tag ? tag + ': ' : '';
+  let n = 0;
+  const said = [], waiting = [];                    // lines heard with no abort yet (their times); aborts with no line yet
+  page.on('console', m => {
+    const s = m.text(), x = /signal poll: no answer in (\d+) ms/.exec(s);
+    if (!x) return;
+    console.log(`  WARN ${t}gave up on a co-op poll after ${x[1]} ms with no answer (${++n} on this page): a slow server, or the page stalled`);
+    const w = waiting.shift();
+    if (w) clearTimeout(w.timer); else said.push(Date.now());
+  });
+  return q => {
+    if ((q.failure() || {}).errorText !== 'net::ERR_ABORTED' || q.method() !== 'GET' || !/\/api\/signal\?/.test(q.url())) return false;
+    while (said.length && Date.now() - said[0] > 3000) said.shift();
+    if (said.length) { said.shift(); return true; }
+    const w = {};
+    w.timer = setTimeout(() => { waiting.splice(waiting.indexOf(w), 1); fail(q); }, 3000);
+    waiting.push(w);
+    return true;
+  };
+}
 async function watchedPage(browser, base, query, tag, r, opts = {}) {
   const ctx = await browser.newContext({ viewport: { width: 1280, height: 720 } });
   if (opts.lock) await ctx.addInitScript(LOCK_STUB);
@@ -266,7 +293,9 @@ async function watchedPage(browser, base, query, tag, r, opts = {}) {
   if (opts.console) page.on('console', m => opts.console(m.text()));   // (every line, from before the page's first script)
   page.on('request', () => { net.inflight++; net.last = Date.now(); if (net.inflight > net.peak) net.peak = net.inflight; });
   page.on('requestfinished', () => { net.inflight--; net.last = Date.now(); });
-  page.on('requestfailed', q => { net.inflight--; net.last = Date.now(); r.fail(`${t}request failed: ${q.url().replace(base, '')} (${(q.failure() || {}).errorText})`); });
+  const failed = q => r.fail(`${t}request failed: ${q.url().replace(base, '')} (${(q.failure() || {}).errorText})`);
+  const gaveUp = signalGiveUps(page, tag, failed);
+  page.on('requestfailed', q => { net.inflight--; net.last = Date.now(); if (!gaveUp(q)) failed(q); });
   page.on('response', q => { if (q.status() >= 400) r.fail(`${t}HTTP ${q.status()}: ${q.url().replace(base, '')}`); });
   page.net = net;
   page.quiet = async (ms, cap = 120000) => {
@@ -428,4 +457,4 @@ const game = {
   },
 };
 
-module.exports = { ROOT, PROJECT, SLICE_ROOMS, OP, arg, flag, reporter, edge, launch, checkWriting, checkPack, readPack, publish, serve, keyHome, watchedPage, game };
+module.exports = { ROOT, PROJECT, SLICE_ROOMS, OP, arg, flag, reporter, edge, launch, checkWriting, checkPack, readPack, publish, serve, keyHome, signalGiveUps, watchedPage, game };
