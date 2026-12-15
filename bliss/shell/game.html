@@ -137,7 +137,7 @@ const GPU_HINTS = [
   'On a work or school machine, a policy may block WebGPU or the GPU.'];
 function noGraphics() {
   if (window.BLISS_GATE_PAGE) {                             // a gated export: the front door says why (gateFallback)
-    location.replace(window.BLISS_GATE_PAGE + '?why=' + encodeURIComponent('the game could not start WebGPU (' + (GPU_FALLBACK || 'unavailable') + ')'));
+    gateLeave('the game could not start WebGPU (' + (GPU_FALLBACK || 'unavailable') + ')');
     return;
   }
   if (typeof BlissDiag === 'undefined') { toast('WebGL2 unavailable'); return; }
@@ -152,9 +152,25 @@ function noGraphics() {
 // this browser before anything heavy came, so WebGPU failing here after all sends the player back to it
 // with the reason, which shows the supported-browsers page; the WebGL2 fallback is not offered. A page
 // opened with ?gpu=webgl2 asked for WebGL2 and keeps it.
+// TRY ANYWAY (the gate's button for a check that was wrong): the player chose to come in, so a failure is
+// said here, with the reason and a way back, never by sending them back to the gate (they would loop). Still
+// no WebGL2 fallback: the public site is WebGPU only.
+function gateTrying() {
+  if (new URLSearchParams(location.search).get('try') === '1') return true;
+  try { return sessionStorage.getItem('bliss.gate.try') === '1'; } catch (e) { return false; }
+}
+function gateLeave(reason) {
+  const back = window.BLISS_GATE_PAGE + '?why=' + encodeURIComponent(reason);
+  if (!gateTrying()) { location.replace(back); return; }
+  if (typeof BlissDiag === 'undefined') { toast(reason); return; }
+  BlissDiag.fatal('gate-try', { title: 'This browser could not start the game',
+    message: ['You chose to try anyway, but ' + reason + '. The game needs WebGPU, which this browser did not start.'],
+    hints: GPU_HINTS,
+    actions: [{ id: 'back', label: 'Back', primary: true, run: () => location.assign(back) }] });
+}
 function gateFallback() {
   if (!window.BLISS_GATE_PAGE || GL.backend !== 'webgl2' || !GPU_FALLBACK) return false;
-  location.replace(window.BLISS_GATE_PAGE + '?why=' + encodeURIComponent('WebGPU did not start in the game (' + GPU_FALLBACK + ')'));
+  gateLeave('WebGPU did not start in the game (' + GPU_FALLBACK + ')');
   return true;
 }
 function webgpuGate() {
