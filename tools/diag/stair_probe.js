@@ -296,7 +296,9 @@ const sleep = ms => new Promise(res => setTimeout(res, ms));
         const c = t_ >= 0 ? await page.evaluate(() => Module._bliss_phys_ray_collider()) : -1;
         return { t: t_ < 0 ? null : t_ / 1000, hit: await named(c) };
       };
-      while (Date.now() - t0 < 45000 && p[1] - so[1] < 3.0 - 0.02) {
+      // the top is within 5 cm of the storey: he stands on the hatch stair's last step at 2.97 m, and walking on from
+      // there only steered him off its end and reported a stall that was not one
+      while (Date.now() - t0 < 45000 && p[1] - so[1] < 3.0 - 0.05) {
         const yaw = head(p);
         await look(yaw, 0);
         const was = p;
