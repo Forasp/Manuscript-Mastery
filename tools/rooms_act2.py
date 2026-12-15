@@ -52,7 +52,11 @@ def ladder_h(S, R, door, piece_index, rise, name):
     # the ladder lands the keeper 1.1 m past it (art 8548316a: the ladder at y 5.892, the railing at 6.39, the gallery's
     # back edge at 7.85: the keeper at about 7.0, the middle of the deck)
     top = S.at(lad, lady, (0, rise, 1.6))
-    S.obj(f'{name} (foot)', foot, {'MMDoor': {'door': door, 'end': 0, 'spawn': 0.3, 'radius': 1.2, 'face': (lady + 180) % 360}},
+    # its foot: on the ground, the keeper lands just in front of it; standing on a tier, the ladder is in front of that
+    # tier's railing, so he lands on the deck behind it, 1.1 m past the ladder where the head below lands him too (game
+    # core's arrivals survey: 0.6 m in front of the ladder was over the drop, 2.6 to 12.8 m)
+    spawn = 0.3 if p['pos'][2] < 0.5 else 2.0
+    S.obj(f'{name} (foot)', foot, {'MMDoor': {'door': door, 'end': 0, 'spawn': spawn, 'radius': 1.2, 'face': (lady + 180) % 360}},
           parent=R.root, yaw=(lady + 180) % 360)
     S.obj(f'{name} (top)', top, {'MMDoor': {'door': door, 'end': 1, 'spawn': 0.5, 'radius': 1.2, 'face': lady % 360}},
           parent=R.root, yaw=lady)
