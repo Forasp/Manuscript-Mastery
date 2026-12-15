@@ -2298,7 +2298,7 @@ class BlissHandler(http.server.SimpleHTTPRequestHandler):
                             lt[k] = max(lo, min(hi, int(req["lighting"][k])))
                     # big rooms (docs/lighting.md ▸ Big rooms): fractional
                     for k, lo, hi in (("lod_bias", 0.125, 8.0), ("cull_pixels", 0.0, 16.0),
-                                      # small casters (docs/lighting.md ▸ Books at scale)
+                                      # small casters (docs/lighting.md ▸ Small props at scale)
                                       ("small_caster", 0.0, 2.0), ("small_caster_reach", 0.0, 20.0),
                                       # ambient occlusion (docs/lighting.md ▸ Ambient occlusion)
                                       ("ao_strength", 0.0, 2.0), ("ao_radius", 0.05, 2.0),

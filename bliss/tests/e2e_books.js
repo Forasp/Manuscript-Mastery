@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// BOOKS AT SCALE (2026-11-28, docs/lighting.md ▸ Books at scale): 50,000 books in one awake hall, Edge.
+// BOOKS AT SCALE (2026-11-28, docs/lighting.md ▸ Small props at scale): 50,000 books in one awake hall, Edge.
 //
 //   BLISS_PORT=8312 node tests/e2e_books.js [--out results.json] [--frames 40]
 //
