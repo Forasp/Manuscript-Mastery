@@ -98,6 +98,9 @@ struct PlayerState {
     //      (the shelf is that slot's row: its case and its height), -1 none. One at a time; the books whose home it is glow
     //      near this body (presentation, mm_player.cpp mark_glow_frame) ----
     SERIALIZED_REF i32 mark_slot = -1;
+    // ---- APPENDED: THE LAST PLACE WALKED FREELY (the v0.1.2 playtest: a keeper shut in by a toppled chair, and saved there):
+    //      its feet, milli units, noted as it walks (player_motion); "I'm stuck" (OP_UNSTICK) goes back to it ----
+    SERIALIZED i32 free_x = 0, free_y = 0, free_z = 0, free_set = 0;
 };
 
 // ---- MMItem: anything that can be picked up (a book, a key, a candlestick) --------------
