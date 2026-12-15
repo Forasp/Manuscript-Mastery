@@ -89,6 +89,26 @@ const NAMES = ['Title', 'Title Row 1', 'Title Row 4', 'Title Card', 'Sound Panel
       else r.fail(`${from}: no dim behind Settings, or the pause card shows through it`);
       if (await handsDrawn()) r.fail(`${from}: the hands are drawn behind Settings`); else r.ok(`${from}: no hands or held letter behind Settings`);
     };
+    // BEHIND SETTINGS FROM THE TITLE, the title's own picture, darkened -- not the house, which is still loading: the two
+    // screens beside the card (right of it, clear of the title's rows) go light and dark together, and this one is darker
+    const sameBehind = async (title, settings) => {
+      const [c, dark] = await page.evaluate(async shots => {
+        const lum = async s => {
+          const i = await createImageBitmap(new Blob([Uint8Array.from(atob(s), c => c.charCodeAt(0))], { type: 'image/png' }));
+          const g = new OffscreenCanvas(i.width, i.height).getContext('2d'); g.drawImage(i, 0, 0);
+          const d = g.getImageData(900, 220, 340, 420).data, out = [];
+          for (let k = 0; k < d.length; k += 4) out.push(d[k] + d[k + 1] + d[k + 2]);
+          return out;
+        };
+        const A = await lum(shots[0]), B = await lum(shots[1]), mean = v => v.reduce((s, x) => s + x, 0) / v.length;
+        const a = mean(A), b = mean(B);
+        let ab = 0, aa = 0, bb = 0;
+        for (let k = 0; k < A.length; k++) { ab += (A[k] - a) * (B[k] - b); aa += (A[k] - a) ** 2; bb += (B[k] - b) ** 2; }
+        return [ab / Math.sqrt(aa * bb || 1), b / (a || 1)];
+      }, [title.toString('base64'), settings.toString('base64')]);
+      if (c > 0.9 && dark < 0.9) r.ok(`behind Settings is the title's own picture, darkened (alike ${c.toFixed(2)}, ${Math.round(dark * 100)} % as bright)`);
+      else r.fail(`behind Settings is not the title's picture (alike ${c.toFixed(2)}, ${Math.round(dark * 100)} % as bright): 00_title.png, 01_settings.png`);
+    };
     const backOnTitle = async how => {
       const ok = await until(async () => !(await shown('Sound Panel')) && (await shown('Title')), 30);
       if (ok) r.ok(`${how} closes Settings, back on the title`);
@@ -103,11 +123,11 @@ const NAMES = ['Title', 'Title Row 1', 'Title Row 4', 'Title Card', 'Sound Panel
     if (/^(v\d+\.\d+\S*|dev \u00b7 [0-9a-f]{7,})$/.test(stamp)) r.ok(`the corner names the build: "${stamp}"`);
     else r.fail(`the corner does not name the build: "${stamp}"`);
     await game.frames(page, 20);
-    await shot('00_title');
+    const titleShot = await shot('00_title');
     // ---- 1: open by a click; change two settings by clicks; close by Back ----
     if (await openSettings('first')) {
       await reads('from the title');
-      await shot('01_settings');
+      await sameBehind(titleShot, await shot('01_settings'));
       await page.setViewportSize({ width: 960, height: 720 }); await game.frames(page, 20);
       await reads('from the title at 4:3');
       await shot('01b_settings_4x3');

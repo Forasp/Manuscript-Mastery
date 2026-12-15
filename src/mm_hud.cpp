@@ -1341,6 +1341,28 @@ void hud_frame(int, HudState* h, float dt_ms) {
             const bool settings = sound_panel_open();
             ui(N(N_PAUSE), bliss::UIF_VISIBLE, settings || (pause_card_open() && !controls_open()) ? 1.f : 0.f);
             ui(g_pause_card_id, bliss::UIF_VISIBLE, settings ? 0.f : 1.f);
+            {   // ...AND FROM THE TITLE, THE TITLE'S PICTURE: the title screen stands aside for Settings, and it is what covers
+                // the house while that still loads (a bare wall, an unfinished room, the HUD of a game not begun). Its picture
+                // stands here instead, darkened, over the shade and the HUD and under the Settings card
+                static int art = -1, art_for = -1;
+                const int dim = N(N_PAUSE);
+                if (dim >= 0 && dim != art_for) {
+                    art_for = dim;
+                    art = game::world_ui_add(dim, bliss::UI_PANEL);
+                    const float g[][2] = { { bliss::UIF_ANCHOR_MIN_X, 0.f }, { bliss::UIF_ANCHOR_MIN_Y, 0.f }, { bliss::UIF_ANCHOR_MAX_X, 1.f },
+                                           { bliss::UIF_ANCHOR_MAX_Y, 1.f }, { bliss::UIF_OFFSET_L, 0.f }, { bliss::UIF_OFFSET_T, 0.f },
+                                           { bliss::UIF_OFFSET_R, 0.f }, { bliss::UIF_OFFSET_B, 0.f }, { bliss::UIF_INTERACTIVE, 0.f },
+                                           { bliss::UIF_BG_R, 0.024f }, { bliss::UIF_BG_G, 0.024f }, { bliss::UIF_BG_B, 0.035f }, { bliss::UIF_BG_A, 1.f },
+                                           { bliss::UIF_BORDER_W, 0.f }, { bliss::UIF_BORDER_A, 0.f }, { bliss::UIF_RADIUS, 0.f },
+                                           { bliss::UIF_IMG_FIT, 2.f }, { bliss::UIF_IMG_R, 0.4f }, { bliss::UIF_IMG_G, 0.4f },
+                                           { bliss::UIF_IMG_B, 0.4f }, { bliss::UIF_IMG_A, 1.f } };
+                    if (art >= 0) {
+                        for (const auto& kv : g) game::world_ui_set(art, int(kv[0]), kv[1]);
+                        game::world_ui_set_image(art, "title_keyart");
+                    }
+                }
+                if (art >= 0) ui(art, bliss::UIF_VISIBLE, settings && title_open() ? 1.f : 0.f);
+            }
             ui(N(N_CONTROLS), bliss::UIF_VISIBLE, controls_open() ? 1.f : 0.f);
             {   // PAUSE > CONTROLS ON A PAD (fp-engine, 2026-12-08): the card's lines are the keys (tools/hud_ops.py); with a
                 // pad in use a sheet of the pad's buttons covers them (made at run time under the card, the card's colours)
@@ -1371,7 +1393,7 @@ void hud_frame(int, HudState* h, float dt_ms) {
                             if (t < 0) continue;
                             const float g[][2] = { { bliss::UIF_ANCHOR_MIN_X, 0.f }, { bliss::UIF_ANCHOR_MIN_Y, 0.f }, { bliss::UIF_ANCHOR_MAX_X, 1.f },
                                                    { bliss::UIF_ANCHOR_MAX_Y, 0.f }, { bliss::UIF_OFFSET_L, 23.f }, { bliss::UIF_OFFSET_T, 19.f + 28.f * float(k) },
-                                                   { bliss::UIF_OFFSET_R, -23.f }, { bliss::UIF_OFFSET_B, 43.f + 28.f * float(k) },
+                                                   { bliss::UIF_OFFSET_R, 23.f }, { bliss::UIF_OFFSET_B, -(43.f + 28.f * float(k)) },   // (measured inward)
                                                    { bliss::UIF_TEXT_SIZE, k == 0 ? 18.f : 14.f }, { bliss::UIF_ALIGN, k == 0 ? 1.f : 0.f },
                                                    { bliss::UIF_FG_R, k == 0 ? 0.831f : 0.937f }, { bliss::UIF_FG_G, k == 0 ? 0.698f : 0.910f },
                                                    { bliss::UIF_FG_B, k == 0 ? 0.416f : 0.839f }, { bliss::UIF_FG_A, 1.f }, { bliss::UIF_BG_A, 0.f },
