@@ -51,6 +51,10 @@ void bliss_input_button(int button, int down, float x, float y);
 void bliss_input_move(float x, float y);
 void bliss_set_viewport(float w, float h, float dpr);
 float bliss_ui_get(int e, int f);
+void bliss_page_event(int ev);
+void bliss_page_save_asked();
+int bliss_page_save_offered();
+const char* bliss_page_save_why();
 int bliss_ui_pointer_move(float x, float y);
 int bliss_ui_pointer_button(int down, float x, float y);
 }
@@ -1187,6 +1191,21 @@ int main() {
                 bliss_input_button(2, 0, 513.f, 301.f);
                 ticks(2);
                 CHECK_EQ(message_serial(), m1);
+            }
+            // THE GAME SAVES WHEN THE PLAYER ASKS, AND ONLY THEN (issue #97; design ruling, 2026-12-15): the page hidden and shown
+            // writes nothing; its save button does, and what it wrote is this moment
+            {
+                game::world_file_delete("mm/quick.sav");
+                bliss_page_event(1); ticks(1); bliss_page_event(2); ticks(1);
+                CHECK_EQ(game::world_file_size("mm/quick.sav"), -1);
+                CHECK_EQ(bliss_page_save_offered(), 1);
+                bliss_page_save_asked();
+                CHECK(game::world_file_size("mm/quick.sav") > 0);
+                CHECK(!*bliss_page_save_why());
+                const unsigned char* d = nullptr;
+                const int n = quick_save_bytes(&d);
+                CHECK(n > 0 && n == bliss_serialize());
+                CHECK_EQ(quick_save_version_now(), MM_SAVE_VERSION);
             }
             // THE MENUS TAKE THE MOUSE AFTER A LOAD (this world is a scene loaded again): its HUD is the authored one, whose
             // nodes answer no pointer until the game says so -- once a HUD, and a reloaded one was taken for the last

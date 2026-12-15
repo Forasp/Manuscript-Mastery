@@ -10,7 +10,8 @@
 //   3. card C, a material with no regions: all three strips draw the body (U past 1 means nothing);
 //   4. A and B share one draw bucket (the regions ride the instance record, not the material);
 //   5. the fields are on MeshRenderer (variant2 / variant3, -1 by default);
-//   6. no WebGPU error, no page error.
+//   6. no WebGPU error, no page error;
+//   7. on WebGL2 (the simple model) the region faces are left out, and card C keeps all of its own.
 //   BLISS_PORT=8312 node tests/e2e_regions.js
 'use strict';
 const fs = require('fs');
@@ -148,6 +149,41 @@ const MEASURE = `(CX => { Module._bliss_camera_look_at(0, 1.1, 0, Math.PI, 0, 9)
     else ok('no WebGPU validation error');
     if (errors.length) bad('page errors: ' + errors.slice(0, 3).join(' | '));
     else ok('no page error');
+    // 7. WebGL2 (the simple model): the region faces are left out, and a material without regions keeps all its faces
+    {
+      const w = await ctx.newPage();
+      const errs = [];
+      w.on('pageerror', e => errs.push(e.message));
+      await w.goto(BASE + '/game.html?gfxbench=0&nolock=1&gpu=webgl2');
+      await w.waitForFunction(() => typeof Module !== 'undefined' && Module._bliss_current_tick && Module._bliss_current_tick() > 2 &&
+        typeof GL !== 'undefined' && GL.backend === 'webgl2' && meshIds.regioncard !== undefined && STREAM.defs.has('r_body') && STREAM.defs.has('r_plain'),
+        null, { timeout: 60000, polling: 100 });
+      await w.evaluate(() => { Module._bliss_set_camera_clip(0.05, 100); });
+      // read from the scene itself, before bloom: a bright strip's glow lies over its neighbours in the finished picture
+      const look = () => w.evaluate(cx => new Promise(r => requestAnimationFrame(() => {
+        Module._bliss_camera_look_at(0, 1.1, 0, Math.PI, 0, 9); refreshCamera(); renderViewport();
+        const gl = GL.gl, o = [0, 0, 0], px = new Uint8Array(4), out = {};
+        gl.bindFramebuffer(gl.FRAMEBUFFER, GL.scene.fbo);
+        for (const [n, x] of Object.entries(cx)) for (let k = 0; k < 3; k++) {
+          project(x - 1 + k, 1.1, 0, o);
+          gl.readPixels(Math.round(o[0] / canvas.width * GL.scene.w), Math.round((1 - o[1] / canvas.height) * GL.scene.h), 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px);
+          out[n + k] = [px[0], px[1], px[2]];
+        }
+        gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+        r(out);
+      })), CX);
+      const s = await look();
+      // the same view with no cards: what is behind each strip
+      await w.evaluate(() => { GL.meshes[meshIds.regioncard].count = 0; });
+      const sky = await look();
+      console.log('[regions] webgl2 ' + JSON.stringify(s) + ', behind them ' + JSON.stringify(sky));
+      const seen = k => !s[k].every((v, i) => Math.abs(v - sky[k][i]) <= 2);
+      const drawn = Object.keys(s).filter(seen).join(' ');
+      if (drawn !== 'A0 B0 C0 C1 C2') bad(`WebGL2: the strips drawn are ${drawn}; want the bodies of A and B, and all of C (no regions)`);
+      else ok(`WebGL2: the strips drawn are ${drawn}: region faces are left out, and a material without regions keeps all of its own`);
+      if (errs.length) bad('WebGL2 page errors: ' + errs.slice(0, 3).join(' | '));
+      await w.close();
+    }
     if (process.argv.includes('--shot')) await g.screenshot({ path: path.join(__dirname, '..', 'build', 'e2e-img', 'regions.png') });
   } catch (e) { bad(e.stack || String(e)); }
   console.log(failures ? `e2e_regions: ${failures} FAILED` : 'e2e_regions: all passed');
