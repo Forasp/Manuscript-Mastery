@@ -25,7 +25,7 @@ data/0.pack ...     everything else: bliss.wasm, the game's data pack (game_data
 
 **Packs: few files.** Static hosts often cap or slow down large file counts, and
 a game's publish is thousands of files (meshes, material maps, clips). So the bundle packs
-everything the page fetches into a few packs of `--pack-mb` each (default 32 MB), and lists every
+everything the page fetches into a few packs of `--pack-mb` each (default 24 MB), and lists every
 member in `data/dir.json`. Loaded first, `static_fetch.js` answers the page's own `fetch()` of a
 listed path from its pack. Anything not listed goes to the network unchanged.
 - **Range or whole.** A member is read with an HTTP Range request. If the host ignores Range
@@ -268,6 +268,35 @@ Measured on that game (the same commit, embedded vs pack):
   rooms, embedded vs pack and embedded vs shipping + pack, agree tick for tick
   (`8e825511bd88c834`). The same pack build given an empty pack differs at tick 1.
 
+## Packs and the first load (2026-12-14)
+
+Some static hosts ignore HTTP Range and answer with the whole file (Cloudflare's static assets do). There, reading
+one small file downloads its whole pack, so what a first load costs depends on which files share a pack.
+
+The export lays packs out in sections, and a pack never holds two:
+1. **the boot files:** the wasm, the data pack, the index, the start scene, the fonts;
+2. **the first load:** the files listed in project.json `export.first_load`, in the order a real boot read them;
+3. **each room:** the files of one room not in the first two, nearest the start first;
+4. **the rest:** what no scene names.
+
+`data/dir.json` says how many packs the first two take (`first_packs`).
+
+**The list is recorded, never edited.** Export the project, then:
+
+```sh
+BLISS_CHROMIUM=<edge> node bliss/tests/static_boot.js <the bundle> --no-range --ticks 90 --record-first-load <project>/export/first_load.json
+```
+
+Record it again when the start changes, or when one of these says so:
+- **the export** prints how many listed files no longer exist, and warns over 10 %;
+- **`static_boot.js`** prints how much of what a boot read is not in the list, and warns over 10 %.
+
+An old list breaks nothing: a file missing from it loads from its room's pack, at the cost of that pack.
+
+**Reading-view art is not part of the first load.** The page fetches it one image at a time once both fetch queues
+have been quiet for 2 s. A book opened before that asks for its own art at once. Until it
+comes a plain sheet of paper stands in from the first frame, with the text on it, and the art replaces it.
+
 ## Exporting
 
 ```sh
@@ -298,7 +327,7 @@ node bliss/tools/export_static.js --project <name> --engine-dir build/web-ship/b
 
 ```json
 "export": { "title": "My Game", "icon": "export/icon.svg", "entry": "index.html",
-            "signal_url": "http://192.0.2.10:8787/api/signal", "pack_mb": 32 }
+            "signal_url": "http://192.0.2.10:8787/api/signal", "pack_mb": 24 }
 ```
 
 | key | what |
@@ -308,7 +337,8 @@ node bliss/tools/export_static.js --project <name> --engine-dir build/web-ship/b
 | `entry` | the page's file name. Default `index.html` |
 | `signal_url` | where drop-in co-op signals (`shell/bliss_net.js`): the URL of a `server/signal_server.py` someone on the players' network runs (co-op is LAN only; docs/signaling.md has the server, room codes and how to run it). A static host has none, so without this, hosting and joining a session do not work from the bundle (`NET_ERR_NO_SERVER`); single-player is unaffected. The export also writes `BLISS_BUILD_ID` (the build's source hash: ▸ The build ID), so only the same source joins |
 | `ice_servers` | STUN/TURN servers for co-op across networks (an array of RTCIceServer objects). None (the default) = players on one LAN |
-| `pack_mb` | the pack size, as `--pack-mb` |
+| `pack_mb` | the pack size, as `--pack-mb` (which wins over it) |
+| `first_load` | a project file listing what a first load reads (▸ Packs and the first load) |
 | `cache_mb` | how many MB of fetched room blocks the page keeps (default 96) |
 
 ## The size report
