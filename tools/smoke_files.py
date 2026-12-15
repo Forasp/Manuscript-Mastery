@@ -153,6 +153,9 @@ def main():
         time.sleep(a.every)
     for rel, why in sorted(wrong.items())[:40]:
         print(f'FAIL {rel}: {why}')
+    if any(rel.endswith('.pack') and 'status 5' in why for rel, why in wrong.items()):
+        print('note: a pack that still answers 5xx on the next deploy too may be a bad copy the host keeps by its'
+              ' content: project.json export.pack_salt gives the packs new bytes and names (bliss/docs/shipping.md)')
     print(f'FAIL {len(wrong)} of {len(files)} files not right after {time.monotonic() - start:.0f} s')
     return 1
 

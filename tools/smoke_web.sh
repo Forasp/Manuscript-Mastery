@@ -12,8 +12,8 @@
 #   --wait SECONDS  how long to keep asking for what is not right yet (default 900)
 #
 # Checks, against the live site, that it serves THIS bundle. What is expected always comes from the
-# bundle on disk, never from the site: while a deployment spreads, the site's own file list
-# (data/dir.json) can be one version's and its packs the other's. Every check is retried.
+# bundle on disk, never from the site: while a deployment spreads, one answer can be one version's and
+# the next the other's. Every check is retried.
 #   - play.html is this build: its project_commit and BLISS_BUILD_ID are the bundle's. First, because
 #     for some seconds after a deployment changes the version before it still answers;
 #   - every file of the bundle answers 200 with the bundle's bytes (tools/smoke_files.py). Only the
