@@ -312,7 +312,7 @@ void reseat_shelved(SaveLoadReport& r) {
         const int ie = comps.instance_entity(u32(T.item), i);
         const Vec3fp d = world_pos(ie) - world_pos(it->slot);
         const i64 mx = fp_milli(d.x), my = fp_milli(d.y), mz = fp_milli(d.z);
-        // (or turned: a slot put right where it is, its book a quarter round across its bay: |q.q'| < cos 5 degrees of turn)
+        // (or turned: a slot put right where it is, its book a quarter round across its bay: |q.q'| < cos 5, a turn of some 10 degrees)
         const auto& q = game::W_entities().world(ie).rot;
         const auto& w = game::W_entities().world(it->slot).rot;
         const i64 dot = (i64(fp_milli(q.x)) * fp_milli(w.x) + i64(fp_milli(q.y)) * fp_milli(w.y) + i64(fp_milli(q.z)) * fp_milli(w.z) +

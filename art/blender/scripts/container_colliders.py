@@ -23,10 +23,11 @@ def _shell(prefix, x0, y0, x1, y1, z_floor, z_top, wall, lid_top=None, front_top
     return b
 
 
-def display_case(W=0.9, D=0.6, base=0.865, lid0=1.04, lid1=1.06):
-    # the stand and tray solid up to the baize (the book rests on it); the brass frame's walls round the book; the
-    # lattice lid on top (dream-gallery.sleeping-lock opens it)
-    return _shell('DisplayCase', -W / 2, -D / 2, W / 2, D / 2, base, lid0, 0.03, lid_top=lid1)
+def display_case_lid(W=0.9, D=0.6, H=0.195, top=0.02):
+    # the glass case's lid, from its hinge (its origin, at the back): the brass frame's four walls and the lattice over them
+    # (dream-gallery.sleeping-lock opens it); the case under it is solid up to the baize the book rests on
+    b = _shell('DisplayCase_Lid', -W / 2, -D, W / 2, 0.0, 0.0, H - top, 0.03, lid_top=H)[1:]
+    return [(b[-1][0].replace('_Lid_Lid', '_Lid'), *b[-1][1:])] + b[:-1]
 
 
 def tea_chest_open(W=0.5, D=0.45, H=0.36):
@@ -62,7 +63,7 @@ def great_lectern(W=0.7, D=0.544, bed=0.956, lid0=1.157, wall=0.015):
             ('COL_GreatLectern_Case_Right', (x1 - wall, y0 + wall, bed), (x1, y1 - wall, lid0))]
 
 
-CONTAINERS = {'SM_DisplayCase': display_case, 'SM_TeaChest_117_Open': tea_chest_open, 'SM_SeaChest': sea_chest,
+CONTAINERS = {'SM_DisplayCase_Lid': display_case_lid, 'SM_TeaChest_117_Open': tea_chest_open, 'SM_SeaChest': sea_chest,
               'SM_MapDrawer': map_drawer, 'SM_GreatLectern': great_lectern}
 
 
