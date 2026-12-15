@@ -3539,6 +3539,9 @@ int main() {
                 CHECK(n > 0);
                 const std::vector<unsigned char> was(bliss_snapshot_buffer(), bliss_snapshot_buffer() + (n > 0 ? n : 0));
                 stuck_check();
+                if (n > 0) { std::memcpy(bliss_snapshot_buffer(), was.data(), was.size()); CHECK(bliss_snapshot_restore(n)); }
+                g_pl = E("Librarian");
+            }
             {   // (the pick, and the sizes in the hands: it lays a pile of its own, so the world is put back after)
                 const int n = bliss_snapshot_write();
                 CHECK(n > 0);
