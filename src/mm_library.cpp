@@ -1319,8 +1319,12 @@ int objectives_step(bool quiet) {
         auto& comps = game::W_comps();
         for (int k = 0; k < o.effect_count; ++k) {
             if (o.effects[k].kind != FX_LEARN) continue;
-            for (u32 b = 0, n = comps.instance_count(u32(T.player)); b < n; ++b)
+            for (u32 b = 0, n = comps.instance_count(u32(T.player)); b < n; ++b) {
+                // (a body in the world: the scene's template, which joiners are made from, is none -- it learned too, and said
+                //  so: "You know Mark Shelf." twice. A joiner made from it later is taught below)
+                if (!in_world(comps.instance_entity(u32(T.player), b))) continue;
                 body_learn(static_cast<PlayerState*>(comps.instance_state(u32(T.player), b)), u32(o.effects[k].target), "");
+            }
         }
         if (!quiet) { ++lib->objective_serial; lib->objective_last = i32(o.hash); }
     }
@@ -1335,6 +1339,7 @@ int objectives_step(bool quiet) {
         for (int k = 0; k < o.effect_count; ++k) {
             if (o.effects[k].kind != FX_LEARN) continue;
             for (u32 b = 0, nb = comps.instance_count(u32(T.player)); b < nb; ++b) {
+                if (!in_world(comps.instance_entity(u32(T.player), b))) continue;
                 auto* bp = static_cast<PlayerState*>(comps.instance_state(u32(T.player), b));
                 SpellView sv = spell_view(bp);
                 if (!spells_knows(sv, u32(o.effects[k].target)) && !spells_knows_part(sv, u32(o.effects[k].target)))

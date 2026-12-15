@@ -60,6 +60,12 @@ const r = L.reporter();
       shelved++; lastSlot = h;
       card = await waitHud(/You remember: Mark Shelf/, 60);
     }
+    if (card) {
+      // (said once: the co-op template in the scene learned it too, and said so under the keeper's own line)
+      const said = (await game.hud(H)).join('\n').split('You know Mark Shelf.').length - 1;
+      if (said <= 1) r.ok(`"You know Mark Shelf." is said once, not twice (${said} on the screen)`);
+      else r.fail(`"You know Mark Shelf." is on the screen ${said} times`);
+    }
     if (card) r.ok(`after ${shelved} books shelved, the learned card shows: "You remember: Mark Shelf"`);
     else r.fail(`no learned card after ${shelved} books shelved`);
     await game.frames(H, 10);
