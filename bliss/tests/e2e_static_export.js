@@ -15,7 +15,7 @@ const path = require('path');
 const zlib = require('zlib');
 const crypto = require('crypto');
 const { cloneProject } = require('./lib/scratch_project.js');
-const { exportStatic } = require('../tools/export_static.js');
+const { exportStatic, bundleDirFile } = require('../tools/export_static.js');
 const { staticBoot } = require('./static_boot.js');
 
 const fail = (msg, cleanup) => { console.error('FAIL: ' + msg); if (cleanup) cleanup(); process.exit(1); };
@@ -77,8 +77,8 @@ function unzip(file, dest) {
     const out = path.join(tmp, 'bundle'), zip = path.join(tmp, 'bundle.zip');
     const rep = await exportStatic({ project: proj.name, engineDir, out, zip, log: () => {} });
     if (rep.files > 40) fail(`the bundle has ${rep.files} files`, cleanup);
-    if (!fs.existsSync(path.join(out, 'index.html')) || !fs.existsSync(path.join(out, 'data', 'dir.json'))) fail('no index.html or data/dir.json', cleanup);
-    const dir = JSON.parse(fs.readFileSync(path.join(out, 'data', 'dir.json'), 'utf8'));
+    if (!fs.existsSync(path.join(out, 'index.html')) || !bundleDirFile(out)) fail('no index.html or data/dir-<hash>.json', cleanup);
+    const dir = JSON.parse(fs.readFileSync(bundleDirFile(out), 'utf8'));
     for (const want of ['bliss.wasm', 'published/index.json', 'published/' + rep.published.start + '.bsb'])
       if (!dir.files[want]) fail(`${want} is not in a pack`, cleanup);
     if (dir.files['bliss.wasm'][0] !== 0) fail('the wasm is not in the first pack', cleanup);
