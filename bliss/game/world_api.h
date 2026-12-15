@@ -418,6 +418,17 @@ void world_sprite_set_index(int entity, int name_idx);
 // THE HIGHLIGHT: the one entity whose sprite the shell draws with an outline (what the
 // player can use right now). -1 for none. Presentation; read by bliss_render_highlight.
 void world_set_highlight(int entity);
+// AN OUTLINE: a bright line of constant width round an object's silhouette (its meshes and those of
+// everything under it, as one shape), drawn over the finished picture so its colour is exactly the one
+// asked for (docs/lighting.md > Outlines). Colour 0..1 as displayed; width in CSS pixels, up to 8. Where
+// something stands in front, only the part in view is outlined, unless OUTLINE_THROUGH. OUTLINE_PULSE
+// breathes between 45 % and full (still under reduced motion). Presentation: not saved, not hashed, gone
+// with the object. Costs nothing while nothing is outlined. WebGPU only.
+enum : int { OUTLINE_PULSE = 1, OUTLINE_THROUGH = 2 };
+void world_outline_set(int entity, float r, float g, float b, float a, float width_px, int flags);
+void world_outline_clear(int entity);
+void world_outline_clear_all();
+bool world_outlined(int entity);
 
 // ---- pointing at the world (BE-54) ------------------------------------------
 // "WHAT IS UNDER THIS SCREEN POINT?" — the question every engine answers and

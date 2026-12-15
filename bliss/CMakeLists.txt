@@ -407,4 +407,6 @@ else()
     add_test(NAME ui_text_area COMMAND bliss_smoke --ui-text-area)
     add_test(NAME scale COMMAND bliss_smoke --scale)
     add_test(NAME reading COMMAND bliss_smoke --reading)
+    # silhouette outlines (docs/lighting.md > Outlines): the list the renderer reads, and no sim state in it
+    add_test(NAME outline COMMAND bliss_smoke --outline)
 endif()
