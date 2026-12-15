@@ -51,7 +51,7 @@ const BlissWebGPU = (() => {
   const VERT_STRIDE = 32;           // pos3 nrm3 uv2
   // the passes a frame is made of, in order — the GPU timing names the editor
   // profiler shows (the sky and the meshes share one render pass here)
-  const PASS_NAMES = ['gpu.scene', 'gpu.bright', 'gpu.blur_h', 'gpu.blur_v', 'gpu.composite'];
+  const PASS_NAMES = ['gpu.scene', 'gpu.bright', 'gpu.blur_h', 'gpu.blur_v', 'gpu.composite', 'gpu.outline'];
   // profiler hook: set by the editor; called with (frameTag, {pass: ms})
   let g_onGpuTimes = null, g_frameTag = -1;
 
@@ -1133,7 +1133,8 @@ const BlissWebGPU = (() => {
     freeSimpleTargets();
     S.targetsFor = w + 'x' + h;
     S.sceneMS = makeTarget(w, h, 'rgba8unorm', 4);
-    S.depthMS = makeTarget(w, h, 'depth24plus', 4);
+    S.depthMS = S.device.createTexture({ size: [w, h, 1], format: 'depth24plus', sampleCount: 4,    // (read back by the outlines)
+      usage: GPUTextureUsage.RENDER_ATTACHMENT | GPUTextureUsage.TEXTURE_BINDING });
     S.scene = makeTarget(w, h, 'rgba8unorm');
     const qw = Math.max(1, w >> 2), qh = Math.max(1, h >> 2);
     S.bloomA = makeTarget(qw, qh, 'rgba8unorm');
@@ -1428,6 +1429,237 @@ const BlissWebGPU = (() => {
   }
   const SPR_U = new Float32Array(4);
 
+  // ---- SILHOUETTE OUTLINES (2026-12-14; docs/lighting.md > Outlines) ---------------------------------
+  // A bright line of constant pixel width round the objects world_outline_set names (render_outline.inc
+  // lists their drawn instances). Screen space, over the finished picture, for both lighting models:
+  //   1. the MASK: those instances again, the same mesh and level the view drew, writing their object's
+  //      number into an r16uint target; a fragment behind the scene's depth is left out (OUTLINE_THROUGH
+  //      keeps it), so what stands in front hides it;
+  //   2. the EDGE: a pixel near another object's number, within that object's width, takes its colour. One
+  //      line between two outlined neighbours (the higher number's). The line is drawn outside the shape.
+  // Both are cut to the outlined objects' box on the screen. Nothing outlined: one check a frame. The
+  // pipelines are made on first use, off the frame; the mask goes after OL_IDLE frames without an outline.
+  const OL_STRIDE = 8, OL_IDLE = 240;
+  const OL = { n: 0, recs: null, mask: null, maskFor: '', idle: 0, pipe: null, skinPipe: null, edgePipe: null, asked: false, skinAsked: false,
+               ub: null, eub: null, ib: null, sb: null, bg: null, bgDepth: null, ebg: null, instF: null, recF: null, list: [], ids: new Map(),
+               uf: new Float32Array(16), ef: new Float32Array(4), stats: { drawn: 0, box: 0 } };
+  const WGSL_OL_MASK = skinFn => /* wgsl */`
+    struct MU { vp: mat4x4<f32> };
+    struct Rec { col: vec4<f32>, p: vec4<f32> };                 // p: the object's number, width px, through
+    @group(0) @binding(0) var<uniform> U: MU;
+    @group(0) @binding(1) var<storage, read> R: array<Rec>;
+    @group(0) @binding(2) var depthMS: texture_depth_multisampled_2d;
+    ${skinFn ? '@group(1) @binding(0) var<storage, read> PAL: array<mat4x4<f32>>;' + skinFn : ''}
+    fn olRot(q: vec4<f32>, v: vec3<f32>) -> vec3<f32> { return v + 2.0 * cross(q.xyz, cross(q.xyz, v) + q.w * v); }
+    struct VO { @builtin(position) pos: vec4<f32>, @location(0) @interpolate(flat) id: u32, @location(1) @interpolate(flat) through: u32 };
+    @vertex fn vs(@location(0) aPos: vec3<f32>, @location(3) iPos: vec3<f32>, @location(4) iQuat: vec4<f32>,
+                  @location(5) iScale: f32, @location(7) iExtra: f32, @location(10) iAxis: vec3<f32>,
+                  ${skinFn ? '@location(8) aJ: vec4<u32>, @location(9) aW: vec4<f32>,' : ''}
+                  @builtin(instance_index) ii: u32) -> VO {
+      ${skinFn ? 'let p = (skinMat(u32(iExtra), aJ, aW) * vec4<f32>(aPos, 1.0)).xyz;' : 'let p = aPos;'}
+      var o: VO;
+      o.pos = U.vp * vec4<f32>(iPos + olRot(iQuat, p * iScale * iAxis), 1.0);
+      o.id = u32(R[ii].p.x); o.through = u32(R[ii].p.z);
+      return o;
+    }
+    @fragment fn fs(i: VO) -> @location(0) u32 {
+      let z = i.pos.z;
+      let slope = fwidth(z);
+      if (i.through == 0u) {
+        // the farthest of the pixel's samples: an edge pixel that shows the object anywhere counts
+        let px = vec2<i32>(i.pos.xy);
+        var farZ = textureLoad(depthMS, px, 0);
+        for (var s = 1; s < 4; s++) { farZ = max(farZ, textureLoad(depthMS, px, s)); }
+        if (z > farZ + slope * 1.5 + 2e-6) { discard; }
+      }
+      return i.id;
+    }`;
+  const WGSL_OL_EDGE = WGSL_POST_VS + /* wgsl */`
+    struct Rec { col: vec4<f32>, p: vec4<f32> };
+    struct EU { e: vec4<f32> };                                  // px per CSS px, the widest reach, w, h
+    @group(0) @binding(0) var mask: texture_2d<u32>;
+    @group(0) @binding(1) var<storage, read> R: array<Rec>;
+    @group(0) @binding(2) var<uniform> E: EU;
+    @fragment fn fs(i: VOut) -> @location(0) vec4<f32> {
+      let px = vec2<i32>(i.pos.xy);
+      let size = vec2<i32>(E.e.zw);
+      let own = textureLoad(mask, px, 0).r;
+      let r = i32(E.e.y);
+      var best = 0.0; var col = vec3<f32>(0.0);
+      for (var y = -r; y <= r; y++) {
+        for (var x = -r; x <= r; x++) {
+          let d2 = x * x + y * y;
+          if (d2 == 0 || d2 > r * r) { continue; }
+          let q = px + vec2<i32>(x, y);
+          if (q.x < 0 || q.y < 0 || q.x >= size.x || q.y >= size.y) { continue; }
+          let id = textureLoad(mask, q, 0).r;
+          if (id == 0u || id == own || (own != 0u && id < own)) { continue; }
+          let rec = R[id - 1u];
+          let a = clamp(max(rec.p.y * E.e.x, 1.0) + 1.0 - sqrt(f32(d2)), 0.0, 1.0) * rec.col.a;
+          if (a > best) { best = a; col = rec.col.rgb; }
+        }
+      }
+      if (best <= 0.0) { discard; }
+      return vec4<f32>(col * best, best);
+    }`;
+  // the shells, each frame after _bliss_render_instances and just before render()
+  function outlines(Module) {
+    OL.n = 0;
+    if (!Module._bliss_render_outline_set_count || !Module._bliss_render_outline_set_count()) return;
+    const p = Module._bliss_render_outlines(performance.now()) >> 2;
+    OL.n = Module._bliss_render_outline_count();
+    OL.recs = Module.HEAPF32.subarray(p, p + OL.n * OL_STRIDE);
+  }
+  function olFree() {                       // (destroyed once the frames that used it are done, as every target)
+    if (OL.mask) { const t = OL.mask; OL.mask = null; S.device.queue.onSubmittedWorkDone().then(() => t.destroy()); }
+    OL.maskFor = ''; OL.bg = null; OL.ebg = null; OL.bgDepth = null; }
+  function olIdle() { if (OL.n) OL.idle = 0; else if (OL.mask && ++OL.idle > OL_IDLE) olFree(); }
+  function olBuffer(b, bytes, usage) {
+    if (b && b.size >= bytes) return b;
+    if (b) b.destroy();
+    OL.bg = OL.ebg = null;
+    return S.device.createBuffer({ size: Math.max(1024, bytes * 2), usage: usage | GPUBufferUsage.COPY_DST });
+  }
+  const OL_VTX = [
+    { arrayStride: 32, attributes: [{ shaderLocation: 0, offset: 0, format: 'float32x3' }] },
+    { arrayStride: INST_STRIDE, stepMode: 'instance', attributes: [
+      { shaderLocation: 3, offset: 0, format: 'float32x3' }, { shaderLocation: 4, offset: 12, format: 'float32x4' },
+      { shaderLocation: 5, offset: 28, format: 'float32' }, { shaderLocation: 7, offset: 44, format: 'float32' },
+      { shaderLocation: 10, offset: 48, format: 'float32x3' }] }];
+  function olPipes(skin) {
+    const dev = S.device, V = GPUShaderStage.VERTEX, F = GPUShaderStage.FRAGMENT;
+    const said = e => console.warn('[bliss] outlines: no pipeline: ' + (e && e.message || e));
+    const mk = (layouts, code, buffers, targets) => {
+      const module = dev.createShaderModule({ code });
+      return dev.createRenderPipelineAsync({ layout: dev.createPipelineLayout({ bindGroupLayouts: layouts }),
+        vertex: { module, entryPoint: 'vs', buffers }, fragment: { module, entryPoint: 'fs', targets },
+        primitive: { topology: 'triangle-list', cullMode: 'none' } });
+    };
+    if (!OL.asked) {
+      OL.asked = true;
+      OL.bgl = dev.createBindGroupLayout({ entries: [
+        { binding: 0, visibility: V, buffer: { type: 'uniform' } },
+        { binding: 1, visibility: V, buffer: { type: 'read-only-storage' } },
+        { binding: 2, visibility: F, texture: { sampleType: 'depth', multisampled: true } }] });
+      OL.ebgl = dev.createBindGroupLayout({ entries: [
+        { binding: 0, visibility: F, texture: { sampleType: 'uint' } },
+        { binding: 1, visibility: F, buffer: { type: 'read-only-storage' } },
+        { binding: 2, visibility: F, buffer: { type: 'uniform' } }] });
+      OL.ub = dev.createBuffer({ size: 64, usage: GPUBufferUsage.UNIFORM | GPUBufferUsage.COPY_DST });
+      OL.eub = dev.createBuffer({ size: 16, usage: GPUBufferUsage.UNIFORM | GPUBufferUsage.COPY_DST });
+      mk([OL.bgl], WGSL_OL_MASK(''), OL_VTX, [{ format: 'r16uint' }]).then(p => { OL.pipe = p; }, said);
+      mk([OL.ebgl], WGSL_OL_EDGE, [], [{ format: S.format, blend: {
+        color: { srcFactor: 'one', dstFactor: 'one-minus-src-alpha' }, alpha: { srcFactor: 'one', dstFactor: 'one-minus-src-alpha' } } }])
+        .then(p => { OL.edgePipe = p; }, said);
+    }
+    if (skin && !OL.skinAsked) {
+      OL.skinAsked = true;
+      mk([OL.bgl, skin.bgl], WGSL_OL_MASK(skin.fn), [...OL_VTX, { arrayStride: 8, attributes: [
+        { shaderLocation: 8, offset: 0, format: 'uint8x4' }, { shaderLocation: 9, offset: 4, format: 'unorm8x4' }] }], [{ format: 'r16uint' }])
+        .then(p => { OL.skinPipe = p; }, said);
+    }
+  }
+  // Both passes into `enc`, onto the canvas. depthMS: the scene's 4x depth, kept this frame (outlineCount() says
+  // when). meshOf(slot): the mesh the view drew for that instance, or null when it drew none. skin: the advanced
+  // model's joint palettes ({ bgl, bg, fn }), or null. ts(pass, begin, end): the timestamps of `pass`. 0: nothing drawn.
+  function outlineDraw(enc, canvasView, VP, inst, depthMS, meshOf, skin, ts, pass) {
+    if (!OL.n) return 0;
+    olPipes(skin);
+    if (!OL.pipe || !OL.edgePipe) return 0;                      // still compiling: in a frame or two
+    const dev = S.device, w = S.width, h = S.height, list = OL.list, ids = OL.ids;
+    list.length = 0; ids.clear();
+    if (!OL.instF || OL.instF.length < OL.n * INST_FLOATS) {
+      OL.instF = new Float32Array(OL.n * 2 * INST_FLOATS); OL.recF = new Float32Array(OL.n * 2 * OL_STRIDE);
+    }
+    const F = OL.instF, R = OL.recF, Q = OL.recs;
+    const scale = w / Math.max(1, S.canvas.clientWidth || w);     // the canvas may be drawn at a render scale
+    let reach = 1, x0 = w, y0 = h, x1 = 0, y1 = 0;
+    for (let k = 0; k < OL.n; k++) {
+      const o = k * OL_STRIDE, slot = Q[o], m = meshOf(slot);
+      if (!m || !m.vb || m.pendingUpload) continue;
+      if (skin && m.skin && m.skinVB && !OL.skinPipe) continue;   // posed only: never its bind pose while that pipeline compiles
+      const j = list.length, s = slot * INST_FLOATS, f = j * INST_FLOATS, r = j * OL_STRIDE;
+      for (let q = 0; q < INST_FLOATS; q++) F[f + q] = inst[s + q];
+      let id = ids.get(Q[o + 1]);
+      if (id === undefined) ids.set(Q[o + 1], id = j + 1);       // an object's number: its first record's place + 1
+      R[r] = Q[o + 2]; R[r + 1] = Q[o + 3]; R[r + 2] = Q[o + 4]; R[r + 3] = Q[o + 5];
+      R[r + 4] = id; R[r + 5] = Q[o + 6]; R[r + 6] = Q[o + 7] & 2 ? 1 : 0; R[r + 7] = 0;
+      reach = Math.max(reach, Q[o + 6] * scale);
+      list.push(m);
+      // its box on the screen, from its bounding sphere's (the whole screen when that reaches behind the eye)
+      const bc = m.bc || [0, 0, 0], sc = inst[s + 7], ax = inst[s + 12], ay = inst[s + 13], az = inst[s + 14];
+      const br = (m.br || 2.5) * sc * Math.max(ax, ay, az) * (m.skin ? 2 : 1);
+      const vx = bc[0] * sc * ax, vy = bc[1] * sc * ay, vz = bc[2] * sc * az;
+      const qx = inst[s + 3], qy = inst[s + 4], qz = inst[s + 5], qw = inst[s + 6];
+      const tx = qy * vz - qz * vy + qw * vx, ty = qz * vx - qx * vz + qw * vy, tz = qx * vy - qy * vx + qw * vz;
+      const cx = inst[s] + vx + 2 * (qy * tz - qz * ty), cy = inst[s + 1] + vy + 2 * (qz * tx - qx * tz), cz = inst[s + 2] + vz + 2 * (qx * ty - qy * tx);
+      for (let c = 0; c < 8; c++) {
+        const px = cx + (c & 1 ? br : -br), py = cy + (c & 2 ? br : -br), pz = cz + (c & 4 ? br : -br);
+        const pw = VP[3] * px + VP[7] * py + VP[11] * pz + VP[15];
+        if (pw < 0.01) { x0 = 0; y0 = 0; x1 = w; y1 = h; break; }
+        const sx = ((VP[0] * px + VP[4] * py + VP[8] * pz + VP[12]) / pw * 0.5 + 0.5) * w;
+        const sy = (0.5 - (VP[1] * px + VP[5] * py + VP[9] * pz + VP[13]) / pw * 0.5) * h;
+        if (sx < x0) x0 = sx; if (sx > x1) x1 = sx; if (sy < y0) y0 = sy; if (sy > y1) y1 = sy;
+      }
+    }
+    const n = list.length, pad = Math.ceil(reach) + 1;
+    x0 = Math.max(0, Math.floor(x0) - pad); y0 = Math.max(0, Math.floor(y0) - pad);
+    x1 = Math.min(w, Math.ceil(x1) + pad); y1 = Math.min(h, Math.ceil(y1) + pad);
+    OL.stats.drawn = n; OL.stats.box = n && x1 > x0 && y1 > y0 ? (x1 - x0) * (y1 - y0) : 0;
+    if (!OL.stats.box) return 0;
+    const size = w + 'x' + h;
+    if (!OL.mask || OL.maskFor !== size) {
+      olFree();
+      OL.mask = makeTarget(w, h, 'r16uint'); OL.maskFor = size;
+    }
+    OL.ib = olBuffer(OL.ib, n * INST_STRIDE, GPUBufferUsage.VERTEX);
+    OL.sb = olBuffer(OL.sb, n * OL_STRIDE * 4, GPUBufferUsage.STORAGE);
+    if (!OL.bg || OL.bgDepth !== depthMS) {
+      OL.bg = dev.createBindGroup({ layout: OL.bgl, entries: [{ binding: 0, resource: { buffer: OL.ub } },
+        { binding: 1, resource: { buffer: OL.sb } }, { binding: 2, resource: vw(depthMS) }] });
+      OL.bgDepth = depthMS;
+    }
+    if (!OL.ebg) OL.ebg = dev.createBindGroup({ layout: OL.ebgl, entries: [{ binding: 0, resource: vw(OL.mask) },
+      { binding: 1, resource: { buffer: OL.sb } }, { binding: 2, resource: { buffer: OL.eub } }] });
+    // the engine's VP is GL-style (-1..1): to WebGPU's 0..1, z' = (z + w) / 2, as both models draw
+    for (let c = 0; c < 4; c++) {
+      OL.uf[c * 4] = VP[c * 4]; OL.uf[c * 4 + 1] = VP[c * 4 + 1]; OL.uf[c * 4 + 3] = VP[c * 4 + 3];
+      OL.uf[c * 4 + 2] = 0.5 * VP[c * 4 + 2] + 0.5 * VP[c * 4 + 3];
+    }
+    OL.ef[0] = scale; OL.ef[1] = Math.ceil(reach); OL.ef[2] = w; OL.ef[3] = h;
+    dev.queue.writeBuffer(OL.ub, 0, OL.uf); dev.queue.writeBuffer(OL.eub, 0, OL.ef);
+    dev.queue.writeBuffer(OL.ib, 0, F, 0, n * INST_FLOATS); dev.queue.writeBuffer(OL.sb, 0, R, 0, n * OL_STRIDE);
+    let p = enc.beginRenderPass({ colorAttachments: [{ view: vw(OL.mask), clearValue: { r: 0, g: 0, b: 0, a: 0 }, loadOp: 'clear', storeOp: 'store' }],
+      timestampWrites: ts ? ts(pass, true, false) : undefined });
+    p.setScissorRect(x0, y0, x1 - x0, y1 - y0);
+    p.setBindGroup(0, OL.bg); p.setVertexBuffer(1, OL.ib);
+    let last = null;
+    for (let k = 0; k < n; k++) {
+      const m = list[k], sk = !!(skin && m.skin && m.skinVB && OL.skinPipe), pipe = sk ? OL.skinPipe : OL.pipe;
+      if (pipe !== last) { p.setPipeline(pipe); last = pipe; if (sk) p.setBindGroup(1, skin.bg); }
+      p.setVertexBuffer(0, m.vb, m.vbo || 0);
+      if (sk) p.setVertexBuffer(2, m.skinVB);
+      if (m.indexed) { p.setIndexBuffer(m.ib, 'uint16', m.ibo || 0); p.drawIndexed(m.count, 1, 0, 0, k); } else p.draw(m.count, 1, 0, k);
+    }
+    p.end();
+    p = enc.beginRenderPass({ colorAttachments: [{ view: canvasView, loadOp: 'load', storeOp: 'store' }], timestampWrites: ts ? ts(pass, false, true) : undefined });
+    p.setScissorRect(x0, y0, x1 - x0, y1 - y0);
+    p.setPipeline(OL.edgePipe); p.setBindGroup(0, OL.ebg); p.draw(3); p.end();
+    return n + 1;
+  }
+
+  // the simple model's mesh for an instance, and a timestamp span over more than one pass: for the outlines
+  function simpleMesh(slot) {
+    const D = S.drawList;
+    for (let c = 0; c < D[0]; c++) {
+      const first = D[2 + c * 3];
+      if (slot >= first && slot < first + D[3 + c * 3]) return S.meshes[S.meshFor(D[1 + c * 3])] || S.meshes[0];
+    }
+    return null;
+  }
+  function simpleSpan(i, begin, end) {
+    return Object.assign({ querySet: S.qs }, begin ? { beginningOfPassWriteIndex: 2 * i } : {}, end ? { endOfPassWriteIndex: 2 * i + 1 } : {});
+  }
   // ---- the frame ------------------------------------------------------------------
   // VP: Float32Array(16) column-major; EYE: [x,y,z]; ENV: {sky, skyTint, lightDir,
   // lightCol}; inst: Float32Array view of the instance records; drawList:
@@ -1439,6 +1671,7 @@ const BlissWebGPU = (() => {
   function render(VP, EYE, ENV, inst, drawList, meshFor, dpr, sprites, X) {
     if (!S.ready) return 0;
     uploadFrame();                          // this frame's share of the landed images
+    olIdle();
     const dev = S.device;
     if (S.canvas.width !== S.width || S.canvas.height !== S.height) resize(S.canvas.width, S.canvas.height);
     if (X && X.advanced && typeof BlissLighting !== 'undefined' && BlissLighting.init(S)) {
@@ -1476,6 +1709,7 @@ const BlissWebGPU = (() => {
     }
 
     const enc = dev.createCommandEncoder();
+    S.drawList = drawList; S.meshFor = meshFor;              // (simpleMesh)
     const timing = !!(g_onGpuTimes && S.hasTimestamps && g_frameTag >= 0);
     const tsw = i => timing ? { querySet: S.qs, beginningOfPassWriteIndex: 2 * i, endOfPassWriteIndex: 2 * i + 1 } : undefined;
     // scene pass: the sky then the meshes, 4x MSAA resolved into S.scene
@@ -1517,6 +1751,9 @@ const BlissWebGPU = (() => {
     const canvasTex = S.ctx.getCurrentTexture();
     const canvasView = canvasTex.createView();
     post(S.compPipe, S.compBG, null, 4, canvasView);
+    const outDraws = !OL.n ? 0 : outlineDraw(enc, canvasView, VP, inst, S.depthMS, simpleMesh, null, timing ? simpleSpan : null, 5);
+    draws += outDraws;
+    if (!outDraws && timing) enc.beginComputePass({ timestampWrites: tsw(5) }).end();   // no outline: the pass took nothing
     // the world sprites over it, as the 2D overlay used to lay them (one instanced draw)
     if (sprites && sprites.n) draws += sprDraw(enc, canvasView, sprites);
     let mapBuf = null;
@@ -1552,7 +1789,9 @@ const BlissWebGPU = (() => {
     c('webgpu.materials', () => S.materials); c('webgpu.meshes', () => S.meshes); c('webgpu.pending', () => S.pending);
     c('webgpu.uploads', () => UQ.jobs.slice(UQ.head)); c('webgpu.qsPool', () => S.qsPool);
   }
-  return { init, registerMesh, resize, render, setGpuTiming, beginGpuFrame, setSky,
+  return { init, registerMesh, resize, render, outlines, outlineDraw, outlineCount: () => OL.n,
+           get outlineStats() { return { listed: OL.n, drawn: OL.n ? OL.stats.drawn : 0, box: OL.n ? OL.stats.box : 0, mask: !!OL.mask }; },
+            setGpuTiming, beginGpuFrame, setSky,
            setMaterial, removeMaterial, material, materialNames, texBytes, materialBytes, materialReady,
            releaseMeshTexture, setMeshTexture, shareMeshTexture, meshTexStats,
            get lastModel() { return S.lastModel || null; },

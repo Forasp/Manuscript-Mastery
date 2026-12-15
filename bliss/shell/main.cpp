@@ -1501,6 +1501,7 @@ static u8* g_table_region = nullptr;   // DataTable::storage_bytes(TABLE_ENTRIES
 // A WORLD THAT HAS RUN since it was built (world_deserialize refuses to lay a save over one: see
 // deserialize_pending). Cleared by every new world, set by every sim tick.
 static bool g_world_ran = false;
+static void outline_reset();             // render_outline.inc
 static void scene_new(const char* name) {
     g_world_ran = false;
     g_phys_fresh = false;
@@ -1514,6 +1515,7 @@ static void scene_new(const char* name) {
     // would leave ids that unload objects belonging to somebody else.
     g_loaded_count = 0;
     render_lists_clear();
+    outline_reset();                    // a new world has nothing outlined
     audio_dormant_clear();
     g_entities.reset();
     g_comps.clear();
@@ -7278,6 +7280,7 @@ BLISS_EXPORT const float* bliss_render_drawn_pose(int e) {
 #include "render_lights.inc"
 #include "render_fx.inc"        // flashes, gutters, directed bursts, heat shimmer (spells, magic)
 #include "render_moment.inc"    // the grade (saturation, exposure, tint, edges, ghost) and the lamp wave
+#include "render_outline.inc"    // a bright line round an object's silhouette
 #include "render_stream.inc"     // which materials the drawn rooms need (texture streaming)
 
 // A ROW IS WRITTEN WHEN ITS WORLD CHANGED (2026-11-27). Every frame this exported every object's
@@ -9793,6 +9796,7 @@ static const char* g_argv0 = "bliss_smoke";   // the lanes that run themselves a
 #include "scale_test.inc"         // bliss_smoke --scale
 #include "reading_test.inc"       // bliss_smoke --reading
 #include "material_prefetch_test.inc"   // bliss_smoke --material-prefetch
+#include "outline_test.inc"             // bliss_smoke --outline
 
 int main(int argc, char** argv) {
     using namespace game;
@@ -9817,6 +9821,7 @@ int main(int argc, char** argv) {
     if (argc > 1 && !std::strcmp(argv[1], "--scale")) return scale_test();
     if (argc > 1 && !std::strcmp(argv[1], "--reading")) return reading_test();
     if (argc > 1 && !std::strcmp(argv[1], "--material-prefetch")) return material_prefetch_test();
+    if (argc > 1 && !std::strcmp(argv[1], "--outline")) return outline_test();
     if (argc > 1 && !std::strcmp(argv[1], "--scene-capacity")) {
         const int rc = scene_capacity();
         if (rc) std::fprintf(stderr, "scene capacity: FAILED\n");

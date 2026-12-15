@@ -5824,6 +5824,7 @@ function renderGL() {
     // texture streaming: fetch the materials the drawn rooms use (both lighting models read them)
     if (typeof BlissLighting !== 'undefined' && BlissLighting.stream) BlissLighting.stream(Module, tableStr);
     const LX = typeof BlissLighting !== 'undefined' ? BlissLighting.frameInputs(Module, GL.backend, tableStr, meshIds) : null;
+    BlissWebGPU.outlines(Module);                        // world_outline_set's objects, as drawn this frame
     drawCalls = BlissWebGPU.render(VP, EYE, ENV, inst, dl, glMeshFor, devicePixelRatio, undefined, LX);
     fcount('draw_calls', drawCalls);
     if (LX) { const st = BlissLighting.stats; fcount('lights', st.lights || 0); fcount('cube_faces', st.cubeFaces || 0); }

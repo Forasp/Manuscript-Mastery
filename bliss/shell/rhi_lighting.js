@@ -50,7 +50,9 @@ const BlissLighting = (() => {
   const INST_FLOATS = 16, INST_STRIDE = INST_FLOATS * 4, VERT_STRIDE = 32;
   const PASS_NAMES = ['gpu.shadow_sun', 'gpu.shadow_cube', 'gpu.cluster', 'gpu.scene',
                       'gpu.bright', 'gpu.blur_h', 'gpu.blur_v', 'gpu.composite', 'gpu.shafts',
-                      'gpu.ao'];               // the AO's depth prepass, AO pass and blur (▸ Ambient occlusion)
+                      'gpu.ao',                // the AO's depth prepass, AO pass and blur (▸ Ambient occlusion)
+                      'gpu.outline'];          // the silhouette outlines' mask and edge (rhi_webgpu.js)
+  const OUTLINE_PASS = PASS_NAMES.indexOf('gpu.outline');
   // project.json "lighting": { cascade_size, cube_size, shadow_lights } — the shell passes it
   // through configure(); the shadow budget itself is enforced on the C++ side.
   // and (2026-11-26, big rooms) { lod_bias, cull_pixels, room_fit, shadow_updates }
@@ -2033,6 +2035,12 @@ const BlissLighting = (() => {
   // X: { lights, lightCount, lightStride, env, drawMats, material(c), basis, fovY, time }
   const _vp = m4(), _inv = m4(), _cub = m4(), _cv = m4(), _tmp = m4();
   const _casc = [m4(), m4(), m4()], _splits = [0, 0, 0], _texels = [0, 0, 0];
+  // the mesh (its level) the view drew this frame for an instance, or null: for the outlines
+  function drawnMesh(slot) {
+    if (slot >= A.nInst || !A.inView[slot]) return null;
+    const ch = A.chains[A.cmdOf[slot]];
+    return ch ? ch[A.lodOf[slot]] || ch[0] : null;
+  }
   function render(S, VP, EYE, ENV, inst, drawList, meshFor, sprites, X, sprDraw, invert4) {
     const dev = A.dev;
     if (S.width !== A.w || S.height !== A.h || !A.scene) resize(S.width, S.height);
@@ -2333,6 +2341,8 @@ const BlissLighting = (() => {
     const nDecals = (X.decalCount || 0), nEmit = (X.emitterCount || 0) + (A.liveRings || 0);
     // GLASS (▸ Glass) is drawn after the decals, with the particles split around it: the scene pass keeps its targets
     const more = nDecals > 0 || nEmit > 0 || glassR.length > 0;
+    // the outlines (rhi_webgpu.js) test against this depth: kept only when there are any
+    const outlined = typeof BlissWebGPU !== 'undefined' && BlissWebGPU.outlineCount && BlissWebGPU.outlineCount() > 0;
     // LIGHT SHAFTS (their own passes, after the scene): a sun with cascades, and the scene or the
     // hour asking for them (env[19]); they read the depth back, so it is kept
     // ...and BEAMS (a spot light's cone in the air) share the passes: either one runs them
@@ -2404,7 +2414,7 @@ const BlissLighting = (() => {
       colorAttachments: [{ view: vw(A.sceneMS), resolveTarget: more ? undefined : vw(A.scene),
         clearValue: { r: lin(sky[0]), g: lin(sky[1]), b: lin(sky[2]), a: 1 }, loadOp: 'clear', storeOp: more ? 'store' : 'discard' }],
       depthStencilAttachment: { view: vw(A.depthMS), depthClearValue: 1, depthLoadOp: preOn ? 'load' : 'clear',
-                                depthStoreOp: more || shafts || A.occWant ? 'store' : 'discard' },
+                                depthStoreOp: more || shafts || A.occWant || outlined ? 'store' : 'discard' },
       timestampWrites: tsw(3, true, !more) });
     if (S.skyTex) {
       const su = A.su || (A.su = new Float32Array(24));
@@ -2517,6 +2527,10 @@ const BlissLighting = (() => {
     const canvasTex = S.ctx.getCurrentTexture();
     const canvasView = canvasTex.createView();
     post(A.compPipe, A.compBG, canvasView, 7);
+    // SILHOUETTE OUTLINES over the finished picture (rhi_webgpu.js): the level each instance was drawn at
+    const outDraws = outlined ? BlissWebGPU.outlineDraw(enc, canvasView, VP, inst, A.depthMS, drawnMesh,
+      A.palBGL ? (A.olSkin || (A.olSkin = { bgl: A.palBGL, bg: A.palBG, fn: WGSL_SKIN_FN })) : null, tsw, OUTLINE_PASS) : 0;
+    if (outDraws) draws += outDraws; else markEmpty(OUTLINE_PASS);
     if (sprites && sprites.n) draws += sprDraw(enc, canvasView, sprites);
     let mapBuf = null;
     if (timing) {
