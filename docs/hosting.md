@@ -43,14 +43,39 @@ CI has no GPU, so it cannot boot the game itself.
      source maps or source files, the packs' directory (`data/dir-<hash>.json`) consistent and every pack named by its own content, the host config assets-only, and no
      personal data (`tools/prepush_scan.py`).
 2. **Deploy** (the `production` environment):
-   - `cf deploy --dry-run`, then `cf deploy`, which uploads only the files Cloudflare does not
-     already hold;
-   - the smoke check (`tools/smoke_web.sh`) against the live site: the right build id, every pack
-     present at its size, the headers in effect. Workers static assets answer a Range request with
-     200 and the whole file, so the engine loads whole packs; that is expected, since the deploy
-     stays script-free (a Worker slicing files would make every pack request a billed invocation);
-   - if the smoke check fails, the version that was live before is put back at once.
+   - `cf deploy --dry-run` checks the config and the file sizes;
+   - the new version is uploaded without being deployed (`cf workers versions create`; only the
+     files Cloudflare does not already hold are sent);
+   - it is deployed at **0%** beside the old version at 100%. Players still get the old one;
+   - the smoke check (`tools/smoke_web.sh --version <id>`) asks for the new version with the
+     `Cloudflare-Workers-Version-Overrides` header. It waits until the page is this build (its
+     `project_commit`), because for some seconds after a deployment changes the old version still
+     answers. Then every file must answer 200 with the bundle's own bytes
+     (`tools/smoke_files.py`). After an upload Cloudflare can answer 500 with an empty body for a
+     few fresh files for some minutes, so the files that are wrong are asked for again every 20
+     seconds, for up to 15 minutes in all, and reported with their status and length;
+   - only when every file is right does the new version get 100%. A short check without the header
+     follows: the pages, the headers, the first-load packs and every file that is not a pack;
+   - on a failure or a cancelled run the old version is at 100%, alone, and the run fails.
+
+   The check runs from one place (the GitHub runner), so it cannot prove that every Cloudflare
+   location already has every fresh file. Workers static assets answer a Range request with 200 and
+   the whole file, so the engine loads whole packs; that is expected, since the deploy stays
+   script-free (a Worker slicing files would make every pack request a billed invocation).
+
+   The very first deploy of a Worker has no old version: `cf deploy` sends it straight to 100% and
+   the full check follows. If the live version cannot be read for any other reason, the run stops
+   before it uploads anything.
+
+   Uploading a version does not apply the Worker's address settings (`workersDev`, domains, routes,
+   preview URLs). They stay as they are; after changing one in `cloudflare.config.ts`, apply it once
+   by hand with `cf deploy`, or in the dashboard.
 3. **Every 6 days** a small job only reads the LFS cache, so GitHub does not evict it.
+
+## Checking the live site
+
+Run *Deploy web* by hand from the live version's `v*` tag with `smoke_only` on. It builds the bundle
+again, so files are compared by size, not by content, and it deploys nothing.
 
 ## Rolling back
 
