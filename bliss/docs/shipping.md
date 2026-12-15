@@ -318,7 +318,8 @@ two releases keeps its name, and an old page goes on reading it.
 notice. Nothing reloads by itself. What is already loaded plays on behind "Keep playing".
 - **Save and reload** sends `PAGE_SAVE_ASKED` and waits until what the game wrote is on storage, then reloads. If the write
   fails, or the game does not answer that it saved, the notice says so and stays.
-- A game with **no page hook** gets "Reload" in place of it, since nothing would be saved. A hook with nothing worth
+- Where nothing can be saved the button is "Reload" instead: a game with **no page hook**, and a joiner in a session
+  (the world is the host's). A hook with nothing worth
   saving (a title screen) calls `world_page_nothing_to_save()`.
 - The notice is for a mouse, a finger or the keyboard (Tab, Enter). A gamepad cannot press it.
 - The words are the project's: `project.json` `"web": { "build_gone": { ... } }` (`docs/project-json.md`).

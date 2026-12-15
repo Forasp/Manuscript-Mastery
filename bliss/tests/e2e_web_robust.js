@@ -123,6 +123,16 @@ const { cloneProject } = require('./lib/scratch_project.js');
       const before = (await state(p)).page;
       await p.reload(); await booted(p);
       if ((await state(p)).page !== before) fail(`a reload told the game ${JSON.stringify((await state(p)).page)} after ${JSON.stringify(before)}`);
+      // a save that cannot be made is not offered (a joiner: bliss_smoke, the session rules)
+      {
+        const n = await page('');
+        await booted(n.p);
+        await n.p.evaluate(() => { Module._bliss_page_save_offered = () => 0; BlissWebGPU.simulateDeviceLoss(); });
+        await says(n.p, 'Reload to go back to it');
+        const ids = await n.p.evaluate(() => [...document.querySelectorAll('#bliss-diag button')].map(x => x.dataset.action));
+        if (ids.includes('save') || !ids.includes('reload')) fail('device lost, no save possible: the buttons are ' + ids);
+        await n.b.close();
+      }
       ok('device lost: nothing is saved unasked and the message says so; "Save and reload" saves, waits for the store and reloads; a save that fails, is refused or is not answered is said so and the page stays; a reload alone saves nothing');
       await b.close();
     }

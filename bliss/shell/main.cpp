@@ -7505,7 +7505,9 @@ static int g_page_save_answer = 0;
 static std::string g_page_save_why;
 static bool g_page_write_refused = false, g_page_write_failed = false, g_build_gone = false;
 BLISS_EXPORT void bliss_build_gone_feed() { g_build_gone = true; }
-BLISS_EXPORT int bliss_page_save_hooked() { return game::game_page_hook_count() > 0 ? 1 : 0; }
+// may a message offer to save? Not without a hook to answer it, nor where saves are refused (a joiner's world is the
+// host's: world_net_may_save)
+BLISS_EXPORT int bliss_page_save_offered() { return game::game_page_hook_count() > 0 && game::world_net_may_save() ? 1 : 0; }
 // the shell's page events: 1 hidden, 2 visible (game::GamePageEvent; a save asked for: bliss_page_save_asked)
 BLISS_EXPORT void bliss_page_event(int ev) {
     if (ev == game::PAGE_HIDDEN) g_page_hidden = true;
@@ -13391,6 +13393,9 @@ int main(int argc, char** argv) {
         scene_finish();
         g_engine.reset_sim();
         for (int f = 0; f < 10; ++f) bliss_frame(16.6667);
+        // the shell's save button (docs/shipping.md ▸ A page open across a release): offered with a page hook, not to a joiner
+        game::game_register_page_hook([](int) {});
+        if (!bliss_page_save_offered()) { std::fprintf(stderr, "rules: solo is not offered a save\n"); return 1; }
         if (game::world_net_host_paused() || !game::world_net_may_save()) { std::fprintf(stderr, "rules: solo is paused or may not save\n"); return 1; }
         if (!bliss_net_host(0)) { std::fprintf(stderr, "rules: host did not open\n"); return 1; }
         const u64 base = g_engine.current_tick();
@@ -13443,6 +13448,7 @@ int main(int argc, char** argv) {
         nseen = 0;
         size_t next = 0;
         if (game::world_net_may_save()) { std::fprintf(stderr, "rules: a joiner may save the host's world\n"); return 1; }
+        if (bliss_page_save_offered()) { std::fprintf(stderr, "rules: a joiner is offered a save it may not make\n"); return 1; }
         game::world_net_allow_joiner_files(true);
         const bool opted = game::world_net_may_save();
         game::world_net_allow_joiner_files(false);

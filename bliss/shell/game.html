@@ -2549,7 +2549,7 @@ function saveNotice(n) {
       noticeShow(n, [noticeText(r === -2 ? 'not_saved' : 'failed')].concat(why || []), [save('retry'), keep, anyway]);
     });
   } });
-  if (engineReady && inGame && Module._bliss_page_save_hooked && Module._bliss_page_save_hooked())
+  if (engineReady && inGame && Module._bliss_page_save_offered && Module._bliss_page_save_offered())
     noticeShow(n, n.message_save, [save('save'), keep, n.skip && anyway]);
   else noticeShow(n, n.message, [again, keep]);
 }

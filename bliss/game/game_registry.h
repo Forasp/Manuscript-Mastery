@@ -72,7 +72,7 @@ enum GamePageEvent : int { PAGE_HIDDEN = 1, PAGE_VISIBLE = 2, PAGE_SAVE_ASKED = 
 using GamePageHook = void (*)(int event);
 void game_register_page_hook(GamePageHook fn);
 void game_page_event(int event);   // the shim
-int  game_page_hook_count();        // how many games registered one (0: the shell offers no save button)
+int  game_page_hook_count();        // how many games registered one (0: the shell offers no save button; nor does it to a joiner)
 
 // ---- presentation types the engine's renderers read (game_env.cpp) ------------
 struct EnvironmentState {               // one per scene: the sky
