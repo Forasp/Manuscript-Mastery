@@ -90,9 +90,7 @@ jobs:
         with:
           path: .git/lfs/objects
           key: ${{ steps.key.outputs.key }}
-          restore-keys: |
-            lfs-web-
-            lfs-e2e-
+          restore-keys: lfs-web-
       - name: Pull only the runtime LFS files the cache lacks
         if: needs.gate.outputs.run == 'true' && steps.cache.outputs.cache-hit != 'true'
         run: |
@@ -177,8 +175,41 @@ jobs:
             run: xvfb-run -a -s "-screen 0 1400x900x24" node tests/e2e_webgpu.js --shots "$SHOTS"
             minutes: 60
             webgpu: true
+          - name: boot
+            run: node tests/e2e_boot.js --shots "$SHOTS"
+            minutes: 45
+          - name: novel
+            run: node tests/e2e_novel.js --shots "$SHOTS"
+            minutes: 60
+          - name: coop
+            run: node tests/e2e_coop.js
+            minutes: 60
+          - name: shelving
+            run: node tests/e2e_shelving.js --shots "$SHOTS"
+            minutes: 45
+          - name: hands
+            run: node tests/e2e_hands.js --shots "$SHOTS"
+            minutes: 60
           - name: hud-menus
             run: node tests/e2e_hud_menus.js --shots "$SHOTS"
+            minutes: 45
+          - name: ui-pointer
+            run: node tests/e2e_ui_pointer.js --shots "$SHOTS"
+            minutes: 45
+          - name: title-settings
+            run: node tests/e2e_title_settings.js --shots "$SHOTS"
+            minutes: 45
+          - name: reading-sheet
+            run: node tests/e2e_reading_sheet.js --shots "$SHOTS"
+            minutes: 45
+          - name: save-transfer
+            run: node tests/e2e_save_transfer.js --shots "$SHOTS"
+            minutes: 45
+          - name: editor-rooms
+            run: node tests/e2e_editor_rooms.js --shots "$SHOTS"
+            minutes: 120
+          - name: static-boot
+            run: bash tools/ci/static_boot.sh "$SHOTS"
             minutes: 45
     name: e2e (${{ matrix.name }})
     timeout-minutes: ${{ matrix.minutes }}
@@ -299,17 +330,3 @@ jobs:
             echo
             echo "Those are checked locally on a real GPU, and the local tests stay the gate for merging. See docs/ci-e2e.md."
           } >> "$GITHUB_STEP_SUMMARY"
-
-  can-deploy-read-it:
-    needs: lfs
-    runs-on: ubuntu-latest
-    container:
-      image: emscripten/emsdk:7.0.1
-    steps:
-      - run: apt-get update -qq && apt-get install -y -qq --no-install-recommends git-lfs ninja-build python3-yaml zstd
-      - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
-        with:
-          path: .git/lfs/objects
-          key: ${{ needs.lfs.outputs.key }}
-          fail-on-cache-miss: true
-      - run: du -sh .git/lfs/objects; find .git/lfs/objects -type f | wc -l

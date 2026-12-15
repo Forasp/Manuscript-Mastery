@@ -30,17 +30,24 @@ So the work is split:
 the bind-pose socket (`bliss/docs/animation.md`), and it streams no materials. So the hands hang below the frame
 and no held cover comes. `e2e_hands` skips those checks there (the framing at three window shapes, and FP-12) and
 `e2e_boot` skips its cover checks; `e2e_webgpu` makes them on WebGPU.
+Its picture is also duller, so `e2e_hud_menus` cannot always tell there that a dark panel opened over a dark one; it
+logs a skip for those and leaves them to the local run.
 
 ## How it runs
 
 - **Builds.** One job builds the web game twice: the developer build the suites drive (`build/web`) and the public
   build (`-DMM_PUBLIC_BUILD=ON`, `build/web-public`) the static export boots. Each suite job unpacks them.
-- **LFS.** One job pulls the runtime files (`project/**` without `project/assets/models/**`, about 1.1 GB) into
-  the Actions cache, keyed on their `git lfs ls-files` pointers. Every suite job restores that cache and stops if it
-  would download anything. A pull over 3 GiB stops the run. The nightly run on `main` keeps the cache warm, and a
-  run on a branch reads it.
+- **When.** A nightly run stops at once when `main` is still at a commit a full run passed on; a night after a red run
+  tries again. One run at a time in the whole repository: a newer one cancels the older.
+- **LFS.** One job pulls the runtime files (`project/**` without `project/assets/models/**`, about 1.1 GB) into the
+  Actions cache, keyed on their `git lfs ls-files` pointers. Every suite job restores that cache and stops if it
+  would download anything. A pull over 3 GiB stops the run. Files the commit no longer names are dropped before the
+  cache is saved, and only the newest copy is kept on `main`, because GitHub's caches hold 10 GB in all.
+- **Shared with the deploy.** `deploy-web.yml` computes the same key, so a release reads the copy on `main` and pulls
+  only what differs. Both must compress alike to share, which is why the deploy installs `zstd`.
 - **One job per suite**, in parallel. A failed suite is run once more; a pass then is reported FLAKY. Screenshots
-  are uploaded per suite (`shots-<suite>`, 14 days), and the run's summary has each suite's verdict and time.
+  are uploaded per suite (`shots-<suite>`, 14 days). The run's summary has each job's result and time, and what a
+  green run does not prove.
 - **Waits.** `BLISS_E2E_SLOW=10` lengthens the few waits a suite sizes for a desktop GPU. It is 1 when unset.
 
 ## What runs where
