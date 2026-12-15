@@ -1695,7 +1695,7 @@ static void arrivals_survey() {
     static const char* const KNOWN_AIR[] = { "Map Gallery Loft Ladder (top)", "Chandlery Loft Ladder (top)",
         "Tier Ladder 2 (foot)", "Tier Ladder 3 (foot)", "Tier Ladder 4 (foot)", "Tier Ladder 5 (foot)",
         "Tier Ladder 6 (foot)", "Tier Ladder 7 (foot)" };
-    static const char* const ARRIVALS_ISSUE = "the ladder doors' issue";
+    static const char* const ARRIVALS_ISSUE = "issue #52";
     constexpr int NKNOWN = int(sizeof(KNOWN_AIR) / sizeof(KNOWN_AIR[0]));
     bool known_seen[NKNOWN] = {}, known_air[NKNOWN] = {};
     auto known = [&](const char* nm) { for (int k = 0; k < NKNOWN; ++k) if (!std::strcmp(nm, KNOWN_AIR[k])) return k; return -1; };
