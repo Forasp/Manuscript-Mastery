@@ -23,6 +23,13 @@
   "sim_hz": 30,
   "net_input_delay_ticks": 3,
   "predict_local": true,
+  "docview": {
+    "forms": { "duodecimo": 0.75, "octavo": 0.88, "quarto": 0.95, "folio": 1.08, "ledger": 1.04, "scroll": 1.15, "tablet": 0.85 },
+    "fonts": {
+      "garamond": "\"EB Garamond\", Garamond, \"Palatino Linotype\", \"Book Antiqua\", Georgia, serif",
+      "fell": "\"IM Fell English\", \"EB Garamond\", Garamond, \"Palatino Linotype\", Georgia, serif"
+    }
+  },
   "fonts": [
     {
       "family": "Cinzel",

@@ -6009,13 +6009,13 @@ function spriteProjectLiveSrc(name) {
 function spriteImage(nameIdx) {
   return spriteImageByName(UTF8ToString(Module._bliss_table_str(nameIdx | 0)) || 'square');
 }
-// THE READING VIEW'S PLACEHOLDER PAPER (shell/reading.inc): sprites named "@parchment_spread"
-// (an open book, 1600 x 1000) and "@parchment_scroll" (a sheet between two rollers, 900 x 1400) are
-// painted here, procedurally and the same every time, until art's backgrounds replace them in a
+// THE DOCUMENT VIEW'S PLACEHOLDER PAPER (shell/docview.inc): sprites named "@paper_spread"
+// (two facing pages, 1600 x 1000) and "@paper_single" (one sheet, 900 x 1400) are
+// painted here, procedurally and the same every time, until a project's own backgrounds replace them in a
 // layout's "image". The same block is in shell/game.html and shell/editor.html.
-function parchmentDataUri(name) {
-  const scroll = name === '@parchment_scroll';
-  const W = scroll ? 900 : 1600, H = scroll ? 1400 : 1000;
+function paperDataUri(name) {
+  const single = name === '@paper_single';
+  const W = single ? 900 : 1600, H = single ? 1400 : 1000;
   const c = document.createElement('canvas'); c.width = W; c.height = H;
   const g = c.getContext('2d');
   let seed = 0x9e3779b9;                                 // a fixed seed: the same paper every time
@@ -6046,8 +6046,8 @@ function parchmentDataUri(name) {
     g.fillStyle = u; g.fillRect(x, y, w, h);
     g.restore();
   };
-  if (!scroll) {
-    g.fillStyle = 'rgba(40,24,12,0.9)';                  // the boards under the pages
+  if (!single) {
+    g.fillStyle = 'rgba(40,24,12,0.9)';                  // the cover under the pages
     g.beginPath(); g.roundRect(40, 30, W - 80, H - 60, 18); g.fill();
     for (let k = 3; k >= 0; k--) {                       // the page block's edges
       g.fillStyle = `rgb(${200 - k * 12},${182 - k * 12},${140 - k * 12})`;
@@ -6060,22 +6060,7 @@ function parchmentDataUri(name) {
     gut.addColorStop(0.5, 'rgba(40,22,10,0.45)'); gut.addColorStop(0.55, 'rgba(60,35,15,0.28)'); gut.addColorStop(1, 'rgba(60,35,15,0)');
     g.fillStyle = gut; g.fillRect(W / 2 - 90, 46, 180, H - 98);
   } else {
-    paper(110, 120, W - 220, H - 240, 4);
-    const roller = (y) => {                              // a wooden roller with its knobs
-      const r = g.createLinearGradient(0, y - 34, 0, y + 34);
-      r.addColorStop(0, '#2a170b'); r.addColorStop(0.35, '#7a4a24'); r.addColorStop(0.55, '#5a3418'); r.addColorStop(1, '#1e1007');
-      g.fillStyle = r; g.beginPath(); g.roundRect(70, y - 34, W - 140, 68, 30); g.fill();
-      for (const kx of [48, W - 48]) {
-        const k = g.createRadialGradient(kx - 8, y - 8, 4, kx, y, 30);
-        k.addColorStop(0, '#a8763f'); k.addColorStop(1, '#2a170b');
-        g.fillStyle = k; g.beginPath(); g.arc(kx, y, 30, 0, Math.PI * 2); g.fill();
-      }
-      const curl = g.createLinearGradient(0, y < H / 2 ? y + 34 : y - 90, 0, y < H / 2 ? y + 90 : y - 34);   // the paper curling onto it
-      curl.addColorStop(0, y < H / 2 ? 'rgba(70,40,15,0.35)' : 'rgba(70,40,15,0)');
-      curl.addColorStop(1, y < H / 2 ? 'rgba(70,40,15,0)' : 'rgba(70,40,15,0.35)');
-      g.fillStyle = curl; g.fillRect(110, y < H / 2 ? y + 34 : y - 90, W - 220, 56);
-    };
-    roller(120); roller(H - 120);
+    paper(40, 40, W - 80, H - 80, 8);
   }
   return c.toDataURL('image/png');
 }
@@ -6083,8 +6068,8 @@ function parchmentDataUri(name) {
 function spriteImageByName(name) {
   if (!SPRITE_IMG.has(name)) {
     const img = new Image();
-    if (name.startsWith('@parchment')) {             // the reading view's placeholder paper
-      img.src = parchmentDataUri(name);
+    if (name.startsWith('@paper')) {             // the document view's placeholder paper
+      img.src = paperDataUri(name);
       SPRITE_IMG.set(name, img);
       return img;
     }
@@ -7498,7 +7483,7 @@ function richPage(node) {
   return (RICH_CACHE[node] = { rev, page, styles, frags });
 }
 function drawRich(c2, node, x, y, d) {
-  // INK ON PAPER (UiRichText "blend", the reading view): the letters multiply what is under them
+  // INK ON PAPER (UiRichText "blend", the document view): the letters multiply what is under them
   if (Module._bliss_ui_rich_blend && Module._bliss_ui_rich_blend(node)) {
     c2.save(); c2.globalCompositeOperation = 'multiply';
     try { drawRichPage(c2, node, x, y, d); } finally { c2.restore(); }
@@ -7974,7 +7959,7 @@ function renderEditorUi() {
       ctx.textAlign = align === 1 ? 'center' : align === 2 ? 'right' : 'left';
       ctx.fillText(txt, align === 1 ? x + w/2 : align === 2 ? x + w - 8*d : x + 8*d, y + h/2);
     }
-    if (F[o+38] > 0 && !(Module._bliss_reading_node && Module._bliss_reading_node(3) === (F[o+22] | 0)))   // (a reading scroll: its rollers are its bar)
+    if (F[o+38] > 0 && !(Module._bliss_docview_node && Module._bliss_docview_node(3) === (F[o+22] | 0)))   // (the document view's scroll: no bar over its page)
       drawUiScrollbar(ctx, x, y, w, h, d, F[o+38] * d, F[o+40] * d);
     // The selection outline is AUTHORING CHROME and is drawn unclipped on
     // purpose: a node scrolled out of its viewport must still be findable by
