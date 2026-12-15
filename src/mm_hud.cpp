@@ -985,7 +985,7 @@ void hud_frame(int, HudState* h, float dt_ms) {
                     o += std::snprintf(cost + o, sizeof(cost) - size_t(o), "%s%d %s", k ? ", " : "", int(pr.cost.amount[k]),
                                        catalog().ledger.name[pr.cost.key[k]]);
             }
-            len = left_ms > 0.f ? std::snprintf(line, sizeof(line), "Spell: %s  (%s a cast)   [N] next   [RMB] cast", s.name, cost)
+            len = left_ms > 0.f ? std::snprintf(line, sizeof(line), "Spell: %s  (%s%s)   [N] next   [RMB] cast", s.name, cost, pr.cost.n ? " a cast" : "")
                                 : std::snprintf(line, sizeof(line), "Spell: %s  (%s)", s.name, cost);
         }
         (void)len;
