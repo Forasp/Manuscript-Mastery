@@ -368,9 +368,9 @@ def vestibule():
     r.put('SM_Wall_Plaster_2m', -9.0, -6.0 + T / 2, -3.01, 0)         # north side, facing into the shaft
     r.put('SM_Wall_Plaster_2m', -8.0 + T / 2, -7.0, -3.01, -90)       # east side
     r.put('SM_Wall_Plaster_2m', -10.0 - T / 2, -7.0, -3.01, 90)       # west side
-    r.put('SM_Wall_Portal_P1_4m', -9.0, -7.9, -3.0, 180)
+    r.put('SM_Wall_Portal_P1_4m', -9.0, -8.15, -3.0, 180)   # flush with the shaft's other walls, 1.0 m from the spiral's column
     r.portals.append(dict(id='vestibule.undercroft-stair', door='vestibule-undercroft', to='cellar-archive.stair-foot', lock='flag:bag',
-                          pos=[-9.0, -7.9, -3.0], yaw=180, spawn=[-9.0, -6.6, -3.0], spawn_m=1.3,
+                          pos=[-9.0, -8.15, -3.0], yaw=180, spawn=[-9.0, -6.6, -3.0], spawn_m=1.3,
                           note='at the foot of the spiral down; the shaft is 2 x 2 m'))
     # drop room behind the west wall (the hopper), east lobby passage with its lamp and the Long Stair portal
     r.box(-14.15, 0, -10.15, 4, open_sides='EW')
@@ -684,7 +684,6 @@ def chandlery():
     r.put('SM_Railing_4m', 8, 0.96, 3)
     r.put('SM_Post_3m', 6.12, 0.88, 0)
     r.put('SM_Ladder_Fixed_3m', 5.4, -3.0, 0, 90)
-    r.put('SM_Stair_Spiral_Iron', 8.6, 5.6, -3.0, 0)
     r.put('SM_Screen_Lattice_2m', 7.6, 4.5, 0, 0)
     # dye room: a box off the east wall through the D1 door
     r.box(10.15, -3, 14.15, 1, open_sides='W')
@@ -915,7 +914,6 @@ def still_room():
     r.put('SM_LibraryTable_4m', -2, 1.5, 0)
     r.box(-12.15, -3, -8.15, 1, open_sides='E')
     r.put('SM_StandingPress', -10.2, -1.0, 0, 90, note='the seed press (stand-in)')
-    r.put('SM_Stair_Spiral_Iron', 6.6, -5.6, -3.0, 0)
     r.put('SM_Screen_Lattice_2m', 5.6, -4.5, 0, 0)
     r.bay('W', -6.6, 2)
     r.bay('E', 2.4, 4)
