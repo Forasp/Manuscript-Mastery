@@ -1069,6 +1069,7 @@ const char* pet_fetch_log() { return g_fetch_log; }    // (the fetch trace: e2e_
 
 #ifdef __EMSCRIPTEN__
 #include <emscripten.h>
+#if !defined(MM_PUBLIC_BUILD)   // (the test hooks: never on the public site, docs/hosting.md)
 extern "C" EMSCRIPTEN_KEEPALIVE const char* mm_debug_pet_fetch_log() { return mm::pet_fetch_log(); }   // (e2e_novel's fetch trace)
 // THE FETCH UNDER TEST, DECIDED NOW (e2e_novel, the post-merge gate on 5b376b71: the test cleared cool_fetch through COMPID,
 // which lists only editor fields -- cool_fetch is runtime -- so the clear never happened; Novel's one fetch was decided before
@@ -1085,4 +1086,5 @@ extern "C" EMSCRIPTEN_KEEPALIVE int mm_debug_pet_fetch_ready() {
         static_cast<mm::PetState*>(comps.instance_state(bliss::u32(mm::T.pet), i))->cool_fetch = 0;
     return 1;
 }
+#endif  // !MM_PUBLIC_BUILD
 #endif

@@ -340,6 +340,7 @@ void teach_frame(const FrameView& v, float dt_ms) {
 
 #ifdef __EMSCRIPTEN__
 #include <emscripten.h>
+#if !defined(MM_PUBLIC_BUILD)   // (the test hooks: never on the public site, docs/hosting.md)
 // THE TEACHING LINE UP NOW, whether or not the HUD shows it (e2e_novel: under the no-lock stub the view is never captured,
 // so the status box says "Click to look around." in its place, mm_hud.cpp): "" when none
 extern "C" EMSCRIPTEN_KEEPALIVE const char* mm_debug_teach_line() { return mm::teach_line(); }
@@ -349,4 +350,5 @@ extern "C" EMSCRIPTEN_KEEPALIVE const char* mm_debug_teach_line() { return mm::t
 extern "C" EMSCRIPTEN_KEEPALIVE const char* mm_debug_teach_state() { return mm::teach_state_text(); }
 // THE FIRST FRAMES, BY PHASE (the boot probe's 24-29 s task, 2026-12-11): the last new scene's window, mm_components.cpp
 extern "C" EMSCRIPTEN_KEEPALIVE const char* mm_debug_boot_phases() { return mm::boot_phases_text(); }
+#endif  // !MM_PUBLIC_BUILD
 #endif
