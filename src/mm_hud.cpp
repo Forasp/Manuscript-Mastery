@@ -693,8 +693,7 @@ void hud_frame(int, HudState* h, float dt_ms) {
         }
     }
     // a menu up (the pause card, a menu panel) has the floor too: the world's prompt and the toasts wait behind it
-    const bool menu_up = pause_card_open() || controls_open() || sound_panel_open() || upgrade_panel_open() || bag_panel_open() ||
-                         craft_panel_open() || v.run_open || title_open();
+    const bool menu_up = menu_holds_screen();
     set_text(h->target, (p->reading >= 0 || v.journal_open || menu_up) ? "" : on_pad(line));      // an open page has the floor
     // THE PROMPT STANDS CLEAR OF THE MARKER (the lead, round 19's shot: the pale marker poked through the text): aimed at a
     // gap with a book in hand, the prompt goes a line above the marker's projected top, else at 33 %
@@ -1332,7 +1331,11 @@ void hud_frame(int, HudState* h, float dt_ms) {
             }
             // the pause card and Pause > Controls
             // (under Pause > Settings or Controls the card stands aside: its words showed through the settings panel)
-            ui(N(N_PAUSE), bliss::UIF_VISIBLE, pause_card_open() && !controls_open() && !sound_panel_open() ? 1.f : 0.f);
+            // SETTINGS HAS THE PAUSE'S DIM BEHIND IT, from the title as from the pause card: the pause's full-screen shade
+            // stays up over the HUD and the world, and only its card stands aside
+            const bool settings = sound_panel_open();
+            ui(N(N_PAUSE), bliss::UIF_VISIBLE, settings || (pause_card_open() && !controls_open()) ? 1.f : 0.f);
+            ui(g_pause_card_id, bliss::UIF_VISIBLE, settings ? 0.f : 1.f);
             ui(N(N_CONTROLS), bliss::UIF_VISIBLE, controls_open() ? 1.f : 0.f);
             {   // PAUSE > CONTROLS ON A PAD (fp-engine, 2026-12-08): the card's lines are the keys (tools/hud_ops.py); with a
                 // pad in use a sheet of the pad's buttons covers them (made at run time under the card, the card's colours)
@@ -1534,8 +1537,7 @@ void hud_frame(int, HudState* h, float dt_ms) {
         // toasts wait behind a menu while they age, so the player never saw it): a line that landed while a menu was up is
         // shown at once, over it; the world's lines still wait behind it
         static bool born_menu[8] = {};
-        const bool menu_now = pause_card_open() || controls_open() || sound_panel_open() || upgrade_panel_open() || bag_panel_open() ||
-                              craft_panel_open() || v.run_open || title_open();
+        const bool menu_now = menu_holds_screen();
         if (h->last_msg_serial > serial) h->last_msg_serial = 0;                  // a new scene's messages
         for (int sn = h->last_msg_serial + 1; sn <= serial; ++sn) {
             born[(sn - 1) & 7] = now; born_tick[(sn - 1) & 7] = tick_now; born_menu[(sn - 1) & 7] = menu_now;

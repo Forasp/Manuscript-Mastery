@@ -1061,6 +1061,35 @@ void hands_frame(int pe, const PlayerState* p, const float* eye, float yaw, floa
                   want < 0 ? "-" : contract && in_hand_dims.doc ? "SOCKET_Letter" : stack_socket, double(pace), loop_now[0] ? loop_now : "-");
 }
 
+// NO HANDS BEHIND A MENU (the Letter of Appointment stood over the Settings' lower rows): while a menu holds the screen the
+// keeper's own hands, what they hold and the stack under it are not drawn. A page being read, the journal and the small
+// cards are not menus (menu_holds_screen): there the hands stay. Drawing only: they keep their pose and their place, so
+// they come back as they were on the frame the menu goes; a held lamp still lights the room
+void hands_behind_menus(const PlayerState* p) {
+    static int item = -1;                                  // the held thing not drawn now
+    static bool hidden = false;
+    const int hands = find_object("Keeper Hands");
+    const bool hide = menu_holds_screen();
+    if (hands < 0 || (!hide && !hidden)) return;
+    auto& ents = game::W_entities();
+    auto show = [&](int e, bool on) {
+        if (e >= 0 && ents.is_object(e)) each_drawn_part(e, [on](int x) { game::world_mesh_shown(x, on); });
+    };
+    const int held = hide ? p->held : -1;
+    if (item != held) { show(item, true); item = held; }   // (set down, or the menu gone: drawn again)
+    show(held, false);
+    show(hands, !hide);
+    for (int c = ents.first_child(hands); c >= 0 && ents.is_object(c); c = ents.next_sibling(c)) show(c, !hide);
+    if (hide)                                              // (shown, hands_frame says each frame which of them are)
+        for (int k = 1; k <= 3; ++k) {
+            char nm[32];
+            std::snprintf(nm, sizeof(nm), "Hand Stack Book %d", k);
+            show(find_object(nm), false);
+        }
+    hidden = hide;
+    if (hide && std::strlen(g_hands_dbg) + 16 < sizeof(g_hands_dbg)) std::strcat(g_hands_dbg, "; not drawn");   // (the e2e's)
+}
+
 int g_row_held = -2, g_row_slot = -1, g_row_frames = 0, g_row_shown = -1;
 // THE SHELF GLOW (the director's FP playtest FP-5/7, his call 2026-12-13: "Build the glow"): a warm light inside the compartment,
 // in place of the row's brass outline, which showed one line from most heights and was cut off within 1.8 m. REUSABLE:
@@ -2013,6 +2042,7 @@ bool mm_frame(double now_ms, float dt) {
     game::player_camera_look_at(eye[0] + fwd[0] * lead, eye[1] + fwd[1] * lead, eye[2] + fwd[2] * lead, L.yaw, L.pitch, lead);
     game::player_camera_apply();
     hands_frame(pe, p, eye, L.yaw, L.pitch, dt_ms);     // the keeper's hands at the eye, every body in its pace
+    hands_behind_menus(p);
 
     // ---- the hands' aim ----
     const bool holding = p->held >= 0;
@@ -2456,6 +2486,10 @@ void run_panel_set_open(bool on) { g_run_panel = on; }
 bool upgrade_panel_open() { return g_upgrade_open; }
 bool pause_card_open() { return g_pause_open; }
 bool title_open() { return g_title == 1; }
+bool menu_holds_screen() {
+    return pause_card_open() || controls_open() || sound_panel_open() || upgrade_panel_open() || bag_panel_open() ||
+           craft_panel_open() || g_run_panel || title_open();
+}
 bool dev_mode() {
 #if defined(MM_PUBLIC_BUILD)
     return false;                                         // the public site: never (docs/hosting.md)
