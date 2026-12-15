@@ -1382,6 +1382,12 @@ int g_load_watch = 0;
 // browser pref (mm.finished) and began NG+ from the house behind the title; now it loads the quick save and, once that
 // has landed, begins NG+ from it only if its run has finished (an ending tried, a Turning, the run's end)
 bool g_ngplus_after_load = false;
+// THE TITLE STAYS UP UNTIL THE SAVE IS THERE (Continue pressed within half a second of a fresh page's title: the title went at
+// once, and for a second or so the player saw a bare wall and the clock of a house not begun). 0 no load asked from the
+// title; 1 asked: the title holds, its Continue row saying so, and takes no press; then the frames the loaded house is
+// still drawn behind it once it has landed. A load that fails leaves the title up, with the reason
+int g_title_loading = 0;
+constexpr int TITLE_UNCOVER_FRAMES = 12;
 // nullptr: saved; else why not, in a sentence (said on the HUD here, and in the shell's message: page_hook)
 const char* quick_save() {
     static char why[160];
@@ -1843,6 +1849,7 @@ bool mm_frame(double now_ms, float dt) {
             message(MSG_WARN, "Could not load: %s. The house is as it was built.", game::world_serial_error());
             g_load_watch = 0;
             g_ngplus_after_load = false;
+            g_title_loading = 0;                          // (the title, if it asked, stays: its house stands still again below)
             game::world_scene_go(game::world_scene_id(0));
             L.synced = false;
         }
@@ -1852,9 +1859,14 @@ bool mm_frame(double now_ms, float dt) {
             // A SAVE MADE FROM THE PAUSE CARD (Save and quit, the usual one) HOLDS A PAUSED HOUSE: played on from, its clock
             // and its run timer stood still until the card was opened and closed again. It runs, unless a card is up here
             if (!g_pause_open && g_title != 1) game::world_cmd_game(OP_PAUSE, body_for_slot(0), 0, 0, 0, 0);
-            title_ngplus_landed(now_ms);
+            if (g_title_loading) { g_title_loading = 1 + TITLE_UNCOVER_FRAMES; game::world_cmd_game(OP_PAUSE, body_for_slot(0), 1, 0, 0, 0); }
+            title_ngplus_landed(now_ms);                 // (its new run is begun behind the title too)
         }
-        else --g_load_watch;
+        else if (--g_load_watch == 0 && g_title_loading) {
+            g_title_loading = 0;
+            g_ngplus_after_load = false;
+            message(MSG_WARN, "Your saved game did not load. Try again.");
+        }
     }
     bool imported = save_transfer_frame();
     if (!library() || game::world_authoring()) { g_view = FrameView{}; set_highlight(-1); return false; }
@@ -1952,7 +1964,7 @@ bool mm_frame(double now_ms, float dt) {
     // inside the press): while the title's rows or the pause card can take an import, the web shell opens the picker itself
     // in the I press; the game hears world_save_import_taken and watches the import as save_import does
     {
-        const bool welcome = net_is_host() && !g_import_wait &&
+        const bool welcome = net_is_host() && !g_import_wait && !g_title_loading &&
                              ((g_title == 1 && !g_title_card && !g_title_credits && !sound_panel_open() && !coop_join_open()) ||
                               (g_title != 1 && g_pause_open && !sound_panel_open() && !g_controls_open));
         game::world_save_import_offer(welcome ? IMPORT_SLOT : "", "ImportSave");
@@ -1961,16 +1973,27 @@ bool mm_frame(double now_ms, float dt) {
             message(MSG_INFO, "Choose a saved game (.bsave) to bring in.");
         }
     }
+    // (the house behind the title stands still, the one just built again by a load too)
+    if (g_title == 1 && net_is_host() && library()->started && !library()->paused && g_load_watch == 0) game::world_cmd_game(OP_PAUSE, pe, 1, 0, 0, 0);
     if (g_title == 1) {
         auto close_title = [&]() {
             g_title = 0;
+            g_title_loading = 0;
             g_title_card = g_title_credits = false;
             game::world_cmd_game(OP_PAUSE, pe, 0, 0, 0, 0);
             // (no pointer request here: one the browser refuses reads as the lock lost, which opened the pause card; the
             //  first click takes the view, "Click to look around." saying so: writing's checklist, 2026-11-28)
         };
+        // a load asked from here: the title holds until it has landed and been drawn a few frames
+        auto load_behind = [&](auto&& ask) {
+            g_title_card = g_title_credits = false;
+            ask();
+            g_title_loading = g_load_watch > 0 ? 1 : 0;
+        };
         bool admitted = false;
-        if (sound_panel_open()) {
+        if (g_title_loading) {
+            if (g_title_loading > 1 && !g_run.active && --g_title_loading == 1) close_title();
+        } else if (sound_panel_open()) {
             // Settings has the keys and the pointer (sound_panel_frame below). BACK TO THE TITLE: Esc or the pad's B here;
             // Back or a click off the panel there (the live build froze here: Settings opened from the title under the title's own screen, and nothing
             // on this path closed it -- the arrows moved a panel no one could see, and every other key and click was lost)
@@ -2004,12 +2027,12 @@ bool mm_frame(double now_ms, float dt) {
             if (take && title_row_enabled(s)) {
                 if (s == 0) {                      // Continue: an older save is refused here, the title kept open
                     if (const char* no = quick_load_refusal()) message(MSG_WARN, "%s", no);
-                    else { close_title(); quick_load(); }
+                    else load_behind([] { quick_load(); });
                 }
                 else if (s == 1) { g_title_card = true; g_title_card_sel = 1; }
                 else if (s == 2) {                 // New Game Plus: the save's own run, once it has finished (above)
                     if (const char* no = quick_load_refusal()) message(MSG_WARN, "%s", no);
-                    else { close_title(); title_ngplus_choose(); }
+                    else load_behind([] { title_ngplus_choose(); });
                 }
                 else if (s == 3) coop_join_set_open(true);
                 else if (s == 4) sound_panel_set_open(true);
@@ -2022,7 +2045,7 @@ bool mm_frame(double now_ms, float dt) {
             }
             if (pressed(in, A.import_save)) save_import();
         }
-        if (imported) { imported = false; close_title(); quick_load(); }
+        if (imported) { imported = false; load_behind([] { quick_load(); }); }
     }
     if (g_title != 1) {
         auto set_pause = [&](bool on) {
@@ -2657,6 +2680,7 @@ void run_panel_set_open(bool on) { g_run_panel = on; }
 bool upgrade_panel_open() { return g_upgrade_open; }
 bool pause_card_open() { return g_pause_open; }
 bool title_open() { return g_title == 1; }
+bool title_loading() { return g_title == 1 && g_title_loading > 0; }
 int hud_stamp() { return g_scene_epoch * 4 + int(game::W_comps().instance_count(u32(T.hud))); }
 void held_size(int item, float* thick_m, float* tall_m) { const Held h = held_of(item); *thick_m = h.t; *tall_m = h.h; }   // tests
 bool menu_holds_screen() {

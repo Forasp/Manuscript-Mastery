@@ -1545,8 +1545,12 @@ void hud_frame(int, HudState* h, float dt_ms) {
                 if (e < 0) return;
                 game::world_ui_set(e, f, c[0]); game::world_ui_set(e, f + 1, c[1]); game::world_ui_set(e, f + 2, c[2]); game::world_ui_set(e, f + 3, a);
             };
+            static int said_loading = 0;                   // Continue's note is "Loading" while its save is on its way
+            static char continue_note[160] = "";
             if (!texts) {                                  // the words, once
                 texts = true;
+                said_loading = 0;
+                continue_note[0] = 0;
                 if (const int stamp_e = find_object("Title Stamp"); stamp_e >= 0) {
                     // (the menus' Cormorant writes its figures at the small letters' height: its 0 reads as an o, "vo.1.1")
                     game::world_ui_set_font(stamp_e, "EB Garamond");
@@ -1567,6 +1571,7 @@ void hud_frame(int, HudState* h, float dt_ms) {
                     char* bar = std::strchr(save, '|');
                     if (bar) { *bar = 0; text_of(b, sizeof(b), "title_menu.rows.continue_note", "Day {day} \xC2\xB7 {season}", { "{day}", save, "{season}", bar + 1 });
                                if (char* s = std::strstr(b, "\xC2\xB7 "); s && s[3] >= 'a' && s[3] <= 'z') s[3] = char(s[3] - 32);
+                               std::snprintf(continue_note, sizeof(continue_note), "%s", b);
                                set_text(row_n[0], b); }
                 }
                 // (a save from a NEWER build says so: this one refuses it. An older one loads and is migrated: mm_save_compat.cpp)
@@ -1609,9 +1614,16 @@ void hud_frame(int, HudState* h, float dt_ms) {
                     set_lines(cred_body, cr, 70);
                 }
             }
+            const int loading = title_loading() ? 1 : 0;
+            if (loading != said_loading) {
+                char b[160];
+                if (loading) { set_text(row_n[0], text_of(b, sizeof(b), "title_menu.rows.continue_loading", "Loading\xE2\x80\xA6")); }
+                else set_text(row_n[0], continue_note);
+                said_loading = loading;
+            }
             const int sel = title_sel(), cs = title_card();
             for (int k = 0; k < 7; ++k) {
-                const bool en = title_row_enabled(k);
+                const bool en = title_row_enabled(k) && (!loading || k == 0);
                 // (Quit: desktop builds; Join co-op: where co-op is offered, coop_offered)
                 if (rows[k] >= 0) game::world_ui_set(rows[k], bliss::UIF_VISIBLE, k == 6 || (k == 3 && !coop_offered()) ? 0.f : 1.f);
                 const bool on = en && k == sel && cs < 0 && !title_credits();
