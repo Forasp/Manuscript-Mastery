@@ -82,6 +82,12 @@ bool in_reach(const PlayerState* p, int pe, int target, i32 extra_milli) {
     return d <= milli_fp(p->reach + extra_milli + reach_bonus(p));
 }
 
+// an ITEM is in reach by the nearest of it, not only by its origin (one end of a book lying down): what the hands' ray
+// offers within reach (mm_physics_simple.cpp raycast, its box) is never then refused
+bool item_in_reach(const PlayerState* p, int pe, int target, const ItemState* it) {
+    return in_reach(p, pe, target, it->radius) || item_box_distance(target, player_eye(p, pe)) <= milli_fp(p->reach + reach_bonus(p));
+}
+
 void every_body_drop_source(int item) {
     auto& comps = game::W_comps();
     for (u32 i = 0, n = comps.instance_count(u32(T.player)); i < n; ++i) {
@@ -1014,7 +1020,7 @@ void grab(PlayerState* p, int pe, int target) {
     if (p->held >= 0 && target >= 0 && in_world(target)) {              // a book onto the stack in the hands
         const ItemState* tt = item_of(target);
         const ItemDef* td = def_of(tt);
-        if (!tt || !td || !td->is_book || tt->mode == IM_HELD || tt->mode == IM_BAGGED || !in_reach(p, pe, target, tt->radius)) return;
+        if (!tt || !td || !td->is_book || tt->mode == IM_HELD || tt->mode == IM_BAGGED || !item_in_reach(p, pe, target, tt)) return;
         if (!stack_push_held(p, pe)) return;
         grab_item(p, pe, target, false);
         if (p->held < 0) stack_pop_into_hands(p, pe);    // it would not come: the one tucked under comes back up
@@ -1080,14 +1086,14 @@ void grab_item(PlayerState* p, int pe, int target, bool ignore_reach) {
     if (it->mode == IM_HELD) {
         PlayerState* hp = state_of<PlayerState>(T.player, it->holder);
         if (it->holder == pe || !hp || !hp->fit || !possessed_by(hp, target)) return;
-        if (!ignore_reach && !in_reach(p, pe, target, it->radius)) return;
+        if (!ignore_reach && !item_in_reach(p, pe, target, it)) return;
         possession_end(hp, true);
         item_release_from(target, it->holder);
         it->mode = IM_LOOSE;
         say(MSG_INFO, "copy_takes_from_fit", "You take the book out of your other hands, and the fit lets go.");
     }
     if (it->mode == IM_HELD || it->mode == IM_BAGGED) return;
-    if (!ignore_reach && !in_reach(p, pe, target, it->radius)) return;
+    if (!ignore_reach && !item_in_reach(p, pe, target, it)) return;
     const ItemDef* d = def_of(it);
     // Forbidden: impossibly heavy — it can only be dragged an inch toward you
     if (d && forbidden_grab(d->forbidden, forbidden_unlocked(d, nullptr, p, it)) == GRAB_REFUSED_HEAVY) {
@@ -1246,7 +1252,7 @@ void read(PlayerState* p, int pe, int a) {
     const int item = a >= 0 ? a : p->held;
     ItemState* it = item_of(item);
     if (!it) return;
-    if (item != p->held && !in_reach(p, pe, item, it->radius)) return;
+    if (item != p->held && !item_in_reach(p, pe, item, it)) return;
     p->reading = item;
     if (is_scroll(item)) sfx_event("read.scroll.open");
     else sfx(SFX_OPEN);
@@ -1548,6 +1554,20 @@ bool drop_hopper_part(int e) {
     auto& ents = game::W_entities();
     for (int k = e; k > 0 && ents.is_object(k); k = ents.parent(k)) if (k == hopper || k == lid) return true;
     return false;
+}
+int open_container(int e) {
+    const LibraryState* lib = library();
+    if (!lib || e < 0) return -1;
+    if (lib->drop_lid > 0 && drop_hopper_part(e)) return drop_hopper();
+    const int glass = find_object("The Glass Case");
+    auto& ents = game::W_entities();
+    for (int k = e; glass >= 0 && k > 0 && ents.is_object(k); k = ents.parent(k))
+        if (k == glass) {
+            static const u32 open = name_hash("case-open");     // (dream-gallery.sleeping-lock: "the glass case stands open")
+            for (int f = 0; f < MM_FLAG_CAP; ++f) if (u32(lib->flags[f]) == open) return glass;
+            return -1;
+        }
+    return -1;
 }
 void drop_lid_tick(LibraryState* lib) {
     if (lib->drop_lid <= 0) return;

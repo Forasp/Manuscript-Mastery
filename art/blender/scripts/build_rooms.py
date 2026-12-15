@@ -198,8 +198,14 @@ def hopper(coll):
         for sy in (-1, 1):
             mm.add_box(bm, (sx * W / 2 - 0.04 - 0.02 * sx, sy * D / 2 - 0.04 - 0.02 * sy, 0),
                        (sx * W / 2 + 0.04 - 0.02 * sx, sy * D / 2 + 0.04 - 0.02 * sy, 0.12), WOOD)
+    # two iron hoops round the outside, four strips each (whole boxes, they lay across the inside like lids)
     for z in (0.3, 0.7):
-        mm.add_box(bm, (-W / 2 - 0.006, -D / 2 - 0.006, z), (W / 2 + 0.006, D / 2 + 0.006, z + 0.04), IRON)
+        for sy in (-1, 1):
+            mm.add_box(bm, (-W / 2 - 0.006, min(sy * D / 2, sy * (D / 2 + 0.006)), z),
+                       (W / 2 + 0.006, max(sy * D / 2, sy * (D / 2 + 0.006)), z + 0.04), IRON)
+        for sx in (-1, 1):
+            mm.add_box(bm, (min(sx * W / 2, sx * (W / 2 + 0.006)), -D / 2, z),
+                       (max(sx * W / 2, sx * (W / 2 + 0.006)), D / 2, z + 0.04), IRON)
     ob = finish('SM_BookDrop_Hopper', bm, coll)
     for name, lo, hi in (('Floor', (-W / 2, -D / 2, 0), (W / 2, D / 2, 0.15)), ('L', (-W / 2, -D / 2, 0), (-W / 2 + t, D / 2, H)),
                          ('R', (W / 2 - t, -D / 2, 0), (W / 2, D / 2, H)), ('F', (-W / 2, -D / 2, 0), (W / 2, -D / 2 + t, H)),
