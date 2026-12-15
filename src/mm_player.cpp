@@ -197,6 +197,7 @@ bool pressed(const bliss::InputSystem& in, unsigned short a);
 bool g_page_is_held = false;                       // the held thing is being read, and not drawn in the hands (mm_debug_page_is_held)
 char g_hands_dbg[192] = "";                       // (the hands' own state, for e2e_hands: mm_debug_hands_text)
 bool g_hands_cast = false;                        // set by Q: the keeper's hands' cast plays once (hands_frame)
+int nearest_item(const float* eye, const float* fwd, float reach_m, float static_dist, int held);   // the forgiving pick (below)
 void spell_keys(const bliss::InputSystem& in, int pe, PlayerState* p, int target, const float* eye, const float* fwd) {
     const SpellBook& b = catalog().spellbook;
     SpellView sv = spell_view(p);
@@ -242,9 +243,10 @@ void spell_keys(const bliss::InputSystem& in, int pe, PlayerState* p, int target
         if (target < 0) {
             const SpellParams pr = spells_params(b.spells[g_sel_spell], sv);
             RayHit hit;
-            if (physics().raycast(eye, fwd, pr.range / 1000.f * float(UNITS_PER_METRE), Q_ITEMS | Q_LAMPS | Q_STATIC, p->held, &hit) &&
-                hit.what != Q_STATIC)
-                target = hit.entity;
+            const float range = pr.range / 1000.f * float(UNITS_PER_METRE);
+            const bool any = physics().raycast(eye, fwd, range, Q_ITEMS | Q_LAMPS | Q_STATIC, p->held, &hit);
+            if (any && hit.what != Q_STATIC) target = hit.entity;
+            else target = nearest_item(eye, fwd, range, any ? hit.dist : 0.f, -1);   // (metres off, a book is a thin mark to hit)
         }
         game::world_cmd_game(OP_CAST, pe, int(b.spells[g_sel_spell].hash), target, 0, 0);
     }
@@ -372,31 +374,58 @@ int nearest_slot(const float* eye, const float* fwd, float reach_m, float static
     return g_aim_slot;
 }
 // A FORGIVING PICK (design ruling, playtest 2026-11-27d #1: "some books can only be picked up when looking at just the correct
-// angle"): a book lying flat on the floor is a few centimetres tall, and the ray grazed past it. When the ray finds no
-// item, the hands take the loose one NEAREST THE LINE OF SIGHT: its body within 14 cm of it (a book is measured at its
-// origin and at its body's middle, half a book apart when it lies flat), inside reach, not behind a wall
-int nearest_item(const float* eye, const float* fwd, float reach_m, float static_dist) {
+// angle"): a book lying flat on the floor is a few centimetres tall, and the ray grazed past it. Only when the ray meets no
+// item's own box, the hands take the one whose box is NEAREST THE LINE OF SIGHT, inside reach, not behind a wall: a loose
+// one within 8 cm of it, a small thing in a place of its own (a tag on its hook) too, a shelved book within 4 (its
+// neighbours stand close). Holding a book, only a loose BOOK to stack, within 5 (a click on the floor beside one sets down)
+int nearest_item(const float* eye, const float* fwd, float reach_m, float static_dist, int held) {
     auto& comps = game::W_comps();
     auto& ents = game::W_entities();
     if (T.item < 0) return -1;
     int best = -1;
-    float best_d = 0.14f;
+    float best_d = 1e9f;
     for (u32 i = 0, n = comps.instance_count(u32(T.item)); i < n; ++i) {
         const int e = comps.instance_entity(u32(T.item), i);
         const auto* it = static_cast<const ItemState*>(comps.instance_state(u32(T.item), i));
-        if (it->mode != IM_LOOSE || !in_world(e) || !ents.active_world(e)) continue;
-        const int body = ents.first_child(e);
-        for (int at : { e, body }) {
-            if (at < 0) continue;
-            const float* w = game::world_render_pos(at);
-            const float dx = w[0] - eye[0], dy = w[1] - eye[1], dz = w[2] - eye[2];
-            const float t = dx * fwd[0] + dy * fwd[1] + dz * fwd[2];
-            if (t < 0.2f || t > reach_m) continue;
-            if (static_dist > 0.f && static_dist < t - 0.2f) continue;        // a wall or a case in front of it
-            const float px = dx - fwd[0] * t, py = dy - fwd[1] * t, pz = dz - fwd[2] * t;
-            const float d = std::sqrt(px * px + py * py + pz * pz);
-            if (d < best_d) { best_d = d; best = e; }
+        if (e == held || (it->mode != IM_LOOSE && (it->mode != IM_SLOTTED || held >= 0)) || !in_world(e) || !ents.active_world(e)) continue;
+        const float* o = game::world_render_pos(e);
+        constexpr float BOUND = 2.5f;                       // (as the ray's: no box reaches further from its origin)
+        const float ox = o[0] - eye[0], oy = o[1] - eye[1], oz = o[2] - eye[2], along = ox * fwd[0] + oy * fwd[1] + oz * fwd[2];
+        if (along < -BOUND || along > reach_m + BOUND || ox * ox + oy * oy + oz * oz - along * along > BOUND * BOUND) continue;
+        const bool book = it->cat >= 0 && catalog().items[it->cat].is_book;
+        if (held >= 0 && !book) continue;
+        const float limit = held >= 0 ? 0.05f : it->mode == IM_SLOTTED && book ? 0.04f : 0.08f;
+        ItemBox b;
+        if (!item_box(e, &b)) continue;
+        const float* c = game::world_render_pos(b.body);
+        const float h[3] = { b.half.x.to_float_presentation_only(), b.half.y.to_float_presentation_only(), b.half.z.to_float_presentation_only() };
+        const float cx = c[0] - eye[0], cy = c[1] - eye[1], cz = c[2] - eye[2];
+        float t = cx * fwd[0] + cy * fwd[1] + cz * fwd[2];
+        const float room = std::sqrt(h[0] * h[0] + h[1] * h[1] + h[2] * h[2]) + limit;
+        if (cx * cx + cy * cy + cz * cz - t * t > room * room) continue;
+        // the nearest the line of sight comes to the box: back and forth between the two, three times (both are convex)
+        const bliss::Transform& w = ents.world(b.body);
+        const Vec3fp ax[3] = { bliss::q_rotate(w.rot, Vec3fp{ fp::from_int(1), fp::from_int(0), fp::from_int(0) }),
+                               bliss::q_rotate(w.rot, Vec3fp{ fp::from_int(0), fp::from_int(1), fp::from_int(0) }),
+                               bliss::q_rotate(w.rot, Vec3fp{ fp::from_int(0), fp::from_int(0), fp::from_int(1) }) };
+        float d = 1e9f;
+        for (int k = 0; k < 3; ++k) {
+            if (t < 0.2f) t = 0.2f;
+            const float q[3] = { fwd[0] * t - cx, fwd[1] * t - cy, fwd[2] * t - cz };
+            float n3[3] = { cx, cy, cz };
+            for (int j = 0; j < 3; ++j) {
+                const float a[3] = { ax[j].x.to_float_presentation_only(), ax[j].y.to_float_presentation_only(), ax[j].z.to_float_presentation_only() };
+                float m = q[0] * a[0] + q[1] * a[1] + q[2] * a[2];
+                m = m > h[j] ? h[j] : m < -h[j] ? -h[j] : m;
+                for (int x = 0; x < 3; ++x) n3[x] += a[x] * m;
+            }
+            const float dx = n3[0] - fwd[0] * t, dy = n3[1] - fwd[1] * t, dz = n3[2] - fwd[2] * t;
+            d = std::sqrt(dx * dx + dy * dy + dz * dz);
+            t = n3[0] * fwd[0] + n3[1] * fwd[1] + n3[2] * fwd[2];
         }
+        if (d > limit || t < 0.2f || t > reach_m) continue;
+        if (static_dist > 0.f && static_dist < t - 0.2f) continue;            // a wall or a case in front of it
+        if (d < best_d) { best_d = d; best = e; }
     }
     return best;
 }
@@ -573,7 +602,9 @@ const char* hold_socket(char form, bool lone_scroll) {
     }
 }
 // A HELD THING'S SIZE, BY ITS MESH (art's held-item contract, 2026-11-30): SM_Vol_<Form>_<mm> is a book <mm> thick and its
-// form's height tall (origin at the base centre); SM_Doc_* a sheet (origin at its centre)
+// form's height tall (origin at the base centre); SM_Doc_* a sheet (origin at its centre).
+// A BOOK'S SIZE IS ITS OWN BOX'S (item_box): the number in its mesh's name was read for its thickness, and one with none
+// (SM_Book_CaseBox, 100 mm thick and 320 tall) was taken for an octavo of 28, so a stack of them stood inside itself
 struct Held { float t, h; bool doc; bool across = false; };   // across: its spine art reads upright turned about the stack's across
 Held held_of(int e) {
     Held r{ 0.028f, 0.23f, false, false };
@@ -594,12 +625,17 @@ Held held_of(int e) {
         const char* mat = game::W_table().get_str(u32(comps.get_field(u32(T.mesh), e, 6)));
         r.across = spine_turn(m, mat) == SPINE_ACROSS;
     }
-    static const struct { const char* form; float h; } FORMS[] = {
-        { "Duodecimo", 0.17f }, { "Octavo", 0.23f }, { "Quarto", 0.30f }, { "Folio", 0.42f }, { "Scroll", 0.064f }, { "Tablet", 0.20f } };
-    for (const auto& f : FORMS) if (std::strstr(m, f.form)) { r.h = f.h; break; }
-    if (const char* u = std::strrchr(m, '_')) {
-        const int mm = std::atoi(u + 1);
-        if (mm > 0 && mm < 200) r.t = float(mm) / 1000.f;
+    // (a thing from a room asleep has no body: its size from the shelves' own table, by the same mesh)
+    ItemBox b;
+    i32 tall = 0, deep = 0, thick = 0;
+    if (!std::strncmp(m, "SM_Book_", 8) || !std::strncmp(m, "SM_Vol_", 7)) {
+        if (item_box(e, &b)) {
+            r.t = 2.f * b.half.x.to_float_presentation_only();
+            r.h = 2.f * b.half.y.to_float_presentation_only();
+        } else if (book_fit_size(e, &tall, &deep, &thick)) {
+            r.t = float(thick) / 1000.f;
+            r.h = float(tall) / 1000.f;
+        }
     }
     return r;
 }
@@ -2134,7 +2170,7 @@ bool mm_frame(double now_ms, float dt) {
     }
     if (!holding && v.what != Q_ITEMS && v.what != Q_LAMPS && v.what != Q_USE &&
         !(any_hit && (hit.what == Q_USE || hit.what == Q_LAMPS))) {   // a forgiving pick
-        const int it = nearest_item(eye, fwd, p->reach / 1000.f, any_hit && hit.what == Q_STATIC ? hit.dist : 0.f);
+        const int it = nearest_item(eye, fwd, p->reach / 1000.f, any_hit && hit.what == Q_STATIC ? hit.dist : 0.f, -1);
         if (it >= 0) { v.target = it; v.what = Q_ITEMS; }
     }
     if (holding && v.what != Q_SLOTS && v.what != Q_ITEMS) {   // SHELVING, SHOWN: the free slot nearest the crosshair
@@ -2144,6 +2180,13 @@ bool mm_frame(double now_ms, float dt) {
         // book is held, the shelved book under the crosshair is the target only when no free slot is near the line of
         // sight; any slot there keeps the aim (the steady shelving of 2026-12-10 stays the rule). LMB / E stacks it
         else if (shelved_on_ray >= 0) { v.target = shelved_on_ray; v.what = Q_ITEMS; }
+        // ...and the forgiving pick while holding: the ray on no item, no slot near it, a loose book just off it stacks
+        else if (!any_hit || hit.what != Q_ITEMS) {
+            const ItemState* hi = state_of<ItemState>(T.item, p->held);
+            const int b = hi && hi->cat >= 0 && (catalog().items[hi->cat].is_book || catalog().items[hi->cat].text >= 0)
+                        ? nearest_item(eye, fwd, p->reach / 1000.f, any_hit && hit.what == Q_STATIC ? hit.dist : 0.f, p->held) : -1;
+            if (b >= 0) { v.target = b; v.what = Q_ITEMS; }
+        }
     }
     {
         const SlotState* ss = (holding && v.what == Q_SLOTS) ? state_of<SlotState>(T.slot, v.target) : nullptr;
@@ -2539,6 +2582,7 @@ bool upgrade_panel_open() { return g_upgrade_open; }
 bool pause_card_open() { return g_pause_open; }
 bool title_open() { return g_title == 1; }
 int hud_stamp() { return g_scene_epoch * 4 + int(game::W_comps().instance_count(u32(T.hud))); }
+void held_size(int item, float* thick_m, float* tall_m) { const Held h = held_of(item); *thick_m = h.t; *tall_m = h.h; }   // tests
 bool menu_holds_screen() {
     return pause_card_open() || controls_open() || sound_panel_open() || upgrade_panel_open() || bag_panel_open() ||
            craft_panel_open() || g_run_panel || title_open();
