@@ -1,0 +1,346 @@
+# SPDX-License-Identifier: CC-BY-NC-4.0
+# The game's functional browser tests on GitHub-hosted runners (tests/README.md, docs/ci-e2e.md).
+#
+# A runner has no GPU: Microsoft Edge (preinstalled on ubuntu-latest) gets SwiftShader, a CPU renderer. The game is
+# WebGPU-first and WebGPU works there, at 1-5 s a frame and only in a HEADED browser on a virtual display (headless Edge
+# on Linux never composites a WebGPU canvas). So one job, `webgpu`, checks in few frames what only WebGPU draws, and the
+# long suites run on the engine's WebGL2 renderer (?gpu=webgl2, ~20x faster): they check behaviour. GPU memory and
+# peaks, frame timing and a full look at WebGPU stay on a machine with a real GPU.
+#
+#   gate   — a nightly run stops here when main is still at a commit a full run already passed on.
+#   lfs    — pulls only the runtime LFS files (project/**, not the source models: about 1.1 GB), into a
+#            cache keyed on `git lfs ls-files`. A cached run pulls nothing; a pull over the ceiling stops.
+#            deploy-web.yml computes the same key, so a release reads the cache this keeps on main. One
+#            copy is kept there: GitHub's caches hold 10 GB in all.
+#   web    — the Emscripten build (Release, the game compiled in), handed to the suites as an artifact.
+#   suite  — one job per suite (parallel), the static export booted from a plain host (with Range and
+#            without) among them. Screenshots are uploaded per suite. A failed suite is run once more; a
+#            pass then is FLAKY.
+#   report — the run's summary: each job's result, and what a green run does NOT prove.
+#
+# No secrets. Runs every night on main, and by hand on any branch: Actions > E2E > Run workflow, or
+#   gh workflow run e2e.yml --ref <branch>
+# Not on every pull request, and not a required check. One run at a time, in the whole repository: a newer one
+# cancels the older.
+name: E2E
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '41 5 * * *'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: e2e
+  cancel-in-progress: true
+
+env:
+  # the runtime art only, as deploy-web.yml: not the source models (project/assets/models, 2.3 GB)
+  LFS_INCLUDE: 'project/**'
+  LFS_EXCLUDE: 'project/assets/models/**'
+  LFS_PULL_CEILING_MB: '3072'
+
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      actions: read
+    outputs:
+      run: ${{ steps.gate.outputs.run }}
+    steps:
+      - name: Has a full run already passed on this commit? (nightly runs only)
+        id: gate
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          run=true
+          if [ "$GITHUB_EVENT_NAME" = schedule ]; then
+            # a skipped night is green too, but it only ever follows a full green run on the same commit
+            green=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/e2e.yml/runs?head_sha=$GITHUB_SHA&status=success&per_page=1" --jq .total_count) || green=0
+            if [ "${green:-0}" -gt 0 ]; then
+              run=false
+              echo "Skipped: main has not changed since a green run (${GITHUB_SHA::8})." | tee -a "$GITHUB_STEP_SUMMARY"
+            fi
+          fi
+          echo "run=$run" >> "$GITHUB_OUTPUT"
+
+  lfs:
+    needs: gate
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      actions: write          # only to delete the cache copies this job replaces on main
+    outputs:
+      key: ${{ steps.key.outputs.key }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          lfs: false
+      - name: LFS cache key (the runtime files' pointers)
+        id: key
+        run: echo "key=lfs-web-$(git lfs ls-files -l -I "$LFS_INCLUDE" -X "$LFS_EXCLUDE" | sha256sum | cut -c1-16)" >> "$GITHUB_OUTPUT"
+      - name: Restore the LFS cache (on a skipped night too, since GitHub drops a cache nobody reads for 7 days)
+        id: cache
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .git/lfs/objects
+          key: ${{ steps.key.outputs.key }}
+          restore-keys: lfs-web-
+      - name: Pull only the runtime LFS files the cache lacks
+        if: needs.gate.outputs.run == 'true' && steps.cache.outputs.cache-hit != 'true'
+        run: |
+          before=$(du -sm .git/lfs/objects 2>/dev/null | cut -f1 || echo 0)
+          git lfs pull -I "$LFS_INCLUDE" -X "$LFS_EXCLUDE"
+          after=$(du -sm .git/lfs/objects | cut -f1)
+          pulled=$(( after - ${before:-0} ))
+          echo "LFS pulled ${pulled} MB (cache held ${before:-0} MB)" | tee -a "$GITHUB_STEP_SUMMARY"
+          if [ "$pulled" -gt "$LFS_PULL_CEILING_MB" ]; then
+            echo "::error::LFS pull of ${pulled} MB is over the ${LFS_PULL_CEILING_MB} MB ceiling"; exit 1
+          fi
+      - name: Cache hit (nothing pulled)
+        if: steps.cache.outputs.cache-hit == 'true'
+        run: echo "LFS pulled 0 MB (exact cache hit, $(du -sm .git/lfs/objects | cut -f1) MB restored)" | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Drop the objects this commit no longer names (else every changed scene stays in the cache)
+        if: needs.gate.outputs.run == 'true' && steps.cache.outputs.cache-hit != 'true'
+        run: |
+          git lfs ls-files -l -I "$LFS_INCLUDE" -X "$LFS_EXCLUDE" | cut -d' ' -f1 | sort -u > "$RUNNER_TEMP/named"
+          test -s "$RUNNER_TEMP/named"
+          find .git/lfs/objects -type f | awk -F/ 'NR==FNR { keep[$1]; next } !($NF in keep)' "$RUNNER_TEMP/named" - > "$RUNNER_TEMP/stale"
+          echo "$(wc -l < "$RUNNER_TEMP/stale") stale object(s) dropped"
+          xargs -r -d '\n' rm -f -- < "$RUNNER_TEMP/stale"
+      - name: Save the LFS cache
+        id: save
+        if: needs.gate.outputs.run == 'true' && steps.cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .git/lfs/objects
+          key: ${{ steps.key.outputs.key }}
+      - name: Keep one copy on main (the older ones are superseded)
+        if: steps.save.outcome == 'success' && github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          KEY: ${{ steps.key.outputs.key }}
+        run: |
+          list() { gh api "repos/$GITHUB_REPOSITORY/actions/caches?ref=refs/heads/main&key=lfs-web-&per_page=100" --jq '.actions_caches[] | "\(.id) \(.key)"'; }
+          # nothing is deleted unless the new copy is there
+          list | grep -q " $KEY$" || { echo "the new copy is not listed yet: the older ones stay"; exit 0; }
+          list | grep -v " $KEY$" | while read -r id key; do gh api -X DELETE "repos/$GITHUB_REPOSITORY/actions/caches/$id" && echo "deleted $key"; done || true
+
+  web:
+    needs: [gate, lfs]
+    if: needs.gate.outputs.run == 'true'
+    name: web builds (e2e)
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    container:
+      image: emscripten/emsdk:7.0.1
+    steps:
+      - name: Tools (zstd, to read the cache the lfs job wrote)
+        run: apt-get update -qq && apt-get install -y -qq --no-install-recommends git-lfs ninja-build python3-yaml zstd
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          lfs: false
+      - name: Restore the LFS cache (the lfs job filled it)
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .git/lfs/objects
+          key: ${{ needs.lfs.outputs.key }}
+          fail-on-cache-miss: true
+      - name: The runtime LFS files, from the cache (the build copies the sprites; git names the commit on the title)
+        run: |
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          git lfs pull -I "$LFS_INCLUDE" -X "$LFS_EXCLUDE"
+      - name: Build (WebAssembly, Release; the developer build the suites drive)
+        run: |
+          emcmake cmake -S . -B build/web -G Ninja -DCMAKE_BUILD_TYPE=Release
+          cmake --build build/web -j
+      - name: Build the public build too (as deploy-web.yml; the static export boots it)
+        run: |
+          emcmake cmake -S . -B build/web-public -G Ninja -DCMAKE_BUILD_TYPE=Release -DMM_PUBLIC_BUILD=ON
+          cmake --build build/web-public -j
+      - name: No LFS pointer stands in for a file in a build (the shell draws nothing for an image it cannot read)
+        run: |
+          find build/web build/web-public -type f -size -1024c -print0 | xargs -0 -r grep -lF 'version https://git-lfs.github.com/spec' > pointers.txt || true
+          if [ -s pointers.txt ]; then echo "::error::$(wc -l < pointers.txt) LFS pointer file(s) in the build"; head pointers.txt; exit 1; fi
+      - name: Pack the builds for the suites (no objects)
+        run: |
+          tar -C build -czf web-build.tgz --exclude=CMakeFiles --exclude='*.o' --exclude='*.a' --exclude='.ninja_*' web web-public
+          ls -la web-build.tgz
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: web-build
+          path: web-build.tgz
+          retention-days: 3
+
+  suite:
+    needs: [lfs, web]
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        # (kept local: tools/diag/stair_probe.js, whose climb allows 6 cm of lift a frame, a desktop frame rate;
+        #  docs/ci-e2e.md lists what stays local and why)
+        include:
+          - name: webgpu
+            run: xvfb-run -a -s "-screen 0 1400x900x24" node tests/e2e_webgpu.js --shots "$SHOTS"
+            minutes: 60
+            webgpu: true
+          - name: boot
+            run: node tests/e2e_boot.js --shots "$SHOTS"
+            minutes: 45
+          - name: novel
+            run: node tests/e2e_novel.js --shots "$SHOTS"
+            minutes: 60
+          - name: coop
+            run: node tests/e2e_coop.js
+            minutes: 60
+          - name: shelving
+            run: node tests/e2e_shelving.js --shots "$SHOTS"
+            minutes: 45
+          - name: hands
+            run: node tests/e2e_hands.js --shots "$SHOTS"
+            minutes: 60
+          - name: hud-menus
+            run: node tests/e2e_hud_menus.js --shots "$SHOTS"
+            minutes: 45
+          - name: ui-pointer
+            run: node tests/e2e_ui_pointer.js --shots "$SHOTS"
+            minutes: 45
+          - name: title-settings
+            run: node tests/e2e_title_settings.js --shots "$SHOTS"
+            minutes: 45
+          - name: reading-sheet
+            run: node tests/e2e_reading_sheet.js --shots "$SHOTS"
+            minutes: 45
+          - name: save-transfer
+            run: node tests/e2e_save_transfer.js --shots "$SHOTS"
+            minutes: 45
+          - name: editor-rooms
+            run: node tests/e2e_editor_rooms.js --shots "$SHOTS"
+            minutes: 120
+          - name: static-boot
+            run: bash tools/ci/static_boot.sh "$SHOTS"
+            minutes: 45
+    name: e2e (${{ matrix.name }})
+    timeout-minutes: ${{ matrix.minutes }}
+    env:
+      BLISS_CHROMIUM: /usr/bin/microsoft-edge
+      # SwiftShader for WebGPU (Dawn on its Vulkan) and WebGL; no watchdog: a frame that takes seconds is not a hang
+      BLISS_CHROMIUM_ARGS: >-
+        --enable-unsafe-webgpu --enable-features=Vulkan --use-vulkan=swiftshader --use-webgpu-adapter=swiftshader
+        --use-angle=swiftshader --enable-unsafe-swiftshader --disable-vulkan-surface --disable-gpu-watchdog
+      BLISS_E2E_HEADED: ${{ matrix.webgpu && '1' || '' }}
+      # (never '' for WebGPU here: an empty string is false in an expression, and the || would win)
+      BLISS_E2E_QUERY: ${{ matrix.webgpu && 'gfxbench=0' || 'gpu=webgl2' }}
+      # the waits a suite sizes for a desktop GPU, times 10 (tests/lib/e2e_game.js SLOW)
+      BLISS_E2E_SLOW: '10'
+      PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: '1'
+      SHOTS: ${{ github.workspace }}/build/ci-shots/${{ matrix.name }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          lfs: false
+      - name: Restore the LFS cache (the lfs job filled it)
+        id: cache
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .git/lfs/objects
+          key: ${{ needs.lfs.outputs.key }}
+          fail-on-cache-miss: true
+      - name: The runtime LFS files, from the cache (the cache is complete, so this fetches nothing)
+        run: |
+          before=$(du -sm .git/lfs/objects | cut -f1)
+          git lfs pull -I "$LFS_INCLUDE" -X "$LFS_EXCLUDE"
+          after=$(du -sm .git/lfs/objects | cut -f1)
+          echo "LFS objects ${before} MB before, ${after} MB after"
+          if [ "$after" -gt $(( before + 1 )) ]; then echo "::error::the LFS checkout downloaded $(( after - before )) MB"; exit 1; fi
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Playwright (the driver library only; no browser download)
+        working-directory: bliss
+        run: npm ci --no-audit --no-fund
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: web-build
+      - name: Unpack the web build
+        # the checkout is newer than the build (made in another job): the build's files are dated now, so the
+        # writing check's "a source newer than the pack" means an edit, not the job order (the pack is also
+        # compared byte for byte)
+        run: |
+          mkdir -p build && tar -C build -xzf web-build.tgz && rm web-build.tgz
+          find build/web build/web-public -type f -exec touch {} +
+          ls build/web/bliss | head -40
+      - name: WebGPU reaches the page (the colour drawn, read back three ways)
+        if: matrix.webgpu
+        env:
+          NODE_PATH: ${{ github.workspace }}/bliss/node_modules
+        run: |
+          "$BLISS_CHROMIUM" --version
+          which xvfb-run || (sudo apt-get update -qq && sudo apt-get install -y -qq xvfb > /dev/null)
+          xvfb-run -a -s "-screen 0 1400x900x24" node tools/ci/webgpu_probe.js --headed "$BLISS_CHROMIUM_ARGS" \
+            || echo "::warning::the WebGPU probe failed (the suite itself decides)"
+      - name: ${{ matrix.name }}
+        env:
+          NODE_PATH: ${{ github.workspace }}/bliss/node_modules
+        run: |
+          mkdir -p "$SHOTS"
+          t0=$(date +%s)
+          set +e
+          ${{ matrix.run }}
+          rc=$?
+          verdict=PASS
+          if [ $rc -ne 0 ]; then
+            echo "::warning::${{ matrix.name }} failed (exit $rc); running it once more"
+            ${{ matrix.run }}
+            rc2=$?
+            if [ $rc2 -eq 0 ]; then verdict=FLAKY; else verdict=FAIL; fi
+          fi
+          secs=$(( $(date +%s) - t0 ))
+          echo "**${{ matrix.name }}**: $verdict in ${secs} s" >> "$GITHUB_STEP_SUMMARY"
+          echo "${{ matrix.name }}: $verdict in ${secs} s"
+          [ "$verdict" != FAIL ]
+      - name: Screenshots
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: shots-${{ matrix.name }}
+          path: build/ci-shots/${{ matrix.name }}
+          if-no-files-found: ignore
+          retention-days: 14
+
+  report:
+    needs: [gate, lfs, web, suite]
+    if: ${{ !cancelled() && needs.gate.outputs.run == 'true' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      actions: read
+    steps:
+      - name: The summary
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          {
+            echo "## Browser suites at ${GITHUB_SHA::8}"
+            echo
+            echo "| Job | Result | Minutes, with setup |"
+            echo "|---|---|---|"
+            gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/jobs?per_page=100" --jq '.jobs[] | select(.status == "completed" and .name != "gate")
+              | "| \(.name) | \(.conclusion) | \(((.completed_at | fromdate) - (.started_at | fromdate)) / 6 | round / 10) |"'
+            echo
+            echo "## What a green run does NOT prove"
+            echo
+            echo "- **How the game looks.** All but \`webgpu\` run on the WebGL2 renderer; players get WebGPU. \`webgpu\` is a smoke test of two rooms and the hands."
+            echo "- **How fast it is.** There is no GPU here: every frame is drawn by the CPU."
+            echo "- **How much GPU memory it uses**, or its peaks."
+            echo
+            echo "Those are checked locally on a real GPU, and the local tests stay the gate for merging. See docs/ci-e2e.md."
+          } >> "$GITHUB_STEP_SUMMARY"
