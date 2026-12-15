@@ -1587,7 +1587,7 @@ const BlissLighting = (() => {
                    roomFit: cfg.room_fit === undefined ? true : !!cfg.room_fit,
                    // 1 full shading (metals reflect the room, sheen, clearcoat), 0 simple (the graphics settings' Low)
                    shading: cfg.shading === 0 ? 0 : 1,
-                   // SMALL CASTERS (2026-11-28, docs/lighting.md ▸ Books at scale): a caster whose bounding
+                   // SMALL CASTERS (2026-11-28, docs/lighting.md ▸ Small props at scale): a caster whose bounding
                    // radius is under small_caster metres (0 = off: every caster casts everywhere) casts no
                    // sun shadow, and into a lamp's cube only within small_caster_reach metres of the lamp
                    smallCaster: cfg.small_caster > 0 ? Math.min(2, +cfg.small_caster) : 0,
@@ -3024,7 +3024,7 @@ const BlissLighting = (() => {
     if (Module && Module._bliss_set_shadow_work)
       Module._bliss_set_shadow_work(cfg && cfg.shadow_work !== undefined ? Math.max(0, cfg.shadow_work | 0) : 12000);
     configure(cfg || {});
-    // small casters (docs/lighting.md ▸ Books at scale): which casters a cube's dirty test counts
+    // small casters (docs/lighting.md ▸ Small props at scale): which casters a cube's dirty test counts
     if (Module && Module._bliss_set_small_caster)
       Module._bliss_set_small_caster(Math.round(CFG.smallCaster * 1000), Math.round(CFG.smallReach * 1000));
     warnedGL = false;
@@ -3728,10 +3728,31 @@ const BlissLighting = (() => {
              screen: popSum(POP.screen), warm: { ...popSum(POP.warm), zero: POP.warmZero }, decodes: { max: DQ.max, active: DQ.active, waiting: DQ.waiting.length, peak: DQ.peak, decoded: DQ.decoded },
              parts: { wait: popSum(POPP.wait), fetch: popSum(POPP.fetch), dwait: popSum(POPP.dwait), decode: popSum(POPP.decode) } };
   }
+  // IS WHAT THE CAMERA SEES IN? The materials the last frame drew (ST.view, and the ones their regions draw with):
+  // waiting: those whose maps are not all on the GPU at the detail asked for (a material's 'resident' is earlier: its
+  // maps decoded, their copies still queued); bare: those of them with no base map to draw with yet. The streamed
+  // meshes' own textures are not counted. After a camera move the answer holds once a frame has been drawn AND
+  // a scan has asked for the new view's detail: with f = view.frame read at the move, view.scan > f and waiting 0.
+  function viewStats() {
+    const names = new Set(), waiting = []; let bare = 0;
+    for (const name of ST.view) {
+      const e = MS.get(name);
+      if (!e) continue;                                                 // not a streamed material
+      names.add(name);
+      if (Array.isArray(e.def.regions)) for (const rn of e.def.regions.slice(0, 2)) if (MS.has(rn)) names.add(rn);
+    }
+    for (const name of names) {
+      if (MS.get(name).state === 'resident' && BlissWebGPU.materialReady(name)) continue;
+      const m = BlissWebGPU.material(name), d = MS.get(name).def;
+      waiting.push(name);
+      if ((d.base_map || (Array.isArray(d.base_maps) && d.base_maps.length)) && !(m && m.tex.base)) bare++;
+    }
+    return { n: names.size, waiting: waiting.length, bare, names: waiting.slice(0, 8), frame: ST.frame, scan: ST.lastScan };
+  }
   function streamStats() {
     const by = { cold: [], loading: [], resident: [] };
     for (const e of MS.values()) by[e.state].push(e.name);
-    return { ...TQ.stats, inFlight: TQ.active, queued: TQ.queue.filter(x => !x.cancelled).length,
+    return { ...TQ.stats, inFlight: TQ.active, queued: TQ.queue.filter(x => !x.cancelled).length, view: viewStats(),
              resident: by.resident.sort(), loading: by.loading.sort(), cold: by.cold.length, fetches: TQ.max,
              releaseMs: ST.releaseMs, popIn: popStats(), imagePath: { jpeg: PIX.jpeg, pixels: PIX.pixels, yuv: PIX.yuv, yuvLimited: PIX.yuvLimited || 0, bitmaps: PIX.bitmaps, fallback: PIX.fallback, on: PIX.on, yuvOn: PIX.yuvOn,
                           ...(PIX.yuvOther ? { yuvOther: PIX.yuvOther } : {}) },

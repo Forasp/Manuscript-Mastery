@@ -1174,7 +1174,11 @@ requests drained. Both shells now stream:
   once and never releases; the editor's material editor uses it for the material being edited.
   A page that never calls `BlissLighting.stream()` (a tool) fetches everything, through the
   queue. `BlissLighting.streamStats()` reports requested / loaded / retried / failed / in flight
-  and what is resident.
+  and what is resident. Its `view` says whether what the camera sees is in: `n` materials drawn in
+  the last frame, `waiting` of them without all their maps on the GPU at the detail asked for,
+  `bare` of those with no base map yet, and up to 8 `names`. To wait after a camera move, read
+  `view.frame` as `f` at the move, then wait until `view.scan > f` and `view.waiting` is 0.
+  Textures that belong to a streamed mesh are not counted.
 - **Presentation only.** It reads the regions' awake flags and writes nothing back, and each peer
   loads what its own camera needs.
 
