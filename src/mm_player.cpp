@@ -2921,7 +2921,7 @@ extern "C" EMSCRIPTEN_KEEPALIVE int mm_debug_home_slot() {
 // (the hands' shots: their cast once, as Q would play it, without a spell to hand)
 extern "C" EMSCRIPTEN_KEEPALIVE int mm_debug_page_is_held() { return mm::g_page_is_held ? 1 : 0; }
 extern "C" EMSCRIPTEN_KEEPALIVE void mm_debug_hands_cast() { mm::g_hands_cast = true; }
-// (e2e_hands: the reader's page turn, as PageNext turns it -- world_reading_turn and the hands' read_turn; 1 when it turned)
+// (e2e_hands: the reader's page turn, as PageNext turns it -- world_docview_turn and the hands' read_turn; 1 when it turned)
 extern "C" EMSCRIPTEN_KEEPALIVE int mm_debug_page_next() { return mm::debug_page_next(); }
 extern "C" EMSCRIPTEN_KEEPALIVE const char* mm_debug_hands_text() { return mm::g_hands_dbg; }
 // (e2e: the engine's UI band, [base, high): a scene whose HUD is marked ui="1" keeps it there, past bliss_high_index; the

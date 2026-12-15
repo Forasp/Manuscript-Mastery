@@ -97,7 +97,7 @@ static const FieldDef RICH_FIELDS[] = {
     { "indent", 0, 0, 400000, 1000 },
     { "drop_cap", 0, 0, 8000, 1000 },
     { "page", 0, 0, 100000000, 1000 },
-    // APPENDED (2026-11-30): the ink's blend, 1000 = multiply (the reading view)
+    // APPENDED (2026-11-30): the ink's blend, 1000 = multiply (the document view)
     { "blend", 0, 0, 1000, 1000 },
 };
 static const FieldDef STYLE_FIELDS[] = {

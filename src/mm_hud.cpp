@@ -2066,7 +2066,7 @@ void hud_frame(int, HudState* h, float dt_ms) {
         static std::string sheet_text;                         // (g_rich is the journal's and others' too)
         const auto sheet_side = [](int page) { return (page & 1) ? "reading_sheet_back" : "reading_sheet"; };
         if (held_open && (!d || held_item != p->reading)) {
-            game::world_reading_close();
+            game::world_docview_close();
             held_open = false;
             held_item = -1;
         }
@@ -2099,7 +2099,7 @@ void hud_frame(int, HudState* h, float dt_ms) {
                     markup_to_rich(g_withnotes, g_rich + n, int(sizeof(g_rich)) - n);
                     if (d->no_drop_cap)                              // (the tags are the same length: changed in place)
                         if (char* f = std::strstr(g_rich + n, "<p=first>")) std::memcpy(f, "<p=plain>", 9);
-                    const int keep = held_open ? game::world_reading_page() : 0;     // a margin note shown: the same page
+                    const int keep = held_open ? game::world_docview_page() : 0;     // a margin note shown: the same page
                     const char* layout = reading_layout_of(p->reading);
                     sheet = !std::strcmp(layout, "reading_sheet");
                     if (sheet) layout = sheet_side(keep);
@@ -2115,29 +2115,29 @@ void hud_frame(int, HudState* h, float dt_ms) {
                             std::memcpy(split, g_rich, size_t(at));
                             std::memcpy(split + at, "<pagebreak>", 11);
                             std::memcpy(split + at + 11, g_rich + at, size_t(len - at) + 1);
-                            if (game::world_reading_open(layout, split, 0)) {
-                                g_reading_pages = game::world_reading_page_count();
-                                game::world_reading_goto(1);               // a spread's right page shows on its left's: page 0
-                                const bool spread = g_reading_pages >= 2 && game::world_reading_page() == 0;   // (a scroll: 1)
+                            if (game::world_docview_open(layout, split, 0)) {
+                                g_reading_pages = game::world_docview_page_count();
+                                game::world_docview_goto(1);               // a spread's right page shows on its left's: page 0
+                                const bool spread = g_reading_pages >= 2 && game::world_docview_page() == 0;   // (a scroll: 1)
                                 if (spread && g_reading_pages == 2) {
-                                    game::world_reading_goto(keep);
+                                    game::world_docview_goto(keep);
                                     opened = true;
                                     g_reading_spread = 2;
                                 } else {
-                                    game::world_reading_close();
+                                    game::world_docview_close();
                                     g_reading_spread = spread ? 1 : 0;
                                 }
                             }
                         }
                     }
-                    if (opened || (*layout && game::world_reading_open(layout, g_rich, keep))) {
+                    if (opened || (*layout && game::world_docview_open(layout, g_rich, keep))) {
                         if (!opened) {
-                            g_reading_pages = game::world_reading_page_count();
+                            g_reading_pages = game::world_docview_page_count();
                             if (g_reading_spread == 0) {                   // (no break tried: is it a spread?)
-                                const int pg = game::world_reading_page();
-                                game::world_reading_goto(1);
-                                if (game::world_reading_page() == 0 && g_reading_pages >= 2) g_reading_spread = 1;
-                                game::world_reading_goto(pg);
+                                const int pg = game::world_docview_page();
+                                game::world_docview_goto(1);
+                                if (game::world_docview_page() == 0 && g_reading_pages >= 2) g_reading_spread = 1;
+                                game::world_docview_goto(pg);
                             }
                         }
                         held_open = true;
@@ -2159,31 +2159,31 @@ void hud_frame(int, HudState* h, float dt_ms) {
                 if (held_open) {                           // THE PAGES LAID OUT AGAIN (the director's FP playtest, FP-3): a web font that
                     // arrives after the book opened re-measures its text and the engine lays the pages out again; the count
                     // and the spread kept from the open were the fallback font's. Read again whenever the count moves
-                    if (const int now_pages = game::world_reading_page_count(); now_pages != g_reading_pages) {
+                    if (const int now_pages = game::world_docview_page_count(); now_pages != g_reading_pages) {
                         if (g_reading_spread == 2) {
                             // heading left / text right was chosen for two pages: no longer two, build the book again
                             // (next frame, by the same choice as an open, now with the font in)
                             g_reader_item = -1;
                         } else {
                             g_reading_pages = now_pages;
-                            const int pg = game::world_reading_page();
-                            game::world_reading_goto(1);           // (a goto shows the pages again: each side's page and
-                            g_reading_spread = (game::world_reading_page() == 0 && now_pages >= 2) ? 1 : 0;   // whether the
-                            game::world_reading_goto(pg);          // right one shows, by the count as it is now)
+                            const int pg = game::world_docview_page();
+                            game::world_docview_goto(1);           // (a goto shows the pages again: each side's page and
+                            g_reading_spread = (game::world_docview_page() == 0 && now_pages >= 2) ? 1 : 0;   // whether the
+                            game::world_docview_goto(pg);          // right one shows, by the count as it is now)
                         }
                     }
                 }
                 if (held_open) {                           // the held book turns on the game's own page keys (the keeper walks
-                    // with it up: world_reading_drive would turn on the left stick too); the HUD is hidden while it is open
+                    // with it up: world_docview_drive would turn on the left stick too); the HUD is hidden while it is open
                     const char hf = (it && it->cat >= 0 && catalog().items[it->cat].has_call) ? catalog().items[it->cat].call.form : 0;
                     for (u32 k = 0; in && k < in->event_count(); ++k) {
                         if (in->events()[k].type != bliss::EV_PRESSED) continue;
                         const int dir = in->events()[k].action == a_next ? 1 : in->events()[k].action == a_prev ? -1 : 0;
                         if (!dir) continue;
-                        const int before = game::world_reading_page();
-                        game::world_reading_turn(dir);
-                        if (const int now = game::world_reading_page(); now != before) {
-                            if (sheet && ((now ^ before) & 1)) game::world_reading_open(sheet_side(now), sheet_text.c_str(), now);
+                        const int before = game::world_docview_page();
+                        game::world_docview_turn(dir);
+                        if (const int now = game::world_docview_page(); now != before) {
+                            if (sheet && ((now ^ before) & 1)) game::world_docview_open(sheet_side(now), sheet_text.c_str(), now);
                             g_hands_turn = true;              // the hands turn it too (read_turn, the book's width)
                             if (hf == FORM_SCROLL) sfx_event("read.scroll.creak");
                             else if (hf == FORM_FOLIO) sfx_event("book.page_turn_folio");
@@ -2267,9 +2267,9 @@ int hud_menu_row_at(int node, int* row) {
 
 // (e2e_hands: PageNext in the held reading view, as the reader's key turns it: 1 when a page turned, and the hands turn it)
 int debug_page_next() {
-    const int before = game::world_reading_page();
-    game::world_reading_turn(1);
-    if (game::world_reading_page() == before) return 0;
+    const int before = game::world_docview_page();
+    game::world_docview_turn(1);
+    if (game::world_docview_page() == before) return 0;
     g_hands_turn = true;
     return 1;
 }
