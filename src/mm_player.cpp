@@ -1173,8 +1173,10 @@ void light_row(int held) {
 
 // MARK SHELF'S GLOW (design ruling, 2026-12-13): while the local keeper has a shelf marked (PlayerState.mark_slot), each book whose
 // home is on that shelf (the whole bookcase with mark.case), and is not home -- loose, or on any slot but its own -- glows
-// when it is within the spell's reach of the keeper, straight-line from the keeper's body, feet to eye (3 ft; 5 ft and
-// 10 ft with the upgrades; the whole room with the major). PRESENTATION: the drawn tint, warm and slowly breathing,
+// when it is within the spell's reach of the keeper, straight-line from the keeper's body, feet to eye (4.5 ft; 7.5 ft
+// and 15 ft with the upgrades -- each half again on the playtest's "it kicks in at about 2 ft"; the whole room with the
+// major). Measured to the nearest point of that segment, so a book anywhere from the floor to eye height gets the whole
+// reach across the floor, and only one above the eye loses some to height. PRESENTATION: the drawn tint, warm and slowly breathing,
 // over the book's authored one, and given back as it leaves the reach; the hover's highlight and the hint's mark win.
 // The books are found once a mark is set (the house's home pass, cached), and again every few seconds
 int g_mark_glow_n = 0;                            // (tests: books glowing this frame, mm_debug_mark_glow)
