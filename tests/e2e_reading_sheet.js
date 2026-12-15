@@ -54,8 +54,8 @@ const r = L.reporter();
     });
     const waitView = async (ok, frames) => { let v = await view(); for (let k = 0; k < frames && !ok(v); k += 5) { await game.frames(H, 5); v = await view(); } return v; };
     const say = v => JSON.stringify(v);
-    // the held thing, drawn or not: its drawn parts' own flag is the hands' (mm_player.cpp hands_behind_menus says so)
-    const pageIsHeld = () => H.evaluate(() => /the page is the held/.test(UTF8ToString(Module._mm_debug_hands_text())));
+    // the held thing hidden because its own page is open (mm_player.cpp hands_behind_menus)
+    const pageIsHeld = () => H.evaluate(() => Module._mm_debug_page_is_held() === 1);
     const once = async (what, open) => {
       if (await pageIsHeld() === open) r.ok(open ? `${what} read: the one in the hands is not drawn` : `${what} closed: it is in the hands again`);
       else r.fail(open ? `${what} read, and still drawn in the hands beside its page` : `${what} closed, and not back in the hands`);

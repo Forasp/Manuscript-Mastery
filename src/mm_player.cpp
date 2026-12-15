@@ -194,6 +194,7 @@ bool pressed(const bliss::InputSystem& in, unsigned short a);
 // SPELLS from the keys: N picks the next spell you know, Q casts it at what you look at (or on
 // yourself), 7 / 8 pick the verb / object among the parts you know, 6 composes them, U buys the
 // next upgrade of the picked spell you can.
+bool g_page_is_held = false;                       // the held thing is being read, and not drawn in the hands (mm_debug_page_is_held)
 char g_hands_dbg[192] = "";                       // (the hands' own state, for e2e_hands: mm_debug_hands_text)
 bool g_hands_cast = false;                        // set by Q: the keeper's hands' cast plays once (hands_frame)
 void spell_keys(const bliss::InputSystem& in, int pe, PlayerState* p, int target, const float* eye, const float* fwd) {
@@ -1103,7 +1104,7 @@ void hands_behind_menus(const PlayerState* p) {
     static bool hidden = false;
     const int hands = find_object("Keeper Hands");
     const bool hide = menu_holds_screen(), page = p->held >= 0 && p->reading == p->held;
-    if (hands < 0 || (!hide && !hidden && !page && item < 0)) return;
+    if (hands < 0 || (!hide && !hidden && !page && item < 0)) { g_page_is_held = false; return; }
     auto& ents = game::W_entities();
     auto show = [&](int e, bool on) {
         if (e >= 0 && ents.is_object(e)) each_drawn_part(e, [on](int x) { game::world_mesh_shown(x, on); });
@@ -1111,7 +1112,7 @@ void hands_behind_menus(const PlayerState* p) {
     const int held = hide || page ? p->held : -1;
     if (item != held) { show(item, true); item = held; }   // (set down, the menu gone or the page closed: drawn again)
     show(held, false);
-    if (page && !hide && std::strlen(g_hands_dbg) + 24 < sizeof(g_hands_dbg)) std::strcat(g_hands_dbg, "; the page is the held");
+    g_page_is_held = page;
     if (!hide && !hidden) return;                          // (the hands themselves: only a menu hides them)
     show(hands, !hide);
     for (int c = ents.first_child(hands); c >= 0 && ents.is_object(c); c = ents.next_sibling(c)) show(c, !hide);
@@ -2816,6 +2817,7 @@ extern "C" EMSCRIPTEN_KEEPALIVE int mm_debug_home_slot() {
     return p && p->held >= 0 ? mm::shelf_home_slot(p->held) : -1;
 }
 // (the hands' shots: their cast once, as Q would play it, without a spell to hand)
+extern "C" EMSCRIPTEN_KEEPALIVE int mm_debug_page_is_held() { return mm::g_page_is_held ? 1 : 0; }
 extern "C" EMSCRIPTEN_KEEPALIVE void mm_debug_hands_cast() { mm::g_hands_cast = true; }
 // (e2e_hands: the reader's page turn, as PageNext turns it -- world_reading_turn and the hands' read_turn; 1 when it turned)
 extern "C" EMSCRIPTEN_KEEPALIVE int mm_debug_page_next() { return mm::debug_page_next(); }
