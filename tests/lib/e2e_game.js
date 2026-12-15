@@ -39,11 +39,19 @@ function edge() {
 async function launch(EDGE) {
   require('./no_real_pointer_lock.js');   // no automated Edge ever takes a REAL pointer lock (the user's mouse)
   const { chromium } = require('playwright');
+  // BLISS_CHROMIUM_ARGS: extra flags, space-separated (CI: a software WebGPU adapter on a GPU-less runner,
+  // .github/workflows/e2e.yml). A flag given there replaces a default of the same name (e.g. --use-angle).
+  const extra = (process.env.BLISS_CHROMIUM_ARGS || '').split(/\s+/).filter(Boolean);
+  const name = a => a.split('=')[0];
+  // BLISS_E2E_HEADED=1 (Linux only: CI under Xvfb): headless Edge on Linux never composites a WebGPU canvas (the 3D view
+  // is black in the page and in every screenshot); a headed one on a virtual display does (tools/ci/webgpu_probe.js)
+  const headed = process.platform === 'linux' && process.env.BLISS_E2E_HEADED === '1';
   return chromium.launch({
-    executablePath: EDGE, headless: true,
+    executablePath: EDGE, headless: !headed,
     // a page that is not in front keeps its frames (a co-op peer must keep ticking)
     args: ['--allow-insecure-localhost', '--enable-unsafe-webgpu', '--enable-gpu', '--ignore-gpu-blocklist', '--use-angle=d3d11',
            '--disable-background-timer-throttling', '--disable-renderer-backgrounding', '--disable-backgrounding-occluded-windows']
+      .filter(a => !extra.some(x => name(x) === name(a))).concat(extra)
       .concat(process.platform === 'linux' && process.getuid && process.getuid() === 0 ? ['--no-sandbox'] : []),   // a CI container runs as root
   });
 }
@@ -250,6 +258,14 @@ const LOCK_STUB = () => {
   // a trusted Escape under a lock is the browser's first (registered before any page script): it ends the lock
   addEventListener('keydown', e => { if (e.code === 'Escape' && el) release(); }, true);
 };
+// BLISS_E2E_SLOW: a factor on the waits a suite sizes for a desktop GPU (default 1; CI's CPU renderer: 10)
+const SLOW = Math.max(1, +process.env.BLISS_E2E_SLOW || 1);
+// BLISS_E2E_QUERY: more query for every game and editor page a suite opens (CI: "gpu=webgl2", the engine's WebGL2
+// renderer, ~20x faster than WebGPU on a GPU-less runner's software adapter; .github/workflows/e2e.yml)
+function withQuery(url) {
+  const extra = String(process.env.BLISS_E2E_QUERY || '').replace(/^[?&]+/, '');
+  return extra ? url + (url.includes('?') ? '&' : '?') + extra : url;
+}
 async function watchedPage(browser, base, query, tag, r, opts = {}) {
   const ctx = await browser.newContext({ viewport: { width: 1280, height: 720 } });
   if (opts.lock) await ctx.addInitScript(LOCK_STUB);
@@ -276,7 +292,7 @@ async function watchedPage(browser, base, query, tag, r, opts = {}) {
   };
   // (nolock=1: no pointer lock, ever, under a driver: design ruling 2026-11-28; opts.lock: lock=1, under LOCK_STUB only)
   const q = query || '';
-  await page.goto(base + '/game.html' + q + (q.includes('?') ? '&' : '?') + (opts.lock ? 'lock=1' : 'nolock=1'));
+  await page.goto(withQuery(base + '/game.html' + q + (q.includes('?') ? '&' : '?') + (opts.lock ? 'lock=1' : 'nolock=1')));
   if (opts.lock) {
     const real = await page.evaluate(() => !window.__pl || /\[native code\]/.test(Element.prototype.requestPointerLock.toString()) ||
                                            /\[native code\]/.test(Document.prototype.exitPointerLock.toString()));
@@ -352,18 +368,30 @@ const game = {
     const q = await page.evaluate(e => { const c = document.querySelector('canvas').getBoundingClientRect();
       return [c.left + Module._bliss_ui_rect(e, 0), c.top + Module._bliss_ui_rect(e, 1), Module._bliss_ui_rect(e, 2), Module._bliss_ui_rect(e, 3)]; }, e);
     const after = await page.screenshot();
-    const share = await page.evaluate(async ([a, b, q]) => {
+    const [share, flat] = await page.evaluate(async ([a, b, q]) => {
       const px = async s => { const i = await createImageBitmap(new Blob([Uint8Array.from(atob(s), c => c.charCodeAt(0))], { type: 'image/png' }));
         const x0 = Math.max(0, Math.floor(q[0])), y0 = Math.max(0, Math.floor(q[1])), w = Math.min(i.width, Math.ceil(q[0] + q[2])) - x0, h = Math.min(i.height, Math.ceil(q[1] + q[3])) - y0;
         if (w < 1 || h < 1) return null;
         const g = new OffscreenCanvas(i.width, i.height).getContext('2d'); g.drawImage(i, 0, 0); return g.getImageData(x0, y0, w, h).data; };
       const A = await px(a), B = await px(b);
-      if (!A || !B) return 0;
+      if (!A || !B) return [0, [0, 0]];
+      const oneColour = d => {                                   // the share within 8 of the commonest colour
+        const seen = new Map(); let best = 0, top = 0;
+        for (let i = 0; i < d.length; i += 4) { const k = d[i] << 16 | d[i + 1] << 8 | d[i + 2], c = (seen.get(k) || 0) + 1; seen.set(k, c); if (c > top) { top = c; best = k; } }
+        let n = 0;
+        for (let i = 0; i < d.length; i += 4) if (Math.abs(d[i] - (best >> 16)) <= 8 && Math.abs(d[i + 1] - (best >> 8 & 255)) <= 8 && Math.abs(d[i + 2] - (best & 255)) <= 8) n++;
+        return n / (d.length / 4);
+      };
       let n = 0;
       for (let i = 0; i < A.length; i += 4) if (Math.max(Math.abs(A[i] - B[i]), Math.abs(A[i + 1] - B[i + 1]), Math.abs(A[i + 2] - B[i + 2])) > 24) n++;
-      return n / (A.length / 4);
+      return [n / (A.length / 4), [oneColour(A), oneColour(B)]];
     }, [before.toString('base64'), after.toString('base64'), q]);
     if (share > 0.25) r.ok(`${what}: it is on the screen (${Math.round(share * 100)} % of its place changed as it opened)`);
+    // (off WebGPU the room behind is dull and already dimmed: a dark panel over the dark pause card changes most pixels by
+    //  less than 24. There its place must have become a panel: most of it one flat colour, as it was not before. Measured:
+    //  a drawn panel 87-94 %, the room 1-40 %)
+    else if (flat[1] >= 0.7 && flat[0] < 0.7 && await page.evaluate(() => GL.backend !== 'webgpu'))
+      r.ok(`${what}: it is on the screen (${Math.round(flat[0] * 100)} -> ${Math.round(flat[1] * 100)} % of its place one flat colour as it opened)`);
     else r.fail(`${what}: opened, and not to be seen: ${Math.round(share * 100)} % of its place on the screen changed (${q.map(v => Math.round(v)).join(' ')})`);
   },
   // (THE UI BAND TOO, bliss 90f1abf: a scene whose HUD is marked ui="1" keeps it in [ui_base, ui_high), past high_index --
@@ -510,4 +538,4 @@ const game = {
   },
 };
 
-module.exports = { ROOT, PROJECT, SLICE_ROOMS, OP, arg, flag, reporter, edge, launch, checkWriting, checkPack, readPack, publish, serve, keyHome, watchedPage, game };
+module.exports = { ROOT, PROJECT, SLICE_ROOMS, OP, arg, flag, reporter, edge, launch, checkWriting, checkPack, readPack, publish, serve, keyHome, SLOW, withQuery, watchedPage, game };

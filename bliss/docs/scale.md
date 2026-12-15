@@ -198,12 +198,12 @@ Rooms of 1,000+ books, 30-40k rigid volumes: the solver now steps only what move
 
 ## 120k objects (2026-11-28)
 
-Manuscript Mastery at 1,000+ volumes a room is ~35k volumes. Slimmed to two objects a volume (the
-book and its shelf slot) and one renderer, the house is ~100k objects. `shell/scale_house.inc`
-builds that shape from engine components: 33 rooms x 1800 volumes. Each volume is a named book
-(a mesh, a box collider, a body placed asleep) and a named slot, so the house has 120,055 objects
-and 120,060 unique strings. `bliss_smoke --scale` (ctest `scale`) and `tests/e2e_scale.js` (an
-Edge player page) measure it end to end. Both assert that everything round-trips, and print the
+A large world of many regions, most of them dormant, full of small resting bodies.
+`shell/scale_world.inc` builds it from engine components: 33 regions x 1800 bodies. Each body is a
+named object (a mesh, a box collider, a rigid body placed asleep) with a named anchor, so the world has
+120,055 objects and 120,060 unique strings. `bliss_smoke --scale` (ctest `scale`) and
+`tests/e2e_scale.js` (an Edge player page) measure it end to end. It is test code: a web build has it
+only with `-DBLISS_TEST_FIXTURES=ON`, and no shipped build does. Both assert that everything round-trips, and print the
 timings without asserting them.
 
 **No engine limit stands in the way.** The ceilings were already far above this size:
@@ -217,7 +217,7 @@ timings without asserting them.
 | `save_kb` | 512 MB |
 | string table | grows to 4,194,304 entries / 256 MB (`strings_max`) |
 
-A project raises its own caps. The ones this house needs:
+A project raises its own caps. The ones this world needs:
 
 ```json
 "caps": { "entities": 262144, "colliders": 131072, "collider_pairs": 131072, "renders": 65536,
@@ -230,33 +230,38 @@ A project raises its own caps. The ones this house needs:
 - `entities`: a power of two above the object count, with room for what play makes.
 - `scene_kb`: holds the raw `.bsb`.
 - `save_kb`: holds the raw snapshot, on the host and on every joiner.
-- `sim`: holds every pool plus the solver. The house uses 198 MB of it.
+- `sim`: holds every pool plus the solver. This world uses 198 MB of it.
 
 | at 120,055 objects | native | Edge (player page) |
 |---|---|---|
-| build the house | 0.25–0.31 s | 0.22 s |
-| a frame, the keeper in one room (32 dormant) | 1.1–1.5 ms | 0.95 ms (`bliss_frame`, median) |
+| build the world | 0.25–0.31 s | 0.22 s |
+| a frame, the player in one region (32 dormant) | 1.1–1.5 ms | 0.95 ms (`bliss_frame`, median) |
 | `.bsb` | 20.4 MB raw, 2.8 MB LZ | 20.4 MB raw, **1.5 MB gzipped** (the export's download) |
 | `.bsb` written / loaded | 54–66 ms / 0.19–0.27 s | 0.10 s / 0.18 s |
 | snapshot (a join package's world, a load point) | 33.4 MB raw, 9.8 MB LZ | 7.0 MB gzipped |
 | snapshot written / restored | 38–45 ms / 0.15–0.18 s | 0.10 s / 0.13 s |
 | join package (the snapshot, LZ) | 9.8 MB | |
-| save, one room visited | 0.93 MB in 0.33 s | 1 KB right after a load |
-| save, all 33 rooms visited | 30.6 MB raw, **1.3 MB LZ** (a save file is packed) | |
+| save, one region visited | 0.93 MB in 0.33 s | 1 KB right after a load |
+| save, all 33 regions visited | 30.6 MB raw, **1.3 MB LZ** (a save file is packed) | |
 | memory | sim heap 198 MB | wasm 883 MB of the 2 GB cap, JS heap 71 MB |
-| four players in four rooms (4 awake, 29 dormant) | a frame 3.5 ms, sim heap 198 MB, snapshot 34.8 MB | `bliss_frame` 2.0 ms, wasm 883 MB |
+| four players in four regions (4 awake, 29 dormant) | a frame 3.5 ms, sim heap 198 MB, snapshot 34.8 MB | `bliss_frame` 2.0 ms, wasm 883 MB |
+
+Measured again natively on 2026-12-14 (a faster machine, the same world): a frame with one region awake
+0.15 ms, four players in four regions 0.53 ms, sim heap 188 MB, snapshot 35.6 MB. A save after the player
+has visited every region is now under 0.1 MB, where the table says 30.6 MB: resting bodies no longer add to it.
+The Edge column has not been measured again.
 
 What the numbers say:
 
 - **The scene file is not the download problem it looked like.** It is 20.4 MB raw (360 B a
-  volume) and 1.5 MB gzipped; the export gzips it.
-- **Room-by-room streaming** (`docs/lighting.md` ▸ Room-by-room streaming) streams a room's
-  assets with the room. The objects themselves are all loaded at boot. At this size that is
-  0.2 s and 200 MB, and the dormant rooms cost nothing a frame.
+  body) and 1.5 MB gzipped; the export gzips it.
+- **Room-by-room streaming** (`docs/lighting.md` ▸ Room-by-room streaming) streams a region's
+  assets with the region. The objects themselves are all loaded at boot. At this size that is
+  0.2 s and 200 MB, and the dormant regions cost nothing a frame.
 - **A body that has ticked once differs from the body as built.** Its runtime fields change: the
-  last pose, the contacts, `has_last`. So every room the player has visited adds its bodies to a
+  last pose, the contacts, `has_last`. So every region the player has visited adds its bodies to a
   save, at 532 B each.
-  - Raw, a house that was all visited saves 30.6 MB; packed, mostly zeros, it is 1.3 MB.
+  - Raw, a world that was all visited saves 30.6 MB; packed, mostly zeros, it is 1.3 MB.
   - Saves are packed on disk (`engine/core/save_file.h`), but the raw size is what a save is
     built in.
   - Eliding a resting body's zero fields is the physics model's to decide: those fields are what
@@ -265,17 +270,14 @@ What the numbers say:
   types × members scan. Its sets are now sized up front, the orphan pass runs only when a copy's
   part exists, and the built members are bucketed by type once. It is byte-identical
   (fnv `9a96f279196e5fe1`) in 0.33 s.
-- **Region residency (dormant rooms kept stored, out of the pools) is not needed at this size.**
-  - The whole house is resident and the page holds 883 MB of wasm memory, one player or four. The
+- **Region residency (dormant regions kept stored, out of the pools) is not needed at this size.**
+  - The whole world is resident and the page holds 883 MB of wasm memory, one player or four. The
     heaps are reserved at boot, so more players awake do not grow it.
-  - That is under the 1.5 GB a web build should stay within, at more objects than the game's
-    35k volumes make.
-  - A dormant room costs memory, not frame time: 198 MB of sim heap for the whole house, including
+  - That is under the 1.5 GB a web build should stay within.
+  - A dormant region costs memory, not frame time: 198 MB of sim heap for the whole world, including
     a 4-byte entity lookup per type per object.
   - The sim heap can be cut to about 256 MB (198 used, plus headroom) to bring the page near 750 MB.
-  - If the game outgrows that, residency is the next lever. A stored room is its .bsb-shaped
-    record; the resident set is decided at deterministic ticks from where every player is; the
-    hash digests a stored room. It is designed but not built yet.
+  - A world that outgrows that can keep its dormant regions stored: `docs/residency.md`.
 - **What still costs a walk of every object:** a save (by design: it compares every object with
   how it was built), a snapshot, and a `.bsb` load. Each is a fraction of a second at 120k.
 

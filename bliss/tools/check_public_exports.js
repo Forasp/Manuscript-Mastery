@@ -22,6 +22,8 @@ function check(file) {
   if (fs.existsSync(js)) for (const m of fs.readFileSync(js, 'utf8').matchAll(/\b(_bliss_[A-Za-z0-9_]+)\b/g)) names.push(m[1]);
   const has = n => names.includes(n) || names.includes('_' + n);
   const problems = DEV_ONLY.filter(has).map(n => `${n} is exported`);
+  // test code (BLISS_TEST_FIXTURES: bliss_test_*) is in no shipped runtime
+  for (const n of new Set(names)) if (/^_?bliss_test_/.test(n)) problems.push(`${n.replace(/^_/, '')} is exported (test code)`);
   if (!has('bliss_public_build')) problems.push('bliss_public_build is not exported (not a bliss runtime?)');
   return { problems, exports: new Set(names.filter(n => n.startsWith('_bliss_'))).size };
 }
@@ -37,5 +39,5 @@ if (require.main === module) {
     console.error(`check_public_exports: ${file} is not a public runtime (${problems.length} problem(s))`);
     process.exit(1);
   }
-  console.log(`check_public_exports: ${exports} exports, none of the ${DEV_ONLY.length} state-writing ones (${file})`);
+  console.log(`check_public_exports: ${exports} exports, none of the ${DEV_ONLY.length} state-writing ones and no test code (${file})`);
 }

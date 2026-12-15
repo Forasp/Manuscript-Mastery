@@ -31,10 +31,10 @@ the one new thing it reads from them is who is present.
   1..6; `bliss_net_delay()` reads it back); a joiner takes the host's from the
   package.
   **D bounds the tick rate under load:** a peer commits its input for T+D only when it runs T,
-  so a session runs about D ticks per round of frames and network. Measured on Manuscript
-  Mastery's house, four Edge pages on one machine (~20 frames/s each; `tests/probe_coop_rate.js`
-  in the game): D 2 → 18.6 ticks/s, 3 → 22.7, 4 → 26.7, against `sim_hz` 30. Peers on their own
-  machines at 60 frames/s keep 30 at D 2; a game that wants headroom for slow machines takes 3.
+  so a session runs about D ticks per round of frames and network. Measured in a large indoor
+  scene, four Edge pages on one machine (~20 frames/s each): D 2 → 18.6 ticks/s, 3 → 22.7,
+  4 → 26.7, against `sim_hz` 30. Peers on their own machines at 60 frames/s keep 30 at D 2; a
+  game that wants headroom for slow machines takes 3.
 - **Packets go into the engine the moment they arrive** (2026-11-30, `shell/bliss_net.js`), the
   host's and a joiner's alike: the host relays them and feeds its own engine in the same
   `onmessage`. Fed only after the next frame, an input that came during a stall sat unread through
@@ -89,6 +89,7 @@ that would rather subscribe:
 struct NetPeerEvent {       // engine/net/lockstep.h, on CH_NET_PEER
     u8 slot;
     u8 joined;              // 1 joined, 0 left
+    u8 reason;              // a leave's: 0 said goodbye, 1 connection lost (world_net_leave_reason)
     u32 generation;         // how many times this slot has been joined, this one included
     u64 tick;
 };
@@ -102,7 +103,7 @@ joiner connects, and closes it again when the last one has gone.
 **Orders in flight go with it** (2026-11-28): the session opens between frames,
 and orders the host's player gave solo since the last tick are still pending.
 Run from there they would be in no blob, so in no package and no stream, and the
-first joiner's world would lack them (a test house: the player and a carried item
+first joiner's world would lack them (a test scene: the player and a carried item
 elsewhere on the joiner until a resync). Opening moves them into the host's own
 blob, so they run at one tick on every peer (`bliss_smoke` ▸ drop-in with an
 order in flight). `bliss_net_stop` is the same hand-over the other way.
@@ -140,7 +141,7 @@ order in flight). `bliss_net_stop` is the same hand-over the other way.
    else answers `notyet`. From the join tick the joiner is a member: it owes
    blobs from join + D + 1. (The slack, 2026-11-30: packets are fed as they
    arrive, so a page keeping up still has a frame's ticks waiting; judged
-   without it, a joiner with long frames on the 54k-object house never looked
+   without it, a joiner with long frames in a 54k-object scene never looked
    caught up and spent 10–50 s in catch-up.)
 
 **Leave.** A polite `bye`, a closed channel, a failed connection, or six
@@ -187,7 +188,7 @@ package, so the joiner never lands in a stopped world.
 ### Session rules
 
 What a game needs to run co-op. The engine provides the generic part; the game's own rules
-(banners, the title flow, who pays for a hint) sit on top.
+(banners, the title flow, who pays for a shared cost) sit on top.
 
 | rule | the engine | the game |
 |---|---|---|
@@ -201,7 +202,7 @@ that stops every tick, a join releasing it, and a refused pause with a peer pres
 `tests/net_session_rules.js` (node) covers the shell's arriving count reported before the package,
 no `'pause'` sent, the reasons and `HOST_LEFT`. `tests/e2e_signal_static.js` (Edge) checks across
 three browsers that a pause alone holds, the first joiner ends it, and with others present every
-pause is refused while the house runs on; also a goodbye, a vanished browser and the host leaving.
+pause is refused while the world runs on; also a goodbye, a vanished browser and the host leaving.
 
 **Saves belong to the host.** A joiner's world is the host's. While that is so
 (`bliss_net_foreign_world`, `world_net_foreign_world`) the file store refuses
@@ -236,14 +237,14 @@ the host alone should do on `world_net_is_host()`.
   is ever sent.
 - **Size.** 20,000 resting rigid bodies in 32 rooms is a 19.2 MB snapshot, 70 %
   zeros, and a 2.2 MB package; one room of 1,000, 0.96 MB and 0.12 MB
-  (`bliss_smoke --library-stress`, `docs/scale.md`). **A real game's house**
-  (41,363 objects, 2026-11-28, four Edge peers on one machine, the game's
-  own four-peer suite): a 9.2 MB snapshot, a **3.3 MB** package, written in
+  (`bliss_smoke --library-stress`, `docs/scale.md`). **A large indoor scene**
+  (41,363 objects, 2026-11-28, four Edge peers on one machine, a
+  project's own four-peer suite): a 9.2 MB snapshot, a **3.3 MB** package, written in
   41–90 ms and loaded in 59–112 ms; a joiner is then 0–2 ticks behind and in play
   2.5–8 s after its own ~1 s boot (connect ~1 s, transfer ~0.5 s, catch-up and
   admission 1–3.5 s). The browser's own deflate over it would give 2.4 MB for
   ~200 ms a side: not worth a codec change at this size. The package grows about
-  linearly with the house; flow control (below) keeps any size off the channel's
+  linearly with the scene; flow control (below) keeps any size off the channel's
   16 MB limit.
 - **Bounds.** The unpacked snapshot is still bounded by the caps' `save_kb`, on
   both sides: a host's world larger than the joiner's buffer is refused with
@@ -267,7 +268,7 @@ got the whole package. Another scene takes its own.
 **While the session is busy** (a joiner loading its package or catching up, a
 host with a package still going out), the shell runs its asset streaming 4 times
 a second, and a joiner catching up draws 4 frames a second: after a reload every
-page re-streamed the house at once, and that work held up the package and the
+page re-streamed the whole scene at once, and that work held up the package and the
 replay (`BlissNet.busy`, `shell/game.html`).
 
 The joiner's hello carries that id. A host whose baseline id is the same sends the
@@ -291,14 +292,15 @@ smaller than the whole is sent whole. `bliss_net_package_delta()` and
 `bliss_net_package_ops_bytes()` describe the last one. On a joiner page,
 `window.BLISS_NO_DELTA` asks for the whole package (for comparisons).
 
-**Measured** (a real game's house: 53,926 objects, a 12.0 MB baseline; one
-host and one fresh joiner, each its own Edge on one machine; the game's own measuring script):
+**Measured** (a large indoor scene: 53,926 objects, a 12.0 MB baseline; one host and one
+fresh joiner, each its own Edge on one machine; a project's own measuring script). "In place" is
+the share of the scene's loose props that play had moved to their places before the join:
 
-| house | delta | whole | transfer (delta / whole) | package → playable (delta / whole) |
+| scene | delta | whole | transfer (delta / whole) | package → playable (delta / whole) |
 |---|---|---|---|---|
 | as it starts | **252 KB** | 4,317 KB | 21 / 142 ms | **608** / 595 ms |
-| 30 % restored | **1,131 KB** | 4,441 KB | 45 / 2,681 ms | **650** / 1,044 ms |
-| 80 % restored | **1,166 KB** | 4,305 KB | 46 / 141 ms | **601** / 689 ms |
+| 30 % in place | **1,131 KB** | 4,441 KB | 45 / 2,681 ms | **650** / 1,044 ms |
+| 80 % in place | **1,166 KB** | 4,305 KB | 46 / 141 ms | **601** / 689 ms |
 
 - **Costs:** a delta takes the host 114–145 ms to write (the whole package, about
   55 ms). The joiner loads it in 110–140 ms. The baseline costs each peer its size
@@ -309,10 +311,10 @@ host and one fresh joiner, each its own Edge on one machine; the game's own meas
   frames in the new world are heavy).
 - **"Ready" again 100 ms after a "not yet"**, not a second later: that second was
   most of a join once the package itself got quick.
-- **The joiner's own room first:** in a session the player shell turns on
-  `bliss_render_focus_local`. Only the room this peer's ears are in is then priority
+- **The joiner's own region first:** in a session the player shell turns on
+  `bliss_render_focus_local`. Only the region this peer's ears are in is then priority
   0 for meshes, materials and clips (`bliss_render_focus_region()`); the other
-  players' rooms, awake but elsewhere, queue behind it with the near ones
+  players' regions, awake but elsewhere, queue behind it with the near ones
   (docs/lighting.md ▸ Room-by-room streaming).
 
 `bliss_smoke` ▸ delta join covers a host that played on (moved, removed), a joiner
@@ -323,8 +325,8 @@ unrelated, empty) and malformed streams.
 ### Flow control (host → each joiner)
 
 A DataChannel keeps what it has not sent yet in its own buffer, and Chromium
-closes a channel whose buffer passes 16 MB. The house's package was 3.3 MB at
-41k objects (2026-11-28) and grows with the house, and the live stream keeps
+closes a channel whose buffer passes 16 MB. A large indoor scene's package was
+3.3 MB at 41k objects (2026-11-28) and grows with the scene, and the live stream keeps
 coming while it goes out. So everything the host sends one joiner (the package
 header and chunks, the relayed stream, the host's own packets, `admit` /
 `notyet` / `resynced` / `ka`) goes through **one ordered queue per joiner**
@@ -342,10 +344,10 @@ past 16 MB, with relays and a `resynced` arriving while it goes out.
 `server/serve.py` is a development server. Its listen backlog is 256
 (`tests/serve_backlog_test.py`; at 5 it refused bursts outright), but with four
 Edge browsers on one machine each streaming textures in and out of a 54k-object
-house for about 20 minutes, texture requests start failing with `ERR_FAILED`.
+scene for about 20 minutes, texture requests start failing with `ERR_FAILED`.
 There were about 2,000 when every page re-streamed at once after a reload. The
 texture queue retries them (rhi_lighting.js) and the simulation never notices:
-every hash agreed in the 40-minute soak (game `tests/soak_coop.js`). A real build
+every hash agreed in the 40-minute soak (a project's own test). A real build
 is a static bundle served by a static host or CDN, so this is not chased further.
 A long soak that must be free of request errors can serve the bundle with
 `tools/static_server.js`.
@@ -364,21 +366,21 @@ gives it what it needs and nothing it could misuse:
   - `world_predict_local()`: project.json `"predict_local"`, default **on**; false turns a game's
     prediction off.
 - **What rides the body:** `world_render_nudge(entity, dx, dy, dz)` draws an entity and its subtree offset
-  this frame only (up to 8). The predicted camera is ahead of the sim's body, and the book in hand must stay
+  this frame only (up to 8). The predicted camera is ahead of the sim's body, and an item in hand must stay
   in front of the eyes.
-- **Never sim state.** The prediction runs the game's own movement rules on copies: Manuscript Mastery's
-  `move_character_vy` keeps the fall speed in a local. It reads the query world the frame's picking already
+- **Never sim state.** The prediction runs the game's own movement rules on copies (the fall speed,
+  for one, is kept in a local). It reads the query world the frame's picking already
   reads. Hashes and replays are unchanged; remote players stay interpolated.
 
-Manuscript Mastery's (`src/mm_player.cpp` ▸ LOCAL PREDICTION):
+One project's prediction, as a pattern:
 - **How it predicts:** from the sim's body at the world's tick, it runs the ticks in flight again with the
   intents it has sent, each at the tick it will apply. It adds the frame's share of the next tick with the
   input held now.
 - **How it reconciles:** each tick that lands is checked against what the previous frame predicted for that
   same tick. A difference (a shove, something this peer could not foresee) becomes an offset that fades over
   100 ms. More than 1 m (a teleport, a portal, a load) is taken at once.
-- **Measured** (game `tests/probe_latency.js`, RTX, 60 Hz): solo, input to the camera moving went from 42 ms
-  median (66 worst) to 18 (23). Walking in the open, into a wall and along it: 0 corrections.
+- **Measured** (that project's own latency probe, RTX, 60 Hz): solo, input to the camera moving went from
+  42 ms median (66 worst) to 18 (23). Walking in the open, into a wall and along it: 0 corrections.
 
 ### Desync forensics
 
@@ -392,12 +394,12 @@ last 32. `bliss_hash_parts_json(T)` → `{"tick":T,"parts":[[type,"name","xf","s
 **Up to four focus types** (2026-11-30): `bliss_hash_focus_set(slot 0..3, type)` (slot 0 is the
 `focus_type` above; `bliss_component_type_id(name)` finds a type), read with
 `bliss_hash_focus_slot_json(T, slot)`. A desync usually shows two types at once (a player's body
-and its game state; a book's body and its item), so focus them all and diff the instances: the
+and its game state; a prop's body and its gameplay component), so focus them all and diff the instances: the
 entities that differ at T.
 Read both peers' parts for T and diff them: the type that differs, and whether
 its transforms or its state. It only reads (no hash, no state changes); off, it
-costs nothing. The game's `tests/e2e_coop4.js` turns it on in every page and
-names the differing types the moment any tripwire latches.
+costs nothing. A project's own co-op test can turn it on in every page and
+name the differing types the moment any tripwire latches.
 
 ### Game API (game/world_api.h, game/game_registry.h)
 
@@ -503,9 +505,9 @@ forensics: `bliss_hash_parts_enable(on, focus_type)`, `bliss_hash_parts_json(tic
   UI is per-user and unhashed, so nothing desyncs; a HUD that redraws from game
   state every frame (the rule for presentation anyway) shows the joiner its own.
 - **A pause holds only alone** (*Drop-in sessions* above): a host's pause does not stop the joiners.
-- **LAN only** (by design). Signaling is the dev server's `/api/signal`
-  and candidates are host candidates, no STUN/TURN. Internet play needs a
-  production signaling service and a TURN relay; neither exists.
+- **LAN only** (by design). Candidates are host candidates, no STUN/TURN, so peers must reach each other
+  directly. Signaling is the dev server's `/api/signal`, or a static page's own signaling server
+  (`docs/signaling.md`); internet play would also need STUN and a TURN relay.
 - **The dev server listens on this machine only by default** (127.0.0.1). Peers on other machines reach its signaling only when it is
   started for the LAN: `python3 server/serve.py ... --bind 0.0.0.0` (or
   `--bind ::` for both families). Peers on one machine (the suites) need

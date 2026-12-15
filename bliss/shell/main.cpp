@@ -7151,8 +7151,8 @@ BLISS_EXPORT float* bliss_render_instances() {
     u32 n = g_comps.instance_count(u32(T_MESH));
     std::memset(bucket_n, 0, sizeof(bucket_n));
     // (mesh, material) -> bucket through a small open-addressed table (2026-11-28, docs/lighting.md ▸
-    // Books at scale): the house has a couple of hundred buckets, and a linear search per instance
-    // over them was ~100 compares a book. Buckets are still numbered in first-seen order.
+    // Small props at scale): a large scene has a couple of hundred buckets, and a linear search per instance
+    // over them was ~100 compares an instance. Buckets are still numbered in first-seen order.
     static constexpr u32 BH = 8192;                         // 4 × DRAW_BUCKETS_MAX: short probes
     static_assert(BH >= 4 * DRAW_BUCKETS_MAX && (BH & (BH - 1)) == 0, "the bucket hash: a power of two, 4x the buckets");
     static i32 bh_mesh[BH], bh_mat[BH], bh_val[BH];
@@ -9189,8 +9189,10 @@ int world_phys_overlap_box(const Vec3fp& c, const Quatfp& rot, const Vec3fp& hal
 #include "data_pack.inc"
 // ACCESSIBILITY (both builds): captions, reduced motion, readable text
 #include "accessibility.inc"
-// THE SYNTHETIC HOUSE AT 120k OBJECTS (both builds): bliss_smoke --scale, tests/e2e_scale.js
-#include "scale_house.inc"
+// A SYNTHETIC WORLD AT 120k OBJECTS, test code: bliss_smoke --scale, and tests/e2e_scale.js in a fixture web build
+#if !defined(__EMSCRIPTEN__) || defined(BLISS_TEST_FIXTURES)
+#include "scale_world.inc"
+#endif
 // THE READING VIEW (both builds): a page background with the text laid into it
 #include "reading.inc"
 
@@ -11350,7 +11352,7 @@ int main(int argc, char** argv) {
             std::fprintf(stderr, "lights: with the mesh's own sphere, dirty x1 %d x4 %d, want 0 and 1 (scale %.2f)\n",
                          dirty_near, dirty_far, double(g_instances[7])); return 1;
         }
-        // SMALL CASTERS (2026-11-28, docs/lighting.md ▸ Books at scale): with the crate under
+        // SMALL CASTERS (2026-11-28, docs/lighting.md ▸ Small props at scale): with the crate under
         // small_caster (its sphere 0.5 m < 1 m) and a reach of 0, moving it redraws no lamp's cube; with
         // the rule off, the same move redraws the cube at x 4 (the check above)
         {

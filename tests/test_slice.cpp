@@ -1847,6 +1847,7 @@ static void idle_fall_check() {
     put_player(X(E("Room: Vestibule"), 0), X(E("Room: Vestibule"), 2));
     ticks(2);
 }
+#include "slice_stuck.inc"
 static const char* turning_snap_path() {
     const char* e = std::getenv("MM_SLICE_SAVE_TURNING");
     return e && *e ? e : MM_PROJECT_DIR "/../build/slice-snapshots/turning.snap";
@@ -2031,6 +2032,17 @@ int main() {
         idle_fall_check();
         std::printf("mm_slice: %d checks, %d failed\n", g_checks, g_fail);
         return g_fail;
+    }
+    if (const char* sk = std::getenv("MM_SLICE_STUCK_ONLY"); sk && *sk == '1') {   // (the same, checked: seconds)
+        g_pl = E("Librarian");
+        stuck_check();
+        std::printf("mm_slice: %d checks, %d failed\n", g_checks, g_fail);
+        return g_fail;
+    }
+    if (const char* so = std::getenv("MM_SLICE_STUCK_REPRO"); so && *so == '1') {   // (the toppled chair's trap, and a save made in it)
+        g_pl = E("Librarian");
+        std::printf("mm_slice: %d walks ended stuck\n", stuck_repro());
+        return 0;
     }
     if (const char* os = std::getenv("MM_SLICE_OLD_SAVES_ONLY"); os && *os == '1') {   // (old saves alone: seconds, not a run)
         old_saves_load();
@@ -3348,6 +3360,14 @@ int main() {
             put_player(X(E("Room: Vestibule"), 0), X(E("Room: Vestibule"), 2));
             ticks(2);
             idle_fall_check();                                     // ... and when it opens, an idle keeper falls
+            {   // (the toppled chair and "I'm stuck": it loads a save of its own, so the world is put back after)
+                const int n = bliss_snapshot_write();
+                CHECK(n > 0);
+                const std::vector<unsigned char> was(bliss_snapshot_buffer(), bliss_snapshot_buffer() + (n > 0 ? n : 0));
+                stuck_check();
+                if (n > 0) { std::memcpy(bliss_snapshot_buffer(), was.data(), was.size()); CHECK(bliss_snapshot_restore(n)); }
+                g_pl = E("Librarian");
+            }
         }
         // THE THRESHOLDS' BRASS RINGS (the playtest 2026-11-27b #10): hidden, and shown only with the debug line on
         {

@@ -218,7 +218,7 @@ reads none of them. Reference: `docs/lighting.md`, `docs/atmosphere.md`.
 | `ae_comp` | 0 | -8..8 | a bias on the target, in stops |
 | `ae_strength` | 1 | 0..1 | how far it adapts: 1 brings every scene to the key; below 1 a dark room is lifted but stays darker than a bright one |
 | `shadow_work` | 12000 | 0..1000000 | the most casting geometry those redraws cover in one frame (casters reached × 6 faces; the first redraw always goes; 0: no limit) |
-| `small_caster` | 0 | 0..2 (metres) | a caster whose bounding radius is under this casts no sun shadow, and into a lamp's cube only within `small_caster_reach` of it: books on shelves (docs/lighting.md ▸ Books at scale); 0: off |
+| `small_caster` | 0 | 0..2 (metres) | a caster whose bounding radius is under this casts no sun shadow, and into a lamp's cube only within `small_caster_reach` of it: small props on racks (docs/lighting.md ▸ Small props at scale); 0: off |
 | `small_caster_reach` | 1.5 | 0..20 (metres) | how near a lamp a small caster still casts into its cube |
 | `ao_strength` | 0.8 | 0..2 | screen-space ambient occlusion's depth (docs/lighting.md ▸ Ambient occlusion); 0: off. The player's graphics `ssao` switches it per machine (off on Low) |
 | `ao_radius` | 0.4 | 0.05..2 (metres) | how far the occlusion reaches: a book's foot, a shelf's underside |

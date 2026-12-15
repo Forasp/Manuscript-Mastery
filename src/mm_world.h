@@ -71,9 +71,10 @@ enum : int {
                            //   that restored: the debug door for the e2e (the restoration gates, design ruling 2026-11-27)
     OP_HINT = 123,       // e = body; a = catalogue puzzle index: on Normal, buy its next hint (5, 10, 20 teja)
     OP_TAUGHT = 124,     // e = body; a = mm_teach.h TeachId: that prompt has shown once more (PlayerState.taught, saved)
-    OP_LAST = OP_TAUGHT, // the engine hands the game ops FIRST..LAST only: a new op past it never arrives (OP_PAUSE did not)
+    OP_UNSTICK = 125,    // e = body; "I'm stuck" (the pause card): this body to the nearest place it can stand and walk
+    OP_LAST = OP_UNSTICK, // the engine hands the game ops FIRST..LAST only: a new op past it never arrives (OP_PAUSE did not)
 };
-static_assert(OP_PAUSE <= OP_LAST && OP_DEBUG_SHELVE <= OP_LAST && OP_HINT <= OP_LAST && OP_TAUGHT <= OP_LAST,
+static_assert(OP_PAUSE <= OP_LAST && OP_DEBUG_SHELVE <= OP_LAST && OP_HINT <= OP_LAST && OP_TAUGHT <= OP_LAST && OP_UNSTICK <= OP_LAST,
               "every game op is inside the range registered with the engine");
 int hints_bought(int puzzle);
 int hint_price(int bought);                         // Normal's next step: 5, 10, 20 teja

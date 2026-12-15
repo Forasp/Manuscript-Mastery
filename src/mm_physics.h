@@ -70,6 +70,8 @@ public:
     // and written to a player: what LOCAL PREDICTION runs (presentation; mm_player.cpp) without touching the sim.
     // Null vy: no gravity, as move_character for a non-player. The simple model has no fall: it ignores vy.
     virtual Vec3fp move_character_vy(const Vec3fp& from, const Vec3fp& delta, fp radius, i32* vy) { (void)vy; return move_character(-1, from, delta, radius); }
+    // Does a body fit with its feet here: its capsule clear of static geometry? (the simple model: its sphere)
+    virtual bool body_fits(const Vec3fp& feet, fp radius) { return !overlaps_static(feet + Vec3fp{ fp::from_int(0), radius + milli_fp(UNITS_PER_METRE * 380), fp::from_int(0) }, radius); }
     // Would a sphere here overlap static geometry? (placing things: the seeded mess)
     virtual bool overlaps_static(const Vec3fp& centre, fp radius) = 0;
     // The distance along a unit ray to static geometry, or `max` if nothing is nearer.
