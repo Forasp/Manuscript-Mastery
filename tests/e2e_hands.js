@@ -415,9 +415,9 @@ const BOOT = { timeout: 240000 };                            // (the re-cut hous
     }
     await H.keyboard.press('KeyF');
     await game.frames(H, 60);
-    const held = await H.evaluate(() => Module._bliss_reading_fx ? Module._bliss_reading_fx(0) : -1);
+    const held = await H.evaluate(() => Module._bliss_docview_fx ? Module._bliss_docview_fx(0) : -1);
     if (held === 1) r.ok('reading opens the held reading view');
-    else r.fail(`reading did not open the held reading view (bliss_reading_fx(0) ${held})`);
+    else r.fail(`reading did not open the held reading view (bliss_docview_fx(0) ${held})`);
     await shot(H, 'hands_2c_reading', 'reading the held book: the held view, the hands in read_hold behind it');
     const readingLayout = () => H.evaluate(() => Module._mm_debug_reading_layout ? Module._mm_debug_reading_layout() : -1);
     // THE HEADING ON ITS OWN PAGE (design ruling, 2026-12-07): the Short Key's first volume fits a page, so its heading is on the left
@@ -451,9 +451,9 @@ const BOOT = { timeout: 240000 };                            // (the re-cut hous
     }
     await game.cmd(H, 104, pl, -1);                            // closed again
     await game.frames(H, 30);
-    const shut = await H.evaluate(() => Module._bliss_reading_fx ? Module._bliss_reading_fx(0) : -1);
+    const shut = await H.evaluate(() => Module._bliss_docview_fx ? Module._bliss_docview_fx(0) : -1);
     if (shut === 0) r.ok('reading again closes it');
-    else r.fail(`the held reading view stayed open (bliss_reading_fx(0) ${shut})`);
+    else r.fail(`the held reading view stayed open (bliss_docview_fx(0) ${shut})`);
 
     // ---- 2d. A LONG BOOK: the Register of Keepers, the Eleventh (its text runs past a page): the heading first and the
     // text flowing left to right, as before; the page turn (PageNext) and the hands' read_turn on it ----
@@ -551,10 +551,10 @@ const BOOT = { timeout: 240000 };                            // (the re-cut hous
       if (w === 2000) {                                        // the reading view at the director's shape, opened the player's way
         await H.keyboard.press('KeyF');
         await game.frames(H, 60);
-        const rv = await H.evaluate(() => Module._bliss_reading_fx ? Module._bliss_reading_fx(0) : -1);
+        const rv = await H.evaluate(() => Module._bliss_docview_fx ? Module._bliss_docview_fx(0) : -1);
         await shot(H, 'reading_aspect_2000x786', 'the held reading view in a 2000 x 786 window');
         if (rv === 1) r.ok('2000 x 786: F opens the held reading view');
-        else r.fail(`2000 x 786: F did not open the held reading view (bliss_reading_fx(0) ${rv})`);
+        else r.fail(`2000 x 786: F did not open the held reading view (bliss_docview_fx(0) ${rv})`);
         await H.keyboard.press('KeyF');                        // closed
         await game.frames(H, 30);
       }

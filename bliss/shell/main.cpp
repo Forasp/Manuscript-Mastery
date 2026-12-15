@@ -5581,7 +5581,7 @@ static int g_action_m_count = 0;
 static bool g_capturing = false;
 
 static void captions_tick(double dt_ms);   // accessibility.inc
-static void reading_frame(double dt_ms);   // reading.inc
+static void docview_frame(double dt_ms);   // docview.inc
 BLISS_EXPORT void bliss_frame(double dt_ms) {
     g_nudge_n = 0;                           // world_render_nudge lasts one frame
     ++g_frames_run;
@@ -5710,7 +5710,7 @@ BLISS_EXPORT void bliss_frame(double dt_ms) {
         BLISS_PROF_SCOPE("scene.update_world_frame");
         g_entities.update_world();
     }
-    reading_frame(dt_ms);                  // reading.inc: the fit or the held book's place, a scroll cut to its height
+    docview_frame(dt_ms);                  // docview.inc: the fit or the held document's place, a scroll cut to its height
     {
         BLISS_PROF_SCOPE("ui.solve");
         g_uisys.solve(g_ui_vw, g_ui_vh);
@@ -9172,8 +9172,8 @@ int world_phys_overlap_box(const Vec3fp& c, const Quatfp& rot, const Vec3fp& hal
 #include "accessibility.inc"
 // THE SYNTHETIC HOUSE AT 120k OBJECTS (both builds): bliss_smoke --scale, tests/e2e_scale.js
 #include "scale_house.inc"
-// THE READING VIEW (both builds): a page background with the text laid into it
-#include "reading.inc"
+// THE DOCUMENT VIEW (both builds): a page background with the text laid into it
+#include "docview.inc"
 
 #if !defined(__EMSCRIPTEN__) && !defined(BLISS_NO_SMOKE_MAIN)
 // ---- native smoke ------------------------------------------------------------
@@ -9811,7 +9811,7 @@ static const char* g_argv0 = "bliss_smoke";   // the lanes that run themselves a
 #include "accessibility_test.inc" // bliss_smoke --accessibility
 #include "ui_text_area_test.inc"  // bliss_smoke --ui-text-area
 #include "scale_test.inc"         // bliss_smoke --scale
-#include "reading_test.inc"       // bliss_smoke --reading
+#include "docview_test.inc"       // bliss_smoke --docview
 #include "material_prefetch_test.inc"   // bliss_smoke --material-prefetch
 #include "outline_test.inc"             // bliss_smoke --outline
 
@@ -9836,7 +9836,7 @@ int main(int argc, char** argv) {
     if (argc > 1 && !std::strcmp(argv[1], "--accessibility")) return accessibility_test();
     if (argc > 1 && !std::strcmp(argv[1], "--ui-text-area")) return ui_text_area_test();
     if (argc > 1 && !std::strcmp(argv[1], "--scale")) return scale_test();
-    if (argc > 1 && !std::strcmp(argv[1], "--reading")) return reading_test();
+    if (argc > 1 && !std::strcmp(argv[1], "--docview")) return docview_test();
     if (argc > 1 && !std::strcmp(argv[1], "--material-prefetch")) return material_prefetch_test();
     if (argc > 1 && !std::strcmp(argv[1], "--outline")) return outline_test();
     if (argc > 1 && !std::strcmp(argv[1], "--scene-capacity")) {

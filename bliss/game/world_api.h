@@ -208,75 +208,73 @@ void world_ui_text_style(const char* name, const char* attrs);
 //     the screen.
 //   * PRESENTATION: never hashed, never sent. A game that keeps what was typed saves it itself.
 
-// THE READING VIEW (2026-11-30; docs/reading.md): reading as a page of a book, not a HUD panel. A
-// page background with the text laid out into its text rects, in a period serif, in ink that
-// multiplies the paper: HELD in front of the camera over the running world (art's cut-outs), or
-// full screen (contain / cover). While it is open no other UI canvas is drawn (the HUD comes back
-// as it was). LAYOUTS are data: a project's assets/reading/<name>.json (published, and
-// defined by the shell at boot), or world_reading_define. Built in: "book" (a two-page spread) and
-// "scroll" (one tall window between rolled ends), on a procedural parchment until art's arrive.
-//   * world_reading_open(layout, markup, page): rich markup (rich_text.h: <i>, <b>, <p ...>, a blank
-//     line a paragraph); `page` where to open (a book: any page of the spread). false: no such layout.
-//   * world_reading_turn(+1 / -1): a book a spread, a page a page, a scroll most of a window.
-//   * world_reading_drive(), once a frame while open: Left/Right/LB/RB turn (keys, D-pad), Up/Down
+// THE DOCUMENT VIEW (2026-11-30; docs/docview.md): a document shown as one, not a HUD panel. A background with
+// the text laid out into its text rects, in ink that multiplies the paper: HELD in front of the camera over the
+// running world, or full screen (contain / cover). While it is open no other UI canvas is drawn (the HUD comes back
+// as it was). LAYOUTS are data: a project's assets/docview/<name>.json (published, and
+// defined by the shell at boot), or world_docview_define. Built in: "spread" (two facing pages), "single" (one page)
+// and "scroll" (one tall window), on a procedural paper until a project's own arrive.
+//   * world_docview_open(layout, markup, page): rich markup (rich_text.h: <i>, <b>, <p ...>, a blank
+//     line a paragraph); `page` where to open (a spread: any page of it). false: no such layout.
+//   * world_docview_turn(+1 / -1): a spread two pages, a single one, a scroll most of a window.
+//   * world_docview_drive(), once a frame while open: Left/Right/LB/RB turn (keys, D-pad), Up/Down
 //     scroll a scroll, a click on the left / right half of the page turns (unless the pointer is
 //     locked). Returns 1 when it turned, -1 when the player pressed Back (close if you agree), 0.
-//   * world_reading_page() (a book: its left page; a scroll: its scroll, ref px) to keep a bookmark,
-//     world_reading_goto(page) to return to it; world_reading_page_count().
+//   * world_docview_page() (a spread: its left page; a scroll: its scroll, ref px) to keep a bookmark,
+//     world_docview_goto(page) to return to it; world_docview_page_count().
 //   * The pointer lock is the game's: release it on open if pages should take clicks.
-//   * HELD: world_reading_placement() says where the book is on screen this frame (it sways), and
-//     where its two grips are, for the keeper's hands to hold it by.
-// Presentation only: never sim state, never hashed or sent.
-enum : int { READING_BOOK = 0, READING_PAGE = 1, READING_SCROLL = 2 };
-enum : int { READING_FIT_CONTAIN = 0, READING_FIT_COVER = 1, READING_FIT_HELD = 2 };
-struct ReadingLayoutDef {
+//   * HELD: world_docview_placement() says where the document is on screen this frame (it sways), and
+//     where its left and right grips are, for a game whose hands hold it.
+//   * Presentation only: never sim state, never hashed, never sent.
+enum : int { DOCVIEW_SPREAD = 0, DOCVIEW_SINGLE = 1, DOCVIEW_SCROLL = 2 };
+enum : int { DOCVIEW_FIT_CONTAIN = 0, DOCVIEW_FIT_COVER = 1, DOCVIEW_FIT_HELD = 2 };
+struct DocviewLayoutDef {
     const char* name = nullptr;
-    int kind = READING_BOOK;
+    int kind = DOCVIEW_SPREAD;
     const char* image = nullptr;       // the background's sprite name (assets/sprites/<image>.png)
     float image_w = 0, image_h = 0;    // its pixels: the rects and the type are in them
-    float rect[2][4] = {};             // text rects x, y, w, h: a book's left and right, else one
-    const char* font = nullptr;        // a font family list; null or "" = the period serif
+    float rect[2][4] = {};             // text rects x, y, w, h: a spread's left and right, else one
+    const char* font = nullptr;        // a font family list; null or "" = a plain serif
     float size = 0;                    // type size, image px (0 = 22)
     float line_height = 0;             // x the size (0 = 1.45)
     float para_space = -1, indent = -1;   // px (-1 = 8, 22)
     float margin = 0;                  // px inside each rect
     int align = 3;                     // 0 left 1 centre 2 right 3 justify
     int drop_cap = 3;                  // lines (0 none)
-    float ink[4] = { 0, 0, 0, 0 };     // rgba 0..1 (alpha 0 = the default iron-gall brown)
+    float ink[4] = { 0, 0, 0, 0 };     // rgba 0..1 (alpha 0 = the default dark brown)
     bool multiply = true;              // the ink multiplies the paper
     float backdrop[4] = { 0, 0, 0, -1 };  // what is around the page (alpha < 0 = the default dim)
-    // APPENDED (2026-11-30, art's round 1):
-    int fit = READING_FIT_CONTAIN;     // CONTAIN: the whole image on screen; COVER: it fills the screen,
+    int fit = DOCVIEW_FIT_CONTAIN;     // CONTAIN: the whole image on screen; COVER: it fills the screen,
                                        // as far as every text rect stays on it (cropping only the rest)
-    float rule_pitch[2] = { 0, 0 };    // a RULED page (a ledger): its rules' spacing, image px, per page
+    float rule_pitch[2] = { 0, 0 };    // a RULED page: its rules' spacing, image px, per page
     float rule_first[2] = { 0, 0 };    // ...and the y of a rule on it; baselines then sit on the rules
-    // APPENDED (2026-11-30, art's round 2): fit READING_FIT_HELD, the book held in front of the
+    // fit DOCVIEW_FIT_HELD: the document held in front of the
     // camera, the world going on behind it. The image (a cut-out with alpha) keeps its aspect.
     float hold = 0;                    // its height, a fraction of the screen's (0 = 0.8)
     float hold_y = -1;                 // its centre below the screen's, a fraction of the screen's height (< 0 = 0.04)
-    float scale = 0;                   // the form's size, x hold (0 = 1): a duodecimo less, a folio more
+    float scale = 0;                   // the form's size, x hold (0 = 1): a pocket form less, a large one more
     float blur = -1;                   // the world behind, blurred: px at 1080 lines (< 0 = 2.5; 0 none)
     float sway = -1;                   // the idle sway and breathing bob, x the default (< 0 = 1; 0 still)
     float grip[2][2] = { { -1, -1 }, { -1, -1 } };   // the hands' grips, fractions of the image (x, y)
 };
-// HELD, where the book is this frame, for the keeper's hands (UI px, the screen's top-left origin):
+// HELD, where the document is this frame, for the hands that hold it (UI px, the screen's top-left origin):
 // its rect x, y, w, h and the left / right grips (x, y). false when no view is open. A full-screen
 // view answers too (held false): its image's rect.
-struct ReadingPlacement {
+struct DocviewPlacement {
     bool held = false;
     float rect[4] = {};
     float grip[2][2] = {};
 };
-bool world_reading_placement(ReadingPlacement& out);
-bool world_reading_define(const ReadingLayoutDef& layout);
-bool world_reading_open(const char* layout, const char* markup, int page);
-void world_reading_close();
-bool world_reading_is_open();
-void world_reading_turn(int dir);
-int  world_reading_drive();
-int  world_reading_page();
-int  world_reading_page_count();
-void world_reading_goto(int page);
+bool world_docview_placement(DocviewPlacement& out);
+bool world_docview_define(const DocviewLayoutDef& layout);
+bool world_docview_open(const char* layout, const char* markup, int page);
+void world_docview_close();
+bool world_docview_is_open();
+void world_docview_turn(int dir);
+int  world_docview_drive();
+int  world_docview_page();
+int  world_docview_page_count();
+void world_docview_goto(int page);
 
 // KEYBOARD FOCUS. Exactly one node holds it, a UiInput or a UiTextArea. Game code
 // asks before treating a key as a binding — with a field focused, WASD is a

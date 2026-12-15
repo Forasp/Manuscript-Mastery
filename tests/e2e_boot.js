@@ -87,7 +87,7 @@ async function outlineShot(page) {
   if (after <= before + 50) r.ok('outlines: cleared, the line is gone'); else r.fail(`outlines: cleared, ${after - before} px left`);
 }
 
-// THE LETTER OPENED AT ONCE ON A COLD LOAD (bliss/shell/game.html readingSheet): its page art held back, the view must ask
+// THE LETTER OPENED AT ONCE ON A COLD LOAD (bliss/shell/game.html docviewSheet): its page art held back, the view must ask
 // for it straight away, have a plain sheet up on its first frame with the text on it, and show the real page when it
 // comes. The rest of the reading art must not be in the first load's way.
 async function coldLetter(browser, base) {
@@ -107,8 +107,8 @@ async function coldLetter(browser, base) {
     await p.evaluate(() => {
       const W = window.__cold = { frames: 0, sheet: -1, text: -1, share: 0, ink: 0 };
       const look = () => {
-        if (Module._bliss_reading_is_open() === 1) {
-          const n = Module._bliss_reading_node(2), d = devicePixelRatio, c = document.getElementById('overlay');
+        if (Module._bliss_docview_is_open() === 1) {
+          const n = Module._bliss_docview_node(2), d = devicePixelRatio, c = document.getElementById('overlay');
           const [x, y, w, h] = [0, 1, 2, 3].map(k => Module._bliss_ui_rect(n, k) * d);
           const x0 = Math.max(0, Math.round(x + w * 0.1)), y0 = Math.max(0, Math.round(y + h * 0.1));
           const x1 = Math.min(c.width, Math.round(x + w * 0.9)), y1 = Math.min(c.height, Math.round(y + h * 0.9));
@@ -128,11 +128,11 @@ async function coldLetter(browser, base) {
     let open = false;
     for (let k = 0; k < 60 && !open; k++) {
       await p.keyboard.press('f'); await game.frames(p, 10);
-      open = await p.evaluate(() => Module._bliss_reading_is_open() === 1);
+      open = await p.evaluate(() => Module._bliss_docview_is_open() === 1);
     }
     if (!open) { r.fail('cold letter: F did not open the letter in the hands'); return; }
     await p.waitForFunction(() => window.__cold.frames > 30, null, { timeout: 15000 }).catch(() => {});
-    const s1 = await p.evaluate(() => ({ ...window.__cold, on: READING_SHEET.on, prefetched: READING_FETCH.started > 0 }));
+    const s1 = await p.evaluate(() => ({ ...window.__cold, on: DOCVIEW_SHEET.on, prefetched: DOCVIEW_FETCH.started > 0 }));
     if (s1.on && asked.length > before) r.ok(`cold letter: opened before its art came (${asked.slice(before).join(', ')} asked for at once)`);
     else r.fail(`cold letter: the open view is not waiting for art it asked for (sheet ${s1.on}, asked ${asked.join(', ') || 'nothing'})`);
     if (s1.sheet === 0) r.ok(`cold letter: the plain sheet is there on the first frame (${Math.round(s1.share * 100)} % of the page)`);
@@ -143,9 +143,9 @@ async function coldLetter(browser, base) {
     else r.fail(`cold letter: ${before} reading image(s) fetched before the first load settled`);
     if (SHOTS) await p.screenshot({ path: path.join(SHOTS, 'cold_letter_sheet.png') });
     release();
-    await p.waitForFunction(() => !READING_SHEET.on, null, { timeout: 20000 }).catch(() => {});
+    await p.waitForFunction(() => !DOCVIEW_SHEET.on, null, { timeout: 20000 }).catch(() => {});
     await game.frames(p, 6);
-    if (!(await p.evaluate(() => READING_SHEET.on))) r.ok('cold letter: the art came and took its place'); else r.fail('cold letter: the art came, but the plain sheet is still up');
+    if (!(await p.evaluate(() => DOCVIEW_SHEET.on))) r.ok('cold letter: the art came and took its place'); else r.fail('cold letter: the art came, but the plain sheet is still up');
     if (SHOTS) await p.screenshot({ path: path.join(SHOTS, 'cold_letter_ready.png') });
   } catch (e) { r.fail('cold letter: ' + String(e.message || e).split('\n')[0]); }
   finally { release(); await ctx.close(); }

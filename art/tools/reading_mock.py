@@ -1,10 +1,10 @@
 """A reading-UI mock: a book's real text set on a page background, so the director can judge legibility (art/concepts/reading-ui).
 
-    python art/tools/reading_mock.py <background> <book.yaml> <out.jpg> [--layout <background>.reading.json]
+    python art/tools/reading_mock.py <background> <book.yaml> <out.jpg> [--layout <background>.docview.json]
         [--pages "x0,y0,x1,y1;x0,y0,x1,y1"] [--font garamond|fell] [--size 30] [--start 1] [--ink #2A211B]
         [--width 1920] [--title]
 
-The layout sidecar, `<background>.reading.json`, is what the engine's reading view (mm/reading-view) reads too:
+The layout sidecar, `<background>.docview.json`, is what the engine's document view (bliss/docs/docview.md) reads too:
 
     {"kind": "spread" | "page" | "scroll" | "tablet",
      "rects": [[x0, y0, x1, y1], ...],   # text-safe areas, normalised to the image (0..1, origin top left, y down),
@@ -79,7 +79,7 @@ def main():
 
     mask = Image.new('L', (W, H), 0)
     d = ImageDraw.Draw(mask)
-    lay = json.load(open(a.layout or os.path.splitext(a.background)[0] + '.reading.json', encoding='utf-8'))         if (a.layout or not a.pages) else {}
+    lay = json.load(open(a.layout or os.path.splitext(a.background)[0] + '.docview.json', encoding='utf-8'))         if (a.layout or not a.pages) else {}
     pages = [[float(v) for v in r.split(',')] for r in a.pages.split(';')] if a.pages else lay['rects']
     if place:                                         # the cut-out's rects, onto the screen
         px, py, pw, ph = place

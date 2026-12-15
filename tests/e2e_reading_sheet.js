@@ -40,17 +40,17 @@ const r = L.reporter();
     // and where in the text it starts (0 is the title's first letter)
     const view = () => H.evaluate(() => {
       const M = Module;
-      if (!M._bliss_reading_is_open()) return { open: false, caps: [] };
+      if (!M._bliss_docview_is_open()) return { open: false, caps: [] };
       const caps = [];
       const stride = M._bliss_ui_rich_frag_stride();
       for (const k of [4, 5]) {
-        const n = M._bliss_reading_node(k);
+        const n = M._bliss_docview_node(k);
         if (n < 0 || M._bliss_ui_get(n, 0) < 0.5) continue;
         const count = M._bliss_ui_rich_frag_count(n), at = M._bliss_ui_rich_frags(n) >> 2;
         for (let i = 0; i < count; i++) if (M.HEAPF32[at + i * stride + 6] & 1) caps.push(M.HEAPF32[at + i * stride + 4]);
       }
-      return { open: true, art: UTF8ToString(M._bliss_ui_image(M._bliss_reading_node(2))), page: M._bliss_reading_page(),
-               pages: M._bliss_reading_page_count(), caps };
+      return { open: true, art: UTF8ToString(M._bliss_ui_image(M._bliss_docview_node(2))), page: M._bliss_docview_page(),
+               pages: M._bliss_docview_page_count(), caps };
     });
     const waitView = async (ok, frames) => { let v = await view(); for (let k = 0; k < frames && !ok(v); k += 5) { await game.frames(H, 5); v = await view(); } return v; };
     const say = v => JSON.stringify(v);

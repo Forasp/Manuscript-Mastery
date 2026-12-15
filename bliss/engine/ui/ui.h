@@ -388,7 +388,7 @@ struct UiRichTextState {
     i32 indent = 0;                            // milli px, each paragraph's first line
     i32 drop_cap = 0;                          // the first paragraph's drop cap, lines x1000 (0 off)
     i32 page = 0;                              // the page shown, x1000 (clamped to the count)
-    // APPENDED (2026-11-30, the reading view): 1000 = the ink MULTIPLIES what it is drawn on, as ink
+    // APPENDED (2026-11-30, the document view): 1000 = the ink MULTIPLIES what it is drawn on, as ink
     // on paper does (the grain shows through the letters); 0 = drawn over it. Not layout: changing it
     // re-lays out nothing.
     i32 blend = 0;
@@ -529,7 +529,7 @@ public:
     bool activate(int node);
     // Scroll every scroll viewport above the node the least that brings it into view.
     void scroll_into_view(int node);
-    // ONE CANVAS ONLY (2026-11-30, the reading view): while set, solve() lays out, and so draws,
+    // ONE CANVAS ONLY (2026-11-30, the document view): while set, solve() lays out, and so draws,
     // hit-tests, scrolls and navigates, only this canvas's subtree; every other canvas (a HUD, a
     // menu) is left exactly as it is, not laid out and not drawn, until it is cleared. -1 clears;
     // a node that is not a canvas is refused. Focus in a hidden canvas is dropped.
