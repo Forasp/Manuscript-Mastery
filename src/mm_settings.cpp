@@ -19,6 +19,7 @@
 // "Setting" for the others.
 #include "mm_world.h"
 #include "mm_view.h"
+#include "mm_teach.h"
 #include "logic/knowledge.h"
 
 #include "../bliss/engine/input/input.h"
@@ -284,6 +285,162 @@ void draw() {
 } // namespace
 
 bool sound_panel_open() { return g_open; }
+
+// ---- THE LEARNED MOMENT (the director's request, 2026-12-14: Mark Shelf was learned without a word, and no one found how to
+//      use it). Each ability below, the first time this keeper knows it, shows a card over the game -- its name, the
+//      keeper's own line, and how to use it in the keys of the device in hand -- that holds the keys until dismissed
+//      (Enter, Esc, any click, the pad's A or B). Once per keeper per save: dismissing it sends OP_TAUGHT
+//      for its teaching bit (saved, each co-op keeper's own); a save from before it, whose keeper knows the ability
+//      already, shows it once on its first frame. The words are writing's to replace ("learned.<id>.*"); a later ability
+//      or upgrade adds a line here and a TeachId ----
+namespace {
+struct LearnedDef { const char* ability; TeachId seen; const char* key; const char* name; const char* text; const char* how_keys; const char* how_pad; };
+const LearnedDef LEARNED[] = {
+    { "mark", TEACH_learned_mark, "learned.mark", "Mark Shelf",
+      "I recall now: a spell to find the books that belong on a shelf, simply by touching it.",
+      "N to choose it, then right-click (or Q) while looking at a shelf to mark it. Right-click that shelf again to clear the mark.",
+      "LB to choose it, then D-pad Left while looking at a shelf to mark it. D-pad Left on that shelf again clears the mark." } };
+constexpr int NLEARNED = int(sizeof(LEARNED) / sizeof(LEARNED[0]));
+int g_learned = -1, g_learned_for = -1;
+bool g_learned_sent[NLEARNED] = {};
+int g_lp_card = -1, g_lp_title = -1, g_lp_text = -1, g_lp_how = -1, g_lp_button = -1, g_lp_canvas = -2, g_lp_press_was = -1;
+unsigned short A_SKIP = 0xFFFF, A_PAUSE = 0xFFFF, A_JUMP = 0xFFFF;
+
+// a node spanning (l, t)-(r, b) px from the point at `anchor` of its parent (0 its top left, 0.5 its middle). The engine
+// measures the right and bottom offsets INWARD, so they go in negated: given as they are, the node has no size at all (the
+// first card: up, holding the keys, and not on the screen)
+int lp_node(int parent, int type, float anchor, float l, float t, float r, float b) {
+    const int e = game::world_ui_add(parent, type);
+    if (e < 0) return -1;
+    for (int f : { bliss::UIF_ANCHOR_MIN_X, bliss::UIF_ANCHOR_MIN_Y, bliss::UIF_ANCHOR_MAX_X, bliss::UIF_ANCHOR_MAX_Y }) game::world_ui_set(e, f, anchor);
+    game::world_ui_set(e, bliss::UIF_OFFSET_L, l); game::world_ui_set(e, bliss::UIF_OFFSET_T, t);
+    game::world_ui_set(e, bliss::UIF_OFFSET_R, -r); game::world_ui_set(e, bliss::UIF_OFFSET_B, -b);
+    game::world_ui_set(e, bliss::UIF_VISIBLE, 1.f);
+    return e;
+}
+void lp_rgba(int e, int f, float r, float g, float b, float a) {
+    if (e < 0) return;
+    game::world_ui_set(e, f, r); game::world_ui_set(e, f + 1, g); game::world_ui_set(e, f + 2, b); game::world_ui_set(e, f + 3, a);
+}
+bool lp_alive() {                                     // the card made before is still there (a load or a new run remakes the HUD)
+    auto& ents = game::W_entities();
+    return g_lp_card >= 0 && ents.is_object(g_lp_card) && ents.parent(g_lp_card) == g_lp_canvas &&
+           g_lp_title >= 0 && ents.is_object(g_lp_title) && ents.parent(g_lp_title) == g_lp_card;
+}
+void lp_build() {                                     // a card in the pause card's style, over everything
+    // on the CANVAS itself: the pause card's own parent, "HUD Pause", is hidden whenever the game is not paused, and all in
+    // it with it (the second card: its size right, its flag up, inside something that was not)
+    const int card = find_object("HUD Pause Card"), pause = card >= 0 ? game::W_entities().parent(card) : -1;
+    const int canvas = pause >= 0 ? game::W_entities().parent(pause) : -1;
+    if (canvas >= 0 && canvas == g_lp_canvas && lp_alive()) return;
+    g_lp_canvas = canvas;
+    g_lp_card = g_lp_title = g_lp_text = g_lp_how = g_lp_button = -1;
+    if (g_lp_canvas < 0) return;
+    // (its foot just below the screen's middle: the sound captions stand under that, and draw over the game's own UI)
+    g_lp_card = lp_node(g_lp_canvas, bliss::UI_PANEL, 0.5f, -320.f, -250.f, 320.f, 10.f);
+    if (g_lp_card < 0) return;
+    lp_rgba(g_lp_card, bliss::UIF_BG_R, 0.082f, 0.075f, 0.059f, 0.97f);
+    lp_rgba(g_lp_card, bliss::UIF_BORDER_R, 0.831f, 0.698f, 0.416f, 1.f);
+    game::world_ui_set(g_lp_card, bliss::UIF_BORDER_W, 2.f); game::world_ui_set(g_lp_card, bliss::UIF_RADIUS, 8.f);
+    game::world_ui_set(g_lp_card, bliss::UIF_INTERACTIVE, 1.f);       // (a click on the card is the card's, not the world's)
+    g_lp_title = lp_node(g_lp_card, bliss::UI_TEXT, 0.f, 24.f, 18.f, 616.f, 48.f);
+    if (g_lp_title >= 0) {
+        game::world_ui_set(g_lp_title, bliss::UIF_TEXT_SIZE, 22.f); game::world_ui_set(g_lp_title, bliss::UIF_ALIGN, float(bliss::UI_ALIGN_CENTER));
+        lp_rgba(g_lp_title, bliss::UIF_FG_R, 0.831f, 0.698f, 0.416f, 1.f);
+        game::world_ui_set_font(g_lp_title, "Cinzel");
+    }
+    game::world_ui_text_style("learned_text", "align=center lh=1.3 drop=0 font=Cormorant");
+    auto text = [&](float t, float b, float size, float r, float g, float bl) {      // (rich text: it wraps, a label does not)
+        const int e = lp_node(g_lp_card, bliss::UI_RICH, 0.f, 32.f, t, 608.f, b);
+        if (e < 0) return -1;
+        game::world_ui_set(e, bliss::UIF_RICH_SIZE, size); game::world_ui_set(e, bliss::UIF_RICH_ALIGN, float(bliss::UI_ALIGN_CENTER));
+        game::world_ui_set(e, bliss::UIF_RICH_DROP, 0.f); game::world_ui_set(e, bliss::UIF_RICH_INDENT, 0.f);
+        lp_rgba(e, bliss::UIF_RICH_R, r, g, bl, 1.f);
+        return e;
+    };
+    g_lp_text = text(60.f, 128.f, 21.f, 0.937f, 0.910f, 0.839f);
+    g_lp_how = text(134.f, 200.f, 17.f, 0.80f, 0.80f, 0.75f);
+    g_lp_button = lp_node(g_lp_card, bliss::UI_BUTTON, 0.f, 210.f, 208.f, 430.f, 242.f);
+    if (g_lp_button >= 0) {
+        lp_rgba(g_lp_button, bliss::UIF_BG_R, 0.831f, 0.698f, 0.416f, 1.f);
+        lp_rgba(g_lp_button, bliss::UIF_FG_R, 0.082f, 0.075f, 0.059f, 1.f);
+        game::world_ui_set_font(g_lp_button, "Cormorant");                  // (the house's face, not the UI's fallback sans)
+        game::world_ui_set(g_lp_button, bliss::UIF_TEXT_SIZE, 18.f); game::world_ui_set(g_lp_button, bliss::UIF_INTERACTIVE, 1.f);
+    }
+    game::world_ui_set(g_lp_card, bliss::UIF_VISIBLE, 0.f);
+}
+bool lp_show(int k) {
+    lp_build();
+    if (g_lp_card < 0 || g_lp_title < 0 || g_lp_text < 0 || g_lp_how < 0) return false;
+    const LearnedDef& d = LEARNED[k];
+    const Catalog& cat = catalog();
+    char key[64], title[96], rich[640];
+    const bool pad = game::world_input_device() == game::INPUT_PAD;
+    std::snprintf(key, sizeof(key), "%s.title", d.key);
+    std::snprintf(title, sizeof(title), "You remember: %s", d.name);
+    game::world_ui_set_text(g_lp_title, cat.message_text(key, title));
+    std::snprintf(key, sizeof(key), "%s.text", d.key);
+    std::snprintf(rich, sizeof(rich), "<p=learned_text>%s", cat.message_text(key, d.text));
+    game::world_ui_set_text(g_lp_text, rich);
+    std::snprintf(key, sizeof(key), "%s.how%s", d.key, pad ? ".pad" : "");
+    std::snprintf(rich, sizeof(rich), "<p=learned_text>%s", cat.message_text(key, pad ? d.how_pad : d.how_keys));
+    game::world_ui_set_text(g_lp_how, rich);
+    game::world_ui_set_text(g_lp_button, pad ? "Continue (A)" : "Continue (click or Enter)");
+    game::world_ui_set(g_lp_card, bliss::UIF_VISIBLE, 1.f);
+    return true;
+}
+int g_lp_up = 0;                                      // frames the card has been up
+int g_lp_unseen = 0;                                  // frames the card has been up with nothing of it on the screen
+}  // namespace
+
+bool learned_popup_open() { return g_learned >= 0; }
+// each frame, after the menus: true while the card is up (it has the keys). `blocked`: a menu, the title or the reader is
+// up -- the card waits for it to close
+bool learned_popup_frame(const bliss::InputSystem& in, int body, bool blocked) {
+    if (A_SKIP == 0xFFFF) { A_SKIP = game::game_action_id("SkipText"); A_PAUSE = game::game_action_id("Pause"); A_JUMP = game::game_action_id("Jump"); }
+    if (body != g_learned_for) {                      // a new body (a load, a new run, a join): its own card state
+        g_learned_for = body;
+        g_learned = -1;
+        for (bool& s : g_learned_sent) s = false;
+        if (lp_alive()) game::world_ui_set(g_lp_card, bliss::UIF_VISIBLE, 0.f);
+    }
+    const PlayerState* p = state_of<PlayerState>(T.player, body);
+    if (!p) return false;
+    if (g_learned < 0) {
+        if (blocked) return false;
+        for (int k = 0; k < NLEARNED; ++k) {
+            if (g_learned_sent[k] || teach_count(LEARNED[k].seen) > 0) continue;
+            if (!spells_knows(spell_view(const_cast<PlayerState*>(p)), fact_hash(LEARNED[k].ability))) continue;
+            if (!lp_show(k)) { g_learned_sent[k] = true; continue; }   // (nowhere to draw it: play goes on; the next load tries again)
+            g_learned = k;
+            g_lp_unseen = g_lp_up = 0;
+            sfx_event("ui.click");
+            g_lp_press_was = game::world_ui_pressed();
+            return g_learned >= 0;
+        }
+        return false;
+    }
+    // A CARD NO ONE CAN SEE NEVER HOLDS THE KEYS: gone with the HUD it was made in, inside something hidden, or with no size
+    // on the screen, for half a second, it lets go (not marked seen: it is shown again after the next load)
+    float rc[4] = {};
+    g_lp_unseen = lp_alive() && game::world_ui_visible_rect(g_lp_card, rc) ? 0 : g_lp_unseen + 1;
+    if (g_lp_unseen > 30) { g_learned_sent[g_learned] = true; g_learned = -1; return false; }
+    const int live = game::world_ui_pressed(), pr = live >= 0 ? live : game::world_ui_pressed_since();
+    // ANY CLICK dismisses it, not only one on Continue (in play the pointer is locked and cannot reach a button; and a card
+    // that went wrong must still let go) -- but not in its first half second, when a click is still the shelving's
+    ++g_lp_up;
+    const bool clicked = g_lp_up > 30 && ((pr >= 0 && pr != g_lp_press_was) || in.button_pressed(0) || in.button_pressed(1) || in.button_pressed(2));
+    g_lp_press_was = live;
+    if (pressed(in, A_SKIP) || pressed(in, A_PAUSE) || pressed(in, A_JUMP) || clicked || nav(game::NAV_ACCEPT_V) || nav(game::NAV_BACK_V)) {
+        game::world_cmd_game(OP_TAUGHT, body, int(LEARNED[g_learned].seen), 0, 0, 0);
+        g_learned_sent[g_learned] = true;
+        g_learned = -1;
+        if (lp_alive()) game::world_ui_set(g_lp_card, bliss::UIF_VISIBLE, 0.f);
+        sfx_event("ui.click");
+        return true;                                  // (this frame's keys were the card's)
+    }
+    return true;
+}
 bool high_contrast() {
     if (g_contrast < 0) {
         char b[8] = "";

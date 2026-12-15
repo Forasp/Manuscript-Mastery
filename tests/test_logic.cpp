@@ -656,12 +656,12 @@ static void test_shipped_objectives() {
     if (mi >= 0) {
         const SpellDef& m = cat.spellbook.spells[mi];
         CHECK(m.effect == SE_MARK && m.verb < 0 && m.object < 0);           // an ability, never composed
-        CHECK(m.base.count == 900 && m.base.cost.n == 0);                   // 3 ft, free to cast
-        // the reach: 5 ft, 10 ft, the whole room, then (very dear) the whole bookcase, each after the last (the director's prices:
+        CHECK(m.base.count == 1370 && m.base.cost.n == 0);                  // 4.5 ft, free to cast
+        // the reach: 7.5 ft, 15 ft, the whole room, then (very dear) the whole bookcase, each after the last (the director's prices:
         // 8 and 15 teja, 2 pamor; the bookcase 6 pamor, game core's proposal)
         CHECK_EQ(m.upgrade_count, 4);
         if (m.upgrade_count == 4) {
-            CHECK(m.upgrades[0].count == 1500 && m.upgrades[1].count == 3000 && m.upgrades[2].major == 1);
+            CHECK(m.upgrades[0].count == 2290 && m.upgrades[1].count == 4570 && m.upgrades[2].major == 1);
             CHECK(m.upgrades[1].needs[0] == 0 && m.upgrades[2].needs[0] == 1 && m.upgrades[3].needs[0] == 2);
             CHECK(!std::strcmp(m.upgrades[3].id, "mark.case"));
             CHECK(m.upgrades[0].cost.n == 1 && m.upgrades[0].cost.amount[0] == 8 && m.upgrades[1].cost.amount[0] == 15);

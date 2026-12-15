@@ -454,7 +454,7 @@ void cast_effect(PlayerState* p, int pe, const SpellDef* s, int target) {
         g_cast_paid = true;
         p->mark_slot = slot;
         library_set_flag("marked-a-shelf");                // (the tutorial's "Mark a shelf.": objectives.json)
-        message(MSG_INFO, "The shelf is marked. Its books will glow as you near them.");
+        message(MSG_INFO, "The shelf is marked. Its books stand outlined as you near them.");
         return;
     }
     case SE_NOVEL: case SE_FETCH: case SE_NOSE: case SE_MOUSE: case SE_CHANGE:   // Novel's tricks (mm_pet.cpp)
