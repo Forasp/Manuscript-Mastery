@@ -828,7 +828,7 @@
     3
    ],
    "yaw": 225,
-   "note": "the well over the spiral below (its yaw = this segment's - 225)"
+   "note": "the well over the spiral below (build_props_9_24.WELL_VARIANTS)"
   },
   {
    "mesh": "SM_Gallery_Round_R9",
@@ -943,7 +943,7 @@
     6
    ],
    "yaw": 135,
-   "note": "the well over the spiral below (its yaw = this segment's - 225)"
+   "note": "the well over the spiral below (build_props_9_24.WELL_VARIANTS)"
   },
   {
    "mesh": "SM_Gallery_Round_R9",
@@ -1024,11 +1024,11 @@
   {
    "mesh": "SM_Bookcase_Standard",
    "pos": [
-    -3.272,
-    -7.899,
+    -5.205,
+    -6.783,
     6
    ],
-   "yaw": -202.5,
+   "yaw": -217.5,
    "note": "ring 2: the timeline climbs round the wall"
   },
   {
@@ -1044,11 +1044,11 @@
   {
    "mesh": "SM_Bookcase_Standard",
    "pos": [
-    -7.899,
-    3.272,
+    -6.783,
+    5.205,
     6
    ],
-   "yaw": -292.5,
+   "yaw": -307.5,
    "note": "ring 2: the timeline climbs round the wall"
   },
   {
@@ -1071,14 +1071,14 @@
    "yaw": 0
   },
   {
-   "mesh": "SM_Gallery_Round_R9_Well",
+   "mesh": "SM_Gallery_Round_R9_Well_B",
    "pos": [
     0,
     0,
     9
    ],
    "yaw": 45,
-   "note": "the well over the spiral below (its yaw = this segment's - 225)"
+   "note": "the well over the spiral below (build_props_9_24.WELL_VARIANTS)"
   },
   {
    "mesh": "SM_Gallery_Round_R9",
@@ -1197,11 +1197,11 @@
   {
    "mesh": "SM_Bookcase_Standard",
    "pos": [
-    -3.272,
-    7.899,
+    -5.205,
+    6.783,
     9
    ],
-   "yaw": -337.5,
+   "yaw": -322.5,
    "note": "ring 3: the timeline climbs round the wall"
   },
   {
@@ -1241,7 +1241,7 @@
     5.374,
     6
    ],
-   "yaw": 180,
+   "yaw": 60,
    "note": "the spiral up to the next ring"
   },
   {

@@ -5876,10 +5876,11 @@ static int old_saves_load() {
             if (hatch >= 0 && open) {
                 // (he falls only while he moves: player_motion's move_character is the keeper's gravity, and a body standing
                 //  still is not moved -- an earlier gate set him there and waited, and he stood on air at 0.05. So he walks:
-                //  from over the spiral's foot, where the ramp is 2.7 m down, 15 ticks along +z, inside the 2 m cell)
+                //  15 ticks along -z from 0.6 m +x +z of the spiral's column, clear of the column and 0.1 m inside the shaft's
+                //  walls, over the ramp 1.7 to 0.8 m down; the first version walked +z and left the 2 m cell onto the floor)
                 const float top = X(hatch, 1) + 3.0f;                     // the Vestibule's floor, over the shaft
-                put_player3(X(hatch, 0) - 0.5f, top + 0.05f, X(hatch, 2) + 0.3f);
-                walk(1, 0, 0.f, 15);
+                put_player3(X(hatch, 0) + 0.6f, top + 0.05f, X(hatch, 2) + 0.6f);
+                walk(1, 0, 180.f, 15);
                 const float y = X(g_pl, 1);
                 std::printf("  (old save %s: the trapdoor open; a keeper walking onto the shaft's cell at %.2f is at %.2f after 15 ticks)\n",
                             name.c_str(), top, y);
