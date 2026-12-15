@@ -183,7 +183,7 @@ function webgpuGate() {
     return new Promise(go => BlissDiag.show('nowebgpu', {
       title: 'This game needs WebGPU',
       message: ['Your browser could not start WebGPU (' + GPU_FALLBACK + '). The game can still run with basic ' +
-                'graphics (WebGL2): simpler lighting, no lamp shadows.'],
+                'graphics (WebGL2), but it will look plain and unfinished: many objects without their textures, simple light and no shadows.'],
       hints: GPU_HINTS,
       actions: [{ id: 'continue', label: 'Continue with basic graphics', primary: true, run: () => { BlissDiag.hide(); go(); } },
                 { id: 'reload', label: 'Try again', run: () => location.reload() }] }));
