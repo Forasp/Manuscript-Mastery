@@ -51,6 +51,15 @@ the splash is shown. Never a spinner ("never a wheel", the game's menus rule): a
   .again { text-align: center; margin: 0; }
   .again a { display: inline-block; padding: 9px 22px; border-radius: 8px; background: var(--g-accent); color: var(--g-ink);
              text-decoration: none; font-family: var(--g-display); font-weight: 600; letter-spacing: 2px; text-transform: uppercase; font-size: 14px; }
+  /* TRY ANYWAY (the director, 2026-12-14): for a check that is wrong about this browser. Small and
+     secondary, on construction stripes, its label on a solid dark plate so it stays readable */
+  .try { text-align: center; margin: 14px 0 0; }
+  .try button { font: inherit; cursor: pointer; padding: 6px 9px; border: 0; border-radius: 6px;
+                background: repeating-linear-gradient(45deg, #111 0 8px, #E8730C 8px 16px); }
+  .try button span { display: inline-block; padding: 4px 12px; border-radius: 4px; background: #111; color: #FFF;
+                     font-family: var(--g-display); font-weight: 600; letter-spacing: 1px; font-size: 12px; }
+  .try button:hover span, .try button:focus-visible span { background: #2A2A2A; }
+  .try button:focus-visible { outline: 2px solid var(--g-accent); outline-offset: 3px; }
   .stamp { margin-top: 16px; text-align: center; font-size: 12px; color: var(--g-muted); opacity: .55; }
 </style>
 </head>
@@ -79,6 +88,7 @@ the splash is shown. Never a spinner ("never a wheel", the game's menus rule): a
       <li>On a work or school computer, a policy may turn WebGPU off.</li>
     </ul>
     <p class="again"><a id="again" href="?">Check again</a></p>
+    <p class="try"><button type="button" id="try" aria-label="Try anyway: the game may not work in this browser"><span>Try anyway</span></button></p>
     <div class="stamp" id="stamp"></div>
   </div>
 </div>
@@ -116,6 +126,13 @@ the splash is shown. Never a spinner ("never a wheel", the game's menus rule): a
     // "Check again" runs the check without the reason the game sent (and keeps the rest of the query)
     q.delete('why'); const rest = q.toString();
     document.getElementById('again').href = location.pathname + (rest ? '?' + rest : '') + location.hash;
+    // TRY ANYWAY: on to the game regardless, marked (?try=1, and for the tab, sessionStorage), so a game page
+    // whose WebGPU fails says so in place instead of sending the player back here (shell/game.html gateFallback)
+    document.getElementById('try').onclick = () => {
+      try { sessionStorage.setItem('bliss.gate.try', '1'); } catch (e) { /* storage off: the query carries it */ }
+      const t = new URLSearchParams(rest); t.set('try', '1');
+      location.assign(PLAY + '?' + t.toString() + location.hash);
+    };
     document.body.classList.add('unsupported');
     window.BLISS_GATE_RESULT = { ok: false, why };
   }
@@ -151,6 +168,7 @@ the splash is shown. Never a spinner ("never a wheel", the game's menus rule): a
     return '';
   }
 
+  try { sessionStorage.removeItem('bliss.gate.try'); } catch (e) { /* none */ }   // back at the gate: no longer trying
   if (q.get('why')) { splash(q.get('why')); return; }        // the game page sent the player back
   check().then(why => why ? splash(why) : play(), e => splash('the check failed (' + (e && e.message || e) + ')'));
 })();

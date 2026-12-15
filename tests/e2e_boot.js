@@ -146,6 +146,48 @@ async function gateChecks(browser, base) {
     } catch (e) { r.fail('gate: the game page without WebGPU did not go back to the gate (' + p.url() + ')'); }
     await ctx.close();
   }
+  // 5. TRY ANYWAY with no WebGPU at all: on to the game page, which says why in place (no loop back to the gate)
+  {
+    const { ctx, p } = await open(() => {
+      Object.defineProperty(Navigator.prototype, 'gpu', { get: () => undefined, configurable: true });
+      try { localStorage.setItem('bliss:persist:mm.title', 'skip'); } catch (e) {}
+      if (location.pathname.endsWith('/game.html')) window.BLISS_GATE_PAGE = 'gate.html';   // as a gated export's game page
+    }, '/gate.html?nolock=1');
+    try {
+      await splashed(p);
+      const label = await p.getAttribute('#try', 'aria-label');
+      if (label === 'Try anyway: the game may not work in this browser') r.ok('gate: the splash offers "Try anyway" (a button, labelled)');
+      else r.fail(`gate: no "Try anyway" button with its label (aria-label ${JSON.stringify(label)})`);
+      if (SHOTS) await p.screenshot({ path: path.join(SHOTS, 'gate_splash_try.png') });
+      await p.click('#try');
+      await p.waitForURL(/\/game\.html\?(.*&)?try=1/, { timeout: 20000 });
+      await p.waitForSelector('#bliss-diag[data-kind="gate-try"]', { timeout: 60000 });
+      await p.waitForTimeout(3000);
+      if (/\/game\.html\?/.test(p.url())) r.ok('gate: "Try anyway" without WebGPU stays on the game page and says why (no loop to the gate)');
+      else r.fail('gate: "Try anyway" without WebGPU left the game page (' + p.url() + ')');
+      if (SHOTS) await p.screenshot({ path: path.join(SHOTS, 'gate_try_failed.png') });
+    } catch (e) { r.fail('gate: "Try anyway" without WebGPU: ' + (e.message || e).split('\n')[0] + ' (' + p.url() + ')'); }
+    await ctx.close();
+  }
+  // 6. TRY ANYWAY past a check that was wrong (the gate's adapter refused, the engine's given): the game boots
+  {
+    const { ctx, p } = await open(() => {
+      try { localStorage.setItem('bliss:persist:mm.title', 'skip'); } catch (e) {}
+      if (location.pathname.endsWith('/gate.html') && navigator.gpu) navigator.gpu.requestAdapter = () => Promise.resolve(null);
+      if (location.pathname.endsWith('/game.html')) window.BLISS_GATE_PAGE = 'gate.html';
+    }, '/gate.html?nolock=1');
+    try {
+      await splashed(p);
+      await p.click('#try');
+      await p.waitForURL(/\/game\.html\?(.*&)?try=1/, { timeout: 20000 });
+      await p.waitForFunction(() => typeof Module === 'object' && Module._bliss_current_tick && Module._bliss_current_tick() > 30,
+                              null, { timeout: 180000 });
+      const backend = await p.evaluate(() => (typeof GL !== 'undefined' && GL.backend) || 'none');
+      if (backend === 'webgpu') r.ok('gate: "Try anyway" past a wrong check boots the game on WebGPU');
+      else r.fail('gate: "Try anyway" past a wrong check booted on ' + backend);
+    } catch (e) { r.fail('gate: "Try anyway" past a wrong check did not boot: ' + (e.message || e).split('\n')[0]); }
+    await ctx.close();
+  }
 }
 
 (async () => {
