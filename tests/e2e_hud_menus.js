@@ -83,8 +83,10 @@ const TIPS = ['Settings, save and quit', 'Everything you are carrying', "This ru
       const [x, y] = await centre(ids['HUD Medallion ' + MENUS[k]]);
       await page.mouse.move(x, y);
       await game.frames(page, 4);
-      await page.mouse.down(); await game.frames(page, 2); await page.mouse.up();
-      await game.frames(page, 12);
+      await game.opens(page, r, MENUS[k], ids['Run Panel'], async () => {
+        await page.mouse.down(); await game.frames(page, 2); await page.mouse.up();
+        await game.frames(page, 12);
+      });
       const open = await panelShown();
       const line = (await game.hud(page)).find(s => re.test(s));
       if (open && line) r.ok(`click ${MENUS[k]}: its panel opens ("${line.trim().slice(0, 60)}")`);
@@ -119,11 +121,11 @@ const TIPS = ['Settings, save and quit', 'Everything you are carrying', "This ru
         await page.mouse.move(x, y); await game.frames(page, 4);
         await page.mouse.down(); await game.frames(page, 2); await page.mouse.up(); await game.frames(page, 10);
       };
-      await page.keyboard.press('Escape'); await game.frames(page, 10);
+      await game.opens(page, r, 'the pause card', b['HUD Pause Card'], async () => { await page.keyboard.press('Escape'); await game.frames(page, 10); });
       if (await game.shown(page, b['HUD Pause Card'])) await game.drawn(page, r, 'the pause card');
       else r.fail('Escape did not open the pause card');
       for (const [button, panel] of [['HUD Pause Button 1', 'Sound Panel'], ['HUD Pause Button 2', 'HUD Controls']]) {
-        await press(button);
+        await game.opens(page, r, panel, b[panel], () => press(button));
         await shot('03_pause_' + panel.replace(/ /g, '_').toLowerCase());
         if (await game.shown(page, b[panel])) await game.drawn(page, r, panel);
         else r.fail(`${button} did not open ${panel}`);

@@ -327,6 +327,29 @@ const game = {
     if (!bad.length) r.ok(`${what}: everything that is up has a size on the screen`);
     else r.fail(`${what}: ${bad.length} up but not to be seen: ${bad.slice(0, 6).join('; ')}`);
   },
+  // ...and OPENED ON THE SCREEN, not only in the layout: a panel can have its size, its place and its visible flag and still
+  // not be drawn (inside a parent that is hidden, under something opaque). `open` opens panel `e`; the pixels inside its
+  // rectangle, as a player sees them, must change: over a quarter of them by more than 24 in some channel
+  async opens(page, r, what, e, open) {
+    const before = await page.screenshot();
+    await open();
+    const q = await page.evaluate(e => { const c = document.querySelector('canvas').getBoundingClientRect();
+      return [c.left + Module._bliss_ui_rect(e, 0), c.top + Module._bliss_ui_rect(e, 1), Module._bliss_ui_rect(e, 2), Module._bliss_ui_rect(e, 3)]; }, e);
+    const after = await page.screenshot();
+    const share = await page.evaluate(async ([a, b, q]) => {
+      const px = async s => { const i = await createImageBitmap(new Blob([Uint8Array.from(atob(s), c => c.charCodeAt(0))], { type: 'image/png' }));
+        const x0 = Math.max(0, Math.floor(q[0])), y0 = Math.max(0, Math.floor(q[1])), w = Math.min(i.width, Math.ceil(q[0] + q[2])) - x0, h = Math.min(i.height, Math.ceil(q[1] + q[3])) - y0;
+        if (w < 1 || h < 1) return null;
+        const g = new OffscreenCanvas(i.width, i.height).getContext('2d'); g.drawImage(i, 0, 0); return g.getImageData(x0, y0, w, h).data; };
+      const A = await px(a), B = await px(b);
+      if (!A || !B) return 0;
+      let n = 0;
+      for (let i = 0; i < A.length; i += 4) if (Math.max(Math.abs(A[i] - B[i]), Math.abs(A[i + 1] - B[i + 1]), Math.abs(A[i + 2] - B[i + 2])) > 24) n++;
+      return n / (A.length / 4);
+    }, [before.toString('base64'), after.toString('base64'), q]);
+    if (share > 0.25) r.ok(`${what}: it is on the screen (${Math.round(share * 100)} % of its place changed as it opened)`);
+    else r.fail(`${what}: opened, and not to be seen: ${Math.round(share * 100)} % of its place on the screen changed (${q.map(v => Math.round(v)).join(' ')})`);
+  },
   // (THE UI BAND TOO, bliss 90f1abf: a scene whose HUD is marked ui="1" keeps it in [ui_base, ui_high), past high_index --
   //  mm_debug_ui_base / mm_debug_ui_high; every scan of names or HUD texts walks both ranges)
   hud: page => page.evaluate(() => {
