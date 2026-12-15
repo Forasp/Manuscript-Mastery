@@ -1365,6 +1365,7 @@ void library_sim_tick(u64) {
     ++lib->tick_count;
     ProfLap lap;
     season_ring_tick(lib);
+    drop_lid_tick(lib);
     MM_LAP(lap, "mm.lib.season_ring");
     if (!lib->started) {
         ledger_earn_all(*reinterpret_cast<Ledger*>(lib->ledger), cat.start);
@@ -1375,6 +1376,7 @@ void library_sim_tick(u64) {
         if (lib->seed && !lib->run_seed && !lib->run_ticks) { lib->run_seed = lib->seed; lib->mess_done = 0; }
         lib->started = 1;
         { BootScope bs(BP_LAYOUT_HASH); lib->layout_hash = save_layout_hash(); }   // the house's slots as this build lays them (mm_save_compat.cpp)
+        bring_out_strays();
         lib->save_version = MM_SAVE_VERSION;           // this build's ids, set once as the game starts (never rewritten: a
     }                                                  // joiner keeps the host's, and leaves when it is not its own)
     // THE TIMER: sim ticks, so loading (no ticks) never counts and a replay splits identically

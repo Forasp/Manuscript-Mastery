@@ -1849,6 +1849,8 @@ static void idle_fall_check() {
     ticks(2);
 }
 #include "slice_stuck.inc"
+#include "slice_lid.inc"
+#include "slice_reach.inc"
 // WHAT THE CROSSHAIR IS ON IS WHAT IS PICKED, and a book is in the hands at its own size (the v0.1.2 playtest: a red book
 // lying on a case box was offered while the box was squarely under the crosshair; case boxes stood inside each other)
 static void pick_and_size_check() {
@@ -2204,6 +2206,26 @@ int main() {
     if (const char* tr = std::getenv("MM_SLICE_TRAPS"); tr && *tr == '1') {   // (every low piece in the house, walked over)
         g_pl = E("Librarian");
         CHECK_EQ(house_traps(), 0);
+        std::printf("mm_slice: %d checks, %d failed\n", g_checks, g_fail);
+        return g_fail;
+    }
+    if (const char* rc = std::getenv("MM_SLICE_REACH"); rc && *rc == '1') {   // (every item in the house, looked for from where a keeper walks)
+        g_pl = E("Librarian");
+        CHECK_EQ(house_reach(), 0);
+        // ...and in a save from before any of it was put right (v0.1.2's), loaded as the game loads one
+        const std::vector<unsigned char> old = stuck_file(MM_PROJECT_DIR "/../tests/fixtures/saves/v012_stuck_in_chair.sav");
+        CHECK(!old.empty() && load_scene() && bliss_deserialize_now(old.data(), int(old.size())) != 0);
+        save_after_load(0);
+        g_pl = E("Librarian");
+        game::world_cmd_game(OP_PAUSE, g_pl, 0, 0, 0, 0);
+        ticks(3);
+        CHECK_EQ(house_reach(), 0);
+        std::printf("mm_slice: %d checks, %d failed\n", g_checks, g_fail);
+        return g_fail;
+    }
+    if (const char* ld = std::getenv("MM_SLICE_LID_ONLY"); ld && *ld == '1') {   // (the Book Drop's lid: seconds)
+        g_pl = E("Librarian");
+        drop_lid_check();
         std::printf("mm_slice: %d checks, %d failed\n", g_checks, g_fail);
         return g_fail;
     }
@@ -3540,6 +3562,18 @@ int main() {
             put_player(X(E("Room: Vestibule"), 0), X(E("Room: Vestibule"), 2));
             ticks(2);
             idle_fall_check();                                     // ... and when it opens, an idle keeper falls
+            {   // (the Book Drop's lid: it loads, so the world is put back after)
+                const int n = bliss_snapshot_write();
+                CHECK(n > 0);
+                const std::vector<unsigned char> was(bliss_snapshot_buffer(), bliss_snapshot_buffer() + (n > 0 ? n : 0));
+                drop_lid_check();
+                CHECK(load_scene());
+                ticks(20);
+                g_pl = E("Librarian");
+                CHECK_EQ(house_reach(), 0);                  // (every item in the house, within a keeper's reach)
+                if (n > 0) { std::memcpy(bliss_snapshot_buffer(), was.data(), was.size()); CHECK(bliss_snapshot_restore(n)); }
+                g_pl = E("Librarian");
+            }
             {   // (the toppled chair and "I'm stuck": it loads a save of its own, so the world is put back after)
                 const int n = bliss_snapshot_write();
                 CHECK(n > 0);

@@ -990,7 +990,32 @@ bool stack_push_held(PlayerState* p, int pe) {
     return true;
 }
 
+// THE BOOK DROP'S LID: a thing of its own in the scene, its origin on its hinge, shut over the hopper's mouth. One press on it
+// or on the hopper swings it back 110 degrees, its collider with it, and it stays so; what lies on it (the Loop diary) comes
+// down by the keeper's feet. Its shut turn is the hopper's own: the two stand square to each other
+bool open_drop_lid(PlayerState* p, int pe, int target) {
+    LibraryState* lib = library();
+    if (!lib || !drop_lid_shut(target)) return false;
+    if (!in_reach(p, pe, drop_hopper(), UM(1000))) return true;
+    const int lid = find_object("Hopper Lid");
+    const bliss::Transform& w = game::W_entities().world(lid);
+    auto& comps = game::W_comps();
+    std::vector<int> on;
+    for (u32 i = 0, n = comps.instance_count(u32(T.item)); i < n; ++i) {
+        const int e = comps.instance_entity(u32(T.item), i);
+        const auto* it = static_cast<const ItemState*>(comps.instance_state(u32(T.item), i));
+        if ((it->mode != IM_LOOSE && it->mode != IM_FALLING) || !in_world(e)) continue;
+        const Vec3fp l = bliss::q_rotate(bliss::q_conjugate(w.rot), world_pos(e) - w.pos);   // (the lid: 0.79 wide, 0.59 from its hinge)
+        if (bliss::fp_abs(l.x) < milli_fp(UM(500)) && l.z < milli_fp(UM(100)) && l.z > -milli_fp(UM(700)) && l.y > -milli_fp(UM(20)) && l.y < milli_fp(UM(800)))
+            on.push_back(e);
+    }
+    for (size_t k = 0; k < on.size(); ++k) set_at_feet(p, pe, on[k], int(k));
+    lib->drop_lid = 1;
+    sfx_event("furniture.drawer", lid);
+    return true;
+}
 void grab(PlayerState* p, int pe, int target) {
+    if (open_drop_lid(p, pe, target)) return;
     if (p->held >= 0 && target >= 0 && state_of<DoorState>(T.door, target)) { use_door(p, pe, target); return; }
     if (p->held >= 0 && target >= 0 && in_world(target)) {              // a book onto the stack in the hands
         const ItemState* tt = item_of(target);
@@ -1515,6 +1540,47 @@ bool book_fit_size(int item, i32* h, i32* d, i32* w) {
         return true;
     }
     return false;
+}
+
+int drop_hopper() { return find_object("Hopper"); }
+bool drop_lid_shut(int e) {
+    const LibraryState* lib = library();
+    return lib && lib->drop_lid <= 0 && drop_hopper_part(e);
+}
+bool drop_hopper_part(int e) {
+    if (e < 0) return false;
+    const int hopper = drop_hopper(), lid = find_object("Hopper Lid");
+    if (hopper < 0 || lid < 0) return false;
+    auto& ents = game::W_entities();
+    for (int k = e; k > 0 && ents.is_object(k); k = ents.parent(k)) if (k == hopper || k == lid) return true;
+    return false;
+}
+int open_container(int e) {
+    const LibraryState* lib = library();
+    if (!lib || e < 0) return -1;
+    if (lib->drop_lid > 0 && drop_hopper_part(e)) return drop_hopper();
+    const int glass = find_object("The Glass Case");
+    auto& ents = game::W_entities();
+    for (int k = e; glass >= 0 && k > 0 && ents.is_object(k); k = ents.parent(k))
+        if (k == glass) {
+            static const u32 open = name_hash("case-open");     // (dream-gallery.sleeping-lock: "the glass case stands open")
+            for (int f = 0; f < MM_FLAG_CAP; ++f) if (u32(lib->flags[f]) == open) return glass;
+            return -1;
+        }
+    return -1;
+}
+void drop_lid_tick(LibraryState* lib) {
+    if (lib->drop_lid <= 0) return;
+    const int hopper = drop_hopper(), lid = find_object("Hopper Lid");
+    if (hopper < 0 || lid < 0) return;
+    const int hz = game::world_sim_hz() > 0 ? game::world_sim_hz() : 10;
+    if (lib->drop_lid < 1000) { lib->drop_lid += 1000 / (hz * 7 / 10 > 0 ? hz * 7 / 10 : 1) + 1; if (lib->drop_lid > 1000) lib->drop_lid = 1000; }   // (0.7 s)
+    const i64 half = i64(110000) * lib->drop_lid / 1000 * 4294967296LL / 720000LL;      // half the turn about its hinge (its X)
+    const bliss::Quatfp swing{ bliss::fp_sin(u32(half)), fp::from_int(0), fp::from_int(0), bliss::fp_cos(u32(half)) };
+    auto& ents = game::W_entities();
+    const bliss::Quatfp want = bliss::q_mul(ents.local(hopper).rot, swing);
+    bliss::Quatfp& at = ents.local(lid).rot;
+    if (at.x.raw != want.x.raw || at.y.raw != want.y.raw || at.z.raw != want.z.raw || at.w.raw != want.w.raw) at = want;
 }
 
 bool slot_fits(int slot, int item) {

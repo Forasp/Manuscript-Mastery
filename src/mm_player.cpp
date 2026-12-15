@@ -1282,6 +1282,9 @@ void light_row(int held) {
 // reach across the floor, and only one above the eye loses some to height. PRESENTATION: a bright line
 // round the book's edges (world_outline_set), steady -- it was a warm tint, which barely showed on a floor book.
 // The books are found once a mark is set (the house's home pass, cached), and again every few seconds
+// ON EASY THROUGH EVERYTHING (the director's ruling): a book of the marked shelf shows its whole outline through walls,
+// furniture and the books on it; on Normal and Hard only what is in view. The house's own difficulty says which (the host's,
+// in co-op), so it follows a Continue or a new run by itself; the reach and the same-room rule are the same on all
 int g_mark_glow_n = 0;                            // (tests: books glowing this frame, mm_debug_mark_glow)
 void mark_glow_frame(int pe, const PlayerState* p) {
     static std::vector<int> books, lit;
@@ -1342,7 +1345,10 @@ void mark_glow_frame(int pe, const PlayerState* p) {
     // set as a book comes into reach, and again if the engine has let it go (a load, a new run: a new world has nothing
     // outlined); cleared as it leaves. The outline is its own line round the book: the hover's and the hint's tints are theirs
     for (int x : lit) if (std::find(now.begin(), now.end(), x) == now.end()) game::world_outline_clear(x);
-    for (int x : now) if (!game::world_outlined(x)) game::world_outline_set(x, 1.f, 0.8f, 0.2f, 1.f, 3.f, 0);
+    static int as_set = 0;
+    const int flags = difficulty_now() == DIFF_EASY ? game::OUTLINE_THROUGH : 0;
+    for (int x : now) if (flags != as_set || !game::world_outlined(x)) game::world_outline_set(x, 1.f, 0.8f, 0.2f, 1.f, 3.f, flags);
+    as_set = flags;
     lit.swap(now);
     g_mark_glow_n = int(lit.size());
 }
@@ -1797,6 +1803,29 @@ static void pred_frame(int pe, PlayerState* p, int now_packed, u32 now_yaw, floa
     for (int k = 0; k < MM_STACK_CAP; ++k) if (p->stack_items[k] >= 0) game::world_render_nudge(p->stack_items[k], nd[0], nd[1], nd[2]);
 }
 
+// the loose thing in an open container (open_container: the hopper, the Glass Case) nearest the line of sight, -1 none;
+// holding, a book to stack on a book
+static int container_item(int hopper, const float* eye, const float* fwd, int held) {
+    auto& comps = game::W_comps();
+    const ItemState* hi = state_of<ItemState>(T.item, held);
+    if (hopper < 0 || T.item < 0 || (held >= 0 && !(hi && hi->cat >= 0 && (catalog().items[hi->cat].is_book || catalog().items[hi->cat].text >= 0)))) return -1;
+    const bliss::Transform& w = game::W_entities().world(hopper);
+    int best = -1;
+    float best_d = 1e9f;
+    for (u32 i = 0, n = comps.instance_count(u32(T.item)); i < n; ++i) {
+        const int e = comps.instance_entity(u32(T.item), i);
+        const auto* it = static_cast<const ItemState*>(comps.instance_state(u32(T.item), i));
+        if (e == held || it->mode != IM_LOOSE || !in_world(e) || (held >= 0 && !(it->cat >= 0 && catalog().items[it->cat].is_book))) continue;
+        const Vec3fp l = bliss::q_rotate(bliss::q_conjugate(w.rot), world_pos(e) - w.pos);          // (the hopper 0.75 by 0.55 and 0.85 deep, the case no larger)
+        if (bliss::fp_abs(l.x) > milli_fp(UM(375)) || bliss::fp_abs(l.z) > milli_fp(UM(275)) || l.y < fp::from_int(0) || l.y > milli_fp(UM(1000))) continue;
+        const float* o = game::world_render_pos(e);
+        const float dx = o[0] - eye[0], dy = o[1] - eye[1], dz = o[2] - eye[2], t = dx * fwd[0] + dy * fwd[1] + dz * fwd[2];
+        const float d = dx * dx + dy * dy + dz * dz - t * t;
+        if (d < best_d) { best_d = d; best = e; }
+    }
+    return best;
+}
+
 // The engine's player frame hook (bliss/game/player.h PlayerFrameHook): dt is in SECONDS. The look
 // takes seconds; the fade and the hold-to-drop count milliseconds (dt_ms).
 bool mm_frame(double now_ms, float dt) {
@@ -2186,12 +2215,21 @@ bool mm_frame(double now_ms, float dt) {
             v.what = lh.what;
         }
     }
+    // THE BOOK DROP'S LID, shut: the hopper or the lid under the crosshair is to be opened, by full hands too (before the
+    // forgiving pick: the diary lying on the lid is taken by looking at it)
+    if (any_hit && hit.what == Q_STATIC && drop_lid_shut(hit.entity)) { v.target = drop_hopper(); v.what = Q_USE; }
+    // ...and OPEN, what lies in it is taken by pointing at the hopper (and what lies in the Glass Case, once that is open): it is deep, and a book on its floor shows only to a
+    // keeper leaning right over it. The thing in it nearest the line of sight
+    else if (const int box = any_hit && hit.what == Q_STATIC && v.what != Q_ITEMS ? open_container(hit.entity) : -1; box >= 0) {
+        const int in_it = container_item(box, eye, fwd, p->held);
+        if (in_it >= 0) { v.target = in_it; v.what = Q_ITEMS; }
+    }
     if (!holding && v.what != Q_ITEMS && v.what != Q_LAMPS && v.what != Q_USE &&
         !(any_hit && (hit.what == Q_USE || hit.what == Q_LAMPS))) {   // a forgiving pick
         const int it = nearest_item(eye, fwd, p->reach / 1000.f, any_hit && hit.what == Q_STATIC ? hit.dist : 0.f, -1);
         if (it >= 0) { v.target = it; v.what = Q_ITEMS; }
     }
-    if (holding && v.what != Q_SLOTS && v.what != Q_ITEMS) {   // SHELVING, SHOWN: the free slot nearest the crosshair
+    if (holding && v.what != Q_SLOTS && v.what != Q_ITEMS && v.what != Q_USE) {   // SHELVING, SHOWN: the free slot nearest the crosshair
         const int s = nearest_slot(eye, fwd, p->reach / 1000.f, any_hit && hit.what == Q_STATIC ? hit.dist : 0.f, p->held);
         if (s >= 0) { v.target = s; v.what = Q_SLOTS; }
         // A SHELVED BOOK ONTO THE STACK (the director's FP playtest, FP-9; his rule 2026-12-13, "only when no slot nearby"): while a
@@ -2308,7 +2346,7 @@ bool mm_frame(double now_ms, float dt) {
     if (!typing && !click_spent) {
         if (pressed(in, A.grab) && !ui_spent) {
             if (!holding && v.target >= 0) game::world_cmd_game(OP_GRAB, pe, v.target, 0, 0, 0);
-            else if (holding && v.what == Q_ITEMS && v.target >= 0) game::world_cmd_game(OP_GRAB, pe, v.target, 0, 0, 0);   // stack it
+            else if (holding && (v.what == Q_ITEMS || v.what == Q_USE) && v.target >= 0) game::world_cmd_game(OP_GRAB, pe, v.target, 0, 0, 0);   // stack it (or the Book Drop's lid)
             else if (holding) game::world_cmd_game(OP_PLACE, pe, v.what == Q_SLOTS ? v.target : -1, 0, 0, 0);
         }
         // DROP; while a book has you, HOLD it for a second: that always lets go (b = 1)
@@ -3014,7 +3052,7 @@ extern "C" EMSCRIPTEN_KEEPALIVE void mm_debug_lay(int e, int x_milli, int y_mill
 extern "C" EMSCRIPTEN_KEEPALIVE int mm_debug_page_is_held() { return mm::g_page_is_held ? 1 : 0; }
 extern "C" EMSCRIPTEN_KEEPALIVE int mm_debug_hands_drop() { return int(std::lround(mm::g_hands_drop * 1000.f)); }   // (e2e_pick_stack: mm)
 extern "C" EMSCRIPTEN_KEEPALIVE void mm_debug_hands_cast() { mm::g_hands_cast = true; }
-// (e2e_hands: the reader's page turn, as PageNext turns it -- world_reading_turn and the hands' read_turn; 1 when it turned)
+// (e2e_hands: the reader's page turn, as PageNext turns it -- world_docview_turn and the hands' read_turn; 1 when it turned)
 extern "C" EMSCRIPTEN_KEEPALIVE int mm_debug_page_next() { return mm::debug_page_next(); }
 extern "C" EMSCRIPTEN_KEEPALIVE const char* mm_debug_hands_text() { return mm::g_hands_dbg; }
 // (e2e: the engine's UI band, [base, high): a scene whose HUD is marked ui="1" keeps it there, past bliss_high_index; the
@@ -3024,6 +3062,18 @@ extern "C" EMSCRIPTEN_KEEPALIVE int mm_debug_ui_high() { return int(game::W_enti
 namespace mm { extern char g_objective_dbg[480]; }
 // (e2e: the objectives -- the HUD's line and note this frame -- and how many books Mark Shelf has glowing)
 extern "C" EMSCRIPTEN_KEEPALIVE const char* mm_debug_objective() { return mm::g_objective_dbg; }
+// (e2e_mark_easy: the shelf `item` belongs on, marked, with the whole room's reach or the spell's first)
+extern "C" EMSCRIPTEN_KEEPALIVE int mm_debug_mark_home(int item, int whole_room) {
+    using namespace mm;
+    auto* p = state_of<PlayerState>(T.player, local_player());
+    const int home = item >= 0 && state_of<ItemState>(T.item, item) ? shelf_home_slot(item) : -1;
+    if (!p) return -1;
+    p->mark_slot = home;
+    const i32 ids[2] = { i32(fact_hash("mark.ten")), i32(fact_hash("mark.room")) };
+    for (i32& u : p->upgrades) if (u == ids[0] || u == ids[1]) u = 0;
+    if (whole_room) for (i32 id : ids) for (i32& u : p->upgrades) if (!u) { u = id; break; }
+    return home;
+}
 extern "C" EMSCRIPTEN_KEEPALIVE int mm_debug_mark_glow() { return mm::g_mark_glow_n; }   // (e2e_hands: what the hands play and hold)
 // (e2e_hands, FP-12: the held book's sharp cover, "<wanted>|<set>": wanted "" -- none published; set "" -- not yet streamed)
 extern "C" EMSCRIPTEN_KEEPALIVE const char* mm_debug_held_material() { return mm::g_held_material; }
