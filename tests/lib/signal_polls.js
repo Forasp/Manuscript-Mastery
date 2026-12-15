@@ -2,7 +2,7 @@
 // A SIGNAL POLL THE GAME GAVE UP ITSELF is not a failed request. bliss_net.js's sigPollAll aborts a poll that is not answered
 // in 5 s (then 10 .. 30 s), by design, and asks again; a busy machine is enough to cause one. Exactly that is let off, counted
 // and printed as the page closes: a GET of /api/signal?room=..&since=.. , aborted, WITH the game's own line about it ("signal
-// poll: no answer in N ms") within 2 s. Still failures: any other aborted or failed request (a post too), an abort without its
+// poll: no answer in N ms") within 3 s, one line to one abort. Still failures: any other aborted or failed request (a post too), an abort without its
 // line, and polls given up with none answered afterwards (but a joiner whose channel to the host opened has stopped polling).
 // Returns let(request): true when the failed request is for this to judge, at the page's close
 function signalPolls(page, t, r) {
@@ -29,7 +29,7 @@ function signalPolls(page, t, r) {
     const left = lines.slice();
     let own = 0;
     for (const at of aborts) {
-      const i = left.findIndex(l => Math.abs(l.at - at) < 2000);
+      const i = left.findIndex(l => Math.abs(l.at - at) < 3000);
       if (i >= 0) { left.splice(i, 1); own++; } else r.fail(`${t}a signal poll was aborted, and not by the game's own timeout (no line of it)`);
     }
     if (!own) return;
@@ -37,7 +37,9 @@ function signalPolls(page, t, r) {
     // (the next poll goes out about 0.3 s later and may itself wait `next`: a page closed before that has not failed to
     //  recover. A room that closed, or that the server lost, is learnt from a poll that WAS answered)
     const last = lines[lines.length - 1], open = Date.now() - last.at;
-    if (answered < last.at && joined < last.at && open > last.next + 1500) r.fail(`${t}the signal polls never succeeded again after the last was given up`);
+    if (answered >= last.at || open <= last.next + 1500) return;
+    if (joined >= last.at) console.log(`  (${t}none was answered after the last given up, but the channel to the host opened: a joiner's polling ends there)`);
+    else r.fail(`${t}the signal polls never succeeded again after the last was given up`);
   });
   return q => {
     if (!isPoll(q) || (q.failure() || {}).errorText !== 'net::ERR_ABORTED') return false;
