@@ -815,7 +815,7 @@ void hands_frame(int pe, const PlayerState* p, const float* eye, float yaw, floa
         if (bodies_gen != g_hands_scene_gen) {            // a load: adopt each body's state (bug 1, as the hands below)
             bodies_gen = g_hands_scene_gen;
             const LibraryState* lb0 = library();
-            for (int j = 0; j < 16; ++j) { once_left[j] = 0.f; place_seen[j] = lb0 ? lb0->place_serial : 0; fit_was[j] = 1; spell_was[j] = 1; }
+            for (int j = 0; j < 16; ++j) { once_left[j] = 0.f; place_seen[j] = lb0 ? lb0->place_serial : 0; fit_was[j] = 1; spell_was[j] = 1; last_clip[j] = 0; }   // (its clip stopped with the old world)
         }
         if (!mine) {
             const LibraryState* lb = library();
@@ -841,7 +841,7 @@ void hands_frame(int pe, const PlayerState* p, const float* eye, float yaw, floa
         }
         // its held book at the waist (SOCKET_Carry); the local player's goes to the hands below
         const int want = (!mine && bp->held >= 0) ? bp->held : -1;
-        if (carried[i] != want) {
+        if (carried[i] != want || (want >= 0 && game::world_attached_to(want) != body)) {   // (or let go of by a load: the same book, held before it and after)
             if (carried[i] >= 0 && game::world_attached_to(carried[i]) == body) each_drawn_part(carried[i], [](int x) { game::world_detach(x); });
             if (want >= 0) {
                 const Held hd = held_of(want);
@@ -1026,7 +1026,8 @@ void hands_frame(int pe, const PlayerState* p, const float* eye, float yaw, floa
     static bool in_grip = false;
     static Held in_hand_dims{ 0.028f, 0.23f, false };
     const int want = p->held >= 0 ? p->held : -1;
-    if (in_hand != want || reseat || in_grip != grip) {
+    // (or let go of by a load, the same thing held before it and after: an attachment goes with the world it was made in)
+    if (in_hand != want || reseat || in_grip != grip || (want >= 0 && game::world_attached_to(want) != hands)) {
         if (in_hand >= 0 && game::world_attached_to(in_hand) == hands) each_drawn_part(in_hand, [](int x) { game::world_detach(x); });
         in_hand_dims = held_of(want);
         const char* sock = grip ? "SOCKET_Grip_R" : contract && in_hand_dims.doc ? "SOCKET_Letter" : stack_socket;
@@ -1052,6 +1053,8 @@ void hands_frame(int pe, const PlayerState* p, const float* eye, float yaw, floa
     {
         static int held_e = -1;
         static std::string held_shown, stand_shown[3];
+        static int covers_gen = -1;                        // (a load: every book is in its own cover again)
+        if (covers_gen != g_hands_scene_gen) { covers_gen = g_hands_scene_gen; held_e = -1; held_shown.clear(); for (std::string& s : stand_shown) s.clear(); }
         if (held_e != want) { if (held_e >= 0 && !held_shown.empty()) game::world_mesh_material(held_e, ""); held_shown.clear(); held_e = want; }
         held_cover_apply(want, want >= 0 ? held_cover_of(want) : "", held_shown);
         std::snprintf(g_held_material, sizeof(g_held_material), "%s|%s", want >= 0 ? held_cover_of(want) : "", held_shown.c_str());

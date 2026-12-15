@@ -228,6 +228,13 @@ const NAMES = ['Title', 'Title Row 1', 'Title Row 4', 'Title Card', 'Sound Panel
             if (await until(async () => !(await game.shown(page, again['Sound Panel'])), 30)) r.ok('...and its Back button closes it');
             else r.fail('after Continue, Settings\' Back button did nothing');
           }
+          // ...and what was held before the load and after it (the letter) is in the hands, not left where the scene had it
+          await page.keyboard.press('Escape'); await game.frames(page, 40);
+          const ht = await page.evaluate(() => UTF8ToString(Module._mm_debug_hands_text()));
+          const at = /^hands (\d+),.* held (-?\d+) .* attached to (-?\d+) /.exec(ht);
+          if (at && at[2] !== '-1' && at[1] === at[3] && !/not drawn/.test(ht)) r.ok('after Continue, the held letter is in the hands');
+          else r.fail(`after Continue, the held letter is not in the hands (${ht})`);
+          await shot('08_continued_in_play');
         }
       } else r.fail('Escape did not close the pause card');
     }
