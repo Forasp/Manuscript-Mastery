@@ -234,6 +234,7 @@ int runs_overflowed();                     // slots the last tick's run table co
 int library_pct_now();                     // the house so far: every room's places put right, in percent
 bool upgrade_panel_open();                 // the upgrade panel (U) is open on this screen (presentation)
 bool pause_card_open();                    // the pause card (Esc): presentation
+bool menu_holds_screen();                  // a menu or a panel holds the screen (not a page, the journal or a prompt)
 bool title_open();                         // the title and main menu is up (presentation; once a page load)
 bool high_contrast();                      // Settings > High contrast (this player's own, kept in the browser)
 bool dev_mode();                           // the debug keys answer (native builds; a browser with the pref mm.dev=1; never in an MM_PUBLIC_BUILD)
