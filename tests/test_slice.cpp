@@ -302,12 +302,20 @@ static void go_to(int e) {
         return game::world_phys_raycast(Vec3fp{ milli_fp(mu(px)), milli_fp(mu(y + 0.38f)), milli_fp(mu(pz)) },
                                         Vec3fp{ fp::from_int(0), fp::from_int(-1), fp::from_int(0) }, milli_fp(mu(0.8f)), 1u, &g, -1);
     };
+    // (and the keeper STAYS there: stood on it for three ticks, still at the storey's height -- a case whose collider is a
+    //  hollow shell reads clear from inside and has a floor (its own base), and a keeper set in it climbed to its top,
+    //  2.4 m over the Ash Stack's lower shelves: the trial merge with the scene re-author, 1655 checks)
+    auto stays = [&](float px, float pz) {
+        put_player3(px, y, pz);
+        ticks(3);
+        return std::fabs(X(g_pl, 1) - y) < 0.1f;
+    };
     const float cand[4][2] = { { dx, dz }, { -dx, -dz }, { -dz, dx }, { dz, -dx } };
     int pick = 0;
-    while (pick < 4 && !clear(ex + cand[pick][0] * 0.9f, ez + cand[pick][1] * 0.9f)) ++pick;
+    while (pick < 4 && !(clear(ex + cand[pick][0] * 0.9f, ez + cand[pick][1] * 0.9f) && stays(ex + cand[pick][0] * 0.9f, ez + cand[pick][1] * 0.9f))) ++pick;
     static int told = 0;
     if (pick > 0 && told++ < 400)
-        std::printf("  (go_to %s: 0.9 m toward the room's centre is inside something, or over no floor, at height %.1f; %s)\n", object_name(e), y,
+        std::printf("  (go_to %s: 0.9 m toward the room's centre is inside something, over no floor, or not where a keeper stays, at height %.1f; %s)\n", object_name(e), y,
                     pick < 4 ? (pick == 1 ? "the other way is clear" : "a side is clear") : "nowhere clear: the old spot");
     if (pick >= 4) pick = 0;
     put_player3(ex + cand[pick][0] * 0.9f, y, ez + cand[pick][1] * 0.9f);
