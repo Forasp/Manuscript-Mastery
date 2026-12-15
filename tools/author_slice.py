@@ -2414,8 +2414,9 @@ def build(books_by_room, spec):
 
     # ---- the books: the mess on the floors, and the few that are somewhere particular ----
     special = {
-        'register-of-keepers-seventh': ('vestibule', 'at', (hopper_in[0], 0.2, hopper_in[2] + 0.12), 90),
-        'goodnight-seawall': ('vestibule', 'at', (hopper_in[0], 0.2, hopper_in[2] - 0.12), 90),
+        # (on the hopper's floor; the Seventh's register at the far side, in view over the near one)
+        'register-of-keepers-seventh': ('vestibule', 'at', (hopper_in[0], 0.15, hopper_in[2] - 0.12), 90),
+        'goodnight-seawall': ('vestibule', 'at', (hopper_in[0], 0.15, hopper_in[2] + 0.12), 90),
         'loop-diary-of-a-june-snow': ('vestibule', 'at', at(hop, hopy, (0, 0.95, -0.15)), 90),
         # THE LETTER ON THE DESK (the lead's call, 2026-11-28, writing's onboarding gap 5): in view at New Game, read with F,
         # and its rack by the desk is the first "own place" lesson (its home stays the rack)
