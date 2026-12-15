@@ -1366,6 +1366,7 @@ void library_sim_tick(u64) {
     ProfLap lap;
     season_ring_tick(lib);
     drop_lid_tick(lib);
+    glass_lid_tick(lib);
     MM_LAP(lap, "mm.lib.season_ring");
     if (!lib->started) {
         ledger_earn_all(*reinterpret_cast<Ledger*>(lib->ledger), cat.start);
