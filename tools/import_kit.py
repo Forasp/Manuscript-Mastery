@@ -23,6 +23,8 @@ import urllib.error
 import urllib.request
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(ROOT, 'tools'))
+import case_backs       # noqa: E402
 MODELS = os.path.join(ROOT, 'project', 'assets', 'models')
 OUT = os.path.join(ROOT, 'tools', 'kit_parts.json')
 PROJECT = 'ManuscriptMastery'
@@ -180,6 +182,7 @@ def main():
         ps = [p if isinstance(p, str) else p.get('name') for p in (r.get('parts') or [name])]
         for p in ps:
             share_maps(p, seen)
+        case_backs.close_case(ASSETS, name)    # a themed bookcase: its back closed to its frame, its LODs too
         parts[name] ={'parts': ps, 'colliders': bool(r.get('colliders'))}
         print(f'{name:28s} parts={len(ps)} colliders={"yes" if r.get("colliders") else "no"}')
     # THE AO CHECK: every ORM a part of this run points at has R = 255 everywhere, else the import fails
