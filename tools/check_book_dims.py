@@ -9,6 +9,9 @@ board, a volume's binding, a painted cover, its form's blank) is checked against
   axes      THE BOOK CONVENTION: thickness on x, height on y, width on z, the spine on -z, the base at y 0. A mesh that
             breaks it (SM_Book_CaseBox: wide on x, thin on z) is turned to meet it by author_slice.book_axes; one it
             cannot turn is an error
+  set       every volume of a bound work has the work's binding (counted under form): binding_variants.json lists the
+            volumes the book data has, no fewer and no more (art/tools/bindings.py writes it; two sets stood one volume short,
+            their last in plain cloth with no title)
 
   python tools/check_book_dims.py [--writing DIR]      exit 1 on any disagreement (each printed)
 """
@@ -47,6 +50,11 @@ def main():
     books = [b for r in A.load_books(a.writing).values() for b in r if b.get('kind') != 'document']
     bad = collections.defaultdict(list)
     turned = collections.Counter()
+    ids = {b['id'] for b in books}
+    series = lambda i: re.sub(r'\.v\d+$', '', i)
+    bound = {series(i) for i in A.BINDINGS}
+    for i in sorted(i for i in A.BINDINGS if i not in ids and series(i) in {series(k) for k in ids}):
+        bad['form'].append(f'{i}: binding_variants.json binds it, and no such volume is in the book data')
     for b in books:
         form = A.call_parts(b['call'])[3] if b.get('call') else ''
         if b['id'] in A.DISPLAY and A.DISPLAY[b['id']].get('mesh') in A.KIT:
@@ -57,6 +65,8 @@ def main():
             mesh, how = A.COVERS[b['id']]['mesh'], 'cover'
         else:
             mesh, how = A.BLANK.get(form, 'SM_Book_Octavo'), 'blank'
+        if how == 'blank' and form != 'c' and series(b['id']) in bound:
+            bad['form'].append(f"{b['id']}: the rest of its set is bound, and it is not in binding_variants.json")
         fam = FAMILY.get(form)
         if fam and not any(f in mesh for f in fam):
             bad['form'].append(f"{b['id']}: its call says {form or 'octavo'!r} ({b.get('call')}), its {how} mesh is {mesh}")
