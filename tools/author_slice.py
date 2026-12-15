@@ -1244,7 +1244,13 @@ def unoverlap():
     def kept_out(room, A):
         """Its footprint (centre and corners) in the room's furniture and fixtures (the mess's own avoid rects: the
         statics this pass cannot see -- b86061de's triage: a book slid under the Memory Theatre's reading chair)."""
-        if room is None or not getattr(room, 'avoid', None):
+        if room is None:
+            return False
+        x, z = A[0][0], A[0][2]                          # (and off its floor: into a wall, or out past a round one)
+        sq = getattr(room, 'floor_squares', None)
+        if sq and not any(q[0] <= x <= q[2] and q[1] <= z <= q[3] for q in sq) or math.hypot(x - room.ox, z) > getattr(room, 'round', 1e9):
+            return True
+        if not getattr(room, 'avoid', None):
             return False
         g = avoid_of.get(id(room))
         if g is None or g[0] != len(room.avoid):
@@ -2038,16 +2044,20 @@ def scatter(rng, room, rect, n, y=FLOOR_LIFT):
     # Stair's opening, fell 8 m when touched): a point 15 cm inside one of the room's ground-floor squares, where it has them
     squares = room.__dict__.get('floor_squares') or []
     sq = _RectGrid(squares) if squares else None
-    on_floor = (lambda x, z: any(a[0] + 0.15 <= x <= a[2] - 0.15 and a[1] + 0.15 <= z <= a[3] - 0.15 for a in sq.at(x, z))) if sq else (lambda x, z: True)
+    round_ = room.__dict__.get('round')                  # (a round room: its floor's corners lie outside its wall)
+    in_wall = (lambda x, z: math.hypot(x - room.ox, z) <= round_) if round_ else (lambda x, z: True)
+    on_floor = (lambda x, z: in_wall(x, z) and any(a[0] + 0.15 <= x <= a[2] - 0.15 and a[1] + 0.15 <= z <= a[3] - 0.15 for a in sq.at(x, z))) if sq else in_wall
     for _ in range(n):
         # half a metre apart; where the floor runs out (the Long Stair's landings hold fewer than its volumes),
         # closer: 0.3 m, then 0.22 m (a book's footprint is under 0.2 m), and only then anywhere, reported
-        for gap2, tries in ((0.25, 300), (0.09, 300), (0.0484, 400), (0.0, 400), (None, 200)):   # (0: on the floor, any gap; None: on the floor, clear or not)
+        for gap2, tries in ((0.25, 300), (0.09, 300), (0.0484, 400), (0.0, 400), (None, 200)):   # (0: on the floor, any gap; None: out of the furniture itself)
             for _try in range(tries):
                 x = rng.uniform(rect[0], rect[2])
                 z = rng.uniform(rect[1], rect[3])
                 if not on_floor(x, z) or (gap2 is not None and not clear_of_doors(x, z)):
                     continue
+                if gap2 is None and any(a[0] <= x <= a[2] and a[1] <= z <= a[3] for a in avoid.at(x, z)):
+                    continue                         # never in or behind a case or a desk, where no keeper can reach it
                 if gap2 is None or (all(not (a[0] - 0.3 <= x <= a[2] + 0.3 and a[1] - 0.3 <= z <= a[3] + 0.3) for a in avoid.at(x, z)) and
                                     all((x - p[0]) ** 2 + (z - p[2]) ** 2 > gap2 for p in grid.near(x, z))):
                     break

@@ -116,6 +116,7 @@ def lodestone_stack(S, R, bays, slots, books, special):
 
 # ============================================================================ 30. FLETT'S SHELVES
 def flett_shelves(S, R, bays, slots, books, special):
+    R.round = 8.9                                     # inside its round wall: nothing strewn in the floor's corners beyond it
     li, lpos, lyaw = by_note(R, 'SM_Lectern', 'the logbook lectern')
     R.used.add(li)
     R.piece('SM_Lectern', 'The Logbook Lectern', lpos, lyaw)

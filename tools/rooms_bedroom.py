@@ -293,9 +293,9 @@ def place_extras(S, rooms, rng, floors):
         if t:
             mr.update(tint_r=t[0], tint_g=t[1], tint_b=t[2])
         S.rigid_item(R, name, item, mesh, mr, p, rng.uniform(0, 360), half, mass, radius=0.18)
-    LS = rooms['long-stair']
+    LS = rooms['long-stair']                          # (on the half of the first landing the stair reaches)
     S.rigid_item(LS, 'The Enchanted Collar', 'novel-collar', 'SM_WakefulCollar', {'mesh': K['SM_WakefulCollar']['parts'][0]},
-                 LS.E(-3.2, 6.4, 3.0 + S.FLOOR_LIFT), 30, (0.07, 0.02, 0.07), 0.05, radius=0.15)
+                 LS.E(-0.5, 3.0, 3.0 + S.FLOOR_LIFT), 30, (0.07, 0.02, 0.07), 0.05, radius=0.15)
 
 
 def FLOORS(rooms):
