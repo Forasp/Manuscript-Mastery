@@ -298,6 +298,35 @@ const game = {
     }
     return true;
   }, e),
+  // WHAT IS UP BUT CANNOT BE SEEN: every UI node that is shown, every parent with it, and says something or takes the
+  // pointer, yet has no size on the screen -- or sits in a parent that has none -- or takes the pointer wholly off the
+  // screen. A panel like that holds the keys while the player sees nothing, and its text and its visible flag both say it is
+  // there (the live Settings freeze; a card no test noticed was missing). [] is right; call it with each menu open
+  unsized: page => page.evaluate(() => {
+    const M = Module, out = [], c = document.querySelector('canvas').getBoundingClientRect();
+    const rect = e => [0, 1, 2, 3].map(k => M._bliss_ui_rect(e, k)), none = q => !(q[2] >= 1 && q[3] >= 1);
+    const name = e => (M._bliss_object_name ? UTF8ToString(M._bliss_object_name(e)) : '') || '#' + e;
+    for (let i = 0, e; (e = M._bliss_ui_at(i)) >= 0 && i < 100000; i++) {
+      const p = M._bliss_ui_text(e), text = p ? UTF8ToString(p).trim() : '', takes = M._bliss_ui_get(e, 1) >= 0.5;
+      if (!text && !takes) continue;
+      let shown = true, hollow = -1;
+      for (let k = e; k > 0 && k !== 0xFFFFFFFF && shown; k = M._bliss_ui_parent(k)) {
+        if (M._bliss_ui_get(k, 0) < 0.5) shown = false;
+        else if (hollow < 0 && none(rect(k))) hollow = k;
+      }
+      if (!shown) continue;
+      const q = rect(e), off = takes && (q[0] >= c.width || q[1] >= c.height || q[0] + q[2] <= 0 || q[1] + q[3] <= 0);
+      if (hollow >= 0 || off) out.push(`${name(e)}${text ? ` "${text.slice(0, 40)}"` : ''}: ` +
+        (hollow >= 0 ? `${hollow === e ? 'no size' : `inside ${name(hollow)}, which has no size`} (${rect(hollow).map(v => Math.round(v)).join(' ')})` : `off the screen (${q.map(v => Math.round(v)).join(' ')})`));
+    }
+    return out;
+  }),
+  // ...as a check, for a test's reporter
+  async drawn(page, r, what) {
+    const bad = await game.unsized(page);
+    if (!bad.length) r.ok(`${what}: everything that is up has a size on the screen`);
+    else r.fail(`${what}: ${bad.length} up but not to be seen: ${bad.slice(0, 6).join('; ')}`);
+  },
   // (THE UI BAND TOO, bliss 90f1abf: a scene whose HUD is marked ui="1" keeps it in [ui_base, ui_high), past high_index --
   //  mm_debug_ui_base / mm_debug_ui_high; every scan of names or HUD texts walks both ranges)
   hud: page => page.evaluate(() => {

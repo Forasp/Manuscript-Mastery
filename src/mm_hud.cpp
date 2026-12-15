@@ -1366,7 +1366,7 @@ void hud_frame(int, HudState* h, float dt_ms) {
                             if (t < 0) continue;
                             const float g[][2] = { { bliss::UIF_ANCHOR_MIN_X, 0.f }, { bliss::UIF_ANCHOR_MIN_Y, 0.f }, { bliss::UIF_ANCHOR_MAX_X, 1.f },
                                                    { bliss::UIF_ANCHOR_MAX_Y, 0.f }, { bliss::UIF_OFFSET_L, 23.f }, { bliss::UIF_OFFSET_T, 19.f + 28.f * float(k) },
-                                                   { bliss::UIF_OFFSET_R, -23.f }, { bliss::UIF_OFFSET_B, 43.f + 28.f * float(k) },
+                                                   { bliss::UIF_OFFSET_R, 23.f }, { bliss::UIF_OFFSET_B, -(43.f + 28.f * float(k)) },   // (measured inward)
                                                    { bliss::UIF_TEXT_SIZE, k == 0 ? 18.f : 14.f }, { bliss::UIF_ALIGN, k == 0 ? 1.f : 0.f },
                                                    { bliss::UIF_FG_R, k == 0 ? 0.831f : 0.937f }, { bliss::UIF_FG_G, k == 0 ? 0.698f : 0.910f },
                                                    { bliss::UIF_FG_B, k == 0 ? 0.416f : 0.839f }, { bliss::UIF_FG_A, 1.f }, { bliss::UIF_BG_A, 0.f },
