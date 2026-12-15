@@ -80,7 +80,8 @@ static void make_hit(int e) { if (e >= 0) game::world_ui_set(e, bliss::UIF_INTER
 // own (its fill the track's one child). Made under the line's UiText the first time wanted, hidden when not
 static const int LINE_SLOTS = 3;
 int line_node(int line, bool want, int slot) {
-    static int lines[LINE_SLOTS][192], nodes[LINE_SLOTS][192], n[LINE_SLOTS] = {};
+    static int lines[LINE_SLOTS][192], nodes[LINE_SLOTS][192], n[LINE_SLOTS] = {}, stamp = -1;
+    if (stamp != hud_stamp()) { stamp = hud_stamp(); for (int& c : n) c = 0; }   // (a load: another node may have one's number now)
     auto& ents = game::W_entities();
     int* L = lines[slot]; int* N = nodes[slot]; int& cnt = n[slot];
     for (int k = 0; k < cnt; ++k)
@@ -266,7 +267,7 @@ const char* on_pad(const char* s) {
 void set_status(int first_line, const char* text) {
     text = on_pad(text);
     static int box = -2, stamp = -1;
-    const int st = int(game::W_comps().instance_count(u32(T.hud)));
+    const int st = hud_stamp();
     if (box == -2 || st != stamp) { stamp = st; box = find_object("HUD Status"); }
     if (box >= 0) set_lines(box, text, 92);
     else set_text(first_line, text);
@@ -928,7 +929,8 @@ void hud_frame(int, HudState* h, float dt_ms) {
         set_text(h->hint, "");
         // READING, it stands below the reader's panel (design ruling, playtest 2026-11-27d: "the green line at the bottom of the
         // reading panel is nearly invisible", drawn over the panel's foot); else under the crosshair, as authored
-        static int at_reader = -1;
+        static int at_reader = -1, at_stamp = -1;
+        if (at_stamp != hud_stamp()) { at_stamp = hud_stamp(); at_reader = -1; }
         const int want_reader = p->reading >= 0 ? 1 : 0;
         if (h->hint >= 0 && want_reader != at_reader) {
             at_reader = want_reader;
@@ -941,7 +943,7 @@ void hud_frame(int, HudState* h, float dt_ms) {
     //      new line still reads "Q / N  cast, next spell"; that line is put right once a scene ----
     {
         static int fixed_for = -1;
-        const int st = int(game::W_comps().instance_count(u32(T.hud)));
+        const int st = hud_stamp();
         if (st != fixed_for) {
             fixed_for = st;
             auto& ents = game::W_entities();
@@ -1036,7 +1038,7 @@ void hud_frame(int, HudState* h, float dt_ms) {
         // with its line's text. A new objective fades in over 0.4 s; the note fades in over 0.25 s and out over its last 0.8
         {
             static int line_m = -2, note_m = -2, stamp = -1;
-            const int st = int(game::W_comps().instance_count(u32(T.hud)));        // (a scene (re)loaded: find them again)
+            const int st = hud_stamp();        // (a scene (re)loaded: find them again)
             if (line_m == -2 || st != stamp) { stamp = st; line_m = find_object("HUD Objective Mark"); note_m = find_object("HUD Objective Note Mark"); }
             static char shown_obj[200] = "";
             static float obj_in_ms = 0.f;
@@ -1104,7 +1106,7 @@ void hud_frame(int, HudState* h, float dt_ms) {
                N_DIFF, N_DIFF_T, N_PAUSE, N_PCARD, N_PTITLE, N_CONTROLS, N_DIV, N_COUNT };
         static int med[6], med_g[6], chip[4], chip_t[4], res[5], res_i[5], res_t[5], pbtn[6], pbtn_t[6];
         static int stamp = -1;
-        const int st = int(game::W_comps().instance_count(u32(T.hud)));
+        const int st = hud_stamp();
         if (st != stamp) {
             stamp = st;
             for (Node& n : nodes) n.id = find_object(n.name);
@@ -1154,7 +1156,8 @@ void hud_frame(int, HudState* h, float dt_ms) {
             }
             if (!std::strcmp(rid, "lodestone-stack") || (p->fit && !p->gentle)) set_acc(0.745f, 0.612f, 0.922f);   // violet #BE9CEB
             static float shown_acc[3] = { -1, -1, -1 };
-            static int shown_hc = -1;
+            static int shown_hc = -1, shown_stamp = -1;          // (a load's HUD wears the authored colours: High contrast was lost)
+            if (shown_stamp != stamp) { shown_stamp = stamp; shown_hc = -1; }
             const int hc = high_contrast() ? 1 : 0;
             const float ba = hc ? 0.6f : 0.38f;                // the accent borders (High contrast: 60 %, about 3:1 on the ink)
             std::memcpy(g_icon_tint, acc, sizeof(acc));          // (the menu panels' icons wear it too)
@@ -1387,10 +1390,10 @@ void hud_frame(int, HudState* h, float dt_ms) {
             {   // ...AND FROM THE TITLE, THE TITLE'S PICTURE: the title screen stands aside for Settings, and it is what covers
                 // the house while that still loads (a bare wall, an unfinished room, the HUD of a game not begun). Its picture
                 // stands here instead, darkened, over the shade and the HUD and under the Settings card
-                static int art = -1, art_for = -1;
+                static int art = -1, art_for = -1, art_stamp = -1;
                 const int dim = N(N_PAUSE);
-                if (dim >= 0 && dim != art_for) {
-                    art_for = dim;
+                if (dim >= 0 && (dim != art_for || hud_stamp() != art_stamp)) {
+                    art_for = dim; art_stamp = hud_stamp();
                     art = game::world_ui_add(dim, bliss::UI_PANEL);
                     const float g[][2] = { { bliss::UIF_ANCHOR_MIN_X, 0.f }, { bliss::UIF_ANCHOR_MIN_Y, 0.f }, { bliss::UIF_ANCHOR_MAX_X, 1.f },
                                            { bliss::UIF_ANCHOR_MAX_Y, 1.f }, { bliss::UIF_OFFSET_L, 0.f }, { bliss::UIF_OFFSET_T, 0.f },
@@ -1409,10 +1412,10 @@ void hud_frame(int, HudState* h, float dt_ms) {
             ui(N(N_CONTROLS), bliss::UIF_VISIBLE, controls_open() ? 1.f : 0.f);
             {   // PAUSE > CONTROLS ON A PAD (fp-engine, 2026-12-08): the card's lines are the keys (tools/hud_ops.py); with a
                 // pad in use a sheet of the pad's buttons covers them (made at run time under the card, the card's colours)
-                static int sheet = -1, sheet_for = -1;
+                static int sheet = -1, sheet_for = -1, sheet_stamp = -1;
                 const int card = N(N_CONTROLS);
-                if (card >= 0 && card != sheet_for) {
-                    sheet_for = card;
+                if (card >= 0 && (card != sheet_for || hud_stamp() != sheet_stamp)) {
+                    sheet_for = card; sheet_stamp = hud_stamp();
                     sheet = game::world_ui_add(card, bliss::UI_PANEL);
                     if (sheet >= 0) {
                         const float f[][2] = { { bliss::UIF_ANCHOR_MIN_X, 0.f }, { bliss::UIF_ANCHOR_MIN_Y, 0.f }, { bliss::UIF_ANCHOR_MAX_X, 1.f },
@@ -1450,7 +1453,8 @@ void hud_frame(int, HudState* h, float dt_ms) {
             }
             if (pause_card_open()) {
                 // (in a session the card pauses no one: the director, 2026-11-28; late-join's spec 2: it says so)
-                static int shown_coop = -1;
+                static int shown_coop = -1, coop_stamp = -1;
+                if (coop_stamp != stamp) { coop_stamp = stamp; shown_coop = -1; }
                 const int coop = net_present_count() > 1 ? 1 : 0;
                 if (coop != shown_coop) {
                     shown_coop = coop;
@@ -1478,7 +1482,7 @@ void hud_frame(int, HudState* h, float dt_ms) {
         static int root = -2, stamp = -1;
         static int rows[7], row_t[7], row_n[7], card = -1, opt[3], opt_n[3], opt_l[3], cred = -1, cred_body = -1, card_note = -1;
         static bool shown = false, texts = false;
-        const int st = int(game::W_comps().instance_count(u32(T.hud)));
+        const int st = hud_stamp();
         if (root == -2 || st != stamp) {
             stamp = st; root = find_object("Title"); shown = false; texts = false;
             char nm[48];
@@ -1656,7 +1660,7 @@ void hud_frame(int, HudState* h, float dt_ms) {
     {
         static int panel = -2, stamp = -1;
         static bool shown = false;
-        const int st = int(game::W_comps().instance_count(u32(T.hud)));
+        const int st = hud_stamp();
         if (panel == -2 || st != stamp) { stamp = st; panel = find_object("Run Panel"); shown = false; }
         const LibraryState* lib = library();
         // the upgrade (U), bag (B) and crafting (Y) panels share the run panel's node (one is open at a time)
@@ -1741,7 +1745,7 @@ void hud_frame(int, HudState* h, float dt_ms) {
     {
         static int panel = -2, stamp = -1, hands = -1;
         static bool shown = false;
-        const int st = int(game::W_comps().instance_count(u32(T.hud)));
+        const int st = hud_stamp();
         if (panel == -2 || st != stamp) { stamp = st; panel = find_object("Hand Stack"); hands = find_object("Keeper Hands"); shown = false; }
         int n = 0;
         for (i32 s : p->stack_items) n += s >= 0 ? 1 : 0;

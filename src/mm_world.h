@@ -236,6 +236,10 @@ bool upgrade_panel_open();                 // the upgrade panel (U) is open on t
 bool pause_card_open();                    // the pause card (Esc): presentation
 bool menu_holds_screen();                  // a menu or a panel holds the screen (not a page, the journal or a prompt)
 bool title_open();                         // the title and main menu is up (presentation; once a page load)
+// WHICH HUD THIS IS: changes when a scene is loaded (a save, a new run), whose HUD is the authored one again: what was set
+// on its nodes as the game ran (which take the mouse, the rows and buttons made) is to be done again. The number of HUDs
+// alone does not tell: a reloaded scene has one too, with the same node numbers, and no menu took a click after a load
+int hud_stamp();
 bool high_contrast();                      // Settings > High contrast (this player's own, kept in the browser)
 bool dev_mode();                           // the debug keys answer (native builds; a browser with the pref mm.dev=1; never in an MM_PUBLIC_BUILD)
 int title_sel();                           // its chosen row (0 Continue .. 6 Quit)
