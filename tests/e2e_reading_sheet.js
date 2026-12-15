@@ -5,6 +5,7 @@
 //   * the letter opens on the sheet's art (reading_sheet), with no drop cap anywhere on its first page;
 //   * when the letter runs to a second page, turning to it shows the sheet's back (reading_sheet_back), turning back its
 //     front, the page count the same throughout;
+//   * while it is read the small letter in the hands is not drawn (the page is the letter), and it is back when it closes;
 //   * a book (the Short Key) still opens on a book's art, its title without a drop cap, its text with one.
 // A screenshot at each step goes to --shots (default build/review-shots/reading_sheet). Fails on any console or page
 // error, failed request or HTTP error (tests/lib/e2e_game.js watchedPage).
@@ -53,6 +54,12 @@ const r = L.reporter();
     });
     const waitView = async (ok, frames) => { let v = await view(); for (let k = 0; k < frames && !ok(v); k += 5) { await game.frames(H, 5); v = await view(); } return v; };
     const say = v => JSON.stringify(v);
+    // the held thing, drawn or not: its drawn parts' own flag is the hands' (mm_player.cpp hands_behind_menus says so)
+    const pageIsHeld = () => H.evaluate(() => /the page is the held/.test(UTF8ToString(Module._mm_debug_hands_text())));
+    const once = async (what, open) => {
+      if (await pageIsHeld() === open) r.ok(open ? `${what} read: the one in the hands is not drawn` : `${what} closed: it is in the hands again`);
+      else r.fail(open ? `${what} read, and still drawn in the hands beside its page` : `${what} closed, and not back in the hands`);
+    };
 
     // ---- 1. the letter: a sheet, no drop cap ----
     await H.keyboard.press('KeyF');
@@ -64,6 +71,7 @@ const r = L.reporter();
     else r.fail(`the letter did not open on reading_sheet (${say(v)})`);
     if (v.open && !v.caps.length) r.ok('no drop cap on the letter: not its title, not its text');
     else r.fail(`a drop cap on the letter (${say(v)})`);
+    await once('the letter', true);
 
     // ---- 2. its back, when it has one ----
     if (v.open && v.pages > 1) {
@@ -83,6 +91,9 @@ const r = L.reporter();
     v = await waitView(x => !x.open, 120);
     if (!v.open) r.ok('F closes it');
     else r.fail('F did not close the letter');
+    await game.frames(H, 20);
+    await once('the letter', false);
+    await shot('02b_letter_closed');
 
     // ---- 3. a book is still a book, its title without a drop cap ----
     await game.cmd(H, OP.PLACE, pl, -1); await game.frames(H, 40);
@@ -96,6 +107,7 @@ const r = L.reporter();
     await shot('03_book');
     if (v.open && /^reading_/.test(v.art) && !/sheet/.test(v.art)) r.ok(`a book still opens on a book (${v.art})`);
     else r.fail(`the Short Key did not open on a book's art (${say(v)})`);
+    await once('the book', true);
     if (v.open && !v.caps.includes(0)) r.ok('its title has no drop cap');
     else r.fail(`the book's title has a drop cap (${say(v)})`);
     if (v.caps.some(at => at > 0)) r.ok('its text still opens with one');

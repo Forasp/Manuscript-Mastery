@@ -1094,21 +1094,25 @@ void hands_frame(int pe, const PlayerState* p, const float* eye, float yaw, floa
 
 // NO HANDS BEHIND A MENU (the Letter of Appointment stood over the Settings' lower rows): while a menu holds the screen the
 // keeper's own hands, what they hold and the stack under it are not drawn. A page being read, the journal and the small
-// cards are not menus (menu_holds_screen): there the hands stay. Drawing only: they keep their pose and their place, so
+// cards are not menus (menu_holds_screen): there the hands stay. And THE OPEN PAGE IS THE HELD THING: while what the keeper
+// holds is the thing being read, it is on the screen as the page, and the small one in the hands is not drawn (the letter
+// stood beside its own sheet, the book lay under itself). Drawing only: they keep their pose and their place, so
 // they come back as they were on the frame the menu goes; a held lamp still lights the room
 void hands_behind_menus(const PlayerState* p) {
     static int item = -1;                                  // the held thing not drawn now
     static bool hidden = false;
     const int hands = find_object("Keeper Hands");
-    const bool hide = menu_holds_screen();
-    if (hands < 0 || (!hide && !hidden)) return;
+    const bool hide = menu_holds_screen(), page = p->held >= 0 && p->reading == p->held;
+    if (hands < 0 || (!hide && !hidden && !page && item < 0)) return;
     auto& ents = game::W_entities();
     auto show = [&](int e, bool on) {
         if (e >= 0 && ents.is_object(e)) each_drawn_part(e, [on](int x) { game::world_mesh_shown(x, on); });
     };
-    const int held = hide ? p->held : -1;
-    if (item != held) { show(item, true); item = held; }   // (set down, or the menu gone: drawn again)
+    const int held = hide || page ? p->held : -1;
+    if (item != held) { show(item, true); item = held; }   // (set down, the menu gone or the page closed: drawn again)
     show(held, false);
+    if (page && !hide && std::strlen(g_hands_dbg) + 24 < sizeof(g_hands_dbg)) std::strcat(g_hands_dbg, "; the page is the held");
+    if (!hide && !hidden) return;                          // (the hands themselves: only a menu hides them)
     show(hands, !hide);
     for (int c = ents.first_child(hands); c >= 0 && ents.is_object(c); c = ents.next_sibling(c)) show(c, !hide);
     if (hide)                                              // (shown, hands_frame says each frame which of them are)
