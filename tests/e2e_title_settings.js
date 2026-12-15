@@ -25,7 +25,7 @@ const WEB = path.resolve(L.arg('web', path.join(L.ROOT, 'build', 'web', 'bliss')
 const SHOTS = path.resolve(L.arg('shots', path.join(L.ROOT, 'build', 'review-shots', 'title_settings')));
 const EDGE = L.edge();
 const r = L.reporter();
-const NAMES = ['Title', 'Title Row 1', 'Title Row 4', 'Title Card', 'Sound Panel', 'Setting: Text Value', 'Sound: Master Value'];
+const NAMES = ['Title', 'Title Row 0', 'Title Row 1', 'Title Row 4', 'Title Card', 'Sound Panel', 'Setting: Text Value', 'Sound: Master Value'];
 
 (async () => {
   fs.mkdirSync(SHOTS, { recursive: true });
@@ -58,7 +58,7 @@ const NAMES = ['Title', 'Title Row 1', 'Title Row 4', 'Title Card', 'Sound Panel
       await page.mouse.move(x, y); await game.frames(page, 4);
       await page.mouse.down(); await game.frames(page, 2); await page.mouse.up(); await game.frames(page, 6);
     };
-    const click = async e => { const [x, y, w, h] = await rect(e); await clickAt(x + w / 2, y + h / 2); };
+    const click = async e => { if (e === undefined) throw new Error('a click on a node this test never looked up (NAMES)'); const [x, y, w, h] = await rect(e); await clickAt(x + w / 2, y + h / 2); };
     const openSettings = async why => {
       await click(ids['Title Row 4']);
       const ok = await until(async () => (await shown('Sound Panel')) && !(await shown('Title')), 30);
