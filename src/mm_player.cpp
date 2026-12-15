@@ -34,6 +34,8 @@
 namespace mm {
 
 bool sound_panel_frame(const bliss::InputSystem& in, float dt_ms);   // mm_settings.cpp: true while it has the keys
+bool learned_popup_open();                                            // mm_settings.cpp: the "learned" card is up
+bool learned_popup_frame(const bliss::InputSystem& in, int body, bool blocked);
 bool sound_panel_open();
 void sound_panel_set_open(bool on);
 bool sound_panel_open();
@@ -167,6 +169,7 @@ int g_up_sel = 0;
 // ANY MENU, PANEL, CARD OR TEXT FIELD UP ON THIS SCREEN: while one is, the mouse is the UI's (design ruling, 2026-12-10)
 static bool menu_open_now() {
     return g_title == 1 || g_title_card || g_title_credits || g_pause_open || g_controls_open || sound_panel_open() || coop_join_open() ||
+           learned_popup_open() ||
            g_bag_open || g_craft_open || g_upgrade_open || g_run_panel || g_journal || game::world_ui_focus() >= 0;
 }
 int g_craft_sel = 0;           // the crafting panel's row on a pad: 0 refine, 1 the verb, 2 the matter, 3 compose
@@ -185,6 +188,7 @@ void panel_tab(int step) {                       // 0 bag, 1 crafting, 2 upgrade
 char g_up_text[4096];
 float g_frame_fade = 0.f;      // a portal journey's fade (presentation)
 int g_sel_spell = -1, g_sel_verb = -1, g_sel_object = -1;     // presentation: what the keys compose / cast
+int g_spell_pick_serial = 0;                                   // presentation: N pressed (the HUD's spell line flashes)
 bool pressed(const bliss::InputSystem& in, unsigned short a);
 
 // SPELLS from the keys: N picks the next spell you know, Q casts it at what you look at (or on
@@ -205,8 +209,10 @@ void spell_keys(const bliss::InputSystem& in, int pe, PlayerState* p, int target
     };
     if (g_sel_spell >= 0 && (g_sel_spell >= b.spell_count || !castable(g_sel_spell))) g_sel_spell = -1;
     if (g_sel_spell < 0 && b.spell_count) g_sel_spell = cycle(-1, b.spell_count, castable);
-    if (pressed(in, A.spell_next) && b.spell_count)
+    if (pressed(in, A.spell_next) && b.spell_count) {
         g_sel_spell = cycle(g_sel_spell < 0 ? -1 : g_sel_spell, b.spell_count, castable);
+        ++g_spell_pick_serial;                                 // (the HUD's spell line flashes, the same spell or not)
+    }
     const bool craft_pad = g_craft_open && (nav_now(game::NAV_RIGHT_V) || nav_now(game::NAV_LEFT_V));   // a crafting row's pick
     if ((pressed(in, A.verb_next) || (craft_pad && g_craft_sel == 1)) && b.part_count)
         g_sel_verb = cycle(g_sel_verb, b.part_count, [&](int i) { return b.parts[i].kind == PART_VERB && spells_knows_part(sv, b.parts[i].hash); });
@@ -214,7 +220,21 @@ void spell_keys(const bliss::InputSystem& in, int pe, PlayerState* p, int target
         g_sel_object = cycle(g_sel_object, b.part_count, [&](int i) { return b.parts[i].kind == PART_OBJECT && spells_knows_part(sv, b.parts[i].hash); });
     if ((pressed(in, A.compose) || (g_craft_open && g_craft_sel == 3 && nav_now(game::NAV_ACCEPT_V))) && g_sel_verb >= 0 && g_sel_object >= 0)
         game::world_cmd_game(OP_COMPOSE, pe, int(b.parts[g_sel_verb].hash), int(b.parts[g_sel_object].hash), 0, 0);
-    if (pressed(in, A.cast) && g_sel_spell >= 0) {
+    // RIGHT CLICK CASTS (Q and 1 stay): under the pointer lock a right press; with the
+    // pointer free a right CLICK -- released within a few pixels of where it was pressed -- since a right DRAG there is
+    // the look (LookDrag, mm_look.cpp)
+    bool right_cast = false;
+    {
+        static bool r_down = false;
+        static float r_moved = 0.f;
+        if (game::world_pointer_locked()) { right_cast = in.button_pressed(2); r_down = false; }
+        else {
+            if (in.button_pressed(2)) { r_down = true; r_moved = 0.f; }
+            if (r_down) r_moved += std::fabs(in.cursor_dx()) + std::fabs(in.cursor_dy());
+            if (r_down && in.button_released(2)) { r_down = false; right_cast = r_moved < 6.f; }
+        }
+    }
+    if ((pressed(in, A.cast) || right_cast) && g_sel_spell >= 0) {
         g_hands_cast = true;                                   // (the hands' cast plays once: hands_frame)
         // a spell reaches as far as it reaches (Beckon a book down from the gallery), not as far
         // as the hands: the cast's own ray, out to its range, finds the target the hands cannot
@@ -1191,14 +1211,17 @@ void light_row(int held) {
     g_row_shown = here && !near_row && g_glow_handle[SHELF_GLOW_HOME] >= 0 ? g_row_slot : -1;
 }
 
-// MARK SHELF'S GLOW (design ruling, 2026-12-13): while the local keeper has a shelf marked (PlayerState.mark_slot), each book whose
-// home is on that shelf (the whole bookcase with mark.case), and is not home -- loose, or on any slot but its own -- glows
-// when it is within the spell's reach of the keeper, straight-line from the keeper's body, feet to eye (3 ft; 5 ft and
-// 10 ft with the upgrades; the whole room with the major). PRESENTATION: the drawn tint, warm and slowly breathing,
-// over the book's authored one, and given back as it leaves the reach; the hover's highlight and the hint's mark win.
+// MARK SHELF'S OUTLINE (design ruling, 2026-12-13): while the local keeper has a shelf marked (PlayerState.mark_slot), each book whose
+// home is on that shelf (the whole bookcase with mark.case), and is not home -- loose, or on any slot but its own -- stands
+// outlined in gold
+// when it is within the spell's reach of the keeper, straight-line from the keeper's body, feet to eye (4.5 ft; 7.5 ft
+// and 15 ft with the upgrades -- each half again on the playtest's "it kicks in at about 2 ft"; the whole room with the
+// major). Measured to the nearest point of that segment, so a book anywhere from the floor to eye height gets the whole
+// reach across the floor, and only one above the eye loses some to height. PRESENTATION: a bright line
+// round the book's edges (world_outline_set), steady -- it was a warm tint, which barely showed on a floor book.
 // The books are found once a mark is set (the house's home pass, cached), and again every few seconds
 int g_mark_glow_n = 0;                            // (tests: books glowing this frame, mm_debug_mark_glow)
-void mark_glow_frame(int pe, const PlayerState* p, double now_ms) {
+void mark_glow_frame(int pe, const PlayerState* p) {
     static std::vector<int> books, lit;
     static int for_slot = -2, frames = 0;
     static bool for_case = false;
@@ -1254,19 +1277,10 @@ void mark_glow_frame(int pe, const PlayerState* p, double now_ms) {
             now.push_back(e);
         }
     }
-    auto base = [&](int x) {
-        if (x < 0 || T.mesh < 0 || !comps.has(u32(T.mesh), x) || x == L.highlighted || (p && x == p->hint_book)) return;
-        game::world_mesh_tint(x, comps.get_field(u32(T.mesh), x, 1), comps.get_field(u32(T.mesh), x, 2), comps.get_field(u32(T.mesh), x, 3));
-    };
-    for (int x : lit) if (std::find(now.begin(), now.end(), x) == now.end()) base(x);
-    // the warm glow: candle-gold over the book's own colour, breathing once in 2.4 s
-    const float k = 0.5f + 0.5f * std::sin(float(std::fmod(now_ms, 2400.0)) / 2400.f * 6.2832f);
-    for (int x : now) {
-        if (T.mesh < 0 || !comps.has(u32(T.mesh), x) || x == L.highlighted || (p && x == p->hint_book)) continue;
-        auto warm = [&](int c, int add) { const int v = c * 5 / 4 + int(float(add) * (0.7f + 0.3f * k)); return v > 2000 ? 2000 : v; };
-        game::world_mesh_tint(x, warm(comps.get_field(u32(T.mesh), x, 1), 420), warm(comps.get_field(u32(T.mesh), x, 2), 260),
-                              warm(comps.get_field(u32(T.mesh), x, 3), 40));
-    }
+    // set as a book comes into reach, and again if the engine has let it go (a load, a new run: a new world has nothing
+    // outlined); cleared as it leaves. The outline is its own line round the book: the hover's and the hint's tints are theirs
+    for (int x : lit) if (std::find(now.begin(), now.end(), x) == now.end()) game::world_outline_clear(x);
+    for (int x : now) if (!game::world_outlined(x)) game::world_outline_set(x, 1.f, 0.8f, 0.2f, 1.f, 3.f, 0);
     lit.swap(now);
     g_mark_glow_n = int(lit.size());
 }
@@ -1543,6 +1557,7 @@ int row_frame_shown() { return g_row_shown; }
 // anonymous namespace), so this is the mm:: one the header names
 void shelf_glow(int key, const int* slots, int n, float radius, float gain) { shelf_glow_at(key, slots, n, radius, gain); }
 int row_frame_kind(int slot) { Vec3fp l{}; return row_frame_at(slot, &l, nullptr); }
+int spell_pick_serial() { return g_spell_pick_serial; }   // (mm_hud.cpp: N pressed, the spell line flashes)
 bool run_ngplus_pending() { return g_run.active && g_run.ngplus; }
 bool run_finished(const LibraryState* lb) { return lb && (lb->run_end || lb->turned || lb->ending); }
 void title_ngplus_arm() { g_ngplus_after_load = true; }
@@ -1919,8 +1934,10 @@ bool mm_frame(double now_ms, float dt) {
             if (net_present_count() <= 1 || !on) game::world_cmd_game(OP_PAUSE, pe, on ? 1 : 0, 0, 0, 0);
             sfx_event(on ? "ui.pause" : "ui.resume");      // audio's pause mix state comes and goes with these
         };
-        if (g_lock_lost_now && !g_pause_open) set_pause(true);
-        if (pressed(in, A.pause) || (m_back && g_pause_open) || g_med_click == 0) {
+        if (g_lock_lost_now && !g_pause_open && !learned_popup_open()) set_pause(true);
+        if (learned_popup_open()) {
+            // (the "learned" card has the keys: its Esc closes it, not opens the pause card -- learned_popup_frame below)
+        } else if (pressed(in, A.pause) || (m_back && g_pause_open) || g_med_click == 0) {
             if (g_pause_open && sound_panel_open()) sound_panel_set_open(false);
             else if (g_controls_open) g_controls_open = false;
             else set_pause(!g_pause_open);
@@ -1972,7 +1989,12 @@ bool mm_frame(double now_ms, float dt) {
         if (imported) { set_pause(false); quick_load(); }             // an import finished: it is played at once
     }
     const bool settings_keys = sound_panel_frame(in, dt_ms);   // (Pause > Settings: it has the keys while it is open)
-    const bool typing = settings_keys || g_pause_open || g_title == 1 || game::world_ui_focus() >= 0;
+    // THE LEARNED CARD (mm_settings.cpp): an ability this keeper has just come to know, once, over the game; it waits for any
+    // menu, the title and the reader to close, and holds the keys while it is up
+    const bool learned_keys = learned_popup_frame(in, pe, settings_keys || g_title == 1 || g_title_card || g_pause_open ||
+                                                  g_controls_open || coop_join_open() || g_bag_open || g_craft_open || g_upgrade_open ||
+                                                  g_run_panel || g_journal || p->reading >= 0 || game::world_ui_focus() >= 0);
+    const bool typing = settings_keys || learned_keys || g_pause_open || g_title == 1 || game::world_ui_focus() >= 0;
     {   // the nav layer while a menu holds the screen (above); off in play, so the pad's buttons are the game's actions
         const bool want_nav = g_title == 1 || g_pause_open || settings_keys || g_bag_open || g_craft_open || g_upgrade_open || g_run_panel;
         if (want_nav != game::world_nav_active()) game::world_nav_set_active(want_nav);
@@ -2179,7 +2201,7 @@ bool mm_frame(double now_ms, float dt) {
                                   up(comps.get_field(u32(T.mesh), want, 3), 120));
         }
     }
-    mark_glow_frame(pe, p, now_ms);                    // Mark Shelf's books, glowing near the keeper
+    mark_glow_frame(pe, p);                            // Mark Shelf's books, outlined near the keeper
     teach_frame(v, dt_ms);                             // the first hour's prompts (writing/teaching.yaml)
 
     // ---- verbs ----
@@ -2906,6 +2928,33 @@ extern "C" EMSCRIPTEN_KEEPALIVE int mm_debug_loose_volume_near() {
         if (best < 0 || dd < best_d) { best = e; best_d = dd; }
     }
     return best;
+}
+// (e2e_mark_shelf and probe_mark_on_shelve: the nearest PLAIN loose book in the keeper's room whose own home is in that
+//  room too -- any form, not only the volumes above -- so a test can shelve the tutorial's ten as a player would; no
+//  cursed or forbidden one, whose shelving would act on the keeper. `skip` books already tried are passed as a count of
+//  how many nearest to pass over)
+extern "C" EMSCRIPTEN_KEEPALIVE int mm_debug_plain_book_near(int skip) {
+    using namespace mm;
+    const int pe = local_player();
+    if (pe < 0 || T.item < 0) return -1;
+    auto& comps = game::W_comps();
+    const Vec3fp me = world_pos(pe);
+    const int here = room_idx_at(me);
+    std::vector<std::pair<i64, int>> found;
+    for (u32 i = 0, n = comps.instance_count(u32(T.item)); i < n; ++i) {
+        const auto* it = static_cast<const ItemState*>(comps.instance_state(u32(T.item), i));
+        if (it->mode != IM_LOOSE || it->cat < 0 || !catalog().items[it->cat].is_book) continue;
+        if (catalog().items[it->cat].curse >= 0 || catalog().items[it->cat].forbidden != FB_NONE) continue;
+        const int e = comps.instance_entity(u32(T.item), i);
+        if (!in_world(e) || room_idx_at(world_pos(e)) != here) continue;
+        const int home = shelf_home_slot(e);
+        if (home < 0 || room_idx_at(world_pos(home)) != here) continue;
+        const Vec3fp d = world_pos(e) - me;
+        const i64 dx = fp_milli(d.x), dz = fp_milli(d.z);
+        found.push_back({ dx * dx + dz * dz, e });
+    }
+    std::sort(found.begin(), found.end());
+    return skip >= 0 && skip < int(found.size()) ? found[size_t(skip)].second : -1;
 }
 extern "C" EMSCRIPTEN_KEEPALIVE int mm_debug_shelved_book_near() {
     using namespace mm;

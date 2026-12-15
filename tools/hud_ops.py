@@ -241,7 +241,7 @@ def hud_ops(op, obj, has_rich, has_fonts=False):
     for k, line in enumerate(('CONTROLS', '', 'W A S D  walk      Shift  sprint      C  crouch', 'Mouse / arrow keys  look',
                               'Left click  take, place, kindle      G  set down', 'R / T  turn the held book      F  read',
                               'P  pin a passage (Hard)      X / Z  turn the page      H  a nudge, in the journal (Normal)',
-                              'Q / N  cast, next spell      7 8 6  compose',
+                              'Right click / Q  cast      N  next spell      7 8 6  compose',
                               'B  bag      L  run info      J  journal      U  upgrades      Y  crafting',
                               '5  save      K  replay      V / I  export, import the save (paused)', '', 'Esc  back')):
         ntext(f'$controls_l{k}', line, dict(TL, offset_l=24, offset_t=20 + k * 28, offset_r=576, offset_b=44 + k * 28,

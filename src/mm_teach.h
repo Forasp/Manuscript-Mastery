@@ -21,6 +21,7 @@ enum TeachId : int {
     TEACH_first_stack, TEACH_first_thing_home, TEACH_first_edge_mark, TEACH_first_curse, TEACH_first_hint,
     TEACH_first_run_panel, TEACH_key_waiting, TEACH_first_part, TEACH_first_dud, TEACH_first_working,
     TEACH_first_upgrade, TEACH_first_pamor, TEACH_first_station, TEACH_first_bag, TEACH_first_hint_normal,
+    TEACH_learned_mark,                       // (the "learned" popup's: shown once, mm_settings.cpp learned_popup_frame)
     TEACH_COUNT
 };
 static_assert(TEACH_COUNT <= 64, "PlayerState.taught holds 64 prompts");

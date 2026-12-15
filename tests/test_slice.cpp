@@ -2278,6 +2278,7 @@ int main() {
         CHECK(now > 2 || now == -1);
         int knowing = 0, bodies = 0;
         for (u32 i = 0, n = comps.instance_count(u32(T.player)); i < n; ++i) {
+            if (!in_world(comps.instance_entity(u32(T.player), i))) continue;      // (the template joiners are made from)
             ++bodies;
             SpellView sv = spell_view(static_cast<PlayerState*>(comps.instance_state(u32(T.player), i)));
             knowing += spells_knows(sv, fact_hash("mark")) ? 1 : 0;
