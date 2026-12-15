@@ -236,3 +236,105 @@ static void stuck_check() {
     put_player(X(vest, 0), X(vest, 2));
     ticks(2);
 }
+
+// THE WHOLE HOUSE, ROOM BY ROOM: every static piece a body could step onto or come down into (its top between 4 cm and 1 m
+// above a floor, its foot under a step), walked over from every side at three paces -- and whoever ends where no way leads
+// out is named. MM_SLICE_TRAPS=1; hours of walking in minutes, since only the walking rule runs
+static int house_traps() {
+    auto& comps = game::W_comps();
+    auto& ents = game::W_entities();
+    struct Room { int e; std::string name; Vec3fp in; };
+    std::vector<Room> rooms;
+    for (u32 i = 0, n = comps.instance_count(u32(T.door)); i < n; ++i) {       // (a keeper stands inside a door: the room wakes)
+        const int de = comps.instance_entity(u32(T.door), i);
+        const auto* d = static_cast<const DoorState*>(comps.instance_state(u32(T.door), i));
+        const bliss::Transform& w = ents.world(de);
+        Vec3fp at = w.pos + bliss::q_rotate(w.rot, Vec3fp{ fp::from_int(0), fp::from_int(0), fp::from_int(-1) }) * milli_fp(d->spawn);
+        at.y = w.pos.y;
+        const int re = room_at(at);
+        if (re < 0) continue;
+        bool have = false;
+        for (const Room& r : rooms) have = have || r.e == re;
+        if (!have) rooms.push_back({ re, object_name(re), at });
+    }
+    int total = 0, walks = 0, pieces = 0;
+    const fp radius = milli_fp(P(g_pl)->radius);
+    // (the run's own limit is 30 minutes a section: MM_SLICE_SECTION_TIMEOUT=14400 for the whole house, or from the N-th room on)
+    const char* fr = std::getenv("MM_SLICE_TRAPS_FROM");
+    const int first_room = fr ? std::atoi(fr) : 0;
+    for (const Room& r : rooms) {
+        if (int(&r - rooms.data()) < first_room) continue;
+        const auto t0 = std::chrono::steady_clock::now();
+        put_player3(stuck_f(r.in.x), stuck_f(r.in.y), stuck_f(r.in.z));
+        ticks(6);
+        struct Piece { int e; float x, z, lo, hi, r; };
+        std::vector<Piece> ps;
+        for (u32 i = 0, n = comps.instance_count(u32(T.collider)); i < n; ++i) {
+            const int e = comps.instance_entity(u32(T.collider), i);
+            if (!in_world(e) || room_at(world_pos(e)) != r.e) continue;
+            bool item = false;
+            for (int a = e; a >= 0 && ents.is_object(a) && !item; a = ents.parent(a)) item = comps.has(u32(T.item), a) || comps.has(u32(T.player), a);
+            if (item) continue;
+            const bliss::Transform& w = ents.world(e);
+            const float s = stuck_f(w.scale), h[3] = { comps.get_field(u32(T.collider), e, 3) / 1000.f * s, comps.get_field(u32(T.collider), e, 4) / 1000.f * s,
+                                                       comps.get_field(u32(T.collider), e, 5) / 1000.f * s };
+            float ext[3] = {};                                // its box in the world
+            for (int k = 0; k < 3; ++k) {
+                const Vec3fp a = bliss::q_rotate(w.rot, Vec3fp{ fp::from_int(k == 0), fp::from_int(k == 1), fp::from_int(k == 2) });
+                ext[0] += std::fabs(stuck_f(a.x)) * h[k]; ext[1] += std::fabs(stuck_f(a.y)) * h[k]; ext[2] += std::fabs(stuck_f(a.z)) * h[k];
+            }
+            const Vec3fp c = w.pos;
+            // the floor by it: straight down from just over its top, past it, a little outside its box
+            const float x = stuck_f(c.x), y = stuck_f(c.y), z = stuck_f(c.z);
+            if (ext[0] > 2.5f || ext[2] > 2.5f || ext[1] > 1.2f) continue;     // (a wall, a floor, a flight: not a piece)
+            float fy = 1e9f;
+            for (int k = 0; k < 4; ++k) {
+                const float ox = x + (k == 0 ? ext[0] + 0.35f : k == 1 ? -ext[0] - 0.35f : 0.f), oz = z + (k == 2 ? ext[2] + 0.35f : k == 3 ? -ext[2] - 0.35f : 0.f);
+                const fp d = physics().cast_static(Vec3fp{ milli_fp(mu(ox)), milli_fp(mu(y + ext[1] + 0.05f)), milli_fp(mu(oz)) },
+                                                   Vec3fp{ fp::from_int(0), fp::from_int(-1), fp::from_int(0) }, milli_fp(mu(3.f)));
+                if (d.raw > 0 && d < milli_fp(mu(3.f))) fy = std::min(fy, y + ext[1] + 0.05f - stuck_f(d));
+            }
+            if (fy > 1e8f) continue;
+            const float top = y + ext[1] - fy, foot = y - ext[1] - fy;
+            if (top < 0.04f || top > 1.0f || foot > 0.38f) continue;
+            bool near_ = false;                               // (its neighbours within 0.3 m are walked with it)
+            for (const Piece& q : ps) near_ = near_ || (std::hypot(q.x - x, q.z - z) < 0.3f && std::fabs(q.lo - fy) < 0.3f);
+            if (near_) continue;
+            ps.push_back({ e, x, z, fy, top, std::max(ext[0], ext[2]) });
+        }
+        int caught = 0, rw = 0;
+        std::vector<std::string> said;
+        for (const Piece& q : ps) {
+            int here = 0; Vec3fp first{}; float mps0 = 0.f;
+            for (int d = 0; d < 16; ++d) for (float mps : { 0.7f, 2.5f, 4.5f }) for (int side = -1; side <= 1; ++side) {
+                const float a = float(d) * 0.392699f, sx = std::sin(a), cz = std::cos(a), off = float(side) * 0.25f, from = q.r + 0.7f;
+                Vec3fp p{ milli_fp(mu(q.x - sx * from + cz * off)), milli_fp(mu(q.lo)), milli_fp(mu(q.z - cz * from - sx * off)) };
+                if (!physics().body_fits(p, radius)) continue;
+                i32 vy = 0;
+                ++rw;
+                const Vec3fp step{ milli_fp(i32(sx * mps * 1000.f / 30.f)), fp::from_int(0), milli_fp(i32(cz * mps * 1000.f / 30.f)) };
+                for (int k = 0; k < int(2.f * from * 30.f / mps); ++k) {
+                    const Vec3fp was = p;
+                    p = physics().move_character_vy(p, step, radius, &vy);
+                    if ((p.x - was.x).raw || (p.z - was.z).raw) continue;
+                    if (stuck_best_way(p) < 0.10f) { if (!here++) { first = p; mps0 = mps; } }
+                    break;
+                }
+            }
+            if (here) {
+                ++caught; total += here;
+                char b[320];
+                std::snprintf(b, sizeof(b), "%s < %s at %.2f %.2f %.2f (its top %.2f m): %d walks, the first at %.2f %.2f %.2f, %.1f m/s", object_name(q.e),
+                              ents.parent(q.e) >= 0 ? object_name(ents.parent(q.e)) : "-", q.x, q.lo, q.z, q.hi, here, stuck_f(first.x), stuck_f(first.y), stuck_f(first.z), mps0);
+                said.push_back(b);
+            }
+        }
+        walks += rw; pieces += int(ps.size());
+        std::printf("[%d of %d] %s: %d low pieces, %d walks, %d pieces that trap (%.0f s)\n", int(&r - rooms.data()), int(rooms.size()), r.name.c_str(), int(ps.size()), rw, caught,
+                    std::chrono::duration<double>(std::chrono::steady_clock::now() - t0).count());
+        for (size_t k = 0; k < said.size() && k < 12; ++k) std::printf("    TRAP %s\n", said[k].c_str());
+        std::fflush(stdout);
+    }
+    std::printf("the house: %d rooms, %d low pieces, %d walks, %d ended where no way leads out\n", int(rooms.size()), pieces, walks, total);
+    return total;
+}
