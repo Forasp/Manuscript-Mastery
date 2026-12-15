@@ -60,9 +60,9 @@ const IN_CHAIR = [-2570, 0, 1128];                           // (milli metres: w
     const held = () => H.evaluate(() => { const m = /held (-?\d+)/.exec(UTF8ToString(Module._mm_debug_hands_text())); return m ? +m[1] : -9; });
     const teja = () => H.evaluate(e => { const p = Module._bliss_ui_text(e); return p ? UTF8ToString(p) : ''; }, ids['HUD Resource 0 Text']);
     const trap = async () => { await game.cmd(H, OP.GOTO, pl, ...IN_CHAIR); await game.frames(H, 20); };
-    const walk = async () => {
+    const walk = async (key = 'KeyW') => {
       const a = await where();
-      await H.keyboard.down('KeyW'); await game.frames(H, 60); await H.keyboard.up('KeyW'); await game.frames(H, 10);
+      await H.keyboard.down(key); await game.frames(H, 60); await H.keyboard.up(key); await game.frames(H, 10);
       const b = await where();
       return Math.hypot(b[0] - a[0], b[2] - a[2]);
     };
@@ -79,8 +79,12 @@ const IN_CHAIR = [-2570, 0, 1128];                           // (milli metres: w
       if (line) r.ok(`${how}: it says so`); else r.fail(`${how}: no line on the screen says so`);
       if (await held() === h0 && await teja() === t0) r.ok(`${how}: what is held and the teja are as they were`);
       else r.fail(`${how}: held ${h0} -> ${await held()}, teja ${t0} -> ${await teja()}`);
-      const w = await walk();
-      if (w > 0.5) r.ok(`${how}: and walks on (${w.toFixed(1)} m)`); else r.fail(`${how}: and cannot walk (${w.toFixed(2)} m)`);
+      // (any way will do: the place it last walked freely may have a wall or a door before it, and each step here walks on
+      //  the same way -- W alone met one by the last of them)
+      const went = {};
+      for (const k of ['KeyW', 'KeyS', 'KeyA', 'KeyD']) went[k.slice(3)] = await walk(k);
+      const ways = Object.entries(went).map(([k, m]) => `${k} ${m.toFixed(1)}`).join(', ');
+      if (Math.max(...Object.values(went)) > 0.5) r.ok(`${how}: and walks on (metres: ${ways})`); else r.fail(`${how}: and cannot walk any way (metres: ${ways})`);
     };
 
     // ---- 1. in the chair, by walking ----
