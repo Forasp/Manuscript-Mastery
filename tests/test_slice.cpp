@@ -2018,6 +2018,7 @@ static void pick_and_size_check() {
                     std::chrono::duration<double, std::milli>(std::chrono::steady_clock::now() - t1).count() / 400.0, sink < 0 ? " " : "", int(all.size()));
     }
 }
+#include "slice_menus.inc"
 static const char* turning_snap_path() {
     const char* e = std::getenv("MM_SLICE_SAVE_TURNING");
     return e && *e ? e : MM_PROJECT_DIR "/../build/slice-snapshots/turning.snap";
@@ -2226,6 +2227,12 @@ int main() {
     if (const char* ld = std::getenv("MM_SLICE_LID_ONLY"); ld && *ld == '1') {   // (the Book Drop's lid: seconds)
         g_pl = E("Librarian");
         drop_lid_check();
+        std::printf("mm_slice: %d checks, %d failed\n", g_checks, g_fail);
+        return g_fail;
+    }
+    if (const char* mn = std::getenv("MM_SLICE_MENUS_ONLY"); mn && *mn == '1') {   // (the menus before and after a load: seconds)
+        g_pl = E("Librarian");
+        menus_after_load_check();
         std::printf("mm_slice: %d checks, %d failed\n", g_checks, g_fail);
         return g_fail;
     }
@@ -3571,6 +3578,14 @@ int main() {
                 ticks(20);
                 g_pl = E("Librarian");
                 CHECK_EQ(house_reach(), 0);                  // (every item in the house, within a keeper's reach)
+                if (n > 0) { std::memcpy(bliss_snapshot_buffer(), was.data(), was.size()); CHECK(bliss_snapshot_restore(n)); }
+                g_pl = E("Librarian");
+            }
+            {   // (the menus before and after a load: it loads, so the world is put back after)
+                const int n = bliss_snapshot_write();
+                CHECK(n > 0);
+                const std::vector<unsigned char> was(bliss_snapshot_buffer(), bliss_snapshot_buffer() + (n > 0 ? n : 0));
+                menus_after_load_check();
                 if (n > 0) { std::memcpy(bliss_snapshot_buffer(), was.data(), was.size()); CHECK(bliss_snapshot_restore(n)); }
                 g_pl = E("Librarian");
             }
