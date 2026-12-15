@@ -183,7 +183,7 @@ function webgpuGate() {
     return new Promise(go => BlissDiag.show('nowebgpu', {
       title: 'This game needs WebGPU',
       message: ['Your browser could not start WebGPU (' + GPU_FALLBACK + '). The game can still run with basic ' +
-                'graphics (WebGL2): simpler lighting, no lamp shadows.'],
+                'graphics (WebGL2), but it will look plain and unfinished: many objects without their textures, simple light and no shadows.'],
       hints: GPU_HINTS,
       actions: [{ id: 'continue', label: 'Continue with basic graphics', primary: true, run: () => { BlissDiag.hide(); go(); } },
                 { id: 'reload', label: 'Try again', run: () => location.reload() }] }));
@@ -304,8 +304,12 @@ function initWebGL2() {
     in vec3 vN; in vec3 vC; in vec3 vW; in vec2 vUV;
     uniform vec3 uEye; uniform sampler2D uTex; uniform float uUseTex;
     uniform vec3 uLightDir; uniform vec3 uLightCol;
+    uniform float uRegions;
     out vec4 frag;
     void main() {
+      // a face of a material's REGION (docs/lighting.md ▸ Material regions): this model has none, and draws the body only
+      // (just past 1: a body face may run to U = 1 exactly, and its edge pixels round up to it)
+      if (uRegions > 0.5 && vUV.x > 1.0001 && vUV.x < 3.0) discard;
       vec3 n = normalize(vN);
       vec3 l = normalize(uLightDir);
       vec3 v = normalize(uEye - vW);
@@ -322,6 +326,7 @@ function initWebGL2() {
     useTex: gl.getUniformLocation(GL.meshProg, 'uUseTex'),
     lightDir: gl.getUniformLocation(GL.meshProg, 'uLightDir'),
     lightCol: gl.getUniformLocation(GL.meshProg, 'uLightCol'),
+    regions: gl.getUniformLocation(GL.meshProg, 'uRegions'),
   };
   GL.whiteTex = gl.createTexture();
   gl.bindTexture(gl.TEXTURE_2D, GL.whiteTex);
@@ -773,6 +778,17 @@ function pollEnvironment() {
   }
   syncSky();
 }
+// does the material (its name's table index; the WebGL2 draw) name regions? Kept once its .bmat is in
+const REGION_MATS = new Map();
+function matHasRegions(nameIdx) {
+  const was = REGION_MATS.get(nameIdx);
+  if (was !== undefined) return was;
+  const def = STREAM.defs.get(tableStr(nameIdx));
+  if (!def) return false;
+  const r = Array.isArray(def.regions) && def.regions.some(n => typeof n === 'string' && n);
+  REGION_MATS.set(nameIdx, r);
+  return r;
+}
 function renderGL(sprites) {
   // a skinned mesh's sockets, told to the engine once it is loaded (Attach; either backend)
   if (typeof BlissLighting !== 'undefined' && BlissLighting.sendSockets) BlissLighting.sendSockets(Module, meshIds);
@@ -824,7 +840,7 @@ function renderGL(sprites) {
   gl.activeTexture(gl.TEXTURE0);
   const dlPtr = Module._bliss_render_draw_list() >> 2;
   const dl = Module.HEAP32;
-  const cmdCount = dl[dlPtr];
+  const cmdCount = dl[dlPtr], dm = Module._bliss_render_draw_materials ? Module._bliss_render_draw_materials() >> 2 : 0;
   for (let c = 0; c < cmdCount; c++) {
     const mesh = dl[dlPtr + 1 + c*3], first = dl[dlPtr + 2 + c*3], count = dl[dlPtr + 3 + c*3];
     const m = GL.meshes[glMeshFor(mesh)] || GL.meshes[0];
@@ -832,6 +848,7 @@ function renderGL(sprites) {
     bindInstances(gl, first * INST_FLOATS * 4);
     gl.bindTexture(gl.TEXTURE_2D, m.tex || GL.whiteTex);
     gl.uniform1f(GL.uni.useTex, m.tex ? 1 : 0);
+    gl.uniform1f(GL.uni.regions, dm && matHasRegions(dl[dm + c]) ? 1 : 0);
     if (m.indexed) gl.drawElementsInstanced(gl.TRIANGLES, m.count, gl.UNSIGNED_SHORT, 0, count);
     else gl.drawArraysInstanced(gl.TRIANGLES, 0, m.count, count);
     drawCalls++;
@@ -3879,8 +3896,10 @@ async function loadAssets() {
       catch (e) { console.warn('embedded asset failed', name, e); }
     }
     if (window.BLISS_EMBEDDED_MATERIALS && typeof BlissLighting !== 'undefined')
-      for (const [name, def] of Object.entries(BLISS_EMBEDDED_MATERIALS))
+      for (const [name, def] of Object.entries(BLISS_EMBEDDED_MATERIALS)) {
+        STREAM.defs.set(name, def);
         BlissLighting.loadMaterial(name, def, f => (window.BLISS_EMBEDDED_TEXTURES || {})[f] || null);
+      }
     return;
   }
   const idx = (await readIndex()) || {};
