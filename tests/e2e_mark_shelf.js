@@ -66,7 +66,15 @@ const r = L.reporter();
     if (card) {
       await H.keyboard.press('Enter');
       let gone = false;                                       // (up to 60 frames: a wait counted in game frames, not paint)
-      for (let k = 0; k < 12 && !gone; k++) { await game.frames(H, 5); gone = !(await hudHas(/You remember: Mark Shelf/)); }
+      // (the card's text stays set when it is hidden: is the node SHOWN, every parent with it -- game.shown)
+      const cardText = await H.evaluate(() => {
+        for (let i = 0, e; (e = Module._bliss_ui_at(i)) >= 0 && i < 100000; i++) {
+          const p = Module._bliss_ui_text(e);
+          if (p && /^You remember: Mark Shelf/.test(UTF8ToString(p))) return e;
+        }
+        return -1;
+      });
+      for (let k = 0; k < 12 && !gone; k++) { await game.frames(H, 5); gone = cardText < 0 || !(await game.shown(H, cardText)); }
       if (gone) r.ok('Enter dismisses the card');
       else r.fail('Enter did not dismiss the learned card');
     }
