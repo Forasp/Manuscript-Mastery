@@ -1,7 +1,8 @@
 # Browser tests in CI
 
-`.github/workflows/e2e.yml` runs the game's functional browser suites on GitHub-hosted runners, on every
-pull request and by hand (Actions > E2E > Run workflow). It needs no secrets.
+`.github/workflows/e2e.yml` runs the game's functional browser suites on GitHub-hosted runners: every night on
+`main`, and by hand on any branch (Actions > E2E > Run workflow, or `gh workflow run e2e.yml --ref <branch>`). It
+needs no secrets, and it is not a required check: a pull request does not start it or wait for it.
 
 ## Two renderers, and why
 
@@ -36,8 +37,8 @@ and no held cover comes. `e2e_hands` skips those checks there (the framing at th
   build (`-DMM_PUBLIC_BUILD=ON`, `build/web-public`) the static export boots. Each suite job unpacks them.
 - **LFS.** One job pulls the runtime files (`project/**` without `project/assets/models/**`, about 1.1 GB) into
   the Actions cache, keyed on their `git lfs ls-files` pointers. Every suite job restores that cache and stops if it
-  would download anything. A pull over 3 GiB stops the run. On `main` (each push, and every 6 days) the job only
-  keeps the cache warm for pull requests to read.
+  would download anything. A pull over 3 GiB stops the run. The nightly run on `main` keeps the cache warm, and a
+  run on a branch reads it.
 - **One job per suite**, in parallel. A failed suite is run once more; a pass then is reported FLAKY. Screenshots
   are uploaded per suite (`shots-<suite>`, 14 days), and the run's summary has each suite's verdict and time.
 - **Waits.** `BLISS_E2E_SLOW=10` lengthens the few waits a suite sizes for a desktop GPU. It is 1 when unset.
@@ -56,15 +57,17 @@ Times vary with the runner by about half.
 | `e2e_hands` (framing and FP-12 skipped) | WebGL2 | ~8 min |
 | `e2e_hud_menus` | WebGL2 | ~1 min |
 | `e2e_ui_pointer` | WebGL2 | ~3 min |
+| `e2e_title_settings` | WebGL2 | TITLE_T |
+| `e2e_reading_sheet` | WebGL2 | SHEET_T |
 | `e2e_save_transfer` | WebGL2 | ~2 min |
 | `e2e_editor_rooms`: all 32 rooms, the save and reload, the graybox | WebGL2 | 28-41 min |
 | the public build's static export, from a plain host with Range and without (`tools/ci/static_boot.sh`) | WebGL2 | ~1.5 min |
 
 A whole run takes as long as editor-rooms: about 31-44 minutes.
 
-**LFS bandwidth:** 0 MB for a run whose runtime art is already cached. New art is pulled once by the pull request and
-once more by `main` after the merge. The first run on `main` after this lands pulls the ~1.1 GB once. A pull request
-that changes art also keeps its own copy of the cache (~1.1 GB of the repository's Actions cache, not LFS).
+**LFS bandwidth:** 0 MB for a run whose runtime art is already cached, else only the files that changed: a night after
+new art lands on `main`, or a run on a branch with its own. The first run on `main` pulls the ~1.1 GB once. A run on a
+branch with new art also keeps its own copy of the cache (~1.1 GB of the repository's Actions cache, not LFS).
 
 **Kept local (a machine with a real GPU):**
 - How the game looks and runs on WebGPU beyond the smoke test: `e2e_hands` in full (the framing at three window shapes,

@@ -9,22 +9,22 @@
 #
 #   lfs    — pulls only the runtime LFS files (project/**, not the source models: about 1.05 GB), into a
 #            cache keyed on `git lfs ls-files`. A cached run pulls nothing; a pull over the ceiling stops.
-#            On main (a push, and every 6 days) it only keeps that cache warm, so pull requests read it.
+#            The nightly run on main keeps that cache warm, and a run by hand on any branch reads it.
 #   web    — the Emscripten build (Release, the game compiled in), handed to the suites as an artifact.
 #   suite  — one job per suite (parallel), the static export booted from a plain host (with Range and
 #            without) among them. Screenshots are uploaded per suite. A failed suite is run once more; a
 #            pass then is FLAKY.
 #
-# No secrets. Runs on pull requests and by hand (Actions > E2E > Run workflow).
+# No secrets. Runs every night on main, and by hand on any branch: Actions > E2E > Run workflow, or
+#   gh workflow run e2e.yml --ref <branch>
+# Not on every pull request, and not a required check.
 name: E2E
 
 on:
   pull_request:
   workflow_dispatch:
-  push:
-    branches: [main]
   schedule:
-    - cron: '41 5 */6 * *'
+    - cron: '41 5 * * *'
 
 permissions:
   contents: read
@@ -82,7 +82,6 @@ jobs:
 
   web:
     name: web builds (e2e)
-    if: github.event_name == 'pull_request' || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     timeout-minutes: 60
     container:
@@ -143,6 +142,12 @@ jobs:
             minutes: 45
           - name: ui-pointer
             run: node tests/e2e_ui_pointer.js --shots "$SHOTS"
+            minutes: 45
+          - name: title-settings
+            run: node tests/e2e_title_settings.js --shots "$SHOTS"
+            minutes: 45
+          - name: reading-sheet
+            run: node tests/e2e_reading_sheet.js --shots "$SHOTS"
             minutes: 45
           - name: save-transfer
             run: node tests/e2e_save_transfer.js --shots "$SHOTS"
