@@ -2,7 +2,7 @@
 //
 // Boots a new game (title skipped) in headless MICROSOFT EDGE with ?nolock=1 and, through the game's own paths:
 //   * shelves the Vestibule's loose volumes at their homes until Mark Shelf is learned (the tutorial's ten);
-//   * the "learned" card shows ("You remember: Mark Shelf"), and Enter dismisses it;
+//   * the "learned" card shows ("You remember: Mark Shelf"), painted, and a click anywhere dismisses it;
 //   * N: the HUD's spell line names Mark Shelf;
 //   * looking at a shelf: the hover line offers "[RMB] mark this shelf";
 //   * a right click: "The shelf is marked." -- and the hover line then offers "[RMB] unmark this shelf";
@@ -103,14 +103,35 @@ const r = L.reporter();
         cardRect = [c[0] + m.card[0], c[1] + m.card[1], m.card[2], m.card[3]];
         const share = await game.painted(H, cardRect, CARD);
         if (share > 0.6) r.ok(`the card is PAINTED: ${Math.round(share * 100)} % of its place is the card's ground`);
-        else r.fail(`the card is not painted: only ${Math.round(share * 100)} % of its place is the card's ground (01_learned_card.png)`);
+        else {
+          r.fail(`the card is not painted: only ${Math.round(share * 100)} % of its place is the card's ground (01_learned_card.png)`);
+          // EVERY WAY A PANEL WITH A SIZE CAN FAIL TO DRAW, in this one run, the pause card (which does draw) beside it: each
+          // node from it to its canvas and each child -- every UI field (visible, colours and their alpha, image, text size,
+          // rotation ..), its rectangle, its place in the solved (drawn) list, what is over it there, and the exclusive canvas
+          const dump = await H.evaluate(title => {
+            const M = Module, order = [];
+            for (let i = 0, e; (e = M._bliss_ui_at(i)) >= 0 && i < 100000; i++) order.push(e);
+            const name = e => UTF8ToString(M._bliss_object_name(e)) || '#' + e, rect = e => [0, 1, 2, 3].map(k => Math.round(M._bliss_ui_rect(e, k)));
+            const one = e => ({ node: name(e), id: e, at: order.indexOf(e), rect: rect(e), text: (p => p ? UTF8ToString(p).slice(0, 30) : '')(M._bliss_ui_text(e)),
+                                image: (p => p ? UTF8ToString(p) : '')(M._bliss_ui_image(e)), fields: Array.from({ length: 70 }, (_, f) => +M._bliss_ui_get(e, f).toFixed(3)).join(' ') });
+            const chain = e => { const out = []; for (let k = e; k > 0 && k !== 0xFFFFFFFF && out.length < 8; k = M._bliss_ui_parent(k)) out.push(one(k)); return out; };
+            const t = order.find(e => { const p = M._bliss_ui_text(e); return p && UTF8ToString(p).startsWith(title); });
+            const card = t === undefined ? -1 : M._bliss_ui_parent(t), pause = order.find(e => name(e) === 'HUD Pause Card');
+            const q = card < 0 ? [0, 0, 0, 0] : rect(card), hit = b => b[0] < q[0] + q[2] && b[1] < q[1] + q[3] && b[0] + b[2] > q[0] && b[1] + b[3] > q[1];
+            return { nodes: order.length, card: card < 0 ? [] : chain(card), children: order.filter(e => M._bliss_ui_parent(e) === card).map(one),
+                     over: order.slice(order.indexOf(card) + 1).filter(e => M._bliss_ui_parent(e) !== card && hit(rect(e))).slice(0, 12).map(e => `${name(e)} ${rect(e).join(' ')}`),
+                     pause: pause === undefined ? 'not in the list' : chain(pause) };
+          }, 'You remember: Mark Shelf');
+          console.log('  (the card, undrawn: ' + JSON.stringify(dump, null, 1) + ')');
+        }
       }
       const bad = m ? m.kids.filter(k => k.rect[2] < 40 || k.rect[3] < 12 || k.pages > 1 || !inside(k.rect, m.card)) : [];
       if (m && m.kids.length >= 4 && !bad.length) r.ok('its title, line, how-to and button all lie inside it, their text whole');
       else r.fail(`the card's parts: ${m ? m.kids.length : 0} of 4, out of it or cut: ${JSON.stringify(bad)}`);
     }
     if (card) {
-      await H.keyboard.press('Enter');
+      await game.frames(H, 40);                               // (past the half second in which a click is still the shelving's)
+      await H.mouse.click(640, 600);                          // a click on nothing: any click will do
       let gone = false;                                       // (up to 60 frames: a wait counted in game frames, not paint)
       // (the card's text stays set when it is hidden: is the node SHOWN, every parent with it -- game.shown)
       const cardText = await H.evaluate(() => {
@@ -122,10 +143,11 @@ const r = L.reporter();
       });
       for (let k = 0; k < 12 && !gone; k++) { await game.frames(H, 5); gone = cardText < 0 || !(await game.shown(H, cardText)); }
       const left = cardRect ? await game.painted(H, cardRect, CARD) : 1;
-      if (gone && left < 0.3) r.ok(`Enter dismisses the card (${Math.round(left * 100)} % of its place still that dark)`);
-      else r.fail('Enter did not dismiss the learned card');
+      if (gone && left < 0.3) r.ok(`a click anywhere dismisses the card (${Math.round(left * 100)} % of its place still that dark)`);
+      else r.fail('a click did not dismiss the learned card');
     }
 
+    // (any click dismisses it too, mm_settings.cpp learned_popup_frame: shown once a keeper a save, so one way is run here)
     // ---- 2. N: the spell line names it ----
     await H.keyboard.press('KeyN'); await game.frames(H, 10);
     if (await waitHud(/Spell: Mark Shelf/, 30)) r.ok('N: the spell line names Mark Shelf');

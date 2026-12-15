@@ -284,7 +284,7 @@ bool sound_panel_open() { return g_open; }
 // ---- THE LEARNED MOMENT (the director's request, 2026-12-14: Mark Shelf was learned without a word, and no one found how to
 //      use it). Each ability below, the first time this keeper knows it, shows a card over the game -- its name, the
 //      keeper's own line, and how to use it in the keys of the device in hand -- that holds the keys until dismissed
-//      (Enter, Space, Esc, a click on Continue, the pad's A or B). Once per keeper per save: dismissing it sends OP_TAUGHT
+//      (Enter, Esc, any click, the pad's A or B). Once per keeper per save: dismissing it sends OP_TAUGHT
 //      for its teaching bit (saved, each co-op keeper's own); a save from before it, whose keeper knows the ability
 //      already, shows it once on its first frame. The words are writing's to replace ("learned.<id>.*"); a later ability
 //      or upgrade adds a line here and a TeachId ----
@@ -355,7 +355,7 @@ void lp_build() {                                     // a card in the pause car
     };
     g_lp_text = text(60.f, 128.f, 21.f, 0.937f, 0.910f, 0.839f);
     g_lp_how = text(134.f, 200.f, 17.f, 0.80f, 0.80f, 0.75f);
-    g_lp_button = lp_node(g_lp_card, bliss::UI_BUTTON, 0.f, 240.f, 208.f, 400.f, 242.f);
+    g_lp_button = lp_node(g_lp_card, bliss::UI_BUTTON, 0.f, 210.f, 208.f, 430.f, 242.f);
     if (g_lp_button >= 0) {
         lp_rgba(g_lp_button, bliss::UIF_BG_R, 0.831f, 0.698f, 0.416f, 1.f);
         lp_rgba(g_lp_button, bliss::UIF_FG_R, 0.082f, 0.075f, 0.059f, 1.f);
@@ -379,10 +379,11 @@ bool lp_show(int k) {
     std::snprintf(key, sizeof(key), "%s.how%s", d.key, pad ? ".pad" : "");
     std::snprintf(rich, sizeof(rich), "<p=learned_text>%s", cat.message_text(key, pad ? d.how_pad : d.how_keys));
     game::world_ui_set_text(g_lp_how, rich);
-    game::world_ui_set_text(g_lp_button, pad ? "Continue (A)" : "Continue (Enter)");
+    game::world_ui_set_text(g_lp_button, pad ? "Continue (A)" : "Continue (click or Enter)");
     game::world_ui_set(g_lp_card, bliss::UIF_VISIBLE, 1.f);
     return true;
 }
+int g_lp_up = 0;                                      // frames the card has been up
 int g_lp_unseen = 0;                                  // frames the card has been up with nothing of it on the screen
 }  // namespace
 
@@ -406,7 +407,7 @@ bool learned_popup_frame(const bliss::InputSystem& in, int body, bool blocked) {
             if (!spells_knows(spell_view(const_cast<PlayerState*>(p)), fact_hash(LEARNED[k].ability))) continue;
             if (!lp_show(k)) { g_learned_sent[k] = true; continue; }   // (nowhere to draw it: play goes on; the next load tries again)
             g_learned = k;
-            g_lp_unseen = 0;
+            g_lp_unseen = g_lp_up = 0;
             sfx_event("ui.click");
             g_lp_press_was = game::world_ui_pressed();
             return g_learned >= 0;
@@ -419,7 +420,10 @@ bool learned_popup_frame(const bliss::InputSystem& in, int body, bool blocked) {
     g_lp_unseen = lp_alive() && game::world_ui_visible_rect(g_lp_card, rc) ? 0 : g_lp_unseen + 1;
     if (g_lp_unseen > 30) { g_learned_sent[g_learned] = true; g_learned = -1; return false; }
     const int live = game::world_ui_pressed(), pr = live >= 0 ? live : game::world_ui_pressed_since();
-    const bool clicked = pr >= 0 && pr != g_lp_press_was && pr == g_lp_button;
+    // ANY CLICK dismisses it, not only one on Continue (in play the pointer is locked and cannot reach a button; and a card
+    // that went wrong must still let go) -- but not in its first half second, when a click is still the shelving's
+    ++g_lp_up;
+    const bool clicked = g_lp_up > 30 && ((pr >= 0 && pr != g_lp_press_was) || in.button_pressed(0) || in.button_pressed(1) || in.button_pressed(2));
     g_lp_press_was = live;
     if (pressed(in, A_SKIP) || pressed(in, A_PAUSE) || pressed(in, A_JUMP) || clicked || nav(game::NAV_ACCEPT_V) || nav(game::NAV_BACK_V)) {
         game::world_cmd_game(OP_TAUGHT, body, int(LEARNED[g_learned].seen), 0, 0, 0);
