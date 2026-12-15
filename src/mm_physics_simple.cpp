@@ -57,6 +57,29 @@ struct LiveList {
     u32 operator[](u32 k) const { return idx ? idx[k] : k; }
 };
 
+} // namespace
+bool item_box(int item, ItemBox* out) {
+    auto& comps = game::W_comps();
+    auto& ents = game::W_entities();
+    if (item < 0 || T.collider < 0 || !ents.is_object(item)) return false;
+    for (int c = ents.first_child(item); c >= 0 && ents.is_object(c); c = ents.next_sibling(c)) {
+        if (!comps.has(u32(T.collider), c) || comps.get_field(u32(T.collider), c, 2) <= 500) continue;
+        out->body = c;
+        out->half = Vec3fp{ milli_fp(comps.get_field(u32(T.collider), c, 3)), milli_fp(comps.get_field(u32(T.collider), c, 4)),
+                            milli_fp(comps.get_field(u32(T.collider), c, 5)) } * ents.world(c).scale;
+        return true;
+    }
+    return false;
+}
+fp item_box_distance(int item, const Vec3fp& from) {
+    ItemBox b;
+    if (!item_box(item, &b)) return bliss::fp_length(from - world_pos(item));
+    const bliss::Transform& w = game::W_entities().world(b.body);
+    const Vec3fp l = bliss::q_rotate(bliss::q_conjugate(w.rot), from - w.pos);
+    auto out = [](fp v, fp h) { const fp a = v < fp::from_int(0) ? -v : v; return a > h ? a - h : fp::from_int(0); };
+    return bliss::fp_length(Vec3fp{ out(l.x, b.half.x), out(l.y, b.half.y), out(l.z, b.half.z) });
+}
+namespace {
 class SimplePhysics : public PhysicsAdapter {
 public:
     const char* name() const override { return "simple"; }
@@ -66,8 +89,11 @@ public:
         RayHit best;
         best.dist = max_dist > 0 ? max_dist : 1e30f;
         bool found = false;
+        const float* best_c = nullptr;                       // the middle of the pick sphere that is nearest, and its radius
+        float best_mid[3] = {}, best_r = 0.f;
         auto consider = [&](int e, u32 what, float t) {
             if (t < 0 || t >= best.dist) return;
+            best_c = nullptr;
             best.entity = e; best.what = what; best.dist = t;
             best.x = o[0] + d[0] * t; best.y = o[1] + d[1] * t; best.z = o[2] + d[2] * t;
             found = true;
@@ -85,6 +111,17 @@ public:
             if (t < 0) t = -b + s;
             return t;
         };
+        auto sphere = [&](int e, u32 what, const float* c, float r) {
+            const float t = sphere_t(c, r);
+            if (t < 0 || t >= best.dist) return;
+            consider(e, what, t);
+            best_mid[0] = c[0]; best_mid[1] = c[1]; best_mid[2] = c[2]; best_r = r; best_c = best_mid;
+        };
+        // AN ITEM IS WHERE IT IS SEEN: the ray against its own box (item_box), the nearest surface first. It was a sphere of
+        // MMItem.radius round its origin -- one END of a book lying down -- so in a pile a neighbour's sphere won over the
+        // book squarely under the crosshair. A bound first: only what the ray passes near has its box looked up
+        int item_e = -1;
+        float item_t = max_dist > 0 ? max_dist : 1e30f;
         if (mask & Q_ITEMS) {
             for (u32 i = 0, n = comps.instance_count(u32(T.item)); i < n; ++i) {
                 const int e = comps.instance_entity(u32(T.item), i);
@@ -92,7 +129,13 @@ public:
                 const auto* it = static_cast<const ItemState*>(comps.instance_state(u32(T.item), i));
                 if (it->mode == IM_HELD) continue;
                 const float* p = game::world_render_pos(e);
-                consider(e, Q_ITEMS, sphere_t(p, it->radius / 1000.f));
+                const float along = (p[0] - o[0]) * d[0] + (p[1] - o[1]) * d[1] + (p[2] - o[2]) * d[2];
+                if (along < -ITEM_BOUND || along > item_t + ITEM_BOUND) continue;
+                const float ax = p[0] - o[0] - d[0] * along, ay = p[1] - o[1] - d[1] * along, az = p[2] - o[2] - d[2] * along;
+                if (ax * ax + ay * ay + az * az > ITEM_BOUND * ITEM_BOUND) continue;
+                float t = item_ray(e, o, d);
+                if (t < -1.5f) t = sphere_t(p, it->radius / 1000.f);   // (no body of its own: as it was)
+                if (t >= 0.f && t < item_t) { item_t = t; item_e = e; }
             }
         }
         if (mask & Q_SLOTS) {
@@ -103,7 +146,7 @@ public:
                 const bliss::Transform& w = ents.world(e);
                 const float c[3] = { w.pos.x.to_float_presentation_only(), w.pos.y.to_float_presentation_only(),
                                      w.pos.z.to_float_presentation_only() };
-                consider(e, Q_SLOTS, sphere_t(c, s->radius / 1000.f));
+                sphere(e, Q_SLOTS, c, s->radius / 1000.f);
             }
         }
         if (mask & Q_LAMPS) {
@@ -112,7 +155,7 @@ public:
                 if (!in_world(e)) continue;
                 const auto* l = static_cast<const LampState*>(comps.instance_state(u32(T.lamp), i));
                 const float* p = game::world_render_pos(e);
-                consider(e, Q_LAMPS, sphere_t(p, l->radius / 1000.f));
+                sphere(e, Q_LAMPS, p, l->radius / 1000.f);
             }
         }
         if ((mask & Q_USE) && T.use >= 0) {
@@ -123,7 +166,7 @@ public:
                 const float* p = game::world_render_pos(e);
                 // a station's radius is what it takes in; it is picked by a hand's breadth
                 const float r = u->kind == UK_STATION ? 0.25f * float(UNITS_PER_METRE) : u->radius / 1000.f;
-                consider(e, Q_USE, sphere_t(p, r));
+                sphere(e, Q_USE, p, r);
             }
         }
         if ((mask & Q_USE) && T.pet >= 0) {                  // Novel: its middle, a hand's height off the floor
@@ -133,7 +176,7 @@ public:
                 const auto* s = static_cast<const PetState*>(comps.instance_state(u32(T.pet), i));
                 const float* p = game::world_render_pos(e);
                 const float c[3] = { p[0], p[1] + 0.25f * float(UNITS_PER_METRE), p[2] };
-                consider(e, Q_USE, sphere_t(c, s->radius / 1000.f));
+                sphere(e, Q_USE, c, s->radius / 1000.f);
             }
         }
         if ((mask & Q_USE) && T.door >= 0) {                 // portal doors: their middle, at hand height
@@ -143,7 +186,7 @@ public:
                 const auto* d = static_cast<const DoorState*>(comps.instance_state(u32(T.door), i));
                 const float* p = game::world_render_pos(e);
                 const float c[3] = { p[0], p[1] + 1.2f * float(UNITS_PER_METRE), p[2] };
-                consider(e, Q_USE, sphere_t(c, d->radius / 1000.f));
+                sphere(e, Q_USE, c, d->radius / 1000.f);
             }
         }
         if (mask & Q_STATIC) {
@@ -171,8 +214,46 @@ public:
                 }
             }
         }
+        // THE ITEM UNDER THE CROSSHAIR, against what is picked by a sphere (a lamp's is 0.45 m, a door's over a metre): the
+        // item's surface is exact, so it wins -- but not over the lamp or the door itself standing before it: its upright
+        // middle, a hand's breadth wide, nearer than the item
+        if (item_e >= 0) {
+            bool takes = !found || item_t < best.dist;
+            if (!takes && best_c) {
+                const float w = best_r < 0.12f ? best_r : 0.12f, rx = best_c[0] - o[0], rz = best_c[2] - o[2], flat = d[0] * d[0] + d[2] * d[2];
+                const float t = flat > 1e-6f ? (rx * d[0] + rz * d[2]) / flat : 0.f;        // where the ray passes its upright line
+                const float ex = d[0] * t - rx, ez = d[2] * t - rz;
+                const bool before = flat > 1e-6f && t > 0.f && t < item_t && ex * ex + ez * ez < w * w && std::fabs(o[1] + d[1] * t - best_c[1]) < best_r;
+                takes = !before;
+            }
+            if (takes) {
+                best.entity = item_e; best.what = Q_ITEMS; best.dist = item_t;
+                best.x = o[0] + d[0] * item_t; best.y = o[1] + d[1] * item_t; best.z = o[2] + d[2] * item_t;
+                found = true;
+            }
+        }
         if (found && out) *out = best;
         return found;
+    }
+    // no item's box reaches further than this from its origin (the largest, a rolling case, 2.27 m: test_slice checks them all)
+    static constexpr float ITEM_BOUND = 2.4f;
+    // the ray's distance to the item's box as it is drawn, -1 past it, -2 when it has none
+    static float item_ray(int e, const float* o, const float* d) {
+        ItemBox b;
+        if (!item_box(e, &b)) return -2.f;
+        const bliss::Transform& w = game::W_entities().world(b.body);
+        const float* c = game::world_render_pos(b.body);
+        const float h[3] = { b.half.x.to_float_presentation_only(), b.half.y.to_float_presentation_only(), b.half.z.to_float_presentation_only() };
+        const float rel[3] = { o[0] - c[0], o[1] - c[1], o[2] - c[2] };
+        // (the box's own sphere before its faces: a room's books are thousands)
+        const float along = -(rel[0] * d[0] + rel[1] * d[1] + rel[2] * d[2]), rr = rel[0] * rel[0] + rel[1] * rel[1] + rel[2] * rel[2];
+        if (rr - along * along > h[0] * h[0] + h[1] * h[1] + h[2] * h[2]) return -1.f;
+        const float q[4] = { w.rot.x.to_float_presentation_only(), w.rot.y.to_float_presentation_only(),
+                             w.rot.z.to_float_presentation_only(), w.rot.w.to_float_presentation_only() };
+        float lo[3], ld[3];
+        rotate_inv(q, rel, lo);
+        rotate_inv(q, d, ld);
+        return ray_box(lo, ld, h);
     }
 
     // ---------------------------------------------------------------- simulation

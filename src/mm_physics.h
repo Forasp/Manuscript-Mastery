@@ -40,6 +40,14 @@ struct RayHit {
     float dist = 0;
 };
 
+// AN ITEM'S OWN BOX: its body's collider (every item has one, a child: author_slice.py), the size it is drawn at. An item's
+// origin is its base, so for a book lying down that is one END of it: nothing may take the origin for the middle. The half
+// sizes are in the body's frame: x the thickness, y half the height, z half the width. False: no such body
+struct ItemBox { int body = -1; Vec3fp half{}; };
+bool item_box(int item, ItemBox* out);
+// the distance from a point to the item's box (0 inside it); the origin's when it has none. Deterministic (the sim's reach)
+bliss::fp item_box_distance(int item, const Vec3fp& from);
+
 struct HoldParams {
     i32 stiffness_milli = 1000;  // 1000 = follows the hand exactly; less = lags (a heavy book)
     // A GENTLE HAND (physics, 2026-12-03: at the engine's 150 N on a 250 g book the hold pulls ~600 m/s^2, and a book
