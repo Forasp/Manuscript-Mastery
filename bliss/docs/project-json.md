@@ -15,7 +15,7 @@ kept in the file and ignored.
 | `name` | string | the project's folder name | dev server, editor | the project's id. The server writes it on every settings save and on a rename; the listing fills it from the folder. The editor passes it to `bliss_actions_begin` |
 | `title` | string | the start scene's name | build_game.py, editor | the page title of a built game and the name on its boot curtain |
 | `icon` | string | none | build_game.py, export_static.js, editor | a `data:image/...` URI, the built page's favicon. Anything else is ignored (an export also takes a file, under `export`) |
-| `web` | object | none | the player shell, publish_project.js, build_game.py, export_static.js | the player page's messages: `theme` (`background`, `text`, `accent`, `backdrop`, `font`) and `require_webgpu` (default true for an advanced-lighting project: ask before falling back to WebGL2); see `docs/shipping.md` ▸ Robustness |
+| `web` | object | none | the player shell, publish_project.js, build_game.py, export_static.js | the player page's messages: `theme` (`background`, `text`, `accent`, `backdrop`, `font`) and `require_webgpu` (default true for an advanced-lighting project: ask before falling back to WebGL2); see `docs/shipping.md` ▸ Robustness. `build_gone`: the words of the notice a page shows when a release has replaced its build (▸ A page open across a release), each with a default: `title`, `message`, `message_save` (when the game can save), `save`, `reload`, `keep`, `saving`, `failed`, `not_saved`, `retry`, `reload_anyway` |
 | `export` | object | none | export_static.js | the static web bundle's title, icon, entry page, co-op signaling URL and pack size; see **Export** |
 | `default_scene` | string | none (a publish takes the first scene) | publish_project.js, dev server (`/api/build`, scene create / rename / delete), editor | the scene a game boots into and the editor opens, as a file name (`main.bscene`). A build with no start scene, or one whose name does not end in `.bscene`, is refused. The server sets it when the first scene is created and keeps it in step on a rename |
 | `scenes` | array of strings | every `.bscene` in `scenes/` | publish_project.js, dev server (`/api/build`), editor | the `.bscene` files that make up the game. A publish compiles each one. A build embeds each one that exists, plus the start scene (absent: the start scene only) |
@@ -432,6 +432,7 @@ What `tools/export_static.js` gives the static web bundle (`docs/shipping.md`), 
 | `entry` | `"index.html"` | the page's file name (a plain `.html` name) |
 | `signal_url` | none | where drop-in co-op signals (`window.BLISS_SIGNAL_URL`). Without it a bundle plays single-player only: a static host has no `/api/signal` |
 | `pack_mb` | 32 | the size of each pack (`--pack-mb` overrides it) |
+| `pack_salt` | `""` | any text: gives every pack other bytes and another name, to replace a bad copy a host keeps by content (`docs/shipping.md` ▸ A page open across a release) |
 | `cache_mb` | 96 | how many MB of fetched room blocks the page keeps (`docs/shipping.md` ▸ Room by room) |
 
 The dev server keeps the block on a settings save; nothing else reads it.

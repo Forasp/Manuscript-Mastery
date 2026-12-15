@@ -165,7 +165,7 @@
         const r = await fetch(url, init);
         if (r.ok || !(r.status === 408 || r.status === 429 || r.status >= 500)) return r;
         last = new Error('HTTP ' + r.status);
-      } catch (e) { last = e; }
+      } catch (e) { last = e; if (e && e.buildGone) throw e; }      // (shell/static_fetch.js: asking again cannot help)
       if (i + 1 < tries) {
         console.warn(`[diag] ${scrub(label)}: ${last && last.message}; retry ${i + 1} of ${tries - 1}`);
         await new Promise(r => setTimeout(r, base * (1 << i)));

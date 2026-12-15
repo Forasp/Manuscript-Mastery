@@ -154,7 +154,7 @@ async function coldLetter(browser, base) {
 // THE BROWSER GATE (shell/gate.html; a shipped game's front door, the export's index.html): checked in this
 // Edge, which passes, and in pages where WebGPU is taken away, which must show the supported-browsers splash
 // and fetch nothing heavy (no engine, no wasm, no data pack, no pack, no game page).
-const HEAVY = /\/(bliss\.js|bliss\.wasm|game_data\.bdp|game\.html)(\?|$)|\/data\/\d+\.pack/;
+const HEAVY = /\/(bliss\.js|bliss\.wasm|game_data\.bdp|game\.html)(\?|$)|\/data\/[0-9a-f]+\.pack/;
 async function gateChecks(browser, base) {
   const open = async (init, url) => {
     const ctx = await browser.newContext({ viewport: { width: 1280, height: 720 } });
