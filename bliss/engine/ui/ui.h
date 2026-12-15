@@ -503,6 +503,13 @@ public:
     // input path: the press already went to the UI, so the world never saw it.
     int  hovered() const { return hot_; }
     int  pressed() const { return pressed_; }
+    // THE PRESS SINCE THE LAST FRAME (2026-12-14): the node a press landed on between the last two
+    // latch_frame() calls, or -1, even when the press was RELEASED before the frame came (a fast tap at
+    // a low frame rate: down and up both land between two frames, and pressed() is -1 again by then).
+    // The shell calls latch_frame() at the top of every frame, as InputSystem::swap_frame latches its
+    // buttons; what pressed_since() returns holds for that whole frame. A node removed since: -1.
+    int  pressed_since() const { return (fpress_ >= 0 && valid(fpress_)) ? fpress_ : -1; }
+    void latch_frame() { fpress_ = press_latch_; press_latch_ = -1; }
 
     // ---- hooks for a NAVIGATION system (engine/ui/ui_nav.h, or a game's) ----
     // These are what pointer_* already does, aimed at a NODE instead of a screen point,
@@ -673,6 +680,7 @@ private:
     i32* sub_ = nullptr;             // remove()'s subtree scratch, max_nodes_ entries
     int n_solved_ = 0;
     int hot_ = -1, pressed_ = -1, focus_ = -1;
+    int press_latch_ = -1, fpress_ = -1;   // pressed_since(): latched on a press, swapped by latch_frame()
     int nav_hot_ = -1;                       // hover set by navigation (nav_hover)
     int ta_focus_was_ = -1;                  // the text area focused at the last solve (its `commit`)
     int exclusive_ = -1;                     // set_exclusive: the one canvas laid out and drawn

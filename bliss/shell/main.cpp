@@ -5587,6 +5587,7 @@ BLISS_EXPORT void bliss_frame(double dt_ms) {
         if (f >= 0 && s_focus_was < 0) g_engine.input().release_keyboard();
         s_focus_was = f;
     }
+    g_uisys.latch_frame();                           // the UI's press since the last frame (world_ui_pressed_since)
     g_engine.begin_frame(g_sim_held ? 0.0 : dt_ms);   // held (world_set_sim_paused): frames run, ticks do not
     // CATCH-UP. A peer that has more ticks ready to run than a live member ever can (a late
     // joiner replaying the host's command stream from its snapshot, or a resynced member) runs
@@ -7993,6 +7994,7 @@ void world_ui_remove(int e) { g_uisys.remove(e); }
 void world_ui_set_focus(int e) { g_uisys.set_focus(e); }
 int world_ui_hover() { return g_uisys.hovered(); }
 int world_ui_pressed() { return g_uisys.pressed(); }
+int world_ui_pressed_since() { return g_uisys.pressed_since(); }
 bool world_ui_rect(int e, float* out4) {
     const float* r = g_uisys.rect_of(e);
     if (!r || !out4) return false;

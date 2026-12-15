@@ -367,6 +367,7 @@ void UiSystem::init(EntityPool* entities, ComponentSystem* comps, DataTable* tab
     table_ = table;
     n_solved_ = 0;
     hot_ = pressed_ = focus_ = -1; nav_hot_ = flash_ = -1;
+    press_latch_ = fpress_ = -1;
     ev_head_ = ev_tail_ = 0;
 }
 
@@ -528,6 +529,7 @@ void UiSystem::remove(int e) {
     for (u32 i = n; i > 0; --i) comps_->detach_all(sub[i - 1]);
     ents_->destroy(e);
     hot_ = pressed_ = -1; nav_hot_ = flash_ = -1;
+    press_latch_ = fpress_ = -1;
     n_solved_ = 0;
 }
 
@@ -537,6 +539,7 @@ void UiSystem::clear() {
     while (comps_->instance_count(u32(t_canvas_)) > 0)
         remove(comps_->instance_entity(u32(t_canvas_), 0));
     hot_ = pressed_ = focus_ = -1; nav_hot_ = flash_ = -1;
+    press_latch_ = fpress_ = -1;
     ta_focus_was_ = -1;
     exclusive_ = -1;
     ev_head_ = ev_tail_ = 0;
@@ -1760,6 +1763,7 @@ bool UiSystem::pointer_button(bool down, float x, float y) {
         set_focus(hot_ >= 0 && focusable(hot_) ? hot_ : -1);
         pressed_ = hot_;
         if (pressed_ >= 0) {
+            press_latch_ = pressed_;                       // held for the next frame, released or not
             if (RectTransformState* n = rect_state(pressed_)) n->state = UI_PRESSED;
         }
         return pressed_ >= 0;
