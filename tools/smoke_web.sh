@@ -13,8 +13,9 @@
 #   - data/dir.json answers 200 and parses;
 #   - every pack answers GET 200 with the bundle's Content-Length (read from the response
 #     headers only: curl stops before the body; Workers static assets send no length on HEAD);
-#   - one pack is asked for a Range: 206 is room-by-room loading, 200 means players load whole
-#     packs (the engine handles both, so 200 is a warning, not a failure);
+#   - one pack is asked for a Range: Workers static assets always answer 200 with the whole file
+#     (Cloudflare documents this, and the deploy stays script-free), so 200 is expected and the
+#     engine loads whole packs; 206 is fine too; any other code fails;
 #   - the _headers rules are in effect (X-Content-Type-Options: nosniff);
 #   - no COOP/COEP header is sent (the engine uses no threads and needs none);
 #   - on the custom domain: www.<domain> answers a permanent redirect to the apex (a warning
@@ -76,8 +77,7 @@ if [ -f "$bundle/data/dir.json" ]; then
   if [ -n "$first" ]; then
     code=$(curl -s --max-time 60 -o /dev/null -w '%{http_code}' -H 'Range: bytes=0-99' "$base/$first" || true)
     case "$code" in
-      206) ;;
-      200) say "WARN $first: a Range request answered 200, not 206 (players load whole packs)" ;;
+      200|206) say "note: $first answers a Range request with $code (200 = whole packs, expected on this host)" ;;
       *) bad "$first: a Range request answered $code" ;;
     esac
   fi
