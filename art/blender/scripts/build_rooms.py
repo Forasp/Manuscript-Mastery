@@ -855,7 +855,8 @@ def case_box(coll):
                 l[uvl].uv = region_uv(R['back'], (W / 2 - x) / W, 1 - z / H)
             else:
                 u = (x + W / 2) / W if abs(n.z) > 0.5 else (z / H)
-                v = (y + T / 2) / T
+                # (turned over on the label's end, n.x < 0, and on the top: mapped one way on all four, its text read backwards there)
+                v = (T / 2 - y) / T if n.x < -0.5 or n.z > 0.5 else (y + T / 2) / T
                 l[uvl].uv = region_uv(R['edges'], min(max(u, 0), 1), min(max(v, 0), 1))
     # into the book convention: a quarter turn about Z (UVs ride along), the face to +X, the left end to -Y
     bmesh.ops.rotate(bm, verts=bm.verts[:], cent=(0, 0, 0), matrix=Matrix.Rotation(math.radians(90), 3, 'Z'))
