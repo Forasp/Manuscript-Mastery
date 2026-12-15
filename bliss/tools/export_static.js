@@ -30,7 +30,7 @@
 //     to look inside.
 // project.json "export" (all optional): { "title": "...", "icon": "<path in the project, .png
 //   or .svg, or a data: URI>", "entry": "index.html", "signal_url": "<co-op signaling URL>",
-//   "pack_mb": 24, "cache_mb": 96 }. Title falls back to project.json "title", then the project name.
+//   "pack_mb": 24, "cache_mb": 96, "first_load": "<path in the project>.json" }. Title falls back to project.json "title", then the project name.
 // THE HOST'S PER-FILE CAP (2026-12-14): the export fails when any file it wrote is 25 MiB or more
 // (tools/check_file_cap.js; Cloudflare's static assets refuse such a file). So the default pack is
 // 24 MB (it was 32, itself past the cap), and a member bigger than a pack, which gets a pack to itself,
@@ -319,15 +319,35 @@ async function exportStatic({ project, engineDir, out, zip = null, packMb = null
     // within a room too: its meshes and materials first (the first frame waits for them), then its
     // textures, then its clips (2026-11-28: by path alone, a room's audio/ came before its
     // published/assets/, and one start room's 30 MB of clips stood in front of its meshes)
-    const key = r => bootFile(r) ? [0, 0, 0, '', 0, r] : home.has(r) ? [1, home.get(r).order, home.get(r).space, home.get(r).room, typeTier(r), r]
-      : [2, typeTier(r), 0, '', 0, r];
+    // THE FIRST LOAD TOGETHER (2026-12-14, docs/shipping.md > Packs and the first load). A host that ignores Range
+    // serves whole packs, so a first load cost every pack that held ONE of its files: 145 MB for 73 MB read. The
+    // files a first load reads (project.json export.first_load: a list tests/static_boot.js records from a real
+    // boot) get the packs after the boot pack, in the order they were read; every room's other files start a
+    // pack of their own. A listed file that is gone is counted and named; one not listed still loads, from its
+    // room's pack. Without a list: as before, but room by room.
+    const firstAt = new Map();
+    if (ex.first_load) {
+      const p = path.resolve(base, String(ex.first_load));
+      let list = [];
+      try { list = JSON.parse(fs.readFileSync(p, 'utf8')).files || []; }
+      catch (e) { log(`warning: export first_load ${ex.first_load} cannot be read (${e.message}): no first-load packs`); }
+      const gone = list.filter(f => !staged.has(f));
+      for (const f of list) if (staged.has(f) && !bootFile(f) && !firstAt.has(f)) firstAt.set(f, firstAt.size);
+      log(`  first load: ${list.length} files listed, ${gone.length} no longer exist` + (gone.length ? ` (${gone.slice(0, 5).join(', ')}${gone.length > 5 ? ', ...' : ''})` : ''));
+      if (list.length && gone.length > list.length * 0.1)
+        log(`warning: ${Math.round(gone.length / list.length * 100)} % of the first-load list no longer exists: record it again (docs/shipping.md > Packs and the first load)`);
+    }
+    const key = r => bootFile(r) ? [0, 0, 0, '', 0, r] : firstAt.has(r) ? [1, firstAt.get(r), 0, '', 0, r]
+      : home.has(r) ? [2, home.get(r).order, home.get(r).space, home.get(r).room, typeTier(r), r]
+      : [3, typeTier(r), 0, '', 0, r];
+    // what a pack may hold: the boot files, the first load, one room's files, or the rest
+    const section = r => { const k = key(r); return k[0] === 2 ? '2 ' + k[3] : String(k[0]); };
     const cmp = (x, y) => { for (let i = 0; i < 6; i++) if (x[i] !== y[i]) return x[i] < y[i] ? -1 : 1; return 0; };
     packable.sort((a, c) => cmp(key(a), key(c)));
-    const tier = r => key(r)[0];
     const files = {};
     const packs = [];
     const rows = [];                                  // the report: one row per shipped member/file
-    let cur = null;
+    let cur = null, firstPacks = 0;                   // the packs of the boot files and the first load: 0..firstPacks-1
     fs.mkdirSync(path.join(outDir, 'data'), { recursive: true });
     const flush = () => { if (cur) { fs.closeSync(cur.fd); cur = null; } };
     for (const r of packable) {
@@ -337,15 +357,16 @@ async function exportStatic({ project, engineDir, out, zip = null, packMb = null
         const z = zlib.gzipSync(raw, { level: 9 });
         if (z.length <= raw.length * 0.9) { body = z; gz = 1; }
       }
-      // a new pack when this one is full (a member bigger than a pack gets one to itself), and
-      // the boot-critical tier always closes its own pack, so booting reads only that one
-      const tierChanged = cur && cur.tier === 0 && tier(r) !== 0;
-      if (!cur || tierChanged || (cur.size > 0 && cur.size + body.length > packBytes)) {
+      // a new pack when this one is full (a member bigger than a pack gets one to itself), and for
+      // each section: the boot files alone, the first load, then each room
+      const sec = section(r);
+      if (!cur || cur.sec !== sec || (cur.size > 0 && cur.size + body.length > packBytes)) {
         flush();
         const name = `data/${packs.length}.pack`;
         packs.push(name);
-        cur = { fd: fs.openSync(path.join(outDir, name), 'w'), size: 0, n: packs.length - 1, tier: tier(r) };
+        cur = { fd: fs.openSync(path.join(outDir, name), 'w'), size: 0, n: packs.length - 1, sec };
       }
+      if (sec === '0' || sec === '1') firstPacks = packs.length;
       fs.writeSync(cur.fd, body);
       files[r] = [cur.n, cur.size, body.length, gz, TYPES[path.extname(r).toLowerCase()] || 'application/octet-stream'];
       cur.size += body.length;
@@ -375,7 +396,7 @@ async function exportStatic({ project, engineDir, out, zip = null, packMb = null
       }
       rooms[nm] = out;
     }
-    if (layout === 'packs') fs.writeFileSync(path.join(outDir, 'data', 'dir.json'), JSON.stringify({ version: 2, files, rooms }));
+    if (layout === 'packs') fs.writeFileSync(path.join(outDir, 'data', 'dir.json'), JSON.stringify({ version: 2, files, rooms, ...(firstAt.size ? { first_packs: firstPacks } : {}) }));
     // what boot reads: the boot files and what the start rooms (distance 0) use
     const bootBytes = Object.entries(files).reduce((s, [f, m]) => s + (bootFile(f) || (home.has(f) && home.get(f).order === 0) ? m[2] : 0), 0);
     const roomSizes = Object.entries(rooms).map(([nm, sp]) => [nm, sp.reduce((s, x) => s + x[2], 0)]).sort((x, y) => y[1] - x[1]);

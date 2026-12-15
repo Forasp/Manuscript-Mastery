@@ -87,6 +87,51 @@ async function outlineShot(page) {
   if (after <= before + 50) r.ok('outlines: cleared, the line is gone'); else r.fail(`outlines: cleared, ${after - before} px left`);
 }
 
+// THE LETTER OPENED AT ONCE ON A COLD LOAD (bliss/shell/game.html readingWait): its page art held back, the view must ask
+// for it straight away, draw no bare text meanwhile, stand a plain sheet in for it when it is slow, and show the real
+// page when it comes. The rest of the reading art must not be in the first load's way.
+async function coldLetter(browser, base) {
+  const ctx = await browser.newContext({ viewport: { width: 1280, height: 720 } });
+  await ctx.addInitScript(() => { try { localStorage.setItem('bliss:persist:mm.title', 'skip'); } catch (e) {} });
+  const p = await ctx.newPage();
+  p.on('pageerror', e => r.fail('cold letter: page error: ' + e.message));
+  const asked = []; let release;
+  const held = new Promise(go => { release = go; });
+  try {
+    await p.route(/\/reading_[^/]*\.png/, async route => { asked.push(route.request().url().split('/').pop()); await held; await route.continue().catch(() => {}); });
+    await p.goto(base + '/game.html?nolock=1');
+    await p.waitForFunction(() => typeof inGame !== 'undefined' && inGame && Module._bliss_current_tick() > 5, null, { timeout: 180000 });
+    const before = asked.length;
+    let open = false;
+    for (let k = 0; k < 60 && !open; k++) {
+      await p.keyboard.press('f'); await game.frames(p, 10);
+      open = await p.evaluate(() => Module._bliss_reading_is_open() === 1);
+    }
+    if (!open) { r.fail('cold letter: F did not open the letter in the hands'); return; }
+    const st = () => p.evaluate(() => ({ state: READING_WAIT.state, prefetched: READING_FETCH.started > 0, blur: glcanvas.style.filter }));
+    const s1 = await st();
+    if (s1.state && asked.length > before) r.ok(`cold letter: opened before its art came (${asked.slice(before).join(', ')} asked for at once)`);
+    else r.fail(`cold letter: the open view is not waiting for art it asked for (state "${s1.state}", asked ${asked.join(', ') || 'nothing'})`);
+    if (s1.state === 'wait' && !s1.blur) r.ok('cold letter: nothing half-drawn while it waits: no bare text, no blur');
+    else if (s1.state !== 'wait') r.fail(`cold letter: not waiting when it opened (state "${s1.state}")`);
+    else r.fail(`cold letter: the world is blurred with no page (${s1.blur})`);
+    if (before === 0 && !s1.prefetched) r.ok('cold letter: no reading art was fetched during the first load');
+    else r.fail(`cold letter: ${before} reading image(s) fetched before the first load settled`);
+    if (SHOTS) await p.screenshot({ path: path.join(SHOTS, 'cold_letter_wait.png') });
+    await p.waitForFunction(() => READING_WAIT.state === 'paper', null, { timeout: 15000 }).catch(() => {});
+    await game.frames(p, 4);
+    if ((await st()).state === 'paper') r.ok('cold letter: the art is slow, so a plain sheet stands in, with the text on it');
+    else r.fail('cold letter: no plain sheet when the art is slow');
+    if (SHOTS) await p.screenshot({ path: path.join(SHOTS, 'cold_letter_paper.png') });
+    release();
+    await p.waitForFunction(() => READING_WAIT.state === '', null, { timeout: 20000 }).catch(() => {});
+    await game.frames(p, 6);
+    if ((await st()).state === '') r.ok('cold letter: the art came and took its place'); else r.fail('cold letter: the art came, but the view still waits');
+    if (SHOTS) await p.screenshot({ path: path.join(SHOTS, 'cold_letter_ready.png') });
+  } catch (e) { r.fail('cold letter: ' + String(e.message || e).split('\n')[0]); }
+  finally { release(); await ctx.close(); }
+}
+
 // THE BROWSER GATE (shell/gate.html; a shipped game's front door, the export's index.html): checked in this
 // Edge, which passes, and in pages where WebGPU is taken away, which must show the supported-browsers splash
 // and fetch nothing heavy (no engine, no wasm, no data pack, no pack, no game page).
@@ -252,6 +297,7 @@ async function gateChecks(browser, base) {
       if (SHOTS) await page.screenshot({ path: path.join(SHOTS, 'boot_reading_room.png') });
       await outlineShot(page);
     }
+    await coldLetter(browser, srv.base);
     await gateChecks(browser, srv.base);
     // THE CAUSE, checked every run: the browser refuses requests only some of the time, but a shell
     // that fires every asset at once does so every time; a bounded fetch queue never passes the cap
