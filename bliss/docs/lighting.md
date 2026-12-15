@@ -563,7 +563,8 @@ and it does not follow the sky (`emissive_sky`). The object's tint colours the b
 - **Streaming.** A material that is wanted brings its regions with it (they are fetched, kept
   and released together). A region's own regions are not followed.
 - **Which materials.** A material without `regions` ignores U past 1 as it always did (a tiled
-  wall keeps tiling). The simple model draws the body only.
+  wall keeps tiling). The simple model has no regions: on WebGL2 the player page leaves the region faces out, so
+  put them just over a complete body and the body shows there.
 - **Authoring.** Keep each region's UVs inside its own unit square, with no seams across the
   integer lines. Editor: the material editor's "regions" row (two material pickers); the
   inspector shows `variant2` and `variant3` on MeshRenderer.
