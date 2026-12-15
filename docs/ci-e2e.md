@@ -50,20 +50,20 @@ Times vary with the runner by about half.
 | Suite | In CI | The suite's time there |
 |---|---|---|
 | `e2e_webgpu`: boots on WebGPU, the 3D view lit in two rooms, the posed hands in frame, both rooms' covers, FP-12, no WebGPU error | WebGPU | 4-7 min |
-| `e2e_boot` (its cover checks skipped) | WebGL2 | ~4 min |
+| `e2e_boot` (its cover checks skipped) | WebGL2 | 3-6 min |
 | `e2e_novel` | WebGL2 | ~5 min |
 | `e2e_coop` | WebGL2 | ~4 min |
 | `e2e_shelving` | WebGL2 | ~2.5 min |
 | `e2e_hands` (framing and FP-12 skipped) | WebGL2 | ~8 min |
 | `e2e_hud_menus` | WebGL2 | ~1 min |
 | `e2e_ui_pointer` | WebGL2 | ~3 min |
-| `e2e_title_settings` | WebGL2 | TITLE_T |
-| `e2e_reading_sheet` | WebGL2 | SHEET_T |
+| `e2e_title_settings` | WebGL2 | ~2.5 min |
+| `e2e_reading_sheet` | WebGL2 | ~1.5 min |
 | `e2e_save_transfer` | WebGL2 | ~2 min |
-| `e2e_editor_rooms`: all 32 rooms, the save and reload, the graybox | WebGL2 | 28-41 min |
+| `e2e_editor_rooms`: all 32 rooms, the save and reload, the graybox | WebGL2 | 28-44 min |
 | the public build's static export, from a plain host with Range and without (`tools/ci/static_boot.sh`) | WebGL2 | ~1.5 min |
 
-A whole run takes as long as editor-rooms: about 31-44 minutes.
+A whole run takes as long as editor-rooms: about 31-47 minutes.
 
 **LFS bandwidth:** 0 MB for a run whose runtime art is already cached, else only the files that changed: a night after
 new art lands on `main`, or a run on a branch with its own. The first run on `main` pulls the ~1.1 GB once. A run on a
