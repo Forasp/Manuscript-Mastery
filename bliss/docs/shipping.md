@@ -316,8 +316,8 @@ two releases keeps its name, and an old page goes on reading it.
 
 **What the player sees.** One notice, over everything on the page. The pointer is let go, and the keys stay with the
 notice. Nothing reloads by itself. What is already loaded plays on behind "Keep playing".
-- **Save and reload** sends `PAGE_SAVE_NOW` and waits until what the game wrote is on storage, then reloads. If the write
-  fails, or the game wrote nothing, the notice says so and stays.
+- **Save and reload** sends `PAGE_SAVE_ASKED` and waits until what the game wrote is on storage, then reloads. If the write
+  fails, or the game does not answer that it saved, the notice says so and stays.
 - A game with **no page hook** gets "Reload" in place of it, since nothing would be saved. A hook with nothing worth
   saving (a title screen) calls `world_page_nothing_to_save()`.
 - The notice is for a mouse, a finger or the keyboard (Tab, Enter). A gamepad cannot press it.
@@ -510,7 +510,7 @@ a frozen frame. Each message has the game's title, what happened, hints, and but
 |---|---|
 | No WebGPU, or a blocked adapter, and the project draws with the **advanced** lighting model | "This game needs WebGPU", with hints (browser, hardware acceleration, driver, a work policy), **Continue with basic graphics** (WebGL2, the simple model) and **Try again**. `project.json` `"web": { "require_webgpu": false }` skips the question and falls back silently. A simple-model project always falls back silently. `?gpu=webgl2` counts as the player having chosen. |
 | Neither WebGPU nor WebGL2 | "This game cannot draw in this browser", with the same hints. |
-| The GPU device lost (a driver reset, the GPU process restarting, memory pressure) | The game's **save-now** hook runs first, then the file store and the persisted slots are written out, then "The graphics device was reset", with **Reload**. It says "Your game was saved" only once the write is on storage; if it failed, or the game wrote nothing, it says the game could not be saved. Resources are not rebuilt in place. |
+| The GPU device lost (a driver reset, the GPU process restarting, memory pressure) | "The graphics device was reset": anything since the last save is not saved yet, with **Save and reload** (when the game has a page hook) and **Reload without saving**. Nothing is saved unasked; what the game had already written is written out. Resources are not rebuilt in place. |
 | The start of the game failed to download (the index, the start scene) | Each request is retried with backoff first (5 tries; a refused, dropped or overloaded request: no status, 408, 429, 5xx). Then "The game could not load", with **Retry**. Meshes, materials, images and clips already retry in their own queues; a file that still fails is named in a warning and the game plays on. |
 | The engine stopped (out of memory, the engine's own download failed, an assertion) | "The game ran out of memory" (close other tabs and reload), or "The game stopped", from `Module.onAbort`. The engine failing to initialise says so too. |
 | An uncaught error or rejected promise, in a **release** page | "The game stopped with an error", with **Reload** and **Keep playing**. A release page is a shipped one (an export, a built page) or one opened with `?diag=1`. A dev page only logs. |
@@ -535,9 +535,13 @@ between frames, on this peer only:
 - **`PAGE_HIDDEN`**: the tab was hidden. A single-player game holds its sim
   (`world_set_sim_paused(true)` when `!world_net_active()`).
 - **`PAGE_VISIBLE`**: the tab is shown again. Let go of the hold the hook took, not one a menu took.
-- **`PAGE_SAVE_NOW`**: the page is about to stop (the device lost, the tab closing). Save now with
-  `world_serialize` + `world_file_write` and `world_persist_set`. The shell writes both out right
-  after. Also sent by "Save and reload" (▸ A page open across a release).
+- **`PAGE_SAVE_ASKED`**: the player pressed a save button on one of the shell's messages (the device lost; ▸ A page
+  open across a release). Save with `world_save_*`, `world_serialize` + `world_file_write` or `world_persist_set`, and
+  answer in the hook: `world_page_saved(ok, why)`, or `world_page_nothing_to_save()`. No answer counts as not saved,
+  and that is what the player is told.
+
+**Nothing asks the game to save when the page closes, reloads or loses its device.** A game is saved when the player
+asks for it. What the game wrote before that still reaches storage.
 
 `world_page_hidden()` reads the current state.
 
@@ -551,8 +555,8 @@ between frames, on this peer only:
 **Tests.** `tests/e2e_web_robust.js` (Edge) checks each of the above:
 - no WebGPU: the themed page; Continue boots on WebGL2;
 - no WebGL2 either: the "cannot draw" page;
-- a simulated device loss (`BlissWebGPU.simulateDeviceLoss()`): the fixture's autosave lands
-  before the message;
+- a simulated device loss (`BlissWebGPU.simulateDeviceLoss()`): nothing is saved unasked; "Save and reload"
+  saves and reloads, and a save that fails is said so;
 - the visibility hook pauses and resumes;
 - 3 s with no frames comes back as 1 tick;
 - the index refused twice and retried;

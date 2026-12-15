@@ -189,43 +189,39 @@ function webgpuGate() {
                 { id: 'reload', label: 'Try again', run: () => location.reload() }] }));
   });
 }
-// THE GPU DEVICE WAS LOST (a driver reset, the GPU process restarting, memory pressure): the game
-// saves (PAGE_SAVE_NOW), the store and the persisted slots are written out, and the player is
-// told to reload, and whether the save landed. Rebuilding every GPU resource in place is not attempted.
-function pageSaveNow() {
-  if (typeof engineReady === 'undefined' || !engineReady || !Module._bliss_page_event) return;
-  try { Module._bliss_page_event(3); } catch (e) { console.warn('[bliss] the save-now hook failed:', e); }
-  try { filesFlush(); persistFlush(); } catch (e) { console.warn('[bliss] writing the save out failed:', e); }
+// WHAT THE GAME ALREADY WROTE, written out now (the page is going, or has lost its device). Nothing is saved
+// that the player did not save: the game hears nothing of this
+function storesFlush() {
+  if (typeof engineReady === 'undefined' || !engineReady) return;
+  try { filesFlush(); persistFlush(); } catch (e) { console.warn('[bliss] writing the stores out failed:', e); }
 }
-// pageSaveNow, and then what came of it (save_slots.inc > bliss_page_save_result): 1 on storage, 2 nothing to save,
-// -1 refused or failed, -2 the game wrote nothing (it has no page hook, or would not). 0 is never given: 20 s is a failure
+// THE PLAYER ASKED FOR A SAVE (PAGE_SAVE_ASKED), and then what came of it (save_slots.inc > bliss_page_save_result):
+// 1 on storage, 2 nothing to save, -1 not saved, -2 no answer from the game; with a -1, the game's own sentence when
+// it gave one. 0 is never given: 20 s is a failure
 function pageSaveAndWait(then) {
-  if (typeof engineReady === 'undefined' || !engineReady) return then(2);   // nothing is up to save
   const from = performance.now();
   filesRetryAt = 0; persistRev = -1;                  // a write that was backing off, or failed, goes now
-  pageSaveNow();
+  try { Module._bliss_page_save_asked(); } catch (e) { console.warn('[bliss] the save hook failed:', e); }
+  storesFlush();
   const look = () => {
     filesFlush();
     const r = Module._bliss_page_save_result();
     if (r === 0 && performance.now() - from < 20000) return void setTimeout(look, 100);
-    then(r === 0 || (r > 0 && persistBad) ? -1 : r);
+    then(r === 0 || (r > 0 && persistBad) ? -1 : r, UTF8ToString(Module._bliss_page_save_why()));
   };
   look();
 }
+// THE GPU DEVICE WAS LOST (a driver reset, the GPU process restarting, memory pressure): the picture is gone, the
+// world and its stores are not, so the player is offered a save and a reload (▸ SAVE AND RELOAD, below). Rebuilding
+// every GPU resource in place is not attempted.
 function onDeviceLost(info) {
-  if (typeof BlissDiag === 'undefined') { pageSaveNow(); toast('graphics device lost: reload'); return; }
-  // what the message says of the save is what happened to it
-  const say = (save, actions) => ({ title: 'The graphics device was reset',
-    message: ['The browser lost the connection to the graphics card (' + (info && info.message || 'device lost') + '). ' + save],
-    hints: ['If this keeps happening, update the graphics driver or close other GPU-heavy tabs.'], actions });
-  let settled = false;
-  pageSaveAndWait(r => {
-    const o = say(r === 1 ? 'Your game was saved. Reload to continue.' : r === 2 ? 'Reload to continue.'
-      : 'The game could not be saved just now. Reload to go back to your last save.', [BlissDiag.reload]);
-    if (BlissDiag.shown === 'device-lost') BlissDiag.show('device-lost', o); else BlissDiag.fatal('device-lost', o);
-    settled = true;
-  });
-  if (!settled) BlissDiag.fatal('device-lost', say('Saving your game…', []));
+  storesFlush();
+  if (typeof BlissDiag === 'undefined') { toast('graphics device lost: reload'); return; }
+  saveNotice({ kind: 'device-lost', title: 'The graphics device was reset',
+    lead: 'The browser lost the connection to the graphics card (' + (info && info.message || 'device lost') + '). ',
+    hints: ['If this keeps happening, update the graphics driver or close other GPU-heavy tabs.'],
+    message: inGame ? 'Anything since your last save is not saved. Reload to go back to it.' : 'Reload to continue.',
+    message_save: 'Anything since your last save is not saved yet.', skip: true });
 }
 // ---- THE TAB HIDDEN (2026-11-28) -----------------------------------------------------------------
 // The game hears it (PAGE_HIDDEN / PAGE_VISIBLE; a single-player game holds its sim). The browser
@@ -253,8 +249,8 @@ document.addEventListener('visibilitychange', () => {
   Module._bliss_page_event(hidden ? 1 : 2);
   if (hidden && Module._bliss_net_active && Module._bliss_net_active()) hiddenPumpStart(); else hiddenPumpStop();
 });
-// the tab closing or navigating away: a last chance to save
-addEventListener('pagehide', () => pageSaveNow());
+// the tab closing or navigating away: what the game wrote goes out; it is not asked to save (the player does that)
+addEventListener('pagehide', storesFlush);
 function pickBackend(builtins, initWebGL2) {
   const want = new URLSearchParams(location.search).get('gpu');
   GL.meshes = [];
@@ -2524,14 +2520,47 @@ addEventListener('keyup', e => {
 });
 addEventListener('blur', () => engineReady && Module._bliss_input_release_all());
 
-// ============================ THE BUILD IS GONE ============================
-// A release replaced this page's build on its host (shell/static_fetch.js ▸ 'bliss:build-gone'; docs/shipping.md ▸
-// A page open across a release): what is loaded plays on, what is not will not load. The player is told once, over
-// anything on the page, with the pointer let go and the keys kept from the game. NOTHING HERE RELOADS BY ITSELF: the
-// player presses the button, the game saves (PAGE_SAVE_NOW), and the page reloads only once the write is on storage.
-// If it cannot be, the notice says so and stays. The words are the project's: project.json "web": { "build_gone": {...} }.
-const BUILD_GONE = { up: false, told: false, at: 0 };
-const BUILD_GONE_TEXT = {
+// ============================= SAVE AND RELOAD =============================
+// A MESSAGE THAT ENDS IN A RELOAD, with a save the player can ask for first: a lost GPU device, and a build that is no
+// longer served. It comes up over anything on the page, with the pointer let go and the keys kept from the game.
+// NOTHING HERE SAVES OR RELOADS BY ITSELF: the player presses the button, the game saves (PAGE_SAVE_ASKED), and the
+// page reloads only once the write is on storage. If it cannot be, the message says so and stays.
+//   n: { kind, title, lead, hints, message, message_save (when the game can save), keep: may be put away,
+//        skip: offer the reload without a save from the start }
+const NOTICE = { up: false, at: 0 };
+function noticeShow(n, message, actions) {
+  NOTICE.up = true; NOTICE.at = performance.now();
+  if (engineReady) Module._bliss_input_release_all();
+  if (plockHeld()) plockExit(false);
+  // (a click meant for the game, in the moment the message comes up, presses nothing)
+  const run = f => () => { if (performance.now() - NOTICE.at > 500) f(); };
+  const text = [].concat(message);
+  BlissDiag.show(n.kind, { title: n.title, message: [(n.lead || '') + text[0], ...text.slice(1)], hints: n.hints,
+                           actions: actions.filter(Boolean).map(a => Object.assign({}, a, { run: run(a.run) })) });
+}
+function saveNotice(n) {
+  const again = { id: 'reload', primary: true, label: noticeText('reload'), run: () => location.reload() };
+  const anyway = { id: 'reload', label: noticeText('reload_anyway'), run: () => location.reload() };
+  const keep = n.keep && inGame && { id: 'continue', label: noticeText('keep'), run: () => { NOTICE.up = false; BlissDiag.hide(); } };
+  const save = label => ({ id: 'save', label: noticeText(label), primary: true, run: () => {
+    noticeShow(n, noticeText('saving'), []);
+    pageSaveAndWait((r, why) => {
+      if (r > 0) return location.reload();
+      noticeShow(n, [noticeText(r === -2 ? 'not_saved' : 'failed')].concat(why || []), [save('retry'), keep, anyway]);
+    });
+  } });
+  if (engineReady && inGame && Module._bliss_page_save_hooked && Module._bliss_page_save_hooked())
+    noticeShow(n, n.message_save, [save('save'), keep, n.skip && anyway]);
+  else noticeShow(n, n.message, [again, keep]);
+}
+// the message's keys are the message's (Tab, Enter and Space on its buttons still work: only the game does not hear them)
+for (const ev of ['keydown', 'keyup'])
+  addEventListener(ev, e => { if (NOTICE.up) e.stopImmediatePropagation(); }, { capture: true });
+
+// THE BUILD IS GONE: a release replaced this page's build on its host (shell/static_fetch.js ▸ 'bliss:build-gone';
+// docs/shipping.md ▸ A page open across a release). What is loaded plays on, what is not will not load; the player is
+// told once. The words, here and on the buttons of both messages, are the project's: project.json "web": { "build_gone" }.
+const NOTICE_TEXT = {
   title: 'A new version is out',
   message: 'This page is running an older version, and the rest of it can no longer be loaded. Reload to get the new one.',
   message_save: 'This page is running an older version, and the rest of it can no longer be loaded. Save and reload to carry on in the new one.',
@@ -2540,44 +2569,18 @@ const BUILD_GONE_TEXT = {
   not_saved: 'The game did not save just now, so the page has not been reloaded.',
   retry: 'Try again', reload_anyway: 'Reload without saving',
 };
-function buildGoneText(k) {
+function noticeText(k) {
   const t = (projectCfg('web') || window.BLISS_WEB || {}).build_gone;
-  return t && typeof t[k] === 'string' && t[k] ? t[k] : BUILD_GONE_TEXT[k];
+  return t && typeof t[k] === 'string' && t[k] ? t[k] : NOTICE_TEXT[k];
 }
-function buildGoneShow(message, actions) {
-  BUILD_GONE.up = true; BUILD_GONE.at = performance.now();
-  if (engineReady) Module._bliss_input_release_all();
-  if (plockHeld()) plockExit(false);
-  // (a click meant for the game, in the moment the notice comes up, presses nothing)
-  const run = f => () => { if (performance.now() - BUILD_GONE.at > 500) f(); };
-  BlissDiag.show('build-gone', { title: buildGoneText('title'), message, actions: actions.map(a => Object.assign({}, a, { run: run(a.run) })) });
-}
-function buildGoneHide() { BUILD_GONE.up = false; BlissDiag.hide(); }
+let BUILD_GONE_TOLD = false;
 function buildGone() {
   if (engineReady && Module._bliss_build_gone_feed) Module._bliss_build_gone_feed();
-  if (BUILD_GONE.told || typeof BlissDiag === 'undefined') return;
+  if (BUILD_GONE_TOLD || typeof BlissDiag === 'undefined') return;
   if (BlissDiag.shown === 'device-lost' || BlissDiag.shown === 'engine-abort') return;       // the page is already over
-  BUILD_GONE.told = true;
-  const reload = { id: 'reload', label: buildGoneText('reload'), primary: true, run: () => location.reload() };
-  const keep = { id: 'continue', label: buildGoneText('keep'), run: buildGoneHide };
-  if (!inGame) buildGoneShow(buildGoneText('message'), [reload]);                             // nothing to save or keep yet
-  else if (Module._bliss_page_save_hooked && Module._bliss_page_save_hooked())
-    buildGoneShow(buildGoneText('message_save'), [{ id: 'save', label: buildGoneText('save'), primary: true, run: buildGoneSave }, keep]);
-  else buildGoneShow(buildGoneText('message'), [reload, keep]);
+  BUILD_GONE_TOLD = true;
+  saveNotice({ kind: 'build-gone', title: noticeText('title'), message: noticeText('message'), message_save: noticeText('message_save'), keep: true });
 }
-function buildGoneSave() {
-  buildGoneShow(buildGoneText('saving'), []);
-  pageSaveAndWait(r => {
-    if (r > 0) return location.reload();
-    buildGoneShow([buildGoneText(r === -2 ? 'not_saved' : 'failed')],
-      [{ id: 'save', label: buildGoneText('retry'), primary: true, run: buildGoneSave },
-       { id: 'continue', label: buildGoneText('keep'), run: buildGoneHide },
-       { id: 'reload', label: buildGoneText('reload_anyway'), run: () => location.reload() }]);
-  });
-}
-// the notice's keys are the notice's (Tab, Enter and Space on its buttons still work: only the game does not hear them)
-for (const ev of ['keydown', 'keyup'])
-  addEventListener(ev, e => { if (BUILD_GONE.up) e.stopImmediatePropagation(); }, { capture: true });
 addEventListener('bliss:build-gone', buildGone);
 
 // ============================== POINTER LOCK ===============================
@@ -2590,7 +2593,7 @@ addEventListener('bliss:build-gone', buildGone);
 // (a browser refuses it otherwise, and a game that keeps asking would spin on the refusals).
 // Raw input first (unadjustedMovement: no OS mouse acceleration), plain where unsupported.
 // shell/editor.html carries the same block for Play mode and built games.
-// (the notice itself: ▸ THE BUILD IS GONE, above the pointer lock so that its key guard is heard first)
+// (SAVE AND RELOAD is above this block so that its key guard is heard first)
 const PLOCK = { pending: false, exiting: false, raw: true, gesture: 0, userEnd: 0, requests: 0,
                 // AUTOMATION NEVER TAKES THE REAL POINTER (design ruling, 2026-11-28): a page driven by a test
                 // or an agent (navigator.webdriver), or opened with ?nolock=1, never asks for a lock.
@@ -2619,8 +2622,8 @@ function plockRequest() {
 }
 function plockSync() {
   if (!engineReady || !Module._bliss_pointer_lock_wanted) return;
-  // never while the build-gone notice is up: its buttons need the pointer
-  const want = Module._bliss_pointer_lock_wanted() === 1 && !BUILD_GONE.up, held = plockHeld();
+  // never while a SAVE AND RELOAD message is up: its buttons need the pointer
+  const want = Module._bliss_pointer_lock_wanted() === 1 && !NOTICE.up, held = plockHeld();
   // never while an exit is in flight: the element is still held until the change event says not
   if (want && !held && !PLOCK.pending && !PLOCK.exiting && PLOCK.gesture > PLOCK.userEnd) plockRequest();
   else if (!want && held && !PLOCK.exiting) plockExit(false);

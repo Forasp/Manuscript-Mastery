@@ -3,8 +3,8 @@
 // lighting model, played in game.html:
 //   * NO WEBGPU (navigator.gpu removed): the page says the game needs WebGPU and offers basic
 //     graphics; "Continue" boots it on WebGL2. No WebGL2 either: the "cannot draw" message;
-//   * a GPU DEVICE LOST (simulated): the game's save-now hook runs (its autosave is in the file
-//     store), then the "device was reset" message;
+//   * a GPU DEVICE LOST (simulated): nothing is saved unasked; the "device was reset" message
+//     offers Save and reload, which saves and reloads, or says that the save failed;
 //   * the tab HIDDEN: the game hears it (the fixture holds its single-player sim) and SHOWN again
 //     (it lets go); a page frozen for 3 s comes back without a burst of catch-up ticks;
 //   * a FAILED FETCH: the published index refused twice is retried and the game boots; a start
@@ -90,33 +90,41 @@ const { cloneProject } = require('./lib/scratch_project.js');
       await booted(p);
       if (await p.evaluate(() => GL.backend) !== 'webgpu') fail('this machine did not give WebGPU (the device-loss test needs it)');
       await p.evaluate(() => BlissWebGPU.simulateDeviceLoss());
-      await p.waitForFunction(() => BlissDiag.shown === 'device-lost', null, W);
-      const st = await p.evaluate(() => {
+      const text = q => q.evaluate(() => (document.getElementById('bliss-diag') || {}).textContent || '');
+      const says = (q, re) => q.waitForFunction(s => new RegExp(s).test((document.getElementById('bliss-diag') || {}).textContent || ''), re, W);
+      const state = q => q.evaluate(() => {
         const files = []; for (let i = 0; i < Module._bliss_files_total(); i++) files.push(UTF8ToString(Module._bliss_file_name_at(i)));
         let page = ''; for (let i = 0; i < Module._bliss_persist_count(); i++)
           if (UTF8ToString(Module._bliss_persist_key(i)) === 'test.page') page = UTF8ToString(Module._bliss_persist_text(i));
         return { files, page };
       });
-      if (!st.files.includes('autosave.sav')) fail('the game\'s save-now hook did not run before the message (files: ' + st.files + ')');
-      if (!st.page.includes('S')) fail('PAGE_SAVE_NOW was not delivered (events: ' + st.page + ')');
-      const says = (q, re) => q.waitForFunction(s => new RegExp(s).test((document.getElementById('bliss-diag') || {}).textContent || '') &&
-        !!document.querySelector('#bliss-diag button[data-action=reload]'), re, W);
-      await says(p, 'Your game was saved\\.');
+      const press = async (q, id) => { await q.waitForTimeout(600); await q.click(`#bliss-diag button[data-action=${id}]`); };  // (it ignores its first half second)
+      await p.waitForFunction(() => BlissDiag.shown === 'device-lost', null, W);
+      // nothing is saved unasked, and the message says so
+      const st = await state(p);
+      if (st.files.includes('autosave.sav') || st.page.includes('S')) fail('a lost device saved the game by itself: ' + JSON.stringify(st));
+      if (!/Anything since your last save is not saved yet/.test(await text(p)) || /was saved/.test(await text(p))) fail('device lost says: ' + await text(p));
+      // the store refuses it; the game does not answer; it says why not: said so, and the page stays
+      await p.evaluate(() => { window.__here = 1; window.__filesFail = 'QuotaExceededError'; });
+      await press(p, 'save');
+      await says(p, 'could not be saved');
+      const answer = (q, a) => q.evaluate(a => { window.__filesFail = ''; Module.ccall('bliss_persist_load', null, ['string', 'string'], ['test.page.answer', a]); }, a);
+      await answer(p, 'silent'); await press(p, 'save');
+      await says(p, 'did not save just now');
+      await answer(p, 'refuse'); await press(p, 'save');
+      await says(p, 'could not be saved.*The fixture is busy\\.');
+      if (await p.evaluate(() => window.__here) !== 1) fail('the page reloaded without a save');
+      // and one that lands: the page reloads, with the save in the store
+      await answer(p, ''); await p.waitForTimeout(600);
+      await Promise.all([p.waitForNavigation(W), p.click('#bliss-diag button[data-action=save]')]);
+      await booted(p);
+      if (!(await state(p)).files.includes('autosave.sav')) fail('Save and reload: no autosave.sav after the reload');
+      // the page going away saves nothing either
+      const before = (await state(p)).page;
+      await p.reload(); await booted(p);
+      if ((await state(p)).page !== before) fail(`a reload told the game ${JSON.stringify((await state(p)).page)} after ${JSON.stringify(before)}`);
+      ok('device lost: nothing is saved unasked and the message says so; "Save and reload" saves, waits for the store and reloads; a save that fails, is refused or is not answered is said so and the page stays; a reload alone saves nothing');
       await b.close();
-      // the message never promises a save that did not happen: a store that refuses it, and a game that writes nothing
-      for (const how of ['the store refuses', 'no write']) {
-        const n = await page('');
-        await booted(n.p);
-        await n.p.evaluate(h => {
-          if (h === 'no write') { const ev = Module._bliss_page_event; Module._bliss_page_event = e => { if (e !== 3) ev(e); }; }
-          else window.__filesFail = 'QuotaExceededError';
-          BlissWebGPU.simulateDeviceLoss();
-        }, how);
-        await says(n.p, 'could not be saved just now');
-        if (await n.p.evaluate(() => /was saved/.test(document.getElementById('bliss-diag').textContent))) fail(`device lost, ${how}: it still says the game was saved`);
-        await n.b.close();
-      }
-      ok('device lost: the game saved first (autosave.sav in the store, PAGE_SAVE_NOW), then "The graphics device was reset" with Reload; "Your game was saved" only once it is, and "could not be saved" when the store refuses it or the game writes nothing');
     }
 
     // ---- 3. the tab hidden, and a frozen page --------------------------------------------------

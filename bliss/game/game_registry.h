@@ -60,18 +60,19 @@ void game_peer_event(int slot, bool joined, unsigned long long tick);   // the s
 //                  in a session the shell keeps the world ticking behind the tab, so do not.
 //   PAGE_VISIBLE   it is shown again (undo what PAGE_HIDDEN did). The shell never lets the time
 //                  away come back as a burst of ticks.
-//   PAGE_SAVE_NOW  the page is about to stop: the GPU device was lost, a fatal error, the tab is
-//                  closing. Save NOW (world_serialize + world_file_write, world_persist_set): the
-//                  shell writes the file store and the persisted slots out right after the hook
-//                  returns, then shows its message. Keep it short and never wait on anything.
-//                  The shell says "saved" only when a write it made then reached storage; with
-//                  nothing to save (a title screen) call world_page_nothing_to_save() (world_api.h).
+//   PAGE_SAVE_ASKED  the player pressed a save button on a message of the shell's: the GPU device was
+//                  lost, or a release replaced this build (docs/shipping.md ▸ A page open across a
+//                  release). Save (world_save_*, world_serialize + world_file_write, world_persist_set)
+//                  and answer with world_page_saved(...) (world_api.h), in the hook. The shell waits until
+//                  it is on storage, tells the player, and reloads. Keep it short, never wait on anything.
+// NOTHING IS SENT WHEN THE PAGE CLOSES, reloads or loses its device (design ruling, 2026-12-15: a game is
+// saved when the player asks). What a game wrote before that is still written out.
 // Up to 8 hooks, called in registration order. world_page_hidden() says the current state.
-enum GamePageEvent : int { PAGE_HIDDEN = 1, PAGE_VISIBLE = 2, PAGE_SAVE_NOW = 3 };
+enum GamePageEvent : int { PAGE_HIDDEN = 1, PAGE_VISIBLE = 2, PAGE_SAVE_ASKED = 4 };   // (3 was PAGE_SAVE_NOW, sent unasked: retired)
 using GamePageHook = void (*)(int event);
 void game_register_page_hook(GamePageHook fn);
 void game_page_event(int event);   // the shim
-int  game_page_hook_count();        // how many games registered one (0: nobody saves on PAGE_SAVE_NOW)
+int  game_page_hook_count();        // how many games registered one (0: the shell offers no save button)
 
 // ---- presentation types the engine's renderers read (game_env.cpp) ------------
 struct EnvironmentState {               // one per scene: the sky

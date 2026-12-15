@@ -158,12 +158,14 @@ const check = (c, m) => { if (!c) throw new Error(m); };
       check(await p.evaluate(() => window.__here) === 1, 'reloaded without a save');
       ok('the notice: the pointer is let go, its buttons can be clicked, the game hears no key, nothing reloads by itself, a save that fails is said so and the page stays');
       // ...and one that takes it
-      await p.evaluate(() => { window.__filesFail = ''; });
+      // (the game is asked once: by the button, and not again by the page going away)
+      await p.evaluate(() => { window.__filesFail = ''; const now = Module._bliss_page_save_asked; sessionStorage.setItem('asked', 0);
+        Module._bliss_page_save_asked = () => { sessionStorage.setItem('asked', +sessionStorage.getItem('asked') + 1); now(); }; });
       await p.waitForTimeout(600);                                  // (the notice ignores its first half second)
       await Promise.all([p.waitForNavigation({ timeout: 60000 }), p.click('#bliss-diag button[data-action=save]')]);
       await p.waitForFunction(() => typeof Module === 'object' && Module._bliss_current_tick && Module._bliss_current_tick() > 5, null, W);
-      const now = await p.evaluate(() => ({ title: document.title, files: [...Array(Module._bliss_files_total()).keys()].map(i => UTF8ToString(Module._bliss_file_name_at(i))) }));
-      check(now.title === 'Release B' && now.files.includes('autosave.sav'), 'after the reload: ' + JSON.stringify(now));
+      const now = await p.evaluate(() => ({ title: document.title, asked: sessionStorage.getItem('asked'), files: [...Array(Module._bliss_files_total()).keys()].map(i => UTF8ToString(Module._bliss_file_name_at(i))) }));
+      check(now.title === 'Release B' && now.asked === '1' && now.files.includes('autosave.sav'), 'after the reload: ' + JSON.stringify(now));
       check(!(await loadHall(p)).same && await shown(p) === null, 'release B does not load its own hall');
       ok('Save and reload: the game\'s save is in the store, and the page is the new release');
       await t.close();
