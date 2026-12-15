@@ -259,7 +259,11 @@ static int house_traps() {
     }
     int total = 0, walks = 0, pieces = 0;
     const fp radius = milli_fp(P(g_pl)->radius);
+    // (the run's own limit is 30 minutes a section: MM_SLICE_SECTION_TIMEOUT=14400 for the whole house, or from the N-th room on)
+    const char* fr = std::getenv("MM_SLICE_TRAPS_FROM");
+    const int first_room = fr ? std::atoi(fr) : 0;
     for (const Room& r : rooms) {
+        if (int(&r - rooms.data()) < first_room) continue;
         const auto t0 = std::chrono::steady_clock::now();
         put_player3(stuck_f(r.in.x), stuck_f(r.in.y), stuck_f(r.in.z));
         ticks(6);
@@ -326,7 +330,7 @@ static int house_traps() {
             }
         }
         walks += rw; pieces += int(ps.size());
-        std::printf("%s: %d low pieces, %d walks, %d pieces that trap (%.0f s)\n", r.name.c_str(), int(ps.size()), rw, caught,
+        std::printf("[%d of %d] %s: %d low pieces, %d walks, %d pieces that trap (%.0f s)\n", int(&r - rooms.data()), int(rooms.size()), r.name.c_str(), int(ps.size()), rw, caught,
                     std::chrono::duration<double>(std::chrono::steady_clock::now() - t0).count());
         for (size_t k = 0; k < said.size() && k < 12; ++k) std::printf("    TRAP %s\n", said[k].c_str());
         std::fflush(stdout);
