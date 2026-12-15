@@ -351,6 +351,8 @@ def main():
         mass = (b.get('physical') or {}).get('mass_kg')
         if mass:
             out['weight'] = round(float(mass), 3)
+        if not b.get('drop_cap', is_book):         # a letter or a card opens without one unless it says otherwise
+            out['drop_cap'] = False
         if (b.get('physical') or {}).get('condition') == 'torn':
             out['torn'] = True                     # a station (the bindery press) or Mend makes it whole
         if b.get('teaches'):
