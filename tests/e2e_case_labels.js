@@ -113,8 +113,8 @@ const r = L.reporter();
       await game.cmd(H, OP.PLACE, pl, home); await game.frames(H, 90);
       const s = await game.where(H, home), b = await game.where(H, e);
       if (Math.hypot(b[0] - s[0], b[2] - s[2]) > 0.5 || await held() === e) { r.fail(`${id}: not on its shelf (it is at ${b.map(v => v.toFixed(2))}, the slot at ${s.map(v => v.toFixed(2))})`); await empty(); continue; }
-      const q = await H.evaluate(e => { const V = typeof HEAPF32 !== 'undefined' ? HEAPF32 : Module.HEAPF32, o = Module._bliss_entity_view() / 4 + e * 10; return [V[o + 3], V[o + 4], V[o + 5], V[o + 6]]; }, home);
-      const fx = -2 * (q[0] * q[2] + q[3] * q[1]), fz = -(1 - 2 * (q[0] * q[0] + q[1] * q[1]));
+      const f = await H.evaluate(e => { const V = typeof HEAPF32 !== 'undefined' ? HEAPF32 : Module.HEAPF32, o = Module._bliss_entity_view() / 4 + e * 10; return [V[o + 3], V[o + 5]]; }, home);
+      const fl = Math.hypot(f[0], f[1]) || 1, fx = f[0] / fl, fz = f[1] / fl;   // (an entity's row: its place, then the way it faces)
       const fy = s[1] > 2.6 ? 3 * Math.floor((s[1] + 0.4) / 3) : 0;
       await check(id, e, 'on its shelf');
       for (const [name, d] of [['near', 0.7], ['far', 1.6]]) {
