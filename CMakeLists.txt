@@ -116,7 +116,16 @@ else()
                     COMMAND_ERROR_IS_FATAL ANY)
 endif()
 
-set(BLISS_EXTRA_GAME_SOURCES "${MM_LOGIC_SOURCES};${MM_EMBED_CPP}" CACHE STRING
+# THE BUILD'S VERSION, on the title screen: the release tag a deploy passes (-DMM_VERSION=v1.2.3), else "dev" and the
+# commit. Its own small file, made again at every build and left alone when nothing changed (tools/version.cmake)
+set(MM_VERSION "" CACHE STRING "The release tag this build is (v1.2.3); empty: a development build")
+set(MM_VERSION_CPP "${CMAKE_CURRENT_BINARY_DIR}/generated/mm_version.cpp")
+set(_mm_version_cmd ${CMAKE_COMMAND} "-DOUT=${MM_VERSION_CPP}" "-DSRC=${CMAKE_CURRENT_SOURCE_DIR}" "-DVERSION=${MM_VERSION}"
+    -P "${CMAKE_CURRENT_SOURCE_DIR}/tools/version.cmake")
+execute_process(COMMAND ${_mm_version_cmd} COMMAND_ERROR_IS_FATAL ANY)
+add_custom_target(mm_version COMMAND ${_mm_version_cmd} BYPRODUCTS "${MM_VERSION_CPP}" VERBATIM)
+
+set(BLISS_EXTRA_GAME_SOURCES "${MM_LOGIC_SOURCES};${MM_EMBED_CPP};${MM_VERSION_CPP}" CACHE STRING
     "Manuscript Mastery non-script game sources" FORCE)
 # Our components' SERIALIZED members (src/serial.json -> generated tables).
 set(BLISS_EXTRA_SERIAL_SPECS "${CMAKE_CURRENT_SOURCE_DIR}/src/serial.json" CACHE STRING
@@ -208,3 +217,10 @@ if(NOT EMSCRIPTEN)
     # their glbs): exit 1 naming the stale meshes; pieces unchanged since they passed are skipped (build/bmesh-fresh-cache.json)
     add_test(NAME mm_bmesh_fresh COMMAND ${Python3_EXECUTABLE} "${CMAKE_CURRENT_SOURCE_DIR}/tools/check_bmesh_fresh.py")
 endif()
+
+# (every program with the game in it waits for the version's file)
+foreach(_t bliss bliss_smoke mm_world mm_slice)
+    if(TARGET ${_t})
+        add_dependencies(${_t} mm_version)
+    endif()
+endforeach()
