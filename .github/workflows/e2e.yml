@@ -84,7 +84,7 @@ jobs:
       - name: LFS cache key (the runtime files' pointers)
         id: key
         run: echo "key=lfs-web-$(git lfs ls-files -l -I "$LFS_INCLUDE" -X "$LFS_EXCLUDE" | sha256sum | cut -c1-16)" >> "$GITHUB_OUTPUT"
-      - name: Restore the LFS cache (on a skipped night too: GitHub drops a cache nobody reads for 7 days)
+      - name: Restore the LFS cache (on a skipped night too, since GitHub drops a cache nobody reads for 7 days)
         id: cache
         uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
