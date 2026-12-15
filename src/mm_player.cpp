@@ -1322,12 +1322,16 @@ int g_load_watch = 0;
 // browser pref (mm.finished) and began NG+ from the house behind the title; now it loads the quick save and, once that
 // has landed, begins NG+ from it only if its run has finished (an ending tried, a Turning, the run's end)
 bool g_ngplus_after_load = false;
-void quick_save() {
+// nullptr: saved; else why not, in a sentence (said on the HUD here, and in the shell's message: page_hook)
+const char* quick_save() {
+    static char why[160];
+    auto no = [&](const char* w) { std::snprintf(why, sizeof(why), "%s", w); message(MSG_WARN, "%s", why); return static_cast<const char*>(why); };
     // the save is the host's (GDD §4.9): a joiner's world is a copy, and the engine refuses its writes
-    if (!net_is_host()) { message(MSG_WARN, "Only the librarian keeps the save."); return; }
+    if (!net_is_host()) return no("Only the librarian keeps the save.");
     const int n = game::world_serialize();
-    if (n <= 0) { message(MSG_WARN, "Could not save: %s", game::world_serial_error()); return; }
-    game::world_file_write("mm/quick.sav", game::world_serialized(), n);
+    char err[160];
+    std::snprintf(err, sizeof(err), "Could not save: %s", n > 0 ? "the browser refused to write it." : game::world_serial_error());
+    if (n <= 0 || !game::world_file_write("mm/quick.sav", game::world_serialized(), n)) return no(err);
     {   // THE SAVE'S VERSION beside it (logic/save_version.h): quick_load reads it before it loads anything
         char v[12];
         const int vn = std::snprintf(v, sizeof(v), "%d", MM_SAVE_VERSION);
@@ -1343,6 +1347,7 @@ void quick_save() {
     }
     game::world_persist_flush();
     message(MSG_INFO, "Saved (%d bytes).", n);
+    return nullptr;
 }
 int quick_save_read(const unsigned char** data) {
     const int n = game::world_file_size("mm/quick.sav");
@@ -1403,7 +1408,7 @@ char g_export_name[64] = "";
 void save_export(bool save_now) {
     if (!net_is_host()) { message(MSG_WARN, "Only the librarian keeps the save."); return; }
     if (g_export_wait > 0) return;                             // one at a time
-    if (save_now) quick_save();                                // (from the title: the save as kept, not the title's house)
+    if (save_now && quick_save()) return;                      // (from the title: the save as kept, not the title's house; refused, it has said why: never the older one exported as if it were this)
     const int n = quick_save_read(nullptr);
     if (n <= 0) { message(MSG_WARN, "Could not export: there is no save to export."); return; }
     char scene[96] = {}, note[48] = {};
@@ -1980,9 +1985,9 @@ bool mm_frame(double now_ms, float dt) {
                     // said so in a line the card hid, and stayed). Alone in a browser it saves and goes back to the title,
                     // Continue chosen; in a session the house runs on for the others (and natively there is no title), so it
                     // saves and says so
-                    quick_save();
+                    const bool kept = !quick_save();       // (not saved: it has said why, and the game is not left)
 #ifdef __EMSCRIPTEN__
-                    const bool to_title = net_present_count() <= 1 && net_is_host();
+                    const bool to_title = kept && net_present_count() <= 1 && net_is_host();
 #else
                     const bool to_title = false;
 #endif
@@ -1993,7 +1998,7 @@ bool mm_frame(double now_ms, float dt) {
                         game::world_cmd_game(OP_PAUSE, pe, 1, 0, 0, 0);
                         g_title_sel = title_row_enabled(0) ? 0 : 1;
                         message(MSG_INFO, "Saved.");
-                    } else message(MSG_INFO, "Saved. Close the tab to leave; Esc to play on.");
+                    } else if (kept) message(MSG_INFO, "Saved. Close the tab to leave; Esc to play on.");
                 }
             }
             if (pressed(in, A.export_save)) save_export(true);
@@ -2482,6 +2487,21 @@ bool g_hook_cover = (game::player_register_boot_cover_fn(&boot_cover_fn), true);
 
 void scene_reset() { L = Local{}; g_view = FrameView{}; ++g_scene_epoch; g_markers[0] = -2; g_ever_shelved = false; g_row_held = -2; }
 bool g_hook3 = (game::game_register_scene_hooks(&scene_reset, nullptr), true);
+// THE PLAYER PRESSED SAVE ON A MESSAGE OF THE PAGE'S (the graphics device lost; a release that replaced this one while it was
+// open): the quick save, as Save and quit writes it, and an answer -- the message then says what came of it. The one time
+// the page asks: the game saves only when the player does (design ruling, 2026-12-15), never as the tab closes or a device
+// is lost. Nothing on the title (the house behind it is no one's game); a reason when a save would be a wrong one
+void page_hook(int event) {
+    if (event != game::PAGE_SAVE_ASKED) return;
+    const LibraryState* lib = library();
+    if (g_title == 1 || !lib || !lib->started) { game::world_page_nothing_to_save(); return; }
+    const char* why = g_load_watch > 0 ? "Your saved game is still loading. Try again in a moment."
+                    : replay_playing() ? "A replay is playing, not your own game."
+                    : g_run.active ? "A new run is just beginning. Try again in a moment."
+                    : quick_save();
+    game::world_page_saved(!why, why);
+}
+bool g_hook_page = (game::game_register_page_hook(&page_hook), true);
 // A SAVE LOADED WITHOUT ITS JOINERS (the lead, 2026-12-03; physics' quick-load soak): a co-op save keeps a simulacrum's body
 // and what it holds, but no leave fires for a joiner who is not there -- the first tick after a load out of a session, every
 // copy still in the house leaves as a leaving joiner does (what it held lands where it stood). Out of a session only: a
