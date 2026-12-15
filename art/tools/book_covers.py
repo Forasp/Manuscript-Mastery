@@ -272,6 +272,9 @@ class Canvas:
             os.remove(stem + '_emissive.png')
 
 
+WORDS = [True]        # off while a stand-in is painted (compose)
+
+
 class Region:
     """Maps physical coordinates (metres, origin top-left, as you look at
     the face) into a pixel rect. Non-uniform scale is fine: the mesh UVs
@@ -293,7 +296,9 @@ class Region:
 
     def text(self, canvas_mask, s, cx, cy, size_m, kind='serif', max_w=None, rotate=0, fill=255):
         """Draw text centred at (cx, cy) metres, cap height ~size_m, keeping
-        the glyphs' true proportions in physical space."""
+        the glyphs' true proportions in physical space. Nothing on a stand-in: it belongs to no book, so it has no words."""
+        if not WORDS[0]:
+            return
         ppm = 4000.0                                  # working resolution
         f = font(kind, size_m * ppm)
         tmp = Image.new('L', (8, 8))
@@ -1018,6 +1023,7 @@ def compose_case(book, size=None, state='identified'):
 
 
 def compose(book, size=None, state='identified'):
+    WORDS[0] = not book['id'].startswith('blank_')
     if (book.get('form') or '') == 'c':
         return compose_case(book, size, state)
     form = FORM_KEY.get(book.get('form', '') or '', 'o')
