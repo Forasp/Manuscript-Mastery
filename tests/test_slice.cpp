@@ -6133,6 +6133,24 @@ static int old_saves_load() {
         CHECK(rep.correct_after >= rep.correct_before);             // (the lead: every book put right stays put right)
         CHECK(rep.shelved_after >= rep.shelved_before - 6);
         CHECK(rep.loosened <= 6);
+        // AND EACH STANDS WHERE ITS SLOT IS NOW, turned as it is (the registers' and Wen's slots moved: a save from before has
+        // their books at the old places, over the shelf's edge and across the bays)
+        int astray = 0, seated = 0;
+        for (u32 i = 0, n = comps.instance_count(u32(T.item)); i < n; ++i) {
+            const auto* it = static_cast<const ItemState*>(comps.instance_state(u32(T.item), i));
+            if (it->mode != IM_SLOTTED || it->slot < 0 || !comps.has(u32(T.slot), it->slot)) continue;
+            ++seated;
+            const bliss::Transform &a = game::W_entities().world(comps.instance_entity(u32(T.item), i)), &b = game::W_entities().world(it->slot);
+            const Vec3fp d = a.pos - b.pos;
+            const i64 mx = fp_milli(d.x), my = fp_milli(d.y), mz = fp_milli(d.z);
+            const i64 dot = (i64(fp_milli(a.rot.x)) * fp_milli(b.rot.x) + i64(fp_milli(a.rot.y)) * fp_milli(b.rot.y) +
+                             i64(fp_milli(a.rot.z)) * fp_milli(b.rot.z) + i64(fp_milli(a.rot.w)) * fp_milli(b.rot.w)) / 1000;
+            if (mx * mx + my * my + mz * mz <= 30 * 30 && (dot >= 996 || dot <= -996)) continue;
+            if (++astray <= 5) std::printf("  (old save %s: %s is not at its slot, %s)\n", name.c_str(),
+                                           object_name(comps.instance_entity(u32(T.item), i)), object_name(it->slot));
+        }
+        std::printf("  (old save %s: %d shelved books at their slots, %d astray)\n", name.c_str(), seated - astray, astray);
+        CHECK_EQ(astray, 0);
         // THE OBJECTIVES CAUGHT UP (save version 4): a save from before them past the tutorial (checkpoint 40, the Chandlery,
         // and the one after the ending) has the tutorial done and Mark Shelf known; the start's has the first book still to do
         {

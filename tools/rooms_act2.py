@@ -149,8 +149,10 @@ def still_room(S, R, bays, slots, books, special):
     R.special('SM_StandingPress', 'Seed Press', comps={'MMUse': {'use': 'still-room.seed-press', 'kind': 0, 'radius': 0.9}})
     _, tpos, tyaw = R.find('SM_LibraryTable_4m')
     S.obj('Drying Racks', S.at(tpos, tyaw, (-1.2, 0.95, 0)), {'MMUse': {'use': 'still-room.racks', 'kind': 0, 'radius': 0.8}}, parent=R.root)
-    S.obj('Salt Crock', S.at(tpos, tyaw, (1.2, 0.85, 0)), {'MeshRenderer': {'mesh': S.KIT['SM_OilJar']['parts'][0], 'vis_scale': 0.6},
-                                                          'MMUse': {'use': 'still-room.salt', 'kind': 0, 'radius': 0.8}}, parent=R.root)
+    crock = S.newref('Salt Crock')
+    S.obj('Salt Crock', S.at(tpos, tyaw, (1.2, 0.76, 0)), {'MeshRenderer': {'mesh': S.KIT['SM_OilJar']['parts'][0], 'vis_scale': 0.6},
+                                                          'MMUse': {'use': 'still-room.salt', 'kind': 0, 'radius': 0.8}}, parent=R.root, ref=crock)
+    S.rest_of(crock, 'SM_OilJar', {'vis_scale': 0.6})
     A1.ladder(S, R, 'still-room.loft-ladder')
     R.lights({})
     R.portals({'still-room.range-door': 'Chandlery Flue Door'})
@@ -178,7 +180,7 @@ def cipher_cabinet(S, R, bays, slots, books, special):
     R.special('SM_CipherWheel', 'The Cipher Wheel', colliders=False,
               comps={'MMUse': {'use': 'cipher-cabinet.wheel', 'kind': 2, 'faces': 26, 'answer': 0, 'start': 9, 'face0': 0, 'radius': 0.15}})
     _, dpos, dyaw = R.find('SM_ReadingDesk')
-    sheet = S.at(dpos, dyaw, (0.3, 0.8, 0.1))
+    sheet = S.at(dpos, dyaw, (0.3, 0.764, 0.1))
     S.obj('Desk (the sheet)', sheet, {'MMSlot': {'rule': 'id:the-seventh-sheet', 'radius': 0.2}}, parent=R.root, yaw=dyaw)
     slots['Desk (the sheet)'] = (sheet, dyaw)
     special['the-seventh-sheet'] = ('cipher-cabinet', 'slot', 'Desk (the sheet)')
@@ -246,16 +248,18 @@ def memory_theatre(S, R, bays, slots, books, special):
 
     def locus(name, bx, tier, rule):
         i, p = doors[(bx, round(TIER_H * tier, 1))]
-        pos = R.E(p['pos'][0], p['pos'][1] - 0.45, p['pos'][2] + 0.9)
-        S.obj(name, pos, {'MMSlot': {'rule': rule, 'radius': 0.3}}, parent=R.root, yaw=p['yaw'] - 90)
-        slots[name] = (pos, p['yaw'] - 90)
+        # on the painted door itself: the middle of its leaf (its origin is the hinge, the leaf 1.19 m), the ledge's back against
+        # its face (5.6 cm into the room). Half a metre out and turned a quarter, ledge and image hung in the air, edge on
+        pos = R.E(p['pos'][0] + 0.593, p['pos'][1] - 0.095, p['pos'][2] + 0.9)
+        S.obj(name, pos, {'MMSlot': {'rule': rule, 'radius': 0.3}}, parent=R.root, yaw=p['yaw'])
+        slots[name] = (pos, p['yaw'])
         # the locus, seen (fp-art-ui 2026-12-08, SM_LocusLedge: a gilt ledge and an empty frame where the image stands):
         # the slots hung in the air before plain doors
         if 'SM_LocusLedge' in S.KIT:
-            R.piece('SM_LocusLedge', f'{name} (ledge)', pos, p['yaw'] + 90, colliders=False)   # (facing the tier (art's front is -Y, engine local -Z: tools/kit_layout.to_engine))
+            R.piece('SM_LocusLedge', f'{name} (ledge)', pos, p['yaw'], colliders=False)   # (facing the tier (art's front is -Y, engine local -Z: tools/kit_layout.to_engine))
         # the window painted on the seventh tier's door (writing's rooms.md: "the window-painted door"), over its ledge
         if name == 'The Window Locus' and 'SM_LocusWindowPanel' in S.KIT:
-            R.piece('SM_LocusWindowPanel', 'The Window Locus (painted window)', S.at(pos, p['yaw'] - 90, (0, 0.28, -0.06)), p['yaw'] + 90,
+            R.piece('SM_LocusWindowPanel', 'The Window Locus (painted window)', S.at(pos, p['yaw'], (0, 0.28, 0.03)), p['yaw'],
                     colliders=False)
 
     for t, image in enumerate(LOCI, 1):            # one image a tier, lowest first; tier 7's at its east door
@@ -264,7 +268,7 @@ def memory_theatre(S, R, bays, slots, books, special):
     S.obj('The Empty Locus', R.E(3.4, 7.35, TIER_H * 4 + 0.9), parent=R.root)   # tier 4, the door that is not there: nothing holds
     st = R.E(2.0, 0.0, 1.0)
     S.obj('The Stage', st, parent=R.root)
-    card(S, R, 'The Speech (on the stage)', (st[0], st[1] + 0.05, st[2] - 1.0), 0, False, tint=(1.4, 1.3, 0.9))
+    card(S, R, 'The Speech (on the stage)', (st[0], 0.0, st[2] - 1.0), 0, False, tint=(1.4, 1.3, 0.9))
     lads = sorted((i for i, p in enumerate(R.L['pieces']) if p['mesh'].startswith('SM_Ladder_Fixed')), key=lambda i: R.L['pieces'][i]['pos'][2])
     for k, i in enumerate(lads, 1):
         ladder_h(S, R, f'memory-theatre.ladder-{k}', i, TIER_H, f'Tier Ladder {k}')
@@ -307,7 +311,8 @@ def place_extras(S, rooms, rng, floors):
     st = MT.E(2.0, 0.0, 1.0)
     for k, image in enumerate(LOCI):
         a = 2 * math.pi * k / len(LOCI)
-        p = (st[0] + 1.2 * math.cos(a), st[1] + 0.05, st[2] + 1.2 * math.sin(a))
+        # (on the pit's floor: the stage's deck is 4 m south of here, 1 m up and railed)
+        p = (st[0] + 1.2 * math.cos(a), S.FLOOR_LIFT, st[2] + 1.2 * math.sin(a))
         # THE PAINTED IMAGES (fp-art-ui 2026-12-08, SM_ImageBoard_<Image>: "a lamp too bright to look at, painted on a board"):
         # each its own painted board, the catalogue card's size and frame, so the collider and vis_scale stay
         board = f'SM_ImageBoard_{image.capitalize()}'

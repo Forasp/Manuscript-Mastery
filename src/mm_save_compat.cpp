@@ -303,7 +303,7 @@ void settle_displaced(SaveLoadReport& r) {
     }
     g_displaced.clear();
 }
-// A BOOK STANDS WHERE ITS SLOT IS (a case moved: the save's pose of a shelved book is the old case's): re-seated, quietly
+// A BOOK STANDS WHERE ITS SLOT IS, TURNED AS IT IS (a case moved: the save's pose of a shelved book is the old case's): re-seated, quietly
 void reseat_shelved(SaveLoadReport& r) {
     auto& comps = game::W_comps();
     for (u32 i = 0, n = comps.instance_count(u32(T.item)); i < n; ++i) {
@@ -312,7 +312,13 @@ void reseat_shelved(SaveLoadReport& r) {
         const int ie = comps.instance_entity(u32(T.item), i);
         const Vec3fp d = world_pos(ie) - world_pos(it->slot);
         const i64 mx = fp_milli(d.x), my = fp_milli(d.y), mz = fp_milli(d.z);
-        if (mx * mx + my * my + mz * mz > 30 * 30) { seat_quiet(ie, it->slot); ++r.reseated; }
+        // (or turned: a slot put right where it is, its book a quarter round across its bay: |q.q'| < cos 5 degrees of turn)
+        const auto& q = game::W_entities().world(ie).rot;
+        const auto& w = game::W_entities().world(it->slot).rot;
+        const i64 dot = (i64(fp_milli(q.x)) * fp_milli(w.x) + i64(fp_milli(q.y)) * fp_milli(w.y) + i64(fp_milli(q.z)) * fp_milli(w.z) +
+                         i64(fp_milli(q.w)) * fp_milli(w.w)) / 1000;
+        const bool turned = dot < 996 && dot > -996;
+        if (mx * mx + my * my + mz * mz > 30 * 30 || turned) { seat_quiet(ie, it->slot); ++r.reseated; }
     }
 }
 }  // namespace

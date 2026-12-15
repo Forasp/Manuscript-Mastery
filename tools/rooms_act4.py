@@ -119,12 +119,12 @@ def cellar_archive(S, R, bays, slots, books, special):
     lid = S.at(cpos, cyaw, (0, 0.16, -0.3))           # the lid's front edge (the loose chests stack on its top)
     S.obj('Chest 117 Lid', lid, {'MMSlot': {'rule': 'id:cellar-archive.crowbar', 'room': '-', 'radius': 0.12}}, parent=R.root, yaw=cyaw)
     slots['Chest 117 Lid'] = (lid, cyaw)
-    slot(S, R, slots, 'cellar-archive.chest-117', (cpos[0] + 0.6, 0.02, cpos[2]), cyaw, 'id:a-childs-notebook-in-green', radius=0.18)
-    slot(S, R, slots, 'cellar-archive.chest-117 (note)', (cpos[0] + 0.6, 0.02, cpos[2] + 0.35), cyaw, 'id:tulls-note-in-chest-117',
+    slot(S, R, slots, 'cellar-archive.chest-117', (cpos[0] + 0.6, S.FLOOR_LIFT, cpos[2]), cyaw, 'id:a-childs-notebook-in-green', radius=0.18)
+    slot(S, R, slots, 'cellar-archive.chest-117 (note)', (cpos[0] + 0.6, S.FLOOR_LIFT, cpos[2] + 0.35), cyaw, 'id:tulls-note-in-chest-117',
          radius=0.15)
-    special['a-childs-notebook-in-green'] = ('cellar-archive', 'at', (cpos[0], 0.06, cpos[2] - 0.05), cyaw,
+    special['a-childs-notebook-in-green'] = ('cellar-archive', 'at', (cpos[0], 0.018, cpos[2] - 0.1), cyaw,
                                              {'extra': {'MMReveal': {'shown_at_start': 0}}})
-    special['tulls-note-in-chest-117'] = ('cellar-archive', 'at', (cpos[0], 0.08, cpos[2] + 0.08), cyaw,
+    special['tulls-note-in-chest-117'] = ('cellar-archive', 'at', (cpos[0], 0.018, cpos[2] + 0.1), cyaw,
                                           {'extra': {'MMReveal': {'shown_at_start': 0}}})
     R.chests = []
     for i, p in enumerate(R.L['pieces']):
@@ -171,12 +171,12 @@ def tablet_vault(S, R, bays, slots, books, special):
     tz = tpos[2] + 2.3
     R.piece('SM_ReadingDesk', 'The End Tray', (tpos[0], 0.0, tz), 0)
     for k, (what, cid, _) in enumerate(CORDS):
-        slot(S, R, slots, f'End Tray: Cord {k + 1}', (tpos[0] - 0.36 + 0.24 * k, 0.8, tz), 0, f'id:tablet-vault.cord-{cid}',
+        slot(S, R, slots, f'End Tray: Cord {k + 1}', (tpos[0] - 0.36 + 0.24 * k, 0.764, tz), 0, f'id:tablet-vault.cord-{cid}',
              radius=0.1, counted=False, run='tablet-vault.cords', order=k)
-    slot(S, R, slots, 'tablet-vault.end-tray', (tpos[0] + 0.55, 0.8, tz + 0.15), 0, 'id:the-first-keepers-count', radius=0.15)
+    slot(S, R, slots, 'tablet-vault.end-tray', (tpos[0] + 0.55, 0.764, tz + 0.15), 0, 'id:the-first-keepers-count', radius=0.15)
     lpos, _ = marker(R, 'tablet-vault.lamp')
-    slot(S, R, slots, 'tablet-vault.lamp-niche', (lpos[0], 1.5, lpos[2] - 0.4), 0, 'id:the-longest-note', radius=0.18, counted=False)
-    special['the-longest-note'] = ('tablet-vault', 'at', (lpos[0], 1.5, lpos[2] - 0.4), 0, {'extra': {'MMReveal': {'shown_at_start': 0}}})
+    slot(S, R, slots, 'tablet-vault.lamp-niche', (lpos[0], S.FLOOR_LIFT, lpos[2] - 0.4), 0, 'id:the-longest-note', radius=0.18, counted=False)
+    special['the-longest-note'] = ('tablet-vault', 'at', (lpos[0], S.FLOOR_LIFT, lpos[2] - 0.4), 0, {'extra': {'MMReveal': {'shown_at_start': 0}}})
     R.cords_at = (tpos[0], tz - 0.7)
     # the bare wall where the filings have drawn a door (The Filings Wall): it opens for a keeper who brings the first
     # Lodestone book to it in hand (act5.json open:tablets-lodestone)
@@ -237,7 +237,7 @@ def lead_stack(S, R, bays, slots, books, special):
     for k, (line, sid) in enumerate(SIGNATURES):
         S.obj(f'Signature Line: {line}', S.at(dpos, dyaw, (-0.3 + 0.3 * k, 0.85, 0.1)),
               {'MMUse': {'use': f'lead-stack.sign-{sid}', 'kind': 0, 'radius': 0.14}}, parent=R.root)
-    slot(S, R, slots, 'lead-stack.clerks-desk', S.at(dpos, dyaw, (0, 0.82, -0.15)), dyaw, 'id:the-clerks-release', radius=0.15)
+    slot(S, R, slots, 'lead-stack.clerks-desk', S.at(dpos, dyaw, (0, 0.93, 0.3)), dyaw, 'id:the-clerks-release', radius=0.15)
     # the last volume of the Survey: a scene ledger on the last bay's bottom shelf; folio 1 lifts out of it
     vi, vpos, vyaw = by_note(R, 'SM_LedgerStack', 'the Survey entry for the Margin')
     R.used.add(vi)
@@ -291,12 +291,12 @@ def loop_stack(S, R, bays, slots, books, special):
     di, dpos, dyaw = by_note(R, 'SM_ReadingDesk', 'the diary desk')
     R.used.add(di)
     R.piece('SM_ReadingDesk', 'The Diary Desk', dpos, dyaw)
-    slot(S, R, slots, 'Diary Desk', S.at(dpos, dyaw, (0, 0.8, 0)), dyaw, 'id:diary-of-adele-rochat-2', radius=0.18, counted=False)
+    slot(S, R, slots, 'Diary Desk', S.at(dpos, dyaw, (0, 0.764, 0)), dyaw, 'id:diary-of-adele-rochat-2', radius=0.18, counted=False)
     S.obj("The New Year's Page", S.at(dpos, dyaw, (0.35, 0.85, 0.05)), {'MMUse': {'use': 'loop-stack.new-year-page', 'kind': 0, 'radius': 0.2}},
           parent=R.root)
     spos, _ = marker(R, 'loop-stack.bare-sill')
     S.obj('The Bare Sill', (spos[0], spos[1] - 0.05, spos[2]), None, parent=R.root)
-    slot(S, R, slots, 'loop-stack.snowless-sill', (spos[0], spos[1], spos[2] - 0.1), 180, 'id:the-rite-card', radius=0.15)
+    slot(S, R, slots, 'loop-stack.snowless-sill', (spos[0], spos[1] + S.FLOOR_LIFT, spos[2] + 0.3), 180, 'id:the-rite-card', radius=0.15)
     special['the-rite-card'] = ('loop-stack', 'slot', 'loop-stack.snowless-sill')
     R.lights({})
     # Novel's place: lying across the iron door's threshold
@@ -342,16 +342,16 @@ def place_extras(S, rooms, rng, floors):
             mr.update(tint_r=tint[0], tint_g=tint[1], tint_b=tint[2])
         return fallback, mr
     m, mr = look('SM_Crowbar', 'SM_AshTongs', (0.5, 0.45, 0.42))
-    S.rigid_item(CA, 'The Crowbar', 'cellar-archive.crowbar', m, mr, (sp[0], 0.02, sp[2]), 90, (0.1, 0.02, 0.36), 2.0, radius=0.2)
+    S.rigid_item(CA, 'The Crowbar', 'cellar-archive.crowbar', m, mr, (sp[0], S.FLOOR_LIFT, sp[2]), 90, (0.1, 0.02, 0.36), 2.0, radius=0.2)
     m, mr = look('SM_WaterCan', 'SM_OilJar', (0.55, 0.6, 0.65))
-    S.rigid_item(CA, 'The Water Can', 'cellar-archive.water-can', m, mr, (CA.flood[0] + 0.6, 0.02, CA.flood[2] - 3.4), 0,
+    S.rigid_item(CA, 'The Water Can', 'cellar-archive.water-can', m, mr, (CA.flood[0] + 0.6, S.FLOOR_LIFT, CA.flood[2] - 3.4), 0,
                  (0.09, 0.16, 0.12), 0.8, radius=0.16)
     chests = ('SM_TeaChest_112', 'SM_TeaChest_140', 'SM_TeaChest_203')
     for k, (pos, yaw) in enumerate(CA.chests, 1):
         m, mr = look(chests[k % 3], 'SM_DocumentBox', (0.75, 0.6, 0.4))
         # ON CHEST 117'S LID, NOT IN IT (round 41: the layout stacked it for a document box's height, 50 mm down into the
         # 0.37 m tea chest art put there): a loose chest over 117 rests on its top
-        y = pos[1] + 0.02
+        y = pos[1] + S.FLOOR_LIFT
         c117 = getattr(CA, 'chest117', None)
         if c117 and pos[1] > 0.1 and math.hypot(pos[0] - c117[0], pos[2] - c117[2]) < 0.4:
             y = max(y, c117[1] + 0.375)
@@ -367,9 +367,9 @@ def place_extras(S, rooms, rng, floors):
             x, z = cx + rng.uniform(-1.2, 1.2), cz + rng.uniform(-0.6, 0.6)
             if abs(x - cx) > 0.61 + 0.15 or abs(z - (cz + 0.7)) > 0.36 + 0.15:
                 break
-        S.rigid_item(TV, f'A Cord ({what})', f'tablet-vault.cord-{cid}', m, mr, (x, 0.02, z),
+        S.rigid_item(TV, f'A Cord ({what})', f'tablet-vault.cord-{cid}', m, mr, (x, S.FLOOR_LIFT, z),
                      rng.uniform(0, 360), (0.02, 0.005, 0.12), 0.2, radius=0.12)   # 0.2 kg: lighter spins out (engine: no spin cap)
     sx, sz = AS.salt_at
     m, mr = look('SM_SaltScoop', 'SM_GluePot', (1.4, 1.4, 1.35))
     # (round 41: 50 mm into the panelled wall behind the salt bin; 0.12 m off it)
-    S.rigid_item(AS, 'A Salt Scoop', 'ash-stack.salt-scoop', m, mr, (sx, 0.02, sz + 0.12), 0, (0.05, 0.05, 0.1), 0.4, radius=0.14)
+    S.rigid_item(AS, 'A Salt Scoop', 'ash-stack.salt-scoop', m, mr, (sx, S.FLOOR_LIFT, sz + 0.12), 0, (0.05, 0.05, 0.1), 0.4, radius=0.14)
