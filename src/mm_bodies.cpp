@@ -799,6 +799,7 @@ void collate_into(PlayerState* ex, int ex_e, PlayerState* copy, int copy_e) {
     }
 }
 
+void set_at_feet(PlayerState* p, int pe, int item, int k) { drop_at_feet(p, pe, item, k); }   // (mm_hands.cpp: what lay on the Book Drop's lid)
 void body_cmd(int op, int pe, int a, int b) {
     PlayerState* p = state_of<PlayerState>(T.player, pe);
     if (!p || !in_world(pe)) return;
