@@ -178,11 +178,10 @@ void glow(float cx, float cy, float size) {
 void medal(float cx, float cy, float size, const char* ic, float ic_size, Rgb fg, bool found, int hit) {
     Box b;
     b.bg = WELL; b.bg_a = 1.f; b.radius = size / 2.f; b.hit = hit;
-    if (found) { b.border = accent(); b.border_w = 2.f; }
+    b.border = found ? accent() : hex(0x7A7262); b.border_w = 2.f; b.dash = found ? 0.f : 5.f;
     panel(cx - size / 2.f, cy - size / 2.f, size, size, b);
     Box in;
     if (found) { in.border = accent(); in.border_a = 0.38f; in.border_w = 1.f; in.radius = size / 2.f - 6.f; panel(cx - size / 2.f + 6.f, cy - size / 2.f + 6.f, size - 12.f, size - 12.f, in); }
-    else { in.image = "menu_ring_dash"; in.tint = hex(0x7A7262); panel(cx - size / 2.f, cy - size / 2.f, size, size, in); }
     icon(ic, cx, cy, ic_size, fg);
 }
 
@@ -196,14 +195,14 @@ void draw_tabs(const SpellView& v) {
         else word(nm, sizeof(nm), "unknown", "Not yet found");
         std::snprintf(count, sizeof(count), "%d / %d", t.taken, t.total);
         const bool on = b == g_branch, over = hovered() == HIT_TAB + b;
-        const float nw = width_of(nm, 21.f, DISPLAY) * 1.04f, cw = width_of(count, 20.f), w = 20.f + 26.f + 12.f + nw + 12.f + cw + 24.f;
+        const float nw = width_of(nm, 21.f, DISPLAY, 0.05f), cw = width_of(count, 20.f), w = 20.f + 26.f + 12.f + nw + 12.f + cw + 24.f;
         Box p;
         p.bg = on ? accent() : PANEL; p.bg_a = on ? 1.f : 0.86f; p.border = accent(); p.border_a = on || over ? 1.f : 0.38f; p.border_w = 1.f;
         p.radius = 30.f; p.hit = HIT_TAB + b;
         panel(x, 124.f, w, 60.f, p);
         const Rgb fg = on ? INK : TEXT_MID;
         icon(t.named ? BRANCHES[b].icon : "menu.unknown", x + 33.f, 154.f, 26.f, fg);
-        label(x + 58.f, 124.f, nw, 60.f, nm, 21.f, fg, LEFT, DISPLAY);
+        label(x + 58.f, 124.f, nw, 60.f, nm, 21.f, fg, LEFT, DISPLAY, 1.f, 500, 0.05f);
         label(x + 70.f + nw, 124.f, cw, 60.f, count, 20.f, fg, LEFT, BODY, 0.85f);
         x += w + 12.f;
     }
@@ -241,11 +240,11 @@ void draw_tree(const Tree& t) {
         char price[24] = "";
         if (k.buy >= 0) std::snprintf(price, sizeof(price), "%d", int(sb.spells[k.buy_spell].upgrades[k.buy].cost.amount[0]));
         const char* nm = !k.found ? word(b, sizeof(b), "unknown", "Not yet found") : k.buy >= 0 ? word(b, sizeof(b), "new_trick", "New: {n} teja", { "{n}", price }) : s.name;
-        const float nw = width_of(nm, 19.f, DISPLAY) + 20.f;
+        const float nw = width_of(nm, 19.f, DISPLAY, 0.03f) + 20.f;
         Box plate;
         plate.bg = hex(0x110F0F); plate.bg_a = 1.f; plate.radius = 4.f;
         panel(rx - nw / 2.f, ROOT_Y + 50.f, nw, 28.f, plate);
-        label(rx - 120.f, ROOT_Y + 50.f, 240.f, 28.f, nm, 19.f, k.found ? TEXT_HI : TEXT_DIM, CENTER, DISPLAY);
+        label(rx - 120.f, ROOT_Y + 50.f, 240.f, 28.f, nm, 19.f, k.found ? TEXT_HI : TEXT_DIM, CENTER, DISPLAY, 1.f, 500, 0.03f);
         for (int j = 0; j < k.n; ++j) {
             const Spot at = spot(t, c, j);
             const bool top = j == k.n - 1, un = !k.found, sel = g_col == c && g_step == j, over = hovered() == hit + j + 1;
@@ -310,9 +309,9 @@ bool draw_chosen(const Tree& t, const SpellView& v) {
     float y = Y + (nh > 70.f ? 73.f + nh + 26.f : 158.f);
     const char* says;
     char sk[80];
-    if (!k.found) says = !root ? word(b, sizeof(b), "unknown_step", "This belongs to a working you have not found yet.")
+    if (!k.found) says = !root ? word(b, sizeof(b), "unknown_step", "This belongs to something you have not found yet.")
                        : s.verb >= 0 ? word(b, sizeof(b), "unknown_root", "A working you have not found yet. Its name and its branch appear once you compose it.")
-                                     : word(b, sizeof(b), "unknown_ability", "Something you have not found yet. Its name and its branch appear once you do.");
+                                     : word(b, sizeof(b), "unknown_ability", "Something you have not found yet. Its name and its branch appear once you find it.");
     else { std::snprintf(sk, sizeof(sk), root ? "spells.%s.line" : "upgrades.%s.effect", root ? s.id : u->id); says = catalog().message_text(sk, root ? "" : u->name); }
     y += text(IX, y, IW, says, 25.f, TEXT);
     if (card.part[2][0]) {                                // now, against with this
@@ -350,7 +349,7 @@ bool draw_chosen(const Tree& t, const SpellView& v) {
         fact(word(c1, sizeof(c1), "about", "About {name}", { "{name}", s.name }), catalog().message_text(sk, ""));
         if (g_step + 1 < k.n) {
             amounts(s.upgrades[g_step + 1].cost, c2, sizeof(c2));
-            word(b, sizeof(b), "next_line", "{name}, {cost}", { "{name}", s.upgrades[g_step + 1].name, "{cost}", c2 });
+            word(b, sizeof(b), "next_line", "{name}: {cost}", { "{name}", s.upgrades[g_step + 1].name, "{cost}", c2 });
             fact(word(c1, sizeof(c1), "next", "Next on this branch"), b);
         }
     }
@@ -359,7 +358,7 @@ bool draw_chosen(const Tree& t, const SpellView& v) {
     char say[96];
     bool can = false;
     if (shown == UNKNOWN) word(say, sizeof(say), "unknown_button", "Unknown");
-    else if (!u) word(say, sizeof(say), "known", "You know this");
+    else if (!u) word(say, sizeof(say), "known", "Already yours");
     else if (shown == TAKEN) word(say, sizeof(say), "taken", "Taken");
     else {
         const int cur = u->cost.n ? u->cost.key[0] : 0, has = purse() ? int(ledger_get(*purse(), cur)) : 0;
@@ -376,8 +375,8 @@ bool draw_chosen(const Tree& t, const SpellView& v) {
     Box bt;
     bt.bg = acc; bt.bg_a = can ? (hovered() == HIT_TAKE ? 0.88f : 1.f) : 0.f; bt.border = acc; bt.border_a = can ? 1.f : 0.38f; bt.border_w = 1.f; bt.radius = 32.f; bt.hit = HIT_TAKE;
     panel(IX, by, IW, 64.f, bt);
-    const float sw = width_of(say, 21.f, DISPLAY);
-    label(IX, by, IW, 64.f, say, sw > IW - 40.f ? 21.f * (IW - 40.f) / sw : 21.f, can ? INK : hex(0xD9D1BE), CENTER, DISPLAY);
+    const float sw = width_of(say, 21.f, DISPLAY, 0.04f);
+    label(IX, by, IW, 64.f, say, sw > IW - 40.f ? 21.f * (IW - 40.f) / sw : 21.f, can ? INK : hex(0xD9D1BE), CENTER, DISPLAY, 1.f, 500, 0.04f);
     label(IX, by + 78.f, IW, 24.f, pad() ? word(b, sizeof(b), "keys_pad", "D-pad moves, A takes, LB and RB change branch")
                                         : word(b, sizeof(b), "keys", "Arrows move, Enter takes, Q and E change branch"), 18.f, TEXT_LOW, CENTER);
     return can;

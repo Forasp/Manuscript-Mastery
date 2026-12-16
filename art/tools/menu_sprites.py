@@ -3,7 +3,6 @@
 
   icon_menu_<kind>   the upgrade tree's symbols: reach, time, count, ease, room, star, satchel, and lock, unknown
   menu_glow          a soft disc, behind a node that can be taken now
-  menu_ring_dash     a dashed ring, round a working not yet found
   menu_ground        the menus' ground: near-black with a faint warm centre (the one that is not tinted)
 
     python art/tools/menu_sprites.py        # the symbols are drawn by headless Edge, as ui_icons.py's are
@@ -15,7 +14,7 @@ import sys
 import tempfile
 import time
 
-from PIL import Image, ImageDraw
+from PIL import Image
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import ui_icons as U
@@ -81,18 +80,6 @@ def glow(n=256):
     save('menu_glow', a)
 
 
-def ring_dash(n=176, over=4, dashes=36, width=4):
-    """88 px on a 1080-high screen: the dashes as long as their gaps."""
-    W = n * over
-    a = Image.new('L', (W, W), 0)
-    d = ImageDraw.Draw(a)
-    step = 360 / dashes
-    m = over * 2
-    for k in range(dashes):
-        d.arc([m, m, W - m, W - m], k * step, k * step + step * 0.62, fill=255, width=width * over)
-    save('menu_ring_dash', a.resize((n, n), Image.LANCZOS))
-
-
 def ground(w=960, h=540):
     stops = ((0.0, (0x1d, 0x18, 0x13)), (0.48, (0x10, 0x0e, 0x0f)), (1.0, (0x09, 0x09, 0x0c)))
     cx, cy = 0.5 * w, 0.6 * h
@@ -112,6 +99,5 @@ def ground(w=960, h=540):
 if __name__ == '__main__':
     symbols()
     glow()
-    ring_dash()
     ground()
     print('the menus\' sprites ->', OUT)

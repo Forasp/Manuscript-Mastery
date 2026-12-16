@@ -80,11 +80,11 @@ parts:
 # number changes). tools/check_upgrade_cards.py checks the numbers against project/data/spells.json
 upgrades:
   kindle.reach: { effect: "Reach 4.5 m", card: "reach | 4.5 m | 3 m | 4.5 m" }
-  kindle.ease: { effect: "Costs nothing to cast", card: "ease | Free to cast | 1 teja | free" }
+  kindle.ease: { effect: "Costs nothing to cast", card: "ease | Free to cast | 1 teja | Free" }
   kindle.breadth: { effect: "Lights three lamps at once", card: "count | 3 at once | 1 at once | 3 at once" }
   kindle.major: { effect: "Lights every lamp in the room (reach 30 m)", card: "room | Every lamp in the room" }
   beckon.reach: { effect: "Reach 9 m", card: "reach | 9 m | 6 m | 9 m" }
-  beckon.ease: { effect: "Costs nothing to cast", card: "ease | Free to cast | 1 teja | free" }
+  beckon.ease: { effect: "Costs nothing to cast", card: "ease | Free to cast | 1 teja | Free" }
   beckon.breadth: { effect: "Reach 15 m: across the room", card: "reach | 15 m | 9 m | 15 m" }
   beckon.major: { effect: "Calls a book by its title, even unseen (reach 30 m)", card: "star | By its title, even unseen" }
   mend.reach: { effect: "Reach 3 m", card: "reach | 3 m | 2 m | 3 m" }
@@ -96,7 +96,7 @@ upgrades:
   fasten.breadth: { effect: "Fastens three at once", card: "count | 3 at once | 1 at once | 3 at once" }
   fasten.major: { effect: "Fastens every book in reach, for 120 s", card: "room | Every book in reach" }
   gleam.reach: { effect: "Reach 9 m", card: "reach | 9 m | 6 m | 9 m" }
-  gleam.ease: { effect: "Costs nothing to cast", card: "ease | Free to cast | 1 teja | free" }
+  gleam.ease: { effect: "Costs nothing to cast", card: "ease | Free to cast | 1 teja | Free" }
   gleam.breadth: { effect: "Reach 15 m: across the room", card: "reach | 15 m | 9 m | 15 m" }
   gleam.major: { effect: "The glow shows through shelves", card: "star | A glow that shows through shelves" }
   sift.reach: { effect: "Reach 15 m", card: "reach | 15 m | 10 m | 15 m" }
@@ -153,10 +153,10 @@ upgrades:
   novel-fetch.quicker: { effect: "Fetches as often as every 40 s", card: "time | Every 40 s | 60 s | 40 s" }
   novel-fetch.errands: { effect: "Fetches the next volume from any room", card: "star | Long errands" }
   novel-nose.keen: { effect: "Reach 14 m", card: "reach | 14 m | 8 m | 14 m" }
-  novel-nose.patient: { effect: "Ready again in 60 s", card: "time | Every 60 s | 2 min | 60 s" }
+  novel-nose.patient: { effect: "Notices as often as every 60 s", card: "time | Every 60 s | 2 min | 60 s" }
   novel-nose.whiskers: { effect: "With nothing near, turns toward a room that has something", card: "star | Whiskers" }
-  mark.five: { effect: "Outlines the marked shelf’s books within seven and a half feet of you", card: "reach | 7.5 ft | 4.5 ft | 7.5 ft" }
-  mark.ten: { effect: "Outlines the marked shelf’s books within fifteen feet of you", card: "reach | 15 ft | 7.5 ft | 15 ft" }
+  mark.five: { effect: "Outlines the marked shelf’s books within 7.5 ft", card: "reach | 7.5 ft | 4.5 ft | 7.5 ft" }
+  mark.ten: { effect: "Outlines the marked shelf’s books within 15 ft", card: "reach | 15 ft | 7.5 ft | 15 ft" }
   mark.room: { effect: "Outlines the marked shelf’s books anywhere in the room", card: "room | Whole room | 15 ft | Whole room" }
   mark.case: { effect: "Marks the whole bookcase, not only the one shelf", card: "star | The whole bookcase | One shelf | Whole case" }
 
@@ -173,14 +173,14 @@ upgrade_tree:
   step: "{name}, step {n} of {of}"
   unknown: "Not yet found"
   unknown_root: "A working you have not found yet. Its name and its branch appear once you compose it."
-  unknown_ability: "Something you have not found yet. Its name and its branch appear once you do."
-  unknown_step: "This belongs to a working you have not found yet."
+  unknown_ability: "Something you have not found yet. Its name and its branch appear once you find it."
+  unknown_step: "This belongs to something you have not found yet."
   new_trick: "New: {n} teja"
   now: "Now"
   with_this: "With this"
   about: "About {name}"
   next: "Next on this branch"
-  next_line: "{name}, {cost}"
+  next_line: "{name}: {cost}"
   good_for: "Good for"
   made_of: "Made of"
   cast_cost: "Each cast costs"
@@ -188,7 +188,7 @@ upgrade_tree:
   have: "You have {n}"
   take: "Take it"
   taken: "Taken"
-  known: "You know this"
+  known: "Already yours"
   unknown_button: "Unknown"
   more: "{n} more {cur} needed"
   needs: "Needs {name} first"

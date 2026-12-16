@@ -7,9 +7,8 @@ still use the HUD's shared panel and move here one at a time.
 |---|---|
 | `src/mm_menu_frame.h/.cpp` | What every menu shares: the canvas, the ground, the title, the close button, and the drawing calls |
 | `src/mm_menu_upgrades.cpp` | The skill tree |
-| `art/tools/menu_sprites.py` | The sprites: the tree's symbols, the glow, the dashed ring, the ground |
+| `art/tools/menu_sprites.py` | The sprites: the tree's symbols, the glow, the ground |
 | `art/tools/font_widths.py` | The two faces' letter widths, for labels that fit their words (`src/mm_menu_widths.inc`) |
-| `art/tools/lining_digits.py` | Makes Cormorant's plain digits its lining ones, so a 1 does not read as an I |
 
 ## The frame
 
@@ -29,7 +28,7 @@ still use the HUD's shared panel and move here one at a time.
 | Enter | A | Take |
 
 **Look.** Ground `#100E0F` with a faint warm centre. Panels `rgba(10,10,14,.9)`, a 1 px border of the accent at 38%, radius 18. Cinzel for
-titles and headings, Cormorant for the rest, never under 18 px. The accent is the room's, as on the HUD. The chosen node has a white ring;
+titles and headings, Cormorant for the rest, never under 18 px, with its lining figures (`project.json` `fonts`), so a 1 does not read as an I. The accent is the room's, as on the HUD. The chosen node has a white ring;
 a chosen tab is solid accent.
 
 ## Upgrades
