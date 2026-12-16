@@ -296,13 +296,17 @@ void set_prompt(int node, const char* s) {
         const char* k = keys;
         while (*k == ' ') ++k;
         const char* name_end = cut < keys ? keys : cut;
-        const int room = LINE - letters(k, end) - 7;      // what the keys leave the rest of the name
-        bool shortened = false;
+        // (a set's volume is told by its name's end, ", III.19": that stays, and the ellipsis goes before it)
+        const char* tail = keys;
+        for (const char* c = cut; c < keys; ++c) if (*c == ',' && letters(c, keys) <= 14) { tail = c; break; }
+        const int whole = LINE - letters(k, end) - 6;     // what the keys leave the rest of the name
+        const bool shortened = cut < keys && letters(cut, keys) > whole;
+        const int room = shortened ? whole - letters(tail, keys) - 1 : whole;
+        if (shortened) name_end = tail;
         while (name_end > cut && letters(cut, name_end) > room) {
-            shortened = true;
             do --name_end; while (name_end > cut && (static_cast<unsigned char>(*name_end) & 0xC0) == 0x80);
         }
-        if (name_end > cut) std::snprintf(b, sizeof(b), "%.*s%s      %s", int(name_end - cut), cut, shortened ? "\xE2\x80\xA6" : "", k);
+        if (name_end > cut) std::snprintf(b, sizeof(b), "%.*s%s%.*s      %s", int(name_end - cut), cut, shortened ? "\xE2\x80\xA6" : "", shortened ? int(keys - tail) : 0, tail, k);
         else std::snprintf(b, sizeof(b), "%s", k);
     }
     set_text(node, a);
