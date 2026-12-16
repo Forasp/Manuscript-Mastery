@@ -5,7 +5,8 @@
 //   2. a page that judges: false at the first ask, true after three good frames running, false at once on a bad one;
 //   3. it is asked for only while the game asks, and an ask after a pause starts over;
 //   4. a scene load, another scene beside it, a snapshot restore (waiting, then laid) each start it over;
-//   5. so does a jump of the camera, and a small move does not.
+//   5. so does a jump of the camera, and a small move does not;
+//   6. world_view_covered holds for the frame it was said in, and no longer.
 
 static int view_ready_test() {
     using namespace game;
@@ -63,6 +64,13 @@ static int view_ready_test() {
     if (until(1) < 0) return fail("the new place: never ready");
     look(30.f, 1.5f);
     if (world_view_ready()) return fail("the camera turned round, still ready");
+    // 6. the view covered
+    bliss_frame(16.0);
+    if (bliss_view_covered()) return fail("covered, and nobody said so");
+    world_view_covered();
+    if (!bliss_view_covered()) return fail("the frame it was said in is not covered");
+    bliss_frame(16.0);
+    if (bliss_view_covered()) return fail("still covered a frame after it was last said");
     bliss_view_judged(0);
     std::printf("view-ready OK: true natively; judged: three good frames, off at a bad one, only while asked; a load, "
                 "a restore and a camera jump start it over\n");
