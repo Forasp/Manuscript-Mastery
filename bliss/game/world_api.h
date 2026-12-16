@@ -335,6 +335,14 @@ void world_material_prefetch(const char* name);
 void world_material_prefetch_end(const char* name);
 bool world_material_ready(const char* name);
 bool world_material_published(const char* name);
+// IS THE VIEW IN? (2026-12-15; a title held up until a loaded game can be shown; docs/lighting.md > Is the view in?)
+// True: the frames just drawn had every mesh the camera sees, and none of them without its base map (finer maps and
+// sharper levels may still be coming). False at the first call, while a scene load, a world_deserialize or a
+// world_snapshot_restore is waiting, and after one of them or a jump of the camera until a few frames of the new view
+// have been drawn and judged. So ask EVERY FRAME while waiting (the judging runs only while someone asks), and give up
+// after a few seconds: a file that failed is not waited for, a slow one is. It answers under a full-screen UI too.
+// A shell that loads everything first (native, the editor) and the WebGL2 fallback: true. Presentation only.
+bool world_view_ready();
 // Which lighting model this project renders with: 0 simple (one sun), 1 advanced
 // (project.json "lighting_model"; docs/decisions.md ▸ Lighting models). Presentation: a game
 // may choose what to spawn by it, but nothing it decides from it may reach the simulation.
