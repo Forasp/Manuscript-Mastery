@@ -55,8 +55,8 @@ const BlissLighting = (() => {
   const OUTLINE_PASS = PASS_NAMES.indexOf('gpu.outline');
   // project.json "lighting": { cascade_size, cube_size, shadow_lights } — the shell passes it
   // through configure(); the shadow budget itself is enforced on the C++ side.
-  // and (2026-11-26, big rooms) { lod_bias, cull_pixels, room_fit, shadow_updates }
-  const CFG = { cascadeSize: 1024, cubeSize: 512, cubes: 4, shaftSteps: 16, lodBias: 1, cullPixels: 1, roomFit: true };
+  // and (2026-11-26, big rooms) { lod_bias, cull_pixels, region_fit (was room_fit), shadow_updates }
+  const CFG = { cascadeSize: 1024, cubeSize: 512, cubes: 4, shaftSteps: 16, lodBias: 1, cullPixels: 1, regionFit: true };
   const SHADOW_SLOTS_MAX = 32;                                // render_lights.inc's SHADOW_SLOTS_MAX
   const A = { ready: false, failed: false, dev: null, S: null, stats: {} };
 
@@ -1591,7 +1591,7 @@ const BlissLighting = (() => {
                    // an object smaller than this many pixels on screen is not drawn (0 = never culled for size)
                    cullPixels: cfg.cull_pixels === undefined ? 1 : Math.max(0, Math.min(16, +cfg.cull_pixels || 0)),
                    // the sun's last cascade covers the drawn room when the room is the smaller
-                   roomFit: cfg.room_fit === undefined ? true : !!cfg.room_fit,
+                   regionFit: (v => v === undefined ? true : !!v)(cfg.region_fit === undefined ? cfg.room_fit : cfg.region_fit),   // (room_fit: its old name)
                    // 1 full shading (metals reflect the room, sheen, clearcoat), 0 simple (the graphics settings' Low)
                    shading: cfg.shading === 0 ? 0 : 1,
                    // SMALL CASTERS (2026-11-28, docs/lighting.md ▸ Small props at scale): a caster whose bounding
@@ -2142,7 +2142,7 @@ const BlissLighting = (() => {
     if (sunShadows) {
       const sf = [Ls[sun + 8], Ls[sun + 9], Ls[sun + 10]];
       A.cascN = cascades(EYE, basis, X.fovY, aspect, sf, Math.max(2, Ls[sun + 17]), _casc, _splits, _texels,
-                         CFG.roomFit ? room : null);
+                         CFG.regionFit ? room : null);
     } else { _splits[0] = _splits[1] = _splits[2] = -1; A.cascN = 0; }
     fu[64] = sunShadows ? _splits[0] : -1; fu[65] = sunShadows ? _splits[1] : -1; fu[66] = sunShadows ? _splits[2] : -1;
     fu[67] = CFG.cubeSize;

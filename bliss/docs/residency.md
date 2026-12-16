@@ -172,8 +172,8 @@ occupant starts in. The rest load on their first occupied tick.
   - `bliss_residency_offload_test(1)` runs the web's path in a native test. The residency test runs
     everything again that way, and must give the same hashes.
   - `bliss_residency_stat(8/9)`: bytes out of wasm, packed and raw.
-- `bliss_physics_live_rooms()`: rooms with physics resident now (the soak fails above 4).
-  `bliss_physics_stored_rooms()`, `bliss_residency_stat(k)`: stores, loads, bytes stored, the last load's cost.
+- `bliss_physics_live_regions()`: rooms with physics resident now (the soak fails above 4).
+  `bliss_physics_stored_regions()`, `bliss_residency_stat(k)`: stores, loads, bytes stored, the last load's cost.
 - `RegionEvent` gains nothing. A game that cares asks `world_region_resident(region)`.
 
 ## Rounds

@@ -2370,7 +2370,7 @@ def build(books_by_room, spec):
                 parent=rooms[rid].root)
     if HAS_MOOD:
         for rid, R_ in rooms.items():
-            obj('Room Mood', (0, 0, 0), {'RoomMood': dict(HOUSE_MOOD, **ROOM_MOODS.get(rid, {}))}, parent=R_.root)
+            obj('Room Mood', (0, 0, 0), {'RegionGrade': dict(HOUSE_MOOD, **ROOM_MOODS.get(rid, {}))}, parent=R_.root)
     if 'dream-gallery' in rooms:                         # the glass case: its nearest lamp is 15 m off; a spot from above
         obj('Glass Case Light', (2750.0, 2.2, 0.0),
             {'SpotLight': {'on': 1, 'intensity': 2.5, 'col_r': 1.0, 'col_g': 0.9, 'col_b': 0.75, 'range': 4, 'flicker': 0,
@@ -2919,7 +2919,7 @@ def main():
     comps_known = schema.get('components') or {}
     HAS_FX = 'ParticleEmitter' in comps_known and 'Decal' in comps_known
     global HAS_MOOD
-    HAS_MOOD = 'RoomMood' in comps_known
+    HAS_MOOD = 'RegionGrade' in comps_known
     HAS_RICH = 'rich' in ((schema.get('ui') or {}).get('types') or [])
     ui_text = ((schema.get('components') or {}).get('UiText') or {}).get('fields') or []
     HAS_FONTS = 'font' in [f.get('name') if isinstance(f, dict) else f for f in ui_text]   # UiText "font": mm/project-fonts

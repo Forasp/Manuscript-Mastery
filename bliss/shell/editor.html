@@ -3829,7 +3829,9 @@ function loadObjectEl(el, parentEnt, made, deferred, entRefs) {
       // reflected components load generically — unknown component names and
       // fields the schema doesn't declare are skipped, so scenes can't
       // smuggle bad data
-      const comp = GAME_COMPONENTS.find(x => x.name === cn.getAttribute('n'));
+      const n = cn.getAttribute('n');
+      const comp = GAME_COMPONENTS.find(x => x.name === n) ||
+        GAME_COMPONENTS.find(x => (x.was || '').split(/[ ,]+/).includes(n));      // (a name it used to have)
       if (!comp) continue;
       if (Module._bliss_attach(comp.id, e) < 0) continue;
       comp.fields.forEach((fld, fi) => {

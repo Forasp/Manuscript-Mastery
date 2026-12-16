@@ -442,7 +442,7 @@ const BlissWebGPU = (() => {
   // stops. The exposure eases toward it in log space: `up_s` (seconds) when it must brighten (the
   // eye opening to the dark: slow) and `down_s` when it must darken. It stays on the GPU (a
   // 16-byte buffer the composites read), so nothing waits for a readback. Off (the default), the
-  // buffer holds 1. The composites multiply: the scene's own exposure (the day's, a room's mood)
+  // buffer holds 1. The composites multiply: the scene's own exposure (the day's, a region's grade)
   // × this × the grade's (world_grade "exposure"), so an ending's fade still reads.
   const WGSL_AE = /* wgsl */`
     struct AEU { dt: f32, key: f32, minE: f32, maxE: f32, upS: f32, downS: f32, reset: f32, comp: f32,

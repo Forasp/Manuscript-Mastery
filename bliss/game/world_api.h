@@ -941,7 +941,7 @@ int  world_sim_hz();
 // player's chosen name; the name is not part of the sim hash.
 void world_set_object_name(int entity, const char* name);
 
-// ---- ROOMS: portals (shell/rooms.inc, docs/rooms.md; regions are above, docs/regions.md) ----
+// ---- ROOMS: portals (shell/portals.inc, docs/portals.md; regions are above, docs/regions.md) ----
 // The room an object is IN: its Region in the tree, else the Region whose box holds it (an
 // avatar at the scene root standing in a room), else -1.
 int  world_region_containing(int entity);

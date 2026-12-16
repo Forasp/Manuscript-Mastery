@@ -125,6 +125,9 @@ struct ComponentTypeDef {
     // instance_state_c, which stamp nothing. A mutable pointer must not be kept across the hash.
     bool track_writes = false;
     bool unique_per_scene = false;     // at most one instance (managers)
+    // THE NAMES IT USED TO HAVE ("old, older"): a scene, a save or a tool that says one of them means this
+    // type. Read only (find_type, the schema's "was"): what is written says `name`.
+    const char* was = nullptr;
     // on_start is a GAME EVENT for this type, not a bookkeeping sync, so hold
     // it until the game really ticks — even for an engine component, which
     // otherwise carries on while an editor holds the scene.
@@ -260,7 +263,7 @@ public:
     // asserts by running the same scenario off / on / off.
     void set_frame_hooks(bool on) { frame_hooks_ = on; }
     bool frame_hooks() const { return frame_hooks_; }
-    int find_type(const char* name) const;               // -1 unknown
+    int find_type(const char* name) const;               // by its name, or one it used to have; -1 unknown
     // describe a registered type's state to serialization (serialize.h); false when no such type
     bool describe_serial(const char* type_name, const SerialDescription* d);
     u32 type_count() const { return type_count_; }

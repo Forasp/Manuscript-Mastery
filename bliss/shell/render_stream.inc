@@ -444,7 +444,7 @@ BLISS_EXPORT int* bliss_render_asset_wants() {
     return g_awant;
 }
 // One object: 0 drawn, 1 one portal away, -1 neither (the audio shell's clip prewarm asks this).
-BLISS_EXPORT int bliss_render_room_wanted(int e) {
+BLISS_EXPORT int bliss_render_region_wanted(int e) {
     if (!g_entities.is_object(e)) return -1;
     if (g_engine.current_tick() == 0) wants_compose();
     wants_begin();
@@ -454,11 +454,11 @@ BLISS_EXPORT int bliss_render_room_wanted(int e) {
 // ---- FOR TOOLS: which room each asset is used in, and which rooms touch (2026-11-28) ---------
 // tools/export_static.js packs a bundle room by room, nearest the start first, so a host's Range
 // reads fetch one room's files together. Out:
-//   bliss_render_asset_rooms(): [count, name_idx, kind, room, ...]: every MeshRenderer's mesh and
+//   bliss_render_asset_regions(): [count, name_idx, kind, room, ...]: every MeshRenderer's mesh and
 //     material, Decal material and AudioSource clip (kinds as above), with the outermost Region
 //     it is under (-1: none), active or not (a room's hidden props are still its own);
-//   bliss_render_room_links(): [count, room_a, room_b, ...]: the Region pairs an enabled Portal
-//     joins; bliss_render_room_will_wake(r): the boundary's prediction for one room (1/0).
+//   bliss_render_region_links(): [count, room_a, room_b, ...]: the Region pairs an enabled Portal
+//     joins; bliss_render_region_will_wake(r): the boundary's prediction for one room (1/0).
 static i32* g_arooms = nullptr;
 static u32 g_arooms_cap = 0;
 static i32 outer_room(i32 e) {
@@ -469,7 +469,7 @@ static i32 outer_room(i32 e) {
     }
     return out;
 }
-BLISS_EXPORT int* bliss_render_asset_rooms() {
+BLISS_EXPORT int* bliss_render_asset_regions() {
     wants_compose();
     u32 count = 0;
     auto put = [&](i32 name, i32 kind, i32 room) {
@@ -510,7 +510,7 @@ BLISS_EXPORT int* bliss_render_asset_rooms() {
     return g_arooms;
 }
 static i32 g_rlinks[1 + 2 * 1024];
-BLISS_EXPORT int* bliss_render_room_links() {
+BLISS_EXPORT int* bliss_render_region_links() {
     wants_compose();
     u32 count = 0;
     if (T_PORTAL >= 0) {
@@ -528,7 +528,7 @@ BLISS_EXPORT int* bliss_render_room_links() {
     g_rlinks[0] = i32(count);
     return g_rlinks;
 }
-BLISS_EXPORT int bliss_render_room_will_wake(int r) {
+BLISS_EXPORT int bliss_render_region_will_wake(int r) {
     if (T_REGION < 0 || !g_entities.is_object(r) || !g_comps.has(u32(T_REGION), r)) return 0;
     wants_compose();
     return region_will_wake(r) ? 1 : 0;

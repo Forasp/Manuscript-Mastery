@@ -619,7 +619,7 @@ shell asks the browser and reports back. Cameras: `bliss_camera_follow(e)` /
 `bliss_camera_followed()` (look through an object), `bliss_set_camera_clip(near,
 far)` / `bliss_camera_clip`.
 
-Regions and rooms (docs/regions.md, docs/rooms.md): `bliss_region_of`,
+Regions and rooms (docs/regions.md, docs/portals.md): `bliss_region_of`,
 `bliss_region_awake`, `bliss_region_frozen`, `bliss_region_set_control`,
 `bliss_region_fit` (the `region.fit` op), `bliss_portal_traverse`,
 `bliss_audio_entity_region` / `bliss_audio_listener_region`.

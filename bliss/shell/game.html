@@ -4282,13 +4282,13 @@ function meshTexSweep(now) {
 // the bundle's packs: one request per room block, nearest first (a no-op off a static bundle)
 function streamPrefetchRooms() {
   const api = window.BLISS_STATIC_API;
-  if (!api || !api.prefetch || !engineReady || !Module._bliss_render_room_wanted) return;
+  if (!api || !api.prefetch || !engineReady || !Module._bliss_render_region_wanted) return;
   const T = COMPID.Region && COMPID.Region[0];
   if (T === undefined || T < 0) return;
   const n = Module._bliss_comp_count(T);
   for (let i = 0; i < n; i++) {
     const r = Module._bliss_comp_instance_entity(T, i);
-    const pr = Module._bliss_render_room_wanted(r);
+    const pr = Module._bliss_render_region_wanted(r);
     if (pr < 0) continue;
     const name = UTF8ToString(Module._bliss_object_name(r));
     const had = STREAM.rooms.get(name);

@@ -52,8 +52,8 @@ file, so no host re-encodes it.
 (`docs/lighting.md` ▸ Room-by-room streaming).
 
 **The layout.** The export asks the engine, scene by scene, which room uses each mesh, material
-(with its maps) and clip, and which rooms a Portal joins (`bliss_render_asset_rooms`,
-`bliss_render_room_links`, `bliss_render_room_will_wake`). Then:
+(with its maps) and clip, and which rooms a Portal joins (`bliss_render_asset_regions`,
+`bliss_render_region_links`, `bliss_render_region_will_wake`). Then:
 - every file goes with the nearest room that uses it, counted in portals from the start scene's
   awake rooms; what is under no room counts as the start;
 - among rooms equally far, or where a game joins its rooms by doors of its own and the scene has
@@ -119,7 +119,7 @@ the median of each step.
   - Reading every piece at once took all six connections Edge gives a host, and the start scene's
     own read queued behind them (8.5 s at 25 Mbps).
 - **The render stream's exports compose the world once per change.** `bliss_render_asset_wants`,
-  `bliss_render_room_wanted` and the export's queries each ran `update_world()` on every call. The
+  `bliss_render_region_wanted` and the export's queries each ran `update_world()` on every call. The
   audio prewarm called one per AudioSource, which cost 168 ms on the house. They now share one
   composition, keyed on the frame, the tick, the object count and the world's own compose count
   (`wants_compose`, `shell/render_stream.inc`).
