@@ -24,6 +24,7 @@
 static int  g_captions_mode = 1;              // 0 off, 1 key events, 2 all
 static float g_captions_y = 0.72f;            // the band's lower edge, a fraction of the height
 static int  g_captions_max = 3;               // lines at once
+static float g_captions_band = 0.f;           // the game's own lower edge for now (world_captions_band); 0: the project's
 struct CaptionLine { u32 id; std::string text; int kind; double left_ms, total_ms; i32 source; int dir; u32 repeats; };
 static std::vector<CaptionLine> g_captions;
 static u32 g_caption_next = 1;
@@ -82,6 +83,7 @@ void world_caption_end(int id) {
 }
 void world_captions_clear() { g_captions.clear(); }
 int  world_captions_mode() { return g_captions_mode; }
+void world_captions_band(float y) { g_captions_band = y > 0.f ? (y < 0.1f ? 0.1f : y > 1.f ? 1.f : y) : 0.f; }
 void world_captions_set_mode(int mode) {
     g_captions_mode = mode < 0 ? 0 : mode > 2 ? 2 : mode;
     if (g_captions_mode == 0) g_captions.clear();
@@ -111,7 +113,7 @@ BLISS_EXPORT float bliss_caption_alpha(int i) {
 }
 BLISS_EXPORT int bliss_caption_dir(int i) { return (i >= 0 && i < int(g_captions.size())) ? g_captions[usize(i)].dir : 0; }
 BLISS_EXPORT int bliss_caption_kind(int i) { return (i >= 0 && i < int(g_captions.size())) ? g_captions[usize(i)].kind : 0; }
-BLISS_EXPORT float bliss_captions_y() { return g_captions_y; }
+BLISS_EXPORT float bliss_captions_y() { return g_captions_band > 0.f ? g_captions_band : g_captions_y; }
 BLISS_EXPORT double bliss_captions_stat(int which) { return double(which == 0 ? g_captions_shown : g_captions_filtered); }
 // the project's caption band (project.json "captions": { "y", "max_lines" })
 BLISS_EXPORT void bliss_captions_configure(float y, int max_lines) {
