@@ -270,6 +270,34 @@ int bring_out_strays() {
     }
     return moved;
 }
+// A WHEEL A KEEPER HAS TURNED KEEPS ITS OLD PLACE IN A SAVE (its turn is its transform): where its stand or wall was put right
+// since, it goes where this build has it, its face as it was left. The rest take the build's place by themselves
+int reseat_wheels() {
+    struct Moved { const char* use; i32 x, y, z, to_x, to_y, to_z; };         // mm
+    static const Moved MOVED[] = {
+        { "cipher-cabinet.wheel", 2509600,  800, -1000, 2509600,  762, -1000 },
+        { "lens-room.lenses",     3752400,  780, -2000, 3752400,  760, -2000 },
+        { "lens-room.lenses",     3750000,  780, -2000, 3750000,  760, -2000 },
+        { "little-theatre.clock", 4746000, 2400,  8400, 4746000, 2400,  8583 },
+    };
+    auto& comps = game::W_comps();
+    int moved = 0;
+    for (u32 i = 0, n = T.use >= 0 ? comps.instance_count(u32(T.use)) : 0; i < n; ++i) {
+        const auto* u = static_cast<const UseState*>(comps.instance_state(u32(T.use), i));
+        if (u->kind != UK_WHEEL) continue;
+        const char* use = game::W_table().get_str(u32(u->use));
+        if (!use) continue;
+        Vec3fp& at = game::W_entities().local(comps.instance_entity(u32(T.use), i)).pos;
+        for (const Moved& m : MOVED) {
+            const auto off = [](fp a, i32 b) { const i64 d = fp_milli(a) - UM(b); return d < 0 ? -d : d; };
+            if (std::strcmp(use, m.use) || off(at.x, m.x) > UM(5) || off(at.y, m.y) > UM(5) || off(at.z, m.z) > UM(5)) continue;
+            at = Vec3fp{ milli_fp(UM(m.to_x)), milli_fp(UM(m.to_y)), milli_fp(UM(m.to_z)) };
+            ++moved;
+            break;
+        }
+    }
+    return moved;
+}
 i32 save_layout_hash() {
     auto& comps = game::W_comps();
     if (T.slot < 0) return 0;
@@ -402,6 +430,7 @@ SaveLoadReport save_after_load(int file_version) {
     if (lib) lib->layout_hash = now;
     bring_out_strays();
     lay_boards();
+    reseat_wheels();
     if (const int t = mark_thrown()) std::printf("[saves] a floor laid by the old shuffle: %d things to look at as their rooms wake\n", t);
     // v3 -> v4: THE OBJECTIVES (design ruling, 2026-12-13). A save from before them has none done: every one whose condition already
     // holds is marked done now, in order and quietly (no HUD note), its effects paid -- a keeper past the tutorial is past

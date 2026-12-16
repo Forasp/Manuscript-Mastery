@@ -2299,6 +2299,7 @@ int main() {
     }
     if (const char* pr = std::getenv("MM_SLICE_PROMPTS_ONLY"); pr && *pr == '1') {   // (what hung in older saves, and every prompt looked at: seconds)
         strays_check();
+        wheels_check();
         CHECK(load_scene());
         g_pl = E("Librarian");
         prompts_check();
