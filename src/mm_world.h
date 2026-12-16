@@ -249,6 +249,7 @@ bool any_menu_open();                      // anything that takes the keys or th
 // THE NARRATION (mm_voice.cpp; docs/narration.md): presentation, but for OP_HEARD
 void voice_frame(float dt_ms, bool message_up);
 void voice_scene_reset();
+bool voice_speaking();                     // a line of the narration is being said
 bool voice_on();                           // the player's switch (Settings; kept in the browser)
 void voice_set_on(bool on);
 bool voice_holds_turning();                // an ending's line is still to be said: the Turning holds its dark
@@ -432,7 +433,10 @@ const char* choice_option(int e, const UseState* u, char* out, int cap);   // "I
 
 // ---- messages: what the sim tells the HUD (presentation; never read back by the sim) ------------
 enum MsgKind : int { MSG_INFO = 0, MSG_CURSE, MSG_BOON, MSG_PUZZLE, MSG_WARN, MSG_GAIN };
+// the KIND of a message says its look (mm_play_text.cpp): MSG_GAIN found, MSG_INFO noted, MSG_PUZZLE story, MSG_WARN and MSG_CURSE a warning,
+// MSG_BOON a boon found. Its text may open with "\x01<icon id>\x02", and a second line follows a line end
 void message(int kind, const char* fmt, ...);
+void data_fault(const char* fmt, ...);              // wrong data: the console, never the screen
 // writing's line by key (catalog messages), else the fallback; its one {token} (e.g. "{n}", "{book}") filled with value
 void say(int kind, const char* key, const char* fallback, const char* token = nullptr, const char* value = nullptr);
 const char* text_of(char* out, size_t n, const char* key, const char* fallback, std::initializer_list<const char*> kv = {});

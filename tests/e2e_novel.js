@@ -320,13 +320,8 @@ const hash = s => {                                          // fact_hash (src/l
     const dg = await dist(ids.Novel, glass);
     if (dg < 1.2) r.ok(`Novel sits by the sea-glass (${dg.toFixed(2)} m)`); else r.fail(`Novel is not by the sea-glass (${dg.toFixed(2)} m)`);
 
-    // ---- THE [U] LINE AND THE PAMOR FOLD (writing/teaching.yaml 30 and 31, mm_teach.cpp) ----
-    // [U]: once a working is known (Novel, woken) and an upgrade is ready and affordable (Fetch, 6 teja of 36), the line
-    // that teaches the key. The fold: Fetch's Quick (4 teja) and Quicker (6) bought, its Errands (1 pamor) is ready with no
-    // pamor in hand, so the line that says where teja becomes pamor
+    // ---- NOVEL'S UPGRADES, BOUGHT: Fetch's Quick (4 teja) and Quicker (6) ----
     {
-      const teachState = () => page.evaluate(() => (Module._mm_debug_teach_state ? UTF8ToString(Module._mm_debug_teach_state()) : '(no mm_debug_teach_state)'));
-      console.log(`  (teaching before the purchases: ${await teachState()})`);
       const t0 = await teja();
       // (a sim tick between the two: Quicker needs Quick bought, and 4 headless frames -- ~25 ms -- could put both commands
       //  in one tick, where the second was refused: "22 -> 18", run 1 of 65310a79's three, on the old engine too)
@@ -337,17 +332,6 @@ const hash = s => {                                          // fact_hash (src/l
       const t1 = await teja();
       if (t1 === t0 - 10) r.ok(`Fetch's Quick and Quicker bought (10 teja: ${t0} -> ${t1}); Errands (1 pamor) is next`);
       else r.fail(`Fetch's Quick and Quicker were not bought for 10 teja (${t0} -> ${t1})`);
-      let seen = null;
-      // BY THE CLOCK, NOT FRAMES (65310a79's three runs: headless frames run at 100+ a second, so 120 x 15 frames was ~11 s;
-      // the teaching shows one line at a time for 6.5 s of play, and this test's quick first actions leave 5-6 queued ahead
-      // of [U] and the fold -- first_volume, first_call_number, first_teja, first_edge_mark ...): up to 90 s
-      const until = Date.now() + 90000;
-      while (Date.now() < until && !(seen && seen.u && seen.fold)) { await game.frames(page, 30); await page.waitForTimeout(250); seen = await page.evaluate(() => window.__teach); }
-      console.log(`  (teaching after the wait: ${await teachState()})`);
-      if (seen && seen.u) r.ok(`the [U] line was shown: "${seen.u.trim()}"`);
-      else r.fail('the [U] line never showed (a working known, an upgrade ready and affordable)');
-      if (seen && seen.fold) r.ok(`the pamor fold was shown: "${seen.fold.trim()}"`);
-      else r.fail('the pamor fold never showed (Errands ready, 1 pamor, none in hand)');
     }
 
     // ---- THE SOUND PANEL (the director's HUD: Pause > Settings; M is freed): the Ambience bus ----

@@ -253,7 +253,8 @@ static int lines_of(const char* s, float size, float w, Font f) {
     return lines;
 }
 
-float text(float x, float y, float w, const char* s, float size, Rgb c, float lh, Align a, Font f, int weight) {
+float text_height(const char* s, float size, float w, float lh, Font f) { return float(lines_of(s, size, w, f)) * size * lh; }
+float text(float x, float y, float w, const char* s, float size, Rgb c, float lh, Align a, Font f, int weight, bool italic) {
     Node* n = take(bliss::UI_RICH);
     const float high = float(lines_of(s, size, w, f)) * size * lh;
     if (!n) return high;
@@ -269,6 +270,7 @@ float text(float x, float y, float w, const char* s, float size, Rgb c, float lh
     put(*n, 10, bliss::UIF_RICH_ALIGN, float(a));
     put(*n, 11, bliss::UIF_RICH_LINE_HEIGHT, lh);
     put(*n, 12, bliss::UIF_RICH_WEIGHT, float(weight));
+    put(*n, 16, bliss::UIF_RICH_ITALIC, italic ? 1.f : 0.f);
     put(*n, 13, bliss::UIF_RICH_INDENT, 0.f); put(*n, 14, bliss::UIF_RICH_DROP, 0.f); put(*n, 15, bliss::UIF_RICH_PARA_SPACE, 0.f);
     static char rich[2048];
     std::snprintf(rich, sizeof(rich), "<p=%s>%s", f == DISPLAY ? "menu_display" : "menu_body", s);

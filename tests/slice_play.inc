@@ -46,9 +46,76 @@ static void play_check() {
         ticks(3);
         game::world_cmd_game(OP_READ, g_pl, -1, 0, 0, 0);
         ticks(3);
-        CHECK(P(g_pl)->reading >= 0 && !play::debug_text()[0]);
+        CHECK(P(g_pl)->reading >= 0 && !says("[G] drop") && !says("[LMB]") && !says("Spell:"));
         game::world_cmd_game(OP_READ, g_pl, -1, 0, 0, 0);
         ticks(3);
         CHECK(says("[G] drop"));
+    }
+    // ---- MESSAGES: at most three, the oldest goes; the same words count up, a warning too; Enter's skip clears them ----
+    const auto lines = [&](const char* what) { int n = 0; for (const char* p = play::debug_text(); (p = std::strstr(p, what)) != nullptr; ++p) ++n; return n; };
+    while (P(g_pl)->held >= 0) { game::world_cmd_game(OP_PLACE, g_pl, -1, 0, 0, 0); ticks(3); }
+    look_set(0, -1200);                                                          // (at the ceiling: nothing aimed at)
+    ticks(3);
+    play::skip();
+    for (const char* m : { "One.", "Two.", "Three.", "Four." }) message(MSG_INFO, "%s", m);
+    ticks(1);
+    CHECK(!says("One.") && says("Two.") && says("Three.") && says("Four."));
+    play::skip();
+    for (int k = 0; k < 3; ++k) { message(MSG_WARN, "Your hands are full."); ticks(5); }
+    CHECK(lines("Your hands are full.") == 1 && says("Your hands are full.  (3)"));
+    message(MSG_INFO, "A title\nand its second line");
+    ticks(1);
+    CHECK(says("A title\nand its second line"));
+    ticks(90);
+    CHECK(!says("Your hands are full.") && !play::messages_up());                // (they go by themselves)
+    // ---- a tip waits for all that, and comes when it is quiet ----
+    play::tip("A tip.");
+    message(MSG_INFO, "Busy.");
+    ticks(1);
+    CHECK(play::tip_waits());
+    play::skip();
+    // ---- A STORY: told by what is looked at it stands under the crosshair, not among the cards; from nowhere, it is a card ----
+    message(MSG_PUZZLE, "From afar.");
+    ticks(1);
+    CHECK(says("From afar.") && play::messages_up());
+    play::skip();
+    // ---- EXAMINE: up while the thing is looked at, gone when it is not, and gone when asked for again ----
+    auto look_at = [&](int e) {
+        go_to(e);
+        const float ex = X(g_pl, 0), ey = X(g_pl, 1) + P(g_pl)->eye_cur / 1000.f, ez = X(g_pl, 2);
+        const float dx = X(e, 0) - ex, dy = X(e, 1) - ey, dz = X(e, 2) - ez;
+        look_set(int(std::atan2(dx, dz) * 1000.f), int(std::atan2(-dy, std::sqrt(dx * dx + dz * dz)) * 1000.f));
+        ticks(3);
+        return frame_view().target;
+    };
+    if (const int t = last >= 0 ? look_at(last) : -1; t >= 0) {
+        play::examine("The thing", "What it says of itself.", t);
+        ticks(100);
+        CHECK(says("The thing: What it says of itself."));
+        look_set(0, -1200);
+        ticks(6);
+        CHECK(!says("What it says of itself."));
+        look_at(last);
+        play::examine("The thing", "What it says of itself.", t);
+        ticks(1);
+        play::examine("The thing", "What it says of itself.", t);
+        ticks(1);
+        CHECK(!says("What it says of itself."));
+        message(MSG_PUZZLE, "Told by the thing.");
+        ticks(1);
+        CHECK(says("Told by the thing."));
+    } else CHECK(false);
+    play::skip();
+    // ---- the chips: what to do, and the spell chosen with its cost; nothing of either over a menu's words ----
+    ticks(2);
+    CHECK(objective_current() >= 0 && says(catalog().objectives[objective_current()].text));
+    // ---- every message's kind has a symbol, and what is dropped says nothing: a lamp put out ----
+    const int at = message_serial();
+    const int lamp = E("Lamp 1") >= 0 ? E("Lamp 1") : -1;
+    if (lamp >= 0 && state_of<LampState>(T.lamp, lamp) && state_of<LampState>(T.lamp, lamp)->lit) {
+        use(lamp);
+        ticks(2);
+        CHECK(!state_of<LampState>(T.lamp, lamp)->lit);
+        CHECK_EQ(message_serial(), at);
     }
 }

@@ -301,6 +301,8 @@ void voice_frame(float dt_ms, bool message_up) {
     }
 }
 
+bool voice_speaking() { return narration().speaking(); }
+
 // ---- for tests and tools ----
 const char* voice_state_text() {
     static char s[512];

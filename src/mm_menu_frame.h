@@ -47,7 +47,8 @@ void panel(float x, float y, float w, float h, const Box& b);
 void label(float x, float y, float w, float h, const char* s, float size, Rgb c, Align a = LEFT, Font f = BODY, float alpha = 1.f, int weight = 500,
            float spacing = 0.f);                  // (letter spacing, ems)
 // wrapped text, lines `lh` of the size apart; returns the height it takes
-float text(float x, float y, float w, const char* s, float size, Rgb c, float lh = 1.32f, Align a = LEFT, Font f = BODY, int weight = 500);
+float text(float x, float y, float w, const char* s, float size, Rgb c, float lh = 1.32f, Align a = LEFT, Font f = BODY, int weight = 500, bool italic = false);
+float text_height(const char* s, float size, float w, float lh = 1.32f, Font f = BODY);     // what text() would take
 void icon(const char* id, float cx, float cy, float size, Rgb c, float alpha = 1.f);      // project/sprites/icon_<id>, its dots as underscores
 float width_of(const char* s, float size, Font f = BODY, float spacing = 0.f);          // about how wide a label is
 void line(float x0, float y0, float x1, float y1, float w, Rgb c);
