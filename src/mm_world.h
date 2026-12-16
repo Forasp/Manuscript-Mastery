@@ -149,6 +149,9 @@ bool room_try_unlock(int room_idx);
 i32 ledger_balance(int key);
 bool ledger_try_spend(const Amounts& a);
 void ledger_grant(const Amounts& a);
+int  resource_counter(int key);                      // which of the screen's five counters shows a ledger key, -1 none
+void hud_gains_forget();                             // a world loaded: what it holds is no gain
+const char* hud_gain_text(int counter);              // what stands beside a counter just now ("+3"), "" nothing
 void library_set_flag(const char* name);
 bool library_flag(const char* name);                // a flag set (the sim's own)
 
@@ -347,6 +350,10 @@ void possession_end(PlayerState* p, bool say);       // the fit lets go (the pos
 bool possessed_by(const PlayerState* p, int item);
 void hands_take(int pe, int item);
 void pet_wake_carried(int species);                  // NG+: Novel awake from the start, its kind (OP_CARRY 10)                  // into a body's empty hands, wherever it lies (the sim's own)
+PlaceOutcome place_outcome(const PlayerState* p, int item, int slot_e, bool* returns = nullptr);   // what shelving it there would come to
+int slot_colour(const PlayerState* p, int item, int slot_e);   // the colour the aimed slot takes: a PlaceOutcome, -1 none
+int slot_colour_shown();                                       // and the one drawn now
+const char* slot_colours_taught();                             // the teaching's sentence on the colours, "" while none is drawn (Hard)
 int shelf_home_slot(int item);                       // a book's own slot (its run, its rank in the Keeper's Order), -1
 int shelf_home_slot_one(int item);                   // the same, asked for this one book alone (the slice's cross-check)
 void shelf_home_slots_all(std::vector<int>& out, int only_room = -1);   // every item instance's shelf_home_slot, one pass

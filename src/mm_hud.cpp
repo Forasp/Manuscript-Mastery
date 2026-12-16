@@ -9,6 +9,7 @@
 #include "mm_view.h"
 #include "mm_teach.h"
 #include "mm_look.h"
+#include "logic/gain_note.h"
 #include "logic/keepers_order.h"
 #include "logic/markup.h"
 
@@ -74,6 +75,9 @@ int g_med_tip[6], g_med_tip_t[6], g_med_tip_d[6], g_med_badge[6], g_med_badge_t[
 // its rows is the card's, not a click back into the game). hud_menu_row_at names them for mm_player.cpp
 int g_title_row_ids[7] = { -1, -1, -1, -1, -1, -1, -1 }, g_title_opt_ids[3] = { -1, -1, -1 }, g_pause_btn_ids[7] = { -1, -1, -1, -1, -1, -1, -1 };
 int g_title_card_id = -1, g_pause_card_id = -1;
+// the five counters, and what each has gained or lost just now (logic/gain_note.h)
+const char* const RESOURCES[5] = { "teja", "pamor", "candle", "lamp_oil", "renown" };
+GainNote g_gain[5];
 static void make_hit(int e) { if (e >= 0) game::world_ui_set(e, bliss::UIF_INTERACTIVE, 1.f); }
 // A LINE'S NODES BY SLOT (the run panel's design C, the lead 2026-12-11): slot 0 the icon at the line's left end, slot 1 a
 // second icon just after it (a record's status ring, then its own icon), slot 2 a progress bar's track on a line of its
@@ -588,6 +592,17 @@ const char* examine_text(int e) {
 
 bool g_toast_up = false;                         // a message is on the screen (the pad's View skips it before it stops the voice)
 char g_objective_dbg[480] = "";                  // (tests: the HUD's objective line and note this frame, mm_debug_objective)
+int resource_counter(int key) {
+    for (int k = 0; k < 5; ++k) if (key >= 0 && key == ledger_key(catalog().ledger, RESOURCES[k])) return k;
+    return -1;
+}
+void hud_gains_forget() { for (GainNote& g : g_gain) g.forget(); }
+const char* hud_gain_text(int counter) {
+    static char t[16];
+    const i32 n = counter >= 0 && counter < 5 ? g_gain[counter].sum : 0;
+    std::snprintf(t, sizeof(t), n ? "%+d" : "", int(n));
+    return t;
+}
 void hud_frame(int, HudState* h, float dt_ms) {
     BootLap bl;                                           // (the first sim ticks' window only: hud_frame by section, in the boot-phases line)
     const FrameView& v = frame_view();
@@ -1109,7 +1124,7 @@ void hud_frame(int, HudState* h, float dt_ms) {
         };
         enum { N_MENU, N_ALM, N_DIAL, N_HAND, N_MARK, N_RNAME, N_RFILL, N_RPROG, N_PERIOD, N_CLOCK, N_DATE, N_RUN, N_PAUSED,
                N_DIFF, N_DIFF_T, N_PAUSE, N_PCARD, N_PTITLE, N_CONTROLS, N_DIV, N_COUNT };
-        static int med[6], med_g[6], chip[4], chip_t[4], res[5], res_i[5], res_t[5], pbtn[7], pbtn_t[7];
+        static int med[6], med_g[6], chip[4], chip_t[4], res[5], res_i[5], res_t[5], res_g[5], pbtn[7], pbtn_t[7];
         static int stamp = -1;
         const int st = hud_stamp();
         if (st != stamp) {
@@ -1169,6 +1184,16 @@ void hud_frame(int, HudState* h, float dt_ms) {
                 std::snprintf(nm, sizeof(nm), "HUD Resource %d", k); res[k] = find_object(nm);
                 std::snprintf(nm, sizeof(nm), "HUD Resource %d Icon", k); res_i[k] = find_object(nm);
                 std::snprintf(nm, sizeof(nm), "HUD Resource %d Text", k); res_t[k] = find_object(nm);
+                // (its "+1", just under it: made here, so no scene is re-authored)
+                g_gain[k].forget();
+                res_g[k] = res[k] >= 0 ? game::world_ui_add(res[k], bliss::UI_TEXT) : -1;
+                if (res_g[k] < 0) continue;
+                const float g[][2] = { { bliss::UIF_ANCHOR_MIN_X, 0.f }, { bliss::UIF_ANCHOR_MIN_Y, 1.f }, { bliss::UIF_ANCHOR_MAX_X, 1.f },
+                                       { bliss::UIF_ANCHOR_MAX_Y, 1.f }, { bliss::UIF_OFFSET_L, 24.f }, { bliss::UIF_OFFSET_R, 0.f },
+                                       { bliss::UIF_TEXT_SIZE, 15.f }, { bliss::UIF_ALIGN, 0.f }, { bliss::UIF_BG_A, 0.f }, { bliss::UIF_VISIBLE, 0.f } };
+                for (const auto& kv : g) game::world_ui_set(res_g[k], int(kv[0]), kv[1]);
+                game::world_ui_set_font(res_g[k], "Cinzel");
+                game::world_ui_set(res_g[k], bliss::UIF_TEXT_WEIGHT, 600.f);
             }
         }
         auto N = [&](int k) { return nodes[k].id; };
@@ -1271,12 +1296,29 @@ void hud_frame(int, HudState* h, float dt_ms) {
             // the resources: teja, pamor, candle, lamp oil, renown
             {
                 const Catalog& cat = catalog();
-                static const char* const KEYS[5] = { "teja", "pamor", "candle", "lamp_oil", "renown" };
+                const LibraryState* rlib = library();
+                static int gain_gen = -1;                          // (a save loaded, a new run: its balances are no gain)
+                if (gain_gen != g_hands_scene_gen) { gain_gen = g_hands_scene_gen; hud_gains_forget(); }
+                const bool begun = rlib && rlib->tick_count > game::world_sim_hz() / 2;      // (a new game's first stores are no gain)
                 for (int k = 0; k < 5; ++k) {
-                    const int key = ledger_key(cat.ledger, KEYS[k]);
+                    const int key = ledger_key(cat.ledger, RESOURCES[k]);
+                    const i32 have = key >= 0 ? ledger_balance(key) : 0;
                     char t[48];
-                    std::snprintf(t, sizeof(t), "%d  %s", key >= 0 ? int(ledger_balance(key)) : 0, k == 3 ? "lamp oil" : KEYS[k]);
+                    std::snprintf(t, sizeof(t), "%d  %s", int(have), k == 3 ? "lamp oil" : RESOURCES[k]);
                     set_text(res_t[k], t);
+                    // WHAT CAME OR WENT, JUST UNDER IT: "+1", adding up in place, drifting up a little as it fades (with reduced
+                    // motion it only fades)
+                    GainNote& g = g_gain[k];
+                    if (!begun) g.forget();
+                    g.step(have, dt_ms);
+                    ui(res_g[k], bliss::UIF_VISIBLE, g.sum ? 1.f : 0.f);
+                    if (!g.sum) continue;
+                    std::snprintf(t, sizeof(t), "%s%d", g.sum > 0 ? "+" : "\xE2\x88\x92", g.sum > 0 ? int(g.sum) : -int(g.sum));
+                    set_text(res_g[k], t);
+                    const float y = game::world_reduced_motion() ? 4.f : 10.f - 8.f * g.drift();
+                    ui(res_g[k], bliss::UIF_OFFSET_T, y);
+                    ui(res_g[k], bliss::UIF_OFFSET_B, -(y + 20.f));            // (measured inward)
+                    rgb(res_g[k], bliss::UIF_FG_R, acc, g.alpha());
                 }
             }
             // the medallions: open (solid accent, ink glyph) while their menu is open

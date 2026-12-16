@@ -85,8 +85,25 @@ void caption_event(uint32_t event, int entity) {
     if (!c) return;
     if (c->ends) caption_end_loop(c->ends, entity);
     if (c->kind < 0 || c->text < 0) return;
-    const int ms = c->hold ? cues.caption_ms[2] : cues.caption_ms[c->kind == 0 ? 0 : 1];
-    const int id = game::world_caption(cues.str(c->text), c->kind == 0 ? game::CAPTION_KEY : game::CAPTION_DETAIL, ms, entity);
+    // A BOOK PUT ON A SHELF is captioned only with "every sound" (its slot's colour said it), and once for a run of them. On a
+    // puzzle's own places, which take no colour, and for a thing that is no book, the caption is a key one as it was
+    int kind = c->kind;
+    static const uint32_t SHELVED[3] = { fact_hash("shelve.right_slot"), fact_hash("shelve.right_row"), fact_hash("item.place_wrong") };
+    static double shelved_ms[3] = { -1e18, -1e18, -1e18 };
+    static int shelved_gen = -1;
+    if (shelved_gen != g_scene_gen) { shelved_gen = g_scene_gen; for (double& t : shelved_ms) t = -1e18; }
+    for (int k = 0; k < 3; ++k) {
+        if (event != SHELVED[k]) continue;
+        const SlotState* s = entity >= 0 ? state_of<SlotState>(T.slot, entity) : nullptr;
+        const ItemState* it = s && s->occupant >= 0 ? state_of<ItemState>(T.item, s->occupant) : nullptr;
+        if (!it || it->cat < 0 || !catalog().items[it->cat].is_book || s->room_idx < 0) break;
+        kind = 1;
+        const bool run = g_now_ms - shelved_ms[k] < 10000.0;
+        shelved_ms[k] = g_now_ms;
+        if (run) return;
+    }
+    const int ms = c->hold ? cues.caption_ms[2] : cues.caption_ms[kind == 0 ? 0 : 1];
+    const int id = game::world_caption(cues.str(c->text), kind == 0 ? game::CAPTION_KEY : game::CAPTION_DETAIL, ms, entity);
     if (c->hold && id > 0) {
         caption_end_loop(event, entity);                   // one caption per loop and thing
         if (g_nheld < int(sizeof(g_held) / sizeof(g_held[0]))) g_held[g_nheld++] = { event, entity, id };
