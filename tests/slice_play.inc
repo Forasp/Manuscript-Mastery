@@ -118,11 +118,15 @@ static void play_check() {
             ticks(4);
             CHECK(menu::open() && !play::debug_text()[0]);
             message(MSG_INFO, "Meanwhile.");
+            message(MSG_INFO | MSG_IN_MENU, "Shown by the menu.");
             ticks(100);
             CHECK(!play::debug_text()[0]);
             upgrade_panel_set_open(false);
             ticks(4);
-            CHECK(!menu::open() && says("Meanwhile."));
+            CHECK(!menu::open() && says("Meanwhile.") && !says("Shown by the menu."));
+            message(MSG_INFO | MSG_IN_MENU, "Composed by key.");
+            ticks(1);
+            CHECK(says("Composed by key."));                          // (no menu up: it is said)
             play::skip();
         }
     }

@@ -1003,7 +1003,7 @@ void refine_fold(int a) {
     Amounts cost;
     cost.add(cat.refine_from, a * cat.refine_rate);
     if (!ledger_try_spend(cost)) {
-        message(MSG_WARN, "Refining %d %s takes %d %s.", a, cat.ledger.name[cat.refine_to], a * cat.refine_rate, cat.ledger.name[cat.refine_from]);
+        message(MSG_WARN | MSG_IN_MENU, "Refining %d %s takes %d %s.", a, cat.ledger.name[cat.refine_to], a * cat.refine_rate, cat.ledger.name[cat.refine_from]);
         return;
     }
     ledger_earn(*reinterpret_cast<Ledger*>(lib->ledger), cat.refine_to, a);
@@ -1331,7 +1331,7 @@ void library_cmd(int op, int e, int a, int b, int c, int d) {
     case OP_REFINE: {                                  // teja refines into pamor (GDD §4.5)
         if (catalog().refine_rate <= 0 || a <= 0) break;
         if (!at_circulation_desk(e)) {   // AT THE CIRCULATION DESK ONLY (design ruling, 2026-11-28): there it is the desk's use, or Y's Enter
-            say(MSG_INFO, "crafting_panel.refine_away", "Teja is refined at the circulation desk, in the Vestibule.");
+            say(MSG_INFO | MSG_IN_MENU, "crafting_panel.refine_away", "Teja is refined at the circulation desk, in the Vestibule.");
             break;
         }
         refine_fold(a);
