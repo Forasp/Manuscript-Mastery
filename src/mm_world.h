@@ -434,7 +434,7 @@ const char* choice_option(int e, const UseState* u, char* out, int cap);   // "I
 
 // ---- messages: what the sim tells the HUD (presentation; never read back by the sim) ------------
 enum MsgKind : int { MSG_INFO = 0, MSG_CURSE, MSG_BOON, MSG_PUZZLE, MSG_WARN, MSG_GAIN,
-                     MSG_IN_MENU = 64 /* with a kind: what a full-screen menu shows by itself (a pair composed, an upgrade, refining). With one up it is not said */ };
+                     MSG_IN_MENU = 64 /* with a kind: what a full-screen menu shows by itself (a pair composed, an upgrade, refining, the bag). With one up it is not said */ };
 // the KIND of a message says its look (mm_play_text.cpp): MSG_GAIN found, MSG_INFO noted, MSG_PUZZLE story, MSG_WARN and MSG_CURSE a warning,
 // MSG_BOON a boon found. Its text may open with "\x01<icon id>\x02", and a second line follows a line end
 void message(int kind, const char* fmt, ...);

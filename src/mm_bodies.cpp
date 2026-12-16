@@ -55,8 +55,8 @@ void bag_put_held(PlayerState* p, int pe) {
     if (!it) return;
     const ItemDef* d = it->cat >= 0 ? &catalog().items[it->cat] : nullptr;
     BagView bv = bag_view(p);
-    if (p->bag_slots <= 0) { say(MSG_WARN, "bag_panel.no_bag", "You have no bag yet."); return; }
-    if (d && d->bulky) { say(MSG_WARN, "bag_panel.too_big", "{thing} will not go in a bag.", "{thing}", d->name); return; }
+    if (p->bag_slots <= 0) { say(MSG_WARN | MSG_IN_MENU, "bag_panel.no_bag", "You have no bag yet."); return; }
+    if (d && d->bulky) { say(MSG_WARN | MSG_IN_MENU, "bag_panel.too_big", "{thing} will not go in a bag.", "{thing}", d->name); return; }
     if (!item_can_bag(item, pe)) {
         // writing's lines (look-texts.yaml messages; "{book}": the held volume's short title, its numeral dropped)
         const bool flees = d && d->curse >= 0 && catalog().curses[d->curse].kind == CK_FLEE;
@@ -69,13 +69,13 @@ void bag_put_held(PlayerState* p, int pe) {
         const char* at = std::strstr(line, "{book}");
         if (at) std::snprintf(out, sizeof(out), "%.*s%s%s", int(at - line), line, title, at + 6);
         else std::snprintf(out, sizeof(out), "%s", line);
-        message(MSG_WARN, "%s", out);
+        message(MSG_WARN | MSG_IN_MENU, "%s", out);
         return;
     }
     if (!bag_has_room(bv)) {
         char sl[12];
         std::snprintf(sl, sizeof(sl), "%d", int(p->bag_slots));
-        say(MSG_WARN, "bag_panel.full", "The bag is full ({slots}).", "{slots}", sl);
+        say(MSG_WARN | MSG_IN_MENU, "bag_panel.full", "The bag is full ({slots}).", "{slots}", sl);
         return;
     }
     item_release_from(item, pe, true);                    // the bag counts as held: its curses go on
@@ -87,7 +87,7 @@ void bag_put_held(PlayerState* p, int pe) {
 }
 
 void bag_take_into_hands(PlayerState* p, int pe, int index) {
-    if (p->held >= 0) { say(MSG_WARN, "hands_full", "Your hands are full."); return; }
+    if (p->held >= 0) { say(MSG_WARN | MSG_IN_MENU, "hands_full", "Your hands are full."); return; }
     BagView bv = bag_view(p);
     if (index < 0) {                                       // the last one put in
         index = -1;
