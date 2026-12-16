@@ -544,6 +544,13 @@
       "label": "Skip the message on screen"
     },
     {
+      "name": "StopVoice",
+      "keys": [
+        "Backspace"
+      ],
+      "label": "Stop the voice"
+    },
+    {
       "name": "RunPanel",
       "keys": [
         "KeyL"

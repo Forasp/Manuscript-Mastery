@@ -113,6 +113,14 @@
    "off": [
     "ui.resume"
    ]
+  },
+  "narration": {
+   "buses": {
+    "music": 0.35,
+    "ambience": 0.6
+   },
+   "ramp_ms": 900,
+   "release_ms": 2500
   }
  },
  "seasons": {
