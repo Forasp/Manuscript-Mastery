@@ -137,7 +137,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 60
     container:
-      image: emscripten/emsdk:7.0.1
+      # Google's public mirror of Docker Hub: shared runners meet Docker Hub's own pull limit (429). The same image, pinned by digest
+      image: mirror.gcr.io/emscripten/emsdk:7.0.1@sha256:73aece2e0ab748487945ad117b79fc4d277e9f656e54fc800a9b1a0a6562715b
     steps:
       - name: Tools (zstd, to read the cache the lfs job wrote)
         run: apt-get update -qq && apt-get install -y -qq --no-install-recommends git-lfs ninja-build python3-yaml zstd
