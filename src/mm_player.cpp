@@ -8,6 +8,7 @@
 // Simulation (the motion hook, fixed point): apply the intent — walk or crouch-walk along the
 // yaw, collide-and-slide through the adapter, ease the eye height — then drive the held item.
 // Bodies are root objects; their transforms are the sim state the engine hashes and saves.
+#include "../bliss/engine/ui/ui.h"
 #include "mm_world.h"
 #ifdef __EMSCRIPTEN__
 #include <emscripten.h>
