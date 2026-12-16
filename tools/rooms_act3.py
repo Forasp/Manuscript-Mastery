@@ -23,7 +23,7 @@ PLACES = (('Head', (-7.7, -1.0), 'id:hearth-hall.loaf'), ('Foot', (7.7, -1.0), '
           ('Corner NW', (-7.3, -0.6), 'kind:feast-lamp'), ('Corner SW', (-7.3, -1.4), 'kind:feast-lamp'),
           ('Corner NE', (7.3, -0.6), 'kind:feast-lamp'), ('Corner SE', (7.3, -1.4), 'kind:feast-lamp'),
           ('Eighth', (2.0, -1.4), 'id:hearth-hall.green-quill'))
-TABLE_TOP = 0.8
+TABLE_TOP = 0.762
 LENSES = (3, 5, 6)                          # each lens's tilt at the start (face 0 is true down the bench)
 
 
@@ -56,7 +56,7 @@ def counting_house(S, R, bays, slots, books, special):
     br, bpos, byaw = R.special('SM_GreatBalance', 'The Great Balance')
     px, py, pz = sock('SM_GreatBalance', 'SOCKET_PanL')
     for n, (dx, dz) in enumerate(((0, 0), (-0.14, -0.1), (0.14, -0.1), (-0.14, 0.1), (0.14, 0.1)), 1):
-        slot(S, R, slots, f'Pan Weight {n}', S.at(bpos, byaw, (px + dx, py + 0.04, pz + dz)), byaw, 'kind:weight', radius=0.1)
+        slot(S, R, slots, f'Pan Weight {n}', S.at(bpos, byaw, (px + dx, py + (0.02 if dx else 0.0), pz + dz)), byaw, 'kind:weight', radius=0.1)
     # the strongroom: its door (the grille) until the scale balances; the coffer behind it
     R.special('SM_VaultDoor', 'Strongroom Grille', comps={'MMReveal': {'shown_at_start': 1}})
     if 'SM_Coffer' in S.KIT:                           # art's coffer (its four drums on SOCKET_Drum_1..4, art round 22)
@@ -69,13 +69,13 @@ def counting_house(S, R, bays, slots, books, special):
         cr, cpos, cyaw = R.special('SM_DocumentBox', 'The Coffer')
         for n, (ans, start) in enumerate(zip(TALLIES, COFFER_START), 1):
             wheel_under(S, cr, (-0.18 + 0.12 * n, 0.12, -0.2), f'Coffer Figure {n}', 'counting-house.coffer', 10, ans, start)
-    card(S, R, 'A Loose Leaf (ruled)', S.at(cpos, cyaw, (0, 0.26, 0)), cyaw, False, tint=(1.1, 1.1, 1.0))
+    card(S, R, 'A Loose Leaf (ruled)', S.at(cpos, cyaw, (0, 0.344, 0)), cyaw, False, tint=(1.1, 1.1, 1.0), flat=True)
     # the counting tables' splayed ledgers (no proxies: they are flat on the boards)
     for k in range(2):
         _, tpos, tyaw = R.find('SM_LibraryTable_4m', k)
-        R.piece('SM_LedgerStack', 'Ledgers', S.at(tpos, tyaw, (0.8 - 1.6 * k, 0.78, 0.1)), tyaw + 15, colliders=False)
+        R.piece('SM_LedgerStack', 'Ledgers', S.at(tpos, tyaw, (0.8 - 1.6 * k, 0.76, 0.1)), tyaw + 15, colliders=False)
     # the floor's one ledger that will not move: the Survey folio (Stratum IV), where it fell
-    special['the-survey-folio'] = ('counting-house', 'at', R.E(2.5, 1.5, 0.02), 30)
+    special['the-survey-folio'] = ('counting-house', 'at', R.E(2.5, 1.5, S.FLOOR_LIFT), 30)
     R.avoid.append((R.ox - 3.5, 0.5, R.ox - 1.5, 2.5))
     R.lights({})
     R.portals({'counting-house.ledger-door': 'Chronicle Stacks Door (ledger)'})
@@ -171,9 +171,11 @@ def lens_room(S, R, bays, slots, books, special):
                 continue
             ribboned = True
             if 'SM_ShelfRibbon' in S.KIT:              # art's ribbon on the shelf's lip (art round 22)
+                rib = S.newref("Quist's Ribbon")
                 S.obj("Quist's Ribbon", S.at(q, p['yaw'], (0, 1.1, -0.365)),
                       {'MeshRenderer': {'mesh': S.KIT['SM_ShelfRibbon']['parts'][0]}, 'MMReveal': {'shown_at_start': 1}},
-                      parent=R.root, yaw=p['yaw'])
+                      parent=R.root, yaw=p['yaw'], ref=rib)
+                S.rest_of(rib, 'SM_ShelfRibbon')
             else:
                 S.obj("Quist's Ribbon", S.at(q, p['yaw'], (0, 1.1, -0.25)),
                       {'MeshRenderer': {'mesh': S.KIT['SM_Bookmark']['parts'][0], 'vis_scale': 8, 'tint_r': 0.55, 'tint_g': 0.65, 'tint_b': 0.8},

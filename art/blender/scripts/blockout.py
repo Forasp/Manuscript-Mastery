@@ -387,7 +387,7 @@ def vestibule():
                           note='in the drop room, sharing the Book Drop wall (sealed)'))
     # furniture
     r.put('SM_CirculationDesk', 0, 0, 0, 0)
-    r.put('SM_OilLamp_Desk', 0.6, -0.2, 0.95); r.light(0.6, -0.2, 1.3, intensity=2.0, rng=6, note='vestibule.desk-lamp')
+    r.put('SM_OilLamp_Desk', 0.74, -0.73, 1.02); r.light(0.74, -0.73, 1.31, intensity=2.0, rng=6, note='vestibule.desk-lamp')
     r.put('SM_RegisterCase', -4, 7.85 - 0.3, 0, 0)
     r.put('SM_CoatStand', -9.2, -0.6, 0)                             # the porter's alcove cot is retired (writing § 32)
     ax, ay, ayaw = r.at('W', -2, 0, T / 2 + 1.8 - 0.04)                # the back of the porter's alcove: your room's door
@@ -477,7 +477,7 @@ def reading_room():
         r.light(x, -7.3, 1.9, intensity=1.4, rng=4, note=f'reading carrel {k + 1} bracket lamp')
     r.put('SM_ReadingDesk', -16.2, -4.0, 0, 90)                               # desk-window slot, the window bay at the west end
     r.put('SM_Fireplace', 0, 7.85 + 1.9, 0, 0)                                # the inglenook, in the alcove
-    r.put('SM_PortraitFrame', 0, 7.7, 4.2, 0)
+    r.put('SM_PortraitFrame', 0, 7.845, 4.2, 0)
     r.light(0, 7.0, 0.8, intensity=3.0, colour='#FF8A3D', rng=7, note='the hearth when lit', flicker=0.3)
     # the dark passage: 20 m with two lamps, the Bindery portal at its end
     r.box(18.15, -8, 38.15, -4, open_sides='WE')
@@ -543,7 +543,7 @@ def bindery():
     r.put('SM_Workbench', -4, 3, 0, 0); r.put('SM_Workbench', 0, 3, 0, 0)
     r.put('SM_SewingFrame', -4.4, 3.1, 0.9); r.put('SM_GluePot', -0.4, 3.0, 0.9); r.put('SM_CuttingBoard', 0.4, 3.0, 0.9)
     r.put('SM_ThreadCabinet', -8.0, 7.0 + 1.6, 0, 0)
-    r.put('SM_FiveSlotShelf', 8.6, 6.4, 0, -90); r.put('SM_Stool', 7.8, 5.6, 0)
+    r.put('SM_FiveSlotShelf', 9.83, 6.0, 1.0, -90); r.put('SM_Stool', 7.8, 5.6, 0)
     r.put('SM_CandleStand', 7.6, -1.4, 0); r.light(7.6, -1.4, 1.4, intensity=2.2, rng=5, note='paste-kitchen brazier stand-in (no brazier piece yet)')
     for x in (-5, 5):
         r.put('SM_HangingLamp', x, 0.5, 4.6); r.light(x, 0.5, 4.5, intensity=3.4, rng=13)
@@ -742,7 +742,7 @@ def scriptorium():
                           note='in the press cupboard room (the drawn keyhole)'))
     r.box(10.15, 0, 14.15, 4, open_sides='W')                                 # ink room
     r.put('SM_InkRack', 12.0, 3.6, 0, 0)
-    r.put('SM_Inkwell', 12.0, 1.0, 0.9)
+    r.put('SM_Inkwell', 12.0, 1.0, 0)
     for x, y in ((-5, -3), (5, -3), (-5, 3), (5, 3)):
         r.put('SM_HangingLamp', x, y, 6.5)
         r.light(x, y, 6.4, intensity=3.4, rng=13)
@@ -950,7 +950,7 @@ def cipher_cabinet():
     r.bay('W', 2.0, 1, mesh='SM_Bookcase_Oversize')      # the oversize case: the room's one cased work (form c)
     r.put('SM_ReadingDesk', -9.6, -1.0, 0, 90)
     r.put('SM_Chair', -9.0, -1.0, 0, -90, note='the chair nobody sits in')
-    r.put('SM_CipherWheel', -9.6, -1.0, 0.8, 90, note='the cipher wheel (SOCKET_Inner, 26 steps)')
+    r.put('SM_CipherWheel', -9.6, -1.0, 0.762, 90, note='the cipher wheel (SOCKET_Inner, 26 steps)')
     r.light(-9.6, -1.0, 1.6, intensity=1.6, rng=5, note='desk alcove')
     for x in (-4, 4):
         r.put('SM_HangingLamp', x, -2, 6.0)
@@ -1165,7 +1165,7 @@ def lens_room():
     for x in (-1.0, 3.0):
         r.put('SM_LibraryTable_4m', x, -2.0, 0, 0, note='the lens bench: lenses align east toward the dark room wall')
     for x in (-2.4, 0.0, 2.4, 4.6):
-        r.put('SM_LensStand', x, -2.0, 0.78, 90, note='a lens on the bench (SOCKET_Lens tilts)')
+        r.put('SM_LensStand', x, -2.0, 0.76, 90, note='a lens on the bench (SOCKET_Lens tilts)')
     r.box(8.15, -4, 12.15, 0, open_sides='W')
     r.marker('lens-room.projection-wall', 11.95, -2.0, 1.6, 90,
              'where the aligned lenses throw the word (the dark room east wall)')
@@ -1208,7 +1208,7 @@ def automaton_workshop():
         r.put('SM_Railing_4m', x, y, 3, yaw)
     r.put('SM_Stair_Grand_3m', -9.4, -2.0, 0, -90)                              # climbs east onto the deck's west edge
     r.put('SM_LibraryTable_4m', 0.0, 0.0, 0, 0, note='the model table, under the gear gallery')
-    r.put('SM_ReturnsDoorModel', 0.0, 0.0, 0.78, 0, note='the cutaway model of the Returns door (H); its card at SOCKET_Card')
+    r.put('SM_ReturnsDoorModel', 0.0, 0.0, 0.76, 0, note='the cutaway model of the Returns door (H); its card at SOCKET_Card')
     r.put('SM_ReadingDesk', 8.0, -5.5, 0, 0, note="Mekhitar's clockwork reader (stand-in, E puzzle)")
     r.put('SM_Chair', 8.0, -6.3, 0, 0)
     for y in (-6.0, -3.0, 0.0, 3.0, 6.0):
@@ -1505,7 +1505,7 @@ def music_room():
             r.put('SM_Chair', -3.75 + 1.5 * k, -1.0 - 1.4 * row, 0, 0, note='recital floor')
     r.put('SM_ReadingDesk', 8.6, 4.0, 0, -90, note='the gramophone nook (alcove)')
     r.put('SM_ArmChair', 7.8, 3.0, 0, -120)
-    r.put('SM_Gramophone', 8.6, 4.0, 0.78, -90)
+    r.put('SM_Gramophone', 8.6, 4.0, 0.762, -90)
     r.marker('music-room.gramophone', 8.6, 4.0, 1.0, -90, 'the record: "the one I play when the house is too quiet" (H)')
     r.box(-18.15, -6, -10.15, -2, open_sides='E')
     r.put('SM_ThreadCabinet', -17.6, -4.0, 0, 90, note='the instrument store (stand-in)')
@@ -1836,9 +1836,9 @@ def returns():
     r.put('SM_Chair', -1.0, 3.6, 0, -17, note='the single chair, facing the slot a little to one side')
     r.marker('returns.chair', -1.0, 3.6, 0.46, -17, "the chair's seat: Flett's card")
     r.put('SM_TeaTray', -1.75, 3.75, 0, 8, note='the tin tea tray on the boards beside the chair')
-    r.put('SM_Teapot', -1.83, 3.78, 0.03, 30, note='the brown teapot, cold')
-    r.put('SM_Mug', -1.62, 3.66, 0.03, 0, note='the enamel mug')
-    r.put('SM_Cup', -1.63, 3.86, 0.03, 0, note='the clean cup (Hold the wheel: tea is poured into it)')
+    r.put('SM_Teapot', -1.83, 3.78, 0.006, 30, note='the brown teapot, cold')
+    r.put('SM_Mug', -1.62, 3.66, 0.006, 0, note='the enamel mug')
+    r.put('SM_Cup', -1.63, 3.86, 0.006, 0, note='the clean cup (Hold the wheel: tea is poured into it)')
     r.marker('returns.tray', -1.75, 3.75, 0.03, 8, 'the tray: the teapot, the mug and the clean cup')
     r.put('SM_LedgerStand', 1.6, 6.0, 0, 180, note='the ledger stand by the slot: a plain sloped desk')
     r.marker('returns.ledger-stand', 1.6, 6.0, 1.0, 180, 'the ledger of returns, open on its stand')
@@ -2030,7 +2030,7 @@ def bedroom():
     r.put('SM_BlanketChest', 0.0, 3.25, 0, 0, note='at the foot; mess: lid open (SM_BlanketChest_Lid at SOCKET_Lid, -100 deg)')
     r.put('SM_BlanketChest_Lid', 0.0, 3.5, 0.48, 0)
     r.put('SM_Blanket_Folded_Grey', -1.0, 2.75, 0, 15, note='half out of the chest')
-    r.put('SM_Blanket_Folded_Blue', 0.0, 3.25, 0.1, 0, note='in the chest (the blue one, for winter)')
+    r.put('SM_Blanket_Folded_Blue', 0.0, 3.25, 0.06, 0, note='in the chest (the blue one, for winter)')
     # the windows: the seat under the east one, the curtains' rails, the keepsake shelf beside it
     r.put('SM_WindowSeat', 3.0, 5.5, 0, 0)
     r.put('SM_WindowCurtains_Heap', 2.8, 5.5, 0.48, 0, note='the curtains down on the seat (bedroom.window)')
