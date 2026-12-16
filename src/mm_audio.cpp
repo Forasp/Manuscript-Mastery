@@ -81,13 +81,13 @@ void caption_end_loop(uint32_t event, int entity) {
 }
 
 void caption_event(uint32_t event, int entity) {
+    static const uint32_t UPGRADE = fact_hash("spell.upgrade");
+    if (event == UPGRADE && menu::open()) return;           // (the menu it was taken in shows it)
     const AudioCues& cues = catalog().audio;
     const AudioCaption* c = cues.caption(event);
     if (!c) return;
     if (c->ends) caption_end_loop(c->ends, entity);
     if (c->kind < 0 || c->text < 0) return;
-    static const uint32_t UPGRADE = fact_hash("spell.upgrade");
-    if (event == UPGRADE && menu::open()) return;           // (the menu it was taken in shows it)
     const int ms = c->hold ? cues.caption_ms[2] : cues.caption_ms[c->kind == 0 ? 0 : 1];
     const int id = game::world_caption(cues.str(c->text), c->kind == 0 ? game::CAPTION_KEY : game::CAPTION_DETAIL, ms, entity);
     if (c->hold && id > 0) {
