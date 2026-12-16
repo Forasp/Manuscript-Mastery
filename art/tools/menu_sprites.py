@@ -4,6 +4,7 @@
   icon_menu_<kind>   the upgrade tree's symbols: reach, time, count, ease, room, star, satchel, and lock, warn, unknown
   icon_recipe_bindery_satchel-mend   the satchel again, for the recipe that mends it
   menu_glow          a soft disc, behind a node that can be taken now
+  menu_page_left, menu_page_right   the journal's paper, shaded toward the fold
   menu_ground        the menus' ground: near-black with a faint warm centre (the one that is not tinted)
 
     python art/tools/menu_sprites.py        # the symbols are drawn by headless Edge, as ui_icons.py's are
@@ -84,6 +85,22 @@ def glow(n=256):
     save('menu_glow', a)
 
 
+def pages(w=682, h=16):
+    """The journal's two pages: paper shaded toward the fold and the edge. Only across, so a thin strip drawn tall is enough."""
+    sides = {'menu_page_left': ((0.0, (0xE7, 0xDB, 0xBF)), (0.6, (0xEF, 0xE5, 0xCC)), (1.0, (0xDC, 0xCF, 0xB1))),
+             'menu_page_right': ((0.0, (0xD6, 0xC8, 0xA8)), (0.3, (0xEE, 0xE4, 0xCB)), (1.0, (0xE8, 0xDC, 0xC0)))}
+    for name, stops in sides.items():
+        im = Image.new('RGB', (w, h))
+        px = im.load()
+        for x in range(w):
+            t = x / (w - 1)
+            (p0, c0), (p1, c1) = next(p for p in zip(stops, stops[1:]) if t <= p[1][0])
+            k = (t - p0) / (p1 - p0)
+            for y in range(h):
+                px[x, y] = tuple(round(c0[i] + (c1[i] - c0[i]) * k) for i in range(3))
+        im.save(os.path.join(OUT, name + '.png'), optimize=True)
+
+
 def ground(w=960, h=540):
     stops = ((0.0, (0x1d, 0x18, 0x13)), (0.48, (0x10, 0x0e, 0x0f)), (1.0, (0x09, 0x09, 0x0c)))
     cx, cy = 0.5 * w, 0.6 * h
@@ -104,4 +121,5 @@ if __name__ == '__main__':
     symbols()
     glow()
     ground()
+    pages()
     print('the menus\' sprites ->', OUT)

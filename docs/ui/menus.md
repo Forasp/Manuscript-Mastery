@@ -1,7 +1,7 @@
 # The full-screen menus
 
 The menus behind the HUD's medallions, drawn over the whole screen. So far: **Upgrades** (U), **Crafting** (Y), the
-**Bag** (B) and **Run Info** (L). The journal still has a panel of its own and moves here next.
+**Bag** (B), **Run Info** (L) and the **Journal** (J).
 
 | File | What it holds |
 |---|---|
@@ -10,6 +10,7 @@ The menus behind the HUD's medallions, drawn over the whole screen. So far: **Up
 | `src/mm_menu_crafting.cpp` | Composing, the recipes, refining, and the materials |
 | `src/mm_menu_bag.cpp` | The bag's places, the hands, and the chosen thing |
 | `src/mm_menu_run.cpp` | The run's time, its progress and records, and the rooms restored |
+| `src/mm_menu_journal.cpp` | The open book: its contents, a room's page, and the keeper's notes |
 | `src/mm_menu_data.h/.cpp` | What the menus show, read from the world; no layout |
 | `art/tools/menu_sprites.py` | The sprites: the tree's symbols, the glow, the ground |
 | `art/tools/font_widths.py` | The two faces' letter widths, for labels that fit their words (`src/mm_menu_widths.inc`) |
@@ -82,3 +83,16 @@ a chosen tab is solid accent.
 - The books are counted once a second, not every frame: the count goes through every thing in the house.
 - The words are in `writing/panel-texts.yaml`, `run_menu`.
 - **Test:** `tests/e2e_menu_run.js`.
+
+## Journal
+
+- An open book. Contents on the left: each room entered, with a "new" mark until its page is looked at, then Leads (not on Hard), Lore and
+  Workings. It opens at the room one stands in.
+- A room's left page holds what is noted there (on Hard, only what was pinned). Facing it: the next steps, and the keeper's own notes.
+- **Notes** belong to a room. They are the keeper's as they are typed, and reach the disk only when the player saves. At most
+  `journal_note_max()` letters; from 80 % of it the page says how many. While the field has the keys no key is a command; Esc gives them back.
+- A hint is offered only in the room one stands in, at the game's price (free on Easy, none on Hard).
+- What does not fit a page goes on to the next: Z and X (LT and RT), or the two arrows at its foot.
+- `menu::field` is the one field a menu may have. It lies on a layer over the rest, so a redrawing never takes the caret out of it.
+- The words are in `writing/panel-texts.yaml`, `journal_menu`. The font for the notes is its own family, "Cormorant Italic".
+- **Test:** `tests/e2e_menu_journal.js`.

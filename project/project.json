@@ -53,6 +53,14 @@
       ]
     },
     {
+      "family": "Cormorant Italic",
+      "src": "assets/fonts/cormorant/Cormorant-Italic[wght].ttf",
+      "features": [
+        "lnum"
+      ],
+      "after_boot": true
+    },
+    {
       "family": "EB Garamond",
       "src": "assets/fonts/ebgaramond/EBGaramond[wght].ttf",
       "weight": "400 800",
