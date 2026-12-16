@@ -17,9 +17,14 @@ namespace {
 
 constexpr float W = 1920.f, H = 1080.f;
 struct Node { int id, type, hit; float a[26]; char image[48]; };
-std::vector<Node> g_nodes;
-int g_canvas = -1, g_stage = -1, g_hud = -1, g_stamp = -1;
-size_t g_at = 0;
+// A LAYER the drawing calls draw on: its nodes, kept by place. The menus' is g_menu; the text in play has its own (play_begin)
+struct Layer { std::vector<Node> nodes; int stage = -1; size_t at = 0; };
+Layer g_menu, g_play;
+Layer* g_to = &g_menu;
+std::vector<Node>& g_nodes = g_menu.nodes;
+int& g_stage = g_menu.stage;
+int g_canvas = -1, g_hud = -1, g_stamp = -1;
+int g_play_canvas = -1, g_play_stamp = -1;
 Which g_which = NONE;
 uint32_t g_sig = 0;
 int g_hover = 0, g_hover_drawn = 0, g_click = 0, g_press_was = -1;
@@ -67,22 +72,22 @@ bool build() {
 
 // the n-th node drawn: kept when it is of this type, else it and all after it are made again (their order is their depth)
 Node* take(int type) {
-    if (g_stage < 0) return nullptr;
-    if (g_at < g_nodes.size() && g_nodes[g_at].type != type) {
-        for (size_t k = g_at; k < g_nodes.size(); ++k) game::world_ui_remove(g_nodes[k].id);
-        g_nodes.resize(g_at);
+    if (g_to->stage < 0) return nullptr;
+    if (g_to->at < g_to->nodes.size() && g_to->nodes[g_to->at].type != type) {
+        for (size_t k = g_to->at; k < g_to->nodes.size(); ++k) game::world_ui_remove(g_to->nodes[k].id);
+        g_to->nodes.resize(g_to->at);
     }
-    if (g_at == g_nodes.size()) {
+    if (g_to->at == g_to->nodes.size()) {
         Node n{};
-        n.id = game::world_ui_add(g_stage, type);
+        n.id = game::world_ui_add(g_to->stage, type);
         if (n.id < 0) return nullptr;
         n.type = type;
         for (float& v : n.a) v = -1e9f;
         for (int f : { bliss::UIF_ANCHOR_MIN_X, bliss::UIF_ANCHOR_MIN_Y, bliss::UIF_ANCHOR_MAX_X, bliss::UIF_ANCHOR_MAX_Y, bliss::UIF_INTERACTIVE })
             set(n.id, f, 0.f);
-        g_nodes.push_back(n);
+        g_to->nodes.push_back(n);
     }
-    return &g_nodes[g_at++];
+    return &g_to->nodes[g_to->at++];
 }
 // a field written only when it changes (a node keeps what it was given)
 void put(Node& n, int slot, int field, float v) {
@@ -137,7 +142,7 @@ bool frame(Which which, uint32_t signature) {
 }
 
 void begin(const char* title, const char* close_word, const char* close_key) {
-    g_at = 0;
+    g_to->at = 0;
     label(56.f, 36.f, 900.f, 60.f, title, 42.f, TEXT_HI, LEFT, DISPLAY, 1.f, 500, 0.08f);
     const float ww = width_of(close_word, 20.f), kw = width_of(close_key, 16.f, DISPLAY), w = 20.f + ww + 8.f + kw + 20.f;
     Box b;
@@ -149,8 +154,39 @@ void begin(const char* title, const char* close_word, const char* close_key) {
 }
 
 void end() {
-    for (size_t k = g_at; k < g_nodes.size(); ++k) { put(g_nodes[k], 0, bliss::UIF_VISIBLE, 0.f); g_nodes[k].hit = 0; }
+    for (size_t k = g_to->at; k < g_to->nodes.size(); ++k) { put(g_to->nodes[k], 0, bliss::UIF_VISIBLE, 0.f); g_to->nodes[k].hit = 0; }
 }
+
+// THE TEXT IN PLAY (mm_play_text.cpp) is drawn with the same calls on a canvas of its own, under the menus and over the HUD, every frame:
+// a node is written only where it changes. *extra: how far the screen reaches past the design's 1920x1080 at each side, and above
+bool play_begin(float extra[2]) {
+    auto& ents = game::W_entities();
+    if (g_play_canvas >= 0 && (g_play_stamp != hud_stamp() || !ents.is_object(g_play_canvas))) { g_play_canvas = g_play.stage = -1; g_play.nodes.clear(); }
+    if (g_play_canvas < 0) {
+        g_play_stamp = hud_stamp();
+        g_play_canvas = game::world_ui_add(-1, bliss::UI_CANVAS);
+        if (g_play_canvas < 0) return false;
+        set(g_play_canvas, bliss::UIF_REF_W, W); set(g_play_canvas, bliss::UIF_REF_H, H); set(g_play_canvas, bliss::UIF_SCALE_MODE, 2.f);
+        g_play.stage = game::world_ui_add(g_play_canvas, bliss::UI_PANEL);
+        if (g_play.stage < 0) { game::world_ui_remove(g_play_canvas); g_play_canvas = -1; return false; }
+        for (int f : { bliss::UIF_ANCHOR_MIN_X, bliss::UIF_ANCHOR_MIN_Y, bliss::UIF_ANCHOR_MAX_X, bliss::UIF_ANCHOR_MAX_Y }) set(g_play.stage, f, 0.5f);
+        set(g_play.stage, bliss::UIF_OFFSET_L, -W / 2); set(g_play.stage, bliss::UIF_OFFSET_T, -H / 2);
+        set(g_play.stage, bliss::UIF_OFFSET_R, -W / 2); set(g_play.stage, bliss::UIF_OFFSET_B, -H / 2);
+        set(g_play.stage, bliss::UIF_BG_A, 0.f); set(g_play.stage, bliss::UIF_BORDER_W, 0.f); set(g_play.stage, bliss::UIF_BORDER_A, 0.f);
+        set(g_play.stage, bliss::UIF_INTERACTIVE, 0.f);
+    }
+    extra[0] = extra[1] = 0.f;
+    float r[4];
+    if (game::world_ui_rect(g_play_canvas, r) && r[2] > 0.f && r[3] > 0.f) {
+        const float k = std::fmin(r[2] / W, r[3] / H);
+        extra[0] = (r[2] / k - W) / 2.f;
+        extra[1] = (r[3] / k - H) / 2.f;
+    }
+    g_to = &g_play;
+    g_play.at = 0;
+    return true;
+}
+void play_end() { end(); g_to = &g_menu; }
 
 bool open() { return g_which != NONE && g_canvas >= 0; }
 
