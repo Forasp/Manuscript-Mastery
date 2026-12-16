@@ -114,6 +114,16 @@ const PAD = () => {
     await choose(BAD); await doIt();
     check(!!(await find(/^Not a working$/)) && !!(await button(/^Tried$/)), `${BAD.join(' + ')}: not a working, and it is remembered as tried`);
     await shot('04_failed');
+    // the menu alone gives the house's answer (no message repeats it): a pair with an answer of its own, whole, and a working no book suggests
+    const dud = [].concat(BOOK.spell_duds)[0], alone = BOOK.spells.find(s => s.found && s.parts);
+    await key('KeyY', 12); await carry(2, [...dud.parts, ...alone.parts]); await key('KeyY', 15);
+    await choose(dud.parts); await doIt();
+    const bare = s => s.replace(/<[^>]*>/g, '').trim();
+    check((await nodes(false)).some(n => bare(n.s) === dud.text), `${dud.parts.join(' + ')}: its own answer, in full`);
+    await shot('04b_own_answer');
+    await choose(alone.parts); await doIt();
+    check(!!(await find(word(alone.name))) && (await nodes(false)).some(n => /No book taught you this one\.$/.test(bare(n.s))), `${alone.name}: the menu says no book taught it`);
+    await shot('04c_own_find');
     // ---- the keyboard ----
     const sum = async () => ((await find(/^[A-Z][a-z]+ \+ [a-z]+$/)) || {}).s;
     const a = await sum(); await key('ArrowUp'); await key('ArrowLeft'); const b = await sum(); await key('ArrowDown'); await key('ArrowRight'); const c = await sum();

@@ -191,7 +191,9 @@ bool draw_compose(const PlayerState* p, const SpellView& v, int verb, int matter
                 std::snprintf(name, sizeof(name), "%s", s.name);
                 std::snprintf(ic, sizeof(ic), "spell.%s", s.id);
                 std::snprintf(key, sizeof(key), "spells.%s.line", s.id);
-                std::snprintf(b, sizeof(b), "%s", catalog().message_text(key, ""));
+                // (one that no book suggests says so: nothing else does, once it is made here)
+                std::snprintf(b, sizeof(b), "%s%s%s", catalog().message_text(key, ""), s.found ? " " : "",
+                              s.found ? word(c, sizeof(c), "own_find", "No book taught you this one.") : "");
                 break;
             }
             word(say, sizeof(say), "known", "You know this");
