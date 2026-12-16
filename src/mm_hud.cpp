@@ -1576,7 +1576,10 @@ void hud_frame(int, HudState* h, float dt_ms) {
                 }
                 // (a save from a NEWER build says so: this one refuses it. An older one loads and is migrated: mm_save_compat.cpp)
                 if (title_row_enabled(0) && quick_save_version_now() > MM_SAVE_VERSION)
-                    set_text(row_n[0], text_of(b, sizeof(b), "title_menu.rows.continue_newer", "from a newer version"));
+                {
+                    std::snprintf(continue_note, sizeof(continue_note), "%s", text_of(b, sizeof(b), "title_menu.rows.continue_newer", "from a newer version"));
+                    set_text(row_n[0], continue_note);
+                }
                 set_text(row_n[2], title_row_enabled(2) ? "" : text_of(b, sizeof(b), "title_menu.rows.new_game_plus_after_ending", "after an ending"));
                 set_text(row_n[3], "");                           // (its code panel: mm_coop.cpp)
                 // NO CO-OP OFFERED (the public site, coop_offered): Join's row hidden, Settings and Credits close the gap,
@@ -1615,7 +1618,7 @@ void hud_frame(int, HudState* h, float dt_ms) {
                 }
             }
             const bool loading = title_loading();
-            const char* failed = loading ? nullptr : title_load_failed();
+            const char* failed = loading || quick_save_version_now() > MM_SAVE_VERSION ? nullptr : title_load_failed();
             const int says = loading ? 1 : failed ? 2 + failed[0] + int(std::strlen(failed)) : 0;
             if (says != said_loading) {
                 char b[160];
