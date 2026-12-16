@@ -10,7 +10,8 @@
 // colour covers on screen must grow by 0.2 em for every gap between two letters, and the engine's
 // text width must be what is drawn. A dashed circle and a dashed card must show even dashes all the way
 // round, beside solid ones. Checked on the published player page and in the editor. On the player page
-// the pointer then rests on two buttons: the ordinary one changes, the plain one does not, and both click.
+// a scroll bar has its own colour and the right length, on a high-density screen too, and the pointer
+// then rests on two buttons: the ordinary one changes, the plain one does not, and both click.
 'use strict';
 const fs = require('fs');
 const path = require('path');
@@ -39,6 +40,7 @@ const SHAPES = [
   ['card', 20, 250, 100, 130, 14, 0, ''], ['card dashed', 130, 250, 100, 130, 14, 6, ''],
   ['ordinary', 20, 400, 100, 50, 10, 0, 'ordinary'], ['plain', 130, 400, 100, 50, 10, 0, 'plain'],
 ];
+const BARS = [['long list', 470, 200], ['short list', 590, 70]];   // name, top, its content's height
 function scene() {
   const rect = (y, h) => `<c n="RectTransform" visible="1000" interactive="0" anchor_min_x="500" anchor_min_y="0" anchor_max_x="500" anchor_max_y="0" ` +
     `offset_l="-300000" offset_t="${y}" offset_r="-300000" offset_b="${-(y + h)}" pivot_x="500" pivot_y="500" clip="0" rotation="0"/>`;
@@ -59,6 +61,13 @@ function scene() {
       `offset_l="${x}000" offset_t="${y}000" offset_r="${-(x + w)}000" offset_b="${-(y + h)}000" pivot_x="500" pivot_y="500" clip="0" rotation="0"/>` +
       `<c n="UiImage" bg_r="100" bg_g="100" bg_b="100" bg_a="1000" border_r="1000" border_g="1000" border_b="1000" border_a="1000" border_w="2000" radius="${r}000" border_dash="${dash}000"/>` +
       (btn ? `<c n="UiText" text="" letter_spacing="0"/><c n="UiButton" event="${btn}" plain="${btn === 'plain' ? 1000 : 0}"/>` : '') + '</o>');
+  // two lists 100 px high, 8 px wide bars seen by colour: one's content is twice its height, one's fits
+  for (const [name, y, inner] of BARS)
+    out.push(`    <o name="${name}" pos="0 0 0" rot="0 0 0 1000" scale="1000"><c n="RectTransform" visible="1000" interactive="0" anchor_min_x="0" anchor_min_y="0" anchor_max_x="0" anchor_max_y="0" ` +
+      `offset_l="20000" offset_t="${y}000" offset_r="-120000" offset_b="${-(y + 100)}000" pivot_x="500" pivot_y="500" clip="1000" rotation="0"/>` +
+      '<c n="UiImage" bg_r="900" bg_g="900" bg_b="900" bg_a="1000" border_w="0" radius="0"/><c n="UiScroll" scroll_x="0" scroll_y="0" wheel_step="60000" bar_r="1000" bar_g="0" bar_b="1000"/>' +
+      `<o name="${name} inner" pos="0 0 0" rot="0 0 0 1000" scale="1000"><c n="RectTransform" visible="1000" interactive="0" anchor_min_x="0" anchor_min_y="0" anchor_max_x="0" anchor_max_y="0" ` +
+      `offset_l="0" offset_t="0" offset_r="-20000" offset_b="${-inner}000" pivot_x="500" pivot_y="500" clip="0" rotation="0"/></o></o>`);
   out.push('  </o>', '</scene>', '');
   return out.join('\n');
 }
@@ -154,6 +163,26 @@ async function judgeBorders(where, pg) {
     else bad(`${where}: the dashed ${k} has ${dash.dashes.length} dashes of ${lo} to ${hi} px, want ${want}; lit ${dash.lit}`);
   }
 }
+// on a high-density screen too (2 device px to a CSS px): the thumb is half the track, and a list that
+// fits has no bar
+async function judgeBars(where, pg, scale) {
+  const b64 = (await pg.screenshot()).toString('base64');
+  const runs = await pg.evaluate(async ([b, bars, k]) => {
+    const bmp = await createImageBitmap(await (await fetch('data:image/png;base64,' + b)).blob());
+    const c = document.createElement('canvas'); c.width = bmp.width; c.height = bmp.height;
+    const g = c.getContext('2d', { willReadFrequently: true }); g.drawImage(bmp, 0, 0);
+    return bars.map(([, y]) => {
+      const d = g.getImageData(Math.round((120 - 4) * k), Math.round(y * k), 1, Math.round(100 * k)).data;
+      let track = 0, thumb = 0;
+      for (let o = 0; o < d.length; o += 4) { const tint = d[o] - d[o + 1]; if (tint > 10) track++; if (tint > 60) thumb++; }
+      return { track: track / k, thumb: thumb / k };
+    });
+  }, [b64, BARS, scale]);
+  const [long, short] = runs;
+  if (Math.abs(long.track - 96) <= 1.5 && Math.abs(long.thumb - 48) <= 1.5) ok(`${where}: a scroll bar in its own colour, its thumb half the track for a list twice as long`);
+  else bad(`${where}: the long list's bar is ${JSON.stringify(long)}, want a 96 px track and a 48 px thumb`);
+  if (short.track === 0) ok(`${where}: a list that fits has no scroll bar`); else bad(`${where}: a list that fits has a bar, ${JSON.stringify(short)}`);
+}
 async function judgeHover(pg) {
   const colour = (x, y) => pg.screenshot({ clip: { x, y, width: 1, height: 1 } }).then(b => b.toString('base64'));
   const two = () => pg.evaluate(() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))));
@@ -208,9 +237,19 @@ async function judgeHover(pg) {
     await twoFrames(g);
     await judge('player page', g);
     await judgeBorders('player page', g);
+    await judgeBars('player page', g, 1);
     await judgeHover(g);
     if (g.errors.length) bad('player page errors: ' + g.errors.slice(0, 3).join(' | '));
     await g.close();
+    const dense = await browser.newContext({ viewport: { width: 1600, height: 900 }, deviceScaleFactor: 2 });
+    await login(dense.request);
+    const h = await dense.newPage();
+    await h.goto(BASE + '/game.html');
+    await h.waitForFunction(shown, null, W);
+    await h.waitForFunction(() => inGame && !document.getElementById('loadnote'), null, W);
+    await twoFrames(h);
+    await judgeBars('player page, 2 device px to a CSS px', h, 2);
+    await dense.close();
 
     const e = await open('/editor.html');
     await e.waitForSelector(`[data-open="${proj.name}"]`, { timeout: 30000 });

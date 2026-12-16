@@ -3809,6 +3809,18 @@ static void test_ui_scroll_container() {
     CHECK(f.ui.pointer_move(50, 90));                  // now row 3 is under it
     CHECK(f.ui.rect_of(rows[3])[1] == 40.f);
 
+    // the bar's colour: white unless it is set, in the draw list's fg slots
+    {
+        static float dl[UiSystem::DEFAULT_MAX_NODES * UI_DRAW_FLOATS];
+        auto fg = [&](int s) {
+            const int n = f.ui.build_draw_list(dl, UiSystem::DEFAULT_MAX_NODES);
+            for (int i = 0; i < n; ++i) if (int(dl[i * UI_DRAW_FLOATS + 22]) == view) return dl[i * UI_DRAW_FLOATS + 9 + s];
+            return -1.f;
+        };
+        CHECK(fg(0) == 1.f && fg(1) == 1.f && fg(2) == 1.f);
+        f.ui.set(view, UIF_BAR_R, 0.2f); f.ui.set(view, UIF_BAR_B, 0);
+        CHECK(fg(0) == 0.2f && fg(1) == 1.f && fg(2) == 0.f);
+    }
     // A WHEEL WITH NOTHING TO SCROLL IS NOT CONSUMED, so a list that fits does
     // not silently swallow the camera's zoom.
     int fits = f.ui.add(cv, UI_SCROLL);

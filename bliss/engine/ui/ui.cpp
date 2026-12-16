@@ -87,6 +87,8 @@ static const FieldDef SCROLL_FIELDS[] = {
     { "scroll_x", 0, -4000000, 4000000, 1000 },
     { "scroll_y", 0, -4000000, 4000000, 1000 },
     { "wheel_step", 60000, 1000, 400000, 1000 },
+    // APPENDED 2026-12-16: the scroll bar's colour
+    { "bar_r", 1000, 0, 1000, 10 }, { "bar_g", 1000, 0, 1000, 10 }, { "bar_b", 1000, 0, 1000, 10 },
 };
 // APPENDED (2026-11-25), after UiScroll: rich, paginated text and the named styles it uses.
 static const FieldDef RICH_FIELDS[] = {
@@ -319,7 +321,7 @@ void UiSystem::register_types(ComponentSystem& cs) {
 
     d = ComponentTypeDef{};
     d.name = "UiScroll";
-    d.fields = SCROLL_FIELDS; d.field_count = 3;
+    d.fields = SCROLL_FIELDS; d.field_count = sizeof(SCROLL_FIELDS) / sizeof(SCROLL_FIELDS[0]);
     d.state_size = sizeof(UiScrollState);
     d.capacity = MAX_NODES;
     t_scroll_ = cs.register_type(d);
@@ -409,6 +411,7 @@ static const UiFieldMap UI_FIELD_MAP[UIF_COUNT] = {
     { UC_RICH, 15 },                                      // rich: the ink's blend
     { UC_TEXT, 9 },                                       // letter_spacing
     { UC_IMAGE, 16 }, { UC_BUTTON, 1 },                   // border_dash, button plain
+    { UC_SCROLL, 3 }, { UC_SCROLL, 4 }, { UC_SCROLL, 5 }, // scroll bar colour
 };
 
 int UiSystem::type_of(int e) const {
@@ -2036,6 +2039,9 @@ int UiSystem::build_draw_list(float* out, int max_nodes) const {
             // or the thumb is the wrong size on any canvas that scales.
             // The AUTHORED values (UIF_SCROLL_Y, bliss_ui_content) stay in
             // reference px, like every other authored offset.
+            if (sc && type == UI_SCROLL) {
+                o[9] = float(sc->bar_r) / 1000.f; o[10] = float(sc->bar_g) / 1000.f; o[11] = float(sc->bar_b) / 1000.f;
+            }
             o[37] = sc ? sc->content_w * n->scale : 0.f;
             o[38] = sc ? sc->content_h * n->scale : 0.f;
             o[39] = sc ? (float(sc->scroll_x) / 1000.f) * n->scale : 0.f;
@@ -2101,6 +2107,7 @@ static const UiFieldSchema UI_SCHEMA[UIF_COUNT] = {
     { "rich_blend", 0, 1, 1 },
     { "letter_spacing", -0.5f, 2, 0.01f },
     { "border_dash", 0, 200, 0.5f }, { "button_plain", 0, 1, 1 },
+    { "bar_r", 0, 1, 0.01f }, { "bar_g", 0, 1, 0.01f }, { "bar_b", 0, 1, 0.01f },
 };
 
 const char* ui_schema_json() {
