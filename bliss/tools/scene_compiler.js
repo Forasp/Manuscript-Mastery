@@ -17,7 +17,7 @@ const path = require('path');
 // ---- minimal XML reader for OUR format only (attrs + nesting, no entities
 // beyond the escapes buildSceneXml emits). Malformed input → hard error.
 function parseXml(text) {
-  const unesc = s => s.replace(/&quot;/g, '"').replace(/&lt;/g, '<')
+  const unesc = s => s.replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>')
     .replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(+n)).replace(/&amp;/g, '&');
   const root = { tag: null, attrs: {}, children: [], text: '' };
   const stack = [root];

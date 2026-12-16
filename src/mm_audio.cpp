@@ -19,6 +19,7 @@
 //   * cooldown_ms: an event does not replay inside it.
 #include "mm_world.h"
 #include "mm_view.h"
+#include "mm_menu_frame.h"
 #include "logic/audio_rules.h"
 #include "logic/calendar.h"
 #include "../bliss/game/world_api.h"
@@ -80,6 +81,8 @@ void caption_end_loop(uint32_t event, int entity) {
 }
 
 void caption_event(uint32_t event, int entity) {
+    static const uint32_t UPGRADE = fact_hash("spell.upgrade");
+    if (event == UPGRADE && menu::open()) return;           // (the menu it was taken in shows it)
     const AudioCues& cues = catalog().audio;
     const AudioCaption* c = cues.caption(event);
     if (!c) return;
