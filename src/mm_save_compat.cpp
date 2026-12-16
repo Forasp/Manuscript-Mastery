@@ -383,6 +383,7 @@ SaveLoadReport save_after_load(int file_version) {
     if (lib) lib->layout_hash = now;
     hud_gains_forget();
     bring_out_strays();
+    marks_after_load();
     if (const int t = mark_thrown()) std::printf("[saves] a floor laid by the old shuffle: %d things to look at as their rooms wake\n", t);
     // v3 -> v4: THE OBJECTIVES (design ruling, 2026-12-13). A save from before them has none done: every one whose condition already
     // holds is marked done now, in order and quietly (no HUD note), its effects paid -- a keeper past the tutorial is past

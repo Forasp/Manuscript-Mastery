@@ -102,6 +102,9 @@ struct PlayerState {
     // ---- APPENDED: THE LAST PLACE WALKED FREELY (the v0.1.2 playtest: a keeper shut in by a toppled chair, and saved there):
     //      its feet, milli units, noted as it walks (player_motion); "I'm stuck" (OP_UNSTICK) goes back to it ----
     SERIALIZED i32 free_x = 0, free_y = 0, free_z = 0, free_set = 0;
+    // ---- APPENDED: HOW MUCH OF IT IS MARKED: a MarkWhat. MARK_OLD in a save from before this (then the upgrade alone decided;
+    //      settled on load, marks_after_load) ----
+    SERIALIZED i32 mark_what = 0;
     // ---- APPENDED: THE NARRATION (docs/narration.md; save version 5): the lines this body has heard this run (fact_hash of the
     //      line's id, 0 empty: kept by id, so lines may be added or reordered), and which versions the run plays of those
     //      that have two (0 not settled, 1 the first, 2 the second). OP_HEARD writes both ----
@@ -352,6 +355,7 @@ struct LibraryState {
     //      run from a seed then has things thrown out of the house, and mend_thrown brings them home ----
     SERIALIZED i32 mess_sound = 0;
 };
+enum MarkWhat : i32 { MARK_OLD = 0, MARK_SHELF = 1, MARK_CASE = 2, MARK_OFF = 3 };   // PlayerState.mark_what (MARK_OFF: only what a cast would do)
 enum PlaceOutcome : i32 { PLACE_WRONG = 0, PLACE_ROW = 1, PLACE_HOME = 2, PLACE_DOC = 3 };   // LibraryState.last_place_outcome
 
 // ---- MMHud: presentation only — which UI nodes say what -------------------------------------

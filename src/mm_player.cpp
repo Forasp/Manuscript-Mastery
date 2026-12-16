@@ -1367,7 +1367,7 @@ void light_row(int held) {
 }
 
 // MARK SHELF'S OUTLINE (design ruling, 2026-12-13): while the local keeper has a shelf marked (PlayerState.mark_slot), each book whose
-// home is on that shelf (the whole bookcase with mark.case), and is not home -- loose, or on any slot but its own -- stands
+// home is on that shelf (or its whole bookcase: PlayerState.mark_what), and is not home -- loose, or on any slot but its own -- stands
 // outlined in gold
 // when it is within the spell's reach of the keeper, straight-line from the keeper's body, feet to eye (4.5 ft; 7.5 ft
 // and 15 ft with the upgrades -- each half again on the playtest's "it kicks in at about 2 ft"; the whole room with the
@@ -1385,8 +1385,7 @@ void mark_glow_frame(int pe, const PlayerState* p) {
     static bool for_case = false;
     auto& comps = game::W_comps();
     const int mark = p && p->mark_slot >= 0 && state_of<SlotState>(T.slot, p->mark_slot) ? p->mark_slot : -1;
-    bool whole_case = false;                                // the fourth upgrade: every shelf of the marked bookcase
-    if (p) for (i32 u : p->upgrades) whole_case = whole_case || u32(u) == fact_hash("mark.case");
+    const bool whole_case = p && p->mark_what == MARK_CASE;   // every shelf of the marked bookcase
     if (mark != for_slot || whole_case != for_case || ++frames >= 180) {
         for_slot = mark;
         for_case = whole_case;
@@ -1399,8 +1398,7 @@ void mark_glow_frame(int pe, const PlayerState* p) {
                 const int e = comps.instance_entity(u32(T.item), i);
                 const int home = shelf_home_slot(e);
                 if (home < 0) continue;
-                auto& ents = game::W_entities();
-                if (whole_case ? (ents.parent(home) == ents.parent(mark) && ents.parent(mark) > 0) : same_shelf_row(home, mark))
+                if (whole_case ? same_bookcase(home, mark) : same_shelf_row(home, mark))
                     books.push_back(e);
             }
     }
@@ -3227,10 +3225,19 @@ extern "C" EMSCRIPTEN_KEEPALIVE int mm_debug_mark_home(int item, int whole_room)
     const int home = item >= 0 && state_of<ItemState>(T.item, item) ? shelf_home_slot(item) : -1;
     if (!p) return -1;
     p->mark_slot = home;
+    p->mark_what = MARK_SHELF;
     const i32 ids[2] = { i32(fact_hash("mark.ten")), i32(fact_hash("mark.room")) };
     for (i32& u : p->upgrades) if (u == ids[0] || u == ids[1]) u = 0;
     if (whole_room) for (i32 id : ids) for (i32& u : p->upgrades) if (!u) { u = id; break; }
     return home;
+}
+// (e2e_mark_shelf: Mark Shelf's last upgrade, given; and how much is marked, a MarkWhat, 0 nothing)
+extern "C" EMSCRIPTEN_KEEPALIVE int mm_debug_mark_case(int give) {
+    using namespace mm;
+    auto* p = state_of<PlayerState>(T.player, local_player());
+    if (!p) return -1;
+    if (give && !knows_mark_case(p)) for (i32& u : p->upgrades) if (!u) { u = i32(fact_hash("mark.case")); break; }
+    return p->mark_slot >= 0 ? int(p->mark_what) : 0;
 }
 extern "C" EMSCRIPTEN_KEEPALIVE int mm_debug_mark_glow() { return mm::g_mark_glow_n; }   // (e2e_hands: what the hands play and hold)
 // (e2e_hands, FP-12: the held book's sharp cover, "<wanted>|<set>": wanted "" -- none published; set "" -- not yet streamed)

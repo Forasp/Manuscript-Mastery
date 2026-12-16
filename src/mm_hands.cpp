@@ -1633,6 +1633,37 @@ bool same_shelf_row(int a, int b) {
     const i64 dy = fp_milli(ents.local(a).pos.y - ents.local(b).pos.y);
     return dy > -UM(30) && dy < UM(30);
 }
+bool same_bookcase(int a, int b) {
+    if (!state_of<SlotState>(T.slot, a) || !state_of<SlotState>(T.slot, b)) return false;
+    auto& ents = game::W_entities();
+    return same_shelf_row(a, b) || (ents.parent(a) == ents.parent(b) && ents.parent(a) > 0);
+}
+bool knows_mark_case(const PlayerState* p) {
+    static const u32 id = fact_hash("mark.case");
+    if (p) for (i32 u : p->upgrades) if (u32(u) == id) return true;
+    return false;
+}
+// MARK SHELF, STEP BY STEP: a shelf; with the upgrade, again at the same shelf, its whole bookcase; again, nothing. With a case marked any
+// shelf of it takes the mark off; a shelf elsewhere always starts there with that one shelf. The cast and the hover line both ask this
+int mark_next(const PlayerState* p, int slot) {
+    if (!p || p->mark_slot < 0 || !state_of<SlotState>(T.slot, p->mark_slot)) return MARK_SHELF;
+    if (p->mark_what == MARK_CASE) return same_bookcase(p->mark_slot, slot) ? MARK_OFF : MARK_SHELF;
+    if (!same_shelf_row(p->mark_slot, slot)) return MARK_SHELF;
+    if (!knows_mark_case(p)) return MARK_OFF;
+    auto& comps = game::W_comps();                             // (a case of one shelf has nothing more to mark)
+    for (u32 i = 0, n = comps.instance_count(u32(T.slot)); i < n; ++i) {
+        const int e = comps.instance_entity(u32(T.slot), i);
+        if (same_bookcase(slot, e) && !same_shelf_row(slot, e)) return MARK_CASE;
+    }
+    return MARK_OFF;
+}
+void marks_after_load() {
+    auto& comps = game::W_comps();
+    for (u32 i = 0, n = T.player >= 0 ? comps.instance_count(u32(T.player)) : 0; i < n; ++i) {
+        auto* p = static_cast<PlayerState*>(comps.instance_state(u32(T.player), i));
+        if (p->mark_slot >= 0 && p->mark_what == MARK_OLD) p->mark_what = knows_mark_case(p) ? MARK_CASE : MARK_SHELF;
+    }
+}
 int slot_on_aim(const Vec3fp& eye, const Vec3fp& fwd, fp range) {
     auto& comps = game::W_comps();
     if (T.slot < 0) return -1;

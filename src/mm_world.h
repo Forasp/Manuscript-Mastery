@@ -131,6 +131,10 @@ Vec3fp forward_of(u32 yaw_bam, u32 pitch_bam);      // unit, matches the engine 
 // A SHELF ROW (Mark Shelf, mm_hands.cpp): two slots on one shelf (the same case, the same height within 3 cm); the slot
 // nearest a ray (within 35 cm of it, out to `range`), -1 none
 bool same_shelf_row(int slot_a, int slot_b);
+bool same_bookcase(int slot_a, int slot_b);
+bool knows_mark_case(const PlayerState* p);                    // Mark Shelf's last upgrade
+int  mark_next(const PlayerState* p, int slot);                // what Mark Shelf cast at this slot would do: a MarkWhat
+void marks_after_load();                                       // an older save's mark: the shelf, or with the upgrade the case, as it was
 int slot_on_aim(const Vec3fp& eye, const Vec3fp& fwd, fp range);
 Vec3fp right_of(u32 yaw_bam);
 u32 name_hash(const char* s);                        // FNV-1a, never 0
