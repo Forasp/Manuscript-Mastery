@@ -789,7 +789,9 @@ function matHasRegions(nameIdx) {
   REGION_MATS.set(nameIdx, r);
   return r;
 }
-function renderGL(sprites) {
+// the game covers the whole view with an opaque UI this frame (world_view_covered): the 3D view is not drawn
+const viewCovered = () => !!(Module._bliss_view_covered && Module._bliss_view_covered());
+function renderGL(sprites, covered) {
   // a skinned mesh's sockets, told to the engine once it is loaded (Attach; either backend)
   if (typeof BlissLighting !== 'undefined' && BlissLighting.sendSockets) BlissLighting.sendSockets(Module, meshIds);
   if (GL.backend === 'webgpu') {
@@ -802,6 +804,7 @@ function renderGL(sprites) {
     // the ADVANCED lighting model's inputs (null for a simple project): shell/rhi_lighting.js
     // texture streaming: fetch the materials the drawn rooms use (both lighting models read them)
     if (typeof BlissLighting !== 'undefined' && BlissLighting.stream) BlissLighting.stream(Module, tableStr);
+    if (covered) { if (BlissWebGPU.landUploads) BlissWebGPU.landUploads(); drawCalls = 0; return; }   // (what it needs goes on arriving)
     const LX = typeof BlissLighting !== 'undefined' ? BlissLighting.frameInputs(Module, GL.backend, tableStr, meshIds) : null;
     BlissWebGPU.outlines(Module);                        // world_outline_set's objects, as drawn this frame
     drawCalls = BlissWebGPU.render(VP, EYE, ENV, inst, dl, glMeshFor, devicePixelRatio, sprites, LX);
@@ -809,6 +812,7 @@ function renderGL(sprites) {
   }
   const gl = GL.gl; if (!gl) return;
   drawCalls = 0;
+  if (covered) return;
   const n = Module._bliss_render_instance_count();
   const ptr = Module._bliss_render_instances();
   const inst = Module.HEAPF32.subarray(ptr >> 2, (ptr >> 2) + n * INST_FLOATS);
@@ -1462,6 +1466,13 @@ function buildSpriteBatch() {
 }
 function renderViewport() {
   refreshCamera();
+  if (viewCovered()) {                    // only the UI
+    renderGL(null, true);
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    selrect.style.display = 'none';
+    renderBlissUI();
+    return;
+  }
   const batch = buildSpriteBatch();       // the world sprites, for the GPU (null: the 2D painter below)
   renderGL(batch);
   ctx.clearRect(0, 0, canvas.width, canvas.height);
@@ -3830,6 +3841,7 @@ function gfxFrame(now) {
   if (!Module._bliss_graphics_version) return;
   if (Module._bliss_graphics_version() !== GFX.version) gfxApply();
   GFX.drawnAt = now; GFX.draws++;
+  if (viewCovered()) { GFX.prev = now; GFX.nextEval = now + 1000; return; }   // its frame times say nothing about the 3D view's
   // the next frame timed by the GPU (every gpuEvery-th; the renderer clears the tag after each frame)
   gfxGpuHook();
   if (GFX.gpuHooked && GFX.draws % GFX.gpuEvery === 0) BlissWebGPU.beginGpuFrame(7);

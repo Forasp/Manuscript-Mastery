@@ -359,6 +359,11 @@ bool world_material_published(const char* name);
 // after a few seconds: a file that failed is not waited for, a slow one is. It answers under a full-screen UI too.
 // A shell that loads everything first (native, the editor) and the WebGL2 fallback: true. Presentation only.
 bool world_view_ready();
+// NOTHING OF THE WORLD SHOWS (2026-12-16): a full-screen, opaque UI covers it. Call it EVERY FRAME while that is so,
+// from the game's frame hook; the page then leaves out drawing the 3D view for that frame. The UI is drawn, ticks run and
+// textures go on arriving. The first frame without the call draws the world again, so a menu that is fading out must
+// stop calling before any of the world shows. Presentation only.
+void world_view_covered();
 // Which lighting model this project renders with: 0 simple (one sun), 1 advanced
 // (project.json "lighting_model"; docs/decisions.md ▸ Lighting models). Presentation: a game
 // may choose what to spawn by it, but nothing it decides from it may reach the simulation.
