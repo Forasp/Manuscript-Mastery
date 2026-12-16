@@ -316,21 +316,23 @@ bool draw_chosen(const Tree& t, const SpellView& v) {
     y += text(IX, y, IW, says, 25.f, TEXT);
     if (card.part[2][0]) {                                // now, against with this
         y += 26.f;
+        // (once it is taken, what it gives is what there is now; a long cost, "2 teja + 1 lamp oil", takes width from the other half)
+        const bool has = shown == TAKEN;
+        const float need0 = width_of(card.part[2], 21.f, DISPLAY) + 40.f, need1 = std::max(width_of(card.part[3], 21.f, DISPLAY) + 40.f, 116.f);
+        const float left = std::max(IW / 2.f, std::min(need0, IW - need1));
         Box o;
         o.border = acc; o.border_a = 0.38f; o.border_w = 1.f; o.radius = 12.f; o.bg = acc;
         Box half;
         half.bg = acc; half.bg_a = 0.18f; half.radius = 11.f;
-        panel(IX + IW / 2.f, y + 1.f, IW / 2.f - 1.f, 78.f, half);
+        panel(IX + left, y + 1.f, IW - left - 1.f, 78.f, half);
         panel(IX, y, IW, 80.f, o);
-        // (once it is taken, what it gives is what there is now)
-        const bool has = shown == TAKEN;
-        auto half_of = [&](float x, const char* head, const char* value, Rgb hc, Rgb vc) {
-            const float room = IW / 2.f - 36.f, vw = width_of(value, 21.f, DISPLAY);      // (a long cost, "2 teja + 1 lamp oil", drawn smaller)
+        auto half_of = [&](float x, float w, const char* head, const char* value, Rgb hc, Rgb vc) {
+            const float room = w - 36.f, vw = width_of(value, 21.f, DISPLAY);
             label(x + 18.f, y + 14.f, room, 24.f, head, 18.f, hc);
             label(x + 18.f, y + 38.f, room, 28.f, value, vw > room ? 21.f * room / vw : 21.f, vc, LEFT, DISPLAY);
         };
-        half_of(IX, has ? word(b, sizeof(b), "before", "Before") : word(b, sizeof(b), "now", "Now"), card.part[2], TEXT_LOW, TEXT_MID);
-        half_of(IX + IW / 2.f, has ? word(b, sizeof(b), "now", "Now") : word(b, sizeof(b), "with_this", "With this"), card.part[3], TEXT_MID, TEXT_HI);
+        half_of(IX, left, has ? word(b, sizeof(b), "before", "Before") : word(b, sizeof(b), "now", "Now"), card.part[2], TEXT_LOW, TEXT_MID);
+        half_of(IX + left, IW - left, has ? word(b, sizeof(b), "now", "Now") : word(b, sizeof(b), "with_this", "With this"), card.part[3], TEXT_MID, TEXT_HI);
         y += 80.f;
     }
     auto fact = [&](const char* head, const char* body) {

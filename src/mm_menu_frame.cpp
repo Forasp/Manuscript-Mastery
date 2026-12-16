@@ -103,6 +103,7 @@ void colour(Node& n, int slot, int field, Rgb c, float a) {
 
 bool frame(Which which, uint32_t signature) {
     g_click = 0;
+    game::world_captions_band(which == NONE ? 0.f : 0.985f);      // (along the bottom, under what a menu shows)
     if (g_canvas >= 0 && (g_stamp != hud_stamp() || !game::W_entities().is_object(g_canvas))) {   // (a load took it)
         g_canvas = g_stage = g_hud = -1;
         g_nodes.clear();

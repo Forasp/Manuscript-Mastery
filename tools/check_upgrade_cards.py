@@ -25,11 +25,17 @@ def fee(c):
     return ' + '.join(f'{n} {SHORT.get(k, k.replace("_", " "))}' for k, n in c.items()) or 'free'
 
 
+def feet(m):
+    """A distance as the player reads it: to the nearest 5 ft, whole feet under 10."""
+    f = m * 3.28084
+    return f'{round(f) if f < 9.5 else int(f / 5 + 0.5) * 5} ft'
+
+
 def says(s, field, trick):
     if field == 'cost':
         return fee(s['cost'])
     if field == 'range':
-        return f'{s["range"]:g} m'
+        return feet(s['range'])
     if field == 'count':
         return f'{s.get("count", 1):g} at once'
     t = s['duration_ticks'] / TICKS
@@ -55,6 +61,11 @@ def main():
             t = texts.get(u['id']) or {}
             if not t.get('effect'):
                 bad.append(f'{u["id"]}: no effect')
+            if re.search(r'\d m\b', f'{t.get("effect")} {t.get("card")}'):
+                bad.append(f'{u["id"]}: a distance in metres')
+            told, reach = re.findall(r'[\d.]+ ft', t.get('effect') or ''), (u.get('set') or {}).get('range')
+            if told and reach and sp['id'] not in ODD and told != [feet(reach)]:
+                bad.append(f'{u["id"]}: the effect says {told}, the data {feet(reach)}')
             if sp['id'] == 'novel':            # (the two tricks are the Novel branch's own roots)
                 continue
             card = [x.strip() for x in (t.get('card') or '').split('|')]

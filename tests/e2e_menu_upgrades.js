@@ -110,6 +110,13 @@ const PAD = () => {
     await game.frames(H, 20);
     const t1 = await teja();
     check(t1 < t0, `the button buys: ${t0} -> ${t1} teja`);
+    // (what the menu shows is not captioned over it; another sound's caption stands along the bottom)
+    const caps = () => H.evaluate(() => { const s = []; for (let i = 0; i < Module._bliss_captions_count(); ++i) s.push(UTF8ToString(Module._bliss_caption_text(i))); return { s, y: Module._bliss_captions_y() }; });
+    const cap = await caps();
+    check(!cap.s.some(s => /grows stronger/.test(s)), 'the purchase is not captioned over the tree', cap.s.join(' | '));
+    check(cap.y > 0.97, 'captions stand along the bottom while the menu is up', String(cap.y));
+    await H.evaluate(() => Module.ccall('bliss_caption', 'number', ['string', 'number', 'number', 'number'], ['[a bell, low]', 0, 3000, -1]));
+    await game.frames(H, 20);
     await shot('04_bought');
     // ---- the keyboard ----
     const name = async () => { const n = (await nodes(false)).filter(x => x.r[0] > 1390 && x.s); return n.map(x => x.s).join(' / '); };
