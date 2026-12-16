@@ -1196,6 +1196,9 @@ requests drained. Both shells now stream:
   `bare` of those with no base map yet, and up to 8 `names`. To wait after a camera move, read
   `view.frame` as `f` at the move, then wait until `view.scan > f` and `view.waiting` is 0.
   Textures that belong to a streamed mesh are not counted.
+- **Is the view covered?** While an opaque, full-screen UI covers the world, a game calls
+  `world_view_covered()` every frame, and the page leaves out drawing the 3D view. The UI is drawn,
+  ticks run and textures go on arriving. The first frame without the call draws the world again.
 - **Is the view in?** A game asks `world_view_ready()` (`game/world_api.h`), for example to keep a
   title up until a loaded game can be shown. True: the frames just drawn had every mesh the camera
   sees, and the base map of each (the material's, or the mesh's own texture where the material
