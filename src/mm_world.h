@@ -247,6 +247,8 @@ bool high_contrast();                      // Settings > High contrast (this pla
 bool dev_mode();                           // the debug keys answer (native builds; a browser with the pref mm.dev=1; never in an MM_PUBLIC_BUILD)
 int title_sel();                           // its chosen row (0 Continue .. 6 Quit)
 int title_card();                          // the difficulty card's chosen option (0 Easy .. 2 Hard), -1 shut
+const char* title_load_failed();           // the last save asked from it did not load: why, in a word or two (nullptr: it did)
+bool title_loading();                      // a save asked from it is on its way: its Continue row says so
 bool title_credits();                      // the credits are open over it
 bool title_row_enabled(int row);           // a row that can be chosen now
 // THE BOOK DROP'S HOPPER (the drop room): its lid is shut over what has come in, and opens at a press, for good

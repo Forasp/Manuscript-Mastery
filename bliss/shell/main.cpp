@@ -172,6 +172,7 @@ static constexpr u32 PTABLE_ENTRIES = 512, PTABLE_BYTES = 32 * KB;
 static char g_scene_name[32] = "Untitled";
 static u32 g_speed_milli = 1000;
 static u64 g_state_hash = 0;
+static u32 g_view_epoch = 1;        // another world (a load, a restore): world_view_ready judges afresh
 static u64 g_frames_run = 0;        // bliss_frame calls (render_stream.inc composes its lists once a frame)
 // Collider pairs touching at the end of the last tick (diagnostic export).
 static u32 g_contact_pairs = 0;
@@ -1540,6 +1541,7 @@ static void scene_new(const char* name) {
     // genuinely is starting from nothing, and leaving a stale registry behind
     // would leave ids that unload objects belonging to somebody else.
     g_loaded_count = 0;
+    ++g_view_epoch;
     render_lists_clear();
     outline_reset();                    // a new world has nothing outlined
     audio_dormant_clear();
@@ -1765,9 +1767,13 @@ static bool region_gate_walk() {
         g_frozen_stack[sp++] = root;
         while (sp) {
             const i32 e = g_frozen_stack[--sp];
-            if (g_frozen[e]) continue;      // a dormant region inside a dormant one: walked already
-            g_frozen[e] = g_comps.has(u32(T_REGION), e) ? 2 : 1;   // 2: a Region, still hashed
-            if (u32(e) >= g_frozen_hi) g_frozen_hi = u32(e) + 1;
+            // a STORED object keeps its mark, and what is under it is walked all the same (2026-12-16: the mesh parts of a
+            // stored body, objects with no physics of their own, were left out: drawn and ticked in a sleeping room)
+            if (g_frozen[e] != 3) {
+                if (g_frozen[e]) continue;  // a dormant region inside a dormant one: walked already
+                g_frozen[e] = g_comps.has(u32(T_REGION), e) ? 2 : 1;   // 2: a Region, still hashed
+                if (u32(e) >= g_frozen_hi) g_frozen_hi = u32(e) + 1;
+            }
             for (i32 c = g_entities.first_child(e); c != ENTITY_NONE; c = g_entities.next_sibling(c))
                 if (sp < ENTITY_CAP) g_frozen_stack[sp++] = c;
         }
@@ -4505,6 +4511,7 @@ static int bsb_load_impl(int byte_len, bool additive, const char* id) {
             return 0;
         }
         slot = g_loaded_count++;
+        ++g_view_epoch;
     }
     LoadedScene& rec = g_loaded[slot];
     loaded_reset(slot);
@@ -4708,6 +4715,7 @@ BLISS_DEV_EXPORT int bliss_scene_unload(const char* id) {
     for (int j = i + 1; j < g_loaded_count; ++j) g_loaded[j - 1] = g_loaded[j];
     --g_loaded_count;
     g_loaded[g_loaded_count] = LoadedScene{};
+    ++g_view_epoch;
     g_entities.update_world();
     cache_world_floats(true);
     render_lists_clear();
@@ -4959,6 +4967,7 @@ static int snapshot_restore_impl(const u8* data, u32 len, bool apply) {
     if (!r.ok) { load_fail("truncated (hash)"); return 0; }
     if (!apply) return 1;
     g_loaded_count = int(nloaded);
+    ++g_view_epoch;
     g_uid_next_restore(uid_next);
     region_gate_dirty();                // the restored Regions' awake
     g_entities.update_world();
@@ -7279,6 +7288,7 @@ BLISS_EXPORT float* bliss_render_instances() {
     return g_instances;
 }
 BLISS_EXPORT int* bliss_render_draw_list() { return g_draw_list; }
+BLISS_EXPORT float* bliss_render_instance_data() { return g_instances; }   // the last list's records, not built again
 // floats per instance record in bliss_render_instances (16; it was 12 before the per-axis scale)
 BLISS_EXPORT int bliss_render_instance_floats() { return int(INSTANCE_FLOATS); }
 // Per draw command, the material's DataTable index (0 = the mesh's own), parallel to the
@@ -9843,6 +9853,7 @@ static const char* g_argv0 = "bliss_smoke";   // the lanes that run themselves a
 #include "scale_test.inc"         // bliss_smoke --scale
 #include "docview_test.inc"       // bliss_smoke --docview
 #include "material_prefetch_test.inc"   // bliss_smoke --material-prefetch
+#include "view_ready_test.inc"          // bliss_smoke --view-ready
 #include "outline_test.inc"             // bliss_smoke --outline
 #include "leap_test.inc"                // bliss_smoke --leap
 
@@ -9869,6 +9880,7 @@ int main(int argc, char** argv) {
     if (argc > 1 && !std::strcmp(argv[1], "--scale")) return scale_test();
     if (argc > 1 && !std::strcmp(argv[1], "--docview")) return docview_test();
     if (argc > 1 && !std::strcmp(argv[1], "--material-prefetch")) return material_prefetch_test();
+    if (argc > 1 && !std::strcmp(argv[1], "--view-ready")) return view_ready_test();
     if (argc > 1 && !std::strcmp(argv[1], "--outline")) return outline_test();
     if (argc > 1 && !std::strcmp(argv[1], "--leap")) return leap_test();
     if (argc > 1 && !std::strcmp(argv[1], "--scene-capacity")) {

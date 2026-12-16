@@ -90,7 +90,7 @@ const BlissWebGPU = (() => {
       let t = textureSample(tex, smp, i.uv).rgb;
       let base = mix(i.c, t * (0.62 + 0.55 * i.c), M.useTex);
       let diff = max(dot(n, l), 0.0);
-      let rim = pow(1.0 - max(dot(n, v), 0.0), 2.5);
+      let rim = pow(clamp(1.0 - dot(n, v), 0.0, 1.0), 2.5);
       let c = base * (0.25 + 0.9 * diff * F.lightCol.xyz) + base * rim * mix(1.6, 0.9, M.useTex);
       return vec4<f32>(c, 1.0);
     }`;
@@ -604,13 +604,15 @@ const BlissWebGPU = (() => {
   function holdMeshTex(stored, t, key) {
     const old = stored.tex, oldKey = stored.texKey;
     if (key) SHARED_TEX.get(key).refs++;
-    stored.tex = t; stored.texKey = key || null; setMeshBG(stored, t);
+    stored.tex = t; stored.texKey = key || null; stored.texDue = false; setMeshBG(stored, t);
     if (old && old !== t) dropMeshTex(old, oldKey);
     else if (old) { const sh = oldKey && SHARED_TEX.get(oldKey); if (sh && sh.t === old) sh.refs--; }   // the same one again
     // (no shadow invalidation: a texture casts no different shadow)
   }
   function landMeshTex(stored, texBitmapPromise) {
     const gen = stored.texGen = (stored.texGen || 0) + 1;
+    stored.texDue = true;                          // a texture of its own on its way (game.html > viewJudge)
+    const gone = () => { if (stored.texGen === gen) stored.texDue = false; };      // ...or it failed: it will not come
     const key = texBitmapPromise.key || null;
     const hit = key && SHARED_TEX.get(key);
     if (hit) { holdMeshTex(stored, hit.t, key); return; }
@@ -627,7 +629,7 @@ const BlissWebGPU = (() => {
       generateMips(t, bmp.width, bmp.height, levels);
       if (key) SHARED_TEX.set(key, { t, refs: 0 });
       holdMeshTex(stored, t, key);
-    } finally { closeImg(bmp); } })).catch(() => {});
+    } finally { closeImg(bmp); } })).catch(gone);
   }
   // returns the bytes actually freed: 0 while another mesh still holds a shared texture
   function releaseMeshTexture(slot) {
@@ -636,7 +638,7 @@ const BlissWebGPU = (() => {
     m.texGen = (m.texGen || 0) + 1;                // a landing still on its way is dropped
     const t = m.tex, key = m.texKey;
     if (!t) return 0;
-    m.tex = null; m.texKey = null; setMeshBG(m, null);
+    m.tex = null; m.texKey = null; m.texDue = true; setMeshBG(m, null);      // due again once it is drawn
     return dropMeshTex(t, key);
   }
   function setMeshTexture(slot, texBitmapPromise) {
@@ -868,6 +870,13 @@ const BlissWebGPU = (() => {
     if (!m.want || !m.want.size) return false;
     for (const sl of m.want) if (!m.done.has(sl)) return false;
     return true;
+  }
+  // ITS BASE MAP ALONE (2026-12-15; world_view_ready): in, or it names none, or it was asked for and will not come
+  function materialBaseIn(name) {
+    const m = S.materials && S.materials.get(name);
+    if (!m) return false;
+    const d = m.def || {};
+    return !(d.base_map || (Array.isArray(d.base_maps) && d.base_maps.length)) || !!m.tex.base || (m.want.has('base') && m.done.has('base'));
   }
   // VARIANTS: several images as the layers of one 2D-array texture (the first one's size;
   // the rest are scaled to it), each layer with its own mip chain. An object picks its layer
@@ -1792,7 +1801,7 @@ const BlissWebGPU = (() => {
   return { init, registerMesh, resize, render, outlines, outlineDraw, outlineCount: () => OL.n,
            get outlineStats() { return { listed: OL.n, drawn: OL.n ? OL.stats.drawn : 0, box: OL.n ? OL.stats.box : 0, mask: !!OL.mask }; },
             setGpuTiming, beginGpuFrame, setSky,
-           setMaterial, removeMaterial, material, materialNames, texBytes, materialBytes, materialReady,
+           setMaterial, removeMaterial, material, materialNames, texBytes, materialBytes, materialReady, materialBaseIn,
            releaseMeshTexture, setMeshTexture, shareMeshTexture, meshTexStats,
            get lastModel() { return S.lastModel || null; },
            // a registered mesh's bounds (bc centre, br radius, bh half sizes), or null; read-only

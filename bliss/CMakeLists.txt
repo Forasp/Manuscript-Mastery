@@ -432,6 +432,8 @@ else()
     add_test(NAME ui_text_area COMMAND bliss_smoke --ui-text-area)
     add_test(NAME scale COMMAND bliss_smoke --scale)
     add_test(NAME docview COMMAND bliss_smoke --docview)
+    # world_view_ready: what a page judges, and when a load or the camera makes it start over
+    add_test(NAME view_ready COMMAND bliss_smoke --view-ready)
     # silhouette outlines (docs/lighting.md > Outlines): the list the renderer reads, and no sim state in it
     add_test(NAME outline COMMAND bliss_smoke --outline)
     # a leap is a speed, the same at any tick rate (drawn poses between ticks)
