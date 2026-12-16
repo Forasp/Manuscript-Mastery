@@ -163,6 +163,13 @@ BLISS_EXPORT void bliss_view_judge_set(int in) {
 }
 BLISS_EXPORT int bliss_view_ready() { return game::world_view_ready() ? 1 : 0; }
 
+// IS THE WORLD COVERED? (2026-12-16; world_view_covered) The game said so in the frame just run (g_frames_run counts
+// the frame in progress), or it is not: nothing to clear, so no menu can leave the world undrawn.
+static u64 g_view_covered = ~u64(0);
+namespace game { void world_view_covered() { g_view_covered = g_frames_run; } }
+BLISS_EXPORT void bliss_view_cover() { game::world_view_covered(); }
+BLISS_EXPORT int bliss_view_covered() { return g_view_covered == g_frames_run ? 1 : 0; }
+
 // DORMANT AUDIO SOURCES (2026-12-08, the web memory audit): a source the game will not play for now
 // (a room tone of another season: four seasons x ruined/restored are authored per room, one pair
 // sounds) is left out of the clip wants and the audio shell's prewarm, so its clip is neither
