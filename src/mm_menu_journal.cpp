@@ -76,7 +76,7 @@ void read_hint(int pe, const PlayerState* p, int here) {
     const LibraryState* lib = library();
     const int hp = g_m.hard ? -1 : hint_puzzle_in(g_page_id, pe);
     if (hp < 0) return;
-    if (g_page_id != here) { g_m.hint_says = word("hint_away", "Its next step can be asked for in the room itself."); return; }
+    if (g_page_id != here) { g_m.hint_says = word("hint_away", "Ask for the next step in the room itself."); return; }
     const bool easy = difficulty_now() == DIFF_EASY, ready = hint_step_ready(hp, pe);
     const int price = ready ? hint_price(steps_paid(hp)) : 3, has = ledger_balance(ledger_key(cat.ledger, "teja"));
     char num[16];
@@ -87,7 +87,7 @@ void read_hint(int pe, const PlayerState* p, int here) {
     if (!ready && p->hint_book >= 0 && lib && p->hint_until > lib->run_ticks) {
         const ItemState* it = state_of<ItemState>(T.item, p->hint_book);
         const int at = room_idx_at(world_pos(p->hint_book));
-        g_m.hint_says = word("marked", "Marked for you: {book}, in {room}.",
+        g_m.hint_says = word("marked", "Marked for you: {book} ({room}).",
                              { "{book}", it && it->cat >= 0 ? cat.items[it->cat].name : "", "{room}", at >= 0 ? cat.rooms[at].name : "" });
         return;
     }
@@ -153,14 +153,14 @@ void read_model(int pe, const PlayerState* p) {
             else if (ln[i].kind == JL_DETAIL || ln[i].kind == JL_READ) g_m.items.push_back(line_of(ln[i]));
             else g_m.steps.push_back({ ln[i].puzzle, ln[i].text, ln[i].kind == JL_STEP_DONE });
         }
-        g_m.head = g_m.hard ? word("pinned", "What you have pinned") : word("read", "What you have read");
+        g_m.head = g_m.hard ? word("pinned", "What you have pinned") : word("read", "Noted here");
         if (g_m.items.empty()) {
             char b[160];
             g_m.foot = text_of(b, sizeof(b), g_m.hard ? "journal.room_empty_hard" : "journal.room_empty",
-                               g_m.hard ? "Nothing written or pinned here yet." : "Nothing noted here yet.");
+                               g_m.hard ? "Nothing pinned here yet." : "Nothing noted here yet.");
         } else {
             std::snprintf(num, sizeof(num), "%d", int(g_m.items.size()));
-            g_m.foot = g_m.items.size() == 1 ? word("notes_one", "1 note") : word("notes", "{n} notes", { "{n}", num });
+            g_m.foot = g_m.items.size() == 1 ? word("entries_one", "1 entry") : word("entries", "{n} entries", { "{n}", num });
         }
         for (size_t k = 0; k < g_m.rooms.size(); ++k) if (g_m.rooms[k].id == g_page_id) g_m.at_no = int(k) + 1;
         read_hint(pe, p, here);
@@ -170,18 +170,18 @@ void read_model(int pe, const PlayerState* p) {
     if (g_page_id == LEADS) {
         g_m.title = word("leads", "Leads"); g_m.lead = word("leads_lead", "What you have come across and not yet solved.");
         for (int k = 0; k < leads; ++k)
-            g_m.items.push_back(word("lead_line", "{name}, in {room}", { "{name}", ld[k].name, "{room}", ld[k].room >= 0 ? cat.rooms[ld[k].room].name : "" }));
+            g_m.items.push_back(word("lead_line", "{name} ({room})", { "{name}", ld[k].name, "{room}", ld[k].room >= 0 ? cat.rooms[ld[k].room].name : "" }));
         if (!leads) g_m.foot = word("leads_empty", "No leads yet. They come as you look at things and try them.");
     } else if (g_page_id == LORE) {
-        g_m.title = word("lore", "Lore"); g_m.lead = word("lore_lead", "What the books say that belongs to no room you have seen.");
+        g_m.title = word("lore", "Lore"); g_m.lead = word("lore_lead", "Other things the books have told you.");
         for (int k = 0; k < lore; ++k) g_m.items.push_back(line_of(ln[k]));
-        if (!lore) g_m.foot = word("lore_empty", "Nothing here yet. Read, and it fills.");
+        if (!lore) g_m.foot = word("lore_empty", "Nothing here yet.");
     } else {
         g_m.title = word("workings", "Workings"); g_m.lead = word("workings_lead", "The verbs and matters you know, and what you have made of them.");
         if (!verbs.empty()) g_m.items.push_back(word("verbs", "Verbs: {list}", { "{list}", verbs.c_str() }));
         if (!matters.empty()) g_m.items.push_back(word("matters", "Matters: {list}", { "{list}", matters.c_str() }));
         g_m.items.insert(g_m.items.end(), works.begin(), works.end());
-        if (g_m.items.empty()) g_m.foot = word("workings_empty", "No parts yet. Books teach them.");
+        if (g_m.items.empty()) g_m.foot = word("workings_empty", "No verbs or matters yet. Books teach them.");
     }
     if (g_m.foot.empty()) {
         std::snprintf(num, sizeof(num), "%d", int(g_m.items.size()));
@@ -342,7 +342,7 @@ void draw_own(float y) {
     const bool near = used * 10 >= most * 8;              // (the room there is, once it begins to matter)
     char a[16], b[16];
     std::snprintf(a, sizeof(a), "%d", near ? used : g_m.at_no); std::snprintf(b, sizeof(b), "%d", near ? most : int(g_m.rooms.size()) + g_m.unseen);
-    const std::string r = near ? word("used", "{n} of {max} letters", { "{n}", a, "{max}", b }) : word("room_no", "Room {n} of {total}", { "{n}", a, "{total}", b });
+    const std::string r = near ? word("used", "{n} of {max} characters", { "{n}", a, "{max}", b }) : word("room_no", "Room {n} of {total}", { "{n}", a, "{total}", b });
     label(RX + 300.f, FOOT, PW - 300.f, 28.f, r.c_str(), 20.f, INK_FOOT, RIGHT);
 }
 void draw_book() {

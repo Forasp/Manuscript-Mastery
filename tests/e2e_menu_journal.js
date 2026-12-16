@@ -80,11 +80,11 @@ const PAD = () => {
     await key('KeyJ', 25);
     check(await open(), 'J opens the Journal');
     const after = await frameMs();
-    check(await title() === 'Vestibule', 'at the room one stands in', await title());
+    check(await title() === 'The Vestibule', 'at the room one stands in', await title());
     check(await said(/^\d+ rooms not yet entered$/) && await said(/^Leads$/) && await said(/^Lore$/) && await said(/^Workings$/), 'the rooms not entered are a count; the three pages that belong to no room');
     check(!(await said(/Commonplace/)), 'it is called the journal');
     await shot('01_opened'); await onScreen('opened');
-    for (const [name, empty] of [['Leads', /^No leads yet/], ['Lore', /^Nothing here yet/], ['Workings', /^No parts yet/]]) {
+    for (const [name, empty] of [['Leads', /^No leads yet/], ['Lore', /^Nothing here yet/], ['Workings', /^No verbs or matters yet/]]) {
       await clickOn(new RegExp('^' + name + '$'));
       check(await title() === name && await said(empty), `${name}: its page, and that it is empty`, await title());
       check(!(await said(/^Your notes$/)), `${name}: no place for notes, which belong to the rooms`);
@@ -93,7 +93,7 @@ const PAD = () => {
 
     // ---- the keeper's own notes ----
     await key('ArrowUp'); await key('ArrowUp'); await key('ArrowUp'); await key('ArrowUp');
-    check(await title() === 'Vestibule' && await said(/^Your notes$/), 'the arrows come back up to the room');
+    check(await title() === 'The Vestibule' && await said(/^Your notes$/), 'the arrows come back up to the room');
     await key('Enter', 12);
     await H.keyboard.type(NOTE, { delay: 15 }); await game.frames(H, 15);
     const typed = await note();
@@ -102,26 +102,26 @@ const PAD = () => {
     await shot('03_note');
     await key('Escape', 12);
     check(await open(), 'Esc gives the keys back, and the journal stays');
-    await clickOn(/^Lore$/); await clickOn(/^Vestibule$/);
+    await clickOn(/^Lore$/); await clickOn(/^The Vestibule$/);
     let again = await note(); check(!!again && again.s === NOTE, 'it is there when the page is come back to', again ? again.s : 'no field');
     await key('KeyJ', 15); check(!(await open()) && await game.shown(H, ids['HUD Menu']), 'J closes it, and the HUD is back');
     await key('KeyJ', 20); again = await note(); check(!!again && again.s === NOTE, 'and after closing and opening', again ? again.s : 'no field');
     await key('Enter', 12); await H.keyboard.press('Control+End');
     await H.evaluate(() => 0); await H.keyboard.insertText('x'.repeat(1200)); await game.frames(H, 20);
     const full = await note();
-    check(!!full && full.s.length <= 1000 && await said(/^\d+ of 1000 letters$/), 'no more than a thousand letters, and it says how many', full ? String(full.s.length) : 'no field');
+    check(!!full && full.s.length <= 1000 && await said(/^\d+ of 1000 characters$/), 'no more than a thousand characters, and it says how many', full ? String(full.s.length) : 'no field');
     await key('Escape', 12);
 
     // ---- passages, more than a page of them ----
     await key('KeyJ', 12); await carry(1, FACTS); await carry(2, ['draw', 'light', 'book', 'flame']); await key('KeyJ', 25);
-    const notes = (await nodes(false)).map(n => /^(\d+) notes$/.exec(bare(n.s))).filter(Boolean)[0];
-    check(!!notes && +notes[1] >= 10, `${notes ? notes[1] : 0} notes on the room's page`);
+    const notes = (await nodes(false)).map(n => /^(\d+) entries$/.exec(bare(n.s))).filter(Boolean)[0];
+    check(!!notes && +notes[1] >= 10, `${notes ? notes[1] : 0} entries on the room's page`);
     const turn = async () => ((await nodes(false)).map(n => bare(n.s)).filter(s => /^\d of \d$/.test(s))[0]) || '';
     const t0 = await turn(); await shot('04_page_one'); await onScreen('a full page');
     await key('KeyX'); const t1 = await turn(); await shot('05_page_two'); await key('KeyZ'); const t2 = await turn();
     check(/^1 of [2-9]$/.test(t0) && /^2 of/.test(t1) && t2 === t0, 'X turns the page and Z turns it back', [t0, t1, t2].join(' / '));
     await clickOn(/^Workings$/); check(await said(/^Verbs: draw, light$/) && await said(/^Matters: book, flame$/), 'the words known are on the workings page');
-    await clickOn(/^Vestibule$/);
+    await clickOn(/^The Vestibule$/);
 
     // ---- the hint: in the room one stands in, at the game's price ----
     const offer = await find(/^(Note the next step|Mark the book that knows), \d+ teja$|^\d+ teja needed$/);
