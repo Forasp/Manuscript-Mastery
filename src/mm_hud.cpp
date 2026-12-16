@@ -1612,7 +1612,7 @@ void hud_frame(int, HudState* h, float dt_ms) {
                 static const char* const DN[3] = { "Easy", "Normal", "Hard" };
                 static const char* const DL[3] = { "Your journal notes each room for you. Hints are free.",
                                                    "Your journal notes each room for you. Hints cost teja.",
-                                                   "No hints. Your journal holds only what you write." };
+                                                   "No hints. Your journal notes only what you pin." };
                 if (card_note >= 0)
                     set_text(card_note, text_of(b, sizeof(b), "title_menu.difficulty.note", "Chosen once, for this house. It can't be changed later."));
                 for (int k = 0; k < 3; ++k) {
@@ -1675,6 +1675,8 @@ void hud_frame(int, HudState* h, float dt_ms) {
         for (int back = std::min(serial - h->last_msg_serial, 8) - 1; back >= 0; --back) {
             int kind = 0;
             const char* m = message_text(back, &kind);
+            if ((kind & MSG_IN_MENU) && menu::open()) continue;
+            kind &= ~MSG_IN_MENU;
             play::message(kind, on_pad(m), menu_holds_screen() && !menu::open());      // (a full-screen menu answers for itself: the card waits)
         }
         h->last_msg_serial = serial;
@@ -1920,7 +1922,7 @@ void hud_frame(int, HudState* h, float dt_ms) {
                 }
                 if (!bl) {
                     text_of(jl, sizeof(jl), diff == DIFF_HARD ? "journal.room_empty_hard" : "journal.room_empty",
-                            diff == DIFF_HARD ? "Nothing but what you write." : "Nothing noted here yet.");
+                            diff == DIFF_HARD ? "Nothing pinned here yet." : "Nothing noted here yet.");
                     note(body, bl, sizeof(body), jl, false);
                 }
                 (void)any_auto;

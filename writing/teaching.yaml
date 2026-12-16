@@ -5,10 +5,10 @@ room: vestibule
 prompts:
 
   first_look_row:
-    - "{key:Grab} on a slot along the glowing shelf to put it in.{colours}"
+    - "{key:Grab} on a slot along the glowing shelf to put your book in.{colours}"
 
   slot_colours:
-    - " Green is its own place, yellow the right shelf but not the place, red another shelf."
+    - " Green is its own place, yellow the right shelf but the wrong place, red the wrong shelf."
 
   first_document:
     - "Not every page lives on a shelf. This one has its own place, shown pale while you hold it."
@@ -32,15 +32,15 @@ prompts:
     - "A cold lamp. Its first lighting takes {fuel}; after that it lights for nothing."
 
   first_edge_mark:
-    - "The glow at the edge of sight points the way to its shelf."
+    - "The glow at the edge of sight points to your book’s shelf."
 
   first_curse:
     - "A curse acts only while its book is held."
 
   first_hint:
-    - "Stuck? {key:Hint} lights the book that knows. Read it, and the journal ({key:Journal}) can note the next step."
+    - "Stuck? {key:Hint} lights the book that knows. Read it, and your journal ({key:Journal}) can note the next step."
   first_hint_normal:
-    - "Stuck? {key:Hint} lights the book that knows, for 3 teja. Read it, and the journal ({key:Journal}) can note the next step."
+    - "Stuck? {key:Hint} lights the book that knows, for 3 teja. Read it, and your journal ({key:Journal}) can note the next step."
 
   key_waiting:
     - "The hall is a quarter right. The doors wait for the key to the Order, every volume of it."

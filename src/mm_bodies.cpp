@@ -804,10 +804,10 @@ void body_cmd(int op, int pe, int a, int b) {
         const int si = spells_compose(book, sv, u32(a), u32(b), &fresh);
         if (si < 0) {
             const int dud = spells_knows_part(sv, u32(a)) && spells_knows_part(sv, u32(b)) ? book.find_dud(u32(a), u32(b)) : -1;
-            message(dud >= 0 ? MSG_PUZZLE : MSG_INFO, "%s", dud >= 0 ? book.duds[dud].text : "The house does not answer.");
+            message((dud >= 0 ? MSG_PUZZLE : MSG_INFO) | MSG_IN_MENU, "%s", dud >= 0 ? book.duds[dud].text : "The house does not answer.");
         } else if (fresh) {
             const SpellDef& s = book.spells[si];
-            message(MSG_GAIN, s.found ? "A working no book taught you: %s." : "A working: %s.", s.name);
+            message(MSG_GAIN | MSG_IN_MENU, s.found ? "A working no book taught you: %s." : "A working: %s.", s.name);
     sfx(SFX_DISCOVER);
             KnowledgeView kv = knowledge_view(pe);          // its fact "spell:<id>": the Commonplace Book notes it
             if (kv.known) knowledge_read(kv, &s.fact, 1, difficulty_now());
@@ -846,11 +846,11 @@ void body_cmd(int op, int pe, int a, int b) {
         SpellView sv = spell_view(p);
         const UpgradeVerdict v = spells_can_upgrade(*s, sv, b);
         if (v != UP_OK) {
-            message(MSG_WARN, v == UP_NEEDS ? "That needs an earlier step of the tree." : v == UP_OWNED ? "Already yours." : "Not possible.");
+            message(MSG_WARN | MSG_IN_MENU, v == UP_NEEDS ? "That needs an earlier step of the tree." : v == UP_OWNED ? "Already yours." : "Not possible.");
             return;
         }
         const SpellUpgrade& u = s->upgrades[b];
-        if (!ledger_try_spend(u.cost)) { message(MSG_WARN, "%s costs more than you have.", u.name); return; }
+        if (!ledger_try_spend(u.cost)) { message(MSG_WARN | MSG_IN_MENU, "%s costs more than you have.", u.name); return; }
         spells_record_upgrade(sv, u);
         if (s->effect == SE_SATCHEL) {                // the satchel's own tree: each step one more slot (9-12)
             BagView bv = bag_view(p);

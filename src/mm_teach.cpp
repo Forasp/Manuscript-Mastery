@@ -243,7 +243,7 @@ void teach_frame(const FrameView& v, float dt_ms) {
         int kind = 0;
         const char* t = message_text(back, &kind);
         if (!std::strncmp(t, "Noted in your journal", 21)) teach(TEACH_first_noted);
-        if (kind == MSG_GAIN && std::strstr(t, "% restored.")) teach(TEACH_first_run_panel);
+        if ((kind & ~MSG_IN_MENU) == MSG_GAIN && std::strstr(t, "% restored.")) teach(TEACH_first_run_panel);
         if (!std::strcmp(t, "The house does not answer.")) teach(TEACH_first_dud);
         // A DOOR THAT ASKS PAMOR (writing/teaching.yaml 31: "an upgrade whose cost is pamor, a door that asks it"): a door
         // whose opening the keeper cannot pay says so (mm_hands.cpp try_open_door); when what it asks is pamor, the fold
