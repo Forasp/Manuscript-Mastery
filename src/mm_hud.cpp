@@ -1623,11 +1623,11 @@ void hud_frame(int, HudState* h, float dt_ms) {
                 static const char* const DN[3] = { "Easy", "Normal", "Hard" };
                 static const char* const DL[3] = { "Your Commonplace Book notes each room for you. Hints are free.",
                                                    "Your Commonplace Book notes each room for you. Hints cost teja.",
-                                                   "No hints. Your Commonplace Book holds only what you pin." };
+                                                   "No hints. Your Commonplace Book notes only what you pin." };
                 if (card_note >= 0)
                     set_text(card_note, text_of(b, sizeof(b), "title_menu.difficulty.note", "Chosen once, for this house. It can't be changed later."));
                 {   // the warning, broken at a space into its two lines
-                    text_of(b, sizeof(b), "title_menu.difficulty.replaces", "You have a saved game. The first time you save in the new one, it replaces the old.");
+                    text_of(b, sizeof(b), "title_menu.difficulty.replaces", "Your saved game stays until you save in the new one. That first save replaces it.");
                     char* cut = nullptr;
                     if (std::strlen(b) > 76) for (char* c = b; *c && c - b <= 76; ++c) if (*c == ' ') cut = c;
                     if (cut) *cut = 0;
@@ -1972,7 +1972,7 @@ void hud_frame(int, HudState* h, float dt_ms) {
                 }
                 if (!bl) {
                     text_of(jl, sizeof(jl), diff == DIFF_HARD ? "journal.room_empty_hard" : "journal.room_empty",
-                            diff == DIFF_HARD ? "Nothing but what you write." : "Nothing noted here yet.");
+                            diff == DIFF_HARD ? "Nothing pinned here yet." : "Nothing noted here yet.");
                     note(body, bl, sizeof(body), jl, false);
                 }
                 (void)any_auto;
