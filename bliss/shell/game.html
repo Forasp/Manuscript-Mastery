@@ -1696,18 +1696,31 @@ function fontBytesFromBase64(b64) {
   for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i);
   return u.buffer;
 }
+// An entry's "features" (["lnum", "ss01", "cv05=2"]: OpenType tags, each on, or at a value) as the
+// FontFace descriptor, so every text drawn or measured in that family has them. A tag that is not
+// four letters or digits is named in a warning and left out.
+function fontFeatureCss(list, family) {
+  const out = [];
+  for (const t of Array.isArray(list) ? list : list ? [list] : []) {
+    const m = /^([A-Za-z0-9]{4})(?:=(\d{1,3}))?$/.exec(String(t).trim());
+    if (m) out.push(`"${m[1]}" ${m[2] === undefined ? 1 : +m[2]}`);
+    else console.warn(`[bliss] font "${family}": "${t}" is not an OpenType feature tag; left out`);
+  }
+  return out.join(', ') || 'normal';
+}
 async function loadProjectFonts(list, bytesFor) {
   if (!Array.isArray(list) || !list.length || typeof FontFace === 'undefined' || !document.fonts) return;
   await Promise.all(list.map(async e => {
     const family = String((e && e.family) || '').trim(), src = String((e && (e.src || e.file)) || '');
-    const key = family + '|' + src + '|' + (e && e.weight) + '|' + (e && e.style);
+    const key = family + '|' + src + '|' + (e && e.weight) + '|' + (e && e.style) + '|' + (e && e.features);
     if (PROJECT_FONTS.keys.has(key)) return;             // this page has it already
     try {
       if (!family) throw new Error('the entry names no family');
       const buf = await bytesFor(e);
       if (!buf) throw new Error('no such file');
       const face = new FontFace(family, buf, { weight: String((e && e.weight) || '100 900'),
-                                               style: String((e && e.style) || 'normal') });
+                                               style: String((e && e.style) || 'normal'),
+                                               featureSettings: fontFeatureCss(e && e.features, family) });
       await face.load();
       document.fonts.add(face);
       PROJECT_FONTS.keys.add(key);
