@@ -6,6 +6,7 @@
 // panel moves onto it when it lands (docs/game-core.md).
 #include <algorithm>
 #include "mm_world.h"
+#include "mm_menu_data.h"
 #include "mm_view.h"
 #include "mm_teach.h"
 #include "mm_look.h"
@@ -625,6 +626,7 @@ void hud_frame(int, HudState* h, float dt_ms) {
     }
     audio_frame(v.player, dt_ms);              // cues the sim named, the room's music and tone, footsteps
     pet_audio_frame();                         // Novel's paws
+    journal_frame(v.player, dt_ms);            // what this keeper has come across (mm_journal.cpp; the prompt is the last frame's)
     voice_frame(dt_ms, g_toast_up);           // the narration (mm_voice.cpp)
     moments_frame(dt_ms);                      // the endings' grade and the Turning's lamps (mm_moments.cpp)
     g_linked = 0;
@@ -2316,6 +2318,7 @@ void hud_frame(int, HudState* h, float dt_ms) {
     bl.mark("hud.10_reading");
 }
 
+const char* fact_source(u32 fact) { return source_of(fact); }
 int hud_prompt_puzzle() { return g_prompt_puzzle; }
 
 // WHICH MEDALLION a UI node is (0 Pause .. 5 Crafting), -1 for none: mm_player.cpp takes a press on one as its key
