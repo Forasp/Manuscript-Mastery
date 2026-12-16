@@ -113,12 +113,13 @@ int recipe_rows(const PlayerState* p, int pe, RecipeRow* out, int cap, int* unle
         r.action = a;
         r.name = d.name;
         // the things it takes: the first in the house that will do, found and not used up
-        bool found_any = false, things = true;
+        bool found_any = false, things = true, used_up = false;       // used_up: it takes a thing for good, and has taken the last
         for (int k = 0; k < d.input_count; ++k) {
             const ActionInput& in = d.inputs[k];
             RecipeNeed q;
             q.thing = true;
             q.need = 1;
+            bool spent = false;
             q.name = in.what == IN_TORN ? "a torn book" : in.what == IN_ITEM && in.item >= 0 ? cat.items[in.item].name : "";
             for (u32 i = 0, m = T.item >= 0 ? comps.instance_count(u32(T.item)) : 0; i < m && !q.have; ++i) {
                 const auto* it = static_cast<const ItemState*>(comps.instance_state(u32(T.item), i));
@@ -126,8 +127,10 @@ int recipe_rows(const PlayerState* p, int pe, RecipeRow* out, int cap, int* unle
                 found_any = true;
                 if (in.what == IN_KIND) q.name = cat.items[it->cat].name;
                 if (!(it->flags & IF_SPENT)) q.have = 1;
+                else spent = true;
             }
             things = things && q.have;
+            used_up = used_up || (d.consume && spent && !q.have);
             if (r.need_count < int(std::size(r.needs))) r.needs[r.need_count++] = q;
         }
         // learned: what it asks to be known is known; one that asks for nothing known, once a thing it takes has been found
@@ -150,7 +153,7 @@ int recipe_rows(const PlayerState* p, int pe, RecipeRow* out, int cap, int* unle
             r.station = station_name(e);
             if (ents.active_self(e)) r.room = room_idx_at(world_pos(e));
         }
-        r.done = made_already(d.needs);
+        r.done = made_already(d.needs) || used_up;
         const bool holds = world_cond(d.needs);
         r.ready = !r.done && things && paid && holds;
         if (!r.done && !holds) r.waits = d.refuse;
