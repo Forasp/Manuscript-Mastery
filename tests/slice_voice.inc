@@ -77,6 +77,39 @@ static void voice_check() {
     VoiceShell sh;
     CHECK(load_scene());
     g_pl = E("Librarian");
+    // ---- and every NAME of them, one by one (a place may have several), in its own room; a thing used can be used ----
+    {
+        const VoiceData& d = catalog().voice;
+        std::multimap<std::string, int> all;
+        auto& ents = game::W_entities();
+        for (int e = 1, hi = int(ents.high_index()); e < hi; ++e) if (ents.is_object(e)) all.emplace(object_name(e), e);
+        int names = 0, bad = 0;
+        const auto check = [&](const VoiceGroup& G, const std::string& name, int room, bool used) {
+            ++names;
+            bool there = false, here = false;
+            const auto r = all.equal_range(name);
+            for (auto i = r.first; i != r.second; ++i) {
+                there = true;
+                here = here || (room_idx_at(world_pos(i->second)) == room && (!used || U(i->second)));
+            }
+            if (here) return;
+            ++bad;
+            std::printf("narration: \"%s\" (%s) is %s\n", name.c_str(), G.id.c_str(), !there ? "not in the scene" : used ? "not a thing used in its room" : "not in its room");
+        };
+        for (const VoiceGroup& G : d.groups) {
+            for (const std::string& n : G.near_) check(G, n, G.room, false);
+            if (G.use_of.empty()) continue;
+            std::string id = d.lines[size_t(G.uses[0].line)].id;     // (its room is its line's: vo_flett_<room>_<n>)
+            id = id.substr(9, id.rfind('_') - 9);
+            std::replace(id.begin(), id.end(), '_', '-');
+            const int room = catalog().find_room(id.c_str());
+            CHECK(room >= 0);
+            check(G, G.use_of, room, true);
+        }
+        std::printf("narration: %d names, %d not where they should be\n", names, bad);
+        CHECK_EQ(names, 29);
+        CHECK_EQ(bad, 0);
+    }
     voice_set_enabled(true);
     voice_set_on(true);
     game::world_persist_set("mm.narration.next", "1");

@@ -117,7 +117,8 @@ void test_data(const Catalog& cat) {
 }
 
 // EVERY OBJECT THE RULES STAND BY, OR ANSWER THE USE OF, IS IN THE SCENE: a thing renamed or taken out of the house silences its line
-// (that each is in its own room: tests/slice_voice.inc)
+// (that each is in its own room, and the names themselves where the scene's text was not fetched: tests/slice_voice.inc, which
+// reads the scene the game loads)
 void test_scene(const Catalog& cat) {
     std::set<std::string> want;
     for (const VoiceGroup& g : cat.voice.groups) {
@@ -130,6 +131,13 @@ void test_scene(const Catalog& cat) {
     NCHECK(f != nullptr);
     if (!f) return;
     static char line[1 << 16];
+    static const char POINTER[] = "version https://git-lfs";             // (a checkout without LFS: its pointer stands in for the text)
+    if (std::fgets(line, int(sizeof(line)), f) && !std::strncmp(line, POINTER, sizeof(POINTER) - 1)) {
+        std::printf("  narration: the scene's text is not here (a Git LFS pointer): mm_slice checks the %d names instead\n", int(named));
+        std::fclose(f);
+        return;
+    }
+    std::rewind(f);
     while (!want.empty() && std::fgets(line, int(sizeof(line)), f)) {
         const char* a = std::strstr(line, "<o name=\"");
         if (!a) continue;
