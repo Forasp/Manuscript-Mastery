@@ -2119,6 +2119,8 @@ function drawUiTextArea(c2, F, o, x, y, w, h, d, nodeId, value, family) {
   const sub = (a, b) => UI_DEC.decode(B.bytes.subarray(a, b));
   const caret = F[o + 30], selLo = F[o + 31], selHi = F[o + 32];
   const ins = A.inset * d, lh = A.lineH * d, size = F[o + 19] * d;
+  const selRgb = a => Module._bliss_ui_draw_stride() > 51   // its own selection colour (UiTextArea sel_r ..)
+    ? `rgba(${Math.round(F[o + 49] * 255)},${Math.round(F[o + 50] * 255)},${Math.round(F[o + 51] * 255)},${a})` : `rgba(74,144,226,${a})`;
   const top = y + ins - A.scroll * d;
   const fg = a => `rgba(${F[o+9]*255|0},${F[o+10]*255|0},${F[o+11]*255|0},${a})`;
   c2.save();
@@ -2139,7 +2141,7 @@ function drawUiTextArea(c2, F, o, x, y, w, h, d, nodeId, value, family) {
       const xa = c2.measureText(sub(s, a)).width, xb = c2.measureText(sub(s, b)).width;
       // a selection that runs on past this line's end covers its newline too: a sliver
       const more = selHi > e && i + 1 < A.lines.length ? size * 0.3 : 0;
-      c2.fillStyle = 'rgba(74,144,226,0.45)';
+      c2.fillStyle = selRgb(0.45);
       c2.fillRect(x + ins + xa, ly, xb - xa + more, lh);
     }
     if (e > s) { c2.fillStyle = fg(F[o + 12]); c2.fillText(sub(s, e), x + ins, ly + lh / 2); }
@@ -2154,7 +2156,7 @@ function drawUiTextArea(c2, F, o, x, y, w, h, d, nodeId, value, family) {
     let cx = x + ins + c2.measureText(sub(A.lines[li][0], Math.min(caret, A.lines[li][1]))).width;
     if (uiPreedit) {                    // the composition, underlined, ahead of the caret
       const pw = c2.measureText(uiPreedit).width;
-      c2.fillStyle = 'rgba(74,144,226,0.18)';
+      c2.fillStyle = selRgb(0.18);
       c2.fillRect(cx, ly, pw, lh);
       c2.fillStyle = fg(F[o + 12]);
       c2.fillText(uiPreedit, cx, ly + lh / 2);

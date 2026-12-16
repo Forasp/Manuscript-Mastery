@@ -3410,8 +3410,39 @@ static void test_ui_text_area() {
     // COMPOSITION, and what it is
     CHECK(f.ui.type_of(ta) == UI_TEXTAREA);
     CHECK(f.comps.has(u32(f.ui.type_text()), ta) && f.comps.has(u32(f.ui.type_image()), ta));
-    CHECK(f.comps.type(tt).field_count == 9);
+    CHECK(f.comps.type(tt).field_count == 12);
     CHECK(std::strcmp(f.ui.placeholder_of(ta), "Notes on this room") == 0);
+    {   // ONE MADE AT RUN TIME: its hint, its events and its selection's colour set from code
+        const int t2 = f.ui.add(cv, UI_TEXTAREA);
+        f.ui.set(t2, UIF_OFFSET_T, 400); f.ui.set(t2, UIF_OFFSET_R, -220); f.ui.set(t2, UIF_OFFSET_B, -500);
+        f.ui.set_placeholder(t2, "Write here.");
+        CHECK(std::strcmp(f.ui.placeholder_of(t2), "Write here.") == 0);
+        f.ui.set_event_of(t2, 0, "t2.commit"); f.ui.set_event_of(t2, 1, "t2.change"); f.ui.set_event_of(t2, 2, "t2.submit");
+        f.ui.solve(1000, 600);
+        f.ui.set_focus(t2);
+        f.ui.insert_text("a");
+        CHECK(f.ui.key(UIK_ENTER, false, true));
+        f.ui.solve(1000, 600);
+        f.ui.set_focus(-1);
+        f.ui.solve(1000, 600);
+        bool change = false, submit = false, commit = false;
+        while (f.ui.poll_event(ev, int(sizeof ev))) {
+            change |= !std::strcmp(ev, "t2.change"); submit |= !std::strcmp(ev, "t2.submit"); commit |= !std::strcmp(ev, "t2.commit");
+        }
+        CHECK(change && submit && commit);
+        f.ui.set_event_of(btn, 0, "btn.go");
+        CHECK(std::strcmp(f.ui.event_of(btn), "btn.go") == 0);
+        f.ui.set(t2, UIF_SEL_R, 0.8f);
+        static float dl[UiSystem::DEFAULT_MAX_NODES * UI_DRAW_FLOATS];
+        const int n = f.ui.build_draw_list(dl, UiSystem::DEFAULT_MAX_NODES);
+        for (int i = 0; i < n; ++i) {
+            const float* o = dl + i * UI_DRAW_FLOATS;
+            if (int(o[22]) == t2) CHECK(o[49] == 0.8f && std::fabs(o[50] - 0.565f) < 1e-6f && std::fabs(o[51] - 0.886f) < 1e-6f);
+            if (int(o[22]) == btn) CHECK(o[49] == 0.f && o[51] == 0.f);
+        }
+        f.ui.remove(t2);
+        f.ui.solve(1000, 600);
+    }
     CHECK(f.ui.focusable(ta) && f.ui.navigable(ta) && !f.ui.focusable(btn));
     CHECK(std::strcmp(f.ui.text_of(ta), "") == 0);
 
