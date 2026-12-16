@@ -1852,6 +1852,7 @@ static void idle_fall_check() {
 #include "slice_labels.inc"
 #include "slice_lid.inc"
 #include "slice_reach.inc"
+#include "slice_names.inc"
 // WHAT THE CROSSHAIR IS ON IS WHAT IS PICKED, and a book is in the hands at its own size (the v0.1.2 playtest: a red book
 // lying on a case box was offered while the box was squarely under the crosshair; case boxes stood inside each other)
 static void pick_and_size_check() {
@@ -2278,6 +2279,14 @@ int main() {
     if (const char* lb = std::getenv("MM_SLICE_LABELS_ONLY"); lb && *lb == '1') {   // (the cases' labels: seconds)
         g_pl = E("Librarian");
         labels_check();
+        std::printf("mm_slice: %d checks, %d failed\n", g_checks, g_fail);
+        return g_fail;
+    }
+    if (const char* nm = std::getenv("MM_SLICE_NAMES_ONLY"); nm && *nm == '1') {   // (what the hover calls things, the chair's drawer, a board let go: seconds)
+        g_pl = E("Librarian");
+        names_check();
+        chair_drawer_check();
+        board_check();
         std::printf("mm_slice: %d checks, %d failed\n", g_checks, g_fail);
         return g_fail;
     }
