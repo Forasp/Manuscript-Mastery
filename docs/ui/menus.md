@@ -16,6 +16,8 @@ still use the HUD's shared panel and move here one at a time.
 - A menu draws itself with `panel`, `label`, `text`, `icon` and `line`, in the order they lie. Nodes are kept from one drawing to the
   next, and a menu draws only when something it shows has changed.
 - A panel with a `hit` takes the pointer. `clicked()` and `hovered()` name it.
+- **A menu has no keys of its own.** One key or button belongs to one action: given to a second in `project.json`, the first loses it
+  everywhere. Use an action the game has, or the pad's nav verbs. `mm_tests` fails when two actions share a key.
 - The keeper stands still under a full-screen menu, and nothing in the world answers a key. It counts as a menu for possession, as the
   journal does.
 
@@ -23,7 +25,7 @@ still use the HUD's shared panel and move here one at a time.
 |---|---|---|
 | The menu's own key, Esc | B | Closes it |
 | Another menu's key | X, Y | Opens that one instead |
-| Q, E | LB, RB | The page before, the next page |
+| Z, X | LT, RT (LB, RB too) | The page before, the next page: the keys that turn a book's pages |
 | Arrows | D-pad | Choose |
 | Enter | A | Take |
 
