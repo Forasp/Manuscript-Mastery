@@ -5,6 +5,7 @@
    under it, and no face of the piece's back runs through it. (The Register Case's registers hung up to 9 cm over the shelf's edge.)
 2. Every lamp, prop and loose thing rests on something, its base neither over empty air nor sunk in what it stands on. (The
    Vestibule's desk lamp hung in the air inside the horseshoe desk.) Things hung on a wall or a hook are listed in HUNG.
+   Nor is a loose thing balanced on a thin edge (the seven painted boards stood on theirs).
    A place in PLACES, where something is put down, has a top under it too.
 3. A kit piece is drawn with all its parts. (The Still Room's salt crock was its lid alone.)
 
@@ -29,10 +30,10 @@ BUILDING = re.compile(r'SM_(Wall|Floor|Ceiling|Bookcase|Gallery|Mezzanine|Railin
 BOOK = re.compile(r'SM_(Book|Vol)_')
 # Held by a wall, a hook, a hinge or another piece's frame, not by what is under them
 HUNG = re.compile(r'SM_(HangingLamp|LampBracket|PictureHook|PortraitFrame|PegRail|ChartRail|WallHook|Flame_Small|FireFlames\w*|LocusLedge|'
-                  r'LocusWindowPanel|ClockFace_\w+|ClockHand_Quill|BookDrop_Plate|BookDrop_HopperLid|DateWheel|LetterDial|LockDial|'
+                  r'LocusWindowPanel|ClockFace_\w+|ClockHand_Quill|BookDrop_Plate|BookDrop_HopperLid|ChairDrawer|DateWheel|LetterDial|LockDial|'
                   r'WordWheel_\d|HouseDial|Bell_Drowned|LampRoom_Lens|SmallHerbBundle|SmallOilskinCoat|SmallGarland|KeepsakeShelf|BedsideShelf|'
-                  r'FiveSlotShelf|Ladder_Fixed_\w+|ShelfRibbon|GreatLectern_Lid|Globe|MapDrawer|PressPlaten|Doc_ForYouIfYouEverEat|'
-                  r'Doc_TheSlotPlate|Doc_TheGoodSparesLabel|Screen_Lattice_4m|LodestoneNeedle|Bed_\w+|Bedspread_\w+|Plush_Calico)(-\d+)?$')
+                  r'FiveSlotShelf|Ladder_Fixed_\w+|ShelfRibbon|GreatLectern_Lid|Globe|MapDrawer|ChairDrawer|PressPlaten|Doc_ForYouIfYouEverEat|'
+                  r'Doc_TheSlotPlate|Doc_TheGoodSparesLabel|Screen_Lattice_4m|LodestoneNeedle|CageDoor|FilingsOutline|Bed_\w+|Bedspread_\w+|Plush_Calico)(-\d+)?$')
 # Pieces by name: notes pencilled on a wall, a door, a pane or a grate, shown when they are found; a dial's hand
 HUNG_NAMES = {'Pencil on the Clock Wall', 'Daylight (the high window)', 'Bannocks on the Girdle', 'Lamp lit (on the glass)',
               'The Eleventh Canvas (pencil)', 'Rail Card (pencil)', 'Wound Key (clock door)', 'Oh. There you are. (pencil)',
@@ -258,6 +259,20 @@ def rests(t, near):
         if g < -SUNK else 'most of its base is past the edge of what holds it'
 
 
+def on_edge(t):
+    """How thin a thing is and how high it stands, for a card, a board or a sheet with nothing but balance to keep it up; else None."""
+    pts, y, top = [], t.box()[0][1], t.box()[1][1]
+    for n, s in t.parts:
+        m = mesh(n)
+        if m:
+            pts += [(p[0], p[2]) for p in (turn(t.rot, [c * s for c in v]) for v in {v for f in m.tris for v in f})]
+    if len(pts) < 2:
+        return None
+    thin = min(max(d) - min(d) for d in ([x * math.cos(a) + z * math.sin(a) for x, z in pts] for a in (math.pi * k / 36 for k in range(36))))
+    wide = max(max(d) - min(d) for d in ([x * math.cos(a) + z * math.sin(a) for x, z in pts] for a in (math.pi * k / 36 for k in range(36))))
+    return (thin, top - y) if thin < 0.03 and top - y > 2 * thin and top - y > 0.03 and wide > 2 * thin else None
+
+
 # the tests themselves, on a made-up shelf (0.4 deep, its top at 1 m, a back at z 0.2) and a made-up lamp
 def flat(x0, x1, z0, z1, y):
     return [((x0, y, z0), (x1, y, z0), (x1, y, z1)), ((x0, y, z0), (x1, y, z1), (x0, y, z1))]
@@ -277,6 +292,15 @@ def made_up():
         lamp.parts = [('made-up lamp', 1)]
         if (rests(lamp, lambda x, z: [shelf, lamp]) == '') != want:
             fail(f'the made-up lamp: at {at} it should {"pass" if want else "fail"}')
+
+
+    board = [((-.1, y, -.01), (.1, y, -.01), (.1, y, .01)) for y in (0, .16)] + [((-.1, y, -.01), (.1, y, .01), (-.1, y, .01)) for y in (0, .16)]
+    MESHES['made-up board'] = Mesh(board)
+    for rot, want in ((none, True), ((math.sqrt(.5), 0, 0, math.sqrt(.5)), False)):
+        b = Thing('board', [0, 1, 0], rot, '')
+        b.parts = [('made-up board', 1)]
+        if bool(on_edge(b)) != want:
+            fail(f'the made-up board {"on its edge" if want else "on its back"} is {"not " if want else ""}taken for one balanced on its edge')
 
 
 made_up()
@@ -322,6 +346,8 @@ for t in things:
         if any(abs(q.box()[1][1] - lo[1]) < 0.02 and q.box()[0][0] - 0.1 < hi[0] and q.box()[1][0] + 0.1 > lo[0]
                and q.box()[0][2] - 0.1 < hi[2] and q.box()[1][2] + 0.1 > lo[2] for q in loose.get(cell(t.pos[0], t.pos[2]), ())):
             why = ''
+    if not why and (edge := on_edge(t)):
+        why = f'it stands {edge[1] * 100:.0f} cm high on its edge, {edge[0] * 1000:.0f} mm thin, held up by nothing'
     if why and t.item in KNOWN:
         known.add(t.item)
     elif why:
