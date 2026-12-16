@@ -203,7 +203,7 @@ void draw_tabs(const SpellView& v) {
         const Rgb fg = on ? INK : TEXT_MID;
         icon(t.named ? BRANCHES[b].icon : "menu.unknown", x + 33.f, 154.f, 26.f, fg);
         label(x + 58.f, 124.f, nw, 60.f, nm, 21.f, fg, LEFT, DISPLAY, 1.f, 500, 0.05f);
-        label(x + 70.f + nw, 124.f, cw, 60.f, count, 20.f, fg, LEFT, BODY, 0.85f);
+        label(x + 70.f + nw, 124.f, cw, 60.f, count, 20.f, fg, LEFT, BODY, on ? 1.f : 0.85f, on ? 600 : 500);
         x += w + 12.f;
     }
 }
@@ -322,10 +322,15 @@ bool draw_chosen(const Tree& t, const SpellView& v) {
         half.bg = acc; half.bg_a = 0.18f; half.radius = 11.f;
         panel(IX + IW / 2.f, y + 1.f, IW / 2.f - 1.f, 78.f, half);
         panel(IX, y, IW, 80.f, o);
-        label(IX + 18.f, y + 14.f, 160.f, 24.f, word(b, sizeof(b), "now", "Now"), 18.f, TEXT_LOW);
-        label(IX + 18.f, y + 38.f, IW / 2.f - 24.f, 28.f, card.part[2], 21.f, TEXT_MID, LEFT, DISPLAY);
-        label(IX + IW / 2.f + 18.f, y + 14.f, 160.f, 24.f, word(b, sizeof(b), "with_this", "With this"), 18.f, TEXT_MID);
-        label(IX + IW / 2.f + 18.f, y + 38.f, IW / 2.f - 24.f, 28.f, card.part[3], 21.f, TEXT_HI, LEFT, DISPLAY);
+        // (once it is taken, what it gives is what there is now)
+        const bool has = shown == TAKEN;
+        auto half_of = [&](float x, const char* head, const char* value, Rgb hc, Rgb vc) {
+            const float room = IW / 2.f - 36.f, vw = width_of(value, 21.f, DISPLAY);      // (a long cost, "2 teja + 1 lamp oil", drawn smaller)
+            label(x + 18.f, y + 14.f, room, 24.f, head, 18.f, hc);
+            label(x + 18.f, y + 38.f, room, 28.f, value, vw > room ? 21.f * room / vw : 21.f, vc, LEFT, DISPLAY);
+        };
+        half_of(IX, has ? word(b, sizeof(b), "before", "Before") : word(b, sizeof(b), "now", "Now"), card.part[2], TEXT_LOW, TEXT_MID);
+        half_of(IX + IW / 2.f, has ? word(b, sizeof(b), "now", "Now") : word(b, sizeof(b), "with_this", "With this"), card.part[3], TEXT_MID, TEXT_HI);
         y += 80.f;
     }
     auto fact = [&](const char* head, const char* body) {

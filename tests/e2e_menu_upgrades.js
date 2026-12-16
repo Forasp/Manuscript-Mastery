@@ -77,7 +77,7 @@ const PAD = () => {
     const before = await frameMs();
     await key('KeyU', 25);
     check(await open(), 'U opens the Upgrades menu');
-    await shot('01_order_1080');
+    await shot('01_opened');
     const unfound = SPELLS.filter(s => (s.upgrades || []).length && !KNOWN.includes(s.id));
     let drawn = 0;
     const after = await frameMs();
