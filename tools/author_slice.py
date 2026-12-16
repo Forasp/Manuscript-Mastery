@@ -10,6 +10,10 @@ books as rigid bodies (covers from project/assets/cover_variants.json), the room
 when the engine has it, its reverb. A repeatable recipe: it never writes a scene file itself.
 
   python tools/author_slice.py [--server URL] [--token-file F] [--dry-run]
+  python tools/author_slice.py --offline [--ops-file F] [--dry-run]
+
+--offline needs no dev server: it applies the same ops with the engine's headless session (bliss/tools/scene_api.js,
+bliss/docs/agent-api.md) and the web build's engine, which must be built from these sources.
                                [--writing build/native/generated/writing_data]
 
 PLACEMENT (art-scale-portals.md / game-core-scale-reply.md in the notes folder): room n of the index
@@ -25,7 +29,9 @@ import math
 import os
 import random
 import re
+import subprocess
 import sys
+import tempfile
 import urllib.error
 import urllib.request
 
@@ -2909,12 +2915,44 @@ def load_book_tables():
         pass
 
 
+def headless(engine, *args):
+    """One run of the engine's headless session on this project's scene; its JSON reply."""
+    env = dict(os.environ, BLISS_PROJECTS_DIR=os.path.join(ROOT, 'project'))
+    r = subprocess.run(['node', os.path.join(ROOT, 'bliss', 'tools', 'scene_api.js'), '--engine', os.path.abspath(engine),
+                        '--project', PROJECT, *args], env=env, capture_output=True, text=True, encoding='utf-8')
+    if r.returncode:
+        raise SystemExit('scene_api failed: ' + (r.stderr or r.stdout)[-2000:])
+    return json.loads(r.stdout[r.stdout.index('{'):])
+
+
+def offline_call(a):
+    """The server's four answers this tool asks for, from the headless session."""
+    def call(method, path, body=None):
+        if path.startswith('/api/schema'):
+            return {'components': headless(a.engine, '--schema'), 'ui': {'types': ['rich']}}
+        if path.startswith('/api/scenes'):
+            return [f[:-7] for f in os.listdir(os.path.join(ROOT, 'project', 'scenes')) if f.endswith('.bscene')]
+        if path.startswith('/api/tree'):
+            return {'tree': headless(a.engine, '--scene', SCENE, '--tree')}
+        if path == '/api/author':
+            f = a.ops_file or os.path.join(tempfile.mkdtemp(prefix='mm-author-'), 'ops.json')
+            with open(f, 'w', encoding='utf-8') as out:
+                json.dump(body['ops'], out, separators=(',', ':'))
+            print('ops:', f)
+            return headless(a.engine, '--scene', SCENE, '--ops', f) if body['save'] else {'ok': True}
+        raise SystemExit(f'--offline has no {method} {path}')
+    return call
+
+
 def main():
     global HAS_FX, HAS_RICH, HAS_REGIONS, HAS_REVERB, HAS_FONTS
     ap = argparse.ArgumentParser()
     ap.add_argument('--server', default='http://127.0.0.1:8315')
     ap.add_argument('--token-file', default=os.environ.get('BLISS_TOKEN_FILE', ''))
     ap.add_argument('--dry-run', action='store_true')
+    ap.add_argument('--offline', action='store_true')
+    ap.add_argument('--engine', default=os.path.join(ROOT, 'build', 'web', 'bliss', 'bliss.js'))
+    ap.add_argument('--ops-file', default='')
     ap.add_argument('--writing', default=os.path.join(ROOT, 'build', 'native', 'generated', 'writing_data'))
     a = ap.parse_args()
     load_book_tables()
@@ -2951,6 +2989,8 @@ def main():
         except urllib.error.HTTPError as e:
             return json.loads(e.read() or b'{}')
 
+    if a.offline:
+        call = offline_call(a)
     schema = call('GET', '/api/schema')
     comps_known = schema.get('components') or {}
     HAS_FX = 'ParticleEmitter' in comps_known and 'Decal' in comps_known
