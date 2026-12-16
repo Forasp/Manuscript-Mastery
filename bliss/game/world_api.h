@@ -1388,6 +1388,8 @@ enum : int { CAPTION_KEY = 0, CAPTION_DETAIL = 1 };
 int  world_caption(const char* text, int kind, int ms, int source);
 void world_caption_end(int id);
 void world_captions_clear();
+// the band's lower edge for now, a fraction of the height (a full-screen menu moves it off what it shows); 0: the project's
+void world_captions_band(float y);
 // the player's setting: 0 off, 1 key events (the default), 2 every sound
 int  world_captions_mode();
 void world_captions_set_mode(int mode);
