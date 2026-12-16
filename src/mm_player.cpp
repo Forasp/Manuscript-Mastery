@@ -1439,11 +1439,13 @@ int g_load_watch = 0;
 bool g_ngplus_after_load = false;
 // THE TITLE STAYS UP UNTIL THE SAVE IS THERE (Continue pressed within half a second of a fresh page's title: the title went at
 // once, and for a second or so the player saw a bare wall and the clock of a house not begun). 0 no load asked from the
-// title; 1 asked: the title holds, its Continue row saying so, and takes no press; then the frames the loaded house is
-// still drawn behind it once it has landed. A load that fails leaves the title up, with the reason
+// title; 1 asked: the title holds, its Continue row saying so, and takes no press; 2 landed: it holds until what the keeper
+// will see is there to draw (world_view_ready: its meshes and their first textures; a fresh page is still fetching them for a
+// second or two), 8 s at the most. A load that fails leaves the title up, with the reason
 int g_title_loading = 0;
 const char* g_title_failed = nullptr;             // why the last one asked did not load, in a word or two: on the Continue row until another is asked
-constexpr int TITLE_UNCOVER_FRAMES = 12;
+double g_title_landed_ms = 0.0;
+constexpr double TITLE_HOLD_MS = 8000.0;
 // nullptr: saved; else why not, in a sentence (said on the HUD here, and in the shell's message: page_hook)
 const char* quick_save() {
     static char why[160];
@@ -1897,6 +1899,8 @@ static int container_item(int hopper, const float* eye, const float* fwd, int he
 // takes seconds; the fade and the hold-to-drop count milliseconds (dt_ms).
 bool mm_frame(double now_ms, float dt) {
     const float dt_ms = dt * 1000.f;
+    // (the house a load builds again has its title hidden, as authored: up again in the same frame, so nothing shows between)
+    if (g_title == 1 && g_title_loading) if (const int root = find_object("Title"); root >= 0) game::world_ui_set(root, bliss::UIF_VISIBLE, 1.f);
     if (g_load_watch > 0) {
         const int st = game::world_deserialize_status();
         if (st < 0) {
@@ -1916,7 +1920,7 @@ bool mm_frame(double now_ms, float dt) {
             // A SAVE MADE FROM THE PAUSE CARD (Save and quit, the usual one) HOLDS A PAUSED HOUSE: played on from, its clock
             // and its run timer stood still until the card was opened and closed again. It runs, unless a card is up here
             if (!g_pause_open && g_title != 1) game::world_cmd_game(OP_PAUSE, body_for_slot(0), 0, 0, 0, 0);
-            if (g_title_loading) { g_title_loading = 1 + TITLE_UNCOVER_FRAMES; game::world_cmd_game(OP_PAUSE, body_for_slot(0), 1, 0, 0, 0); }
+            if (g_title_loading) { g_title_loading = 2; g_title_landed_ms = now_ms; game::world_cmd_game(OP_PAUSE, body_for_slot(0), 1, 0, 0, 0); }
             title_ngplus_landed(now_ms);                 // (its new run is begun behind the title too)
         }
         else if (--g_load_watch == 0 && g_title_loading) {
@@ -2052,7 +2056,7 @@ bool mm_frame(double now_ms, float dt) {
         };
         bool admitted = false;
         if (g_title_loading) {
-            if (g_title_loading > 1 && !g_run.active && --g_title_loading == 1) close_title();
+            if (g_title_loading > 1 && !g_run.active && (game::world_view_ready() || now_ms - g_title_landed_ms > TITLE_HOLD_MS)) close_title();
         } else if (sound_panel_open()) {
             // Settings has the keys and the pointer (sound_panel_frame below). BACK TO THE TITLE: Esc or the pad's B here;
             // Back or a click off the panel there (the live build froze here: Settings opened from the title under the title's own screen, and nothing
