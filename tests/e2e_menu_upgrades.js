@@ -4,8 +4,9 @@
 //   * every one of spells.json's upgrades is a node of the tree, branch by branch, with its price or "taken";
 //   * NO NAME OF A WORKING NOT FOUND is in any UI node, shown or not; Novel asleep, the Novel branch does not name Novel;
 //   * the mouse: a tab, a node, the button that buys (the teja goes, the step is taken), the close button;
-//   * the keyboard: the arrows, Q and E, Enter, Esc (which opens no pause card), U; the keeper does not walk under it;
-//   * the pad: the D-pad, LB / RB, A, B;
+//   * the keyboard: the arrows, Z and X, Enter, Esc (which opens no pause card), U; the keeper does not walk under it;
+//   * the pad: the D-pad, LT / RT and LB / RB, A, B;
+//   * no game action behind it: Q casts nothing, E and G take and drop nothing; closed, E picks up and Q casts as ever;
 //   * nothing up has no size, nothing hangs off the screen, at 1920x1080 and 1280x720; the frame's time with it open.
 //
 //   node tests/e2e_menu_upgrades.js [--web build/web/bliss] [--no-publish] [--shots <dir>]
@@ -93,11 +94,11 @@ const PAD = () => {
       check(!off.length, `branch ${b + 1}: every word on the screen`, off.map(n => n.s).join(' | '));
       if (b === 0) check(shown.some(n => n.s === 'Not yet found'), 'what is not found says so');
       await shot(`02_branch_${b + 1}`);
-      await key('KeyE', 12);
+      await key('KeyX', 12);
     }
     check(drawn + 2 === SPELLS.reduce((a, s) => a + (s.upgrades || []).length, 0), `all the game's upgrades are in the tree (${drawn} steps and Novel's two tricks)`);
     // THE RIGHT FACE (a reused node kept its last one): the page draws each label in the family the engine has for it
-    await key('KeyQ', 8); await key('KeyE', 8);
+    await key('KeyZ', 8); await key('KeyX', 8);
     const faces = await H.evaluate(() => { const bad = []; for (const k of Object.keys(uiFontCache)) if (uiFontCache[k] !== UTF8ToString(Module._bliss_ui_font(+k))) bad.push(k); return bad; });
     check(!faces.length, 'every label is drawn in its own face', faces.length + ' are not');
     await game.drawn(H, r, 'the Upgrades menu');
@@ -143,6 +144,32 @@ const PAD = () => {
     check(!(await open()) && !!(await find(/^In your hands$/)), 'B, from it, opens the bag instead'); await key('KeyB', 15);
     await key('KeyU', 15); await clickOn(/^Close$/);
     check(!(await open()), 'its close button closes it');
+    // ---- NO GAME ACTION BEHIND IT, and each key its own again once it is closed (a key the menu had taken was lost to the game) ----
+    const doing = () => H.evaluate(() => (/one-shot ([^,]+)/.exec(UTF8ToString(Module._mm_debug_hands_text())) || [])[1]);
+    const casts = async () => { await H.keyboard.press('KeyQ'); for (let k = 0; k < 40; k += 2) { if (/^cast/.test(await doing() || '')) return true; await game.frames(H, 2); } return false; };
+    await game.frames(H, 60);
+    let book = -1;
+    for (const id of ['loop-diary-of-a-june-snow.v1', 'register-of-keepers-eighth', 'register-of-keepers-ninth', 'register-of-keepers-tenth']) {
+      const e = await game.byField0(H, 'MMItem', id); if (!(e >= 0)) continue;
+      const q = await game.where(H, e);
+      await game.standBy(H, pl, e, [q[0] + 1, 0, q[2]]); await game.frames(H, 20);
+      const m = await game.where(H, pl), dx = q[0] - m[0], dy = q[1] - (m[1] + 1.6), dz = q[2] - m[2];
+      await H.evaluate(([y, p]) => Module._mm_debug_look(y, p), [Math.round(Math.atan2(dx, dz) * 1000), Math.round(Math.atan2(-dy, Math.hypot(dx, dz)) * 1000)]); await game.frames(H, 20);
+      await H.keyboard.press('KeyE'); await game.frames(H, 50);
+      if (await held() >= 0) { book = await held(); break; }
+    }
+    check(book >= 0, 'in play E picks a book up');
+    await key('KeyU', 20);
+    const b0 = await name(), t2 = await teja();
+    check(!(await casts()) && await teja() === t2 && await name() === b0, 'under the menu Q casts nothing, and changes no branch');
+    await key('KeyE', 15); await key('KeyG', 15); await key('KeyR', 15);
+    check(await held() === book && await name() === b0, 'E, G and R neither take, drop nor turn what is held');
+    await key('KeyX', 12); const b1 = await name(); await key('KeyZ', 12); const b2 = await name();
+    check(b0 && b1 !== b0 && b2 === b0, 'X goes to the next branch and Z comes back', [b0, b1, b2].join(' / '));
+    await key('KeyU', 20);
+    check(await casts(), 'closed, Q casts again');
+    await game.frames(H, 60); await key('KeyG', 40);
+    check(await held() < 0, 'and G sets the book down');
     // ---- the pad ----
     await H.evaluate(PAD);
     const press = async k => { await H.evaluate(k => __press(k, true), k); await game.frames(H, 5); await H.evaluate(k => __press(k, false), k); await game.frames(H, 12); };
@@ -150,6 +177,8 @@ const PAD = () => {
     check(await open(), 'on a pad: the bag, then RB twice');
     const p0 = await name(); await press(5); const p1 = await name(); await press(12); const p2 = await name();
     check(p0 !== p1 && p1 !== p2, 'RB turns to the next branch, the D-pad moves');
+    await press(7); const p3 = await name(); await press(6); const p4 = await name();
+    check(p3 !== p2 && p4 !== p3, 'RT and LT turn the branches too');
     await shot('06_pad');
     await press(1);
     check(!(await open()), 'B closes it');

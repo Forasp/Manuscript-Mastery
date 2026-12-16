@@ -392,8 +392,8 @@ bool draw_chosen(const Tree& t, const SpellView& v) {
     panel(IX, by, IW, 64.f, bt);
     const float sw = width_of(say, 21.f, DISPLAY, 0.04f);
     label(IX, by, IW, 64.f, say, sw > IW - 40.f ? 21.f * (IW - 40.f) / sw : 21.f, can ? INK : hex(0xD9D1BE), CENTER, DISPLAY, 1.f, 500, 0.04f);
-    label(IX, by + 78.f, IW, 24.f, pad() ? word(b, sizeof(b), "keys_pad", "D-pad moves, A takes, LB and RB change branch")
-                                        : word(b, sizeof(b), "keys", "Arrows move, Enter takes, Q and E change branch"), 18.f, TEXT_LOW, CENTER);
+    label(IX, by + 78.f, IW, 24.f, pad() ? word(b, sizeof(b), "keys_pad", "D-pad moves, A takes, LT and RT change branch")
+                                        : word(b, sizeof(b), "keys", "Arrows move, Enter takes, Z and X change branch"), 18.f, TEXT_LOW, CENTER);
     return can;
 }
 
@@ -438,7 +438,7 @@ void menu_upgrades(const bliss::InputSystem& in, int body, PlayerState* p, bool 
     Tree t = tree_of(g_branch, v);
     if (!g_was_up) { g_was_up = true; choose_first(t); }
     static unsigned short a_prev = 0xFFFF, a_next = 0xFFFF;
-    if (a_prev == 0xFFFF) { a_prev = game::game_action_id("MenuPrev"); a_next = game::game_action_id("MenuNext"); }
+    if (a_prev == 0xFFFF) { a_prev = game::game_action_id("PagePrev"); a_next = game::game_action_id("PageNext"); }      // (the keys that turn a book's pages)
     auto key = [&](unsigned short a, int verb) {
         if (game::world_nav_active() && game::world_nav_pressed(verb)) return true;
         for (u32 i = 0; i < in.event_count(); ++i) if (a != 0xFFFF && in.events()[i].action == a && in.events()[i].type == bliss::EV_PRESSED) return true;
