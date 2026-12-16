@@ -12,6 +12,7 @@ READABLE TEXT, and `shell/game.html` ▸ drawCaptions / applyA11y.
 ```cpp
 int  world_caption(const char* text, int kind, int ms, int source);   // CAPTION_KEY / CAPTION_DETAIL
 void world_caption_end(int id);          // a loop that stopped: fade it now
+int  world_caption_next(int id, const char* text, int ms);   // a speaker's next words, in the place of the last
 void world_captions_clear();
 int  world_captions_mode();  void world_captions_set_mode(int mode);  // 0 off, 1 key (default), 2 every sound
 ```

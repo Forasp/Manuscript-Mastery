@@ -1381,6 +1381,9 @@ void  world_ui_set_scale(float s);
 enum : int { CAPTION_KEY = 0, CAPTION_DETAIL = 1 };
 int  world_caption(const char* text, int kind, int ms, int source);
 void world_caption_end(int id);
+// The next words of one speaker: caption `id` says `text` now, where it stood, for `ms` -- no second line over a fading first.
+// A caption that has gone is asked for afresh. Returns its id, 0 when the player's mode does not show it.
+int  world_caption_next(int id, const char* text, int ms);
 void world_captions_clear();
 // the player's setting: 0 off, 1 key events (the default), 2 every sound
 int  world_captions_mode();

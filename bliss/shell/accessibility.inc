@@ -80,6 +80,18 @@ int world_caption(const char* text, int kind, int ms, int source) {
 void world_caption_end(int id) {
     for (auto& c : g_captions) if (int(c.id) == id && c.left_ms > 300) c.left_ms = 300;   // fades out
 }
+int world_caption_next(int id, const char* text, int ms) {
+    if (!text || !*text) return 0;
+    for (auto& c : g_captions) {
+        if (id <= 0 || int(c.id) != id) continue;
+        c.text = text;
+        if (c.text.size() > 160) c.text.resize(160);
+        c.left_ms = double(ms <= 0 ? 3500 : ms > 60000 ? 60000 : ms);
+        c.total_ms = c.left_ms + 150.0;                // (up already: it does not fade in again)
+        return id;
+    }
+    return world_caption(text, CAPTION_KEY, ms, -1);
+}
 void world_captions_clear() { g_captions.clear(); }
 int  world_captions_mode() { return g_captions_mode; }
 void world_captions_set_mode(int mode) {
