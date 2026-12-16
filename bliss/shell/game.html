@@ -315,7 +315,7 @@ function initWebGL2() {
       vec3 v = normalize(uEye - vW);
       vec3 base = mix(vC, texture(uTex, vUV).rgb * (0.62 + 0.55 * vC), uUseTex);
       float diff = max(dot(n, l), 0.0);
-      float rim = pow(1.0 - max(dot(n, v), 0.0), 2.5);
+      float rim = pow(clamp(1.0 - dot(n, v), 0.0, 1.0), 2.5);
       vec3 c = base * (0.25 + 0.9 * diff * uLightCol) + base * rim * mix(1.6, 0.9, uUseTex);
       frag = vec4(c, 1.0);
     }`);
