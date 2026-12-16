@@ -758,7 +758,6 @@ bool use_object(PlayerState* p, int pe, int target) {
             std::snprintf(ev, sizeof(ev), "bell.ring.%d", int(u->answer / 1000));
             sfx_event(catalog().audio.event(fact_hash(ev)) ? ev : "bell.ring", target);
         }
-        message(MSG_INFO, "%s sounds.", object_name(target));
         return true;
     }
     if (u->kind == UK_CHOICE) {                                 // the quilt, the curtains: the next option
@@ -766,14 +765,12 @@ bool use_object(PlayerState* p, int pe, int target) {
         u->face = (u->face + 1) % faces;
         choice_show(target, u);
         sfx_event("use.choice", target);                    // cloth and leather (the quilt, the curtains)
-        char opt[48];
-        message(MSG_INFO, "%s: %s.", object_name(target), choice_option(target, u, opt, sizeof(opt)));
         return true;
     }
     if (u->kind == UK_USE) {                                    // the cot, a drawer, the glue-pot
         if (u->act < 0) return true;
         const ActionDef& a = cat.actions[u->act];
-        if (use_spent(u)) { message(MSG_INFO, "There is nothing more here."); return true; }
+        if (use_spent(u)) return true;                 // (the prompt no longer offers it)
         if (!needs_hold(a)) { if (a.refuse[0]) message(MSG_WARN, "%s", a.refuse); return true; }
         if (!ledger_try_spend(a.cost)) { message(MSG_WARN, "You do not have what that takes."); return true; }
         ++u->count;
@@ -1051,7 +1048,7 @@ void grab(PlayerState* p, int pe, int target) {
         if (!in_reach(p, pe, target, l->radius)) return;
         char lamp[96];
         lamp_name(target, lamp, sizeof(lamp));
-        if (l->lit) { l->lit = 0; sfx(SFX_SNUFF, target); message(MSG_INFO, "You snuff %s.", lamp); return; }
+        if (l->lit) { l->lit = 0; sfx(SFX_SNUFF, target); return; }
         const char* fuel = game::W_table().get_str(u32(l->fuel));
         if (!std::strcmp(fuel, "kindle")) {                   // a hearth, a brazier under a vat: only the spell lights it
             message(MSG_INFO, "%s%s will not take from a match. It wants Kindle.", lamp[0] == 't' ? "T" : "", lamp[0] == 't' ? lamp + 1 : lamp);
@@ -1105,7 +1102,6 @@ void grab_item(PlayerState* p, int pe, int target, bool ignore_reach) {
         possession_end(hp, true);
         item_release_from(target, it->holder);
         it->mode = IM_LOOSE;
-        say(MSG_INFO, "copy_takes_from_fit", "You take the book out of your other hands, and the fit lets go.");
     }
     if (it->mode == IM_HELD || it->mode == IM_BAGGED) return;
     if (!ignore_reach && !item_in_reach(p, pe, target, it)) return;
@@ -1171,8 +1167,6 @@ void grab_item(PlayerState* p, int pe, int target, bool ignore_reach) {
     if (d && d->forbidden == FB_HOT && !forbidden_unlocked(d, nullptr, p, item_of(target))) { message(MSG_CURSE, "%s is hot to the touch.", d->name); sfx_event("closed.ash.too_hot", target); }
     if (d && d->forbidden == FB_HOT && !(it->flags & IF_DISPELLED)) sfx_event("closed.ash.held", target);   // the heat, carried with it until shelved
     if (d && d->curse >= 0 && catalog().curses[d->curse].kind == CK_HEAVY) sfx_event("curse.heavy", target);   // carried: the strain
-    else if (d && d->forbidden == FB_HOT && d->home_room >= 0 && catalog().rooms[d->home_room].has_ward)
-        message(MSG_INFO, "You take %s up in the tongs.", d->name);   // (no sound: writing cut the ash-tongs, 2026-11-28)
 }
 
 // A WHISPERS curse at work near this book: another item IN A HAND (design ruling: curses act only while held), whose
@@ -1266,7 +1260,6 @@ void auto_sort_around(int item, int count) {
         const bliss::Transform& w = game::W_entities().world(held_slots[j]);
         physics().place(books[j], w.pos, w.rot);
     }
-    if (moved) message(MSG_BOON, "The books beside it shuffle themselves into order.");
 }
 
 // (audio 47d1f9a3: a scroll's own open and close; the "reading" duck comes and goes with either pair by itself)
@@ -1524,7 +1517,7 @@ void hands_cmd(int op, int pe, int a, int b, int, int) {
         }
         SlotState* s = state_of<SlotState>(T.slot, a);
         if (!s || !in_world(a)) return;
-        if (!in_reach(p, pe, a, s->radius)) { say(MSG_WARN, "hands_out_of_reach", "That is out of reach."); return; }
+        if (!in_reach(p, pe, a, s->radius)) return;
         if (s->occupant >= 0 && s->occupant != item) { say(MSG_WARN, "hands_place_taken", "That place is taken."); return; }
         // TOO BIG FOR IT (FP-11): never offered by the aim; a command for it anyway (a peer's, an old build's) is refused
         if (!slot_fits(a, item)) { say(MSG_WARN, "hands_place_too_big", "It will not fit there."); return; }

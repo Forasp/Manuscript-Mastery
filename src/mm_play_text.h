@@ -11,10 +11,25 @@ namespace play {
 void prompt(const char* line, float marker_top);
 // the held thing, in the same form; "" nothing held
 void held(const char* line);
-// a line of teaching under the held thing's pill ("" none)
+// A MESSAGE (MsgKind: mm_world.h): a card on the right, at most three, the newest at the bottom, a symbol and a short second line. The same words
+// again while their card is up, or just gone, count up on it. A story's words, said by what the keeper looks at, stand in full
+// under the crosshair instead. `over_menu`: it answers a menu, and shows over it
+void message(int kind, const char* text, bool over_menu);
+// a card of its own making: an objective done
+void note(int kind, const char* icon, const char* title, const char* second);
+void skip();                                      // the cards up now are read (Enter)
+bool messages_up();
+// what F says of a thing: a card under the crosshair, up while the keeper looks at `entity` (or holds it); asked for again it goes
+void examine(const char* name, const char* text, int entity);
+// a line of teaching ("" none): a card of the noted kind, alone. tip_waits: not now, something else is up
 void tip(const char* line);
-// draws what was said this frame; nothing while `hidden` (a page, the journal or a menu has the floor)
-void frame(bool hidden);
+bool tip_waits();
+// the two chips under the room's name: the objective with its count, the spell chosen with its symbol, its cost and its key ("" none)
+void objective(const char* text, const char* count);
+void spell(const char* icon, const char* name, const char* cost, const char* key);
+
+// draws what was said this frame. `page`: a page, the journal or a menu has the floor, so nothing of the world's; `menu`: a menu holds the screen
+void frame(float dt_ms, bool page, bool menu);
 
 // the words drawn now, a line each, as one would read them: for the tests
 const char* debug_text();

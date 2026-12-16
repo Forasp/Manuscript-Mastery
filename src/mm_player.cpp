@@ -1482,7 +1482,7 @@ const char* quick_save() {
         game::world_persist_set("mm.save_note", note);
     }
     game::world_persist_flush();
-    message(MSG_INFO, "Saved (%d bytes).", n);
+    message(MSG_INFO, "Saved.");
     return nullptr;
 }
 int quick_save_read(const unsigned char** data) {
@@ -2189,7 +2189,7 @@ bool mm_frame(double now_ms, float dt) {
                         game::world_cmd_game(OP_PAUSE, pe, 1, 0, 0, 0);
                         g_title_sel = title_row_enabled(0) ? 0 : 1;
                         message(MSG_INFO, "Saved.");
-                    } else if (kept) message(MSG_INFO, "Saved. Close the tab to leave; Esc to play on.");
+                    } else if (kept) message(MSG_INFO, "Saved.");
                 }
             }
             if (pressed(in, A.export_save)) save_export(true);
@@ -2433,7 +2433,6 @@ bool mm_frame(double now_ms, float dt) {
     teach_frame(v, dt_ms);                             // the first hour's prompts (writing/teaching.yaml)
 
     // ---- verbs ----
-    if (look_lock_lost()) message(MSG_INFO, "Click to look around.");
     // (the click that resumed from the pause card asks for the pointer and is spent: it takes nothing in the world)
     // A CLICK WITH A MENU UP IS THE MENU'S (design ruling, 2026-12-10): it never asks for the lock and never takes the world (E, the
     // key, still takes: only the mouse's button is spent); the lock comes back as the last menu closes (below)
@@ -2481,7 +2480,7 @@ bool mm_frame(double now_ms, float dt) {
             if (what >= 0 && p->reading < 0) {
                 const ItemState* it = state_of<ItemState>(T.item, what);
                 if (it && it->cat >= 0 && !catalog().items[it->cat].is_book)
-                    if (const Catalog::Look* L = catalog().look_of(1, it->cat); L && L->examine[0]) { message(MSG_INFO, "%s", L->examine); what = -2; }
+                    if (const Catalog::Look* L = catalog().look_of(1, it->cat); L && L->examine[0]) { play::examine(display_name(what), L->examine, what); what = -2; }
             }
             // THE THING POINTED AT WINS F (the director's FP playtest, bug 6: with books in hand and "[F] examine" up for a pile on the
             // floor, F read the held book). The hover offers [F] examine for a thing with a look of its own (not an item,
@@ -2489,14 +2488,14 @@ bool mm_frame(double now_ms, float dt) {
             // when nothing pointed at offers F
             if (holding && p->reading < 0 && v.what != Q_ITEMS && v.what != Q_SLOTS && v.what != Q_LAMPS) {
                 if (const char* ex = examine_text(v.target >= 0 ? v.target : v.looked_at); ex && *ex) {
-                    message(MSG_INFO, "%s", ex);
+                    play::examine(display_name(v.target >= 0 ? v.target : v.looked_at), ex, v.target >= 0 ? v.target : v.looked_at);
                     what = -2;
                 }
             }
             if (what == -2) {}
             else if (holding || what >= 0 || p->reading >= 0) game::world_cmd_game(OP_READ, pe, what, 0, 0, 0);
             else if (const char* ex = examine_text(v.target >= 0 ? v.target : v.looked_at); ex && *ex)
-                message(MSG_INFO, "%s", ex);                  // EXAMINE: the thing's own line, on F
+                play::examine(display_name(v.target >= 0 ? v.target : v.looked_at), ex, v.target >= 0 ? v.target : v.looked_at);   // EXAMINE: the thing's own line, on F
         }
         const float wh = wheel_of(in, A.hold_wheel);
         if (wh != 0 && holding) game::world_cmd_game(OP_HOLD_DIST, pe, wh > 0 ? -UM(100) : UM(100), 0, 0, 0);
@@ -2885,7 +2884,6 @@ void player_cmd(int op, int e, int a, int b, int c) {
 #endif
         p->vy = 0;
         bring_held_along(p, e);
-        if (e == local_player()) say(MSG_INFO, "stuck.freed", "You are back on clear floor.");
         return;
     }
     if (op == OP_GOTO) {                        // the debug door: a body put at a point (milli METRES), in the tick

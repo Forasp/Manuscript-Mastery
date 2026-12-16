@@ -5,8 +5,10 @@
 #include <cstdio>
 #include <cstring>
 #include <string>
+#include <vector>
 
 #include "mm_menu_frame.h"
+#include "mm_view.h"
 
 namespace mm {
 namespace play {
@@ -123,16 +125,106 @@ void draw_held() {
     for (int i = 0; i < l.key_count; ++i) { at += GAP; key(l.keys[i], at, TOP + HIGH / 2.f, KEYS); at += key_width(l.keys[i], KEYS); }
 }
 
-void draw_tip() {
-    constexpr float SIZE = 20.f, PAD = 22.f, LINE = 26.f;
-    std::string t[2];
-    const int n = in_lines(g_tip.c_str(), SIZE, 700.f, 2, t);
-    float tw = 0.f;
-    for (int i = 0; i < n; ++i) tw = std::fmax(tw, width_of(t[i].c_str(), SIZE));
-    const float w = tw + 2 * PAD, h = float(n) * LINE + 18.f, x = MIDDLE - w / 2.f, y = g_held.empty() ? 32.f : 104.f;
-    panel(x, y, w, h, plate(14.f));
-    for (int i = 0; i < n; ++i) label(x, y + 9.f + float(i) * LINE, w, LINE, t[i].c_str(), SIZE, TEXT_MID, CENTER);
-    say(g_tip);
+// ---- the cards on the right ----
+struct Card { int kind = 0, count = 1; std::string icon, title, second; float age_ms = 0.f; bool over_menu = false; };
+std::vector<Card> g_cards;
+struct Centre { std::string head, body; int entity = -1; float left_ms = 0.f, away_ms = 0.f; };
+Centre g_examine, g_story;
+std::string g_goal, g_goal_count, g_spell_icon, g_spell, g_spell_cost, g_spell_key;
+constexpr Rgb WARN = hex(0xF0A37A), SECOND = hex(0xD9D1BE);
+constexpr size_t CARDS = 3;
+constexpr float JUST_GONE_MS = 4000.f;
+std::string g_gone; float g_gone_ms = 1e9f;       // the last card that went, for the same words again
+
+bool warning(int kind) { return kind == MSG_WARN || kind == MSG_CURSE; }
+const char* icon_of(int kind) {
+    switch (kind) {
+    case MSG_WARN: return "menu.warn";
+    case MSG_CURSE: return "marker.curse";
+    case MSG_BOON: return "marker.boon";
+    case MSG_PUZZLE: return "journal.lore";
+    case MSG_GAIN: return "item";
+    default: return "journal.note";
+    }
+}
+float hold_ms(const Card& c) {                            // a long line stays long enough to read; New Game Plus's quick text, less
+    const float n = float(c.title.size() + c.second.size());
+    return text_quick() ? 2000.f + n * 12.f : 5000.f + n * 35.f;
+}
+void add(Card&& c) {
+    for (Card& q : g_cards) if (q.title == c.title && q.second == c.second && q.kind == c.kind) { ++q.count; q.age_ms = 0.f; return; }
+    if (g_gone == c.title && g_gone_ms < JUST_GONE_MS) c.count = 2;
+    g_cards.push_back(std::move(c));
+    while (g_cards.size() > CARDS) g_cards.erase(g_cards.begin());
+}
+// one card at (x, y), the height it takes
+float draw_card(const Card& c, float x, float y) {
+    constexpr float WIDE = 430.f, ICON = 30.f, TX = 64.f, TW = WIDE - TX - 22.f;
+    const Rgb hue = warning(c.kind) ? WARN : accent();
+    std::string t = c.title;
+    if (c.count > 1) t += "  (" + std::to_string(c.count) + ")";
+    const float th = text_height(t.c_str(), 22.f, TW, 1.24f), sh = c.second.empty() ? 0.f : text_height(c.second.c_str(), 19.f, TW, 1.24f);
+    const float h = 14.f + th + sh + 16.f;
+    Box b = plate(14.f);
+    b.bg_a = 0.84f; b.border = hue; b.border_a = 1.f;
+    panel(x, y, WIDE, h, b);
+    icon(c.icon.empty() ? icon_of(c.kind) : c.icon.c_str(), x + 18.f + ICON / 2.f, y + h / 2.f, ICON, hue);
+    text(x + TX, y + 14.f, TW, t.c_str(), 22.f, TEXT_HI, 1.24f);
+    if (!c.second.empty()) text(x + TX, y + 14.f + th, TW, c.second.c_str(), 19.f, SECOND, 1.24f);
+    say(c.second.empty() ? t : t + "\n" + c.second);
+    return h;
+}
+void draw_cards(bool menu, const float extra[2]) {
+    const float x = 1450.f + extra[0];
+    float y = 272.f - extra[1];
+    bool any = false;
+    for (const Card& c : g_cards) if (!menu || c.over_menu) { y += draw_card(c, x, y) + 12.f; any = true; }
+    if (any || menu || g_tip.empty() || tip_waits()) return;
+    Card c;
+    c.title = g_tip;
+    draw_card(c, x, y);
+}
+
+// ---- under the crosshair: what F says of a thing, or a story's words ----
+void draw_centre(const Centre& c) {
+    constexpr float WIDE = 760.f, PAD = 36.f, W_TEXT = WIDE - 2 * PAD;
+    const float size = c.body.size() > 260 ? 24.f : 28.f, head = c.head.empty() ? 0.f : 33.f;
+    const float th = text_height(c.body.c_str(), size, W_TEXT, 1.32f), h = 24.f + head + th + 28.f, x = MIDDLE - WIDE / 2.f, y = 590.f;
+    panel(x, y, WIDE, h, plate(16.f));
+    if (head > 0.f) label(x, y + 20.f, WIDE, 28.f, c.head.c_str(), 19.f, accent(), CENTER, DISPLAY, 1.f, 500, 0.05f);
+    text(x + PAD, y + 24.f + head, W_TEXT, c.body.c_str(), size, TEXT_HI, 1.32f, CENTER, BODY, 500, true);
+    say(c.head.empty() ? c.body : c.head + ": " + c.body);
+}
+
+// ---- under the room's name: what to do, and the spell chosen ----
+void draw_chips(const float extra[2]) {
+    const float x = 46.f - extra[0];
+    float y = 276.f - extra[1];
+    if (!g_goal.empty()) {
+        constexpr float SIZE = 21.f, LINE = 25.6f, MOST = 430.f;
+        const float cw = g_goal_count.empty() ? 0.f : 14.f + width_of(g_goal_count.c_str(), 20.f);
+        std::string t[2];
+        const int n = in_lines(g_goal.c_str(), SIZE, MOST - 54.f - 20.f - cw, 2, t);
+        float tw = 0.f;
+        for (int i = 0; i < n; ++i) tw = std::fmax(tw, width_of(t[i].c_str(), SIZE));
+        const float w = 54.f + tw + cw + 20.f, h = 11.f + float(n) * LINE + 12.f;
+        panel(x, y, w, h, plate(14.f));
+        icon("hud.objective", x + 28.f, y + h / 2.f, 24.f, accent());
+        for (int i = 0; i < n; ++i) label(x + 54.f, y + 11.f + float(i) * LINE, tw + 8.f, LINE, t[i].c_str(), SIZE, TEXT_HI);
+        if (cw > 0.f) label(x + 54.f + tw + 14.f, y, cw + 8.f, h, g_goal_count.c_str(), 20.f, accent());
+        say(g_goal + (g_goal_count.empty() ? "" : "  " + g_goal_count));
+        y += h + 12.f;
+    }
+    if (!g_spell.empty()) {
+        const float nw = width_of(g_spell.c_str(), 20.f), cw = g_spell_cost.empty() ? 0.f : 12.f + width_of(g_spell_cost.c_str(), 18.f);
+        const float kw = g_spell_key.empty() ? 0.f : 12.f + cap_width(g_spell_key.c_str()), lead = g_spell_icon.empty() ? 18.f : 52.f, w = lead + nw + cw + kw + 18.f;
+        panel(x, y, w, 52.f, plate(26.f));
+        if (!g_spell_icon.empty()) icon(g_spell_icon.c_str(), x + 27.f, y + 26.f, 26.f, accent());
+        label(x + lead, y, nw + 8.f, 52.f, g_spell.c_str(), 20.f, TEXT_HI);
+        if (cw > 0.f) label(x + lead + nw + 12.f, y, cw + 8.f, 52.f, g_spell_cost.c_str(), 18.f, SECOND);
+        if (kw > 0.f) { Key k{}; std::snprintf(k.cap, sizeof(k.cap), "%s", g_spell_key.c_str()); key(k, x + lead + nw + cw + 12.f, y + 26.f, 20.f); }
+        say("Spell: " + g_spell + (g_spell_cost.empty() ? "" : "  (" + g_spell_cost + ")"));
+    }
 }
 
 void draw_prompt() {
@@ -162,16 +254,79 @@ void draw_prompt() {
 void prompt(const char* line, float marker_top) { g_prompt = line ? line : ""; g_marker_top = marker_top; }
 void held(const char* line) { g_held = line ? line : ""; }
 void tip(const char* line) { g_tip = line ? line : ""; }
+void objective(const char* text, const char* count) { g_goal = text ? text : ""; g_goal_count = count ? count : ""; }
+void spell(const char* icon, const char* name, const char* cost, const char* key) {
+    g_spell_icon = icon ? icon : ""; g_spell = name ? name : ""; g_spell_cost = cost ? cost : ""; g_spell_key = key ? key : "";
+}
 
-void frame(bool hidden) {
+static bool looked_at(int e) {
+    const FrameView& v = frame_view();
+    const PlayerState* p = state_of<PlayerState>(T.player, v.player);
+    return e >= 0 && (v.target == e || v.looked_at == e || (p && p->held == e));
+}
+void message(int kind, const char* text, bool over_menu) {
+    if (!text || !*text) return;
+    Card c;
+    c.kind = kind;
+    c.over_menu = over_menu;
+    if (*text == '\x01') if (const char* e = std::strchr(text, '\x02')) { c.icon.assign(text + 1, e); text = e + 1; }
+    const char* nl = std::strchr(text, '\n');
+    c.title = nl ? std::string(text, nl) : text;
+    if (nl) c.second = nl + 1;
+    const FrameView& v = frame_view();
+    if (kind == MSG_PUZZLE && !over_menu && (v.target >= 0 || v.looked_at >= 0)) {       // (a story told by what is looked at: every word, under the crosshair)
+        g_story = Centre{};
+        g_story.body = nl ? c.title + " " + c.second : c.title;
+        g_story.left_ms = text_quick() ? 2500.f + float(g_story.body.size()) * 15.f : 5000.f + float(g_story.body.size()) * 45.f;
+        g_examine = Centre{};
+        return;
+    }
+    add(std::move(c));
+}
+void note(int kind, const char* icon, const char* title, const char* second) {
+    Card c;
+    c.kind = kind; c.icon = icon ? icon : ""; c.title = title ? title : ""; c.second = second ? second : "";
+    add(std::move(c));
+}
+void skip() { g_cards.clear(); g_story = Centre{}; }
+bool messages_up() { return !g_cards.empty() || g_story.left_ms > 0.f; }
+void examine(const char* name, const char* text, int entity) {
+    if (g_examine.entity == entity && !g_examine.body.empty()) { g_examine = Centre{}; return; }
+    g_examine = Centre{};
+    g_examine.head = name ? name : "";
+    g_examine.body = text ? text : "";
+    g_examine.entity = entity;
+    g_story = Centre{};
+}
+bool tip_waits() { return messages_up() || !g_examine.body.empty() || voice_speaking() || hud_prompt_puzzle() >= 0; }
+
+void frame(float dt_ms, bool page, bool menu) {
     g_said.clear();
+    // what is up grows old only while it can be seen
+    g_gone_ms += dt_ms;
+    for (size_t i = 0; i < g_cards.size();) {
+        Card& c = g_cards[i];
+        if (!menu || c.over_menu) c.age_ms += dt_ms;
+        if (c.age_ms < hold_ms(c)) { ++i; continue; }
+        g_gone = c.title;
+        g_gone_ms = 0.f;
+        g_cards.erase(g_cards.begin() + long(i));
+    }
+    if (!page && g_story.left_ms > 0.f && (g_story.left_ms -= dt_ms) <= 0.f) g_story = Centre{};
+    if (!g_examine.body.empty()) {                        // (a glance aside is forgiven for a third of a second)
+        g_examine.away_ms = looked_at(g_examine.entity) && !page ? 0.f : g_examine.away_ms + dt_ms;
+        if (g_examine.away_ms > 330.f) g_examine = Centre{};
+    }
     float extra[2];
     if (!play_begin(extra)) return;
-    if (!hidden) {
+    if (!page) {
+        draw_chips(extra);
         if (!g_held.empty()) draw_held();
-        if (!g_tip.empty()) draw_tip();
         if (!g_prompt.empty()) draw_prompt();
+        if (!g_examine.body.empty()) draw_centre(g_examine);
+        else if (g_story.left_ms > 0.f) draw_centre(g_story);
     }
+    draw_cards(menu, extra);
     play_end();
 }
 const char* debug_text() { return g_said.c_str(); }

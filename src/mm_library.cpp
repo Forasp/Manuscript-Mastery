@@ -335,7 +335,7 @@ void sleep_to_dawn() {
     sfx(SFX_DAWN, -1, 1500);
     lib->clock_ticks = i32(clock_next_dawn(clock_rules(), lib->clock_ticks));
     const ClockNow now = clock_now_world();
-    message(MSG_INFO, "You sleep, and wake at dawn: day %d.", int(now.day) + 1);
+    message(MSG_PUZZLE, "You sleep, and wake at dawn: day %d.", int(now.day) + 1);
     pet_on_sleep();
 }
 
@@ -350,7 +350,7 @@ void sleep_hours(int hours) {
     if (clock_dawn_between(r, from, to)) sfx(SFX_DAWN, -1, 1500);
     lib->clock_ticks = i32(to);
     const ClockNow now = clock_now_world();
-    message(MSG_INFO, "You sleep %d hours and wake at %02d:%02d, day %d.", hours, int(now.hour), int(now.minute), int(now.day) + 1);
+    message(MSG_PUZZLE, "You sleep %d hours and wake at %02d:%02d, day %d.", hours, int(now.hour), int(now.minute), int(now.day) + 1);
     pet_on_sleep();
     pet_on_waking();
 }
@@ -474,7 +474,7 @@ void apply_effect_list(const Effect* list, int count) {
                 const i32 before = host->bag_slots;
                 bag_grow(bv, fx.target == 1 ? before + fx.amount : fx.amount);
                 if (host->bag_slots > before)
-                    message(MSG_BOON, before ? "Your satchel has room for %d now." : "The satchel holds: room for %d books.", int(host->bag_slots));
+                    message(MSG_GAIN, before ? "Your satchel has room for %d now." : "The satchel holds: room for %d books.", int(host->bag_slots));
                 if (!before && host->bag_slots > 0 && catalog().spellbook.find_spell_hash(fact_hash("satchel")) >= 0) {
                     SpellView sv = spell_view(host);           // its upgrade tree opens (U), quietly: it is no working
                     const i32 h = i32(fact_hash("satchel"));
@@ -855,7 +855,7 @@ void notes_refresh(int item, int body) {
     }
     if (d.musing && add_hash(lib->musings, MM_MUSING_CAP, fact_hash(d.id))) ++fresh;
     p->reading_notes = i32(mask);
-    if (fresh) { message(MSG_BOON, "A pencilled musing (%d of %d found).", musings_found_count(), cat.musings_total); sfx(SFX_MUSING); sfx(SFX_MUSING_STING, -1, 400); }
+    if (fresh) { message(MSG_GAIN, "A pencilled musing (%d of %d found).", musings_found_count(), cat.musings_total); sfx(SFX_MUSING); sfx(SFX_MUSING_STING, -1, 400); }
 }
 
 // An object's own particle emitter: its child named "<anything> FX" that has one. A child, never a
@@ -1289,7 +1289,6 @@ void library_cmd(int op, int e, int a, int b, int c, int d) {
         break;
     case OP_NEW_RUN:                                   // b: bit 0 NG+, bit 1 a set seed
         run_begin(a, (b & 1) != 0, (b & 2) != 0);
-        message(MSG_INFO, "%s, %s seed %u.", (b & 1) ? "New Game Plus" : "A new run", (b & 2) ? "set" : "random", u32(a));
         break;
     case OP_CARRY: {                                   // NG+ carry-over into the exemplar
         PlayerState* h = state_of<PlayerState>(T.player, e);
@@ -1680,7 +1679,7 @@ void library_sim_tick(u64) {
             if (it->cat >= 0 && cat.items[it->cat].arrive >= 0 && !(it->flags & IF_ARRIVED)) {
                 if (cond_eval(cat.conds, cat.items[it->cat].arrive, arrivals)) {
                     it->flags |= IF_ARRIVED;
-                    if (cat.items[it->cat].is_book) message(MSG_INFO, "Something has come through the Book Drop: %s.", cat.items[it->cat].name);
+                    if (cat.items[it->cat].is_book) message(MSG_INFO, "Something has come through the Book Drop.");
                 } else if (it->mode == IM_LOOSE) shown = false;
             }
             if (shown && it->cat >= 0 && cat.items[it->cat].seasons && it->mode == IM_LOOSE && !(it->flags & IF_READ) &&
@@ -1838,9 +1837,6 @@ void library_sim_tick(u64) {
         if (r->room_idx >= 0 && r->unlocked && r->restoration >= 100 && r->slots_total > 0) {
             SplitView sv{ lib->split_room, lib->split_tick, MM_SPLIT_CAP };     // a split per room restored
             if (split_record(sv, name_hash(cat.rooms[r->room_idx].id), lib->run_ticks)) {
-                char t[32];
-                run_time_format(lib->run_ticks, game::world_sim_hz(), t, sizeof(t));
-                message(MSG_GAIN, "Split: %s  %s", cat.rooms[r->room_idx].name, t);
             }
         }
         if (r->room_idx >= 0 && r->unlocked) {
