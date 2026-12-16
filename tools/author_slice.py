@@ -1457,14 +1457,25 @@ def unoverlap():
           f'the middle of what they met, the rest lifted onto it; the most {worst:.3f} m)')
 
 
+def on_its_back(yaw):
+    """The turn of a card, a board or a sheet, made standing with its face to -Z, laid on its back: its face up."""
+    return q_mul(q_yaw(yaw), q_pitch(90))
+
+
+CARD = (0.0625, 0.0375, 0.004)        # the catalogue card's half sizes, standing (4 mm: thinner, a body falls through a floor)
+
+
 def rigid_item(room, name, item_id, mesh_name, mr, pos, yaw, half, mass, curse=False, radius=0.12, extra=None, parts=None,
-               mesh_yaw=0, cover=None):
+               mesh_yaw=0, cover=None, flat=False, middle=None):
     """An item as a RIGID BODY (advanced model): MMItem + RigidBody on the object (its origin at its
     base), its box collider on a child at half its height; a child per extra mesh part. `extra`: more
-    components (an MMReveal for a thing that appears when a puzzle gives it)."""
+    components (an MMReveal for a thing that appears when a puzzle gives it). `flat`: a thin thing made standing, laid on
+    its back at `pos` (`half` is as it stands; `middle`: the height of its middle over its origin, when not half[1])."""
     k = KIT.get(mesh_name)
     ref = newref(name)
     pos = (pos[0], pos[1] + BASE_BELOW.get(mesh_name, 0.0), pos[2])
+    if flat:                                          # (its middle over the spot: its origin is its foot, half its height off)
+        pos = at((pos[0], pos[1] + half[2], pos[2]), yaw, (0, 0, -(half[1] if middle is None else middle)))
     comps = {'MeshRenderer': dict(mr, mesh=k['parts'][0] if k else mesh_name),
              'MMItem': dict({'item_id': item_id, 'radius': radius, 'half_h': 0},
                            **({'cover': cover + 1} if cover is not None else {})),
@@ -1472,7 +1483,9 @@ def rigid_item(room, name, item_id, mesh_name, mr, pos, yaw, half, mass, curse=F
                            'lin_damping': 0.2, 'ang_damping': 0.4, 'layer': 1, 'start_asleep': 1}}
     comps.update(extra or {})
     child_mr = comps.pop('MeshRenderer') if mesh_yaw else None   # a mesh off the book convention: on a child, turned
-    if item_id in MESS_ROT:
+    if flat:
+        o_ = obj(name, pos, comps, parent=room.root, ref=ref, rot=on_its_back(yaw))
+    elif item_id in MESS_ROT:
         o_ = obj(name, pos, comps, parent=room.root, ref=ref, rot=MESS_ROT[item_id])
     elif (SEAT_ROT.get(item_id) or SEAT_ROT.get(item_id.rsplit('.v', 1)[0])):    # (keyed by the work; the item is its volume)
         o_ = obj(name, pos, comps, parent=room.root, ref=ref, rot=SEAT_ROT.get(item_id) or SEAT_ROT[item_id.rsplit('.v', 1)[0]])
@@ -1482,7 +1495,7 @@ def rigid_item(room, name, item_id, mesh_name, mr, pos, yaw, half, mass, curse=F
         LOOSE_BODIES.append((o_, tuple(half), float(mass), item_id, room))
     if child_mr:
         obj('~0', (0, 0, 0), {'MeshRenderer': child_mr}, parent=ref, yaw=mesh_yaw)
-    obj('body', (0, half[1], 0), {'Collider': {'shape': 1, 'half_x': half[0], 'half_y': half[1], 'half_z': half[2]}},
+    obj('body', (0, half[1] if middle is None else middle, 0), {'Collider': {'shape': 1, 'half_x': half[0], 'half_y': half[1], 'half_z': half[2]}},
         parent=ref)
     for i, part in enumerate((k['parts'] if k else [])[1:], 1):
         obj(f'~{i}', (0, 0, 0), {'MeshRenderer': dict(mr, mesh=part)}, parent=ref, yaw=mesh_yaw)
@@ -2220,7 +2233,7 @@ def build(books_by_room, spec):
     dkr, desk, dy = V.special('SM_CirculationDesk', 'Circulation Desk')
     # REFINING IS AT THE DESK (design ruling, 2026-11-28; writing c0ef92e4 crafting_panel.desk_hover): its use, "[LMB] refine"
     obj('Circulation Desk', (0, 0.95, 0), {'MMUse': {'use': 'vestibule.refine', 'kind': 0, 'radius': 0.7}}, parent=dkr)
-    rooms_act1.card(sys.modules[__name__], V, 'Spine First (green note)', at(desk, dy, (-0.35, DESK_TOP, -0.98)), dy, False, tint=(0.45, 1.1, 0.5))
+    rooms_act1.card(sys.modules[__name__], V, 'Spine First (green note)', at(desk, dy, (-0.35, DESK_TOP, -0.98)), dy, False, tint=(0.45, 1.1, 0.5), flat=True)
     rkr, rack, ry = V.special('SM_LetterRack', 'Letter Rack', colliders=False)
     obj('Letter Rack slot', (0, 0.02, -0.08), {'MMSlot': {'rule': 'id:letter-of-appointment', 'radius': 0.15}}, parent=rkr)
     slots['Letter Rack slot'] = (at(rack, ry, (0, 0.02, -0.08)), ry)

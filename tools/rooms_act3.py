@@ -69,7 +69,7 @@ def counting_house(S, R, bays, slots, books, special):
         cr, cpos, cyaw = R.special('SM_DocumentBox', 'The Coffer')
         for n, (ans, start) in enumerate(zip(TALLIES, COFFER_START), 1):
             wheel_under(S, cr, (-0.18 + 0.12 * n, 0.12, -0.2), f'Coffer Figure {n}', 'counting-house.coffer', 10, ans, start)
-    card(S, R, 'A Loose Leaf (ruled)', S.at(cpos, cyaw, (0, 0.344, 0)), cyaw, False, tint=(1.1, 1.1, 1.0))
+    card(S, R, 'A Loose Leaf (ruled)', S.at(cpos, cyaw, (0, 0.344, 0)), cyaw, False, tint=(1.1, 1.1, 1.0), flat=True)
     # the counting tables' splayed ledgers (no proxies: they are flat on the boards)
     for k in range(2):
         _, tpos, tyaw = R.find('SM_LibraryTable_4m', k)

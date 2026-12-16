@@ -54,10 +54,10 @@ def returns(S, R, bays, slots, books, special):
           {'MMUse': {'use': 'returns.lay-last-page', 'kind': 0, 'radius': 0.12}}, parent=R.root)
     S.obj('The Ledger: Your Whole Book', S.at(stand, pyaw + 180, (0.2, 1.2, 0.05)),
           {'MMUse': {'use': 'returns.lay-whole-book', 'kind': 0, 'radius': 0.12}, 'MMReveal': {'shown_at_start': 0}}, parent=R.root)
-    card(S, R, 'It came. (pencil, beside your page)', S.at(stand, pyaw + 180, (0, 1.198, 0.2)), pyaw + 180, False, tint=(0.75, 0.75, 0.72))
+    card(S, R, 'It came. (pencil, beside your page)', S.at(stand, pyaw + 180, (0, 1.198, 0.2)), pyaw + 180, False, tint=(0.75, 0.75, 0.72), flat=True)
     # Turn together's beat (writing's endings check G14: "So this is where you're from.", in Flett's pencil): hidden
     # here; at the Turning it stands at the last shelf filled (src/mm_library.cpp FX_TURNING), as Write back's does
-    card(S, R, 'turn-together.beat', S.at(stand, pyaw + 180, (0.3, 1.198, 0.2)), pyaw + 180, False, tint=(0.75, 0.75, 0.72))
+    card(S, R, 'turn-together.beat', S.at(stand, pyaw + 180, (0.3, 1.198, 0.2)), pyaw + 180, False, tint=(0.75, 0.75, 0.72), flat=True)
     # the chair facing the slot, a little to one side; the tray beside it
     ci, cpos, cyaw = R.find('SM_Chair')
     R.used.add(ci)
@@ -75,7 +75,7 @@ def returns(S, R, bays, slots, books, special):
     else:
         for k, (what, iid, _, _) in enumerate(TRAY):
             slot(S, R, slots, f'Tray: {what}', (tray[0], 0.02, tray[2] - 0.2 + 0.2 * k), 0, f'id:returns.{iid}', radius=0.1)
-    card(S, R, 'The Clean Cup, Poured', (tray[0] + 0.1, 0.006, tray[2] + 0.1), 0, False, tint=(0.6, 0.4, 0.25))
+    card(S, R, 'The Clean Cup, Poured', (tray[0] + 0.1, 0.006, tray[2] + 0.1), 0, False, tint=(0.6, 0.4, 0.25), flat=True)
     R.tray = tray
     # the ruled lines hanging in the air the length of the room (art 289d5ce: an 8 m sheet, no collider), either side of it
     if 'SM_RuledLines_8m' in S.KIT:

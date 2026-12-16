@@ -64,7 +64,7 @@ def automaton_workshop(S, R, bays, slots, books, special):
                                comps={'MMUse': {'use': 'automaton-workshop.model-latch', 'kind': 0, 'radius': 0.9}})
     slot(S, R, slots, 'automaton-workshop.returns-model', S.at(mpos, myaw, sock('SM_ReturnsDoorModel', 'SOCKET_Card')), myaw,
          'id:the-returns-model-card', radius=0.15)
-    card(S, R, "Flett's Line (the model)", S.at(mpos, myaw, (0.1, 0.08, 0.2)), myaw, False, tint=(0.75, 0.75, 0.72))
+    card(S, R, "Flett's Line (the model)", S.at(mpos, myaw, (0.1, 0.08, 0.2)), myaw, False, tint=(0.75, 0.75, 0.72), flat=True)
     # the clocks wall: each clock's hour hand a dial of thirteen hours (the thirteenth: "the hour after the last")
     clocks = [i for i, p in enumerate(R.L['pieces']) if p['mesh'] == 'SM_ClockFace_Wall']
     for k, i in enumerate(clocks):
@@ -113,7 +113,7 @@ def chapel_of_rites(S, R, bays, slots, books, special):
     # (fp-art-ui 2026-12-08, SM_CenotaphPlinth: an empty tomb's plinth, its bed at 1.12 m, the slot's height, where the lectern stood in)
     R.piece('SM_CenotaphPlinth' if 'SM_CenotaphPlinth' in S.KIT else 'SM_Lectern', 'The Cenotaph Plinth', cpos, cyaw)
     slot(S, R, slots, 'Cenotaph Plinth', S.at(cpos, cyaw, (0, 1.12, 0)), cyaw, 'id:chapel-of-rites.flett-bookmark', radius=0.14)
-    card(S, R, 'Cenotaph Inscription', S.at(cpos, cyaw, (0, 1.12, 0.15)), cyaw, False, tint=(0.8, 0.8, 0.8))
+    card(S, R, 'Cenotaph Inscription', S.at(cpos, cyaw, (0, 1.12, 0.15)), cyaw, False, tint=(0.8, 0.8, 0.8), flat=True)
     # the memorial candles: the eleven of the registers (lamps), and the first of the long unlit row, which lights green
     lit = [i for i, p in enumerate(R.L['pieces']) if p['mesh'] == 'SM_CandleStand' and 'lit' in (p.get('note') or '') and 'unlit' not in p['note']]
     row = [i for i, p in enumerate(R.L['pieces']) if p['mesh'] == 'SM_CandleStand' and 'unlit' in (p.get('note') or '')]
@@ -241,7 +241,7 @@ def catalogue_hall(S, R, bays, slots, books, special):
     for k in range(1, 5):
         slot(S, R, slots, f'Lectern: Volume {k}', S.at(lpos, lyaw, (cx - 0.3 + 0.2 * (k - 1), cy, cz)), lyaw,
              f'id:the-complete-catalogue-{k}', radius=0.1, counted=False, run='catalogue-hall.lectern', order=k - 1)
-    card(S, R, 'Both Names (green)', S.at(lpos, lyaw, (0, 1.072, 0.25)), lyaw, False, tint=(0.4, 1.0, 0.5))
+    card(S, R, 'Both Names (green)', S.at(lpos, lyaw, (0, 1.072, 0.25)), lyaw, False, tint=(0.4, 1.0, 0.5), flat=True)
     # the circle: four of the cases dragged in toward the lectern go back along their scrapes (bodies), the rest stay
     ring = [i for i, p in enumerate(R.L['pieces']) if p['mesh'] == 'SM_Bookcase_Standard' and p.get('note') == 'pulled toward the centre']
     R.cases = []
@@ -356,11 +356,11 @@ def place_extras(S, rooms, rng, floors):
     stage's properties and the portraits, the catalogue's rolling cases, the kettle and the chair, the hand pump."""
     AW, CR, MR, LT, CH, KQ = (rooms[r] for r in ROOMS)
     K = S.KIT
-    def thing(R, name, item, mesh, tint, half, mass, p, yaw=None, radius=0.14, extra=None):
+    def thing(R, name, item, mesh, tint, half, mass, p, yaw=None, radius=0.14, extra=None, **how):
         mr = {'mesh': K[mesh]['parts'][0] if mesh in K else mesh}
         if tint:
             mr.update(tint_r=tint[0], tint_g=tint[1], tint_b=tint[2])
-        S.rigid_item(R, name, item, mesh, mr, p, rng.uniform(0, 360) if yaw is None else yaw, half, mass, radius=radius, extra=extra)
+        S.rigid_item(R, name, item, mesh, mr, p, rng.uniform(0, 360) if yaw is None else yaw, half, mass, radius=radius, extra=extra, **how)
     if 'SM_HandPump' in K:                            # art d2bd9c4: Mekhitar's pump
         S.rigid_item(AW, 'The Hand Pump', 'automaton-workshop.hand-pump', 'SM_HandPump', {'mesh': K['SM_HandPump']['parts'][0]},
                      S.scatter(rng, AW, floors[AW.id], 1)[0], 0, (0.12, 0.28, 0.34), 3.0, radius=0.25)
@@ -373,8 +373,8 @@ def place_extras(S, rooms, rng, floors):
     for (what, iid), p in zip(OFFERINGS, S.scatter(rng, CR, floors[CR.id], len(OFFERINGS) + 1)):
         mesh, t = looks[iid]
         thing(CR, f'An Offering: {what}', f'chapel-of-rites.{iid}', mesh, t, (0.04, 0.06, 0.04), 0.3, p)
-    thing(CR, "Flett's Bookmark", 'chapel-of-rites.flett-bookmark', 'SM_Bookmark', (0.9, 0.8, 0.6), (0.02, 0.005, 0.08), 0.02,
-          S.scatter(rng, CR, floors[CR.id], 1)[0])
+    thing(CR, "Flett's Bookmark", 'chapel-of-rites.flett-bookmark', 'SM_Bookmark', (0.9, 0.8, 0.6), (0.012, 0.115, 0.0052), 0.02,
+          S.scatter(rng, CR, floors[CR.id], 1)[0], flat=True, middle=0.085)
     recs = ('k3417', 'k2210', 'b114', 'h807')
     for rid, p in zip(recs, S.scatter(rng, MR, floors[MR.id], len(recs))):
         thing(MR, f'A Record ({rid.upper()})', f'music-room.record-{rid}', 'SM_Record78', None, (0.13, 0.01, 0.13), 0.2, p)
