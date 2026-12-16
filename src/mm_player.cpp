@@ -160,14 +160,13 @@ bool g_title_card = false, g_title_credits = false;
 int g_pause_sel = 0;
 bool g_bag_open = false, g_craft_open = false;        // the bag (B) and crafting (Y) panels
 int g_bag_sel = 0;
-char g_bag_text[2048], g_craft_text[1024];
+char g_bag_text[2048];
 // ANY MENU, PANEL, CARD OR TEXT FIELD UP ON THIS SCREEN: while one is, the mouse is the UI's (design ruling, 2026-12-10)
 static bool menu_open_now() {
     return g_title == 1 || g_title_card || g_title_credits || g_pause_open || g_controls_open || sound_panel_open() || coop_join_open() ||
            learned_popup_open() ||
            g_bag_open || g_craft_open || g_upgrade_open || g_run_panel || g_journal || game::world_ui_focus() >= 0;
 }
-int g_craft_sel = 0;           // the crafting panel's row on a pad: 0 refine, 1 the verb, 2 the matter, 3 compose
 // THE PANELS ON A PAD (First Playable, fp-engine 2026-12-08): while the bag, crafting or upgrade panel is open the engine's
 // nav layer is on (set in the frame, with the menus'), so the D-pad / left stick choose, A takes, B closes, and LB / RB
 // step between the three panels (the only way a pad reaches crafting and the upgrades: D-pad Right opens the bag)
@@ -177,7 +176,7 @@ void panel_tab(int step) {                       // 0 bag, 1 crafting, 2 upgrade
     const int cur = g_bag_open ? 0 : g_craft_open ? 1 : g_upgrade_open ? 2 : 3;
     const int to = (cur + 4 + step) % 4;
     g_bag_open = to == 0; g_craft_open = to == 1; g_upgrade_open = to == 2; g_run_panel = to == 3;
-    g_bag_sel = g_craft_sel = 0;
+    g_bag_sel = 0;
     sfx_event("ui.click");
 }
 float g_frame_fade = 0.f;      // a portal journey's fade (presentation)
@@ -209,12 +208,11 @@ void spell_keys(const bliss::InputSystem& in, int pe, PlayerState* p, int target
         g_sel_spell = cycle(g_sel_spell < 0 ? -1 : g_sel_spell, b.spell_count, castable);
         ++g_spell_pick_serial;                                 // (the HUD's spell line flashes, the same spell or not)
     }
-    const bool craft_pad = g_craft_open && (nav_now(game::NAV_RIGHT_V) || nav_now(game::NAV_LEFT_V));   // a crafting row's pick
-    if ((pressed(in, A.verb_next) || (craft_pad && g_craft_sel == 1)) && b.part_count)
+    if (pressed(in, A.verb_next) && b.part_count)
         g_sel_verb = cycle(g_sel_verb, b.part_count, [&](int i) { return b.parts[i].kind == PART_VERB && spells_knows_part(sv, b.parts[i].hash); });
-    if ((pressed(in, A.object_next) || (craft_pad && g_craft_sel == 2)) && b.part_count)
+    if (pressed(in, A.object_next) && b.part_count)
         g_sel_object = cycle(g_sel_object, b.part_count, [&](int i) { return b.parts[i].kind == PART_OBJECT && spells_knows_part(sv, b.parts[i].hash); });
-    if ((pressed(in, A.compose) || (g_craft_open && g_craft_sel == 3 && nav_now(game::NAV_ACCEPT_V))) && g_sel_verb >= 0 && g_sel_object >= 0)
+    if (pressed(in, A.compose) && g_sel_verb >= 0 && g_sel_object >= 0)
         game::world_cmd_game(OP_COMPOSE, pe, int(b.parts[g_sel_verb].hash), int(b.parts[g_sel_object].hash), 0, 0);
     // RIGHT CLICK CASTS (Q and 1 stay): under the pointer lock a right press; with the
     // pointer free a right CLICK -- released within a few pixels of where it was pressed -- since a right DRAG there is
@@ -257,18 +255,18 @@ bool pressed(const bliss::InputSystem& in, unsigned short a) {
 }
 // THE FULL-SCREEN MENUS (mm_menu_frame.h): while one is up the world takes no key. Its own key puts it away, another menu's
 // opens that one instead, and on a pad, where LB and RB turn the menu's own pages, X and Y go round the menus
-bool full_menu_open() { return g_upgrade_open; }
-void full_menu_close() { g_upgrade_open = false; }
+bool full_menu_open() { return g_upgrade_open || g_craft_open; }
+void full_menu_close() { g_upgrade_open = g_craft_open = false; }
 void full_menu_keys(const bliss::InputSystem& in) {
-    if (pressed(in, A.upgrade)) { full_menu_close(); return; }
     if (nav_now(game::NAV_ALT1_V)) { panel_tab(-1); return; }
     if (nav_now(game::NAV_ALT2_V)) { panel_tab(1); return; }
-    bool* const to = pressed(in, A.bag) ? &g_bag_open : pressed(in, A.refine) ? &g_craft_open : pressed(in, A.run_panel) ? &g_run_panel
-                   : pressed(in, A.journal) ? &g_journal : nullptr;
+    bool* const to = pressed(in, A.bag) ? &g_bag_open : pressed(in, A.refine) ? &g_craft_open : pressed(in, A.upgrade) ? &g_upgrade_open
+                   : pressed(in, A.run_panel) ? &g_run_panel : pressed(in, A.journal) ? &g_journal : nullptr;
     if (!to) return;
+    const bool own = *to;
     full_menu_close();
-    *to = true;
-    g_bag_sel = g_craft_sel = 0;
+    *to = !own;
+    g_bag_sel = 0;
 }
 float wheel_of(const bliss::InputSystem& in, unsigned short a) {
     float v = 0;
@@ -2518,7 +2516,7 @@ bool mm_frame(double now_ms, float dt) {
         }
         // the bag of holding: holding something puts it in; empty hands take the last out
         // THE BAG (B) and CRAFTING (Y) PANELS (the director's HUD: the menu panels in its style): B opens the bag's list, Up/Down
-        // choose, Enter puts the held book in (holding) or takes the chosen one out; Y opens crafting, Enter refines
+        // choose, Enter puts the held book in (holding) or takes the chosen one out; Y opens crafting (mm_menu_crafting.cpp)
         if (pressed(in, A.bag) || g_med_click == 1) { g_bag_open = !g_bag_open; g_craft_open = g_run_panel = g_upgrade_open = false; g_bag_sel = 0; }
         if (pressed(in, A.refine) || g_med_click == 5) { g_craft_open = !g_craft_open; g_bag_open = g_run_panel = g_upgrade_open = false; }
         if (g_bag_open || g_craft_open || g_upgrade_open || g_run_panel) {   // the pad: LB / RB between the four, B closes
@@ -2554,50 +2552,6 @@ bool mm_frame(double now_ms, float dt) {
                 len += std::snprintf(g_bag_text + len, sizeof(g_bag_text) - size_t(len), "\x01%s\x02%s %s\n",
                                      it && it->cat >= 0 ? bag_icon(catalog().items[it->cat], *it) : "item", r == g_bag_sel ? ">" : " ", nm);
             }
-        }
-        if (g_craft_open) {
-            const Catalog& cat = catalog();
-            const bool desk = at_circulation_desk(pe);       // (design ruling, 2026-11-28: refining at the circulation desk only)
-            if (nav_now(game::NAV_UP_V) && g_craft_sel > 0) --g_craft_sel;
-            if (nav_now(game::NAV_DOWN_V) && g_craft_sel < 3) ++g_craft_sel;
-            const bool refine_now = pressed(in, A.confirm) || (nav_now(game::NAV_ACCEPT_V) && g_craft_sel == 0);
-            if (refine_now && cat.refine_rate > 0 && desk) {
-                game::world_cmd_game(OP_REFINE, pe, 1, 0, 0, 0);
-                char rate[12];
-                std::snprintf(rate, sizeof(rate), "%d", int(cat.refine_rate));
-                teach(TEACH_first_pamor, { "{rate}", rate });
-            }
-            const SpellBook& sb = cat.spellbook;
-            char keys[96], ref[200], rate[12], teja[12], pamor[12];
-            std::snprintf(rate, sizeof(rate), "%d", int(cat.refine_rate));
-            std::snprintf(teja, sizeof(teja), "%d", cat.refine_from >= 0 ? int(ledger_balance(cat.refine_from)) : 0);
-            std::snprintf(pamor, sizeof(pamor), "%d", cat.refine_to >= 0 ? int(ledger_balance(cat.refine_to)) : 0);
-            if (desk) {
-                text_of(keys, sizeof(keys), "crafting_panel.keys", "[Enter] refine   [Y] close");
-                text_of(ref, sizeof(ref), "crafting_panel.refine", "Refine: {rate} teja into 1 pamor   (you have {teja} teja, {pamor} pamor)",
-                        { "{rate}", rate, "{teja}", teja, "{pamor}", pamor });
-            } else {
-                text_of(keys, sizeof(keys), "crafting_panel.keys_away", "[Y] close");
-                text_of(ref, sizeof(ref), "crafting_panel.refine_away", "Teja is refined at the circulation desk, in the Vestibule.");
-            }
-            // (the icons: pamor for the refining, the chosen verb's motif for the composing; art/ui/icons.json. An icon
-            //  prefix starts its line (set_lines), so on a pad the row's marker comes after it)
-            char compose_icon[40] = "item";
-            if (g_sel_verb >= 0) std::snprintf(compose_icon, sizeof(compose_icon), "part.%s", sb.parts[g_sel_verb].id);
-            else if (g_sel_object >= 0) std::snprintf(compose_icon, sizeof(compose_icon), "part.%s", sb.parts[g_sel_object].id);
-            const char* verb = g_sel_verb >= 0 ? sb.parts[g_sel_verb].name : "a verb";
-            const char* matter = g_sel_object >= 0 ? sb.parts[g_sel_object].name : "a matter";
-            if (pad_in_use()) {                       // a row each, chosen with the D-pad (the keys' lines otherwise)
-                const char* m[4] = { "  ", "  ", "  ", "  " };
-                m[g_craft_sel] = "> ";
-                std::snprintf(g_craft_text, sizeof(g_craft_text),
-                              "Crafting\n[D-pad] choose   [A] take   [Left] [Right] pick   [B] close   [LB] [RB] bag, upgrades\n\n"
-                              "\x01res.pamor\x02%s%s\n\n%sVerb:   < %s >\n%sMatter: < %s >\n\x01%s\x02" "%sCompose %s + %s\n",
-                              m[0], ref, m[1], verb, m[2], matter, compose_icon, m[3], verb, matter);
-            } else
-                std::snprintf(g_craft_text, sizeof(g_craft_text),
-                              "Crafting\n%s\n\n\x01res.pamor\x02%s\n\n\x01%s\x02" "Compose: %s + %s\n  [7] a verb   [8] a matter   [6] compose\n", keys, ref,
-                              compose_icon, verb, matter);
         }
         // (on a pad, Y is the Commonplace Book; while reading on Hard it is the pin, P's, which has no pad button of its own)
         if (pressed(in, A.journal) || g_med_click == 3) {
@@ -2640,6 +2594,7 @@ bool mm_frame(double now_ms, float dt) {
         bool close = false;
         if (!full_menu_open()) menu::frame(menu::NONE, 0);
         menu_upgrades(in, pe, p, g_upgrade_open, &close);
+        menu_crafting(in, pe, p, g_craft_open, &g_sel_verb, &g_sel_object, &close);
         if (close) full_menu_close();
     }
     // THE PANELS' BRASS CLICK (audio_cues ui.menu.open / ui.menu.close): a panel coming up plays the open, the last one
@@ -2815,7 +2770,6 @@ int pause_card_sel() { return g_pause_sel; }
 bool bag_panel_open() { return g_bag_open; }
 const char* bag_panel_text() { return g_bag_text; }
 bool craft_panel_open() { return g_craft_open; }
-const char* craft_panel_text() { return g_craft_text; }
 bool view_debug() { return g_debug; }
 
 // ---- simulation ----------------------------------------------------------------------------

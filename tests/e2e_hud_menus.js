@@ -5,7 +5,7 @@
 //   * hovers each one: its tooltip's name and line are drawn, and gone again off it;
 //   * clicks Crafting, Bag, Run Info, Upgrades and Journal: each opens its menu (and a second click closes it), and the click
 //     never takes the world (no book grabbed);
-//   * the crafting panel's lines carry their icons (project/sprites/icon_<id>.png requested and loaded, no 404);
+//   * the panels' lines and the crafting menu carry their icons (project/sprites/icon_<id>.png requested and loaded, no 404);
 //   * the journal's lines carry theirs (icon_journal_*, engine round 19's inline icons).
 // A screenshot at each step goes to --shots (default build/review-shots/hud_menus). Fails on any console or page
 // error, failed request or HTTP error (tests/lib/e2e_game.js watchedPage).
@@ -79,7 +79,7 @@ const TIPS = ['Settings, save and quit', 'Everything you are carrying', "This ru
     await game.frames(page, 8);
     // ---- click: each menu opens and closes; nothing in the world taken ----
     const panelShown = async () => ids['Run Panel'] !== undefined && game.shown(page, ids['Run Panel']);
-    for (const [k, re] of [[5, /Crafting/], [1, /The Satchel|bag/i], [2, /The Run/]]) {
+    for (const [k, re] of [[1, /The Satchel|bag/i], [2, /The Run/]]) {
       const [x, y] = await centre(ids['HUD Medallion ' + MENUS[k]]);
       await page.mouse.move(x, y);
       await game.frames(page, 4);
@@ -102,19 +102,19 @@ const TIPS = ['Settings, save and quit', 'Everything you are carrying', "This ru
       if (!await panelShown()) r.ok(`click ${MENUS[k]} again: it closes`);
       else r.fail(`click ${MENUS[k]} again: still open`);
     }
-    // the upgrades: a menu over the whole screen (tests/e2e_menu_upgrades.js has the rest of it); the HUD stands aside
-    {
-      const [x, y] = await centre(ids['HUD Medallion Upgrades']);
+    // menus over the whole screen (tests/e2e_menu_upgrades.js and e2e_menu_crafting.js have the rest of them); the HUD stands aside
+    for (const [k, name, re] of [[4, 'Upgrades', /change branch/], [5, 'Crafting', /^Your materials$/]]) {
+      const medal = 'HUD Medallion ' + name, [x, y] = await centre(ids[medal]);
       await page.mouse.move(x, y); await game.frames(page, 4);
       await page.mouse.down(); await game.frames(page, 2); await page.mouse.up(); await game.frames(page, 14);
       await page.mouse.move(640, 500); await game.frames(page, 6);
-      await shot('02_open_4_upgrades');
-      const up = (await game.hud(page)).some(s => /change branch/.test(s)), aside = !(await game.shown(page, ids['HUD Medallion Upgrades']));
-      if (up && aside) r.ok('click Upgrades: its menu opens over the whole screen, the HUD aside');
-      else r.fail(`click Upgrades: ${up ? 'the HUD still shown' : 'no menu'}`);
-      await game.drawn(page, r, 'Upgrades');
+      await shot(`02_open_${k}_${name.toLowerCase()}`);
+      const up = (await game.hud(page)).some(s => re.test(s)), aside = !(await game.shown(page, ids[medal]));
+      if (up && aside) r.ok(`click ${name}: its menu opens over the whole screen, the HUD aside`);
+      else r.fail(`click ${name}: ${up ? 'the HUD still shown' : 'no menu'}`);
+      await game.drawn(page, r, name);
       await page.keyboard.press('Escape'); await game.frames(page, 14);
-      if (await game.shown(page, ids['HUD Medallion Upgrades'])) r.ok('Esc: it closes, and the HUD is back');
+      if (await game.shown(page, ids[medal])) r.ok('Esc: it closes, and the HUD is back');
       else r.fail('Esc: the HUD is not back');
     }
     // the journal (its own panel, the Commonplace Book)
@@ -148,16 +148,6 @@ const TIPS = ['Settings, save and quit', 'Everything you are carrying', "This ru
       }
       await page.keyboard.press('Escape'); await game.frames(page, 10);
       if (await game.shown(page, b['HUD Pause Card'])) r.fail('Escape did not close the pause card');
-    }
-    // the crafting panel once more, for its icons at rest
-    {
-      const [x, y] = await centre(ids['HUD Medallion Crafting']);
-      await page.mouse.move(x, y); await game.frames(page, 4);
-      await page.mouse.down(); await game.frames(page, 2); await page.mouse.up();
-      await page.mouse.move(640, 500);
-      await page.quiet(1500);
-      await game.frames(page, 10);
-      await shot('04_crafting_icons');
     }
     // (the Run Info panel's lines, opened above: art/tools/run_icons.py, the lead's design B)
     const want = ['icon_res_pamor', 'icon_run_hourglass', 'icon_run_books', 'icon_run_door', 'icon_run_pencil',
