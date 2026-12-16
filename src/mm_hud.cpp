@@ -577,6 +577,23 @@ const char* display_name(int e) {
     }
     return object_name(e);
 }
+// a name that is an authoring id ("cellar-archive.chest-117 (note)"), not words for a player
+bool is_authoring_id(const char* nm) {
+    const char* dot = std::strchr(nm, '.');
+    const char* space = std::strchr(nm, ' ');
+    return dot && dot[1] && dot[1] != ' ' && (!space || dot < space);
+}
+// a place's name: its own, or (named by its authoring id) the place of the thing it takes, by that thing's own name
+// (lighting's round 27 recheck)
+const char* place_name(int slot, char* out, size_t cap) {
+    const char* nm = display_name(slot);
+    const SlotState* s = state_of<SlotState>(T.slot, slot);
+    const SlotRule* r = s ? slot_rule(s->rule_idx) : nullptr;
+    if (!r || r->kind != RULE_ID || !is_authoring_id(nm)) return nm;
+    const int ci = catalog().find_item(r->text);
+    std::snprintf(out, cap, "The place for %s", ci >= 0 ? catalog().items[ci].name : "it");
+    return out;
+}
 // EXAMINE (F, design ruling 2026-11-27): what a thing's examine line says ("" for none): writing's look line, else (a
 // prompt object) its puzzle's prompt words; a thing that is not a book: its look line
 const char* examine_text(int e) {
@@ -645,15 +662,8 @@ void hud_frame(int, HudState* h, float dt_ms) {
         if (s) {
             // NAME + ACTION: a shelf's place, or the place's own name (a hook, a socket); nothing on a taken one
             const SlotRule* r = slot_rule(s->rule_idx);
-            // (a place named by its authoring id, "cellar-archive.iron-door-plate": the place of the thing it takes, by that
-            //  thing's own name; lighting's round 27 recheck)
-            const char* nm = display_name(v.target);
             char place[200];
-            if (r && r->kind == RULE_ID && std::strchr(nm, '.') && !std::strchr(nm, ' ')) {
-                const int ci = catalog().find_item(r->text);
-                std::snprintf(place, sizeof(place), "The place for %s", ci >= 0 ? catalog().items[ci].name : "it");
-                nm = place;
-            }
+            const char* nm = place_name(v.target, place, sizeof(place));
             if (s->occupant < 0)
                 std::snprintf(line, sizeof(line), "%s      [LMB] shelve it here%s", (r && r->kind == RULE_SHELF) ? "Shelf" : nm,
                               mark_offer(v, p, v.target));

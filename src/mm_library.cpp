@@ -790,6 +790,8 @@ int mark_thrown() {
         auto* it = static_cast<ItemState*>(comps.instance_state(u32(T.item), i));
         // (never in a hand since the scene laid it: what the player has moved, slotted or holds is theirs)
         if (it->cat < 0 || (it->mode != IM_LOOSE && it->mode != IM_FALLING) || (it->flags & (IF_FOUND | IF_SPENT))) continue;
+        // (nor what has not come yet: no shuffle moves it, and a later scene may lay it elsewhere)
+        if (!game::W_entities().active_self(comps.instance_entity(u32(T.item), i))) continue;
         const Authored& a = g_authored[size_t(it->cat)];
         const RoomState* rs = a.known ? state_of<RoomState>(T.room, room_at(a.pos)) : nullptr;
         if (!rs || rs->mess < 500 || rs->mess_run != lib->run_seed) continue;        // (a room this run has not laid: laid by the new way)
@@ -1541,6 +1543,8 @@ void library_sim_tick(u64) {
     ProfLap lap;
     season_ring_tick(lib);
     drop_lid_tick(lib);
+    glass_lid_tick(lib);
+    chair_drawer_tick(lib);
     MM_LAP(lap, "mm.lib.season_ring");
     if (!lib->started) {
         ledger_earn_all(*reinterpret_cast<Ledger*>(lib->ledger), cat.start);

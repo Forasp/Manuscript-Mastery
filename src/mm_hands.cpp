@@ -529,6 +529,25 @@ void place_in_slot(PlayerState* p, int pe, int item, int slot_e) {
     (void)p;
 }
 
+// A CARD, A BOARD, A SHEET (made standing, its face to -Z, thin) let go lies on its back, its face up and its top away from the
+// keeper: let go as it was held, it stood balanced on its edge. The pose it is let go in, its middle where it was
+bool laid_flat(int item, u32 yaw, Vec3fp* at, Quatfp* rot) {
+    const ItemDef* d = def_of(item_of(item));
+    auto& ents = game::W_entities();
+    auto& comps = game::W_comps();
+    const int body = ents.first_child(item);
+    if (!d || d->is_book || body < 0 || T.collider < 0 || !comps.has(u32(T.collider), body)) return false;
+    const i32 hx = comps.get_field(u32(T.collider), body, 3), hy = comps.get_field(u32(T.collider), body, 4), hz = comps.get_field(u32(T.collider), body, 5);
+    if (hz > UM(10) || hy < hz * 2 || hx < hz * 2) return false;
+    const Vec3fp mid = ents.local(body).pos;
+    const Vec3fp c = *at + bliss::q_rotate(*rot, mid);
+    const Quatfp turn = bliss::q_from_axis_angle(Vec3fp{ fp::from_int(0), fp::from_int(1), fp::from_int(0) }, yaw);
+    const Quatfp back = bliss::q_from_axis_angle(Vec3fp{ fp::from_int(1), fp::from_int(0), fp::from_int(0) }, 1u << 30);   // (a quarter turn)
+    *rot = bliss::q_normalize(bliss::q_mul(turn, back));
+    *at = c - bliss::q_rotate(*rot, mid);
+    return true;
+}
+
 void drop_here(PlayerState* p, int pe, int item) {
     ItemState* it = item_of(item);
     const ItemDef* d = def_of(it);
@@ -596,13 +615,15 @@ void drop_here(PlayerState* p, int pe, int item) {
     // linear and angular velocity), wherever it is put
     // (moved only when it must be -- in a static, past a wall, over no floor: 3e45d575's gate, a book set down just
     //  through a door was not in the room after, with every set-down a teleport; else it is only stilled where it is)
-    if (!moved && at.x == w.pos.x && at.y == w.pos.y && at.z == w.pos.z) {
+    Quatfp rot = w.rot;
+    const bool flat = laid_flat(item, p ? u32(p->yaw) : 0u, &at, &rot);
+    if (!flat && !moved && at.x == w.pos.x && at.y == w.pos.y && at.z == w.pos.z) {
         const Vec3fp v = physics().velocity(item);
         physics().impulse(item, Vec3fp{ fp::from_int(0) - v.x, fp::from_int(0) - v.y, fp::from_int(0) - v.z });
         return;
     }
     item_to_room_at(item, at);
-    physics().teleport(item, at, w.rot);
+    physics().teleport(item, at, rot);
 }
 
 void grab_item(PlayerState* p, int pe, int target, bool ignore_reach);
@@ -1573,19 +1594,57 @@ bool drop_hopper_part(int e) {
     for (int k = e; k > 0 && ents.is_object(k); k = ents.parent(k)) if (k == hopper || k == lid) return true;
     return false;
 }
+static bool glass_case_open(const LibraryState* lib) {
+    static const u32 open = name_hash("case-open");             // (dream-gallery.sleeping-lock)
+    for (int f = 0; f < MM_FLAG_CAP; ++f) if (u32(lib->flags[f]) == open) return true;
+    return false;
+}
+// the Glass Case, for a part of it or of its lid (an object of its own, so that it swings); else the thing itself
+int whole_of(int e) {
+    const int lid = find_object("Glass Case Lid");
+    auto& ents = game::W_entities();
+    for (int k = e, up = 0; lid >= 0 && k > 0 && ents.is_object(k) && up < 3; k = ents.parent(k), ++up)
+        if (k == lid) return find_object("The Glass Case");
+    return e;
+}
+// THE READING CHAIR'S DRAWER (the Chronicle Stacks): slid out to its mark, the empty object beside it, once it has been opened
+// (its use sets the flag "chair-drawer", saved; a save with it opened finds it out)
+void chair_drawer_tick(LibraryState* lib) {
+    static const u32 flag = name_hash("chair-drawer");
+    bool opened = false;
+    for (int f = 0; f < MM_FLAG_CAP && !opened; ++f) opened = u32(lib->flags[f]) == flag;
+    if (!opened) return;
+    const int drawer = find_object("chronicle-stacks.chair-drawer"), out = find_object("Chair Drawer (out)");
+    if (drawer < 0 || out < 0) return;
+    auto& ents = game::W_entities();
+    const Vec3fp d = ents.local(out).pos - ents.local(drawer).pos;
+    const i32 hz = game::world_sim_hz() > 0 ? game::world_sim_hz() : 10;
+    const i64 dx = fp_milli(d.x), dy = fp_milli(d.y), dz = fp_milli(d.z), step = UM(240) / hz;      // (24 cm a second)
+    if (!dx && !dy && !dz) return;
+    if (dx * dx + dy * dy + dz * dz <= step * step) { ents.local(drawer).pos = ents.local(out).pos; return; }
+    const i64 most = std::max(std::max(dx < 0 ? -dx : dx, dy < 0 ? -dy : dy), dz < 0 ? -dz : dz);
+    ents.local(drawer).pos = ents.local(drawer).pos + Vec3fp{ milli_fp(i32(dx * step / most)), milli_fp(i32(dy * step / most)), milli_fp(i32(dz * step / most)) };
+}
 int open_container(int e) {
     const LibraryState* lib = library();
     if (!lib || e < 0) return -1;
     if (lib->drop_lid > 0 && drop_hopper_part(e)) return drop_hopper();
-    const int glass = find_object("The Glass Case");
+    const int glass = find_object("The Glass Case"), lid = find_object("Glass Case Lid");
     auto& ents = game::W_entities();
     for (int k = e; glass >= 0 && k > 0 && ents.is_object(k); k = ents.parent(k))
-        if (k == glass) {
-            static const u32 open = name_hash("case-open");     // (dream-gallery.sleeping-lock: "the glass case stands open")
-            for (int f = 0; f < MM_FLAG_CAP; ++f) if (u32(lib->flags[f]) == open) return glass;
-            return -1;
-        }
+        if (k == glass || k == lid) return glass_case_open(lib) ? glass : -1;
     return -1;
+}
+// THE GLASS CASE'S LID (the Dream Gallery; a thing of its own, its origin on its hinge): thrown back 100 degrees about the
+// hinge, its collider with it, once the night is slept (the flag "case-open", saved). Nobody is there to see it swing, so
+// it is simply found open, and after a load too
+void glass_lid_tick(LibraryState* lib) {
+    const int lid = find_object("Glass Case Lid"), glass = find_object("The Glass Case");
+    if (lid < 0 || glass < 0 || !glass_case_open(lib)) return;
+    const u32 half = u32(i64(50) * 4294967296LL / 360LL);       // half of 100 degrees
+    const bliss::Quatfp want = bliss::q_mul(game::W_entities().local(glass).rot, bliss::Quatfp{ bliss::fp_sin(half), fp::from_int(0), fp::from_int(0), bliss::fp_cos(half) });
+    bliss::Quatfp& at = game::W_entities().local(lid).rot;
+    if (at.x.raw != want.x.raw || at.y.raw != want.y.raw || at.z.raw != want.z.raw || at.w.raw != want.w.raw) at = want;
 }
 void drop_lid_tick(LibraryState* lib) {
     if (lib->drop_lid <= 0) return;

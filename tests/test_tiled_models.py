@@ -24,11 +24,8 @@ TOUCH = 0.002     # m: a face this little inside a book's box is not a cut
 KNOWN = {
     # the plain export lost its sockets' places (they are at the origin); the tiled one is right, and nothing is placed by these
     'SM_CandleStand': 'plain', 'SM_Lectern': 'plain', 'SM_RollingLadder': 'plain',
-    # the tiled export is an older design with five parts; the current one has four, so the scene has to change with it
-    'SM_WakefulCollar': 'tiled',
 }
-# The Bindery's Five-Slot Shelf: its slots are turned a quarter too far, so its books stand across its bays (the scene's to change)
-KNOWN_SLOTS = {'SM_FiveSlotShelf'}
+KNOWN_SLOTS = set()     # pieces whose books their uprights cut
 
 bad = []
 
