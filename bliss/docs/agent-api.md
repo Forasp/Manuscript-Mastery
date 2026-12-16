@@ -671,7 +671,7 @@ content size of a viewport, reference px),
 `bliss_ui_text_width(node)` (how wide a label's or a button's text is drawn,
 reference px), `bliss_ui_poll_event`, `bliss_ui_draw_list`, `bliss_ui_draw_count`,
 `bliss_ui_draw_stride` (floats per node — ASK, never assume: the list grows
-columns, and it has: 23 → 24 → 30 → 33 → 41 → 47 → 49), `bliss_ui_schema_json`,
+columns, and it has: 23 → 24 → 30 → 33 → 41 → 47 → 52), `bliss_ui_schema_json`,
 `bliss_ui_sync_strings` (intern live labels into their serialized string
 fields before writing a scene).
 
@@ -723,6 +723,10 @@ solid.
 A PLAIN BUTTON. `UIF_BUTTON_PLAIN` (UiButton `plain`) turns off the shell's own
 hover and press look, for a game that draws its own from `world_ui_hover()` and
 `world_ui_pressed_since()`. The button clicks and takes navigation as before.
+
+A SCROLL BAR'S COLOUR. A text area's bar takes its text's colour; a viewport's is
+`UIF_BAR_R`, `_G`, `_B` (UiScroll `bar_r` ..), white by default. A text area's
+selection is `UIF_SEL_R`, `_G`, `_B` (UiTextArea `sel_r` ..).
 
 LETTER SPACING. `UIF_LETTER_SPACING` (UiText `letter_spacing`) spaces a label or
 a button's label, in em of its size (0.08 for a title); `ls=0.08` does the same in

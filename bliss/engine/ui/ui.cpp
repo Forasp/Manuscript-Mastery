@@ -87,6 +87,8 @@ static const FieldDef SCROLL_FIELDS[] = {
     { "scroll_x", 0, -4000000, 4000000, 1000 },
     { "scroll_y", 0, -4000000, 4000000, 1000 },
     { "wheel_step", 60000, 1000, 400000, 1000 },
+    // APPENDED 2026-12-16: the scroll bar's colour
+    { "bar_r", 1000, 0, 1000, 10 }, { "bar_g", 1000, 0, 1000, 10 }, { "bar_b", 1000, 0, 1000, 10 },
 };
 // APPENDED (2026-11-25), after UiScroll: rich, paginated text and the named styles it uses.
 static const FieldDef RICH_FIELDS[] = {
@@ -122,6 +124,8 @@ static const FieldDef TA_FIELDS[] = {
     { "scroll_y", 0, 0, 100000000, 1000 },
     // APPENDED (the same day): pushed when the field loses focus
     { "commit", 0, 0, 0, 0, FIELD_STRING },
+    // APPENDED 2026-12-16: the selection's colour
+    { "sel_r", 290, 0, 1000, 10 }, { "sel_g", 565, 0, 1000, 10 }, { "sel_b", 886, 0, 1000, 10 },
 };
 
 // ---- rich text: per-node layouts, named styles, the measurer ----------------------------
@@ -319,7 +323,7 @@ void UiSystem::register_types(ComponentSystem& cs) {
 
     d = ComponentTypeDef{};
     d.name = "UiScroll";
-    d.fields = SCROLL_FIELDS; d.field_count = 3;
+    d.fields = SCROLL_FIELDS; d.field_count = sizeof(SCROLL_FIELDS) / sizeof(SCROLL_FIELDS[0]);
     d.state_size = sizeof(UiScrollState);
     d.capacity = MAX_NODES;
     t_scroll_ = cs.register_type(d);
@@ -347,7 +351,7 @@ void UiSystem::register_types(ComponentSystem& cs) {
     // APPENDED (2026-11-28): the multi-line text field, after the block above
     d = ComponentTypeDef{};
     d.name = "UiTextArea";
-    d.fields = TA_FIELDS; d.field_count = 9;
+    d.fields = TA_FIELDS; d.field_count = sizeof(TA_FIELDS) / sizeof(TA_FIELDS[0]);
     d.state_size = sizeof(UiTextAreaState);
     d.capacity = MAX_NODES < 64 ? MAX_NODES : 64;
     d.on_attach = ta_attach;
@@ -409,6 +413,8 @@ static const UiFieldMap UI_FIELD_MAP[UIF_COUNT] = {
     { UC_RICH, 15 },                                      // rich: the ink's blend
     { UC_TEXT, 9 },                                       // letter_spacing
     { UC_IMAGE, 16 }, { UC_BUTTON, 1 },                   // border_dash, button plain
+    { UC_SCROLL, 3 }, { UC_SCROLL, 4 }, { UC_SCROLL, 5 }, // scroll bar colour
+    { UC_TA, 9 }, { UC_TA, 10 }, { UC_TA, 11 },           // text area: selection colour
 };
 
 int UiSystem::type_of(int e) const {
@@ -734,6 +740,20 @@ const char* UiSystem::placeholder_of(int e) const {
     if (valid(e)) if (const UiTextAreaState* ta = ta_state(e)) return ta->placeholder;
     const UiInputState* in = valid(e) ? input_state(e) : nullptr;
     return in ? in->placeholder : "";
+}
+void UiSystem::set_placeholder(int e, const char* s) {
+    if (!valid(e) || !table_) return;
+    const int t = ta_state(e) ? t_ta_ : input_state(e) ? t_input_ : -1;
+    if (t >= 0) comps_->set_field(u32(t), e, 0, i32(table_->add_str_side(s ? s : "")));
+}
+void UiSystem::set_event_of(int e, int which, const char* name) {
+    if (!valid(e) || !table_) return;
+    if (ta_state(e)) {
+        const int f = which == 0 ? 8 : which == 1 ? 1 : which == 2 ? 2 : -1;
+        if (f >= 0) comps_->set_field(u32(t_ta_), e, u32(f), i32(table_->add_str_side(name ? name : "")));
+    } else if (input_state(e)) {
+        if (which == 0) comps_->set_field(u32(t_input_), e, 1, i32(table_->add_str_side(name ? name : "")));
+    } else if (which == 0) set_event(e, name);
 }
 bool UiSystem::focusable(int e) const {
     return valid(e) && (input_state(e) || ta_state(e));
@@ -2036,6 +2056,9 @@ int UiSystem::build_draw_list(float* out, int max_nodes) const {
             // or the thumb is the wrong size on any canvas that scales.
             // The AUTHORED values (UIF_SCROLL_Y, bliss_ui_content) stay in
             // reference px, like every other authored offset.
+            if (sc && type == UI_SCROLL) {
+                o[9] = float(sc->bar_r) / 1000.f; o[10] = float(sc->bar_g) / 1000.f; o[11] = float(sc->bar_b) / 1000.f;
+            }
             o[37] = sc ? sc->content_w * n->scale : 0.f;
             o[38] = sc ? sc->content_h * n->scale : 0.f;
             o[39] = sc ? (float(sc->scroll_x) / 1000.f) * n->scale : 0.f;
@@ -2058,6 +2081,10 @@ int UiSystem::build_draw_list(float* out, int max_nodes) const {
         for (int k = 0; k < 6; ++k) o[41 + k] = n->xf[k];
         o[47] = txt ? float(txt->letter_spacing) / 1000.f : 0.f;
         o[48] = img ? float(img->border_dash) / 1000.f * n->scale : 0.f;
+        o[49] = o[50] = o[51] = 0.f;
+        if (type == UI_TEXTAREA) if (const UiTextAreaState* ta = ta_state(e)) {
+            o[49] = float(ta->sel_r) / 1000.f; o[50] = float(ta->sel_g) / 1000.f; o[51] = float(ta->sel_b) / 1000.f;
+        }
         ++w;
     }
     return w;
@@ -2101,6 +2128,8 @@ static const UiFieldSchema UI_SCHEMA[UIF_COUNT] = {
     { "rich_blend", 0, 1, 1 },
     { "letter_spacing", -0.5f, 2, 0.01f },
     { "border_dash", 0, 200, 0.5f }, { "button_plain", 0, 1, 1 },
+    { "bar_r", 0, 1, 0.01f }, { "bar_g", 0, 1, 0.01f }, { "bar_b", 0, 1, 0.01f },
+    { "sel_r", 0, 1, 0.01f }, { "sel_g", 0, 1, 0.01f }, { "sel_b", 0, 1, 0.01f },
 };
 
 const char* ui_schema_json() {
