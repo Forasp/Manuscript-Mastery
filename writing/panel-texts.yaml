@@ -430,7 +430,7 @@ journal:
   noted_auto: "Noted"
   room_unseen: "Not yet entered."
   room_empty: "Nothing noted here yet."
-  room_empty_hard: "Nothing but what you write."
+  room_empty_hard: "Nothing pinned here yet."
   steps_heading: "Next steps"
   step_done: "Done."
   hint:
@@ -679,6 +679,7 @@ title_menu:
   difficulty:
     title: "Difficulty"
     note: "Chosen once, for this house. It can't be changed later."
-    easy: { name: "Easy", line: "Your Commonplace Book notes each room for you. Hints are free." }
-    normal: { name: "Normal", line: "Your Commonplace Book notes each room for you. Hints cost teja." }
-    hard: { name: "Hard", line: "No hints. Your Commonplace Book holds only what you write." }
+    replaces: "Your saved game stays until you save in the new one. That first save replaces it."
+    easy: { name: "Easy", line: "Your journal notes each room for you. Hints are free." }
+    normal: { name: "Normal", line: "Your journal notes each room for you. Hints cost teja." }
+    hard: { name: "Hard", line: "No hints. Your journal notes only what you pin." }
