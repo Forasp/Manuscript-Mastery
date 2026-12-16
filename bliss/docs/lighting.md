@@ -1195,6 +1195,25 @@ requests drained. Both shells now stream:
   `bare` of those with no base map yet, and up to 8 `names`. To wait after a camera move, read
   `view.frame` as `f` at the move, then wait until `view.scan > f` and `view.waiting` is 0.
   Textures that belong to a streamed mesh are not counted.
+- **Is the view in?** A game asks `world_view_ready()` (`game/world_api.h`), for example to keep a
+  title up until a loaded game can be shown. True: the frames just drawn had every mesh the camera
+  sees, and the base map of each (the material's, or the mesh's own texture where the material
+  names none). Sharper levels and the other maps may still be coming.
+  - Ask every frame while waiting. The page judges a frame only while the game is asking, and it
+    takes three good frames running to say true.
+  - It is false while a scene load, a `world_deserialize` or a `world_snapshot_restore` is waiting,
+    and after one lands or the camera jumps (1 m or 15 degrees between frames), until the new view
+    has been judged.
+  - Only what the loader wants now counts: the meshes of the rooms that are drawn, at priority 0.
+    After a load the page first waits for a tick, so the right rooms are awake, and for the
+    loader's next look. A mesh nobody asks for is never waited for; `BLISS_VIEW.unasked` names one
+    that was drawn all the same.
+  - A mesh that has not arrived has no known size, so it counts wherever it stands in those
+    rooms. A file that failed, or that no index names, is not waited for. A slow one is: give up
+    after a few seconds.
+  - Decals, sprites and particles are not counted.
+  - Native shells, the editor and the WebGL2 fallback answer true.
+  - `BLISS_VIEW.why` in the page names the first thing the last judging missed.
 - **Presentation only.** It reads the regions' awake flags and writes nothing back, and each peer
   loads what its own camera needs.
 
