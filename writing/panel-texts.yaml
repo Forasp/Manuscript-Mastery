@@ -346,28 +346,28 @@ items:
 
 recipes:
   bindery.mend:
-    name: "Mend at the Press"
+    name: "A torn book, mended"
     line: "Makes a torn book whole, with one binding thread."
   bindery.satchel-mend:
-    name: "Mend the Satchel"
+    name: "The satchel, mended"
     line: "Makes the satchel hold again, with binding thread, paste and a leather patch."
   chandlery.candle:
-    name: "Dip a Candle"
+    name: "A candle"
     line: "One candle, from a measure of wax and a wick, dipped and hung to cool."
   scriptorium.copy-key:
-    name: "Draw a Key"
+    name: "A key, copied"
     line: "A key drawn on a blank key-card, in iron-gall ink."
   scriptorium.oak-copper:
-    name: "Oak-and-Copper Ink"
+    name: "Oak-and-copper ink"
     line: "Brown Tuscan ink, from a pot of iron-gall with oak gall and copper filings worked in."
   still-room.lens-spirit:
-    name: "Lens-Spirit"
+    name: "Lens-spirit"
     line: "A spirit that cleans glass, distilled from two pressed flowers and a measure of salt."
   hearth-hall.bannocks:
     name: "Bannocks"
     line: "Bannocks on the girdle, from bere meal, buttermilk and a measure of salt."
   lens-room.stratum-lens:
-    name: "Stratum Lens"
+    name: "A stratum lens"
     line: "A stratum lens, ground from a glass blank and cleaned in lens-spirit."
 
 curses:
@@ -604,7 +604,7 @@ crafting_menu:
   none: "Nothing to compose yet"
   none_line: "A working takes a verb and a matter. Books teach you both."
   untried: "Not tried yet"
-  failed: "Nothing comes"
+  failed: "Not a working"
   failed_line: "You have tried this pair. The house does not answer."
   tried: "Tried"
   known: "You know this"
@@ -613,10 +613,16 @@ crafting_menu:
   not_ready: "Not ready yet"
   needs: "Needs {name}"
   done: "Made"
-  more: "{n} more recipes, not yet learned. A book somewhere tells how."
-  more_one: "1 more recipe, not yet learned. A book somewhere tells how."
-  first: "{n} recipes, none learned yet. A book somewhere tells how."
-  first_one: "1 recipe, not yet learned. A book somewhere tells how."
+  # what a learned recipe's station wants besides its materials
+  waits:
+    chandlery.candle: "The vat is cold."
+    still-room.lens-spirit: "The still wants a whole alembic, and a fire under it."
+    hearth-hall.bannocks: "The girdle wants a lit hearth under it."
+    lens-room.stratum-lens: "It wants lens-spirit from the Still Room, to clean it."
+  more: "{n} more recipes, not yet learned. The house has them somewhere."
+  more_one: "1 more recipe, not yet learned. The house has it somewhere."
+  first: "{n} recipes, none learned yet. The house has them somewhere."
+  first_one: "1 recipe, not yet learned. The house has it somewhere."
   refine_line: "Teja folded into the house, as bright iron is folded into a blade. Pamor opens rooms and buys great upgrades."
   refine_button: "Refine {n} teja"
   refine_short: "{n} more teja needed"
