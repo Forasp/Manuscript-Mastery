@@ -5,6 +5,7 @@
    under it, and no face of the piece's back runs through it. (The Register Case's registers hung up to 9 cm over the shelf's edge.)
 2. Every lamp, prop and loose thing rests on something, its base neither over empty air nor sunk in what it stands on. (The
    Vestibule's desk lamp hung in the air inside the horseshoe desk.) Things hung on a wall or a hook are listed in HUNG.
+   A place in PLACES, where something is put down, has a top under it too.
 3. A kit piece is drawn with all its parts. (The Still Room's salt crock was its lid alone.)
 
 A small made-up case checks the tests themselves first. Standard library only. Exit 1 naming what is wrong and where."""
@@ -41,6 +42,9 @@ KNOWN = {
     # it rests on the arm chair's collider, one box 0.66 m high; the seat that is drawn is 15 cm lower
     'flett-letters-1',
 }
+# Places that stand by themselves in the scene and need a table under them (the one by the kitchen range hung in the air)
+PLACES = {'keepers-quarters.kitchen-table'}
+places = {}
 bad = []
 
 
@@ -185,6 +189,8 @@ def read(path):
             stack[-1].item = re.search(r' item_id="([^"]*)"', s).group(1)
         elif len(stack) > 1 and 'n="Collider"' in s and stack[-1].name == 'body' and stack[-2].name == 'Book':
             books[stack[-2].item] = [int(re.search(rf' half_{a}="(-?\d+)"', s).group(1)) / 1000 for a in 'xyz']
+        elif stack and stack[-1].name in PLACES and 'n="MMSlot"' in s:
+            places[stack[-1].name] = stack[-1]
         elif len(stack) > 1 and 'n="MMSlot" rule="id:' in s:
             stack[-2].slots.append((stack[-1], re.search(r' rule="id:([^"]*)"', s).group(1)))
     return things, books
@@ -327,6 +333,16 @@ for k in sorted(KNOWN - known):
     fail(f'{k}: it rests on something now; take it out of KNOWN')
 if stood < 1000:
     fail(f'only {stood} things that stand were found: the check reads nothing')
+
+for name in sorted(PLACES):
+    p = places.get(name)
+    if not p:
+        fail(f'{name}: the scene has no such place')
+        continue
+    x, y, z = p.pos
+    tops = [q.under(x, z, y + 0.12) for q in grid.get((math.floor(x / CELL), math.floor(z / CELL)), ())]
+    if not any(h is not None and -SUNK <= y - h <= OVER for h in tops):
+        fail(f'{p.room}: the place {name} at {p.pos} has nothing under it')
 
 # 3. all its parts
 whole = 0
