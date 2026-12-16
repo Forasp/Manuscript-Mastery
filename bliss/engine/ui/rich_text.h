@@ -39,7 +39,8 @@
 // Paragraph attributes: align=left|center|right|justify  indent=N (first line, px)
 //   before=N after=N (px)  lh=1.35 (line height, x size)  drop=N (a DROP CAP N lines tall)
 //   dropcolor=#hex  dropfont=Family  keep=0|1 (widow/orphan control, default 1)
-// Inline attributes, usable in <p> and in named styles too: b i u size= color= font= w=.
+// Inline attributes, usable in <p> and in named styles too: b i u size= color= font= w=
+//   ls=0.05 (LETTER SPACING, em of the size in force: -0.5 to 2; a title's, a heading's).
 //
 // A NAMED STYLE is an attribute string ("align=justify indent=18 lh=1.4"). The game defines
 // them (UiSystem::define_text_style, world_ui_text_style) and a scene may carry them as
@@ -60,6 +61,7 @@ struct RichFont {
     float size;           // px
     int weight;           // CSS numeric
     bool italic;
+    float spacing = 0.f;  // px added after every character (letter spacing); the width includes it
 };
 // Width of `len` bytes of `utf8` in `f`, px. A negative answer means "cannot measure": the
 // approximation is used instead.
@@ -78,6 +80,7 @@ struct RichStyle {
     int weight = 400;
     bool italic = false, underline = false;
     float r = 1, g = 1, b = 1, a = 1;
+    float spacing = 0.f;          // letter spacing, em
 };
 
 // One piece of text placed on a page. Coordinates are reference px from the box's top-left;
