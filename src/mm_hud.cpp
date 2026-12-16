@@ -273,6 +273,55 @@ void set_status(int first_line, const char* text) {
     else set_text(first_line, text);
 }
 
+// THE PROMPT IN TWO LINES WHEN ONE IS TOO LONG: the house's longest titles ran off both sides of the screen. Its keys go to the
+// second line; a title longer than a line by itself goes on there, before them, and what still does not fit is cut with an
+// ellipsis from the title, never from the keys. The second line is a label under the prompt's own, made the first time
+int letters(const char* s, const char* end) { int n = 0; for (; s < end && *s; ++s) n += (static_cast<unsigned char>(*s) & 0xC0) != 0x80; return n; }
+void set_prompt(int node, const char* s) {
+    constexpr int LINE = 110;                             // letters that fit the prompt's box at its size
+    static int under = -1, under_of = -1;
+    static char a[512], b[512];
+    if (node < 0) return;
+    b[0] = 0;
+    const char* end = s + std::strlen(s);
+    if (letters(s, end) <= LINE) std::snprintf(a, sizeof(a), "%s", s);
+    else {
+        const char* keys = std::strstr(s, "      [");       // ("<name>      [LMB] take   [F] read")
+        if (!keys) keys = end;
+        const char* cut = keys;
+        if (letters(s, keys) > LINE)                      // the name alone is too long: its last whole word that fits
+            for (const char* c = s; c < keys && letters(s, c) <= LINE; ++c) if (*c == ' ') cut = c;
+        std::snprintf(a, sizeof(a), "%.*s", int(cut - s), s);
+        while (*cut == ' ') ++cut;
+        const char* k = keys;
+        while (*k == ' ') ++k;
+        const char* name_end = cut < keys ? keys : cut;
+        const int room = LINE - letters(k, end) - 7;      // what the keys leave the rest of the name
+        bool shortened = false;
+        while (name_end > cut && letters(cut, name_end) > room) {
+            shortened = true;
+            do --name_end; while (name_end > cut && (static_cast<unsigned char>(*name_end) & 0xC0) == 0x80);
+        }
+        if (name_end > cut) std::snprintf(b, sizeof(b), "%.*s%s      %s", int(name_end - cut), cut, shortened ? "\xE2\x80\xA6" : "", k);
+        else std::snprintf(b, sizeof(b), "%s", k);
+    }
+    set_text(node, a);
+    auto& ents = game::W_entities();
+    if (under >= 0 && (under_of != node || !ents.is_object(under) || ents.parent(under) != node)) under = -1;   // (a load took it)
+    if (under < 0 && b[0]) {
+        under = game::world_ui_add(node, bliss::UI_TEXT);
+        under_of = node;
+        if (under < 0) return;
+        const float f[][2] = { { bliss::UIF_ANCHOR_MIN_X, 0.f }, { bliss::UIF_ANCHOR_MAX_X, 1.f }, { bliss::UIF_ANCHOR_MIN_Y, 1.f }, { bliss::UIF_ANCHOR_MAX_Y, 1.f },
+                               { bliss::UIF_OFFSET_L, 0.f }, { bliss::UIF_OFFSET_R, 0.f }, { bliss::UIF_OFFSET_T, -6.f }, { bliss::UIF_OFFSET_B, -30.f },
+                               { bliss::UIF_TEXT_SIZE, 23.3f }, { bliss::UIF_ALIGN, 1.f }, { bliss::UIF_TEXT_WEIGHT, 500.f }, { bliss::UIF_INTERACTIVE, 0.f },
+                               { bliss::UIF_FG_R, 0.953f }, { bliss::UIF_FG_G, 0.925f }, { bliss::UIF_FG_B, 0.855f }, { bliss::UIF_FG_A, 1.f } };
+        for (const auto& kv : f) game::world_ui_set(under, int(kv[0]), kv[1]);
+        game::world_ui_set_font(under, "Cormorant");
+    }
+    if (under >= 0) set_text(under, b);
+}
+
 int call_text(const ItemDef& d, const ItemState& it, char* out, int cap) {
     if (!d.has_call) { out[0] = 0; return 0; }
     char full[48];
@@ -718,7 +767,7 @@ void hud_frame(int, HudState* h, float dt_ms) {
     }
     // a menu up (the pause card, a menu panel) has the floor too: the world's prompt and the toasts wait behind it
     const bool menu_up = menu_holds_screen();
-    set_text(h->target, (p->reading >= 0 || v.journal_open || menu_up) ? "" : on_pad(line));      // an open page has the floor
+    set_prompt(h->target, (p->reading >= 0 || v.journal_open || menu_up) ? "" : on_pad(line));    // an open page has the floor
     // THE PROMPT STANDS CLEAR OF THE MARKER (the lead, round 19's shot: the pale marker poked through the text): aimed at a
     // gap with a book in hand, the prompt goes a line above the marker's projected top, else at 33 %
     if (h->target >= 0) {
