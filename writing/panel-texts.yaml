@@ -194,8 +194,8 @@ upgrade_tree:
   unknown_button: "Unknown"
   more: "{n} more {cur} needed"
   needs: "Needs {name} first"
-  keys: "Arrows move, Enter takes, Q and E change branch"
-  keys_pad: "D-pad moves, A takes, LB and RB change branch"
+  keys: "Arrows move, Enter takes, Z and X change branch"
+  keys_pad: "D-pad moves, A takes, LT and RT change branch"
 
 consumables:
   candle: { name: "Candle", line: "A keeper’s candle, for a holder or a lamp." }
@@ -595,8 +595,8 @@ crafting_menu:
     refine: "Refine"
   materials: "Your materials"
   lead: "Set a verb against a matter. Books teach you new ones."
-  keys: "Arrows choose, Enter composes, Q and E change page"
-  keys_pad: "D-pad chooses, A composes, LB and RB change page"
+  keys: "Arrows choose, Enter composes, Z and X change page"
+  keys_pad: "D-pad chooses, A composes, LT and RT change page"
   verbs: "Verbs"
   matters: "Matters"
   unknown: "unknown"
