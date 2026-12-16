@@ -1202,6 +1202,7 @@ void Catalog::clear() {
     audio.event_count = audio.room_count = audio.clip_count = audio.mix_state_count = audio.puzzle_count = audio.caption_count = 0;
     audio.restoration = AudioRestoration{};
     door_count = 0;
+    voice.clear();
     audio.text.clear();
     text_used = 0;
     text.clear();
@@ -1463,14 +1464,15 @@ static bool parse_kept(KeptDoc& k, const DataFile& f, char* err) {
 static uint8_t passes_wanted(const JDoc& d) {
     const JVal* root = d.at(d.root);
     if (is_audio_cues(d, root) || is_captions(d, root)) return 1;
-    static const char* const KEYS[7][6] = {
+    static const char* const KEYS[7][7] = {
         { "economy", "facts", "calendar", "spell_parts", "wheel", "pet" },
         { "curses", "spells", "spell_duds", "runs", "spell_start", nullptr },
         { "rooms", nullptr }, { "room_rules", "items", "books", nullptr },
-        { "puzzles", "doors", "uses", "recipes", "objectives", "labels" }, { "looks", nullptr }, { "steps", nullptr } };
+        { "puzzles", "doors", "uses", "recipes", "objectives", "labels", "voice_lines" },
+        { "looks", "voice_rules", nullptr }, { "steps", nullptr } };
     uint8_t m = 1;
     for (int p = 1; p < 7; ++p)
-        for (int k = 0; k < 6 && KEYS[p][k]; ++k) if (d.get(root, KEYS[p][k])) { m |= uint8_t(1u << p); break; }
+        for (int k = 0; k < 7 && KEYS[p][k]; ++k) if (d.get(root, KEYS[p][k])) { m |= uint8_t(1u << p); break; }
     return m;
 }
 static bool load_pass_doc(Catalog& cat, const JDoc& d, int pass, char* err) {
@@ -1499,8 +1501,8 @@ static bool load_pass_doc(Catalog& cat, const JDoc& d, int pass, char* err) {
                    load_actions(cat, d, d.get(root, "uses"), ACT_USE, err) &&
                    load_actions(cat, d, d.get(root, "recipes"), ACT_RECIPE, err) &&
                    load_objectives(cat, d, d.get(root, "objectives"), err) &&
-                   load_case_labels(cat, d, root, err);
-    case 5: return load_looks(cat, d, d.get(root, "looks"), err);
+                   load_case_labels(cat, d, root, err) && load_voice_lines(cat, d, d.get(root, "voice_lines"), err);
+    case 5: return load_looks(cat, d, d.get(root, "looks"), err) && load_voice_rules(cat, d, d.get(root, "voice_rules"), err);
     case 6: return load_steps(cat, d, d.get(root, "steps"), err);
     }
     return true;

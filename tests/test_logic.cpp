@@ -30,6 +30,7 @@ using namespace mm;
 
 static int g_fail = 0, g_checks = 0;
 int test_audio_rules(int* checks);   // tests/test_audio.cpp
+int test_narration(int* checks, const mm::Catalog& cat);   // tests/test_narration.cpp
 #define CHECK(c) do { ++g_checks; if (!(c)) { ++g_fail; std::printf("FAIL %s:%d: %s\n", __FILE__, __LINE__, #c); } } while (0)
 #define CHECK_EQ(a, b) do { ++g_checks; auto _a = (a); auto _b = (b); if (!(_a == _b)) { ++g_fail; \
     std::printf("FAIL %s:%d: %s == %s (%lld vs %lld)\n", __FILE__, __LINE__, #a, #b, (long long)_a, (long long)_b); } } while (0)
@@ -1591,6 +1592,7 @@ int main() {
     test_spine_turns();
     test_shipped_data();
     test_shipped_objectives();
+    g_fail += test_narration(&g_checks, g_cat);  // tests/test_narration.cpp: the narration, over the shipped catalogue
     g_fail += test_audio_rules(&g_checks);   // tests/test_audio.cpp: the sound player's rules
     std::printf("mm_tests: %d checks, %d failed\n", g_checks, g_fail);
     return g_fail;

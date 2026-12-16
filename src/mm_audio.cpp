@@ -630,6 +630,7 @@ void audio_frame(int listener, float dt_ms) {
 
 void audio_scene_reset() {
     ++g_scene_gen;
+    voice_scene_reset();
     g_ngroups = -1;
     g_qn = 0;
     for (int i = 0; i < g_loops.n; ++i)   // a looping clip outlives a reset the world did not see

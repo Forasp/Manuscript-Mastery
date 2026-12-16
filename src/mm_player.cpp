@@ -2444,7 +2444,7 @@ bool mm_frame(double now_ms, float dt) {
         if (!lb || !lb->turning) turning_held = -1.0;
         else if (!lb->paused && g_title != 1) turning_held = turning_held < 0.0 ? 0.0 : turning_held + double(dt) * 1000.0;
         // (NEW GAME PLUS AFTER ANY ENDING, a design ruling: the title's NG+ row reads it from the save, g_ngplus_after_load)
-        if (lb && lb->turning && !lb->paused && g_title != 1 && !g_run.active && net_is_host() && turning_held >= TURNING_BEAT_MS) request_run(true, now_ms);
+        if (lb && lb->turning && !lb->paused && g_title != 1 && !g_run.active && net_is_host() && turning_held >= TURNING_BEAT_MS && !voice_holds_turning()) request_run(true, now_ms);
     }
     if (!typing && !click_spent) {
         if (pressed(in, A.grab) && !ui_spent) {
@@ -2754,6 +2754,7 @@ void journal_set_open(bool on) { g_journal = on; }
 void run_panel_set_open(bool on) { g_run_panel = on; }
 bool upgrade_panel_open() { return g_upgrade_open; }
 bool pause_card_open() { return g_pause_open; }
+bool any_menu_open() { return menu_open_now(); }
 bool title_open() { return g_title == 1; }
 bool title_loading() { return g_title == 1 && g_title_loading > 0; }
 const char* title_load_failed() { return g_title_failed; }

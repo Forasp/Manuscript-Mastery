@@ -387,6 +387,16 @@ SaveLoadReport save_after_load(int file_version) {
     // holds is marked done now, in order and quietly (no HUD note), its effects paid -- a keeper past the tutorial is past
     // it here too, and knows Mark Shelf. After the reconciliation: it reads the house as this build has it
     if (r.from < 4) { item_flags_changed(); r.objectives_caught_up = objectives_step(true); }
+    // v4 -> v5: THE NARRATION. Nothing in an older save says what its keeper has heard: every line is still to come
+    // (the letter's, the endings' and the mornings' wait for their moment to come again, so none speaks because of the load)
+    if (r.from < 5) {
+        auto& comps = game::W_comps();
+        for (u32 i = 0, n = T.player >= 0 ? comps.instance_count(u32(T.player)) : 0; i < n; ++i) {
+            auto* p = static_cast<PlayerState*>(comps.instance_state(u32(T.player), i));
+            std::memset(p->voice_heard, 0, sizeof(p->voice_heard));
+            p->voice_version = 0;
+        }
+    }
     std::printf("[saves] loaded a version %d save into version %d (the layout %s): %d hashes renamed; %d slots emptied, "
                 "%d books re-homed, %d re-seated, %d set loose, %d hand/stack/bag entries let go; %d objectives caught up; %d shelved again elsewhere in their room; shelved %d -> %d, put right %d -> %d\n", r.from, MM_SAVE_VERSION,
                 r.layout_changed ? "changed since" : "the same", r.hashes_renamed, r.slots_emptied, r.rehomed, r.reseated, r.loosened,
