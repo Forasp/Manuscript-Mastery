@@ -1548,7 +1548,7 @@ void hud_frame(int, HudState* h, float dt_ms) {
                 for (int k = 0; k < 2; ++k) {
                     const int e = card_warn[k] = game::world_ui_add(card, bliss::UI_TEXT);
                     if (e < 0) break;
-                    const float top = (354.f + 26.f * float(k)) / 1.2f;
+                    const float top = (360.f + 26.f * float(k)) / 1.2f;
                     const float f[][2] = { { bliss::UIF_ANCHOR_MIN_X, 0.f }, { bliss::UIF_ANCHOR_MAX_X, 0.f }, { bliss::UIF_ANCHOR_MIN_Y, 0.f }, { bliss::UIF_ANCHOR_MAX_Y, 0.f },
                                            { bliss::UIF_OFFSET_L, 32.f / 1.2f }, { bliss::UIF_OFFSET_R, -(W - 32.f / 1.2f) }, { bliss::UIF_OFFSET_T, top },
                                            { bliss::UIF_OFFSET_B, -(top + 26.f / 1.2f) }, { bliss::UIF_TEXT_SIZE, 18.f / 1.2f }, { bliss::UIF_TEXT_WEIGHT, 600.f },
@@ -1626,10 +1626,10 @@ void hud_frame(int, HudState* h, float dt_ms) {
                                                    "No hints. Your Commonplace Book notes only what you pin." };
                 if (card_note >= 0)
                     set_text(card_note, text_of(b, sizeof(b), "title_menu.difficulty.note", "Chosen once, for this house. It can't be changed later."));
-                {   // the warning, broken at a space into its two lines
+                {   // the warning, in two lines: broken after a sentence, or else at a space
                     text_of(b, sizeof(b), "title_menu.difficulty.replaces", "Your saved game stays until you save in the new one. That first save replaces it.");
                     char* cut = nullptr;
-                    if (std::strlen(b) > 76) for (char* c = b; *c && c - b <= 76; ++c) if (*c == ' ') cut = c;
+                    if (std::strlen(b) > 76) for (char* c = b; *c && c - b <= 76; ++c) if (*c == ' ') { if (c > b && c[-1] == '.') { cut = c; break; } cut = c; }
                     if (cut) *cut = 0;
                     set_text(card_warn[0], b);
                     set_text(card_warn[1], cut ? cut + 1 : "");
@@ -1677,7 +1677,7 @@ void hud_frame(int, HudState* h, float dt_ms) {
             if (card >= 0 && cs >= 0) {
                 // (one save is kept, and only the player's own press writes it: a new game's first save takes the old one's place)
                 const bool kept = game::world_file_size("mm/quick.sav") > 0;
-                game::world_ui_set(card, bliss::UIF_OFFSET_B, -(490.f + (kept ? 426.f : 372.f)) / 1.2f);
+                game::world_ui_set(card, bliss::UIF_OFFSET_B, -(490.f + (kept ? 432.f : 372.f)) / 1.2f);
                 for (const int e : card_warn) if (e >= 0) game::world_ui_set(e, bliss::UIF_VISIBLE, kept ? 1.f : 0.f);
             }
             for (int k = 0; k < 3; ++k) {
