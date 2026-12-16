@@ -49,7 +49,24 @@ static void journal_check() {
         journal_met(pi);
     }
     const int all = journal_leads(g_pl, L, 64);
-    for (int i = 0; i < all; ++i) CHECK(L[i].room >= 0 && L[i].name[0] && (!i || L[i].room >= L[i - 1].room));
+    CHECK(all > 0);
+    for (int i = 0; i < all; ++i) CHECK(L[i].room == here && L[i].name[0]);      // (only of the rooms entered)
+    {   // every room entered: each under the room its thing stands in, in order, none secret
+        const std::vector<i32> had(library()->rooms_seen, library()->rooms_seen + 4);
+        for (i32& w : library()->rooms_seen) w = -1;
+        static JournalLead M[128];
+        const int m = journal_leads(g_pl, M, 128);
+        const auto under = [&](const char* name) { for (int i = 0; i < m; ++i) if (!std::strcmp(M[i].name, name)) return M[i].room; return -1; };
+        for (int i = 1; i < m; ++i) CHECK(M[i].room >= M[i - 1].room);
+        for (const auto& [id, room] : { std::pair<const char*, const char*>{ "lodestone-stack.filings-door", "tablet-vault" }, { "returns.register-lock", "vestibule" } }) {
+            const char* nm = cat.message_text((std::string("lead.") + id).c_str(), nullptr);
+            CHECK(nm != nullptr);
+            if (nm) { std::printf("journal: \"%s\" under %s\n", nm, under(nm) >= 0 ? cat.rooms[under(nm)].name : "(not listed)"); CHECK_EQ(under(nm), cat.find_room(room)); }
+        }
+        std::printf("journal: %d leads with every room entered\n", m);
+        CHECK(m >= 40);
+        std::copy(had.begin(), had.end(), library()->rooms_seen);
+    }
     std::printf("journal: the Vestibule's page %d lines; %d puzzles, %d secret, %d with a name for the leads, %d listed when all are met\n", n1, cat.puzzle_count, secret, named, all);
     CHECK(all <= named);
     const int diff = library()->difficulty;
