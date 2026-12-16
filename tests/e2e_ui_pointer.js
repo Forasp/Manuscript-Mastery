@@ -51,7 +51,7 @@ const r = L.reporter();
     // a condition, polled a frame at a time (up to n frames)
     const until = async (fn, n = 240) => { for (let i = 0; i < n; i++) { if (await fn()) return true; await game.frames(page, 1); } return false; };
     const NAMES = ['Title', 'Title Row 1', 'Title Card', 'Title Card Option 1', 'HUD Pause', 'HUD Pause Button 0', 'HUD Pause Button 2',
-                   'HUD Controls', 'HUD Medallion Run Info', 'Run Panel'];
+                   'HUD Controls'];
     let ids = {};
     const shown = async n => ids[n] !== undefined && game.shown(page, ids[n]);
     const centre = async e => page.evaluate(e => {
@@ -162,25 +162,30 @@ const r = L.reporter();
     if (!(await shown('HUD Pause'))) r.ok('...and the card stays closed (the click fired once)');
     else r.fail('...the card came back');
 
-    // ---- a panel opened by its key, under the lock; closed by its medallion ----
-    const exits0 = (await pl()).exits;
+    // ---- a menu opened by its key, under the lock; closed by its own button ----
+    const exits0 = (await pl()).exits, runUp = async () => (await game.hud(page)).some(s => /^Rooms restored$/.test(s));
     await page.keyboard.press('KeyL');
-    if (await until(() => shown('Run Panel'), 60)) r.ok('L: the run panel opens');
-    else r.fail('L: no run panel');
+    if (await until(runUp, 60)) r.ok('L: Run Info opens');
+    else r.fail('L: no Run Info');
     if (await until(async () => !(await held()), 60) && (await pl()).exits > exits0) r.ok('...and the page gives the pointer back (exitPointerLock)');
-    else r.fail(`...the pointer is still locked with the panel open (${JSON.stringify(await pl())})`);
+    else r.fail(`...the pointer is still locked with the menu open (${JSON.stringify(await pl())})`);
     await shot('04_run_pointer_free');
-    const reqBag = (await pl()).requests;
-    await click('HUD Medallion Run Info');
-    if (await until(async () => !(await shown('Run Panel')), 60)) r.ok('click the Run Info medallion: the panel closes');
-    else r.fail('click the Run Info medallion: the panel is still open');
+    const reqMenu = (await pl()).requests;
+    const at = await page.evaluate(() => { const M = Module, c = document.querySelector('canvas').getBoundingClientRect();
+      for (let i = 0, e; (e = M._bliss_ui_at(i)) >= 0 && i < 100000; i++) { const p = M._bliss_ui_text(e); if (!p || UTF8ToString(p) !== 'Close') continue;
+        let v = true; for (let k = e; k > 0 && k !== 0xFFFFFFFF && v; k = M._bliss_ui_parent(k)) if (M._bliss_ui_get(k, 0) < 0.5) v = false;
+        if (v) return [c.left + M._bliss_ui_rect(e, 0) + M._bliss_ui_rect(e, 2) / 2, c.top + M._bliss_ui_rect(e, 1) + M._bliss_ui_rect(e, 3) / 2]; } return null; });
+    if (!at) r.fail('no Close button on it');
+    else { await page.mouse.move(...at); await game.frames(page, 4); await page.mouse.down(); await game.frames(page, 2); await page.mouse.up(); await game.frames(page, 8); }
+    if (await until(async () => !(await runUp()), 60)) r.ok('click Close: it closes');
+    else r.fail('click Close: it is still open');
     if (await until(held, 120)) r.ok('...and the pointer is locked again');
     else r.fail('...the pointer was not locked again');
     await game.frames(page, 30);
-    if (!(await shown('Run Panel'))) r.ok('...and the panel stays closed (the click fired once)');
-    else r.fail('...the panel opened again (the click fired twice)');
-    if ((await pl()).requests === reqBag + 1) r.ok('...the lock asked for once');
-    else r.fail(`...the lock asked for ${(await pl()).requests - reqBag} times`);
+    if (!(await runUp())) r.ok('...and it stays closed (the click fired once)');
+    else r.fail('...it opened again (the click fired twice)');
+    if ((await pl()).requests === reqMenu + 1) r.ok('...the lock asked for once');
+    else r.fail(`...the lock asked for ${(await pl()).requests - reqMenu} times`);
 
     // ---- the keys' (a pad's) m_ok on the card ----
     await page.keyboard.press('Escape');

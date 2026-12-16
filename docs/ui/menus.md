@@ -1,7 +1,7 @@
 # The full-screen menus
 
-The menus behind the HUD's medallions, drawn over the whole screen. So far: **Upgrades** (U), **Crafting** (Y) and the **Bag** (B). Run Info and the journal
-still use the HUD's shared panel and move here one at a time.
+The menus behind the HUD's medallions, drawn over the whole screen. So far: **Upgrades** (U), **Crafting** (Y), the
+**Bag** (B) and **Run Info** (L). The journal still has a panel of its own and moves here next.
 
 | File | What it holds |
 |---|---|
@@ -9,6 +9,7 @@ still use the HUD's shared panel and move here one at a time.
 | `src/mm_menu_upgrades.cpp` | The skill tree |
 | `src/mm_menu_crafting.cpp` | Composing, the recipes, refining, and the materials |
 | `src/mm_menu_bag.cpp` | The bag's places, the hands, and the chosen thing |
+| `src/mm_menu_run.cpp` | The run's time, its progress and records, and the rooms restored |
 | `src/mm_menu_data.h/.cpp` | What the menus show, read from the world; no layout |
 | `art/tools/menu_sprites.py` | The sprites: the tree's symbols, the glow, the ground |
 | `art/tools/font_widths.py` | The two faces' letter widths, for labels that fit their words (`src/mm_menu_widths.inc`) |
@@ -71,3 +72,13 @@ a chosen tab is solid accent.
   On a pad LB and RB go round the menus, as the bag has no pages.
 - The words are in `writing/panel-texts.yaml`, `bag_menu`.
 - **Test:** `tests/e2e_menu_bag.js`.
+
+## Run Info
+
+- The run's time, the day, the difficulty and the house's seed; how far it has got in books, rooms and pencil notes; its records; and every
+  room restored, with the time it took and when.
+- The list shows seven rooms, the newest at first. Up and Down move it by one, Z and X (LT and RT) by seven, and its two arrows by the mouse.
+- A finished run has a button to watch it again (K, or A on a pad).
+- The books are counted once a second, not every frame: the count goes through every thing in the house.
+- The words are in `writing/panel-texts.yaml`, `run_menu`.
+- **Test:** `tests/e2e_menu_run.js`.

@@ -252,12 +252,12 @@ bool pressed(const bliss::InputSystem& in, unsigned short a) {
 }
 // THE FULL-SCREEN MENUS (mm_menu_frame.h): while one is up the world takes no key. Its own key puts it away, another menu's
 // opens that one instead, and on a pad, where LB and RB turn the menu's own pages, X and Y go round the menus
-bool full_menu_open() { return g_upgrade_open || g_craft_open || g_bag_open; }
-void full_menu_close() { g_upgrade_open = g_craft_open = g_bag_open = false; }
+bool full_menu_open() { return g_upgrade_open || g_craft_open || g_bag_open || g_run_panel; }
+void full_menu_close() { g_upgrade_open = g_craft_open = g_bag_open = g_run_panel = false; }
 void full_menu_keys(const bliss::InputSystem& in) {
     if (nav_now(game::NAV_ALT1_V)) { panel_tab(-1); return; }
     if (nav_now(game::NAV_ALT2_V)) { panel_tab(1); return; }
-    if (g_bag_open && (nav_now(game::NAV_TAB_PREV_V) || nav_now(game::NAV_TAB_NEXT_V))) {   // (the bag has no pages: LB and RB go round the menus too)
+    if ((g_bag_open || g_run_panel) && (nav_now(game::NAV_TAB_PREV_V) || nav_now(game::NAV_TAB_NEXT_V))) {   // (these have no pages: LB and RB go round the menus too)
         panel_tab(nav_now(game::NAV_TAB_PREV_V) ? -1 : 1);
         return;
     }
@@ -2517,11 +2517,6 @@ bool mm_frame(double now_ms, float dt) {
         // THE BAG (B, mm_menu_bag.cpp) and CRAFTING (Y, mm_menu_crafting.cpp): over the whole screen
         if (pressed(in, A.bag) || g_med_click == 1) { g_bag_open = !g_bag_open; g_craft_open = g_run_panel = g_upgrade_open = false; }
         if (pressed(in, A.refine) || g_med_click == 5) { g_craft_open = !g_craft_open; g_bag_open = g_run_panel = g_upgrade_open = false; }
-        if (g_bag_open || g_craft_open || g_upgrade_open || g_run_panel) {   // the pad: LB / RB between the four, B closes
-            if (nav_now(game::NAV_TAB_PREV_V)) panel_tab(-1);
-            else if (nav_now(game::NAV_TAB_NEXT_V)) panel_tab(1);
-            else if (nav_now(game::NAV_BACK_V)) g_bag_open = g_craft_open = g_upgrade_open = g_run_panel = false;
-        }
         // (on a pad, Y is the Commonplace Book; while reading on Hard it is the pin, P's, which has no pad button of its own)
         if (pressed(in, A.journal) || g_med_click == 3) {
             const LibraryState* lb = library();
@@ -2539,8 +2534,7 @@ bool mm_frame(double now_ms, float dt) {
             const int hp = hint_puzzle_in(room_idx_at(world_pos(pe)), pe);
             if (hp >= 0) game::world_cmd_game(OP_HINT, pe, hp, 0, 0, 0);
         }
-        // (on a pad the run panel's A is K: watch the last finished run)
-        if ((pressed(in, A.replay) || (g_run_panel && nav_now(game::NAV_ACCEPT_V))) && !replay_playing()) {       // K: watch the last finished run (never over a run in play)
+        if (pressed(in, A.replay) && !replay_playing()) {       // K: watch the last finished run (never over a run in play)
             const LibraryState* lb = library();
             if (lb && lb->run_end) replay_play("mm/replay.mmr", true);
             else message(MSG_INFO, "Finish a run first: K plays its replay.");
@@ -2563,6 +2557,7 @@ bool mm_frame(double now_ms, float dt) {
         bool close = false;
         if (!full_menu_open()) menu::frame(menu::NONE, 0);
         menu_bag(in, pe, p, g_bag_open, &close);
+        menu_run(in, g_run_panel, &close);
         menu_upgrades(in, pe, p, g_upgrade_open, &close);
         menu_crafting(in, pe, p, g_craft_open, &g_sel_verb, &g_sel_object, &close);
         if (close) full_menu_close();
