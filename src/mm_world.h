@@ -293,7 +293,6 @@ enum { MROW_NONE = 0, MROW_TITLE, MROW_TITLE_OPTION, MROW_PAUSE, MROW_CARD };
 int hud_menu_row_at(int ui_node, int* row); // mm_hud.cpp: which menu row a UI node is (a title row, a card option, a pause button)
 int hud_medallion_at(int ui_node);         // mm_hud.cpp: which HUD medallion a UI node is (0 Pause .. 5 Crafting), else -1
 const char* craft_panel_text();
-const char* upgrade_panel_text();          // its lines
 int row_frame_shown();                     // the row outline frame drawn now (presentation), -1 none
 // THE SHELF GLOW (FP-5/7): a warm light inside the compartment of a set of slots, `radius` m; a key per user (n = 0: off)
 constexpr int SHELF_GLOW_KEYS = 4;

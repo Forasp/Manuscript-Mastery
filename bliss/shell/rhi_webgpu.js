@@ -1802,6 +1802,8 @@ const BlissWebGPU = (() => {
            get outlineStats() { return { listed: OL.n, drawn: OL.n ? OL.stats.drawn : 0, box: OL.n ? OL.stats.box : 0, mask: !!OL.mask }; },
             setGpuTiming, beginGpuFrame, setSky,
            setMaterial, removeMaterial, material, materialNames, texBytes, materialBytes, materialReady, materialBaseIn,
+           // a frame whose 3D view is not drawn (game.html > renderGL): the landed images still go to the GPU
+           landUploads: () => { if (S.ready) uploadFrame(); },
            releaseMeshTexture, setMeshTexture, shareMeshTexture, meshTexStats,
            get lastModel() { return S.lastModel || null; },
            // a registered mesh's bounds (bc centre, br radius, bh half sizes), or null; read-only
