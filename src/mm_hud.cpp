@@ -695,7 +695,9 @@ void hud_frame(int, HudState* h, float dt_ms) {
                             : opens ? "open" : !std::strcmp(object_name(v.target), "Circulation Desk")
                             ? text_of(desk_act, sizeof(desk_act), "crafting_panel.desk_hover", "refine") : "use";
             const Catalog::Look* L = look_for(v.target);
-            std::snprintf(line, sizeof(line), "%s      [LMB] %s%s", nm, act, L && L->examine[0] ? "   [F] examine" : "");
+            const bool ex = L && L->examine[0];
+            if (use_spent(u)) std::snprintf(line, sizeof(line), "%s%s", nm, ex ? "      [F] examine" : "");   // (open, or empty: only looked at)
+            else std::snprintf(line, sizeof(line), "%s      [LMB] %s%s", nm, act, ex ? "   [F] examine" : "");
         } else if (state_of<DoorState>(T.door, v.target)) {
             std::snprintf(line, sizeof(line), "%s      [LMB] go through", display_name(v.target));
         } else if (drop_lid_shut(v.target)) {

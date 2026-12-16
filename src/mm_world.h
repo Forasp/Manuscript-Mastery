@@ -131,6 +131,7 @@ Vec3fp forward_of(u32 yaw_bam, u32 pitch_bam);      // unit, matches the engine 
 // A SHELF ROW (Mark Shelf, mm_hands.cpp): two slots on one shelf (the same case, the same height within 3 cm); the slot
 // nearest a ray (within 35 cm of it, out to `range`), -1 none
 bool same_shelf_row(int slot_a, int slot_b);
+bool use_spent(const UseState* u);                             // a thing used as often as it gives: a drawer open, a jar empty
 bool same_bookcase(int slot_a, int slot_b);
 bool knows_mark_case(const PlayerState* p);                    // Mark Shelf's last upgrade
 int  mark_next(const PlayerState* p, int slot);                // what Mark Shelf cast at this slot would do: a MarkWhat

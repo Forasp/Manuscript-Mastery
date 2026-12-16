@@ -90,3 +90,43 @@ static void mark_check() {
     }
     std::printf("mark shelf: shelf, case and off, with the upgrade and without; older saves keep what was marked\n");
 }
+
+// A THING THAT HAS GIVEN ALL IT GIVES OFFERS NO MORE (mm_hands.cpp use_spent): every one in the house with a limit, used up, says only
+// what it is and "[F] examine"; before that it offers its use
+static void spent_check() {
+    CHECK(load_scene());
+    g_pl = E("Librarian");
+    ticks(10);
+    while (P(g_pl)->held >= 0) { game::world_cmd_game(OP_PLACE, g_pl, -1, 0, 0, 0); ticks(3); }
+    auto& comps = game::W_comps();
+    const int hud = int(comps.instance_count(u32(T.hud))) > 0 ? comps.instance_entity(u32(T.hud), 0) : -1;
+    const auto* H = state_of<HudState>(T.hud, hud);
+    CHECK(H && H->target >= 0);
+    if (!H) return;
+    int seen = 0, limited = 0;
+    for (u32 i = 0, n = comps.instance_count(u32(T.use)); i < n; ++i) {
+        const int e = comps.instance_entity(u32(T.use), i);
+        UseState* u = U(e);
+        if (u->kind != UK_USE || u->act < 0 || catalog().actions[u->act].limit <= 0) continue;
+        ++limited;
+        CHECK(!use_spent(u));
+        go_to(e);
+        ticks(2);
+        const float ex = X(g_pl, 0), ey = X(g_pl, 1) + P(g_pl)->eye_cur / 1000.f, ez = X(g_pl, 2);
+        const float dx = X(e, 0) - ex, dy = X(e, 1) + 0.05f - ey, dz = X(e, 2) - ez;
+        look_set(int(std::atan2(dx, dz) * 1000.f), int(std::atan2(-dy, std::sqrt(dx * dx + dz * dz)) * 1000.f));
+        ticks(3);
+        if (frame_view().target != e || frame_view().what != Q_USE) continue;   // (something before it, or a lamp, whose own line it is)
+        const std::string before = game::world_ui_text(H->target);
+        u->count = catalog().actions[u->act].limit;
+        ticks(2);
+        const std::string after = game::world_ui_text(H->target);
+        ++seen;
+        if (before.find("[LMB]") == std::string::npos || after.find("[LMB]") != std::string::npos || after.empty())
+            std::printf("  (%s: \"%s\", then \"%s\")\n", object_name(e), before.c_str(), after.c_str());
+        CHECK(before.find("[LMB]") != std::string::npos);
+        CHECK(!after.empty() && after.find("[LMB]") == std::string::npos);
+    }
+    std::printf("spent: %d things that give so many times, %d of them looked at, full and spent\n", limited, seen);
+    CHECK(seen >= 10);
+}
