@@ -77,7 +77,7 @@ a chosen tab is solid accent.
 ## Run Info
 
 - The run's time, the day, the difficulty and the house's seed; how far it has got in books, rooms and pencil notes; its records; and every
-  room restored, with the time it took and when.
+  room restored, with when, and how long after the one before.
 - The list shows seven rooms, the newest at first. Up and Down move it by one, Z and X (LT and RT) by seven, and its two arrows by the mouse.
 - A finished run has a button to watch it again (K, or A on a pad).
 - The books are counted once a second, not every frame: the count goes through every thing in the house.
