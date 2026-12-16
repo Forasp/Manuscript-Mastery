@@ -47,7 +47,10 @@
     },
     {
       "family": "Cormorant",
-      "src": "assets/fonts/cormorant/Cormorant[wght].ttf"
+      "src": "assets/fonts/cormorant/Cormorant[wght].ttf",
+      "features": [
+        "lnum"
+      ]
     },
     {
       "family": "EB Garamond",

@@ -66,7 +66,7 @@ def main():
                 field = {'ease': 'cost', 'reach': 'range', 'count': 'count', 'time': 'duration_ticks'}.get(card[0])
                 for said, s in ((card[2], at), (card[3], new)):
                     ok = says(s, field, sp['id'])
-                    if said not in (ok if isinstance(ok, set) else {ok}):
+                    if said.lower() not in (ok if isinstance(ok, set) else {ok}):
                         bad.append(f'{u["id"]}: the card says {said!r}, the data {ok!r}')
             at = new
     for i in texts:

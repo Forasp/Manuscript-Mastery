@@ -24,6 +24,7 @@ enum Align { LEFT = 0, CENTER = 1, RIGHT = 2 };
 struct Box {                                      // a panel's look; the border lies inside its rectangle, as a CSS box's
     Rgb bg = PANEL; float bg_a = 0.f;
     Rgb border = EDGE; float border_a = 1.f, border_w = 0.f;
+    float dash = 0.f;                             // a dash's length, and its gap's (0: a whole line)
     float radius = 0.f, turn = 0.f;              // degrees clockwise about its middle
     const char* image = nullptr; Rgb tint = TEXT; float tint_a = 1.f;
     int hit = 0;                                  // not 0: it takes the pointer, and menu::clicked() / hovered() name it
@@ -39,11 +40,12 @@ void end();
 bool open();                                      // a full-screen menu is up
 
 void panel(float x, float y, float w, float h, const Box& b);
-void label(float x, float y, float w, float h, const char* s, float size, Rgb c, Align a = LEFT, Font f = BODY, float alpha = 1.f, int weight = 500);
+void label(float x, float y, float w, float h, const char* s, float size, Rgb c, Align a = LEFT, Font f = BODY, float alpha = 1.f, int weight = 500,
+           float spacing = 0.f);                  // (letter spacing, ems)
 // wrapped text, lines `lh` of the size apart; returns the height it takes
 float text(float x, float y, float w, const char* s, float size, Rgb c, float lh = 1.32f, Align a = LEFT, Font f = BODY, int weight = 500);
 void icon(const char* id, float cx, float cy, float size, Rgb c, float alpha = 1.f);      // project/sprites/icon_<id>, its dots as underscores
-float width_of(const char* s, float size, Font f = BODY);          // about how wide a label is
+float width_of(const char* s, float size, Font f = BODY, float spacing = 0.f);          // about how wide a label is
 void line(float x0, float y0, float x1, float y1, float w, Rgb c);
 
 inline constexpr int HIT_CLOSE = 1, HIT_FIRST = 16;

@@ -137,7 +137,7 @@ bool frame(Which which, uint32_t signature) {
 
 void begin(const char* title, const char* close_word, const char* close_key) {
     g_at = 0;
-    label(56.f, 36.f, 900.f, 60.f, title, 42.f, TEXT_HI, LEFT, DISPLAY);
+    label(56.f, 36.f, 900.f, 60.f, title, 42.f, TEXT_HI, LEFT, DISPLAY, 1.f, 500, 0.08f);
     const float ww = width_of(close_word, 20.f), kw = width_of(close_key, 16.f, DISPLAY), w = 20.f + ww + 8.f + kw + 20.f;
     Box b;
     b.border = accent(); b.border_a = g_hover == HIT_CLOSE ? 1.f : 0.38f; b.border_w = 1.f; b.radius = 24.f; b.hit = HIT_CLOSE;
@@ -163,6 +163,7 @@ void panel(float x, float y, float w, float h, const Box& b) {
     put(*n, 13, bliss::UIF_BORDER_W, b.border_w);
     put(*n, 14, bliss::UIF_RADIUS, b.radius > in ? b.radius - in : 0.f);
     put(*n, 15, bliss::UIF_ROTATION, b.turn);
+    put(*n, 21, bliss::UIF_BORDER_DASH, b.dash);
     put(*n, 16, bliss::UIF_INTERACTIVE, b.hit ? 1.f : 0.f);
     n->hit = b.hit;
     const char* im = b.image ? b.image : "";
@@ -182,7 +183,7 @@ void icon(const char* id, float cx, float cy, float size, Rgb c, float alpha) {
     panel(cx - s / 2.f, cy - s / 2.f, s, s, b);
 }
 
-void label(float x, float y, float w, float h, const char* s, float size, Rgb c, Align a, Font f, float alpha, int weight) {
+void label(float x, float y, float w, float h, const char* s, float size, Rgb c, Align a, Font f, float alpha, int weight, float spacing) {
     Node* n = take(bliss::UI_TEXT);
     if (!n) return;
     place(*n, x - 8.f, y, w + 16.f, h);                   // (a label keeps 8 px clear at each end)
@@ -190,6 +191,7 @@ void label(float x, float y, float w, float h, const char* s, float size, Rgb c,
     put(*n, 9, bliss::UIF_TEXT_SIZE, size);
     put(*n, 10, bliss::UIF_ALIGN, float(a));
     put(*n, 11, bliss::UIF_TEXT_WEIGHT, float(weight));
+    put(*n, 13, bliss::UIF_LETTER_SPACING, spacing);
     if (n->a[12] != float(f)) { n->a[12] = float(f); game::world_ui_set_font(n->id, f == DISPLAY ? "Cinzel" : "Cormorant"); }
     const char* was = game::world_ui_text(n->id);
     if (!was || std::strcmp(was, s)) game::world_ui_set_text(n->id, s);
@@ -249,13 +251,14 @@ void line(float x0, float y0, float x1, float y1, float w, Rgb c) {
 // The two faces' widths, thousandths of the size, ' ' to '~' (Cormorant at 500, Cinzel at 500; art/tools/font_widths.py).
 // Anything past ASCII is taken as an 'o': a dash, a curly quote, an accent
 #include "mm_menu_widths.inc"
-float width_of(const char* s, float size, Font f) {
+float width_of(const char* s, float size, Font f, float spacing) {
     const short* t = f == DISPLAY ? WIDTHS_CINZEL : WIDTHS_CORMORANT;
     int sum = 0;
+    const int gap = int(spacing * 1000.f);
     for (; *s; ++s) {
         const unsigned char u = static_cast<unsigned char>(*s);
         if ((u & 0xC0) == 0x80) continue;                 // (a letter's later bytes)
-        sum += t[u >= 32 && u < 127 ? u - 32 : 'o' - 32];
+        sum += t[u >= 32 && u < 127 ? u - 32 : 'o' - 32] + gap;
     }
     return float(sum) * size / 1000.f;
 }
