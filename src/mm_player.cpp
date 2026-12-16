@@ -1901,7 +1901,11 @@ static int container_item(int hopper, const float* eye, const float* fwd, int he
 bool mm_frame(double now_ms, float dt) {
     const float dt_ms = dt * 1000.f;
     // (the house a load builds again has its title hidden, as authored: up again in the same frame, so nothing shows between)
-    if (g_title == 1 && g_title_loading) if (const int root = find_object("Title"); root >= 0) game::world_ui_set(root, bliss::UIF_VISIBLE, 1.f);
+    {   // (once for each house built, not every frame: a field set is a layout done again)
+        static int shown_for = -1;
+        if (g_title != 1 || !g_title_loading) shown_for = -1;
+        else if (shown_for != int(g_scene_epoch)) if (const int root = find_object("Title"); root >= 0) { game::world_ui_set(root, bliss::UIF_VISIBLE, 1.f); shown_for = int(g_scene_epoch); }
+    }
     if (g_load_watch > 0) {
         const int st = game::world_deserialize_status();
         if (st < 0) {

@@ -1580,6 +1580,10 @@ void hud_frame(int, HudState* h, float dt_ms) {
                     std::snprintf(continue_note, sizeof(continue_note), "%s", text_of(b, sizeof(b), "title_menu.rows.continue_newer", "from a newer version"));
                     set_text(row_n[0], continue_note);
                 }
+                else if (!title_row_enabled(0) && continue_note[0]) {      // (there was a save, and its file is empty)
+                    std::snprintf(continue_note, sizeof(continue_note), "couldn't be read");
+                    set_text(row_n[0], continue_note);
+                }
                 set_text(row_n[2], title_row_enabled(2) ? "" : text_of(b, sizeof(b), "title_menu.rows.new_game_plus_after_ending", "after an ending"));
                 set_text(row_n[3], "");                           // (its code panel: mm_coop.cpp)
                 // NO CO-OP OFFERED (the public site, coop_offered): Join's row hidden, Settings and Credits close the gap,

@@ -106,6 +106,7 @@ const r = L.reporter();
         if (Date.now() - from > gone + 1500) break;
       }
       if (gone < 0 || gone > 6000) console.log(`  (${tag}: the title held ${gone} ms; still wanted: ${await H.evaluate(() => (typeof BLISS_VIEW !== 'undefined' && BLISS_VIEW.why) || 'nothing said')})`);
+      if (gone > 4000) r.fail(`${tag}: the title held ${gone} ms, longer than 4 s`);
       if (note) r.ok(`${tag}: the Continue row says "${note}"`); else r.fail(`${tag}: the press is not answered on the Continue row`);
       if (gone < 0) { r.fail(`${tag}: the title never went`); continue; }
       // THE PICTURE ITSELF: the first one without the title beside the same view six seconds on, when all of it is in. Over the
