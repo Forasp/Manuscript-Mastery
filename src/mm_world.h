@@ -92,6 +92,7 @@ bool at_circulation_desk(int body);                 // within 3 m of the Circula
 void refine_fold(int pamor);
 void item_mended(int item);                         // IF_MENDED; a page torn out ("tear") back in: "<id>.sewn" set                       // Normal's bought hints of a puzzle (LibraryState, 4 bits a puzzle)
 int hint_price(int bought);                         // the next one's teja: 5, 10, 20 (then 20)
+const char* fact_source(u32 fact);                  // the book a fact is read in: one read first, "" none (mm_hud.cpp)
 int hud_prompt_puzzle();                            // presentation: the puzzle whose prompt object the crosshair is on, -1
 // the walk intent: forward/back, strafe, crouch (16) and SPRINT (32: Shift held, design ruling 2026-11-27; a command bit, so
 // every peer moves the body alike)
