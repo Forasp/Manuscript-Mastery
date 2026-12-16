@@ -313,7 +313,14 @@ bool draw_chosen(const Tree& t, const SpellView& v) {
                        : s.verb >= 0 ? word(b, sizeof(b), "unknown_root", "A working you have not found yet. Its name and its branch appear once you compose it.")
                                      : word(b, sizeof(b), "unknown_ability", "Something you have not found yet. Its name and its branch appear once you find it.");
     else { std::snprintf(sk, sizeof(sk), root ? "spells.%s.line" : "upgrades.%s.effect", root ? s.id : u->id); says = catalog().message_text(sk, root ? "" : u->name); }
-    y += text(IX, y, IW, says, 25.f, TEXT);
+    // (a number keeps its unit: "50 ft" is never broken over two lines)
+    char kept[480];
+    size_t at = 0;
+    for (const char* c = says; *c && at + 3 < sizeof(kept); ++c)
+        if (c > says && c[0] == ' ' && c[-1] >= '0' && c[-1] <= '9' && c[1] == 'f' && c[2] == 't') { kept[at++] = '\xC2'; kept[at++] = '\xA0'; }
+        else kept[at++] = *c;
+    kept[at] = 0;
+    y += text(IX, y, IW, kept, 25.f, TEXT);
     if (card.part[2][0]) {                                // now, against with this
         y += 26.f;
         // ("now" is true of the next step only: one taken, or still locked, says "before". A long cost, "2 teja + 1 lamp oil",
