@@ -85,6 +85,11 @@ def layer(src, dst, size, quality=None):
         im.save(dst, 'WEBP', quality=quality or QUALITY[kind], method=6)
 
 
+def label_regions(mesh):
+    """A case's label faces (art/tools/case_labels.py): its material names the two atlases they draw with."""
+    return {'regions': ['case_titles', 'case_numerals']} if '_Case' in mesh else {}
+
+
 def blank_for(book):
     form = book.get('form') or ''
     if form == 'c':
@@ -185,7 +190,7 @@ def main():
                 'normal_maps': layers['normal'], 'normal_scale': 1.0,
                 'orm_maps': layers['orm'], 'roughness': 1.0, 'metallic': 1.0, 'occlusion_strength': 1.0,
                 'emissive': [0, 0, 0], 'emissive_strength': 1.0,
-                'uv_scale': [1, 1], 'wrap': 'clamp', 'source': 'art/tools/cover_arrays.py', 'room': room}
+                'uv_scale': [1, 1], 'wrap': 'clamp', 'source': 'art/tools/cover_arrays.py', 'room': room, **label_regions(mesh)}
         if glows:
             bmat.update(emissive_maps=layers['emissive'], emissive_variants=layers['tint'])
         write_json(bmat, os.path.join(ASSETS, f'{mat}.bmat'))

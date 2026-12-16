@@ -836,12 +836,27 @@ def region_uv(region, fx, fy):
     return (x0 + fx * (x1 - x0), 1.0 - (y0 + fy * (y1 - y0)))
 
 
+LABEL_OUT = 0.0006          # a label's paper stands this proud of its case
+WOOD_END = 0.5              # the edges region's first half is the case's own stuff; its other half carries a painted tag no case shows
+
+
+def label_face(bm, uvl, region, at, right, down, w, h):
+    """A flat label face: `region` 1 is the title, 2 the numeral (art/tools/case_labels.py; bliss/docs/lighting.md, Material
+    regions: UV0's integer part). at: its top left corner as it is read; right, down: the way its lettering runs and its lines go."""
+    at, right, down = Vector(at), Vector(right), Vector(down)
+    corners = ((0, 1), (1, 1), (1, 0), (0, 0))
+    f = bm.faces.new([bm.verts.new(at + right * (w * u) + down * (h * v)) for u, v in corners])
+    for l, (u, v) in zip(f.loops, corners):
+        l[uvl].uv = (region + 0.002 + 0.996 * u, 1.0 - v)
+
+
 def case_box(coll):
     """Lidded box case for a codex (form c), standing like a book in the book
     convention (art/books/BINDINGS.md, "The book mesh convention"): 0.10 thick
     along X, 0.24 deep along Y, 0.32 tall; its face (the generated art) is the
     front cover, toward +X, and its narrow end toward -Y (the aisle) carries the
-    label, like a spine. Until 2026-11-28 it stood face-out (broad face toward
+    label, like a spine: the numeral upright at the head, the title running down under it. Both covers carry them too, lying
+    flat: large on the back, in a strip along the foot of the front (its art stays in view). Until 2026-11-28 it stood face-out (broad face toward
     -Y), so in a spine-out slot it stood sideways (design ruling: the Register Case).
     Scaled per book by physical.dimensions_cm. UV layout `case`."""
     H, W, T = 0.32, 0.24, 0.10
@@ -860,11 +875,22 @@ def case_box(coll):
             elif n.y > 0.9:
                 l[uvl].uv = region_uv(R['back'], (W / 2 - x) / W, 1 - z / H)
             else:
-                u = (x + W / 2) / W if abs(n.z) > 0.5 else (z / H)
-                v = (y + T / 2) / T
+                u = ((x + W / 2) / W if abs(n.z) > 0.5 else (z / H)) * WOOD_END
+                # (turned over on the label's end, n.x < 0, and on the top: mapped one way on all four, its text read backwards there)
+                v = (T / 2 - y) / T if n.x < -0.5 or n.z > 0.5 else (y + T / 2) / T
                 l[uvl].uv = region_uv(R['edges'], min(max(u, 0), 1), min(max(v, 0), 1))
     # into the book convention: a quarter turn about Z (UVs ride along), the face to +X, the left end to -Y
     bmesh.ops.rotate(bm, verts=bm.verts[:], cent=(0, 0, 0), matrix=Matrix.Rotation(math.radians(90), 3, 'Z'))
+    X, Y, Z, out = Vector((1, 0, 0)), Vector((0, 1, 0)), Vector((0, 0, 1)), LABEL_OUT
+    end = -W / 2 - out                                                                    # the spine end, seen from -Y
+    label_face(bm, uvl, 2, (-0.042, end, 0.302), X, -Z, 0.084, 0.063)
+    label_face(bm, uvl, 1, (0.042, end, 0.237), -Z, -X, 0.18, 0.084)
+    back = -T / 2 - out                                                                   # the back cover, seen from -X
+    label_face(bm, uvl, 1, (back, 0.09, 0.27), -Y, -Z, 0.18, 0.084)
+    label_face(bm, uvl, 2, (back, 0.042, 0.184), -Y, -Z, 0.084, 0.063)
+    front = T / 2 + out                                                                   # the front cover, seen from +X
+    label_face(bm, uvl, 2, (front, -0.1105, 0.078), Y, -Z, 0.0853, 0.064)
+    label_face(bm, uvl, 1, (front, -0.0262, 0.078), Y, -Z, 0.1365, 0.064)
     ob = mm.new_object('SM_Book_CaseBox', bm, coll, [case_material('box')])
     mm.collider_box('COL_Book_CaseBox', (-T / 2, -W / 2, 0), (T / 2, W / 2, H), coll)
     mm.socket('SOCKET_Spine', (0, -W / 2, 0), coll, note='the narrow end toward the aisle, as a codex spine')
@@ -875,13 +901,15 @@ def case_box(coll):
 def case_round(coll):
     """Cylindrical case with a lid (a cedar roll case, a leather capsa);
     stands on its base; nominal Ø0.14 x 0.34, scaled per book. The side
-    wraps the generated art (regions front+back as one band)."""
+    wraps the generated art (regions front+back as one band), its front toward the
+    aisle (-Y) and its seam behind. The lid's band carries the label there: title, then numeral."""
     r, H, seg = 0.07, 0.34, 20
     R = case_regions()
     bm = bmesh.new()
     uvl = bm.loops.layers.uv.verify()
     side = [R['front'][0], R['front'][1], R['back'][2], R['back'][3]]
-    rings = [[bm.verts.new((r * math.cos(2 * math.pi * i / seg - math.pi / 2), r * math.sin(2 * math.pi * i / seg - math.pi / 2), z))
+    a0 = math.pi / 2                                          # the band starts at the back: its middle, where the art is, faces the aisle
+    rings = [[bm.verts.new((r * math.cos(2 * math.pi * i / seg + a0), r * math.sin(2 * math.pi * i / seg + a0), z))
               for i in range(seg)] for z in (0.0, H)]
     for i in range(seg):
         j = (i + 1) % seg
@@ -900,11 +928,21 @@ def case_round(coll):
         j = (i + 1) % seg
         f = bm.faces.new((ring2[0][i], ring2[0][j], ring2[1][j], ring2[1][i]))
         for l in f.loops:
-            l[uvl].uv = region_uv(R['edges'], 0.35 + 0.6 * i / seg, 0.5)
+            l[uvl].uv = region_uv(R['edges'], 0.02 + (WOOD_END - 0.04) * i / seg, 0.5)
     f = bm.faces.new(ring2[1])
     for l in f.loops:
         x, y, _ = l.vert.co
         l[uvl].uv = region_uv(R['edges'], 0.15 + 0.12 * x / lid_r, 0.5 - 0.45 * y / lid_r)
+    rl, hl, top = lid_r + LABEL_OUT, 0.037, H - 0.0045  # the label round the lid's front: 3.7 cm high, 100 degrees of it: all of it
+    # shows from the front, and in the hands from a little above
+    tw, nw = hl * 180 / 84, hl * 84 / 63
+    start = -math.pi / 2 - (tw + nw) / rl / 2
+    for region, w, at, n in ((1, tw, 0.0, 8), (2, nw, tw, 5)):
+        for k in range(n):
+            a, b = start + (at + w * k / n) / rl, start + (at + w * (k + 1) / n) / rl
+            f = bm.faces.new([bm.verts.new((rl * math.cos(t), rl * math.sin(t), z)) for t, z in ((a, top - hl), (b, top - hl), (b, top), (a, top))])
+            for l, (u, v) in zip(f.loops, ((k / n, 0), ((k + 1) / n, 0), ((k + 1) / n, 1), (k / n, 1))):
+                l[uvl].uv = (region + 0.002 + 0.996 * u, v)
     bm.normal_update()
     ob = mm.new_object('SM_Book_CaseRound', bm, coll, [case_material('round')])
     mm.collider_box('COL_Book_CaseRound', (-lid_r, -lid_r, 0), (lid_r, lid_r, H + 0.008), coll, shape='capsule')

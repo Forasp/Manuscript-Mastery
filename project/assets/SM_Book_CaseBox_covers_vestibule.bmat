@@ -39,5 +39,9 @@
  ],
  "wrap": "clamp",
  "source": "art/tools/cover_arrays.py",
- "room": "vestibule"
+ "room": "vestibule",
+ "regions": [
+  "case_titles",
+  "case_numerals"
+ ]
 }

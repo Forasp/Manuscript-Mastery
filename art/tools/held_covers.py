@@ -65,7 +65,7 @@ def main():
                         'normal_map': room['normal_maps'][idx], 'normal_scale': room.get('normal_scale', 1.0),
                         'orm_map': room['orm_maps'][idx], 'roughness': 1.0, 'metallic': 1.0, 'occlusion_strength': 1.0,
                         'emissive': [0, 0, 0], 'emissive_strength': 1.0, 'uv_scale': [1, 1], 'wrap': 'clamp',
-                        'source': 'art/tools/held_covers.py', 'held_of': b['id'], 'blank': v['mesh']}
+                        'source': 'art/tools/held_covers.py', 'held_of': b['id'], 'blank': v['mesh'], **ca.label_regions(v['mesh'])}
                 tint = (room.get('emissive_variants') or [])[idx] if room.get('emissive_variants') else None
                 if tint and tint[3] > 0:                       # its glow, as its array layer has it
                     bmat.update(emissive_map=room['emissive_maps'][idx], emissive=tint[:3], emissive_strength=tint[3])
