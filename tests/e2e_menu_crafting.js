@@ -82,7 +82,7 @@ const PAD = () => {
     check((await nodes(false)).filter(n => n.s === 'unknown').length === BOOK.spell_parts.length, 'no word known: every one of them is "unknown"');
     check(!!(await find(/^Nothing to compose yet$/)), 'and there is nothing to compose');
     await shot('01_nothing_known');
-    await key('KeyE', 12);
+    await key('KeyX', 12);
     check(!!(await find(new RegExp('^' + RECIPES.length + ' recipes, none learned yet'))), `the ${RECIPES.length} recipes are a count`);
     await unsaid('recipes', RECIPES.map(x => x.name));
     await key('KeyY', 15);
@@ -128,6 +128,11 @@ const PAD = () => {
     const sum = async () => ((await find(/^[A-Z][a-z]+ \+ [a-z]+$/)) || {}).s;
     const a = await sum(); await key('ArrowUp'); await key('ArrowLeft'); const b = await sum(); await key('ArrowDown'); await key('ArrowRight'); const c = await sum();
     check(a !== b && b !== c, 'the arrows choose a verb, then a matter', [a, b, c].join(', '));
+    // no game action behind it: Q casts nothing, and changes neither the page nor the pair
+    const s0 = await sum(), doing = () => H.evaluate(() => (/one-shot ([^,]+)/.exec(UTF8ToString(Module._mm_debug_hands_text())) || [])[1]);
+    await H.keyboard.press('KeyQ'); let cast = false; for (let k = 0; k < 40; k += 2) { cast = cast || /^cast/.test(await doing() || ''); await game.frames(H, 2); }
+    await key('KeyE', 12);
+    check(!cast && await sum() === s0, 'Q casts nothing under it, and E does nothing');
     const at = await game.where(H, pl);
     await H.keyboard.down('KeyW'); await game.frames(H, 40); await H.keyboard.up('KeyW'); await game.frames(H, 6);
     const went = await game.where(H, pl);
