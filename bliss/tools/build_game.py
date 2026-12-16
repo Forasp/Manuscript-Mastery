@@ -220,6 +220,8 @@ def main():
             for k in ("weight", "style"):
                 if f.get(k) is not None:
                     e[k] = str(f[k])
+            if f.get("features") is not None:
+                e["features"] = f["features"]         # OpenType features (the shells read them)
             if f.get("after_boot"):
                 e["after_boot"] = True              # registered once the first frame is up (game.html)
             fonts.append(e)
