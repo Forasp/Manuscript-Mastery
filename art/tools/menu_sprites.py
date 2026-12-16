@@ -2,6 +2,7 @@
 """The full-screen menus' own sprites (src/mm_menu_frame.cpp), white on transparent so the menu tints them, in project/sprites:
 
   icon_menu_<kind>   the upgrade tree's symbols: reach, time, count, ease, room, star, satchel, and lock, unknown
+  icon_recipe_bindery_satchel-mend   the satchel again, for the recipe that mends it
   menu_glow          a soft disc, behind a node that can be taken now
   menu_ground        the menus' ground: near-black with a faint warm centre (the one that is not tinted)
 
@@ -60,6 +61,8 @@ def symbols():
         if a.getbbox() is None:
             raise SystemExit(name + ': empty')
         save('icon_menu_' + name, a)
+        if name == 'satchel':                    # (the recipe that mends it, at the recipes' size)
+            save('icon_recipe_bindery_satchel-mend', a.resize((96, 96), Image.LANCZOS))
 
 
 def save(name, alpha):

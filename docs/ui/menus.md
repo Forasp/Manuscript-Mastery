@@ -1,12 +1,14 @@
 # The full-screen menus
 
-The menus behind the HUD's medallions, drawn over the whole screen. So far: **Upgrades** (U). Bag, Crafting, Run Info and the journal
+The menus behind the HUD's medallions, drawn over the whole screen. So far: **Upgrades** (U) and **Crafting** (Y). Bag, Run Info and the journal
 still use the HUD's shared panel and move here one at a time.
 
 | File | What it holds |
 |---|---|
 | `src/mm_menu_frame.h/.cpp` | What every menu shares: the canvas, the ground, the title, the close button, and the drawing calls |
 | `src/mm_menu_upgrades.cpp` | The skill tree |
+| `src/mm_menu_crafting.cpp` | Composing, the recipes, refining, and the materials |
+| `src/mm_menu_data.h/.cpp` | What the menus show, read from the world; no layout |
 | `art/tools/menu_sprites.py` | The sprites: the tree's symbols, the glow, the ground |
 | `art/tools/font_widths.py` | The two faces' letter widths, for labels that fit their words (`src/mm_menu_widths.inc`) |
 
@@ -41,3 +43,14 @@ a chosen tab is solid accent.
   `symbol | label | now | with this`. `python tools/check_upgrade_cards.py` checks them against the numbers in `project/data/spells.json`.
 - A new working with upgrades needs a place in `BRANCHES` (`src/mm_menu_upgrades.cpp`); the same check says so.
 - **Test:** `tests/e2e_menu_upgrades.js`.
+
+## Crafting
+
+- Three pages: **Compose**, **Recipes**, **Refine**. The twelve materials and the two currencies stand beside all three, at 0 too.
+- **It hints at nothing.** A word not learned is "unknown". A pair not tried says only that; one that failed is remembered and says so.
+  Recipes not learned are one line with a count.
+- Left and Right choose among the words known, Up and Down go between verbs and matters. The choice is the HUD's too (keys 7 and 8).
+- A recipe is made at its station, so its row only says where, what it takes against what there is, and what is missing.
+- Refining works at the circulation desk. Elsewhere the button is off and says so.
+- The words are in `writing/panel-texts.yaml`, `crafting_menu`.
+- **Test:** `tests/e2e_menu_crafting.js`.

@@ -58,4 +58,6 @@ bool pad();                                       // a pad is in use: say its bu
 
 // the menus, each called every frame by the keeper's frame hook (mm_player.cpp) with whether it is up
 void menu_upgrades(const bliss::InputSystem& in, int body, PlayerState* p, bool up, bool* close);
+// `verb` and `matter` are the keeper's chosen words (catalog().spellbook.parts), the HUD's too
+void menu_crafting(const bliss::InputSystem& in, int body, PlayerState* p, bool up, int* verb, int* matter, bool* close);
 } // namespace mm

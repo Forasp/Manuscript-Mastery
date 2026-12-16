@@ -1766,8 +1766,8 @@ void hud_frame(int, HudState* h, float dt_ms) {
         const int st = hud_stamp();
         if (panel == -2 || st != stamp) { stamp = st; panel = find_object("Run Panel"); shown = false; }
         const LibraryState* lib = library();
-        // the bag (B) and crafting (Y) panels share the run panel's node (one is open at a time)
-        const char* other = bag_panel_open() ? bag_panel_text() : craft_panel_open() ? craft_panel_text() : nullptr;
+        // the bag's panel (B) shares the run panel's node (one is open at a time)
+        const char* other = bag_panel_open() ? bag_panel_text() : nullptr;
         const bool up = other && panel >= 0;
         const bool want = (v.run_open && lib && panel >= 0) || up;
         if (panel >= 0 && want != shown) { game::world_ui_set(panel, bliss::UIF_VISIBLE, want ? 1.f : 0.f); shown = want; }
