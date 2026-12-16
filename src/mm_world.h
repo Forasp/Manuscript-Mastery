@@ -360,6 +360,7 @@ SaveLoadReport save_after_load(int file_version);
 // THINGS NOBODY COULD GET AT (mm_save_compat.cpp): those the scene lays behind a case, past a wall or on a landing no stair
 // climbs to are brought to a place a keeper walks, if they still lie where they were laid. At a game's start and after a load
 int  lay_boards();                         // after a load: thin things an older scene left standing on an edge, laid flat
+int  reseat_wheels();                      // after a load: a turned wheel whose stand has moved since, put where it is now
 int  bring_out_strays();
 // THE OLD SHUFFLE'S THROWN THINGS (mm_library.cpp): where the scene lays each loose thing is remembered as a game starts; a
 // seeded run from before the shuffle kept within reach has what it moved marked on loading, and what is out of reach sent home

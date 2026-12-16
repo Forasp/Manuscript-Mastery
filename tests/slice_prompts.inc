@@ -58,6 +58,48 @@ static void prompts_check() {
     CHECK(looked >= 40);
     CHECK_EQ(unseen, 0);
 }
+// A WHEEL TURNED IN AN OLDER SAVE: its stand moved since, it is put there with the face it was left on, once
+static void wheels_check() {
+    static const struct { const char* name; float ox, oy, oz; } ROWS[] = {
+        { "The Cipher Wheel", 2509.6f, 0.8f, -1.f }, { "Lens 2", 3752.4f, 0.78f, -2.f }, { "Lens 3", 3750.f, 0.78f, -2.f }, { "Stage Clock", 4746.f, 2.4f, 8.4f } };
+    auto& ents = game::W_entities();
+    CHECK(load_scene());
+    g_pl = E("Librarian");
+    ensure_started();
+    Vec3fp now[std::size(ROWS)];
+    Quatfp turn[std::size(ROWS)];
+    int face[std::size(ROWS)], k = 0;
+    for (const auto& r : ROWS) {
+        const int e = E(r.name);
+        CHECK(e >= 0 && U(e));
+        if (e < 0 || !U(e)) return;
+        now[k] = ents.local(e).pos;
+        const int faces = U(e)->faces / 1000;
+        U(e)->face = (U(e)->face + 1) % faces;                  // turned one on, as a keeper would leave it
+        wheel_pose(e, U(e));
+        face[k] = U(e)->face;
+        turn[k++] = ents.local(e).rot;
+        ents.local(e).pos = Vec3fp{ milli_fp(mu(r.ox)), milli_fp(mu(r.oy)), milli_fp(mu(r.oz)) };
+    }
+    const int n = bliss_serialize();
+    const std::vector<unsigned char> old(bliss_serialized(), bliss_serialized() + (n > 0 ? n : 0));
+    CHECK(load_scene() && bliss_deserialize_now(old.data(), int(old.size())) != 0);
+    const auto there = [&](int i) {
+        const bliss::Transform& t = ents.local(E(ROWS[i].name));
+        return std::fabs(stuck_f(t.pos.x - now[i].x)) < 0.002f && std::fabs(stuck_f(t.pos.y - now[i].y)) < 0.002f && std::fabs(stuck_f(t.pos.z - now[i].z)) < 0.002f;
+    };
+    for (int i = 0; i < k; ++i) CHECK(!there(i));                // (the save does keep the old place)
+    save_after_load(4);
+    for (int i = 0; i < k; ++i) {
+        const int e = E(ROWS[i].name);
+        const Quatfp q = ents.local(e).rot;
+        CHECK(there(i));
+        CHECK_EQ(int(U(e)->face), face[i]);
+        CHECK(std::fabs(stuck_f(q.x) * stuck_f(turn[i].x) + stuck_f(q.y) * stuck_f(turn[i].y) + stuck_f(q.z) * stuck_f(turn[i].z) + stuck_f(q.w) * stuck_f(turn[i].w)) > 0.999f);
+    }
+    CHECK_EQ(reseat_wheels(), 0);
+    std::printf("wheels: %d turned in an older save, put where their stands are now\n", k);
+}
 static void strays_check() {
     struct Row { const char* id; float x, y, z, ox, oy, oz; };     // where each lies now, and where every release up to v0.1.7 laid it
     static const Row ROWS[] = {
