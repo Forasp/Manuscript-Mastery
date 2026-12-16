@@ -4056,6 +4056,67 @@ function materialSync() {
   }
   for (let k = 0; k < n; k++) Module._bliss_material_ready_set(k, BlissWebGPU.materialReady(MATSYNC.list[k]) ? 1 : 0);
 }
+// IS THE VIEW IN? (2026-12-15; render_stream.inc > world_view_ready) After a frame is drawn, and only while the game asks: is
+// every mesh the camera sees here, and the base map of each (its material's, or its own texture where the material names
+// none)? A mesh not here yet has no known size, so it counts wherever it stands in the drawn rooms. What has failed, or
+// is in no index, is not waited for. Materials count in the advanced model only: the simple one draws a mesh's own.
+const VIEWJ = { sent: false, planes: new Float32Array(16), why: '' };       // why: what the last judging still missed
+window.BLISS_VIEW = VIEWJ;
+function viewJudgeSync() {                              // before the first frame: the game's first ask is not answered unjudged
+  if (VIEWJ.sent || !Module._bliss_view_judged) return;
+  VIEWJ.sent = true;
+  if (GL.backend === 'webgpu') Module._bliss_view_judged(1);
+}
+function viewJudge() {
+  if (VIEWJ.sent && Module._bliss_view_asked()) { VIEWJ.why = viewMissing(); Module._bliss_view_judge_set(VIEWJ.why ? 0 : 1); }
+}
+const streamFailed = key => { const s = STREAM.state.get(key); return !!(s && s.failed); };
+function viewMissing() {                                // '' when all of it is in, else the first thing missing
+  if (GL.backend !== 'webgpu') return '';               // (the device lost, the WebGL2 fallback)
+  if (!STREAM.idx && !window.BLISS_EMBEDDED_ASSETS) return 'the index';
+  // the view's four side planes (the near and far ones left out: a little more than is drawn), inward, normalised
+  const P = VIEWJ.planes;
+  for (let i = 0; i < 4; i++) {
+    const r = i >> 1, s = i & 1 ? -1 : 1, o = i * 4;
+    for (let k = 0; k < 4; k++) P[o + k] = VP[k * 4 + 3] + s * VP[k * 4 + r];
+    const l = Math.hypot(P[o], P[o + 1], P[o + 2]) || 1;
+    for (let k = 0; k < 4; k++) P[o + k] /= l;
+  }
+  // (the lists of the frame just drawn)
+  const H = Module.HEAP32, dl = Module._bliss_render_draw_list() >> 2, dm = Module._bliss_render_draw_materials() >> 2;
+  const I = Module.HEAPF32, at = Module._bliss_render_instance_data() >> 2;
+  const advanced = typeof BlissLighting !== 'undefined' && BlissLighting.model === 'advanced';
+  const matMissing = name => {                          // a material not here, or here without its base map
+    if (STREAM.mats.has(name) && !STREAM.defs.has(name)) return !streamFailed('0:' + name);
+    return !!BlissWebGPU.material(name) && !BlissWebGPU.materialBaseIn(name);
+  };
+  for (let c = 0, n = H[dl]; c < n; c++) {
+    const tIdx = H[dl + 1 + c * 3], first = H[dl + 2 + c * 3], count = H[dl + 3 + c * 3], slot = glMeshFor(tIdx);
+    if (slot < 0) {
+      const name = tableStr(tIdx);
+      if (STREAM.known.has(name) && !streamFailed('1:' + name)) return 'mesh ' + name;
+      continue;
+    }
+    const m = GL.meshes[slot], mesh = tableStr(tIdx), mat = tableStr(H[dm + c]) || mesh;
+    // (its maps first: a bucket with nothing missing needs no look at where its instances are)
+    const bare = !m || !m.vb || m.pendingUpload;
+    const M = advanced ? BlissWebGPU.material(mat) : null, def = M && M.def;
+    let miss = bare ? 'mesh ' + mesh : advanced && matMissing(mat) ? 'material ' + mat : '';
+    if (!miss && def && Array.isArray(def.regions)) for (const r of def.regions.slice(0, 2)) if (typeof r === 'string' && matMissing(r)) miss = 'material ' + r;
+    if (!miss && m.texDue && !(def && (def.base_map || (Array.isArray(def.base_maps) && def.base_maps.length)))) miss = 'texture of ' + mesh;
+    if (!miss) continue;
+    const bc = (m && m.bc) || [0, 0, 0], br = (m && (m.br || m.radius)) || Infinity;
+    // the sphere about its origin that holds it however it is turned
+    const reach = br + Math.hypot(bc[0], bc[1], bc[2]);
+    for (let k = first; k < first + count; k++) {
+      const o = at + k * INST_FLOATS, r = reach * I[o + 7] * Math.max(I[o + 12], I[o + 13], I[o + 14]);
+      let seen = true;
+      for (let p = 0; p < 16 && seen; p += 4) if (P[p] * I[o] + P[p + 1] * I[o + 1] + P[p + 2] * I[o + 2] + P[p + 3] < -r) seen = false;
+      if (seen) return miss;
+    }
+  }
+  return '';
+}
 function streamTick(now) {
   if (!STREAM.bootDone || now - STREAM.lastTick < STREAM.every) return;
   STREAM.lastTick = now;
@@ -4113,7 +4174,8 @@ function meshTexReload(name, prio) {
   const key = MESHTEX.key.get(name);
   if (key && BlissWebGPU.shareMeshTexture && BlissWebGPU.shareMeshTexture(id, key)) { MESHTEX.stats.reloaded++; MESHTEX.stats.reshared++; return; }
   fetchQ(url, prio, name + '.bmesh', 'buffer').then(buf => {
-    if (!buf || MESHTEX.released.has(name)) return;      // released again while it came
+    if (!buf) { GL.meshes[id].texDue = false; return; }   // it will not come (viewJudge waits for nothing)
+    if (MESHTEX.released.has(name)) return;              // released again while it came
     const p = bmeshTexture(buf);
     if (p && BlissWebGPU.setMeshTexture(id, p)) MESHTEX.stats.reloaded++;
   }).catch(e => console.warn('mesh texture reload failed', name, e));
@@ -4378,6 +4440,7 @@ function bootEngine(idx) {
       // chunks and the replay (rejoins 10-28 s). The drawn room still comes first, at that pace.
       if (!(NETS && NETS.busy) || now - STREAM_PACED >= 250) { STREAM_PACED = now; streamTick(now); }
       materialSync();        // which asked-for materials are in (world_material_ready)
+      viewJudgeSync();
       pollPads();            // the gamepads' state, fed before the frame reads input
       // never a negative dt: the first rAF timestamp can predate `last` (engine begin_frame clamps it too)
       const f0 = BLISS_BOOT.first_frame === undefined ? performance.now() : 0;
@@ -4414,6 +4477,7 @@ function bootEngine(idx) {
       if (!catching || now - CATCHUP_DRAWN >= 250) {
         if (catching) CATCHUP_DRAWN = now;
         renderViewport();
+        viewJudge();         // is all of it there? (world_view_ready)
         docviewWorldFx();
         gfxFrame(now);
       }
