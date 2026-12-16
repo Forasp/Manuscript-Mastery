@@ -1133,7 +1133,25 @@ void grab_item(PlayerState* p, int pe, int target, bool ignore_reach) {
     if (d && d->curse >= 0 && catalog().curses[d->curse].kind == CK_HEAVY && hp.stiffness_milli > catalog().curses[d->curse].magnitude)
         hp.stiffness_milli = catalog().curses[d->curse].magnitude;
     if (p->levitate > 0) hp.stiffness_milli = 1000;          // Levitate: nothing drags
-    physics().hold_begin(target, hp);
+    // IN THE HAND AT ONCE: pulled there by the hold's spring, a box under a heap threw what lay on it over a metre
+    {
+        const Vec3fp eye = player_eye(p, pe), fwd = forward_of(u32(p->yaw), u32(p->pitch));
+        fp dist = milli_fp(p->hold_dist + p->hold_extra);
+        const fp limit = physics().cast_static(eye, fwd, dist + milli_fp(it->radius)) - milli_fp(it->radius);
+        if (limit < dist) dist = bliss::fp_max(limit, milli_fp(UM(150)));
+        const Vec3fp was = game::W_entities().world(target).pos;
+        physics().hold_jump(target, eye + fwd * dist, yaw_quat(u32(p->yaw)), hp);
+        // (what lay on it, and round it, is at rest on nothing now: woken, it comes down where it is)
+        auto& comps = game::W_comps();
+        for (u32 i = 0, n = comps.instance_count(u32(T.item)); i < n; ++i) {
+            const auto* o = static_cast<const ItemState*>(comps.instance_state(u32(T.item), i));
+            if (o->mode != IM_LOOSE) continue;
+            const int oe = comps.instance_entity(u32(T.item), i);
+            const Vec3fp d = world_pos(oe) - was;
+            if (oe != target && bliss::fp_abs(d.x) < milli_fp(UM(600)) && bliss::fp_abs(d.z) < milli_fp(UM(600)) && bliss::fp_abs(d.y) < milli_fp(UM(600)) && in_world(oe))
+                physics().rouse(oe);
+        }
+    }
     item_apply_curse_trigger(target, pe, TR_CARRY);
     if (d && d->forbidden == FB_HOT && !forbidden_unlocked(d, nullptr, p, item_of(target))) { message(MSG_CURSE, "%s is hot to the touch.", d->name); sfx_event("closed.ash.too_hot", target); }
     if (d && d->forbidden == FB_HOT && !(it->flags & IF_DISPELLED)) sfx_event("closed.ash.held", target);   // the heat, carried with it until shelved

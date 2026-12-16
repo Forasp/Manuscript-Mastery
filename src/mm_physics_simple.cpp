@@ -728,6 +728,7 @@ public:
         const Vec3fp at = game::W_entities().world(body).pos;
         game::world_rb_hold(body, at, at, nullptr, h);
     }
+    void rouse(int body) override { if (rigid(body) && !game::world_rb_frozen(body)) game::world_rb_wake(body); }
     void hold_drive(int body, const Vec3fp& target, const Quatfp& rot) override {
         if (!rigid(body)) { SimplePhysics::hold_drive(body, target, rot); return; }
         game::world_rb_hold_move(body, target, &rot);

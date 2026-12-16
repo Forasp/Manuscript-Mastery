@@ -343,6 +343,10 @@ SaveLoadReport save_after_load(int file_version);
 // THINGS NOBODY COULD GET AT (mm_save_compat.cpp): those the scene lays behind a case, past a wall or on a landing no stair
 // climbs to are brought to a place a keeper walks, if they still lie where they were laid. At a game's start and after a load
 int  bring_out_strays();
+// THE OLD SHUFFLE'S THROWN THINGS (mm_library.cpp): where the scene lays each loose thing is remembered as a game starts; a
+// seeded run from before the shuffle kept within reach has what it moved marked on loading, and what is out of reach sent home
+void remember_authored();
+int  mark_thrown();
 i32 save_layout_hash();                               // the house's shelf slots as this build lays them (key, rule, place)
 void save_reconcile(SaveLoadReport& r);
 void item_flags_changed();     // an item's shelved flag or catalogue entry changed (item_shelved's index is built again)
