@@ -1849,6 +1849,7 @@ static void idle_fall_check() {
     ticks(2);
 }
 #include "slice_stuck.inc"
+#include "slice_labels.inc"
 #include "slice_lid.inc"
 #include "slice_reach.inc"
 // WHAT THE CROSSHAIR IS ON IS WHAT IS PICKED, and a book is in the hands at its own size (the v0.1.2 playtest: a red book
@@ -2227,6 +2228,12 @@ int main() {
     if (const char* ld = std::getenv("MM_SLICE_LID_ONLY"); ld && *ld == '1') {   // (the Book Drop's lid: seconds)
         g_pl = E("Librarian");
         drop_lid_check();
+        std::printf("mm_slice: %d checks, %d failed\n", g_checks, g_fail);
+        return g_fail;
+    }
+    if (const char* lb = std::getenv("MM_SLICE_LABELS_ONLY"); lb && *lb == '1') {   // (the cases' labels: seconds)
+        g_pl = E("Librarian");
+        labels_check();
         std::printf("mm_slice: %d checks, %d failed\n", g_checks, g_fail);
         return g_fail;
     }
@@ -3578,6 +3585,14 @@ int main() {
                 ticks(20);
                 g_pl = E("Librarian");
                 CHECK_EQ(house_reach(), 0);                  // (every item in the house, within a keeper's reach)
+                if (n > 0) { std::memcpy(bliss_snapshot_buffer(), was.data(), was.size()); CHECK(bliss_snapshot_restore(n)); }
+                g_pl = E("Librarian");
+            }
+            {   // (the cases' labels: it loads, so the world is put back after)
+                const int n = bliss_snapshot_write();
+                CHECK(n > 0);
+                const std::vector<unsigned char> was(bliss_snapshot_buffer(), bliss_snapshot_buffer() + (n > 0 ? n : 0));
+                labels_check();
                 if (n > 0) { std::memcpy(bliss_snapshot_buffer(), was.data(), was.size()); CHECK(bliss_snapshot_restore(n)); }
                 g_pl = E("Librarian");
             }
