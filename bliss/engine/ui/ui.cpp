@@ -46,6 +46,8 @@ static const FieldDef IMAGE_FIELDS[] = {
     { "img_fit", 0, 0, 2000, 1000 },
     { "img_r", 1000, 0, 1000, 10 }, { "img_g", 1000, 0, 1000, 10 },
     { "img_b", 1000, 0, 1000, 10 }, { "img_a", 1000, 0, 1000, 10 },
+    // APPENDED 2026-12-16: the border's dash length (0 solid)
+    { "border_dash", 0, 0, 200000, 500 },
 };
 static const FieldDef TEXT_FIELDS[] = {
     { "text", 0, 0, 0, 0, FIELD_STRING },
@@ -64,6 +66,8 @@ static const FieldDef TEXT_FIELDS[] = {
 };
 static const FieldDef BUTTON_FIELDS[] = {
     { "event", 0, 0, 0, 0, FIELD_STRING },
+    // APPENDED 2026-12-16: no built-in hover and press look
+    { "plain", 0, 0, 1000, 1000 },
 };
 // A NEW COMPONENT, REGISTERED LAST among the UI types (see register_types).
 // Order is a serialized contract, so it goes on the end; the engine's own
@@ -284,7 +288,7 @@ void UiSystem::register_types(ComponentSystem& cs) {
 
     d = ComponentTypeDef{};
     d.name = "UiImage";
-    d.fields = IMAGE_FIELDS; d.field_count = 16;
+    d.fields = IMAGE_FIELDS; d.field_count = sizeof(IMAGE_FIELDS) / sizeof(IMAGE_FIELDS[0]);
     d.state_size = sizeof(UiImageState);
     d.capacity = MAX_NODES;
     t_image_ = cs.register_type(d);
@@ -299,7 +303,7 @@ void UiSystem::register_types(ComponentSystem& cs) {
 
     d = ComponentTypeDef{};
     d.name = "UiButton";
-    d.fields = BUTTON_FIELDS; d.field_count = 1;
+    d.fields = BUTTON_FIELDS; d.field_count = sizeof(BUTTON_FIELDS) / sizeof(BUTTON_FIELDS[0]);
     d.state_size = sizeof(UiButtonState);
     d.capacity = MAX_NODES;
     d.on_field_changed = button_field_changed;
@@ -404,6 +408,7 @@ static const UiFieldMap UI_FIELD_MAP[UIF_COUNT] = {
     { UC_TA, 5 }, { UC_TA, 6 }, { UC_TA, 7 },             // text area: wrap, line_height, scroll_y
     { UC_RICH, 15 },                                      // rich: the ink's blend
     { UC_TEXT, 9 },                                       // letter_spacing
+    { UC_IMAGE, 16 }, { UC_BUTTON, 1 },                   // border_dash, button plain
 };
 
 int UiSystem::type_of(int e) const {
@@ -1987,6 +1992,10 @@ int UiSystem::build_draw_list(float* out, int max_nodes) const {
         }
         o[20] = txt ? float(txt->align) / 1000.f : 0;
         o[21] = float(n->state);
+        if (type == UI_BUTTON) {                        // a plain button: no look of the shell's own
+            const auto* bt = static_cast<const UiButtonState*>(comps_->state_c(u32(t_button_), e));
+            if (bt && bt->plain >= 500) o[21] = float(UI_NORMAL);
+        }
         o[22] = float(e);
         // NOT scaled by n->scale: a weight is not a pixel measurement.
         o[23] = txt ? float(txt->text_weight) / 1000.f : 400.f;
@@ -2048,6 +2057,7 @@ int UiSystem::build_draw_list(float* out, int max_nodes) const {
         // shell tests one slot (41 == 1 && 42 == 0 ...) or just applies it.
         for (int k = 0; k < 6; ++k) o[41 + k] = n->xf[k];
         o[47] = txt ? float(txt->letter_spacing) / 1000.f : 0.f;
+        o[48] = img ? float(img->border_dash) / 1000.f * n->scale : 0.f;
         ++w;
     }
     return w;
@@ -2090,6 +2100,7 @@ static const UiFieldSchema UI_SCHEMA[UIF_COUNT] = {
     { "ta_wrap", 0, 1, 1 }, { "ta_line_height", 0.8f, 4, 0.05f }, { "ta_scroll_y", 0, 100000, 1 },
     { "rich_blend", 0, 1, 1 },
     { "letter_spacing", -0.5f, 2, 0.01f },
+    { "border_dash", 0, 200, 0.5f }, { "button_plain", 0, 1, 1 },
 };
 
 const char* ui_schema_json() {
