@@ -6,7 +6,8 @@
 //   * the press is answered at once: the Continue row says "Loading";
 //   * a press on New Game meanwhile does nothing;
 //   * the title stays up, without a gap, until the saved game is there: the first frame without it has the saved run's time,
-//     and no frame after it has the time of a house not begun.
+//     and no frame after it has the time of a house not begun;
+//   * that first picture is the room: beside the same view six seconds on, little of it still changes.
 // The first picture after the title goes, each time, is in --shots (default build/review-shots/continue_quick), for the eye.
 // Fails on any console or page error, failed request or HTTP error (tests/lib/e2e_game.js watchedPage).
 //
@@ -87,7 +88,7 @@ const r = L.reporter();
       const other = await H.evaluate(e => { const c = document.querySelector('canvas').getBoundingClientRect();
         return [c.left + Module._bliss_ui_rect(e, 0) + Module._bliss_ui_rect(e, 2) / 2, c.top + Module._bliss_ui_rect(e, 1) + Module._bliss_ui_rect(e, 3) / 2]; }, ids['Title Row 1']);
       await H.mouse.move(...at); await H.mouse.down(); await game.frames(H, 1); await H.mouse.up();
-      let note = '', bare = [], gone = -1, back = false, pressed = false;
+      let note = '', bare = [], gone = -1, back = false, pressed = false, first = null;
       const from = Date.now();
       for (let f = 0; f < 900; f++) {
         await game.frames(H, 1);
@@ -100,12 +101,25 @@ const r = L.reporter();
           continue;
         }
         const t = seconds(await run());
-        if (gone < 0) { gone = Date.now() - from; await shot(`${k + 1}_first_without_the_title`); }
+        if (gone < 0) { gone = Date.now() - from; first = await H.screenshot({ path: path.join(SHOTS, `${k + 1}_first_without_the_title.png`) }); }
         if (t < t0 - 1) bare.push(t);
         if (Date.now() - from > gone + 1500) break;
       }
       if (note) r.ok(`${tag}: the Continue row says "${note}"`); else r.fail(`${tag}: the press is not answered on the Continue row`);
       if (gone < 0) { r.fail(`${tag}: the title never went`); continue; }
+      // THE PICTURE ITSELF: the first one without the title beside the same view six seconds on, when all of it is in. Over the
+      // middle of the screen, clear of the HUD, few places may differ much (a wall with nothing before it differs nearly all over)
+      await H.waitForTimeout(4500); await game.frames(H, 10);
+      const settled = await H.screenshot({ path: path.join(SHOTS, `${k + 1}_six_seconds_on.png`) });
+      const apart = await H.evaluate(async ([a, b]) => {
+        const read = async s => { const im = await createImageBitmap(await (await fetch('data:image/png;base64,' + s)).blob()), c = new OffscreenCanvas(160, 90), g = c.getContext('2d');
+          g.drawImage(im, 0, 0, 160, 90); return g.getImageData(16, 34, 128, 52).data; };
+        const p = await read(a), q = await read(b); let n = 0;
+        for (let i = 0; i < p.length; i += 4) n += Math.abs(p[i] - q[i]) + Math.abs(p[i + 1] - q[i + 1]) + Math.abs(p[i + 2] - q[i + 2]) > 75;
+        return n / (p.length / 4);
+      }, [first.toString('base64'), settled.toString('base64')]);
+      if (apart < 0.25) r.ok(`${tag}: the room is there in the first picture (${Math.round(apart * 100)} % of it still changes)`);
+      else r.fail(`${tag}: the first picture without the title is not the room yet: ${Math.round(apart * 100)} % of it changes in the next seconds`);
       if (!bare.length && !back) r.ok(`${tag}: the title holds ${gone} ms, then the saved game is there (the run at ${seconds(await run())} s, saved at ${t0})`);
       else r.fail(`${tag}: ${bare.length} frames of a house not begun (run ${bare.slice(0, 4).join(', ')}), the title ${back ? 'came back' : 'went once'}`);
     }
