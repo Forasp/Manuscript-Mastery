@@ -1621,9 +1621,9 @@ void hud_frame(int, HudState* h, float dt_ms) {
                 }
                 static const char* const DK[3] = { "easy", "normal", "hard" };
                 static const char* const DN[3] = { "Easy", "Normal", "Hard" };
-                static const char* const DL[3] = { "Your Commonplace Book notes each room for you. Hints are free.",
-                                                   "Your Commonplace Book notes each room for you. Hints cost teja.",
-                                                   "No hints. Your Commonplace Book notes only what you pin." };
+                static const char* const DL[3] = { "Your journal notes each room for you. Hints are free.",
+                                                   "Your journal notes each room for you. Hints cost teja.",
+                                                   "No hints. Your journal notes only what you pin." };
                 if (card_note >= 0)
                     set_text(card_note, text_of(b, sizeof(b), "title_menu.difficulty.note", "Chosen once, for this house. It can't be changed later."));
                 {   // the warning, in two lines: broken after a sentence, or else at a space

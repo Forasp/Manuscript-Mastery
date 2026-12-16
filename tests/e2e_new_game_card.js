@@ -42,7 +42,7 @@ const r = L.reporter();
         const p = M._bliss_ui_text(e), s = p ? UTF8ToString(p) : '';
         if (!v || !mine || !s) continue;
         const rect = [0, 1, 2, 3].map(k => M._bliss_ui_rect(e, k)), unit = box[2] / 700;             // (the card is 700 of the design's units wide)
-        const size = (/^(Easy|Normal|Hard)$/.test(s) ? 24 : /^Your Commonplace|^No hints/.test(s) ? 20 : /^DIFF/.test(s) ? 20 : 18) * unit;
+        const size = (/^(Easy|Normal|Hard)$/.test(s) ? 24 : /^Your journal|^No hints/.test(s) ? 20 : /^DIFF/.test(s) ? 20 : 18) * unit;
         ctx.font = `600 ${size}px "${UTF8ToString(M._bliss_ui_font(e))}"`;
         o.push({ s, r: rect, w: ctx.measureText(s).width });
       } return { box, o, font: document.fonts.check('600 20px Cormorant') }; }, ids['Title Card']);
