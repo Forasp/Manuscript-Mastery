@@ -149,6 +149,9 @@ const PAD = () => {
     check(!(await open()) && await said(/change branch/), 'U, from it, opens the upgrades instead');
     await key('KeyJ', 15); check(await open(), 'and J comes back');
     await clickOn(/^Close$/); check(!(await open()), 'its close button closes it');
+    // ---- closed, each key is the game's again ----
+    if (await held() >= 0) { await game.cmd(H, OP.PLACE, pl, -1); await game.frames(H, 30); }
+    await game.playKeys(H, r, pl, 'the Journal');
     // ---- the pad ----
     await H.evaluate(PAD);
     const press = async k => { await H.evaluate(k => __press(k, true), k); await game.frames(H, 5); await H.evaluate(k => __press(k, false), k); await game.frames(H, 12); };
