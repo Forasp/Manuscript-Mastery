@@ -174,12 +174,12 @@ float draw_card(const Card& c, float x, float y) {
     say(c.second.empty() ? t : t + "\n" + c.second);
     return h;
 }
-void draw_cards(bool menu, const float extra[2]) {
+void draw_cards(bool page, bool menu, const float extra[2]) {
     const float x = 1450.f + extra[0];
     float y = 272.f - extra[1];
     bool any = false;
     for (const Card& c : g_cards) if (!menu || c.over_menu) { y += draw_card(c, x, y) + 12.f; any = true; }
-    if (any || menu || g_tip.empty() || tip_waits()) return;
+    if (any || page || g_tip.empty() || tip_waits()) return;
     Card c;
     c.title = g_tip;
     draw_card(c, x, y);
@@ -302,6 +302,13 @@ bool tip_waits() { return messages_up() || !g_examine.body.empty() || voice_spea
 
 void frame(float dt_ms, bool page, bool menu) {
     g_said.clear();
+    static int gen = -1;                                  // (another world: what was said in the last one goes with it, but for an answer to a menu)
+    if (gen != g_hands_scene_gen) {
+        gen = g_hands_scene_gen;
+        for (size_t i = 0; i < g_cards.size();) if (g_cards[i].over_menu) ++i; else g_cards.erase(g_cards.begin() + long(i));
+        g_examine = g_story = Centre{};
+        g_gone.clear();
+    }
     // what is up grows old only while it can be seen
     g_gone_ms += dt_ms;
     for (size_t i = 0; i < g_cards.size();) {
@@ -326,7 +333,7 @@ void frame(float dt_ms, bool page, bool menu) {
         if (!g_examine.body.empty()) draw_centre(g_examine);
         else if (g_story.left_ms > 0.f) draw_centre(g_story);
     }
-    draw_cards(menu, extra);
+    draw_cards(page, menu, extra);
     play_end();
 }
 const char* debug_text() { return g_said.c_str(); }

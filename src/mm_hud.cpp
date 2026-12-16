@@ -6,6 +6,7 @@
 // panel moves onto it when it lands (docs/game-core.md).
 #include <algorithm>
 #include "mm_world.h"
+#include "mm_menu_frame.h"
 #include "mm_play_text.h"
 #include "mm_view.h"
 #include "mm_teach.h"
@@ -850,7 +851,7 @@ void hud_frame(int, HudState* h, float dt_ms) {
         std::snprintf(line, sizeof(line), "%s      [G] drop   [F] %s", d ? item_title(*d) : object_name(p->held), L && L->examine[0] ? "examine" : "read");
         play::held(on_pad(line));
         line[0] = 0;
-        if (p->reading >= 0) std::snprintf(line, sizeof(line), "%s", difficulty_now() == DIFF_HARD ? "[F] close the book   [P] pin a passage to the Commonplace Book" : "[F] close the book");
+        if (p->reading >= 0) std::snprintf(line, sizeof(line), "%s", difficulty_now() == DIFF_HARD ? "[F] close the book   [P] pin a passage in your journal" : "[F] close the book");
         uint32_t hf[1];
         const int nf = (d && d->place_fact >= 0) ? 1 : 0;      // where it shelves
         if (nf) hf[0] = catalog().facts[d->place_fact].hash;
@@ -859,9 +860,9 @@ void hud_frame(int, HudState* h, float dt_ms) {
         play::held("");
         // ([P] only on Hard: on Easy and Normal reading notes every fact, so P had nothing to do: writing's gap 12)
         std::snprintf(line, sizeof(line), "%s", p->reading < 0 ? "" : difficulty_now() == DIFF_HARD ?
-                      "[F] close the book   [P] pin a passage to the Commonplace Book" : "[F] close the book");
+                      "[F] close the book   [P] pin a passage in your journal" : "[F] close the book");
     }
-    play::tip(teach_line());
+    play::tip(on_pad(teach_line()));
     set_status(h->status, line);
 
     // ---- the ledger ----
@@ -1474,7 +1475,7 @@ void hud_frame(int, HudState* h, float dt_ms) {
                             "D-pad Up / Down  turn the held book      LT / RT  turn the page",
                             "D-pad Left  cast      LB  next spell      RB  a nudge (hint)",
                             "D-pad Right  bag; then LB / RB: crafting, upgrades, the run",
-                            "Y  the Commonplace Book (reading, on Hard: pin a passage)",
+                            "Y  the journal (reading, on Hard: pin a passage)",
                             "View  skip the message, or the voice      Menu  pause",
                             "In menus: D-pad choose, A take, B back", "", "B  back" };
                         for (int k = 0; k < int(sizeof(LINES) / sizeof(LINES[0])); ++k) {
@@ -1609,9 +1610,9 @@ void hud_frame(int, HudState* h, float dt_ms) {
                 }
                 static const char* const DK[3] = { "easy", "normal", "hard" };
                 static const char* const DN[3] = { "Easy", "Normal", "Hard" };
-                static const char* const DL[3] = { "Your Commonplace Book notes each room for you. Hints are free.",
-                                                   "Your Commonplace Book notes each room for you. Hints cost teja.",
-                                                   "No hints. Your Commonplace Book holds only what you write." };
+                static const char* const DL[3] = { "Your journal notes each room for you. Hints are free.",
+                                                   "Your journal notes each room for you. Hints cost teja.",
+                                                   "No hints. Your journal holds only what you write." };
                 if (card_note >= 0)
                     set_text(card_note, text_of(b, sizeof(b), "title_menu.difficulty.note", "Chosen once, for this house. It can't be changed later."));
                 for (int k = 0; k < 3; ++k) {
@@ -1674,7 +1675,7 @@ void hud_frame(int, HudState* h, float dt_ms) {
         for (int back = std::min(serial - h->last_msg_serial, 8) - 1; back >= 0; --back) {
             int kind = 0;
             const char* m = message_text(back, &kind);
-            play::message(kind, on_pad(m), menu_holds_screen());
+            play::message(kind, on_pad(m), menu_holds_screen() && !menu::open());      // (a full-screen menu answers for itself: the card waits)
         }
         h->last_msg_serial = serial;
         static unsigned short a_skip = 0xFFFF;
@@ -1818,7 +1819,7 @@ void hud_frame(int, HudState* h, float dt_ms) {
         char jt[96], jl[200];
         const bool rebuild = (g_journal_age++ % 10) == 0;   // (rebuilt every tenth frame: its lines are looked up by key)
         if (!rebuild) goto journal_shown;
-        text_of(jt, sizeof(jt), "journal.title", "The Commonplace Book");
+        text_of(jt, sizeof(jt), "journal.title", "Journal");
         n += std::snprintf(book + n, sizeof(book) - size_t(n), rich ? "<p=j_title>%s\n\n" : "%s\n\n", jt);
         // THE JOURNAL BY ROOM (design ruling, 2026-11-28: "No hints on hard. No automatic journal entries on hard. Automatic journal
         // entries are automatic on easy and normal"; writing/journal.yaml, c0ef92e4): a section for the room you are in,
@@ -2224,7 +2225,7 @@ void hud_frame(int, HudState* h, float dt_ms) {
                                             game::world_ui_rich_page(h->reader_rich) + 1, pages);
                         teach(TEACH_first_pages);
                     }
-                    if (const char* t = teach_line(); *t) std::snprintf(line + ln, sizeof(line) - size_t(ln), "\n%s", t);
+                    if (const char* t = on_pad(teach_line()); *t) std::snprintf(line + ln, sizeof(line) - size_t(ln), "\n%s", t);
                 }
                 set_status(h->status, line);
                 return;                                    // the rich page is the reader; the line nodes stay empty

@@ -106,6 +106,12 @@ void teach(TeachId id, std::initializer_list<const char*> kv) {
     char key[64];
     std::snprintf(key, sizeof(key), "teach.%s", NAMES[id]);
     Pending q;
+    // (what a key line cannot say of a pad, its sticks, has words of its own: "teach.<name>_pad")
+    if (game::world_input_device() == game::INPUT_PAD) {
+        char pad[72];
+        std::snprintf(pad, sizeof(pad), "%s_pad", key);
+        if (catalog().message_text(pad, nullptr)) std::snprintf(key, sizeof(key), "teach.%s_pad", NAMES[id]);
+    }
     text_of(q.text, sizeof(q.text), key, "", kv);
     if (!q.text[0]) return;                  // writing has no line for it (a build without teaching.yaml)
     q.id = id;
@@ -236,7 +242,7 @@ void teach_frame(const FrameView& v, float dt_ms) {
         if (back >= 8) continue;
         int kind = 0;
         const char* t = message_text(back, &kind);
-        if (!std::strncmp(t, "Noted in the Commonplace Book", 29)) teach(TEACH_first_noted);
+        if (!std::strncmp(t, "Noted in your journal", 21)) teach(TEACH_first_noted);
         if (kind == MSG_GAIN && std::strstr(t, "% restored.")) teach(TEACH_first_run_panel);
         if (!std::strcmp(t, "The house does not answer.")) teach(TEACH_first_dud);
         // A DOOR THAT ASKS PAMOR (writing/teaching.yaml 31: "an upgrade whose cost is pamor, a door that asks it"): a door

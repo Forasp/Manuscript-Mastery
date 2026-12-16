@@ -19,6 +19,9 @@ prompts:
   first_steps:
     - "{key:Forward} {key:StrafeLeft} {key:Back} {key:StrafeRight} walk. The mouse looks."
 
+  first_steps_pad:
+    - "The left stick walks. The right one looks."
+
   first_sprint:
     - "{key:Sprint} to hurry."
 
