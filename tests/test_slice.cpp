@@ -2304,6 +2304,7 @@ int main() {
     if (const char* mn = std::getenv("MM_SLICE_MENUS_ONLY"); mn && *mn == '1') {   // (the menus before and after a load: seconds)
         g_pl = E("Librarian");
         menus_after_load_check();
+        unfound_names_check();
         std::printf("mm_slice: %d checks, %d failed\n", g_checks, g_fail);
         return g_fail;
     }
