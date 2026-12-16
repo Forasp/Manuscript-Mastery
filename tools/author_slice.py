@@ -12,6 +12,7 @@ when the engine has it, its reverb. A repeatable recipe: it never writes a scene
   python tools/author_slice.py [--server URL] [--token-file F] [--dry-run]
   python tools/author_slice.py --offline [--ops-file F] [--dry-run]
 
+--deal ROOM deals that room's floor afresh; else every loose thing stays where the last build had it (tools/floor_places.py).
 --offline needs no dev server: it applies the same ops with the engine's headless session (bliss/tools/scene_api.js,
 bliss/docs/agent-api.md) and the web build's engine, which must be built from these sources.
                                [--writing build/native/generated/writing_data]
@@ -36,6 +37,7 @@ import urllib.error
 import urllib.request
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import floor_places  # noqa: E402
 from hud_ops import hud_ops  # noqa: E402
 import kit_layout  # noqa: E402
 import kit_sockets  # noqa: E402
@@ -1174,6 +1176,8 @@ DESK_TOP = 1.02        # the circulation desk's top: a horseshoe 0.74 to 1.34 m 
 BASE_BELOW = {'SM_CandleBundle': 0.03}     # meshes whose lowest point lies under their origin
 
 LOOSE_BODIES = []     # (its object.create op, collider half, mass, item id): every strewn book, set-down book and loose thing
+DEALT = set()         # item ids whose place came from scatter: kept from one build to the next (tools/floor_places.py)
+SCATTERED = set()     # (the points it gave, x and z)
 LOOSE_TRACK = [False]  # (on from the things that are not books: place_extras and the slice's own)
 LOOSE_IDS = set()      # the strewn mess and the set-down specials, documents too (they carry no MESS_ROT)
 
@@ -1473,6 +1477,8 @@ def rigid_item(room, name, item_id, mesh_name, mr, pos, yaw, half, mass, curse=F
     its back at `pos` (`half` is as it stands; `middle`: the height of its middle over its origin, when not half[1])."""
     k = KIT.get(mesh_name)
     ref = newref(name)
+    if (round(pos[0], 4), round(pos[2], 4)) in SCATTERED:
+        DEALT.add(item_id)
     pos = (pos[0], pos[1] + BASE_BELOW.get(mesh_name, 0.0), pos[2])
     if flat:                                          # (its middle over the spot: its origin is its foot, half its height off)
         pos = at((pos[0], pos[1] + half[2], pos[2]), yaw, (0, 0, -(half[1] if middle is None else middle)))
@@ -2090,6 +2096,7 @@ def scatter(rng, room, rect, n, y=FLOOR_LIFT):
         out.append((x, y, z))
         grid.add(out[-1])
     taken += out
+    SCATTERED.update((round(q[0], 4), round(q[2], 4)) for q in out)
     return out
 
 
@@ -2732,6 +2739,7 @@ def build(books_by_room, spec):
                     taken.append(footprint(b, (p[0], 0, p[2]), yaw))
                     p, MESS_ROT[b['id']] = flat_pose(b, floor_at(p), yaw, 1 if prng.random() < 0.5 else -1, 0.0)
             LOOSE_IDS.add(b['id'])
+            DEALT.add(b['id'])
             place_book(rooms[rid], b, p, yaw)
             placed += 1
         if rooms[rid].__dict__.get('piled'):
@@ -2938,6 +2946,33 @@ def headless(engine, *args):
     return json.loads(r.stdout[r.stdout.index('{'):])
 
 
+def keep_places(asked, deal=()):
+    """Every loose thing back where the last build had it, unless its spot is no longer free (tools/floor_places.py); what the two
+    files hold for this build."""
+    cm = lambda *v: tuple(int(round(c * 100)) for c in v)
+    _old, was = floor_places.load()
+    rooms, now, new = {}, {}, {}
+    for (o, half, _m, item, room), (pos, rot) in zip(LOOSE_BODIES, asked):
+        rooms[room.id] = room
+        dealt = item in DEALT
+        new[item] = floor_places.Place(room.id, dealt, floor_places.mm(o['pos']), floor_places.mm(o.get('rot') or (0, 0, 0, 1)),
+                                       floor_places.mm(half), None if dealt else (floor_places.mm(pos), floor_places.mm(rot)))
+    for rid in deal:
+        if rid not in rooms:
+            raise SystemExit(f'--deal {rid}: no such room')
+    for rid, room in rooms.items():
+        round_ = room.__dict__.get('round')
+        now[rid] = {'deal': was.get(rid, {}).get('deal', 1) + (1 if rid in deal else 0), 'round': list(cm(room.ox, round_)) if round_ else None,
+                    'avoid': sorted({cm(*r) for r in room.avoid}), 'squares': sorted({cm(*r) for r in room.__dict__.get('floor_squares') or []}),
+                    'doors': sorted({cm(*d) for d in CLEAR_SPOTS if abs(d[0] - room.ox) < 125})}
+    moved, final = floor_places.keep(new, now)
+    for o, _h, _m, item, _r in LOOSE_BODIES:
+        if item in moved:
+            o['pos'] = [c / 1000.0 for c in moved[item][0]]
+            o['rot'] = [c / 1000.0 for c in moved[item][1]]
+    return final, now
+
+
 def offline_call(a):
     """The server's four answers this tool asks for, from the headless session."""
     def call(method, path, body=None):
@@ -2966,6 +3001,7 @@ def main():
     ap.add_argument('--offline', action='store_true')
     ap.add_argument('--engine', default=os.path.join(ROOT, 'build', 'web', 'bliss', 'bliss.js'))
     ap.add_argument('--ops-file', default='')
+    ap.add_argument('--deal', action='append', default=[], metavar='ROOM', help='deal this room\'s floor afresh (tools/floor_places.py)')
     ap.add_argument('--writing', default=os.path.join(ROOT, 'build', 'native', 'generated', 'writing_data'))
     a = ap.parse_args()
     load_book_tables()
@@ -3018,7 +3054,9 @@ def main():
     print('regions:', 'yes' if HAS_REGIONS else 'no (the active flag)', '| reverb:', 'yes' if HAS_REVERB else 'no')
     print('particles and decals:', 'yes' if HAS_FX else 'no', '| rich text:', 'yes' if HAS_RICH else 'no')
     build(books, kit_layout.load_spec())
+    asked = [(list(o['pos']), list(o.get('rot') or (0, 0, 0, 1))) for o, *_ in LOOSE_BODIES]
     unoverlap()
+    kept = keep_places(asked, a.deal)
     one_rule_one_run()
     scenes = call('GET', f'/api/scenes?project={PROJECT}')
     names = [s if isinstance(s, str) else s.get('name', '') for s in (scenes.get('scenes', []) if isinstance(scenes, dict) else scenes)]
@@ -3035,6 +3073,8 @@ def main():
         print('author failed:', json.dumps(res)[:2000])
         sys.exit(1)
     print('saved:', res.get('saved'))
+    if not a.dry_run:
+        floor_places.save(*kept)
 
 
 if __name__ == '__main__':
