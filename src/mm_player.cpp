@@ -159,8 +159,6 @@ int g_title_sel = 1, g_title_card_sel = 1;
 bool g_title_card = false, g_title_credits = false;
 int g_pause_sel = 0;
 bool g_bag_open = false, g_craft_open = false;        // the bag (B) and crafting (Y) panels
-int g_bag_sel = 0;
-char g_bag_text[2048];
 // ANY MENU, PANEL, CARD OR TEXT FIELD UP ON THIS SCREEN: while one is, the mouse is the UI's (design ruling, 2026-12-10)
 static bool menu_open_now() {
     return g_title == 1 || g_title_card || g_title_credits || g_pause_open || g_controls_open || sound_panel_open() || coop_join_open() ||
@@ -176,7 +174,6 @@ void panel_tab(int step) {                       // 0 bag, 1 crafting, 2 upgrade
     const int cur = g_bag_open ? 0 : g_craft_open ? 1 : g_upgrade_open ? 2 : 3;
     const int to = (cur + 4 + step) % 4;
     g_bag_open = to == 0; g_craft_open = to == 1; g_upgrade_open = to == 2; g_run_panel = to == 3;
-    g_bag_sel = 0;
     sfx_event("ui.click");
 }
 float g_frame_fade = 0.f;      // a portal journey's fade (presentation)
@@ -255,18 +252,21 @@ bool pressed(const bliss::InputSystem& in, unsigned short a) {
 }
 // THE FULL-SCREEN MENUS (mm_menu_frame.h): while one is up the world takes no key. Its own key puts it away, another menu's
 // opens that one instead, and on a pad, where LB and RB turn the menu's own pages, X and Y go round the menus
-bool full_menu_open() { return g_upgrade_open || g_craft_open; }
-void full_menu_close() { g_upgrade_open = g_craft_open = false; }
+bool full_menu_open() { return g_upgrade_open || g_craft_open || g_bag_open; }
+void full_menu_close() { g_upgrade_open = g_craft_open = g_bag_open = false; }
 void full_menu_keys(const bliss::InputSystem& in) {
     if (nav_now(game::NAV_ALT1_V)) { panel_tab(-1); return; }
     if (nav_now(game::NAV_ALT2_V)) { panel_tab(1); return; }
+    if (g_bag_open && (nav_now(game::NAV_TAB_PREV_V) || nav_now(game::NAV_TAB_NEXT_V))) {   // (the bag has no pages: LB and RB go round the menus too)
+        panel_tab(nav_now(game::NAV_TAB_PREV_V) ? -1 : 1);
+        return;
+    }
     bool* const to = pressed(in, A.bag) ? &g_bag_open : pressed(in, A.refine) ? &g_craft_open : pressed(in, A.upgrade) ? &g_upgrade_open
                    : pressed(in, A.run_panel) ? &g_run_panel : pressed(in, A.journal) ? &g_journal : nullptr;
     if (!to) return;
     const bool own = *to;
     full_menu_close();
     *to = !own;
-    g_bag_sel = 0;
 }
 float wheel_of(const bliss::InputSystem& in, unsigned short a) {
     float v = 0;
@@ -2514,44 +2514,13 @@ bool mm_frame(double now_ms, float dt) {
             if (lb && (lb->run_end || lb->turned || lb->ending)) request_run(true, now_ms);
             else say(MSG_INFO, "endings.ngplus.after_ending", "New Game Plus opens once an ending has been tried.");
         }
-        // the bag of holding: holding something puts it in; empty hands take the last out
-        // THE BAG (B) and CRAFTING (Y) PANELS (the director's HUD: the menu panels in its style): B opens the bag's list, Up/Down
-        // choose, Enter puts the held book in (holding) or takes the chosen one out; Y opens crafting (mm_menu_crafting.cpp)
-        if (pressed(in, A.bag) || g_med_click == 1) { g_bag_open = !g_bag_open; g_craft_open = g_run_panel = g_upgrade_open = false; g_bag_sel = 0; }
+        // THE BAG (B, mm_menu_bag.cpp) and CRAFTING (Y, mm_menu_crafting.cpp): over the whole screen
+        if (pressed(in, A.bag) || g_med_click == 1) { g_bag_open = !g_bag_open; g_craft_open = g_run_panel = g_upgrade_open = false; }
         if (pressed(in, A.refine) || g_med_click == 5) { g_craft_open = !g_craft_open; g_bag_open = g_run_panel = g_upgrade_open = false; }
         if (g_bag_open || g_craft_open || g_upgrade_open || g_run_panel) {   // the pad: LB / RB between the four, B closes
             if (nav_now(game::NAV_TAB_PREV_V)) panel_tab(-1);
             else if (nav_now(game::NAV_TAB_NEXT_V)) panel_tab(1);
             else if (nav_now(game::NAV_BACK_V)) g_bag_open = g_craft_open = g_upgrade_open = g_run_panel = false;
-        }
-        if (g_bag_open) {
-            int items[MM_BAG_CAP], n = 0;
-            for (int k = 0; k < MM_BAG_CAP; ++k) if (p->bag_items[k] >= 0) items[n++] = k;
-            if ((pressed(in, A.menu_up) || nav_now(game::NAV_UP_V)) && g_bag_sel > 0) --g_bag_sel;
-            if ((pressed(in, A.menu_down) || nav_now(game::NAV_DOWN_V)) && g_bag_sel + 1 < n) ++g_bag_sel;
-            if (g_bag_sel >= n) g_bag_sel = n ? n - 1 : 0;
-            if (pressed(in, A.confirm) || nav_now(game::NAV_ACCEPT_V)) {
-                if (holding) game::world_cmd_game(OP_BAG_PUT, pe, -1, 0, 0, 0);
-                else if (n) game::world_cmd_game(OP_BAG_TAKE, pe, items[g_bag_sel], 0, 0, 0);
-            }
-            // (writing's panel-texts bag_panel: "The Satchel")
-            char a1[12], a2[12], t1[96], t2[128], act[48];
-            std::snprintf(a1, sizeof(a1), "%d", n);
-            std::snprintf(a2, sizeof(a2), "%d", int(p->bag_slots));
-            text_of(act, sizeof(act), holding ? "bag_panel.put_in" : "bag_panel.take_out", holding ? "put the held book in" : "take it out");
-            int len = std::snprintf(g_bag_text, sizeof(g_bag_text), "%s\n%s\n\n",
-                                    text_of(t1, sizeof(t1), "bag_panel.title", "The Satchel   {n} of {slots}", { "{n}", a1, "{slots}", a2 }),
-                                    pad_in_use() ? text_of(t2, sizeof(t2), "bag_panel.keys_pad", "[D-pad] choose   [A] {act}   [B] close   [LB] [RB] crafting, upgrades", { "{act}", act })
-                                                 : text_of(t2, sizeof(t2), "bag_panel.keys", "[Up] [Down] choose   [Enter] {act}   [B] close", { "{act}", act }));
-            if (p->bag_slots <= 0) len += std::snprintf(g_bag_text + len, sizeof(g_bag_text) - size_t(len), "  %s\n",
-                                                        text_of(t1, sizeof(t1), "bag_panel.no_bag", "You have no bag yet."));
-            else if (!n) len += std::snprintf(g_bag_text + len, sizeof(g_bag_text) - size_t(len), "  Empty.\n");
-            for (int r = 0; r < n && len < int(sizeof(g_bag_text)) - 120; ++r) {
-                const ItemState* it = state_of<ItemState>(T.item, p->bag_items[items[r]]);
-                const char* nm = (it && it->cat >= 0) ? catalog().items[it->cat].name : "?";
-                len += std::snprintf(g_bag_text + len, sizeof(g_bag_text) - size_t(len), "\x01%s\x02%s %s\n",
-                                     it && it->cat >= 0 ? bag_icon(catalog().items[it->cat], *it) : "item", r == g_bag_sel ? ">" : " ", nm);
-            }
         }
         // (on a pad, Y is the Commonplace Book; while reading on Hard it is the pin, P's, which has no pad button of its own)
         if (pressed(in, A.journal) || g_med_click == 3) {
@@ -2593,6 +2562,7 @@ bool mm_frame(double now_ms, float dt) {
     {   // THE FULL-SCREEN MENUS draw themselves, and say when their close button was pressed
         bool close = false;
         if (!full_menu_open()) menu::frame(menu::NONE, 0);
+        menu_bag(in, pe, p, g_bag_open, &close);
         menu_upgrades(in, pe, p, g_upgrade_open, &close);
         menu_crafting(in, pe, p, g_craft_open, &g_sel_verb, &g_sel_object, &close);
         if (close) full_menu_close();
@@ -2768,7 +2738,7 @@ bool title_row_enabled(int k) {
 bool controls_open() { return g_controls_open; }
 int pause_card_sel() { return g_pause_sel; }
 bool bag_panel_open() { return g_bag_open; }
-const char* bag_panel_text() { return g_bag_text; }
+const char* item_bag_icon(const ItemDef& d, const ItemState& it) { return bag_icon(d, it); }
 bool craft_panel_open() { return g_craft_open; }
 bool view_debug() { return g_debug; }
 

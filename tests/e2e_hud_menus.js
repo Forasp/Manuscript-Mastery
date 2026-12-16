@@ -79,7 +79,7 @@ const TIPS = ['Settings, save and quit', 'Everything you are carrying', "This ru
     await game.frames(page, 8);
     // ---- click: each menu opens and closes; nothing in the world taken ----
     const panelShown = async () => ids['Run Panel'] !== undefined && game.shown(page, ids['Run Panel']);
-    for (const [k, re] of [[1, /The Satchel|bag/i], [2, /The Run/]]) {
+    for (const [k, re] of [[2, /The Run/]]) {
       const [x, y] = await centre(ids['HUD Medallion ' + MENUS[k]]);
       await page.mouse.move(x, y);
       await game.frames(page, 4);
@@ -102,8 +102,8 @@ const TIPS = ['Settings, save and quit', 'Everything you are carrying', "This ru
       if (!await panelShown()) r.ok(`click ${MENUS[k]} again: it closes`);
       else r.fail(`click ${MENUS[k]} again: still open`);
     }
-    // menus over the whole screen (tests/e2e_menu_upgrades.js and e2e_menu_crafting.js have the rest of them); the HUD stands aside
-    for (const [k, name, re] of [[4, 'Upgrades', /change branch/], [5, 'Crafting', /^Your materials$/]]) {
+    // menus over the whole screen (tests/e2e_menu_upgrades.js, e2e_menu_crafting.js and e2e_menu_bag.js have the rest of them); the HUD stands aside
+    for (const [k, name, re] of [[4, 'Upgrades', /change branch/], [5, 'Crafting', /^Your materials$/], [1, 'Bag', /^In your hands$/]]) {
       const medal = 'HUD Medallion ' + name, [x, y] = await centre(ids[medal]);
       await page.mouse.move(x, y); await game.frames(page, 4);
       await page.mouse.down(); await game.frames(page, 2); await page.mouse.up(); await game.frames(page, 14);

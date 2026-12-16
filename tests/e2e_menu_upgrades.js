@@ -140,7 +140,7 @@ const PAD = () => {
     check(!(await open()) && !(await game.shown(H, ids['HUD Pause Card'])), 'Esc closes it, and no pause card comes up');
     check(await game.shown(H, ids['HUD Menu']), 'the HUD is back');
     await key('KeyU', 15); await key('KeyB', 15);
-    check(!(await open()) && !!(await find(/Satchel/)), 'B, from it, opens the bag instead'); await key('KeyB', 15);
+    check(!(await open()) && !!(await find(/^In your hands$/)), 'B, from it, opens the bag instead'); await key('KeyB', 15);
     await key('KeyU', 15); await clickOn(/^Close$/);
     check(!(await open()), 'its close button closes it');
     // ---- the pad ----

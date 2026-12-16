@@ -51,7 +51,7 @@ const r = L.reporter();
     // a condition, polled a frame at a time (up to n frames)
     const until = async (fn, n = 240) => { for (let i = 0; i < n; i++) { if (await fn()) return true; await game.frames(page, 1); } return false; };
     const NAMES = ['Title', 'Title Row 1', 'Title Card', 'Title Card Option 1', 'HUD Pause', 'HUD Pause Button 0', 'HUD Pause Button 2',
-                   'HUD Controls', 'HUD Medallion Bag', 'Run Panel'];
+                   'HUD Controls', 'HUD Medallion Run Info', 'Run Panel'];
     let ids = {};
     const shown = async n => ids[n] !== undefined && game.shown(page, ids[n]);
     const centre = async e => page.evaluate(e => {
@@ -164,21 +164,21 @@ const r = L.reporter();
 
     // ---- a panel opened by its key, under the lock; closed by its medallion ----
     const exits0 = (await pl()).exits;
-    await page.keyboard.press('KeyB');
-    if (await until(() => shown('Run Panel'), 60)) r.ok('B: the bag opens');
-    else r.fail('B: no bag');
+    await page.keyboard.press('KeyL');
+    if (await until(() => shown('Run Panel'), 60)) r.ok('L: the run panel opens');
+    else r.fail('L: no run panel');
     if (await until(async () => !(await held()), 60) && (await pl()).exits > exits0) r.ok('...and the page gives the pointer back (exitPointerLock)');
-    else r.fail(`...the pointer is still locked with the bag open (${JSON.stringify(await pl())})`);
-    await shot('04_bag_pointer_free');
+    else r.fail(`...the pointer is still locked with the panel open (${JSON.stringify(await pl())})`);
+    await shot('04_run_pointer_free');
     const reqBag = (await pl()).requests;
-    await click('HUD Medallion Bag');
-    if (await until(async () => !(await shown('Run Panel')), 60)) r.ok('click the Bag medallion: the bag closes');
-    else r.fail('click the Bag medallion: the bag is still open');
+    await click('HUD Medallion Run Info');
+    if (await until(async () => !(await shown('Run Panel')), 60)) r.ok('click the Run Info medallion: the panel closes');
+    else r.fail('click the Run Info medallion: the panel is still open');
     if (await until(held, 120)) r.ok('...and the pointer is locked again');
     else r.fail('...the pointer was not locked again');
     await game.frames(page, 30);
-    if (!(await shown('Run Panel'))) r.ok('...and the bag stays closed (the click fired once)');
-    else r.fail('...the bag opened again (the click fired twice)');
+    if (!(await shown('Run Panel'))) r.ok('...and the panel stays closed (the click fired once)');
+    else r.fail('...the panel opened again (the click fired twice)');
     if ((await pl()).requests === reqBag + 1) r.ok('...the lock asked for once');
     else r.fail(`...the lock asked for ${(await pl()).requests - reqBag} times`);
 
