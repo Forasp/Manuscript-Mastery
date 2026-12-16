@@ -121,7 +121,8 @@ const r = L.reporter();
         if (t < t0 - 1) bare.push(t);
         if (Date.now() - from > gone + 1500) break;
       }
-      if (gone < 0 || gone > 6000) console.log(`  (${tag}: the title held ${gone} ms; still wanted: ${await H.evaluate(() => (typeof BLISS_VIEW !== 'undefined' && BLISS_VIEW.why) || 'nothing said')}; drawn but never asked for: ${await H.evaluate(() => JSON.stringify((typeof BLISS_VIEW !== 'undefined' && BLISS_VIEW.unasked) || 'none'))})`);
+      // (what the engine still wanted, and any mesh drawn that nothing asked for: for every try)
+      console.log(`  (${tag}: the title held ${gone} ms; ${await H.evaluate(() => typeof BLISS_VIEW === 'undefined' ? 'no BLISS_VIEW' : `wanted: ${BLISS_VIEW.why || 'nothing'}; drawn but never asked for: ${JSON.stringify(BLISS_VIEW.unasked || null)}`)})`);
       if (gone > 4000) r.fail(`${tag}: the title held ${gone} ms, longer than 4 s`);
       if (note) r.ok(`${tag}: the Continue row says "${note}"`); else r.fail(`${tag}: the press is not answered on the Continue row`);
       if (gone < 0) { r.fail(`${tag}: the title never went`); continue; }
