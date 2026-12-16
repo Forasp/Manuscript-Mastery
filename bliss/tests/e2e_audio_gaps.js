@@ -15,6 +15,7 @@
 //     G3  a start group's two stems start at ONE context time
 //     G4  ducking a bus ramps its game gain (the player's mix untouched)
 //     G13 a looping clip with a handle: one voice through a re-ask, carried, ramped, stopped
+//     G14 one long sound by its handle: told where it is, held, taken up again, ended, stopped
 //   PLAYER SHELL (published)
 //     G7  .ogg clips are published (staged, and in the index); the page plays one
 //     G9  the page fetches exactly the indexed file (no 404s)
@@ -190,6 +191,25 @@ const ok = m => console.log('  ok — ' + m);
                 [key, loopsBefore], 'the looping clip stopped by its handle');
   if (await page.evaluate(() => Module._bliss_audio_clip_loop_count()) !== 0) fail('G13: the engine still holds the stopped loop');
   ok(`G13: a looping clip with no object (handle ${h}) played once through a re-ask, followed a move to (6, 0, -4), ramped to 0.2 and stopped by its handle`);
+
+  // G14: ONE LONG SOUND BY ITS HANDLE -- it sounds, tells the engine where it is, holds its place, goes on from a point,
+  // ends by itself, and says so when there is no such clip
+  const sh = await page.evaluate(() => Module.ccall('bliss_audio_shot_2d', 'number', ['string', 'number', 'number', 'number'], ['bed', 3, 800, 0]));
+  if (!(sh > 0)) fail('G14: world_audio_shot_2d returned ' + sh);
+  await waitFor(h => Module._bliss_audio_shot_state(h) === 2 && Module._bliss_audio_shot_ms(h) > 200, sh, 'the long sound sounding');
+  if (await page.evaluate(() => AUDIO.clips.has('bed') && [...AUDIO.shots.values()].some(s => s.buf === AUDIO.clips.get('bed')))) fail('G14: it shares the clip cache');
+  await page.evaluate(h => Module._bliss_audio_shot_pause(h, 1, 50, -1), sh);
+  await waitFor(h => Module._bliss_audio_shot_state(h) === 3 && ![...AUDIO.shots.values()][0].src, sh, 'the long sound held');
+  const heldAt = await page.evaluate(h => Module._bliss_audio_shot_ms(h), sh);
+  await page.waitForTimeout(400);
+  if (await page.evaluate(h => Module._bliss_audio_shot_ms(h), sh) !== heldAt) fail('G14: a held sound moved on');
+  await page.evaluate(h => Module._bliss_audio_shot_pause(h, 0, 0, 100), sh);
+  await waitFor(h => Module._bliss_audio_shot_state(h) === 2, sh, 'the long sound taken up again');
+  await waitFor(h => Module._bliss_audio_shot_state(h) === 0, sh, 'the long sound ended');
+  const none = await page.evaluate(() => Module.ccall('bliss_audio_shot_2d', 'number', ['string', 'number', 'number', 'number'], ['chime', 3, 800, 0]));
+  await page.evaluate(h => Module._bliss_audio_shot_stop(h, 0), none);
+  await waitFor(h => Module._bliss_audio_shot_state(h) === 0 && !AUDIO.shots.size, none, 'a stopped one gone');
+  ok('G14: one long sound by its handle: sounded, held its place, went on from 0.1 s, ended by itself; a second stopped before it began');
 
   if (misses.length) fail('G9: clip fetches 404ed in the editor:\n' + misses.join('\n'));
   ok('G9: every clip fetched as the file the index names — no 404s');

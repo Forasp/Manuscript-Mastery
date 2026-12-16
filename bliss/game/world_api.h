@@ -100,6 +100,22 @@ void world_audio_set_clip_volume(int handle, int vol_milli, int ramp_ms = 0);
 // Is this handle a loop the engine believes is sounding (asked, not stopped, world not rebuilt)?
 bool world_audio_clip_playing(int handle);
 
+// ONE LONG SOUND, HELD BY ITS HANDLE: a named clip played once, unpositioned -- a narration, a recording, a song a
+// radio plays -- that the game can pause, take up again from any point, stop, and ask where it is (to time captions
+// or a scene by it). Unlike a one-shot it WAITS for its clip (fetched when asked for, never prewarmed) and for the
+// browser's autoplay gate, and its decoded sound is dropped as it ends rather than kept in the clip cache. On the voice
+// bus it does not join the queue: the game has the handle and orders its own. Returns a handle > 0, or 0 when refused
+// (no name, a name of 64 bytes or more, 8 already held, or a peer replaying the past). Presentation: nothing in the
+// sim, safe from a tick. A handle dies as its sound ends, fails, is stopped, or the world is rebuilt.
+enum : int { SHOT_DEAD = 0 /* ended, stopped, or never was */, SHOT_WAITING = 1 /* for its clip, or the autoplay gate */,
+             SHOT_SOUNDING = 2, SHOT_PAUSED = 3, SHOT_FAILED = 4 /* no clip, or no audio here: said until it is stopped */ };
+int  world_audio_shot_2d(const char* clip, int bus, int vol_milli = 1000, int fade_ms = 0);
+// on: silence over fade_ms, holding the place it was at. Off: on again, from `from_ms` (-1: where it was held).
+void world_audio_shot_pause(int handle, bool on, int fade_ms = 0, int from_ms = -1);
+void world_audio_shot_stop(int handle, int fade_ms = 0);
+int  world_audio_shot_state(int handle);          // SHOT_*
+int  world_audio_shot_ms(int handle);             // how far into the clip it is, 0 before it sounds
+
 // A START GROUP: play every source at ONE instant, once all their clips are decoded — stems
 // of one piece that must stay in time. Returns how many it started. fade_ms ramps each in.
 int  world_audio_play_group(const int* entities, int n, int fade_ms = 0);

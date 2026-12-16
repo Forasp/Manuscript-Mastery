@@ -5609,6 +5609,16 @@
     "ui.resume"
    ],
    "notes": "time stands still, so the world steps back; the UI bus stays at full. The player turns it on and off with those events (audio_mix_state too)"
+  },
+  "narration": {
+   "when": "a line of the narration is sounding (mm_voice.cpp turns it on and off: no event does)",
+   "buses": {
+    "music": 0.35,
+    "ambience": 0.6
+   },
+   "ramp_ms": 900,
+   "release_ms": 2500,
+   "notes": "the voice stands in front: the stems about 9 dB down, the room tone 4, and back slowly after the last word"
   }
  }
 }
