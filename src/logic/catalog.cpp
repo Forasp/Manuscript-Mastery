@@ -767,6 +767,7 @@ bool load_puzzles(Catalog& cat, const JDoc& d, const JVal* arr, char* err) {
         if (!d.get(c, "when")) { std::snprintf(err, 256, "puzzle %s: needs a \"when\" condition", p.id); return false; }
         const char* po = d.str(c, "prompt_object", "");
         p.prompt_object = *po ? cat.names.intern(po) : -1;
+        p.prompt_within = int32_t(d.milli(c, "prompt_within", 0));
         copy(p.prompt, sizeof(p.prompt), d.str(c, "prompt"));
         copy(p.solved_text, sizeof(p.solved_text), d.str(c, "solved_text"));
         if (p.tier == TIER_SILENT && (p.prompt[0] || p.solved_text[0])) {

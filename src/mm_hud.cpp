@@ -600,6 +600,7 @@ const char* place_name(int slot, char* out, size_t cap) {
 }
 // EXAMINE (F, design ruling 2026-11-27): what a thing's examine line says ("" for none): writing's look line, else (a
 // prompt object) its puzzle's prompt words; a thing that is not a book: its look line
+bool is_prompt_object(int e) { return prompt_for(e) != nullptr; }
 const char* examine_text(int e) {
     if (const Catalog::Look* L = look_for(e); L && L->examine[0]) return L->examine;
     if (const PuzzleDef* pz = prompt_for(e)) return pz->prompt;

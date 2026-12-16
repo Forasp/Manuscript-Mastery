@@ -226,6 +226,8 @@ void save_reconcile(SaveLoadReport& r) {
 // THE HOUSE'S LAYOUT (LibraryState.layout_hash): every shelf slot's key, rule and place (to the centimetre), summed so the
 // order the scene holds them in does not count. A save whose layout differs from this build's was made in a house where a
 // run was re-laid or a case moved: "slot:<run>#<order>" may name another place now
+// (and what hung in the air where the scene laid it, set down on what holds it now. Only a thing never in a hand: what the player
+// has put down, however near, is theirs)
 int bring_out_strays() {
     struct Stray { const char* id; i32 x, y, z, to_x, to_y, to_z; };          // mm: where the scene lays it, and where it goes
     static const Stray STRAYS[] = {
@@ -235,24 +237,63 @@ int bring_out_strays() {
         { "gales-of-the-winter-1930-31.v16", 7242660,  20,  7290, 7244590,  20,  5380 },   // outside Flett's round wall
         { "heimskringla.v1",                 7257320,  20, -7120, 7255450,  20, -5300 },
         { "heimskringla.v6",                 7257280,  20,  7250, 7255390,  20,  5370 },
+        { "letter-of-appointment",               -50, 1035,  -250,     -50, 1022, -1040 },   // over the middle of the horseshoe desk
+        { "vestibule.bindery-key",               250, 1030,  -550,     420, 1036,  -950 },
+        { "flett-letters-1",                 1748500,  670, 10400, 1748500,  522, 10400 },   // 15 cm over the reading chair's seat
+        { "memory-theatre.image-lamp",       2999200, 1050,     0, 2998971,    2,   516 },   // a metre over the pit (then laid flat, lay_boards)
+        { "memory-theatre.image-key",        2998748, 1050,   938, 2998202,    2,  1081 },
+        { "memory-theatre.image-ship",       2997733, 1050,  1170, 2997280,    2,   832 },
+        { "memory-theatre.image-bell",       2996919, 1050,   521, 2996901,    2,   -44 },
+        { "memory-theatre.image-thread",     2996919, 1050,  -521, 2997349,    2,  -887 },
+        { "memory-theatre.image-gate",       2997733, 1050, -1170, 2998287,    2, -1062 },
+        { "memory-theatre.image-hand",       2998748, 1050,  -938, 2999009,    2,  -437 },
     };
     auto& comps = game::W_comps();
     int cat[std::size(STRAYS)], moved = 0;
     for (size_t k = 0; k < std::size(STRAYS); ++k) cat[k] = catalog().find_item(STRAYS[k].id);
     for (u32 i = 0, n = T.item >= 0 ? comps.instance_count(u32(T.item)) : 0; i < n; ++i) {
         const auto* it = static_cast<const ItemState*>(comps.instance_state(u32(T.item), i));
-        if (it->cat < 0 || (it->mode != IM_LOOSE && it->mode != IM_FALLING)) continue;   // (a new game's things are still settling)
+        if (it->cat < 0 || (it->mode != IM_LOOSE && it->mode != IM_FALLING) || (it->flags & IF_FOUND)) continue;   // (a new game's things are still settling)
         for (size_t k = 0; k < std::size(STRAYS); ++k) {
             if (it->cat != cat[k]) continue;
             const int e = comps.instance_entity(u32(T.item), i);
             const Stray& s = STRAYS[k];
-            const Vec3fp at = world_pos(e);
+            const Vec3fp at = in_world(e) ? world_pos(e) : game::W_entities().local(e).pos;   // (asleep or not come yet: its world place is not kept up)
             const auto off = [](fp a, i32 b) { const i64 d = fp_milli(a) - UM(b); return d < 0 ? -d : d; };
             if (off(at.x, s.x) > UM(200) || off(at.y, s.y) > UM(200) || off(at.z, s.z) > UM(200)) continue;
+            if (off(at.x, s.to_x) <= UM(20) && off(at.y, s.to_y) <= UM(20) && off(at.z, s.to_z) <= UM(20)) continue;   // (there already)
             const Vec3fp to{ milli_fp(UM(s.to_x)), milli_fp(UM(s.to_y)), milli_fp(UM(s.to_z)) };
             if (in_world(e)) physics().teleport(e, to, game::W_entities().local(e).rot);
             else game::W_entities().local(e).pos = to;         // (its room asleep: it wakes there)
             ++moved;
+        }
+    }
+    return moved;
+}
+// A WHEEL A KEEPER HAS TURNED KEEPS ITS OLD PLACE IN A SAVE (its turn is its transform): where its stand or wall was put right
+// since, it goes where this build has it, its face as it was left. The rest take the build's place by themselves
+int reseat_wheels() {
+    struct Moved { const char* use; i32 x, y, z, to_x, to_y, to_z; };         // mm
+    static const Moved MOVED[] = {
+        { "cipher-cabinet.wheel", 2509600,  800, -1000, 2509600,  762, -1000 },
+        { "lens-room.lenses",     3752400,  780, -2000, 3752400,  760, -2000 },
+        { "lens-room.lenses",     3750000,  780, -2000, 3750000,  760, -2000 },
+        { "little-theatre.clock", 4746000, 2400,  8400, 4746000, 2400,  8583 },
+    };
+    auto& comps = game::W_comps();
+    int moved = 0;
+    for (u32 i = 0, n = T.use >= 0 ? comps.instance_count(u32(T.use)) : 0; i < n; ++i) {
+        const auto* u = static_cast<const UseState*>(comps.instance_state(u32(T.use), i));
+        if (u->kind != UK_WHEEL) continue;
+        const char* use = game::W_table().get_str(u32(u->use));
+        if (!use) continue;
+        Vec3fp& at = game::W_entities().local(comps.instance_entity(u32(T.use), i)).pos;
+        for (const Moved& m : MOVED) {
+            const auto off = [](fp a, i32 b) { const i64 d = fp_milli(a) - UM(b); return d < 0 ? -d : d; };
+            if (std::strcmp(use, m.use) || off(at.x, m.x) > UM(5) || off(at.y, m.y) > UM(5) || off(at.z, m.z) > UM(5)) continue;
+            at = Vec3fp{ milli_fp(UM(m.to_x)), milli_fp(UM(m.to_y)), milli_fp(UM(m.to_z)) };
+            ++moved;
+            break;
         }
     }
     return moved;
@@ -389,6 +430,8 @@ SaveLoadReport save_after_load(int file_version) {
     if (lib) lib->layout_hash = now;
     hud_gains_forget();
     bring_out_strays();
+    lay_boards();
+    reseat_wheels();
     if (const int t = mark_thrown()) std::printf("[saves] a floor laid by the old shuffle: %d things to look at as their rooms wake\n", t);
     // v3 -> v4: THE OBJECTIVES (design ruling, 2026-12-13). A save from before them has none done: every one whose condition already
     // holds is marked done now, in order and quietly (no HUD note), its effects paid -- a keeper past the tutorial is past
