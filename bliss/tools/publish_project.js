@@ -189,7 +189,7 @@ async function publish({ project, out = null, engine = null,
 
   // PROJECT FONTS (project.json "fonts", docs/project-json.md ▸ Fonts): each file, a path inside
   // the project, is copied to <out>/fonts/ and named in the index ({ family, file, weight?,
-  // style? }), so the player page fetches it from beside its scenes: nothing external. A file that
+  // style?, features? }), so the player page fetches it from beside its scenes: nothing external. A file that
   // is missing, outside the project or not a font is named in a warning and left out; the page
   // then draws that text in its UI font.
   const fonts = [];
@@ -212,6 +212,7 @@ async function publish({ project, out = null, engine = null,
       const e = { family, file, src };
       if (f.weight !== undefined) e.weight = String(f.weight);
       if (f.style !== undefined) e.style = String(f.style);
+      if (f.features !== undefined) e.features = f.features;   // OpenType features (the shells read them)
       if (f.after_boot) e.after_boot = true;          // fetched once the first frame is up, not waited for (game.html)
       fonts.push(e);
     }
