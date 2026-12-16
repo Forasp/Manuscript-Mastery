@@ -126,6 +126,8 @@ enum UiField : int {
     UIF_TA_WRAP, UIF_TA_LINE_HEIGHT, UIF_TA_SCROLL_Y,
     // APPENDED (2026-11-30): a rich node's ink blend (UiRichTextState::blend)
     UIF_RICH_BLEND,
+    // APPENDED (2026-12-16): a label's letter spacing, em (UiText.letter_spacing)
+    UIF_LETTER_SPACING,
     UIF_COUNT,
 };
 
@@ -244,6 +246,9 @@ struct UiTextState {
     // text_weight and text_size, as rich text does from its own family; a variable font's
     // weight axis gives every text_weight. An older scene carries no value and gets "".
     i32 font_idx = 0;
+    // LETTER SPACING, milli-em, added after every character. APPENDED 2026-12-16. For a label and a
+    // button's label; the text fields do not use it. 0 = the font's own.
+    i32 letter_spacing = 0;
     // RUNTIME: the live label. Authored text is text_idx above; this is what is
     // actually drawn, and UiSystem::set_text is how a script writes one.
     //
@@ -419,7 +424,9 @@ struct UiTextStyleState {
 //      all zero unless this node is a scroll viewport. Carried in the list so
 //      a shell can draw a scrollbar from the same numbers the layout used,
 //      instead of calling back per node per frame to ask.
-inline constexpr int UI_DRAW_FLOATS = 47;
+// [41..46] the node's transform (rotation), layout to screen
+// [47] letter spacing, em of the text size
+inline constexpr int UI_DRAW_FLOATS = 48;
 
 struct RichStore;
 
@@ -489,6 +496,11 @@ public:
     const char* image_of(int node) const;
     void set_image(int node, const char* name);
     const float* rect_of(int node) const;    // 4 floats, null if not solved
+    // HOW WIDE A LABEL'S TEXT IS (a UiText's or a button's), in its canvas's reference px: its
+    // text, font, weight, spacing and size as drawn, the player's minimum text size included. 0 for
+    // any other node and for an empty label. Measured by the host (rich_text.h), so it changes when
+    // a font finishes loading.
+    float text_width(int node) const;
 
     // layout: solve every rect for the given viewport (CSS px)
     void solve(float vw, float vh);

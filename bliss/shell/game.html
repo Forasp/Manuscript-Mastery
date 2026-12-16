@@ -1660,14 +1660,15 @@ const RICH_DEC = new TextDecoder();
 const richFamily = f => !f ? RICH_FONT : (/[,"']/.test(f) || !/\s/.test(f)) ? f : `"${f}"`;
 const richFont = (italic, weight, size, family) => `${italic ? 'italic ' : ''}${weight} ${size}px ${richFamily(family)}`;
 const RICH_MEASURE = { ctx: null, cache: new Map() };
-function richMeasure(family, size, weight, italic, text) {
+function richMeasure(family, size, weight, italic, text, spacing) {
   const c = RICH_MEASURE.ctx || (RICH_MEASURE.ctx = document.createElement('canvas').getContext('2d'));
   const font = richFont(italic, weight, size, family);
-  const key = font + '\u0001' + text;
+  const key = font + (spacing ? '\u0001' + spacing : '') + '\u0001' + text;
   let w = RICH_MEASURE.cache.get(key);
   if (w === undefined) {
     c.font = font;
-    w = c.measureText(text).width;
+    c.letterSpacing = (spacing || 0) + 'px';
+    w = Math.max(0, c.measureText(text).width);
     if (RICH_MEASURE.cache.size > 60000) RICH_MEASURE.cache.clear();
     RICH_MEASURE.cache.set(key, w);
   }
@@ -1741,7 +1742,7 @@ function richPage(node) {
     styles.push({ family: UTF8ToString(Module._bliss_ui_rich_family(node, F[sp])), size: F[sp + 1],
                   weight: F[sp + 2], italic: F[sp + 3] > 0, u: F[sp + 4] > 0,
                   fill: `rgba(${F[sp + 5] * 255 | 0},${F[sp + 6] * 255 | 0},${F[sp + 7] * 255 | 0},${F[sp + 8]})`,
-                  rgba: [F[sp + 5], F[sp + 6], F[sp + 7], F[sp + 8]] });
+                  rgba: [F[sp + 5], F[sp + 6], F[sp + 7], F[sp + 8]], ls: F[sp + 9] });
   }
   const frags = [];
   const nf = Module._bliss_ui_rich_frag_count(node), FS = Module._bliss_ui_rich_frag_stride();
@@ -1790,7 +1791,9 @@ function drawRichPage(c2, node, x, y, d) {
     const fs = richFont(st.italic, st.weight, st.size * s, st.family);
     if (fs !== font) { c2.font = fs; font = fs; }
     c2.fillStyle = st.fill;
+    if (st.ls) c2.letterSpacing = st.ls * st.size * s + 'px';
     c2.fillText(f.text, x + f.x * s, y + f.y * s);
+    if (st.ls) c2.letterSpacing = '0px';
     if (st.u) c2.fillRect(x + f.x * s, y + (f.y + st.size * 0.12) * s, f.w * s, Math.max(1, st.size * s / 15));
   }
 }
@@ -2300,6 +2303,8 @@ function renderBlissUI() {
         // 1080p window and regular on a 720p one. The editor's own preview,
         // which never had the rule, disagreed with the game about both.
         ctx.font = uiFontCss(F[o+23], size, fam);
+        const ls = S > 47 ? F[o+47] : 0;                             // letter spacing, em (UiText.letter_spacing)
+        if (ls) ctx.letterSpacing = ls * size + 'px';
         ctx.textBaseline = 'middle';
         const align = type === 3 ? 1 : F[o+20];
         ctx.textAlign = align === 1 ? 'center' : align === 2 ? 'right' : 'left';
@@ -2316,6 +2321,7 @@ function renderBlissUI() {
         }
         ctx.fillStyle = rgba(F[o+9], F[o+10], F[o+11], F[o+12]);
         ctx.fillText(txt, tx, y + h / 2 + size * 0.05);
+        if (ls) ctx.letterSpacing = '0px';
       }
     }
     if (F[o+38] > 0 && !(Module._bliss_docview_node && Module._bliss_docview_node(3) === (F[o+22] | 0)))   // (the document view's scroll: no bar over its page)
@@ -4344,7 +4350,7 @@ var Module = {
                     : 'The game engine stopped unexpectedly (' + String(what).slice(0, 160) + '). Reload to continue.'],
       actions: [BlissDiag.reload] });
   },
-  blissMeasureText: (family, size, weight, italic, text) => richMeasure(family, size, weight, italic, text),
+  blissMeasureText: (family, size, weight, italic, text, spacing) => richMeasure(family, size, weight, italic, text, spacing),
   print: t => console.log(t),
   printErr: t => console.warn(t),
   onRuntimeInitialized() {
