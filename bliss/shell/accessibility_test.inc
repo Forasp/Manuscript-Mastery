@@ -48,6 +48,11 @@ static int accessibility_test() {
     for (int k = 0; k < 160; ++k) bliss_frame(16.0);           // 2.56 s: the 2 s ones are gone
     if (bliss_captions_count() != 1 || std::strcmp(bliss_caption_text(0), "[a whisper from the held book]") != 0)
         return fail("captions did not expire on display time");
+    const float band = bliss_captions_y();
+    world_captions_band(0.98f);
+    if (bliss_captions_y() < 0.97f) return fail("world_captions_band did not move the band");
+    world_captions_band(0.f);
+    if (bliss_captions_y() != band) return fail("world_captions_band(0) did not give the project's band back");
     const int id = world_caption("[a hum, steady]", CAPTION_KEY, 20000, -1);
     world_caption_end(id);
     for (int k = 0; k < 30; ++k) bliss_frame(16.0);

@@ -668,9 +668,10 @@ SpriteRenderer draws from), `bliss_ui_rect`, `bliss_ui_find(event)`,
 `bliss_ui_pointer_move/button/over`, `bliss_ui_wheel(x, y, dx, dy)` (returns
 1 = a scroll viewport took it), `bliss_ui_content(node, axis)` (the MEASURED
 content size of a viewport, reference px),
-`bliss_ui_poll_event`, `bliss_ui_draw_list`, `bliss_ui_draw_count`,
+`bliss_ui_text_width(node)` (how wide a label's or a button's text is drawn,
+reference px), `bliss_ui_poll_event`, `bliss_ui_draw_list`, `bliss_ui_draw_count`,
 `bliss_ui_draw_stride` (floats per node — ASK, never assume: the list grows
-columns, and it has: 23 → 24 → 30 → 33 → 41), `bliss_ui_schema_json`,
+columns, and it has: 23 → 24 → 30 → 33 → 41 → 47 → 49), `bliss_ui_schema_json`,
 `bliss_ui_sync_strings` (intern live labels into their serialized string
 fields before writing a scene).
 
@@ -714,6 +715,19 @@ and end byte — and sends a press or a drag to
 gives a focused field the D-pad as caret keys and turns Back into "leave the
 field" (that Back is used up for the frame). Both shells draw it and show an
 IME's pre-edit at the caret.
+
+A DASHED BORDER. `UIF_BORDER_DASH` (UiImage `border_dash`) is the length of a dash
+and of the gap after it, px, fitted so the outline closes evenly on any shape; 0 is
+solid.
+
+A PLAIN BUTTON. `UIF_BUTTON_PLAIN` (UiButton `plain`) turns off the shell's own
+hover and press look, for a game that draws its own from `world_ui_hover()` and
+`world_ui_pressed_since()`. The button clicks and takes navigation as before.
+
+LETTER SPACING. `UIF_LETTER_SPACING` (UiText `letter_spacing`) spaces a label or
+a button's label, in em of its size (0.08 for a title); `ls=0.08` does the same in
+rich text, in a tag, a paragraph or a named style. Wrapping and
+`bliss_ui_text_width` include it. The text fields do not use it.
 
 RICH TEXT (`engine/ui/rich_text.h`). A `UiRichText` node's layout is read back
 as fragments and styles: `bliss_ui_rich_frags` / `_frag_count` /

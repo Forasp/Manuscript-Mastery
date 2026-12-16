@@ -78,12 +78,12 @@
 // page: Module.blissMeasureText, which both shells define with the canvas that also DRAWS the
 // text, so what is measured is what is drawn. Under node (the headless tools) there is no such
 // function and -1 says "use the approximation".
-EM_JS(double, bliss_js_measure, (const char* family, double size, int weight, int italic, const char* text, int len), {
+EM_JS(double, bliss_js_measure, (const char* family, double size, int weight, int italic, const char* text, int len, double spacing), {
     if (!Module.blissMeasureText) return -1;
-    return Module.blissMeasureText(UTF8ToString(family), size, weight, italic, UTF8ToString(text, len));
+    return Module.blissMeasureText(UTF8ToString(family), size, weight, italic, UTF8ToString(text, len), spacing);
 });
 static float rich_js_measure(const bliss::RichFont& f, const char* s, int len, void*) {
-    return float(bliss_js_measure(f.family ? f.family : "", double(f.size), f.weight, f.italic ? 1 : 0, s, len));
+    return float(bliss_js_measure(f.family ? f.family : "", double(f.size), f.weight, f.italic ? 1 : 0, s, len, double(f.spacing)));
 }
 #define BLISS_EXPORT extern "C" EMSCRIPTEN_KEEPALIVE
 #else
@@ -7431,6 +7431,7 @@ BLISS_EXPORT void bliss_ui_set_player_scale(float s) { g_uisys.set_player_scale(
 BLISS_EXPORT float bliss_ui_player_scale() { return g_uisys.player_scale(); }
 BLISS_EXPORT void bliss_ui_set_font(const char* s, int n) { g_uisys.set_font(n, s); }
 BLISS_EXPORT const char* bliss_ui_font(int n) { return g_uisys.font_of(n); }
+BLISS_EXPORT float bliss_ui_text_width(int n) { return g_uisys.text_width(n); }   // reference px, as drawn
 // Bumped whenever any live label changes. A shell that caches decoded strings
 // must drop its cache when this moves — see UiSystem::text_rev.
 BLISS_EXPORT int bliss_ui_text_rev() { return int(g_uisys.text_rev()); }
@@ -7440,11 +7441,11 @@ BLISS_EXPORT int bliss_ui_text_rev() { return int(g_uisys.text_rev()); }
 // re-layout) and the page:
 //   plain   the text without markup (bytes; fragments index it)
 //   styles  stride bliss_ui_rich_style_stride(): family index, size (reference px), weight,
-//           italic, underline, r, g, b, a; bliss_ui_rich_family(n, i) names the family
+//           italic, underline, r, g, b, a, letter spacing (em); bliss_ui_rich_family(n, i) names the family
 //   frags   stride bliss_ui_rich_frag_stride(): x, y (BASELINE), w (reference px from the
 //           node's rect, times bliss_ui_rich_scale(n)), style, start, len, flags (1 drop cap,
 //           2 draw a hyphen after), line
-enum { RICH_STYLE_STRIDE = 9, RICH_FRAG_STRIDE = 8 };
+enum { RICH_STYLE_STRIDE = 10, RICH_FRAG_STRIDE = 8 };
 static std::vector<float> g_rich_out;
 BLISS_EXPORT int bliss_ui_rich_style_stride() { return RICH_STYLE_STRIDE; }
 BLISS_EXPORT int bliss_ui_rich_frag_stride() { return RICH_FRAG_STRIDE; }
@@ -7466,7 +7467,7 @@ BLISS_EXPORT const float* bliss_ui_rich_styles(int n) {
     if (const RichLayout* L = g_uisys.rich_layout_of(n))
         for (const RichStyle& st : L->styles)
             g_rich_out.insert(g_rich_out.end(), { float(st.family), st.size, float(st.weight), st.italic ? 1.f : 0.f,
-                                                   st.underline ? 1.f : 0.f, st.r, st.g, st.b, st.a });
+                                                   st.underline ? 1.f : 0.f, st.r, st.g, st.b, st.a, st.spacing });
     return g_rich_out.data();
 }
 BLISS_EXPORT const char* bliss_ui_rich_family(int n, int i) {
@@ -8101,6 +8102,7 @@ int world_ui_poll_event(char* out, int cap) {
 void world_ui_set_text(int e, const char* s) { g_uisys.set_text(e, s); }
 void world_ui_set_font(int e, const char* family) { g_uisys.set_font(e, family); }
 const char* world_ui_font(int e) { return g_uisys.font_of(e); }
+float world_ui_text_width(int e) { return g_uisys.text_width(e); }
 void world_ui_set_image(int e, const char* name) { g_uisys.set_image(e, name); }
 void world_ui_set(int e, int field, float v) { g_uisys.set(e, field, v); }
 const char* world_ui_text(int e) { return g_uisys.text_of(e); }
@@ -11043,6 +11045,7 @@ int main(int argc, char** argv) {
             g_uisys.set_text(a, "Chapter One");
             g_uisys.set_text(b, "plain");
             bliss_ui_set_font("Test Serif", a);
+            bliss_ui_set(a, UIF_LETTER_SPACING, 0.08f);
             world_scene_finish();
             const int w1 = bliss_bsb_write();
             static u8 ui_first[1 << 16];
@@ -11054,15 +11057,17 @@ int main(int argc, char** argv) {
             for (u32 i = 0; i < g_comps.instance_count(TT); ++i) {
                 const i32 e = g_comps.instance_entity(TT, i);
                 const char* fam = bliss_ui_font(e);
-                if (!std::strcmp(fam, "Test Serif") && !std::strcmp(bliss_ui_text(e), "Chapter One")) ++with;
-                else if (!std::strcmp(fam, "") && !std::strcmp(bliss_ui_text(e), "plain")) ++without;
+                if (!std::strcmp(fam, "Test Serif") && !std::strcmp(bliss_ui_text(e), "Chapter One") &&
+                    std::fabs(g_uisys.get(e, UIF_LETTER_SPACING) - 0.08f) < 1e-6f) ++with;
+                else if (!std::strcmp(fam, "") && !std::strcmp(bliss_ui_text(e), "plain") &&
+                         g_uisys.get(e, UIF_LETTER_SPACING) == 0.f) ++without;
             }
-            if (with != 1 || without != 1) { std::fprintf(stderr, "ui font: after the round trip %d labels kept their family, %d stayed \"\"\n", with, without); return 1; }
+            if (with != 1 || without != 1) { std::fprintf(stderr, "ui font: after the round trip %d labels kept their family and spacing, %d stayed \"\"\n", with, without); return 1; }
             const int w2 = bliss_bsb_write();
             if (w2 != w1 || std::memcmp(ui_first, g_bsb, size_t(w1)) != 0) { std::fprintf(stderr, "ui font: write -> load -> write moved\n"); return 1; }
             world_scene_new("ui_font_done");
             world_scene_finish();
-            std::printf("ui font OK: a UiText's font family round-trips through a .bsb, an unset one stays \"\", byte-stable\n");
+            std::printf("ui font OK: a UiText's font family and letter spacing round-trip through a .bsb, an unset one stays \"\", byte-stable\n");
         }
         // THE PRESENTATION BAND THROUGH A REBUILD: a loader that rebuilds a scene object by object
         // (the .bscene XML loaders: scene_compiler.js, the editor) makes a ui="1" object with
