@@ -173,6 +173,7 @@ struct PuzzleDef {
     PuzzleTier tier = TIER_EXPLICIT;
     int32_t when = -1;                 // condition root
     int32_t prompt_object = -1;        // explicit/hinted: the object whose look shows the prompt
+    int32_t prompt_within = 0;         // mm: how near that object the crosshair counts, when it is a place with nothing solid (0: a hand's breadth)
     char prompt[400] = {};             // explicit: shown from the start; hinted: on the hint object
     char solved_text[400] = {};        // shown when it solves (never for silent)
     Effect effects[8];
