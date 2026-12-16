@@ -16,6 +16,7 @@
 #include "mm_look.h"
 #include "mm_physics.h"
 #include "mm_view.h"
+#include "mm_menu_frame.h"
 #include "mm_teach.h"
 #include "logic/spine_art.h"
 
@@ -149,12 +150,6 @@ const char* bag_icon(const ItemDef& d, const ItemState& it) {
     }
     return item_icon(d);
 }
-const char* spell_icon(const SpellDef& s) {
-    static char buf[48];
-    if (!std::strcmp(s.id, "satchel")) return "item";   // (the satchel ability has no icon of its own)
-    std::snprintf(buf, sizeof(buf), "spell.%s", s.id);
-    return buf;
-}
 bool g_lock_lost_now = false;  // the pointer let go this frame (read once: an edge)
 bool g_upgrade_open = false;   // the upgrade panel (U)
 bool g_pause_open = false, g_controls_open = false;   // the pause card (Esc), Pause > Controls
@@ -166,7 +161,6 @@ int g_pause_sel = 0;
 bool g_bag_open = false, g_craft_open = false;        // the bag (B) and crafting (Y) panels
 int g_bag_sel = 0;
 char g_bag_text[2048], g_craft_text[1024];
-int g_up_sel = 0;
 // ANY MENU, PANEL, CARD OR TEXT FIELD UP ON THIS SCREEN: while one is, the mouse is the UI's (design ruling, 2026-12-10)
 static bool menu_open_now() {
     return g_title == 1 || g_title_card || g_title_credits || g_pause_open || g_controls_open || sound_panel_open() || coop_join_open() ||
@@ -183,10 +177,9 @@ void panel_tab(int step) {                       // 0 bag, 1 crafting, 2 upgrade
     const int cur = g_bag_open ? 0 : g_craft_open ? 1 : g_upgrade_open ? 2 : 3;
     const int to = (cur + 4 + step) % 4;
     g_bag_open = to == 0; g_craft_open = to == 1; g_upgrade_open = to == 2; g_run_panel = to == 3;
-    g_bag_sel = g_up_sel = g_craft_sel = 0;
+    g_bag_sel = g_craft_sel = 0;
     sfx_event("ui.click");
 }
-char g_up_text[4096];
 float g_frame_fade = 0.f;      // a portal journey's fade (presentation)
 int g_sel_spell = -1, g_sel_verb = -1, g_sel_object = -1;     // presentation: what the keys compose / cast
 int g_spell_pick_serial = 0;                                   // presentation: N pressed (the HUD's spell line flashes)
@@ -251,45 +244,9 @@ void spell_keys(const bliss::InputSystem& in, int pe, PlayerState* p, int target
         }
         game::world_cmd_game(OP_CAST, pe, int(b.spells[g_sel_spell].hash), target, 0, 0);
     }
-    if (pressed(in, A.upgrade) || g_med_click == 4) { g_bag_open = g_craft_open = g_run_panel = false; }
-    // THE UPGRADE PANEL (design ruling, playtest 2026-11-27d #7: "U for upgrade doesn't bring up any menus"; it bought the selected
-    // spell's first affordable upgrade, silently): U opens a panel of every known spell's upgrades, its cost and whether
-    // it can be had; Up/Down choose, Enter buys (OP_UPGRADE, as before), U closes
-    if (pressed(in, A.upgrade) || g_med_click == 4) { g_upgrade_open = !g_upgrade_open; g_up_sel = 0; }
-    if (!g_upgrade_open) return;
-    struct Row { int spell, up; UpgradeVerdict v; };
-    Row rows[64];
-    int n = 0;
-    for (int i = 0; i < b.spell_count && n < 64; ++i) {
-        if (!spells_knows(sv, b.spells[i].hash)) continue;
-        for (int k = 0; k < b.spells[i].upgrade_count && n < 64; ++k) rows[n++] = { i, k, spells_can_upgrade(b.spells[i], sv, k) };
-    }
-    if ((pressed(in, A.menu_up) || nav_now(game::NAV_UP_V)) && g_up_sel > 0) --g_up_sel;
-    if ((pressed(in, A.menu_down) || nav_now(game::NAV_DOWN_V)) && g_up_sel + 1 < n) ++g_up_sel;
-    if (g_up_sel >= n) g_up_sel = n ? n - 1 : 0;
-    for (int r = 0; r < n; ++r)                       // (the teaching: the first time one is ready and affordable)
-        if (rows[r].v == UP_OK && library() &&
-            ledger_can_afford(*reinterpret_cast<const Ledger*>(library()->ledger), b.spells[rows[r].spell].upgrades[rows[r].up].cost)) {
-            teach(TEACH_first_upgrade);
-            break;
-        }
-    if ((pressed(in, A.confirm) || nav_now(game::NAV_ACCEPT_V)) && n && rows[g_up_sel].v == UP_OK)
-        game::world_cmd_game(OP_UPGRADE, pe, int(b.spells[rows[g_up_sel].spell].hash), rows[g_up_sel].up, 0, 0);
-    int len = std::snprintf(g_up_text, sizeof(g_up_text), "Upgrades\n%s\n\n",
-                            pad_in_use() ? "[D-pad] choose   [A] take   [B] close   [LB] [RB] bag, crafting"
-                                         : "[Up] [Down] choose   [Enter] take   [U] close");
-    if (!n) len += std::snprintf(g_up_text + len, sizeof(g_up_text) - size_t(len), "  No spell known yet has an upgrade.\n");
-    for (int r = 0; r < n && len < int(sizeof(g_up_text)) - 160; ++r) {
-        const SpellDef& s = b.spells[rows[r].spell];
-        const SpellUpgrade& u = s.upgrades[rows[r].up];
-        const char* state = rows[r].v == UP_OK ? "ready" : rows[r].v == UP_OWNED ? "taken" : rows[r].v == UP_NEEDS ? "needs an earlier one" : "-";
-        char cost[64] = "";
-        for (int c = 0; c < u.cost.n; ++c)
-            std::snprintf(cost + std::strlen(cost), sizeof(cost) - std::strlen(cost), "%s%d %s", c ? ", " : "", int(u.cost.amount[c]),
-                          catalog().ledger.name[u.cost.key[c]]);
-        len += std::snprintf(g_up_text + len, sizeof(g_up_text) - size_t(len), "\x01%s\x02%s %s: %s   %s   (%s)\n", spell_icon(s),
-                             r == g_up_sel ? ">" : " ", s.name, u.name, cost[0] ? cost : "free", state);
-    }
+    if (pressed(in, A.upgrade) || g_med_click == 4) { g_bag_open = g_craft_open = g_run_panel = g_journal = false; }
+    // THE UPGRADES MENU (U): the whole screen, and its own (mm_menu_upgrades.cpp); it is put away in full_menu_keys
+    if (pressed(in, A.upgrade) || g_med_click == 4) g_upgrade_open = true;
 }
 
 bool pressed(const bliss::InputSystem& in, unsigned short a) {
@@ -297,6 +254,21 @@ bool pressed(const bliss::InputSystem& in, unsigned short a) {
     for (u32 i = 0; i < in.event_count(); ++i)
         if (in.events()[i].action == a && in.events()[i].type == bliss::EV_PRESSED) return true;
     return false;
+}
+// THE FULL-SCREEN MENUS (mm_menu_frame.h): while one is up the world takes no key. Its own key puts it away, another menu's
+// opens that one instead, and on a pad, where LB and RB turn the menu's own pages, X and Y go round the menus
+bool full_menu_open() { return g_upgrade_open; }
+void full_menu_close() { g_upgrade_open = false; }
+void full_menu_keys(const bliss::InputSystem& in) {
+    if (pressed(in, A.upgrade)) { full_menu_close(); return; }
+    if (nav_now(game::NAV_ALT1_V)) { panel_tab(-1); return; }
+    if (nav_now(game::NAV_ALT2_V)) { panel_tab(1); return; }
+    bool* const to = pressed(in, A.bag) ? &g_bag_open : pressed(in, A.refine) ? &g_craft_open : pressed(in, A.run_panel) ? &g_run_panel
+                   : pressed(in, A.journal) ? &g_journal : nullptr;
+    if (!to) return;
+    full_menu_close();
+    *to = true;
+    g_bag_sel = g_craft_sel = 0;
 }
 float wheel_of(const bliss::InputSystem& in, unsigned short a) {
     float v = 0;
@@ -2135,6 +2107,8 @@ bool mm_frame(double now_ms, float dt) {
         if (g_lock_lost_now && !g_pause_open && !learned_popup_open()) set_pause(true);
         if (learned_popup_open()) {
             // (the "learned" card has the keys: its Esc closes it, not opens the pause card -- learned_popup_frame below)
+        } else if (full_menu_open() && (pressed(in, A.pause) || m_back)) {
+            full_menu_close();                             // (Esc puts a full-screen menu away before it is the pause card's)
         } else if (pressed(in, A.pause) || (m_back && g_pause_open) || g_med_click == 0) {
             if (g_pause_open && sound_panel_open()) sound_panel_set_open(false);
             else if (g_controls_open) g_controls_open = false;
@@ -2196,6 +2170,7 @@ bool mm_frame(double now_ms, float dt) {
                                                   g_run_panel || g_journal || p->reading >= 0 || game::world_ui_focus() >= 0 ||
                                                   (library() && library()->turning));   // (not over the Turning: the next turn shows it)
     const bool typing = settings_keys || learned_keys || g_pause_open || g_title == 1 || game::world_ui_focus() >= 0;
+    const bool blind = typing || full_menu_open();        // (a menu over the whole screen: the keeper stands still under it)
     {   // the nav layer while a menu holds the screen (above); off in play, so the pad's buttons are the game's actions
         const bool want_nav = g_title == 1 || g_pause_open || settings_keys || g_bag_open || g_craft_open || g_upgrade_open || g_run_panel;
         if (want_nav != game::world_nav_active()) game::world_nav_set_active(want_nav);
@@ -2205,7 +2180,7 @@ bool mm_frame(double now_ms, float dt) {
     if (p->fit && !p->gentle) {                 // possessed: the eyes go where the body is turned
         L.yaw = bam_to_rad(u32(p->yaw));
         L.last_yaw = rad_to_bam(L.yaw);
-    } else if (!typing) {
+    } else if (!blind) {
         const LookDelta ld = look_sample(in, dt);
         // THE CAMERA'S YAW GROWS TO THE LEFT (bliss camera_basis: forward (sin y, 0, cos y), right (-cos y, 0, sin y),
         // the game's right_of too): a look that turns right (LookDelta +yaw) is a smaller yaw. Adding it turned the
@@ -2221,7 +2196,7 @@ bool mm_frame(double now_ms, float dt) {
     // ---- intent ----
     int f = 0, s = 0;
     bool crouch = false, sprint = false;
-    if (!typing) {
+    if (!blind) {
         f = (in.held(A.fwd) ? 1 : 0) - (in.held(A.back) ? 1 : 0);
         s = (in.held(A.right) ? 1 : 0) - (in.held(A.left) ? 1 : 0);
         crouch = in.held(A.crouch);
@@ -2446,7 +2421,8 @@ bool mm_frame(double now_ms, float dt) {
         // (NEW GAME PLUS AFTER ANY ENDING, a design ruling: the title's NG+ row reads it from the save, g_ngplus_after_load)
         if (lb && lb->turning && !lb->paused && g_title != 1 && !g_run.active && net_is_host() && turning_held >= TURNING_BEAT_MS && !voice_holds_turning()) request_run(true, now_ms);
     }
-    if (!typing && !click_spent) {
+    if (!typing && full_menu_open()) full_menu_keys(in);   // (its own keys, and the other menus'; nothing of the world's)
+    else if (!typing && !click_spent) {
         if (pressed(in, A.grab) && !ui_spent) {
             if (!holding && v.target >= 0) game::world_cmd_game(OP_GRAB, pe, v.target, 0, 0, 0);
             else if (holding && (v.what == Q_ITEMS || v.what == Q_USE) && v.target >= 0) game::world_cmd_game(OP_GRAB, pe, v.target, 0, 0, 0);   // stack it (or the Book Drop's lid)
@@ -2625,6 +2601,12 @@ bool mm_frame(double now_ms, float dt) {
         }
         if (dev && pressed(in, A.debug)) g_view_debug_toggle();
     }
+    {   // THE FULL-SCREEN MENUS draw themselves, and say when their close button was pressed
+        bool close = false;
+        if (!full_menu_open()) menu::frame(menu::NONE, 0);
+        menu_upgrades(in, pe, p, g_upgrade_open, &close);
+        if (close) full_menu_close();
+    }
     // THE PANELS' BRASS CLICK (audio_cues ui.menu.open / ui.menu.close): a panel coming up plays the open, the last one
     // going down the close; swapping one for another is an open. Presentation only (the pause card has ui.pause).
     {
@@ -2650,7 +2632,7 @@ bool mm_frame(double now_ms, float dt) {
     // SAFE GROUND: the sim hears when a menu or the journal is open on this screen (no episode starts
     // under one). Sent on a change, and again a half second on while the body has not caught up.
     {
-        const int open = (g_journal || sound_panel_open()) ? 1 : 0;
+        const int open = (g_journal || sound_panel_open() || full_menu_open()) ? 1 : 0;
         if (open != p->menu && (open != L.menu_sent || now_ms - L.menu_ms >= 500.0)) {
             game::world_cmd_game(OP_SETTING, pe, 1, open, 0, 0);
             L.menu_ms = now_ms;
@@ -2799,7 +2781,6 @@ bool bag_panel_open() { return g_bag_open; }
 const char* bag_panel_text() { return g_bag_text; }
 bool craft_panel_open() { return g_craft_open; }
 const char* craft_panel_text() { return g_craft_text; }
-const char* upgrade_panel_text() { return g_up_text; }
 bool view_debug() { return g_debug; }
 
 // ---- simulation ----------------------------------------------------------------------------

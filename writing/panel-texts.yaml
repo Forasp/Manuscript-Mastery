@@ -76,83 +76,124 @@ parts:
   name: { line: "A thing’s call number, which is to say its home." }
   ink: { line: "Writing itself, seen or unseen." }
 
+# card: the tree's symbol (reach, time, count, ease, room, star, satchel) | its label | now | with this (the last two only where a
+# number changes). tools/check_upgrade_cards.py checks the numbers against project/data/spells.json
 upgrades:
-  kindle.reach: { effect: "Reach 4.5 m" }
-  kindle.ease: { effect: "Costs nothing to cast" }
-  kindle.breadth: { effect: "Lights three lamps at once" }
-  kindle.major: { effect: "Lights every lamp in the room (reach 30 m)" }
-  beckon.reach: { effect: "Reach 9 m" }
-  beckon.ease: { effect: "Costs nothing to cast" }
-  beckon.breadth: { effect: "Reach 15 m: across the room" }
-  beckon.major: { effect: "Calls a book by its title, even unseen (reach 30 m)" }
-  mend.reach: { effect: "Reach 3 m" }
-  mend.ease: { effect: "No thread needed (2 teja)" }
-  mend.breadth: { effect: "Costs 1 teja" }
-  mend.major: { effect: "Restores one lost page of a damaged text" }
-  fasten.reach: { effect: "Reach 4.5 m" }
-  fasten.ease: { effect: "No thread needed (1 teja)" }
-  fasten.breadth: { effect: "Fastens three at once" }
-  fasten.major: { effect: "Fastens every book in reach, for 120 s" }
-  gleam.reach: { effect: "Reach 9 m" }
-  gleam.ease: { effect: "Costs nothing to cast" }
-  gleam.breadth: { effect: "Reach 15 m: across the room" }
-  gleam.major: { effect: "The glow shows through shelves" }
-  sift.reach: { effect: "Reach 15 m" }
-  sift.ease: { effect: "No chalk needed (3 teja)" }
-  sift.breadth: { effect: "Reach 25 m: the whole room" }
-  sift.major: { effect: "Shows each stray’s home by its band colour" }
-  gather.reach: { effect: "Reach 6 m" }
-  gather.ease: { effect: "Costs 2 teja" }
-  gather.breadth: { effect: "Reach 9 m" }
-  gather.major: { effect: "Gathers from the whole room (reach 15 m)" }
-  levitate.reach: { effect: "Lasts 45 s" }
-  levitate.ease: { effect: "Costs 3 teja" }
-  levitate.breadth: { effect: "Lasts 60 s" }
-  levitate.major: { effect: "Carries two pieces of furniture at once" }
-  hoist.reach: { effect: "Lasts 3 min" }
-  hoist.ease: { effect: "Costs 1 teja" }
-  hoist.breadth: { effect: "Five books at once" }
-  hoist.major: { effect: "Eight books at once, for 10 min" }
-  settle.reach: { effect: "Reach 7.5 m" }
-  settle.ease: { effect: "No salt needed (3 teja)" }
-  settle.breadth: { effect: "Lasts 90 s" }
-  settle.major: { name: "Ten Quiet Minutes", effect: "The calm lasts ten minutes" }
-  douse.reach: { effect: "Reach 4.5 m" }
-  douse.ease: { effect: "Costs 1 teja" }
-  douse.breadth: { effect: "Douses three at once" }
-  douse.major: { effect: "Douses every fire in reach" }
-  recall.reach: { effect: "Reach 12 m" }
-  recall.ease: { effect: "Costs 3 teja" }
-  recall.breadth: { effect: "Sends three home at once" }
-  recall.major: { effect: "Sends every identified thing in reach home" }
-  unveil.reach: { effect: "Reach 4.5 m" }
-  unveil.ease: { effect: "No oil needed (2 teja)" }
-  unveil.breadth: { effect: "Costs 1 teja" }
-  unveil.major: { effect: "Shows every hidden line in the room (reach 15 m)" }
-  ward.reach: { effect: "Reach 4.5 m" }
-  ward.ease: { effect: "No salt needed (3 teja)" }
-  ward.breadth: { effect: "Lasts 4 min" }
-  ward.major: { effect: "Wards every book on a shelf (2 m)" }
-  quell.reach: { effect: "Reach 4.5 m" }
-  quell.ease: { effect: "Costs 2 teja" }
-  quell.breadth: { effect: "A stilling lasts 90 s" }
-  quell.major: { effect: "Quells every book in reach at once" }
-  satchel.margin: { name: "A margin let out", effect: "The satchel holds 5" }
-  satchel.seams: { effect: "The satchel holds 6" }
-  satchel.board: { name: "A board in the base", effect: "The satchel holds 7" }
-  satchel.lining: { effect: "The satchel holds 8" }
-  satchel.corners: { name: "Vellum corners", effect: "The satchel holds 9" }
-  satchel.gusset: { effect: "The satchel holds 10" }
-  satchel.clasp: { name: "A clasp for the flap", effect: "The satchel holds 11" }
-  satchel.strap: { effect: "The satchel holds 12, its fullest" }
+  kindle.reach: { effect: "Reach 4.5 m", card: "reach | 4.5 m | 3 m | 4.5 m" }
+  kindle.ease: { effect: "Costs nothing to cast", card: "ease | Free to cast | 1 teja | free" }
+  kindle.breadth: { effect: "Lights three lamps at once", card: "count | 3 at once | 1 at once | 3 at once" }
+  kindle.major: { effect: "Lights every lamp in the room (reach 30 m)", card: "room | Every lamp in the room" }
+  beckon.reach: { effect: "Reach 9 m", card: "reach | 9 m | 6 m | 9 m" }
+  beckon.ease: { effect: "Costs nothing to cast", card: "ease | Free to cast | 1 teja | free" }
+  beckon.breadth: { effect: "Reach 15 m: across the room", card: "reach | 15 m | 9 m | 15 m" }
+  beckon.major: { effect: "Calls a book by its title, even unseen (reach 30 m)", card: "star | By its title, even unseen" }
+  mend.reach: { effect: "Reach 3 m", card: "reach | 3 m | 2 m | 3 m" }
+  mend.ease: { effect: "No thread needed (2 teja)", card: "ease | No thread | 2 teja + 1 thread | 2 teja" }
+  mend.breadth: { effect: "Costs 1 teja", card: "ease | 1 to cast | 2 teja | 1 teja" }
+  mend.major: { effect: "Restores one lost page of a damaged text", card: "star | A lost page restored" }
+  fasten.reach: { effect: "Reach 4.5 m", card: "reach | 4.5 m | 3 m | 4.5 m" }
+  fasten.ease: { effect: "No thread needed (1 teja)", card: "ease | No thread | 1 teja + 1 thread | 1 teja" }
+  fasten.breadth: { effect: "Fastens three at once", card: "count | 3 at once | 1 at once | 3 at once" }
+  fasten.major: { effect: "Fastens every book in reach, for 120 s", card: "room | Every book in reach" }
+  gleam.reach: { effect: "Reach 9 m", card: "reach | 9 m | 6 m | 9 m" }
+  gleam.ease: { effect: "Costs nothing to cast", card: "ease | Free to cast | 1 teja | free" }
+  gleam.breadth: { effect: "Reach 15 m: across the room", card: "reach | 15 m | 9 m | 15 m" }
+  gleam.major: { effect: "The glow shows through shelves", card: "star | A glow that shows through shelves" }
+  sift.reach: { effect: "Reach 15 m", card: "reach | 15 m | 10 m | 15 m" }
+  sift.ease: { effect: "No chalk needed (3 teja)", card: "ease | No chalk | 3 teja + 1 chalk | 3 teja" }
+  sift.breadth: { effect: "Reach 25 m: the whole room", card: "reach | 25 m | 15 m | 25 m" }
+  sift.major: { effect: "Shows each stray’s home by its band colour", card: "star | Each home by its band colour" }
+  gather.reach: { effect: "Reach 6 m", card: "reach | 6 m | 4 m | 6 m" }
+  gather.ease: { effect: "Costs 2 teja", card: "ease | 2 to cast | 3 teja | 2 teja" }
+  gather.breadth: { effect: "Reach 9 m", card: "reach | 9 m | 6 m | 9 m" }
+  gather.major: { effect: "Gathers from the whole room (reach 15 m)", card: "room | The whole room" }
+  levitate.reach: { effect: "Lasts 45 s", card: "time | 45 s | 30 s | 45 s" }
+  levitate.ease: { effect: "Costs 3 teja", card: "ease | 3 to cast | 4 teja | 3 teja" }
+  levitate.breadth: { effect: "Lasts 60 s", card: "time | 60 s | 45 s | 60 s" }
+  levitate.major: { effect: "Carries two pieces of furniture at once", card: "star | Two pieces of furniture" }
+  hoist.reach: { effect: "Lasts 3 min", card: "time | 3 min | 2 min | 3 min" }
+  hoist.ease: { effect: "Costs 1 teja", card: "ease | 1 to cast | 2 teja | 1 teja" }
+  hoist.breadth: { effect: "Five books at once", card: "count | 5 at once | 3 at once | 5 at once" }
+  hoist.major: { effect: "Eight books at once, for 10 min", card: "star | Eight, all day" }
+  settle.reach: { effect: "Reach 7.5 m", card: "reach | 7.5 m | 5 m | 7.5 m" }
+  settle.ease: { effect: "No salt needed (3 teja)", card: "ease | No salt | 3 teja + 1 salt | 3 teja" }
+  settle.breadth: { effect: "Lasts 90 s", card: "time | 90 s | 60 s | 90 s" }
+  settle.major: { name: "Ten Quiet Minutes", effect: "The calm lasts ten minutes", card: "star | Ten Quiet Minutes" }
+  douse.reach: { effect: "Reach 4.5 m", card: "reach | 4.5 m | 3 m | 4.5 m" }
+  douse.ease: { effect: "Costs 1 teja", card: "ease | 1 to cast | 2 teja | 1 teja" }
+  douse.breadth: { effect: "Douses three at once", card: "count | 3 at once | 1 at once | 3 at once" }
+  douse.major: { effect: "Douses every fire in reach", card: "room | Every fire in reach" }
+  recall.reach: { effect: "Reach 12 m", card: "reach | 12 m | 8 m | 12 m" }
+  recall.ease: { effect: "Costs 3 teja", card: "ease | 3 to cast | 4 teja | 3 teja" }
+  recall.breadth: { effect: "Sends three home at once", card: "count | 3 at once | 1 at once | 3 at once" }
+  recall.major: { effect: "Sends every identified thing in reach home", card: "room | Every identified thing in reach" }
+  unveil.reach: { effect: "Reach 4.5 m", card: "reach | 4.5 m | 3 m | 4.5 m" }
+  unveil.ease: { effect: "No oil needed (2 teja)", card: "ease | No oil | 2 teja + 1 lamp oil | 2 teja" }
+  unveil.breadth: { effect: "Costs 1 teja", card: "ease | 1 to cast | 2 teja | 1 teja" }
+  unveil.major: { effect: "Shows every hidden line in the room (reach 15 m)", card: "room | Every hidden line in the room" }
+  ward.reach: { effect: "Reach 4.5 m", card: "reach | 4.5 m | 3 m | 4.5 m" }
+  ward.ease: { effect: "No salt needed (3 teja)", card: "ease | No salt | 3 teja + 1 salt | 3 teja" }
+  ward.breadth: { effect: "Lasts 4 min", card: "time | 4 min | 2 min | 4 min" }
+  ward.major: { effect: "Wards every book on a shelf (2 m)", card: "star | A ward on a whole shelf" }
+  quell.reach: { effect: "Reach 4.5 m", card: "reach | 4.5 m | 3 m | 4.5 m" }
+  quell.ease: { effect: "Costs 2 teja", card: "ease | 2 to cast | 3 teja | 2 teja" }
+  quell.breadth: { effect: "A stilling lasts 90 s", card: "time | 90 s | 60 s | 90 s" }
+  quell.major: { effect: "Quells every book in reach at once", card: "room | Every text in reach" }
+  satchel.margin: { name: "A margin let out", effect: "The satchel holds 5", card: "satchel | Holds 5 | Holds 4 | Holds 5" }
+  satchel.seams: { effect: "The satchel holds 6", card: "satchel | Holds 6 | Holds 5 | Holds 6" }
+  satchel.board: { name: "A board in the base", effect: "The satchel holds 7", card: "satchel | Holds 7 | Holds 6 | Holds 7" }
+  satchel.lining: { effect: "The satchel holds 8", card: "satchel | Holds 8 | Holds 7 | Holds 8" }
+  satchel.corners: { name: "Vellum corners", effect: "The satchel holds 9", card: "satchel | Holds 9 | Holds 8 | Holds 9" }
+  satchel.gusset: { effect: "The satchel holds 10", card: "satchel | Holds 10 | Holds 9 | Holds 10" }
+  satchel.clasp: { name: "A clasp for the flap", effect: "The satchel holds 11", card: "satchel | Holds 11 | Holds 10 | Holds 11" }
+  satchel.strap: { effect: "The satchel holds 12, its fullest", card: "satchel | Holds 12 | Holds 11 | Holds 12" }
   novel.fetch: { effect: "Novel starts fetching on its own, now and then: at most every 90 s" }
   novel.nose: { effect: "Teaches A Nose for Secrets" }
-  novel-fetch.quick: { effect: "Fetches as often as every 60 s" }
-  novel-fetch.quicker: { effect: "Fetches as often as every 40 s" }
-  novel-fetch.errands: { effect: "Fetches the next volume from any room" }
-  novel-nose.keen: { effect: "Reach 14 m" }
-  novel-nose.patient: { effect: "Ready again in 60 s" }
-  novel-nose.whiskers: { effect: "With nothing near, turns toward a room that has something" }
+  novel-fetch.quick: { effect: "Fetches as often as every 60 s", card: "time | Every 60 s | 90 s | 60 s" }
+  novel-fetch.quicker: { effect: "Fetches as often as every 40 s", card: "time | Every 40 s | 60 s | 40 s" }
+  novel-fetch.errands: { effect: "Fetches the next volume from any room", card: "star | Long errands" }
+  novel-nose.keen: { effect: "Reach 14 m", card: "reach | 14 m | 8 m | 14 m" }
+  novel-nose.patient: { effect: "Ready again in 60 s", card: "time | Every 60 s | 2 min | 60 s" }
+  novel-nose.whiskers: { effect: "With nothing near, turns toward a room that has something", card: "star | Whiskers" }
+  mark.five: { effect: "Outlines the marked shelf’s books within seven and a half feet of you", card: "reach | 7.5 ft | 4.5 ft | 7.5 ft" }
+  mark.ten: { effect: "Outlines the marked shelf’s books within fifteen feet of you", card: "reach | 15 ft | 7.5 ft | 15 ft" }
+  mark.room: { effect: "Outlines the marked shelf’s books anywhere in the room", card: "room | Whole room | 15 ft | Whole room" }
+  mark.case: { effect: "Marks the whole bookcase, not only the one shelf", card: "star | The whole bookcase | One shelf | Whole case" }
+
+# THE UPGRADES MENU (U): the skill tree. {n}, {of}, {name}, {cur} are filled by the game
+upgrade_tree:
+  title: "Upgrades"
+  branches:
+    light: "Light"
+    order: "Order"
+    carrying: "Carrying"
+    keeping: "Keeping"
+    novel: "Novel"
+  close: "Close"
+  step: "{name}, step {n} of {of}"
+  unknown: "Not yet found"
+  unknown_root: "A working you have not found yet. Its name and its branch appear once you compose it."
+  unknown_ability: "Something you have not found yet. Its name and its branch appear once you do."
+  unknown_step: "This belongs to a working you have not found yet."
+  new_trick: "New: {n} teja"
+  now: "Now"
+  with_this: "With this"
+  about: "About {name}"
+  next: "Next on this branch"
+  next_line: "{name}, {cost}"
+  good_for: "Good for"
+  made_of: "Made of"
+  cast_cost: "Each cast costs"
+  costs: "Costs {cost}"
+  have: "You have {n}"
+  take: "Take it"
+  taken: "Taken"
+  known: "You know this"
+  unknown_button: "Unknown"
+  more: "{n} more {cur} needed"
+  needs: "Needs {name} first"
+  keys: "Arrows move, Enter takes, Q and E change branch"
+  keys_pad: "D-pad moves, A takes, LB and RB change branch"
 
 consumables:
   candle: { name: "Candle", line: "A keeper’s candle, for a holder or a lamp." }

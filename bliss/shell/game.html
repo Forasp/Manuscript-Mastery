@@ -2200,6 +2200,7 @@ function renderBlissUI() {
     if (v !== uiTextRev) {
       uiTextRev = v;
       for (const k of Object.keys(uiTextCache)) delete uiTextCache[k];
+      for (const k of Object.keys(uiFontCache)) delete uiFontCache[k];   // (a label's family too: a node given another one, or its id reused, kept the old)
     }
   }
   uiSyncKeyboardFocus();

@@ -141,6 +141,7 @@
     "ao_radius": 0.6
   },
   "caps": {
+    "ui_nodes": 1024,
     "colliders": 16384,
     "collider_pairs": 32768,
     "scene_roots": 4096,
@@ -438,6 +439,20 @@
         "KeyY"
       ],
       "label": "Crafting (refine teja into pamor)"
+    },
+    {
+      "name": "MenuPrev",
+      "keys": [
+        "KeyQ"
+      ],
+      "label": "In a menu: the page before"
+    },
+    {
+      "name": "MenuNext",
+      "keys": [
+        "KeyE"
+      ],
+      "label": "In a menu: the next page"
     },
     {
       "name": "Cast",
