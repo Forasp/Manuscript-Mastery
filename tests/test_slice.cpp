@@ -2020,6 +2020,7 @@ static void pick_and_size_check() {
     }
 }
 #include "slice_menus.inc"
+#include "slice_flung.inc"
 static const char* turning_snap_path() {
     const char* e = std::getenv("MM_SLICE_SAVE_TURNING");
     return e && *e ? e : MM_PROJECT_DIR "/../build/slice-snapshots/turning.snap";
@@ -2283,6 +2284,12 @@ int main() {
     if (const char* mn = std::getenv("MM_SLICE_MENUS_ONLY"); mn && *mn == '1') {   // (the menus before and after a load: seconds)
         g_pl = E("Librarian");
         menus_after_load_check();
+        std::printf("mm_slice: %d checks, %d failed\n", g_checks, g_fail);
+        return g_fail;
+    }
+    if (const char* fl = std::getenv("MM_SLICE_FLUNG_ONLY"); fl && *fl == '1') {   // (a box taken from under a book: seconds)
+        flung_check();
+        flung_heaps();
         std::printf("mm_slice: %d checks, %d failed\n", g_checks, g_fail);
         return g_fail;
     }
@@ -3630,6 +3637,15 @@ int main() {
                 lost_and_found();
                 CHECK_EQ(house_reach(), 0);                  // (every item in the house, within a keeper's reach)
                 thrown_check();
+                if (n > 0) { std::memcpy(bliss_snapshot_buffer(), was.data(), was.size()); CHECK(bliss_snapshot_restore(n)); }
+                g_pl = E("Librarian");
+            }
+            {   // (a box taken from under a heap: it loads, so the world is put back after)
+                const int n = bliss_snapshot_write();
+                CHECK(n > 0);
+                const std::vector<unsigned char> was(bliss_snapshot_buffer(), bliss_snapshot_buffer() + (n > 0 ? n : 0));
+                flung_check();
+                flung_heaps();
                 if (n > 0) { std::memcpy(bliss_snapshot_buffer(), was.data(), was.size()); CHECK(bliss_snapshot_restore(n)); }
                 g_pl = E("Librarian");
             }
