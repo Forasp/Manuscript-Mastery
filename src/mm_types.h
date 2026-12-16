@@ -24,6 +24,7 @@ inline constexpr int MM_JOURNAL_CAP = 4096;   // the Commonplace Book (hashes)
 inline constexpr int MM_STACK_CAP = 8;       // books carried under the held one (design ruling, playtest 2026-11-27d #6; the cap in play: economy.json hand_stack)
 inline constexpr int MM_BAG_CAP = 20;        // the bag's columns: 12 slots by the end of the game (GDD, ruled 8fc66ed), and Hoist's floating extra on top
 inline constexpr int MM_VOICE_CAP = 320;     // narration lines heard this run (hashes): 258 lines, 11 of them second versions
+inline constexpr int MM_PAIR_CAP = 64;       // pairs of words tried and not answered: 8 verbs by 7 matters, and room
 inline constexpr int MM_PART_CAP = 32;       // spell parts and abilities learned (hashes)
 inline constexpr int MM_SPELL_CAP = 32;      // spells discovered (hashes)
 inline constexpr int MM_UPGRADE_CAP = 64;    // upgrades bought (hashes)
@@ -105,6 +106,8 @@ struct PlayerState {
     // ---- APPENDED: HOW MUCH OF IT IS MARKED: a MarkWhat. MARK_OLD in a save from before this (then the upgrade alone decided;
     //      settled on load, marks_after_load) ----
     SERIALIZED i32 mark_what = 0;
+    // ---- APPENDED: THE PAIRS THE HOUSE DID NOT ANSWER (the crafting menu remembers them), as hashes; a save from before has none ----
+    SERIALIZED i32 failed_pairs[MM_PAIR_CAP] = {};
     // ---- APPENDED: THE NARRATION (docs/narration.md; save version 5): the lines this body has heard this run (fact_hash of the
     //      line's id, 0 empty: kept by id, so lines may be added or reordered), and which versions the run plays of those
     //      that have two (0 not settled, 1 the first, 2 the second). OP_HEARD writes both ----

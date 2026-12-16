@@ -183,6 +183,10 @@ void fx_burst(int entity, int count);
 void apply_effect_list(const Effect* list, int count);
 void sleep_to_dawn();
 void sleep_hours(int hours);                        // the keeper's bed: the clock `hours` on
+bool world_cond_of(int root, int body);              // the same, what is known asked of this body only
+struct ActionInput;
+bool station_takes(const ActionInput& in, const ItemState* it);   // would this do for a recipe's input
+const char* display_name(int e);                     // a thing's name to a player (mm_hud.cpp)
 bool world_cond(int root);
 // THE OBJECTIVES (mm_library.cpp; project/data/objectives.json): the current one (a catalogue index, -1 all done), its
 // count now (books found or shelved, for "3 / 10"), and a step over them (quiet: no HUD note -- a save caught up on load).
