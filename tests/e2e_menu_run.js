@@ -127,7 +127,7 @@ const PAD = () => {
     // ---- the pad ----
     await H.evaluate(PAD);
     const press = async k => { await H.evaluate(k => __press(k, true), k); await game.frames(H, 5); await H.evaluate(k => __press(k, false), k); await game.frames(H, 12); };
-    await press(15); await press(4); check(await open(), 'on a pad: the bag, then LB');
+    await press(15); await press(4); await press(4); check(await open(), 'on a pad: the bag, then LB twice, past the journal');
     const p0 = await span(); await press(12); const p1 = await span();
     check(p0 !== p1, 'the D-pad moves the list', [p0, p1].join(' / '));
     await shot('05_pad');

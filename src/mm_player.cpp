@@ -172,10 +172,10 @@ static bool menu_open_now() {
 // step between the three panels (the only way a pad reaches crafting and the upgrades: D-pad Right opens the bag)
 bool nav_now(int verb) { return game::world_nav_active() && game::world_nav_pressed(verb); }
 bool pad_in_use() { return game::world_input_device() == game::INPUT_PAD; }
-void panel_tab(int step) {                       // 0 bag, 1 crafting, 2 upgrades, 3 the run (L), round
-    const int cur = g_bag_open ? 0 : g_craft_open ? 1 : g_upgrade_open ? 2 : 3;
-    const int to = (cur + 4 + step) % 4;
-    g_bag_open = to == 0; g_craft_open = to == 1; g_upgrade_open = to == 2; g_run_panel = to == 3;
+void panel_tab(int step) {                       // 0 bag, 1 crafting, 2 upgrades, 3 the run (L), 4 the journal, round
+    const int cur = g_bag_open ? 0 : g_craft_open ? 1 : g_upgrade_open ? 2 : g_run_panel ? 3 : 4;
+    const int to = (cur + 5 + step) % 5;
+    g_bag_open = to == 0; g_craft_open = to == 1; g_upgrade_open = to == 2; g_run_panel = to == 3; g_journal = to == 4;
     sfx_event("ui.click");
 }
 float g_frame_fade = 0.f;      // a portal journey's fade (presentation)
@@ -254,12 +254,12 @@ bool pressed(const bliss::InputSystem& in, unsigned short a) {
 }
 // THE FULL-SCREEN MENUS (mm_menu_frame.h): while one is up the world takes no key. Its own key puts it away, another menu's
 // opens that one instead, and on a pad, where LB and RB turn the menu's own pages, X and Y go round the menus
-bool full_menu_open() { return g_upgrade_open || g_craft_open || g_bag_open || g_run_panel; }
-void full_menu_close() { g_upgrade_open = g_craft_open = g_bag_open = g_run_panel = false; }
+bool full_menu_open() { return g_upgrade_open || g_craft_open || g_bag_open || g_run_panel || g_journal; }
+void full_menu_close() { g_upgrade_open = g_craft_open = g_bag_open = g_run_panel = g_journal = false; }
 void full_menu_keys(const bliss::InputSystem& in) {
     if (nav_now(game::NAV_ALT1_V)) { panel_tab(-1); return; }
     if (nav_now(game::NAV_ALT2_V)) { panel_tab(1); return; }
-    if ((g_bag_open || g_run_panel) && (nav_now(game::NAV_TAB_PREV_V) || nav_now(game::NAV_TAB_NEXT_V))) {   // (these have no pages: LB and RB go round the menus too)
+    if ((g_bag_open || g_run_panel || g_journal) && (nav_now(game::NAV_TAB_PREV_V) || nav_now(game::NAV_TAB_NEXT_V))) {   // (these have no pages: LB and RB go round the menus too)
         panel_tab(nav_now(game::NAV_TAB_PREV_V) ? -1 : 1);
         return;
     }
@@ -2225,7 +2225,7 @@ bool mm_frame(double now_ms, float dt) {
     const bool typing = settings_keys || learned_keys || g_pause_open || g_title == 1 || game::world_ui_focus() >= 0;
     const bool blind = typing || full_menu_open();        // (a menu over the whole screen: the keeper stands still under it)
     {   // the nav layer while a menu holds the screen (above); off in play, so the pad's buttons are the game's actions
-        const bool want_nav = g_title == 1 || g_pause_open || settings_keys || g_bag_open || g_craft_open || g_upgrade_open || g_run_panel;
+        const bool want_nav = g_title == 1 || g_pause_open || settings_keys || full_menu_open();
         if (want_nav != game::world_nav_active()) game::world_nav_set_active(want_nav);
     }
 
@@ -2550,10 +2550,6 @@ bool mm_frame(double now_ms, float dt) {
         // (the director's final wording, through the lead: the next step is asked for in the journal's section, [Enter] there; H is
         // the wider hint, the book that knows lit, anywhere)
         if (pressed(in, A.hint)) game::world_cmd_game(OP_HINT, pe, hint_puzzle_in(room_idx_at(world_pos(pe)), pe), 1, 0, 0);
-        if (g_journal && !g_bag_open && !g_craft_open && pressed(in, A.confirm)) {
-            const int hp = hint_puzzle_in(room_idx_at(world_pos(pe)), pe);
-            if (hp >= 0) game::world_cmd_game(OP_HINT, pe, hp, 0, 0, 0);
-        }
         if (pressed(in, A.replay) && !replay_playing()) {       // K: watch the last finished run (never over a run in play)
             const LibraryState* lb = library();
             if (lb && lb->run_end) replay_play("mm/replay.mmr", true);
@@ -2578,6 +2574,7 @@ bool mm_frame(double now_ms, float dt) {
         if (!full_menu_open()) menu::frame(menu::NONE, 0);
         menu_bag(in, pe, p, g_bag_open, &close);
         menu_run(in, g_run_panel, &close);
+        menu_journal(in, pe, p, g_journal, &close);
         menu_upgrades(in, pe, p, g_upgrade_open, &close);
         menu_crafting(in, pe, p, g_craft_open, &g_sel_verb, &g_sel_object, &close);
         if (close) full_menu_close();
