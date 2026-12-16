@@ -289,9 +289,12 @@ BLISS_CHROMIUM=<edge> node bliss/tests/static_boot.js <the bundle> --no-range --
 
 Record it again when the start changes, or when one of these says so:
 - **the export** prints how many listed files no longer exist, and warns over 10 %;
-- **`static_boot.js`** prints how much of what a boot read is not in the list, and warns over 10 %.
+- **`static_boot.js`** names every file the boot read that is not in the list, with what they cost, and **fails over
+  3** (`--max-unlisted N`). Run it on the renderer players get: a WebGL2 boot does not stream textures, reads far
+  fewer files, and can pass with an old list.
 
-An old list breaks nothing: a file missing from it loads from its room's pack, at the cost of that pack.
+An old list breaks nothing: a file missing from it loads from its room's pack. Without Range that costs the whole
+pack, so a few small files can add several packs to the first load.
 
 **Reading-view art is not part of the first load.** The page fetches it one image at a time once both fetch queues
 have been quiet for 2 s. A book opened before that asks for its own art at once. Until it
