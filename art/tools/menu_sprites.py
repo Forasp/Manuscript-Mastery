@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """The full-screen menus' own sprites (src/mm_menu_frame.cpp), white on transparent so the menu tints them, in project/sprites:
 
-  icon_menu_<kind>   the upgrade tree's symbols: reach, time, count, ease, room, star, satchel, and lock, unknown
+  icon_menu_<kind>   the upgrade tree's symbols: reach, time, count, ease, room, star, satchel, and lock, warn, unknown
   icon_recipe_bindery_satchel-mend   the satchel again, for the recipe that mends it
   menu_glow          a soft disc, behind a node that can be taken now
   menu_ground        the menus' ground: near-black with a faint warm centre (the one that is not tinted)
@@ -32,6 +32,7 @@ KINDS = {
     'star': P('M12 3l2.4 6.1 6.6.5-5 4.2 1.6 6.4L12 16.7 6.4 20.2 8 13.8 3 9.6l6.6-.5z'),
     'satchel': P('M9 7h6') + P('M9.5 7C6 9.5 4.5 13 5.2 16.4 5.8 19.6 18.2 19.6 18.8 16.4 19.5 13 18 9.5 14.5 7') + P('M9.5 4l2.5 3 2.5-3'),
     'lock': P('M6 11h12v9H6z') + P('M8.5 11V8a3.5 3.5 0 0 1 7 0v3'),
+    'warn': P('M12 4.2l8.8 15.3H3.2z') + P('M12 10v4.6') + P('M12 17v.1'),
     'unknown': P('M8.8 9.2a3.3 3.3 0 1 1 4.9 2.9c-1.1.7-1.7 1.3-1.7 2.6') + P('M12 18.2v.1'),
 }
 CELL = 128
