@@ -7348,6 +7348,15 @@ function renderUiInspector() {
 //   2 COVER    fill, aspect kept, overflow cropped — which needs the scissor.
 // The clip is the node's own rounded rect, so a rounded panel rounds its art
 // too instead of poking square corners out through the border.
+// A DASHED BORDER (UiImage.border_dash): dash and gap alike, as near `dash` long as fits a whole number
+// of them into the rounded rect's outline, so the last gap meets the first dash. Device px. Clear it
+// with setLineDash([]) after the stroke.
+function uiBorderDash(c2, w, h, rad, dash) {
+  const r = Math.max(0, Math.min(rad, w / 2, h / 2));
+  const around = 2 * (w + h) - 8 * r + 2 * Math.PI * r;
+  const len = around / (2 * Math.max(2, Math.round(around / (2 * dash))));
+  c2.setLineDash([len, len]);
+}
 function drawUiTexture(c2, nameIdx, x, y, w, h, rad, fit, r, g, b, a) {
   if (a <= 0.002 || w <= 0 || h <= 0) return;
   const img = spriteImage(nameIdx);
@@ -7936,7 +7945,10 @@ function renderEditorUi() {
         ctx.roundRect(x, y, w, h, rad);
         ctx.lineWidth = F[o+17]*d;
         ctx.strokeStyle = `rgba(${F[o+13]*255|0},${F[o+14]*255|0},${F[o+15]*255|0},${F[o+16]})`;
+        const dash = S > 48 ? F[o+48] * d : 0;
+        if (dash > 0) uiBorderDash(ctx, w, h, rad, dash);
         ctx.stroke();
+        if (dash > 0) ctx.setLineDash([]);
       }
     }
     // a rich node's text can be a chapter long: never decoded per frame here (drawRich caches)

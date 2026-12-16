@@ -2868,6 +2868,37 @@ static void test_ui_letter_spacing() {
     CHECK(std::fabs(rich_measure_approx(rf, "\xC3\xA9\xC3\xA9", 4, nullptr) - w0 - 6.f) < 0.01f);
 }
 
+static void test_ui_dash_and_plain() {
+    TEST("ui: a border's dash length reaches the draw list, scaled; a plain button hovers and clicks but is drawn as at rest");
+    UiFixture f;
+    f.table.add_str("");
+    const int cv = f.ui.add(-1, UI_CANVAS);
+    f.ui.set(cv, UIF_REF_H, 300);                                       // drawn at 2x in a 600 px window
+    const int b = f.ui.add(cv, UI_BUTTON);
+    f.ui.set_event(b, "go");
+    f.ui.set(b, UIF_OFFSET_L, 10); f.ui.set(b, UIF_OFFSET_T, 10); f.ui.set(b, UIF_OFFSET_R, -110); f.ui.set(b, UIF_OFFSET_B, -50);
+    CHECK(f.ui.get(b, UIF_BORDER_DASH) == 0.f && f.ui.get(b, UIF_BUTTON_PLAIN) == 0.f);
+    static float draw[UiSystem::DEFAULT_MAX_NODES * UI_DRAW_FLOATS];
+    auto slot = [&](int s) {
+        const int n = f.ui.build_draw_list(draw, UiSystem::DEFAULT_MAX_NODES);
+        for (int i = 0; i < n; ++i) if (int(draw[i * UI_DRAW_FLOATS + 22]) == b) return draw[i * UI_DRAW_FLOATS + s];
+        return -1.f;
+    };
+    f.ui.solve(800, 600);
+    CHECK(slot(48) == 0.f);
+    f.ui.set(b, UIF_BORDER_DASH, 5);
+    CHECK(slot(48) == 10.f);
+    f.ui.pointer_move(100, 60);
+    CHECK(f.ui.hovered() == b && slot(21) == float(UI_HOVER));
+    f.ui.set(b, UIF_BUTTON_PLAIN, 1);
+    CHECK(f.ui.hovered() == b && slot(21) == float(UI_NORMAL) && f.ui.navigable(b));
+    f.ui.pointer_button(true, 100, 60);
+    CHECK(f.ui.pressed() == b && slot(21) == float(UI_NORMAL));
+    f.ui.pointer_button(false, 100, 60);
+    char ev[24];
+    CHECK(f.ui.poll_event(ev, 24) > 0 && std::strcmp(ev, "go") == 0);
+}
+
 static void test_ui_is_scene_objects() {
     TEST("ui: canvases and widgets are ORDINARY objects with components");
     UiFixture f;
@@ -3125,7 +3156,7 @@ static void test_ui_image_texture() {
     // it lives on UiImage as real reflected fields, APPENDED after radius so
     // every .bsb written before them still reads back correctly
     int t = f.ui.type_image();
-    CHECK(f.comps.type(u32(t)).field_count == 16);
+    CHECK(f.comps.type(u32(t)).field_count == 17);
     CHECK(std::strcmp(f.comps.type(u32(t)).fields[10].name, "sprite") == 0);
     CHECK(std::strcmp(f.comps.type(u32(t)).fields[11].name, "img_fit") == 0);
     CHECK(std::strcmp(f.comps.type(u32(t)).fields[15].name, "img_a") == 0);
@@ -4395,6 +4426,7 @@ int main() {
     test_ui_is_scene_objects();
     test_ui_font_field();
     test_ui_letter_spacing();
+    test_ui_dash_and_plain();
     test_ui_rect_solve();
     test_ui_interaction();
     test_ui_rotation();
