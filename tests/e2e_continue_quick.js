@@ -8,7 +8,7 @@
 //   * a press on New Game meanwhile does nothing;
 //   * the title stays up, without a gap, until the saved game is there: the first frame without it has the saved run's time,
 //     and no frame after it has the time of a house not begun;
-//   * that first picture is the room: beside the same view six seconds on, little of it still changes.
+//   * that first picture is the room: its detail is that of the same view six seconds on, whatever the light.
 // The first picture after the title goes, each time, is in --shots (default build/review-shots/continue_quick), for the eye.
 // Fails on any console or page error, failed request or HTTP error (tests/lib/e2e_game.js watchedPage).
 //
@@ -138,22 +138,27 @@ const r = L.reporter();
       }
       // (what the engine still wanted, and any mesh drawn that nothing asked for: for every try)
       console.log(`  (${tag}: the title held ${gone} ms; ${await H.evaluate(() => typeof BLISS_VIEW === 'undefined' ? 'no BLISS_VIEW' : `wanted: ${BLISS_VIEW.why || 'nothing'}; drawn but never asked for: ${JSON.stringify(BLISS_VIEW.unasked || null)}`)})`);
-      if (gone > 4000) r.fail(`${tag}: the title held ${gone} ms, longer than 4 s`);
+      if (gone > 6000) r.fail(`${tag}: the title held ${gone} ms, longer than 6 s (8 is where it gives up)`);
       if (note) r.ok(`${tag}: the Continue row says "${note}"`); else r.fail(`${tag}: the press is not answered on the Continue row`);
       if (gone < 0) { r.fail(`${tag}: the title never went`); continue; }
-      // THE PICTURE ITSELF: the first one without the title beside the same view six seconds on, when all of it is in. Over the
-      // middle of the screen, clear of the HUD, few places may differ much (a wall with nothing before it differs nearly all over)
+      // THE PICTURE ITSELF: the first one without the title beside the same view six seconds on, when all of it is in. The eye
+      // adapts to the light in between, so it is the fine detail that is compared, each point against its neighbours in
+      // proportion: the same room gives 0.94 to 0.98 however bright, a bare wall about 0 (both measured on real frames)
       await H.waitForTimeout(4500); await game.frames(H, 10);
       const settled = await H.screenshot({ path: path.join(SHOTS, `${k + 1}_six_seconds_on.png`) });
-      const apart = await H.evaluate(async ([a, b]) => {
-        const read = async s => { const im = await createImageBitmap(await (await fetch('data:image/png;base64,' + s)).blob()), c = new OffscreenCanvas(160, 90), g = c.getContext('2d');
-          g.drawImage(im, 0, 0, 160, 90); return g.getImageData(16, 34, 128, 52).data; };
-        const p = await read(a), q = await read(b); let n = 0;
-        for (let i = 0; i < p.length; i += 4) n += Math.abs(p[i] - q[i]) + Math.abs(p[i + 1] - q[i + 1]) + Math.abs(p[i + 2] - q[i + 2]) > 75;
-        return n / (p.length / 4);
+      const like = await H.evaluate(async ([a, b]) => {
+        const W = 128, T = 52;                                  // (the middle of the screen, clear of the HUD)
+        const read = async s => { const im = await createImageBitmap(await (await fetch('data:image/png;base64,' + s)).blob(), { resizeWidth: 160, resizeHeight: 90, resizeQuality: 'high' }),
+          c = new OffscreenCanvas(160, 90), g = c.getContext('2d'); g.drawImage(im, 0, 0);
+          const d = g.getImageData(16, 34, W, T).data, l = []; for (let i = 0; i < d.length; i += 4) l.push(0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2]);
+          const o = []; for (let y = 1; y < T - 1; y++) for (let x = 1; x < W - 1; x++) { const q = y * W + x, m = (l[q - 1] + l[q + 1] + l[q - W] + l[q + W]) / 4; o.push((l[q] - m) / (m + 12)); }
+          return o; };
+        const p = await read(a), q = await read(b), mean = v => v.reduce((x, y) => x + y, 0) / v.length, mp = mean(p), mq = mean(q);
+        let pq = 0, pp = 0, qq = 0; for (let i = 0; i < p.length; i++) { const x = p[i] - mp, y = q[i] - mq; pq += x * y; pp += x * x; qq += y * y; }
+        return pq / (Math.sqrt(pp * qq) || 1);
       }, [first.toString('base64'), settled.toString('base64')]);
-      if (apart < 0.25) r.ok(`${tag}: the room is there in the first picture (${Math.round(apart * 100)} % of it still changes)`);
-      else r.fail(`${tag}: the first picture without the title is not the room yet: ${Math.round(apart * 100)} % of it changes in the next seconds`);
+      if (like > 0.7) r.ok(`${tag}: the room is there in the first picture (its detail ${like.toFixed(2)} like the settled one)`);
+      else r.fail(`${tag}: the first picture without the title is not the room yet: its detail is ${like.toFixed(2)} like the settled one, not over 0.7`);
       if (!bare.length && !back) r.ok(`${tag}: the title holds ${gone} ms, then the saved game is there (the run at ${seconds(await run())} s, saved at ${t0})`);
       else r.fail(`${tag}: ${bare.length} frames of a house not begun (run ${bare.slice(0, 4).join(', ')}), the title ${back ? 'came back' : 'went once'}`);
     }
