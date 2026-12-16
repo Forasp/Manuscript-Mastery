@@ -1767,9 +1767,13 @@ static bool region_gate_walk() {
         g_frozen_stack[sp++] = root;
         while (sp) {
             const i32 e = g_frozen_stack[--sp];
-            if (g_frozen[e]) continue;      // a dormant region inside a dormant one: walked already
-            g_frozen[e] = g_comps.has(u32(T_REGION), e) ? 2 : 1;   // 2: a Region, still hashed
-            if (u32(e) >= g_frozen_hi) g_frozen_hi = u32(e) + 1;
+            // a STORED object keeps its mark, and what is under it is walked all the same (2026-12-16: the mesh parts of a
+            // stored body, objects with no physics of their own, were left out: drawn and ticked in a sleeping room)
+            if (g_frozen[e] != 3) {
+                if (g_frozen[e]) continue;  // a dormant region inside a dormant one: walked already
+                g_frozen[e] = g_comps.has(u32(T_REGION), e) ? 2 : 1;   // 2: a Region, still hashed
+                if (u32(e) >= g_frozen_hi) g_frozen_hi = u32(e) + 1;
+            }
             for (i32 c = g_entities.first_child(e); c != ENTITY_NONE; c = g_entities.next_sibling(c))
                 if (sp < ENTITY_CAP) g_frozen_stack[sp++] = c;
         }

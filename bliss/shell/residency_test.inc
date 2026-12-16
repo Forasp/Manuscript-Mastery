@@ -16,6 +16,8 @@
 //   4. THE BOOKS ARE WHERE THEY WERE: after the walk every book's world position is bit-equal to a run
 //      with residency off (a stored room is out of time, as a dormant one always was).
 //   5. OFF IS OFF: with residency off nothing is ever stored.
+//  10. A STORED BODY'S PARTS SLEEP WITH IT: the drawer's front and handle, objects of their own under the body that is
+//      stored and with no physics, are frozen and not drawn while the room sleeps, and awake when it is.
 
 static std::vector<u8> g_res_test_bsb;
 static void residency_build_house() {
@@ -69,6 +71,12 @@ static void residency_build_house() {
         g_comps.set_field(u32(T_JOINT), drawer, 0, 1000);
         g_comps.set_field(u32(T_JOINT), drawer, 3, 1000);
         g_comps.set_field(u32(T_JOINT), drawer, 5, 350);
+        i32 part = drawer;                              // its mesh in parts, one under the other: no physics of their own
+        for (const char* pn : { "Drawer front", "Drawer handle" }) {
+            part = g_entities.create(part);
+            g_entities.set_name_idx(part, g_table.add_str(pn));
+            g_comps.attach(u32(T_MESH), part);
+        }
         for (int k = 0; k < 3; ++k) {
             std::snprintf(nm, sizeof(nm), "Drawer book %d", k);
             const i32 e = box(room, 5800 + k * 120, 400 + 60 + 15 + 1, 3000, 50, 15, 80);
@@ -97,7 +105,7 @@ static int residency_run(bool on, int grace, std::vector<u64>* hashes, std::vect
     if (!bliss_bsb_load(int(g_res_test_bsb.size()))) return fail("the house's .bsb did not load");
     // the rooms (Regions, attach order), the players and the books (by name, tree order)
     std::vector<i32> rooms, books;
-    i32 players[2] = { -1, -1 };
+    i32 players[2] = { -1, -1 }, parts[2] = { -1, -1 };
     for (u32 i = 0, n = g_comps.instance_count(u32(T_REGION)); i < n; ++i) rooms.push_back(g_comps.instance_entity(u32(T_REGION), i));
     {
         std::vector<i32> st;
@@ -109,6 +117,8 @@ static int residency_run(bool on, int grace, std::vector<u64>* hashes, std::vect
             if (std::strstr(nm, "book")) books.push_back(e);
             if (!std::strcmp(nm, "Player 0")) players[0] = e;
             if (!std::strcmp(nm, "Player 1")) players[1] = e;
+            if (!std::strcmp(nm, "Drawer front")) parts[0] = e;
+            if (!std::strcmp(nm, "Drawer handle")) parts[1] = e;
             std::vector<i32> kids;
             for (i32 c = g_entities.first_child(e); c != ENTITY_NONE; c = g_entities.next_sibling(c)) kids.push_back(c);
             for (auto it = kids.rbegin(); it != kids.rend(); ++it) st.push_back(*it);
@@ -138,9 +148,18 @@ static int residency_run(bool on, int grace, std::vector<u64>* hashes, std::vect
             if (region_of(g_comps.instance_entity(u32(T_COLLIDER), i)) != rooms[0]) ++out0;
         if (out0) return fail(std::to_string(out0) + " colliders of stored rooms are in the pool");
     } else if (bliss_physics_stored_rooms()) return fail("residency off stored a room");
+    // 10. the drawer's parts sleep with room 1, stored or only dormant, and are not drawn
+    auto parts_asleep = [&](bool want) {
+        region_gate();
+        for (i32 p : parts) if (p < 0 || region_frozen(p) != want) return false;
+        bliss_render_instances();
+        return (bliss_rendered_instances() == 0) == want;       // (they are the house's only meshes)
+    };
+    if (!parts_asleep(true)) return fail("room 1 sleeps, and the parts of its stored drawer do not");
     // 1. THE RESIDENCY RULE. Both into room 1 (loaded), then player 1 leaves for room 2: room 1 stays
     go(0, 1); go(1, 1);
     run_ticks(2);
+    if (!parts_asleep(false)) return fail("room 1 is awake, and its drawer's parts are not");
     if (on && stored(1)) return fail("room 1 not loaded when entered");
     go(1, 2);
     run_ticks(2);
