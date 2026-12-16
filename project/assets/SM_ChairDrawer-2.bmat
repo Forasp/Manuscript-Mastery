@@ -5,12 +5,12 @@
     1.0,
     1.0
   ],
-  "base_map": "",
-  "normal_map": "",
+  "base_map": "KIT_MM_leather_base.jpg",
+  "normal_map": "KIT_MM_leather_normal.png",
   "normal_scale": 1.0,
-  "orm_map": "",
-  "roughness": 0.4000000059604645,
-  "metallic": 0.0,
+  "orm_map": "KIT_MM_leather_orm.png",
+  "roughness": 1.0,
+  "metallic": 1.0,
   "occlusion_strength": 1.0,
   "emissive": [
     0.0,
@@ -24,6 +24,6 @@
     1
   ],
   "wrap": "repeat",
-  "source": "model.glb : MM_collar_tag",
+  "source": "model.glb : MM_leather",
   "cast_shadows": true
 }
