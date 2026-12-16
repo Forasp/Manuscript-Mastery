@@ -1,5 +1,5 @@
-// RUN INFO (L; docs/ui/menus.md): this run's time, how far it has got toward each record, and every room restored with the
-// time it took. A finished run can be watched again from here (K, or the button). The words are writing's (panel-texts run_menu).
+// RUN INFO (L; docs/ui/menus.md): this run's time, how far it has got toward each record, and every room restored, when, and
+// how long after the one before. A finished run can be watched again from here (K, or the button). The words are writing's (panel-texts run_menu).
 #include "mm_menu_frame.h"
 #include "mm_world.h"
 #include "logic/calendar.h"
@@ -71,7 +71,7 @@ void draw_time(const LibraryState* lib) {
     if (!g_run.seed) word(f[n].value, sizeof(f[n].value), "as_built", "As built");
     else word(f[n].value, sizeof(f[n].value), g_run.set_seed ? "seed_set" : "seed", g_run.set_seed ? "Set seed {seed}" : "Seed {seed}", { "{seed}", num });
     ++n;
-    if (g_run.ngplus) { word(f[n].head, sizeof(f[n].head), "turn", "Turn"); word(f[n].value, sizeof(f[n].value), "ngplus", "New Game Plus"); ++n; }
+    if (g_run.ngplus) { word(f[n].head, sizeof(f[n].head), "game", "Game"); word(f[n].value, sizeof(f[n].value), "ngplus", "New Game Plus"); ++n; }
     float x = X + W - 56.f;
     for (int k = n - 1; k >= 0; --k) {
         const float w = std::max(width_of(f[k].head, 21.f), width_of(f[k].value, 30.f, DISPLAY)) + 4.f;
@@ -95,8 +95,8 @@ void draw_progress() {
     sheet(X, Y, W, H);
     label(IX, Y + 40.f, IW, 32.f, word(a, sizeof(a), "progress", "Progress"), 24.f, accent(), LEFT, DISPLAY, 1.f, 500, 0.04f);
     const struct { const char* key; const char* fall; int got, total; } P[3] = {
-        { "books", "All books home", int(g_run.books_catalogued), int(g_run.books_total) },
-        { "rooms", "All rooms restored", int(g_run.rooms_restored), int(g_run.rooms_total) },
+        { "books", "Books brought home", int(g_run.books_catalogued), int(g_run.books_total) },
+        { "rooms", "Rooms restored", int(g_run.rooms_restored), int(g_run.rooms_total) },
         { "notes", "Pencil notes found", int(g_run.musings_found), int(g_run.musings_total) } };
     for (int k = 0; k < 3; ++k) {
         const float y = Y + 106.f + 82.f * float(k);
@@ -121,7 +121,7 @@ void draw_progress() {
         const char* say = k == 0 && ei >= 0 ? catalog().endings[ei].name
                         : done ? word(b, sizeof(b), "done", "done")
                         : k == 0 ? word(b, sizeof(b), "none_tried", "none tried yet")
-                        : g_run.finished ? word(b, sizeof(b), "not_this_run", "not in this run") : word(b, sizeof(b), "in_progress", "in progress");
+                        : g_run.finished ? word(b, sizeof(b), "not_reached", "not reached") : word(b, sizeof(b), "in_progress", "in progress");
         const float w = IW - 420.f - (done ? 40.f : 0.f);
         if (done) icon("run.done", IX + IW - 13.f, y + 30.f, 26.f, accent());
         label(IX + 420.f, y + 1.f, w, 58.f, say, fitted(say, 24.f, w), done ? TEXT_HI : TEXT_LOW, RIGHT);
@@ -136,7 +136,7 @@ void draw_rooms(const LibraryState* lib) {
     if (!g_splits) text(IX, Y + 96.f, IW, word(a, sizeof(a), "none_yet", "None yet. Each room you restore is listed here with its time."), 25.f, TEXT_MID);
     else {
         label(IX, Y + 90.f, 300.f, 28.f, word(a, sizeof(a), "room", "Room"), 20.f, TEXT_LOW);
-        label(TOOK - 190.f, Y + 90.f, 190.f, 28.f, word(a, sizeof(a), "took", "Took"), 20.f, TEXT_LOW, RIGHT);
+        label(TOOK - 190.f, Y + 90.f, 190.f, 28.f, word(a, sizeof(a), "since", "Since last"), 20.f, TEXT_LOW, RIGHT);
         label(IX + IW - 200.f, Y + 90.f, 200.f, 28.f, word(a, sizeof(a), "at", "At"), 20.f, TEXT_LOW, RIGHT);
         for (int r = 0; r < ROWS && g_top + r < g_splits; ++r) {
             const int k = g_top + r;
