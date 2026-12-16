@@ -636,6 +636,7 @@ title_menu:
   difficulty:
     title: "Difficulty"
     note: "Chosen once, for this house. It can't be changed later."
+    replaces: "You have a saved game. The first time you save in the new one, it replaces the old."
     easy: { name: "Easy", line: "Your Commonplace Book notes each room for you. Hints are free." }
     normal: { name: "Normal", line: "Your Commonplace Book notes each room for you. Hints cost teja." }
-    hard: { name: "Hard", line: "No hints. Your Commonplace Book holds only what you write." }
+    hard: { name: "Hard", line: "No hints. Your Commonplace Book holds only what you pin." }
