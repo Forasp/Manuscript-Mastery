@@ -407,6 +407,11 @@ void daylight_tick() {
     }
 }
 
+bool world_cond_of(int root, int body) {
+    WorldFacts f;
+    f.body = body;
+    return cond_eval(catalog().conds, root, f);
+}
 bool world_cond(int root) {
     if (root < 0) return true;
     BLISS_PROF_SCOPE("mm.cond");                          // (nested: the puzzles', the doors', the recipes' conditions)
@@ -1007,7 +1012,6 @@ void refine_fold(int a) {
         return;
     }
     ledger_earn(*reinterpret_cast<Ledger*>(lib->ledger), cat.refine_to, a);
-    message(MSG_GAIN, "You fold %d %s into %d %s.", a * cat.refine_rate, cat.ledger.name[cat.refine_from], a, cat.ledger.name[cat.refine_to]);
     sfx_event("teja.refine");                         // the teja's bronze, lower (its own take, pass 9)
 }
 
@@ -1850,7 +1854,7 @@ void library_sim_tick(u64) {
                 r->milestones |= i32(fresh);
                 const i32 renown = room_milestone_renown(cat.rooms[r->room_idx], fresh);
                 ledger_earn(*reinterpret_cast<Ledger*>(lib->ledger), LK_RENOWN, renown);
-                message(MSG_GAIN, "%s is %d%% restored. Renown +%d.", cat.rooms[r->room_idx].name, int(r->restoration), int(renown));
+                message(MSG_GAIN, "%s is %d%% restored.", cat.rooms[r->room_idx].name, int(r->restoration));
                 sfx_event("renown.gain");
             }
         }

@@ -106,12 +106,14 @@ void claim(const Amounts& a, int32_t scale_milli, const char* what) {
     if (!got.n) return;
     ledger_grant(got);
     clock_progress();                                        // reading and shelving are the work that moves the day
+    // (what has a counter on the screen says it there, "+1"; a line only for what has none)
     char line[160];
     int len = 0;
     for (int i = 0; i < got.n && len < int(sizeof(line)) - 40; ++i)
-        len += std::snprintf(line + len, sizeof(line) - size_t(len), "%s+%d %s", i ? ", " : "", got.amount[i],
-                             catalog().ledger.name[got.key[i]]);
-    message(MSG_GAIN, "%s: %s", what, line);
+        if (resource_counter(got.key[i]) < 0)
+            len += std::snprintf(line + len, sizeof(line) - size_t(len), "%s+%d %s", len ? ", " : "", got.amount[i],
+                                 catalog().ledger.name[got.key[i]]);
+    if (len) message(MSG_GAIN, "%s: %s", what, line);
 }
 
 void light_room_lamps(int room_idx) {
@@ -460,15 +462,35 @@ void shelve_sound(bool right_slot, int slot_e) {
     else sfx(SFX_PAGE, slot_e);                                // stand-in: the gentle one
 }
 
+} // namespace
+
+// WHAT SHELVING THIS HERE COMES TO: the shelving itself asks this, and so does the slot's colour, so they cannot disagree.
+// *returns: a recursive Forbidden book, which goes back where it was found unless this is its room
+PlaceOutcome place_outcome(const PlayerState* p, int item, int slot_e, bool* returns) {
+    const ItemState* it = item_of(item);
+    const SlotState* s = state_of<SlotState>(T.slot, slot_e);
+    const ItemDef* d = def_of(it);
+    if (returns) *returns = false;
+    if (!s || !d) return PLACE_WRONG;
+    int froom = -1;
+    const bool unlocked = forbidden_unlocked(d, &froom, p, it);
+    const bool back = forbidden_returns(d->forbidden, unlocked, s->room_idx == froom && froom >= 0);
+    if (returns) *returns = back;
+    const SlotRule* rule = slot_rule(s->rule_idx);
+    if (back || !rule || !slot_rule_accepts(*rule, catalog(), *d)) return PLACE_WRONG;
+    return shelf_home_slot(item) == slot_e ? PLACE_HOME : PLACE_ROW;
+}
+
+namespace {
+
 void place_in_slot(PlayerState* p, int pe, int item, int slot_e) {
     ItemState* it = item_of(item);
     SlotState* s = state_of<SlotState>(T.slot, slot_e);
     const ItemDef* d = def_of(it);
     if (!it || !s) return;
-    // recursive Forbidden books go home unless this is their room
-    int froom = -1;
-    const bool unlocked = forbidden_unlocked(d, &froom, p, it);
-    if (d && forbidden_returns(d->forbidden, unlocked, s->room_idx == froom && froom >= 0)) {
+    bool returns = false;
+    const PlaceOutcome outcome = place_outcome(p, item, slot_e, &returns);
+    if (returns) {
         item_release_from(item, pe);
         const Vec3fp home = { milli_fp(it->home_x), milli_fp(it->home_y), milli_fp(it->home_z) };
         const Quatfp hq = { milli_fp(it->home_qx), milli_fp(it->home_qy), milli_fp(it->home_qz), milli_fp(it->home_qw) };
@@ -488,13 +510,11 @@ void place_in_slot(PlayerState* p, int pe, int item, int slot_e) {
     if (!d) return;
     if (d->forbidden == FB_HOT) sfx_event("closed.ash.held_end", item);            // shelved: the heat settles
     else if (d->forbidden == FB_HEAVY) sfx_event("closed.lead.set_down", slot_e);
-    const SlotRule* rule = slot_rule(s->rule_idx);
-    const bool correct = rule && slot_rule_accepts(*rule, catalog(), *d);
-    const bool own = correct && shelf_home_slot(item) == slot_e;
+    const bool correct = outcome != PLACE_WRONG, own = outcome == PLACE_HOME;
     if (LibraryState* lib = library()) {
         lib->last_place_slot = slot_e;
         lib->last_place_body = pe;
-        lib->last_place_outcome = !d->is_book ? PLACE_DOC : own ? PLACE_HOME : correct ? PLACE_ROW : PLACE_WRONG;
+        lib->last_place_outcome = d->is_book ? outcome : PLACE_DOC;
         ++lib->place_serial;
     }
     if (correct) shelve_sound(own, slot_e);           // right row: gentle; its own slot: the slide
@@ -506,8 +526,6 @@ void place_in_slot(PlayerState* p, int pe, int item, int slot_e) {
             it->flags |= IF_SHELVE_CLAIMED;
             item_flags_changed();                      // (item_shelved's index)
             claim(d->shelve_yield, (it->flags & IF_WRONG_CLAIMED) ? 750 : 1000, d->name);
-        } else if (own) {                              // (writing's gap 7: "home" only at its own slot, as the slide says)
-            say(MSG_INFO, "is_home", "{book} is home.", "{book}", d->name);
         }
         // remedy: correct placement breaks a shelve-remedied curse
         if (d->curse >= 0 && it->curse_active && catalog().curses[d->curse].remedy == RM_SHELVE) {
@@ -521,8 +539,6 @@ void place_in_slot(PlayerState* p, int pe, int item, int slot_e) {
         if (!(it->flags & (IF_WRONG_CLAIMED | IF_SHELVE_CLAIMED))) {
             it->flags |= IF_WRONG_CLAIMED;
             claim(d->shelve_yield, 250, "A guess");
-        } else {
-            message(MSG_INFO, "%s does not quite belong there.", d->name);
         }
         item_apply_curse_trigger(item, pe, TR_MISSHELVE);
     }
@@ -665,7 +681,7 @@ const char* choice_option(int e, const UseState* u, char* out, int cap) {
     return out;
 }
 
-static bool input_matches(const ActionInput& in, const ItemState* it) {
+bool station_takes(const ActionInput& in, const ItemState* it) {
     if (!it || it->cat < 0) return false;
     const ItemDef& d = catalog().items[it->cat];
     switch (in.what) {
@@ -694,7 +710,7 @@ static int station_inputs(int station, uint32_t station_hash, i32 radius, std::v
         for (int r = 0; r < cat.action_count && !wanted; ++r) {
             const ActionDef& a = cat.actions[r];
             if (a.kind != ACT_RECIPE || a.station != station_hash) continue;
-            for (int k = 0; k < a.input_count && !wanted; ++k) wanted = input_matches(a.inputs[k], it);
+            for (int k = 0; k < a.input_count && !wanted; ++k) wanted = station_takes(a.inputs[k], it);
         }
         if (!wanted || !in_world(ie) || bliss::fp_length(world_pos(ie) - c) > milli_fp(radius)) continue;
         out.push_back(ie);
@@ -757,7 +773,7 @@ bool use_object(PlayerState* p, int pe, int target) {
     if (u->kind == UK_USE) {                                    // the cot, a drawer, the glue-pot
         if (u->act < 0) return true;
         const ActionDef& a = cat.actions[u->act];
-        if (a.limit > 0 && u->count >= a.limit) { message(MSG_INFO, "There is nothing more here."); return true; }
+        if (use_spent(u)) { message(MSG_INFO, "There is nothing more here."); return true; }
         if (!needs_hold(a)) { if (a.refuse[0]) message(MSG_WARN, "%s", a.refuse); return true; }
         if (!ledger_try_spend(a.cost)) { message(MSG_WARN, "You do not have what that takes."); return true; }
         ++u->count;
@@ -781,7 +797,7 @@ bool use_object(PlayerState* p, int pe, int target) {
             for (int j = 0; j < nl; ++j) {
                 bool used = false;
                 for (int q = 0; q < k; ++q) used |= took[q] == lying[j];
-                if (used || !input_matches(a.inputs[k], state_of<ItemState>(T.item, lying[j]))) continue;
+                if (used || !station_takes(a.inputs[k], state_of<ItemState>(T.item, lying[j]))) continue;
                 took[k] = lying[j];
                 all = true;
                 break;
@@ -1071,8 +1087,7 @@ void grab(PlayerState* p, int pe, int target) {
         l->kindled = 1;
         if (again && catalog().audio.event(fact_hash("lamp.relight"))) sfx_event("lamp.relight", target);
         else sfx(SFX_KINDLE_LAMP, target);
-        if (cost.n) message(MSG_INFO, "You kindle %s (-%d %s).", lamp, int(cost.amount[0]), fname);
-        else message(MSG_INFO, "You kindle %s.", lamp);
+        // (nothing said: the lamp is seen to light, and what it took stands beside its counter)
         return;
     }
     grab_item(p, pe, target, false);
@@ -1617,6 +1632,42 @@ bool same_shelf_row(int a, int b) {
     if (ents.parent(a) != ents.parent(b) || ents.parent(a) <= 0) return false;
     const i64 dy = fp_milli(ents.local(a).pos.y - ents.local(b).pos.y);
     return dy > -UM(30) && dy < UM(30);
+}
+bool use_spent(const UseState* u) {
+    if (!u || u->kind != UK_USE || u->act < 0) return false;
+    const ActionDef& a = catalog().actions[u->act];
+    return a.limit > 0 && u->count >= a.limit;
+}
+bool same_bookcase(int a, int b) {
+    if (!state_of<SlotState>(T.slot, a) || !state_of<SlotState>(T.slot, b)) return false;
+    auto& ents = game::W_entities();
+    return same_shelf_row(a, b) || (ents.parent(a) == ents.parent(b) && ents.parent(a) > 0);
+}
+bool knows_mark_case(const PlayerState* p) {
+    static const u32 id = fact_hash("mark.case");
+    if (p) for (i32 u : p->upgrades) if (u32(u) == id) return true;
+    return false;
+}
+// MARK SHELF, STEP BY STEP: a shelf; with the upgrade, again at the same shelf, its whole bookcase; again, nothing. With a case marked any
+// shelf of it takes the mark off; a shelf elsewhere always starts there with that one shelf. The cast and the hover line both ask this
+int mark_next(const PlayerState* p, int slot) {
+    if (!p || p->mark_slot < 0 || !state_of<SlotState>(T.slot, p->mark_slot)) return MARK_SHELF;
+    if (p->mark_what == MARK_CASE) return same_bookcase(p->mark_slot, slot) ? MARK_OFF : MARK_SHELF;
+    if (!same_shelf_row(p->mark_slot, slot)) return MARK_SHELF;
+    if (!knows_mark_case(p)) return MARK_OFF;
+    auto& comps = game::W_comps();                             // (a case of one shelf has nothing more to mark)
+    for (u32 i = 0, n = comps.instance_count(u32(T.slot)); i < n; ++i) {
+        const int e = comps.instance_entity(u32(T.slot), i);
+        if (same_bookcase(slot, e) && !same_shelf_row(slot, e)) return MARK_CASE;
+    }
+    return MARK_OFF;
+}
+void marks_after_load() {
+    auto& comps = game::W_comps();
+    for (u32 i = 0, n = T.player >= 0 ? comps.instance_count(u32(T.player)) : 0; i < n; ++i) {
+        auto* p = static_cast<PlayerState*>(comps.instance_state(u32(T.player), i));
+        if (p->mark_slot >= 0 && p->mark_what == MARK_OLD) p->mark_what = knows_mark_case(p) ? MARK_CASE : MARK_SHELF;
+    }
 }
 int slot_on_aim(const Vec3fp& eye, const Vec3fp& fwd, fp range) {
     auto& comps = game::W_comps();

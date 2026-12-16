@@ -90,6 +90,10 @@ bool load_economy(Catalog& cat, const JDoc& d, const JVal* e, char* err) {
         cat.hand_stack = int32_t(d.num(e, "hand_stack", 4));
         if (cat.hand_stack < 1 || cat.hand_stack > 9) { std::snprintf(err, 256, "economy.hand_stack: 1 to 9 books"); return false; }
     }
+    if (const JVal* sc = d.get(e, "slot_colours")) {
+        static const char* const DIFF[3] = { "easy", "normal", "hard" };
+        for (int k = 0; k < 3; ++k) cat.slot_colours[k] = d.flag(sc, DIFF[k], cat.slot_colours[k]);
+    }
     if (const JVal* st = d.get(e, "start")) {
         cat.start = Amounts{};
         if (!amounts(cat, d, st, &cat.start, err, "economy.start")) return false;
@@ -830,7 +834,7 @@ bool load_objectives(Catalog& cat, const JDoc& d, const JVal* arr, char* err) {
 }
 
 // "uses": [{id, text?, refuse?, needs?, limit?, cost?, effects}]
-// "recipes": [{id, station, inputs: [{item}|{kind}|{torn: true}], text?, refuse?, needs?, cost?,
+// "recipes": [{id, name, station, inputs: [{item}|{kind}|{torn: true}], text?, refuse?, needs?, cost?,
 //              mend?, consume?, effects}]
 bool load_actions(Catalog& cat, const JDoc& d, const JVal* arr, ActionKind kind, char* err) {
     if (!arr) return true;
@@ -846,6 +850,8 @@ bool load_actions(Catalog& cat, const JDoc& d, const JVal* arr, ActionKind kind,
         if (kind == ACT_RECIPE) {
             if (!*d.str(c, "station")) { std::snprintf(err, 256, "recipe %s: names its station", a.id); return false; }
             a.station = fact_hash(d.str(c, "station"));
+            copy(a.name, sizeof(a.name), d.str(c, "name"));
+            if (!a.name[0]) { std::snprintf(err, 256, "recipe %s: has a name for the crafting menu", a.id); return false; }
         }
         copy(a.text, sizeof(a.text), d.str(c, "text"));
         copy(a.refuse, sizeof(a.refuse), d.str(c, "refuse"));
@@ -1213,6 +1219,8 @@ void Catalog::clear() {
     refine_from = refine_to = -1;
     refine_rate = 0;
     hand_stack = 4;
+    slot_colours[0] = slot_colours[1] = true;
+    slot_colours[2] = false;
     clock = ClockRules{};
     spellbook.part_count = spellbook.spell_count = spellbook.dud_count = 0;
     note_count = ending_count = hand_count = musings_total = 0;

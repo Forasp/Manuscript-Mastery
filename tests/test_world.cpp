@@ -297,7 +297,7 @@ int main() {
     ticks(1);
     CHECK(active(niche));
     CHECK_EQ(bal("teja"), before_lamp + 5);
-    CHECK_EQ(message_serial(), serial_kindle + 1);   // the kindle message only: silent means silent
+    CHECK_EQ(message_serial(), serial_kindle);       // silent means silent (and the lamp says nothing: it is seen to light)
     // THE FIRST LIGHTING COSTS (design ruling, 2026-11-27): snuffed and re-lit, free, with no candle left
     game::world_cmd_game(OP_GRAB, g_pl, E("Reading Lamp"), 0, 0, 0);
     ticks(1);
