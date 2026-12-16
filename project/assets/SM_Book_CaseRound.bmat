@@ -5,7 +5,7 @@
     1.0,
     1.0
   ],
-  "base_map": "",
+  "base_map": "plain_SM_Book_CaseRound_base.jpg",
   "normal_map": "",
   "normal_scale": 1.0,
   "orm_map": "",
@@ -25,5 +25,9 @@
   ],
   "wrap": "repeat",
   "source": "model.glb : MM_Book_case_round",
-  "cast_shadows": true
+  "cast_shadows": true,
+  "regions": [
+    "case_titles",
+    "case_numerals"
+  ]
 }
