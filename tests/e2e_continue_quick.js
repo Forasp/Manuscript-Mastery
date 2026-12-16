@@ -3,6 +3,7 @@
 //
 // A new game in headless MICROSOFT EDGE with ?nolock=1, played a little and saved by Save and quit. Then, five times over, the
 // page is reloaded and Continue clicked 0 to 0.5 s after the title shows:
+//   * (first, on the same page after Save and quit, the title goes within 0.3 s: the house behind it is the save)
 //   * the press is answered at once: the Continue row says "Loading";
 //   * a press on New Game meanwhile does nothing;
 //   * the title stays up, without a gap, until the saved game is there: the first frame without it has the saved run's time,
@@ -79,6 +80,21 @@ const r = L.reporter();
     console.log(`  (the player's save: ${first}, the run at ${t0} s)`);
     if (t0 < 3) throw new Error(`the run was saved at ${t0} s: too early to tell from a house not begun`);
 
+    // ---- the usual way: Save and quit, then Continue on the same page: the house behind the title is the save, so at once ----
+    {
+      const at = await H.evaluate(e => { const c = document.querySelector('canvas').getBoundingClientRect();
+        return [c.left + Module._bliss_ui_rect(e, 0) + Module._bliss_ui_rect(e, 2) / 2, c.top + Module._bliss_ui_rect(e, 1) + Module._bliss_ui_rect(e, 3) / 2]; }, ids['Title Row 0']);
+      await H.mouse.move(...at); await game.frames(H, 4);
+      const from = Date.now();
+      await H.mouse.down(); await game.frames(H, 1); await H.mouse.up();
+      let gone = -1;
+      for (let f = 0; f < 300 && gone < 0; f++) { if (!(await shown('Title'))) gone = Date.now() - from; else await game.frames(H, 1); }
+      await shot('0_same_page');
+      if (gone >= 0 && gone <= 300) r.ok(`Save and quit, then Continue: the title is gone in ${gone} ms`); else r.fail(`Save and quit, then Continue: the title held ${gone} ms, longer than 300`);
+      await H.waitForTimeout(2500); await game.frames(H, 10);
+      const t = seconds(await run());
+      if (t >= t0 - 1 && t <= t0 + 6) r.ok(`...and the game goes on from ${t0} s (now ${t})`); else r.fail(`...the run is at ${t} s, saved at ${t0}`);
+    }
     for (let k = 0; k < 5; k++) {
       const wait = k * 120, tag = `${wait} ms after the title`;
       await H.reload(); await booted(true);
@@ -105,7 +121,7 @@ const r = L.reporter();
         if (t < t0 - 1) bare.push(t);
         if (Date.now() - from > gone + 1500) break;
       }
-      if (gone < 0 || gone > 6000) console.log(`  (${tag}: the title held ${gone} ms; still wanted: ${await H.evaluate(() => (typeof BLISS_VIEW !== 'undefined' && BLISS_VIEW.why) || 'nothing said')})`);
+      if (gone < 0 || gone > 6000) console.log(`  (${tag}: the title held ${gone} ms; still wanted: ${await H.evaluate(() => (typeof BLISS_VIEW !== 'undefined' && BLISS_VIEW.why) || 'nothing said')}; drawn but never asked for: ${await H.evaluate(() => JSON.stringify((typeof BLISS_VIEW !== 'undefined' && BLISS_VIEW.unasked) || 'none'))})`);
       if (gone > 4000) r.fail(`${tag}: the title held ${gone} ms, longer than 4 s`);
       if (note) r.ok(`${tag}: the Continue row says "${note}"`); else r.fail(`${tag}: the press is not answered on the Continue row`);
       if (gone < 0) { r.fail(`${tag}: the title never went`); continue; }

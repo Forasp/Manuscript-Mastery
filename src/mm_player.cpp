@@ -1446,6 +1446,9 @@ bool g_ngplus_after_load = false;
 int g_title_loading = 0;
 const char* g_title_failed = nullptr;             // why the last one asked did not load, in a word or two: on the Continue row until another is asked
 double g_title_landed_ms = 0.0;
+// THE HOUSE BEHIND THE TITLE IS THE SAVE (Save and quit has just gone to the title, and nothing has been loaded since): Continue
+// shows it at once, as it always has, and loads the save under it; there is nothing to wait for
+bool g_behind_is_save = false;
 constexpr double TITLE_HOLD_MS = 8000.0;
 // nullptr: saved; else why not, in a sentence (said on the HUD here, and in the shell's message: page_hook)
 const char* quick_save() {
@@ -2083,6 +2086,7 @@ bool mm_frame(double now_ms, float dt) {
             if (pressed(in, A.pause) || m_back || (click_kind == MROW_TITLE || (ui_click == -1 && in.button_pressed(0)))) g_title_card = false;
             else if (m_ok || clicked) {
                 game::world_cmd_game(OP_DIFFICULTY, pe, g_title_card_sel, 0, 0, 0);
+                g_behind_is_save = false;
                 close_title();
             }
         } else {
@@ -2096,6 +2100,7 @@ bool mm_frame(double now_ms, float dt) {
             if (take && title_row_enabled(s)) {
                 if (s == 0) {                      // Continue: an older save is refused here, the title kept open
                     if (const char* no = quick_load_refusal()) { message(MSG_WARN, "%s", no); g_title_failed = "couldn't be read"; }
+                    else if (g_behind_is_save) { g_title_failed = nullptr; close_title(); quick_load(); }
                     else load_behind([] { quick_load(); });
                 }
                 else if (s == 1) { g_title_card = true; g_title_card_sel = 1; }
@@ -2114,7 +2119,7 @@ bool mm_frame(double now_ms, float dt) {
             }
             if (pressed(in, A.import_save)) save_import();
         }
-        if (imported) { imported = false; load_behind([] { quick_load(); }); }
+        if (imported) { imported = false; g_behind_is_save = false; load_behind([] { quick_load(); }); }
     }
     if (g_title != 1) {
         auto set_pause = [&](bool on) {
@@ -2169,6 +2174,7 @@ bool mm_frame(double now_ms, float dt) {
                     if (to_title) {
                         set_pause(false);
                         g_title = 1;
+                        g_behind_is_save = true;
                         g_title_card = g_title_credits = false;
                         game::world_cmd_game(OP_PAUSE, pe, 1, 0, 0, 0);
                         g_title_sel = title_row_enabled(0) ? 0 : 1;
@@ -2676,7 +2682,7 @@ int boot_cover_fn() {
 }
 bool g_hook_cover = (game::player_register_boot_cover_fn(&boot_cover_fn), true);
 
-void scene_reset() { L = Local{}; g_view = FrameView{}; ++g_scene_epoch; g_markers[0] = -2; g_ever_shelved = false; g_row_held = -2; }
+void scene_reset() { g_behind_is_save = false; L = Local{}; g_view = FrameView{}; ++g_scene_epoch; g_markers[0] = -2; g_ever_shelved = false; g_row_held = -2; }
 bool g_hook3 = (game::game_register_scene_hooks(&scene_reset, nullptr), true);
 // THE PLAYER PRESSED SAVE ON A MESSAGE OF THE PAGE'S (the graphics device lost; a release that replaced this one while it was
 // open): the quick save, as Save and quit writes it, and an answer -- the message then says what came of it. The one time
