@@ -12,7 +12,9 @@
 //     loader is asked (what it wants now, at the first priority), with no look at where the camera points;
 //   * the player turns all the way round at once, eight pictures, and again when everything has had time to come: the two
 //     rounds are in --shots side by side by name, for the eye, with how alike each pair is in fine detail;
-//   * how long the title held, what it took off the network, and when the last base texture came are printed.
+//   * one more picture, the first way again a few seconds on (c_soon): how far the finer maps have come;
+//   * how long the title held, what it took off the network (bytes, whole packs), and when the last base texture and the last
+//     finer map came are printed.
 //
 //   node tests/e2e_title_room.js --bundle <an exported bundle> [--ways new,continue,elsewhere] [--mbps 0,50,25] [--shots <dir>]
 //     --mbps: megabits a second, with 40 ms of latency; 0 is as fast as it goes
@@ -56,7 +58,7 @@ const WATCH = title => {
     return !!BlissWebGPU.material(name) && !BlissWebGPU.materialBaseIn(name);
   };
   const missing = () => {
-    const mesh = [], base = []; let wanted = 0;
+    const mesh = [], base = []; let wanted = 0, fine = 0;
     const advanced = typeof BlissLighting !== 'undefined' && BlissLighting.model === 'advanced';
     for (const w of streamWants()) {
       if (w.prio !== 0 || w.kind > 1) continue;
@@ -67,9 +69,10 @@ const WATCH = title => {
       } else if (advanced) {
         const d = STREAM.defs.get(w.name), also = d && Array.isArray(d.regions) ? d.regions.slice(0, 2).filter(x => typeof x === 'string') : [];
         if (lacksBase(w.name) || also.some(lacksBase)) base.push(w.name);
+        if (STREAM.mats.has(w.name) && !failed('0:' + w.name) && !BlissWebGPU.materialReady(w.name)) fine++;          // (a finer map of it still to come)
       }
     }
-    return { wanted, mesh, base, advanced };
+    return { wanted, mesh, base, fine, advanced };
   };
   const shown = e => { for (let k = e; k > 0 && k !== 0xFFFFFFFF; k = Module._bliss_ui_parent(k)) if (Module._bliss_ui_get(k, 0) < 0.5) return false; return true; };
   const W = window.__room = { gone: 0, first: null, line: [], back: false, missing };
@@ -77,8 +80,8 @@ const WATCH = title => {
   const f = () => {
     const now = performance.now(), up = shown(title);
     if (up && W.gone) W.back = true;
-    if (!up && !W.gone) { W.gone = now; W.first = missing(); }
-    if (now - last > 200 && W.line.length < 600) { last = now; const m = missing(); W.line.push([Math.round(now), m.mesh.length, m.base.length]); }
+    if (!up && !W.gone) { W.gone = now; W.first = missing(); W.packs = window.BLISS_STATIC_STATS ? BLISS_STATIC_STATS.wholePacks : -1; }
+    if (now - last > 200 && W.line.length < 600) { last = now; const m = missing(); W.line.push([Math.round(now), m.mesh.length, m.base.length, m.fine]); }
     requestAnimationFrame(f);
   };
   requestAnimationFrame(f);
@@ -172,25 +175,30 @@ const WATCH = title => {
         }
         await game.frames(H, 1);
       };
+      const face = async goal => {                                    // turned to a heading, the view measured and put right
+        for (let t = 0; t < 3; t++) {
+          const was = await heading(), off = wrap(was - goal), px = off * perRad;
+          if (Math.abs(off) < 0.03) break;
+          await drag(px);
+          const moved = wrap(was - (await heading()));
+          if (Math.abs(moved) > 0.05 && Math.sign(moved) === Math.sign(px)) perRad = Math.max(50, Math.min(2000, px / moved));
+        }
+      };
       const from = await heading();
       const round = async (name) => {
         const shots = [], at = [];
         for (let k = 0; k < 8; k++) {
           const goal = from - k * Math.PI / 4;
-          for (let t = 0; t < 3; t++) {
-            const off = wrap((await heading()) - goal);
-            if (Math.abs(off) < 0.03) break;
-            const was = await heading(), px = off * perRad;
-            await drag(px);
-            const moved = wrap(was - (await heading()));
-            if (Math.abs(moved) > 0.05 && Math.sign(moved) === Math.sign(px)) perRad = Math.max(50, Math.min(2000, px / moved));
-          }
+          await face(goal);
           at.push(wrap((await heading()) - goal));
           shots.push(await H.screenshot({ path: path.join(SHOTS, `${file}_${k * 45}_${name}.png`) }));
         }
         return { shots, off: Math.max(...at.map(Math.abs)) };
       };
       const t0 = Date.now(), a = await round('a_at_once'), took = Date.now() - t0;
+      await face(from);
+      const soon = await H.evaluate(() => performance.now() - window.__room.gone);
+      await H.screenshot({ path: path.join(SHOTS, `${file}_0_c_soon.png`) });
       await H.waitForFunction(() => { const m = window.__room.missing(); return !m.mesh.length && !m.base.length; }, null, { timeout: 90000, polling: 250 }).catch(() => {});
       await H.waitForTimeout(8000);
       const b = await round('b_settled');
@@ -198,11 +206,12 @@ const WATCH = title => {
       else r.fail(`${tag}: the view did not turn as asked (${Math.max(a.off, b.off).toFixed(2)} rad off): the pictures do not show the room all round`);
 
       // ---- what was there ----
-      const w = await H.evaluate(() => { const W = window.__room; return { gone: W.gone, first: W.first, line: W.line, back: W.back, now: W.missing() }; });
-      const m = w.first, late = w.line.filter(x => x[1] || x[2]).pop();
+      const w = await H.evaluate(() => { const W = window.__room; return { gone: W.gone, packs: W.packs, first: W.first, line: W.line, back: W.back, now: W.missing() }; });
+      const m = w.first, late = w.line.filter(x => x[1] || x[2]).pop(), fine = w.line.filter(x => x[3]).pop();
       const list = v => v.slice(0, 6).join(', ') + (v.length > 6 ? ', ...' : '');
-      console.log(`  (${tag}: the title up at ${Math.round(titleAt)} ms, held ${Math.round(w.gone - pressedAt)} ms after the press; ${MB(bytes1 - bytes0)} received by then;` +
-                  ` ${late && late[0] > w.gone ? `the last of it in ${((late[0] - w.gone) / 1000).toFixed(1)} s after the title went` : 'all in before the title went'})`);
+      console.log(`  (${tag}: the title up at ${Math.round(titleAt)} ms, held ${Math.round(w.gone - pressedAt)} ms after the press; ${MB(bytes1 - bytes0)} received by then, ${w.packs} whole packs asked for;` +
+                  ` ${late && late[0] > w.gone ? `the last of it in ${((late[0] - w.gone) / 1000).toFixed(1)} s after the title went` : 'all in before the title went'};` +
+                  ` finer maps: ${m.fine} materials still waiting as it went, the last in ${fine && fine[0] > w.gone ? `${((fine[0] - w.gone) / 1000).toFixed(1)} s after` : 'before'}; c_soon at ${(soon / 1000).toFixed(1)} s)`);
       if (!m.advanced) r.fail(`${tag}: the simple lighting model: its materials are not looked at, so this proves nothing`);
       if (m.wanted < 50) r.fail(`${tag}: the rooms want only ${m.wanted} things: the list was not ready, so this proves nothing`);
       else if (!m.mesh.length && !m.base.length) r.ok(`${tag}: all ${m.wanted} things the room wants are there as the title goes`);
