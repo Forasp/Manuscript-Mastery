@@ -603,6 +603,7 @@ const char* examine_text(int e) {
     return "";
 }
 
+bool g_toast_up = false;                         // a message is on the screen (the pad's View skips it before it stops the voice)
 char g_objective_dbg[480] = "";                  // (tests: the HUD's objective line and note this frame, mm_debug_objective)
 void hud_frame(int, HudState* h, float dt_ms) {
     BootLap bl;                                           // (the first sim ticks' window only: hud_frame by section, in the boot-phases line)
@@ -622,6 +623,7 @@ void hud_frame(int, HudState* h, float dt_ms) {
     }
     audio_frame(v.player, dt_ms);              // cues the sim named, the room's music and tone, footsteps
     pet_audio_frame();                         // Novel's paws
+    voice_frame(dt_ms, g_toast_up);           // the narration (mm_voice.cpp)
     moments_frame(dt_ms);                      // the endings' grade and the Turning's lamps (mm_moments.cpp)
     g_linked = 0;
     g_linked_puzzle = false;
@@ -1473,7 +1475,7 @@ void hud_frame(int, HudState* h, float dt_ms) {
                             "D-pad Left  cast      LB  next spell      RB  a nudge (hint)",
                             "D-pad Right  bag; then LB / RB: crafting, upgrades, the run",
                             "Y  the Commonplace Book (reading, on Hard: pin a passage)",
-                            "View  skip the message      Menu  pause",
+                            "View  skip the message, or the voice      Menu  pause",
                             "In menus: D-pad choose, A take, B back", "", "B  back" };
                         for (int k = 0; k < int(sizeof(LINES) / sizeof(LINES[0])); ++k) {
                             const int t = game::world_ui_add(sheet, bliss::UI_TEXT);
@@ -1707,6 +1709,7 @@ void hud_frame(int, HudState* h, float dt_ms) {
             if (n >= int(sizeof(shown))) n = int(sizeof(shown)) - 1;
             ++lines;
         }
+        g_toast_up = lines > 0;
         h->msg_ms = 0.f;
         const char* m = shown;
         const bool show = serial > 0 && *m;                  // (with a menu up, only its own lines are in `shown`)

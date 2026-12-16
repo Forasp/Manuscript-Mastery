@@ -166,6 +166,7 @@ function audioStopAll() {
   AUDIO.loops = 0;
   AUDIO.waiting.clear();
   AUDIO.voicePending = null;
+  for (const s of Array.from(AUDIO.shots.values())) audioShotDrop(s, 0);
 }
 
 function audioLoopLive(e) {
@@ -1142,13 +1143,14 @@ function audioPlace(p, x, y, z) {
 // ops: 0 play, 1 stop, 2 volume, 3 clip (named one-shot), 4 duck (mixer bus), 5 move
 // A CLIP with loop set and entity <= -2 is a LOOPING CLIP with a handle (world_audio_loop_clip):
 // filed under that key, so a stop, a volume or a move naming it reaches that voice alone.
-const AUDIO_OP = { PLAY: 0, STOP: 1, VOLUME: 2, CLIP: 3, DUCK: 4, MOVE: 5 };
+// ops 6 shot, 7 pause, 8 resume: ONE LONG SOUND held by its handle (world_audio_shot_2d; audioShot* below)
+const AUDIO_OP = { PLAY: 0, STOP: 1, VOLUME: 2, CLIP: 3, DUCK: 4, MOVE: 5, SHOT: 6, PAUSE: 7, RESUME: 8 };
 function audioReq(F, o, stride, k) {
   const op = Math.round(F[o + 8]);
   const at = i => (stride > i ? F[o + i] : 0);
   const req = {
     ent: F[o + 0] | 0, op,
-    name: op === AUDIO_OP.CLIP ? UTF8ToString(Module._bliss_audio_event_name(k)) : audioTableStr(F[o + 1]),
+    name: op === AUDIO_OP.CLIP || op === AUDIO_OP.SHOT ? UTF8ToString(Module._bliss_audio_event_name(k)) : audioTableStr(F[o + 1]),
     vol: F[o + 2], pitch: F[o + 3], bus: F[o + 4] | 0, loop: F[o + 5] > 0.5,
     x: F[o + 6], z: F[o + 7], y: at(10), fade: Math.max(0, at(9)),
     loopStart: at(11), loopEnd: at(12), group: at(13) | 0,
@@ -1157,8 +1159,85 @@ function audioReq(F, o, stride, k) {
   };
   return req;
 }
+// ---- ONE LONG SOUND, HELD BY ITS HANDLE (world_audio_shot_2d) ---------------------------------------
+// A narration, a recording: played once, paused and taken up again anywhere, and the engine told each frame how it
+// stands (bliss_audio_shot_note), so a game times its captions by it. It keeps its own decoded sound, outside the clip
+// cache, and drops it as it ends: a minute is ~11 MB, held for that minute. It waits for its clip and for the autoplay
+// gate. Keyed like a looping clip (-1 - handle). On the voice bus it holds with the sim, as a voice line does, but
+// does not queue there.
+AUDIO.shots = new Map();
+AUDIO.shotStats = { started: 0, ended: 0, failed: 0 };
+const SHOT = { ENDED: 0, WAITING: 1, SOUNDING: 2, PAUSED: 3, FAILED: 4 };
+function audioShotBytes(name) {
+  const emb = window.BLISS_EMBEDDED_AUDIO, h = audioHooks();
+  if (emb && emb[name]) return Promise.resolve(Uint8Array.from(atob(emb[name]), c => c.charCodeAt(0)).buffer);
+  return ((h.ready && h.ready()) || Promise.resolve()).then(() => audioFetchQueued(name, audioUrls(name), 0).promise);
+}
+function audioShotOp(req) {
+  if (req.op === AUDIO_OP.SHOT) {
+    const s = { key: req.ent, name: req.name, bus: req.bus, vol: req.vol, fade: req.fade, buf: null, src: null, gain: null,
+                at: 0, t0: 0, paused: false, failed: !AUDIO.ctx, done: false };
+    AUDIO.shots.set(s.key, s);
+    if (s.failed) { AUDIO.shotStats.failed++; return; }
+    audioShotBytes(s.name).then(b => AUDIO.ctx.decodeAudioData(b)).then(buf => { if (!s.done) s.buf = buf; })
+      .catch(e => { s.failed = true; AUDIO.shotStats.failed++; console.warn(`[bliss] audio "${s.name}" could not be played (${e && e.message || e})`); });
+    return;
+  }
+  const s = AUDIO.shots.get(req.ent);
+  if (!s) return;
+  if (req.op === AUDIO_OP.PAUSE) { s.paused = true; audioShotSilence(s, req.fade); return; }
+  s.paused = false;                                // RESUME: from where it was held, or from the second asked for
+  if (req.loopStart >= 0) { audioShotSilence(s, 0); s.at = req.loopStart; }
+  s.fade = req.fade;
+}
+function audioShotAt(s) { return s.src ? Math.min(s.buf.duration, s.at + Math.max(0, AUDIO.ctx.currentTime - s.t0)) : s.at; }
+// its node let go (faded over `fade`), its place kept
+function audioShotSilence(s, fade) {
+  if (!s.src) return;
+  s.at = audioShotAt(s);
+  const src = s.src, g = s.gain;
+  s.src = s.gain = null;
+  src.onended = () => { try { g.disconnect(); } catch (e) {} };
+  audioRamp(g.gain, 0, fade);
+  try { src.stop(AUDIO.ctx.currentTime + fade + 0.02); } catch (e) { /* the context died under it */ }
+}
+function audioShotDrop(s, fade) { s.done = true; audioShotSilence(s, fade); s.buf = null; AUDIO.shots.delete(s.key); }
+function audioShotStart(s) {
+  const ctx = AUDIO.ctx, src = ctx.createBufferSource(), g = ctx.createGain();
+  src.buffer = s.buf;
+  g.gain.value = s.fade > 0 ? 0 : s.vol;
+  if (s.fade > 0) audioRamp(g.gain, s.vol, s.fade);
+  src.connect(g); g.connect(AUDIO.buses[s.bus] || AUDIO.master);
+  s.src = src; s.gain = g; s.t0 = ctx.currentTime;
+  src.onended = () => {                            // (only its own end: a held one's node has another)
+    try { g.disconnect(); } catch (e) {}
+    if (s.src !== src) return;
+    s.src = s.gain = null; s.done = true; s.buf = null;
+    AUDIO.shotStats.ended++;
+  };
+  if (s.at >= s.buf.duration) s.at = Math.max(0, s.buf.duration - 0.01);
+  src.start(0, s.at);
+  AUDIO.shotStats.started++; AUDIO.voices++;
+}
+// once a frame: start what can start, hold what the sim holds, and tell the engine
+function audioShotFrame() {
+  if (!AUDIO.shots.size || !Module._bliss_audio_shot_note) return;
+  const runs = AUDIO.ctx && AUDIO.ctx.state === 'running';
+  for (const s of Array.from(AUDIO.shots.values())) {
+    const h = -1 - s.key;
+    if (s.done) { AUDIO.shots.delete(s.key); Module._bliss_audio_shot_note(h, SHOT.ENDED, 0); continue; }
+    if (s.failed) { Module._bliss_audio_shot_note(h, SHOT.FAILED, 0); continue; }
+    const held = s.paused || (s.bus === 3 && audioHeld());
+    if (held && s.src) audioShotSilence(s, 0.05);
+    else if (!held && !s.src && s.buf && runs) audioShotStart(s);
+    Module._bliss_audio_shot_note(h, s.paused ? SHOT.PAUSED : s.src ? SHOT.SOUNDING : SHOT.WAITING, Math.round((s.buf ? audioShotAt(s) : s.at) * 1000));
+  }
+}
 function audioDrain() {
   audioSyncMute();
+  try { audioDrainEvents(); } finally { audioShotFrame(); }
+}
+function audioDrainEvents() {
   if (AUDIO.ctx && AUDIO.ctx.state === 'running' && engineOK()) {
     try { audioListen(); } catch (e) { /* the ears are presentation: never block the queue */ }
     try { audioRooms(); audioReverbFrame(); } catch (e) { /* rooms are presentation too */ }
@@ -1172,6 +1251,8 @@ function audioDrain() {
     for (let k = 0; k < n; k++) {
       const req = audioReq(F, p + k * stride, stride, k);
       if (req.op === AUDIO_OP.DUCK) { if (AUDIO.ctx) audioDuck(req.bus, req.vol, 0); continue; }
+      if (req.op >= AUDIO_OP.SHOT) { audioShotOp(req); continue; }                 // it waits for the gate
+      if (req.op === AUDIO_OP.STOP && AUDIO.shots.has(req.ent)) { audioShotDrop(AUDIO.shots.get(req.ent), 0); continue; }
       if (req.op !== AUDIO_OP.PLAY || req.bus !== 3 || req.loop) continue;
       AUDIO.voicePending = req;
     }
@@ -1183,6 +1264,8 @@ function audioDrain() {
   const groups = new Map();
   for (let k = 0; k < n; k++) {
     const req = audioReq(F, p + k * stride, stride, k);
+    if (req.op >= AUDIO_OP.SHOT) { audioShotOp(req); continue; }
+    if (req.op === AUDIO_OP.STOP && AUDIO.shots.has(req.ent)) { audioShotDrop(AUDIO.shots.get(req.ent), req.fade); continue; }
     if (req.op === AUDIO_OP.STOP) { audioStopEntity(req.ent, req.fade); continue; }
     if (req.op === AUDIO_OP.DUCK) { audioDuck(req.bus, req.vol, req.fade); continue; }
     if (req.op === AUDIO_OP.VOLUME) { audioSetVoiceVolume(req.ent, req.vol, req.fade); continue; }

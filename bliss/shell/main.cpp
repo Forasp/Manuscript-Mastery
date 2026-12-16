@@ -794,6 +794,9 @@ static constexpr float AUDIO_OP_VOLUME = 2.f;
 static constexpr float AUDIO_OP_CLIP = 3.f;
 static constexpr float AUDIO_OP_DUCK = 4.f;
 static constexpr float AUDIO_OP_MOVE = 5.f;
+static constexpr float AUDIO_OP_SHOT = 6.f;      // one long sound held by its handle (world_audio_shot_2d): named, key in 0
+static constexpr float AUDIO_OP_PAUSE = 7.f;     // ...held where it is, over `fade`
+static constexpr float AUDIO_OP_RESUME = 8.f;    // ...on again, from loop_start (11) seconds, or where it was (-1)
 static float g_audio_events[AUDIO_EVENT_CAP * AUDIO_EVENT_FLOATS];
 static u32 g_audio_event_count = 0;
 // A one-shot's clip NAME, per event slot. Not the data table: interning a presentation
@@ -815,6 +818,12 @@ struct AudioClipLoop {
 static AudioClipLoop g_audio_clip_loops[AUDIO_CLIP_LOOP_CAP];
 static u32 g_audio_clip_loop_count = 0;
 static i32 g_audio_clip_next = 0;        // handles: a presentation counter, never reset
+
+// LONG SOUNDS HELD BY A HANDLE (world_audio_shot_2d): what the game asked for and what the shell last said of each
+// (bliss_audio_shot_note). Presentation, like the loops above; their handles come from the same counter.
+static constexpr u32 AUDIO_SHOT_CAP = 8;
+struct AudioShot { i32 handle = 0, state = 0, ms = 0; bool paused = false; };
+static AudioShot g_audio_shots[AUDIO_SHOT_CAP];
 
 // Muted is ENGINE state, persisted by the shell. It lives here rather than
 // purely in JavaScript because game code has to be able to read and toggle it:
@@ -1555,6 +1564,7 @@ static void scene_new(const char* name) {
     g_ptable.clear();
     g_uisys.clear();
     g_audio_clip_loop_count = 0;        // a looping clip's handle dies with the world it was asked in
+    for (AudioShot& s : g_audio_shots) s = AudioShot{};   // ...and so does a long sound's
     g_pending_count = 0;
     g_contact_pairs = 0;
     g_speed_milli = 1000;
@@ -6586,6 +6596,22 @@ BLISS_EXPORT void bliss_audio_stop_clip(int handle, int fade_ms) { game::world_a
 BLISS_EXPORT void bliss_audio_move_clip(int handle, int xm, int ym, int zm) { game::world_audio_move_clip(handle, xm, ym, zm); }
 BLISS_EXPORT void bliss_audio_set_clip_volume(int handle, int vol, int ramp_ms) { game::world_audio_set_clip_volume(handle, vol, ramp_ms); }
 BLISS_EXPORT int bliss_audio_clip_loop_count() { return int(g_audio_clip_loop_count); }
+// the long sounds held by a handle (world_audio_shot_2d), for the shells' tests and tools
+BLISS_EXPORT int bliss_audio_shot_2d(const char* clip, int bus, int vol, int fade_ms) { return game::world_audio_shot_2d(clip, bus, vol, fade_ms); }
+BLISS_EXPORT void bliss_audio_shot_pause(int handle, int on, int fade_ms, int from_ms) { game::world_audio_shot_pause(handle, on != 0, fade_ms, from_ms); }
+BLISS_EXPORT void bliss_audio_shot_stop(int handle, int fade_ms) { game::world_audio_shot_stop(handle, fade_ms); }
+BLISS_EXPORT int bliss_audio_shot_state(int handle) { return game::world_audio_shot_state(handle); }
+BLISS_EXPORT int bliss_audio_shot_ms(int handle) { return game::world_audio_shot_ms(handle); }
+// THE SHELL'S WORD on a long sound, each frame: 1 waiting, 2 sounding, 3 paused, 4 failed, 0 ended; ms into the clip.
+// A test with no shell speaks for it
+BLISS_EXPORT void bliss_audio_shot_note(int handle, int state, int ms) {
+    for (AudioShot& s : g_audio_shots) {
+        if (handle <= 0 || s.handle != handle) continue;
+        if (state <= 0) { s = AudioShot{}; return; }
+        s.state = state > 4 ? 4 : state;
+        s.ms = ms < 0 ? 0 : ms;
+    }
+}
 BLISS_EXPORT void bliss_audio_set_volume(int entity, int vol, int ramp_ms) { game::world_audio_set_volume(entity, vol, ramp_ms); }
 BLISS_EXPORT void bliss_audio_duck_bus(int bus, int gain_milli, int ramp_ms) { game::world_audio_duck_bus(bus, float(gain_milli) / 1000.f, ramp_ms); }
 BLISS_EXPORT int bliss_audio_play_group(const int* entities, int n, int fade_ms) { return game::world_audio_play_group(entities, n, fade_ms); }
@@ -7956,6 +7982,57 @@ void world_audio_stop_clip(int handle, int fade_ms) {
     o[9] = fade_ms > 0 ? float(fade_ms) / 1000.f : 0.f;
     ++g_audio_event_count;
 }
+// ONE LONG SOUND, HELD BY ITS HANDLE (world_audio_shot_2d): filed by the shell under -1 - handle like a looping clip,
+// but played once, paused and resumed in place, and answered for: the shell says each frame how it stands
+static AudioShot* audio_shot_find(int handle) {
+    if (handle <= 0) return nullptr;
+    for (AudioShot& s : g_audio_shots) if (s.handle == handle) return &s;
+    return nullptr;
+}
+static float* audio_shot_event(int handle, float op, int fade_ms) {
+    float* o = audio_slot();
+    if (!o) return nullptr;
+    o[0] = audio_clip_key(handle);
+    o[8] = op;
+    o[9] = fade_ms > 0 ? float(fade_ms) / 1000.f : 0.f;
+    ++g_audio_event_count;
+    return o;
+}
+int world_audio_shot_2d(const char* clip, int bus, int vol, int fade_ms) {
+    if (!clip || !clip[0] || std::strlen(clip) >= AUDIO_NAME_MAX || audio_replaying()) return 0;
+    AudioShot* s = nullptr;
+    for (AudioShot& x : g_audio_shots) if (!x.handle) { s = &x; break; }
+    if (!s || g_audio_event_count >= AUDIO_EVENT_CAP) return 0;
+    if (++g_audio_clip_next >= (1 << 22)) g_audio_clip_next = 1;
+    float* o = audio_shot_event(g_audio_clip_next, AUDIO_OP_SHOT, fade_ms);
+    std::memcpy(g_audio_event_names[g_audio_event_count - 1], clip, std::strlen(clip) + 1);
+    o[2] = float(vol < 0 ? 0 : vol > 1000 ? 1000 : vol) / 1000.f;
+    o[3] = 1.f;
+    o[4] = float(bus < 0 ? 0 : bus > 4 ? 4 : bus);
+    s->handle = g_audio_clip_next;
+    s->state = SHOT_WAITING;
+    return s->handle;
+}
+void world_audio_shot_pause(int handle, bool on, int fade_ms, int from_ms) {
+    AudioShot* s = audio_shot_find(handle);
+    if (!s || s->state == SHOT_FAILED || s->paused == on) return;
+    float* o = audio_shot_event(handle, on ? AUDIO_OP_PAUSE : AUDIO_OP_RESUME, fade_ms);
+    if (!o) return;                                       // (a flooded queue: not paused, and asked again next frame)
+    o[11] = !on && from_ms >= 0 ? float(from_ms) / 1000.f : -1.f;
+    if (!on && from_ms >= 0) s->ms = from_ms;
+    s->paused = on;
+}
+void world_audio_shot_stop(int handle, int fade_ms) {
+    AudioShot* s = audio_shot_find(handle);
+    if (!s) return;
+    *s = AudioShot{};
+    audio_shot_event(handle, AUDIO_OP_STOP, fade_ms);
+}
+int world_audio_shot_state(int handle) {
+    const AudioShot* s = audio_shot_find(handle);
+    return !s ? SHOT_DEAD : s->state == SHOT_FAILED ? SHOT_FAILED : s->paused ? SHOT_PAUSED : s->state == SHOT_PAUSED ? SHOT_WAITING : s->state;
+}
+int world_audio_shot_ms(int handle) { const AudioShot* s = audio_shot_find(handle); return s ? s->ms : 0; }
 void world_audio_move_clip(int handle, int xm, int ym, int zm) {
     AudioClipLoop* L = audio_clip_loop_find(handle);
     if (!L || L->rec[14] < 0.5f) return;                  // an unplaced loop has nowhere to move
@@ -14626,6 +14703,46 @@ int main(int argc, char** argv) {
             std::printf("audio loop clips OK: started, carried, re-asked and stopped by handle (filed under -1 - handle), "
                         "looped from inside every tick of the noisy run with the hash unmoved, capped at %u, "
                         "forgotten with the world\n", AUDIO_CLIP_LOOP_CAP);
+        }
+        // ONE LONG SOUND BY ITS HANDLE: asked, told how it stands by the shell, held, taken up again from a point,
+        // stopped, ended; refused past 8; forgotten with the world
+        {
+            using namespace game;
+            auto key = [](int h) { return float(-1 - h); };
+            const int a = world_audio_shot_2d("smoke_step", 3, 800, 100), b = world_audio_shot_2d("smoke_blip", 1);
+            const bool ok_start = a > 0 && b > a && g_audio_event_count == 2 && ev(0, 8) == AUDIO_OP_SHOT && ev(0, 0) == key(a) &&
+                ev(0, 4) == 3.f && ev(0, 2) == 0.8f && ev(0, 9) == 0.1f && !std::strcmp(bliss_audio_event_name(0), "smoke_step") &&
+                !std::strcmp(bliss_audio_event_name(1), "smoke_blip") && world_audio_shot_state(a) == SHOT_WAITING;
+            bliss_audio_events_clear();
+            bliss_audio_shot_note(a, SHOT_SOUNDING, 2500);
+            const bool ok_note = world_audio_shot_state(a) == SHOT_SOUNDING && world_audio_shot_ms(a) == 2500 && world_audio_shot_state(b) == SHOT_WAITING;
+            world_audio_shot_pause(a, true, 200);
+            world_audio_shot_pause(a, true, 200);                // held already: no record
+            const bool ok_pause = g_audio_event_count == 1 && ev(0, 8) == AUDIO_OP_PAUSE && ev(0, 0) == key(a) && world_audio_shot_state(a) == SHOT_PAUSED;
+            bliss_audio_events_clear();
+            world_audio_shot_pause(a, false, 0, 1500);
+            const bool ok_resume = g_audio_event_count == 1 && ev(0, 8) == AUDIO_OP_RESUME && ev(0, 11) == 1.5f && world_audio_shot_ms(a) == 1500;
+            bliss_audio_events_clear();
+            world_audio_shot_stop(a, 300);
+            world_audio_shot_stop(a, 300);                       // dead: nothing
+            const bool ok_stop = g_audio_event_count == 1 && ev(0, 8) == AUDIO_OP_STOP && ev(0, 9) == 0.3f && world_audio_shot_state(a) == SHOT_DEAD;
+            bliss_audio_shot_note(b, SHOT_FAILED, 0);
+            const bool ok_fail = world_audio_shot_state(b) == SHOT_FAILED;
+            bliss_audio_shot_note(b, 0, 0);
+            bool ok_cap = world_audio_shot_state(b) == SHOT_DEAD && world_audio_shot_2d("", 3) == 0;
+            int held = 0, last = 0;
+            while (const int h = world_audio_shot_2d("smoke_blip", 3)) { last = h; ++held; }
+            ok_cap = ok_cap && held == int(AUDIO_SHOT_CAP);
+            smoke_scene();
+            g_engine.reset_sim();
+            const bool ok_reset = world_audio_shot_state(last) == SHOT_DEAD;
+            bliss_audio_events_clear();
+            if (!ok_start || !ok_note || !ok_pause || !ok_resume || !ok_stop || !ok_fail || !ok_cap || !ok_reset) {
+                std::fprintf(stderr, "audio shots: start %d note %d pause %d resume %d stop %d fail %d cap %d reset %d\n",
+                             ok_start, ok_note, ok_pause, ok_resume, ok_stop, ok_fail, ok_cap, ok_reset); return 1;
+            }
+            std::printf("audio shots OK: one long sound by its handle, held and taken up again from a point, stopped, ended, "
+                        "refused past %u, forgotten with the world\n", AUDIO_SHOT_CAP);
         }
         // the player's mix and the game's duck are different things: a ramped set is saved
         // into the mix, a duck never is

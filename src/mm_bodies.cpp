@@ -841,6 +841,16 @@ void body_cmd(int op, int pe, int a, int b) {
             if (n < 3) w = i32((u32(w) & ~(3u << sh)) | (u32(n + 1) << sh));
         }
         break;
+    case OP_HEARD: {                                   // a line of the narration heard this run
+        int at = -1;
+        for (int i = MM_VOICE_CAP - 1; i >= 0; --i) {
+            if (p->voice_heard[i] == a) { at = -1; break; }
+            if (!p->voice_heard[i]) at = i;
+        }
+        if (a && at >= 0) p->voice_heard[at] = a;
+        if ((b == 1 || b == 2) && !p->voice_version) p->voice_version = b;
+        break;
+    }
     case OP_UPGRADE: {
         const SpellDef* s = spell_of(u32(a));
         if (!s) return;
