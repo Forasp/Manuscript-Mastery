@@ -3,15 +3,18 @@
 //
 //   BLISS_PORT=8318 BLISS_CHROMIUM=<edge> node tests/e2e_project_fonts.js [--shots dir]
 //
-// A scratch copy of the `sample` fixture project lists three fonts in project.json:
+// A scratch copy of the `sample` fixture project lists its fonts in project.json:
 //   "Bliss Test Block"   a static font whose letters are blocks twice an em wide
 //   "Bliss Test Var"     a VARIABLE font, one [wght] axis 100..900, its letters 1 em wide at 100
 //                        and 2 at 900 (the file is named BlissTestVar[wght].ttf: brackets in a URL)
+//   "Bliss Feature On"   a font with an OpenType feature (lnum) that halves its letters' width, listed
+//   "Bliss Feature Off"  twice: with "features": ["lnum"], and without
 //   "Bliss Missing"      a file that is not there
-// (both fonts are made by tests/fixtures/make_test_fonts.js), and a scene of labels, each one
+// (the fonts are made by tests/fixtures/make_test_fonts.js), and a scene of labels, each one
 // colour, each the same text:
 //   white    the UI font (no family)          red      UiText font "Bliss Test Block"
 //   green    "Bliss Test Var" at weight 100   blue     "Bliss Test Var" at weight 900
+//   orange   "Bliss Feature On"              azure    "Bliss Feature Off"
 //   yellow   "Bliss Missing" (falls back)     magenta  a UiRichText whose base font is the block
 //   cyan     a UiRichText in the UI font with <font=Bliss Test Block> markup around its text
 // The width each colour covers on screen PROVES which font drew it: the block ~2.5x the UI font,
@@ -42,7 +45,10 @@ const LABELS = [   // name, colour (fg milli), font, weight, rgb test for its pi
   ['var100', [0, 1000, 0], 'Bliss Test Var', 100000, p => p[1] > 180 && p[0] < 70 && p[2] < 70],
   ['var900', [0, 0, 1000], 'Bliss Test Var', 900000, p => p[2] > 180 && p[0] < 70 && p[1] < 70],
   ['missing', [1000, 1000, 0], 'Bliss Missing', 400000, p => p[0] > 180 && p[1] > 180 && p[2] < 70],
+  ['featOn', [1000, 500, 0], 'Bliss Feature On', 400000, p => p[0] > 200 && p[1] > 100 && p[1] < 155 && p[2] < 70],
+  ['featOff', [0, 500, 1000], 'Bliss Feature Off', 400000, p => p[2] > 200 && p[1] > 100 && p[1] < 155 && p[0] < 70],
 ];
+const LOADED = ['Bliss Feature Off', 'Bliss Feature On', 'Bliss Test Block', 'Bliss Test Var'];
 function scene() {
   const rect = (y, h) => `<c n="RectTransform" visible="1000" interactive="0" anchor_min_x="0" anchor_min_y="0" anchor_max_x="0" anchor_max_y="0" ` +
     `offset_l="20000" offset_t="${y}" offset_r="-1220000" offset_b="${-(y + h)}" pivot_x="500" pivot_y="500" clip="0" rotation="0"/>`;
@@ -103,6 +109,8 @@ function judge(where, w) {
   else bad(`${where}: the block-font label is ${r('block', 'fallback').toFixed(2)}x the UI font's width, want > 2`);
   if (Math.abs(r('var900', 'var100') - 2) < 0.25) ok(`${where}: the variable font's weight axis answers text_weight (900 is ${r('var900', 'var100').toFixed(2)}x 100)`);
   else bad(`${where}: the variable font at 900 is ${r('var900', 'var100').toFixed(2)}x its width at 100, want ~2`);
+  if (Math.abs(r('featOff', 'featOn') - 2) < 0.1) ok(`${where}: "features" turns a font feature on (the label is ${r('featOff', 'featOn').toFixed(2)}x as wide without it)`);
+  else bad(`${where}: the label without the font feature is ${r('featOff', 'featOn').toFixed(2)}x the one with it, want 2`);
   if (Math.abs(r('missing', 'fallback') - 1) < 0.08) ok(`${where}: a family whose file is missing falls back to the UI font`);
   else bad(`${where}: the missing family drew ${r('missing', 'fallback').toFixed(2)}x the UI font's width, want 1`);
   if (r('rich', 'fallback') > 2.0) ok(`${where}: rich text's base font resolves the project font (${r('rich', 'fallback').toFixed(2)}x)`);
@@ -110,15 +118,15 @@ function judge(where, w) {
   if (r('markup', 'fallback') > 2.0) ok(`${where}: rich text's <font=...> markup resolves the project font (${r('markup', 'fallback').toFixed(2)}x)`);
   else bad(`${where}: the <font=> markup text is ${r('markup', 'fallback').toFixed(2)}x the UI font's width, want > 2`);
 }
-// tried every font it was given: the editor reads project.json (three entries, one missing); the
-// player page reads the published index, which carries the two publish could stage
+// tried every font it was given: the editor reads project.json (five entries, one missing); the
+// player page reads the published index, which carries the four publish could stage
 const settled = n => typeof PROJECT_FONTS !== 'undefined' && PROJECT_FONTS.loaded.length + PROJECT_FONTS.failed.length >= n;
 const fontState = () => ({ loaded: PROJECT_FONTS.loaded.slice().sort(), failed: PROJECT_FONTS.failed.slice().sort(),
   check: document.fonts.check('30px "Bliss Test Block"') && document.fonts.check('900 30px "Bliss Test Var"') });
 function judgeLoad(where, s, warnings, missingTried) {
   const failed = missingTried ? ['Bliss Missing'] : [];
-  if (JSON.stringify(s.loaded) === JSON.stringify(['Bliss Test Block', 'Bliss Test Var']) && JSON.stringify(s.failed) === JSON.stringify(failed) && s.check)
-    ok(`${where}: two project fonts registered (document.fonts.check)` + (missingTried ? ', the missing one reported' : ''));
+  if (JSON.stringify(s.loaded) === JSON.stringify(LOADED) && JSON.stringify(s.failed) === JSON.stringify(failed) && s.check)
+    ok(`${where}: the project fonts registered (document.fonts.check)` + (missingTried ? ', the missing one reported' : ''));
   else bad(`${where}: fonts ${JSON.stringify(s)}`);
   if (missingTried && !warnings.some(w => /Bliss Missing/.test(w) && /falls back/.test(w))) bad(`${where}: no warning names the missing font`);
   else if (missingTried) ok(`${where}: the missing font is named in a warning, and the page went on`);
@@ -134,6 +142,7 @@ function judgeLoad(where, s, warnings, missingTried) {
     fs.mkdirSync(FD, { recursive: true });
     fs.writeFileSync(path.join(FD, 'BlissTestBlock.ttf'), buildFont('Bliss Test Block', false));
     fs.writeFileSync(path.join(FD, 'BlissTestVar[wght].ttf'), buildFont('Bliss Test Var', true));
+    fs.writeFileSync(path.join(FD, 'BlissTestFeature.ttf'), buildFont('Bliss Test Feature', false, true));
     fs.writeFileSync(path.join(proj.dir, 'scenes', 'fonts.bscene'), scene());
     const pjPath = path.join(proj.dir, 'project.json');
     const pj = JSON.parse(fs.readFileSync(pjPath, 'utf8'));
@@ -142,6 +151,8 @@ function judgeLoad(where, s, warnings, missingTried) {
     pj.fonts = [
       { family: 'Bliss Test Block', src: 'assets/fonts/BlissTestBlock.ttf' },
       { family: 'Bliss Test Var', src: 'assets/fonts/BlissTestVar[wght].ttf' },          // weight: the whole axis
+      { family: 'Bliss Feature On', src: 'assets/fonts/BlissTestFeature.ttf', features: ['lnum'] },
+      { family: 'Bliss Feature Off', src: 'assets/fonts/BlissTestFeature.ttf' },
       { family: 'Bliss Missing', src: 'assets/fonts/BlissMissing.ttf' },
     ];
     fs.writeFileSync(pjPath, JSON.stringify(pj, null, 2) + '\n');
@@ -174,12 +185,12 @@ function judgeLoad(where, s, warnings, missingTried) {
         index: typeof INDEX !== 'undefined' ? INDEX.start : null }))) + ' errors ' + g.errors.slice(0, 3).join(' | ') +
         ' warnings ' + g.warnings.slice(0, 3).join(' | '));
     });
-    await g.waitForFunction(settled, 2, W);
+    await g.waitForFunction(settled, 4, W);
     judgeLoad('player page', await g.evaluate(fontState), g.warnings, false);
     const idx = await g.evaluate(() => INDEX.fonts);
-    if (!Array.isArray(idx) || idx.length !== 2 || !idx.some(f => f.file === 'BlissTestVar[wght].ttf'))
+    if (!Array.isArray(idx) || idx.length !== 4 || !idx.some(f => f.file === 'BlissTestVar[wght].ttf'))
       bad('player page: the published index lists ' + JSON.stringify(idx));
-    else ok('publish staged the two fonts beside the scenes (the missing one left out), the bracketed name intact');
+    else ok('publish staged the four fonts beside the scenes (the missing one left out), the bracketed name intact');
     await g.waitForFunction(() => !document.getElementById('loadnote'), null, W);        // the boot is over
     await g.evaluate(() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))));
     console.log('  [player page] labels ' + JSON.stringify(await labelFonts(g)));
@@ -195,10 +206,10 @@ function judgeLoad(where, s, warnings, missingTried) {
       const b = await page();
       await b.goto(`${BASE}/api/dist/${path.basename(j.out)}?project=${proj.name}`, { waitUntil: 'domcontentloaded', timeout: 120000 });
       await b.waitForFunction(() => typeof engineReady !== 'undefined' && engineReady && typeof PROJECT_FONTS !== 'undefined' &&
-        PROJECT_FONTS.loaded.length >= 2, null, W).catch(() => {});
+        PROJECT_FONTS.loaded.length >= 4, null, W).catch(() => {});
       const st = await b.evaluate(() => ({ loaded: PROJECT_FONTS.loaded.slice().sort(), embedded: (window.BLISS_PROJECT && BLISS_PROJECT.fonts || []).map(f => !!f.data) }));
-      if (JSON.stringify(st.loaded) === JSON.stringify(['Bliss Test Block', 'Bliss Test Var']) && st.embedded.length === 2 && st.embedded.every(Boolean)) {
-        ok('built page: both fonts embedded and registered (nothing fetched)');
+      if (JSON.stringify(st.loaded) === JSON.stringify(LOADED) && st.embedded.length === 4 && st.embedded.every(Boolean)) {
+        ok('built page: the fonts embedded and registered (nothing fetched)');
         await b.evaluate(() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))));
         console.log('  [built page] labels ' + JSON.stringify(await labelFonts(b)));
         judge('built page', await widths(b, 'built'));
@@ -213,7 +224,7 @@ function judgeLoad(where, s, warnings, missingTried) {
     await e.waitForSelector(`[data-open="${proj.name}"]`, { timeout: 30000 });
     await e.click(`[data-open="${proj.name}"]`);
     await e.waitForFunction(n => typeof PROJ !== 'undefined' && PROJ.name === n, proj.name, W);
-    await e.waitForFunction(settled, 3, W);
+    await e.waitForFunction(settled, 5, W);
     judgeLoad('editor', await e.evaluate(fontState), e.warnings, true);
     const bad404 = await e.evaluate(async n => (await fetch('/api/project_font/' + n + '?src=' + encodeURIComponent('../../server/serve.py'))).status, proj.name);
     if (bad404 !== 400) bad(`editor: /api/project_font answered ${bad404} for a path outside the project, want 400`);
