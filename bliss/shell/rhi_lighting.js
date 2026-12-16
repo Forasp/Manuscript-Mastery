@@ -3345,8 +3345,9 @@ const BlissLighting = (() => {
     return true;
   }
   // BOOT ORDER (2026-12-11, the lead after GH3e: 215 boot maps took until 41 s, p50 31 s). Three stages from the first
-  // streamed frame: 0 until every material on screen is in ("first view"), 1 until every material of the drawn rooms
-  // is in ("start room"), 2 after. Before stage 2 nothing for the rooms a portal away is fetched, neither their maps
+  // streamed frame: 0 until every material on screen has its BASE MAP on the GPU ("first view"; 2026-12-16: all its maps
+  // until then, which now come after the whole room's base maps), 1 until every material of the drawn rooms is in whole
+  // ("start room"), 2 after. Before stage 2 nothing for the rooms a portal away is fetched, neither their maps
   // (TQ prio >= 1) nor their meshes (AQ prio >= 1, game.html's neighbour meshes): they shared the browser's six
   // connections with the first view's maps. In stage 0 the upload throttle is off (no fetch gate, no transient cap,
   // 12 ms of a frame: BlissWebGPU.setBootFocus). Each stage also ends on its own after STAGE_MS, so nothing waits for
@@ -3386,7 +3387,8 @@ const BlissLighting = (() => {
     // the sets are taken at the first scan that sees the screen's materials (the view is known a frame after the first)
     if (!BOOT.view && onScreen.size) { BOOT.view = [...onScreen]; BOOT.room = [...drawn]; }
     const done = names => names.every(n => { const e = MS.get(n); return !e || e.state === 'resident'; });
-    if (BOOT.view && !BOOT.viewAt && done(BOOT.view)) BOOT.viewAt = now;
+    const based = names => names.every(n => !MS.has(n) || BlissWebGPU.materialBaseIn(n));
+    if (BOOT.view && !BOOT.viewAt && based(BOOT.view)) BOOT.viewAt = now;
     if (BOOT.room && !BOOT.roomAt && done(BOOT.room)) BOOT.roomAt = now;
     if (BOOT.stage === 0 && (BOOT.viewAt || now - BOOT.t0 > STAGE_MS[0])) bootStage(1, now);
     if (BOOT.stage === 1 && (BOOT.roomAt || now - BOOT.t0 > STAGE_MS[1])) bootStage(2, now);
@@ -3432,7 +3434,8 @@ const BlissLighting = (() => {
       // more maps in flight than the 6 connections a host gets queued AHEAD of the asset queue's meshes, and the first
       // view and start room came later (2.7 -> 3.3 s, 3.5 -> 5.7 s). An on-screen map (prio -1) and every asset stay
       // High; the rest of the maps are Low, so the browser hands a free connection to what the screen needs first.
-      fetch(it.url, Q === TQ && !(it.prio < 0) ? { priority: 'low' } : undefined).then(r => {
+      // 2026-12-16 (mapPrio): the drawn rooms' base maps (prio <= 0) are High, every detail map Low.
+      fetch(it.url, Q === TQ && it.prio > 0 ? { priority: 'low' } : undefined).then(r => {
         it.tGot = performance.now();                                   // the response's headers
         if (!r.ok) { const e = new Error('HTTP ' + r.status); e.status = r.status; throw e; }
         if (it.kind !== 'bitmap') return decode(it.kind, r);
@@ -3477,6 +3480,11 @@ const BlissLighting = (() => {
   // value, or null once it has failed for good (and been named in a warning).
   function fetchAsset(url, prio, label, kind) { return tqRequest(url, prio, label, kind, AQ).promise; }
   function assetStats() { return { ...AQ.stats, inFlight: AQ.active, queued: AQ.queue.length, fetches: AQ.max }; }
+  // EVERY DRAWN MATERIAL'S BASE MAP BEFORE ANY DETAIL MAP (2026-12-16: a room whose base maps wait is plain pale shapes; what
+  // the player faced got its normal and orm maps before the walls behind had any colour). prio is the material's: -1 on
+  // screen, 0 in a drawn room, 1 a portal away. Base -1, 0, 1; the other maps 0.25, 0.5, 1.25, so whatever a drawn room needs
+  // stays under 1 (bootHolds).
+  const mapPrio = (prio, detail) => !detail ? prio : prio < 0 ? 0.25 : prio < 1 ? 0.5 : prio + 0.25;
   function tqSetPrio(it, prio, d) {
     if (it.started || it.cancelled) return;
     if (prio < it.prio) { it.prio = prio; TQ.sorted = false; }
@@ -3564,23 +3572,26 @@ const BlissLighting = (() => {
     e.state = 'loading'; e.prio = prio; e.tier = tier | 0;
     e.dtier = Math.max(e.tier, dtier === undefined ? e.tier : dtier | 0);
     const items = onlyDetail ? e.items : (e.items = []);       // a detail-only reload adds to what is in flight
-    const one = (f, p) => {
+    const one = (f, detail) => {
       if (!(typeof f === 'string' && f)) return Promise.resolve(null);
       const url = e.urlFor(f);
       if (!url) return Promise.resolve(null);
-      const it = tqRequest(url, p, `${e.name}: ${f}`, undefined, undefined, e.dist);
+      const it = tqRequest(url, mapPrio(prio, detail), `${e.name}: ${f}`, undefined, undefined, e.dist);
+      it.detail = detail;                                                  // (a better priority keeps it behind the base maps)
       items.push(it);
       return it.promise;
     };
     // VARIANTS: base_maps / normal_maps / orm_maps / emissive_maps (lists) are layers, one per
     // variant (index = variant); a map with no list is base_map etc., shared by every variant.
-    // The base layers first: base before the other maps.
-    const map = (listKey, oneKey, p) => Array.isArray(def[listKey]) && def[listKey].length
-      ? Promise.all(def[listKey].map(f => one(f, p))) : (def[oneKey] ? one(def[oneKey], p) : null);
+    // The base layers first: base before the other maps (mapPrio). A reload at another size of a base map that is already
+    // drawn waits with the detail maps: it only sharpens what is there.
+    const sharper = !!keep && BlissWebGPU.materialBaseIn(e.name);
+    const map = (listKey, oneKey, detail) => Array.isArray(def[listKey]) && def[listKey].length
+      ? Promise.all(def[listKey].map(f => one(f, detail))) : (def[oneKey] ? one(def[oneKey], detail) : null);
     const images = onlyDetail
-      ? { normal: map('normal_maps', 'normal_map', prio + 0.25), orm: map('orm_maps', 'orm_map', prio + 0.25) }
-      : { base: map('base_maps', 'base_map', prio), normal: map('normal_maps', 'normal_map', prio + 0.25),
-          orm: map('orm_maps', 'orm_map', prio + 0.25), emissive: map('emissive_maps', 'emissive_map', prio + 0.25) };
+      ? { normal: map('normal_maps', 'normal_map', true), orm: map('orm_maps', 'orm_map', true) }
+      : { base: map('base_maps', 'base_map', sharper), normal: map('normal_maps', 'normal_map', true),
+          orm: map('orm_maps', 'orm_map', true), emissive: map('emissive_maps', 'emissive_map', true) };
     // K (the director's deferred fallback; ?detailcap=N or lighting.detail_cap: the normal and orm maps never above N a side, near or
     // not; pinned / atlas materials untouched): the detail tier's dim, capped
     let dd = TIER_DIM[e.dtier] || 0;
@@ -3637,7 +3648,7 @@ const BlissLighting = (() => {
       else if (dtier !== (e.dtier | 0)) { ST.detailChanges = (ST.detailChanges || 0) + 1; msLoad(e, Math.min(prio, e.prio), tier, true, dtier, mapsIn(e)); }
       else {                                                                // waiting: a better priority, and the use's distance now
         const better = prio < e.prio; if (better) e.prio = prio;
-        for (const it of e.items) tqSetPrio(it, better ? prio : Infinity, d);
+        for (const it of e.items) tqSetPrio(it, better ? mapPrio(prio, it.detail) : Infinity, d);
       }
     };
     const onScreen = new Set(), drawn = new Set();

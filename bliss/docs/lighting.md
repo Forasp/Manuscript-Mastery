@@ -1171,8 +1171,10 @@ and most objects drew without their images. It was intermittent, depending on ho
 requests drained. Both shells now stream:
 
 - **One queue for every image** (`rhi_lighting.js`). At most `texture_fetches` (6) are in flight
-  at a time. The rest wait their turn by priority: what is on screen this frame, then the awake
-  rooms, then the rooms one portal away; base maps go before the other maps. A refused, dropped
+  at a time. The rest wait their turn by priority: the base maps of what is on screen this frame,
+  then of everything else in the awake rooms; then those rooms' other maps, on screen first; then
+  the rooms one portal away, base maps first. So a drawn room has its colours all round before
+  anything in it gets its detail (2026-12-16). A refused, dropped
   or overloaded request (no status, 408, 429, 5xx) is retried with backoff, up to five times.
   A 404 is not retried. A layer that still fails keeps its place, filled from the first good
   image so later variants do not slide, and the warning names the file.
