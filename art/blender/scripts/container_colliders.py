@@ -49,6 +49,16 @@ def map_drawer(W=1.24, D=0.86, h=0.11):
     return b
 
 
+def chair_drawer(W=0.54, h=0.14, D=0.34, t=0.018, x1=0.245, z0=0.012, z1=0.1):
+    # the reading chair's drawer (chronicle-stacks.chair-drawer): its front -t..0 in y, its tray 0..D; all but the front is inside
+    # the chair's base while it is shut
+    b = _shell('ChairDrawer', -x1, 0.0, x1, D, z0 + 0.008, z1, 0.012)
+    b[1] = ('COL_ChairDrawer_Front', (-W / 2, -t, 0.0), (W / 2, 0.0, h))
+    b[3] = ('COL_ChairDrawer_Left', (-x1, 0.0, z0 + 0.008), (-x1 + 0.012, D - 0.012, z1))    # the sides run to the front
+    b[4] = ('COL_ChairDrawer_Right', (x1 - 0.012, 0.0, z0 + 0.008), (x1, D - 0.012, z1))
+    return b
+
+
 def great_lectern(W=0.7, D=0.544, bed=0.956, lid0=1.157, wall=0.015):
     # the Reading Room's Great Lectern (reading-room.lectern-case): its base and column as before; the sloped glass case,
     # a solid hull till round 41, hollowed: solid up to the bed the Falconer's Word lies on (its underside, 0.956), walls
@@ -64,7 +74,7 @@ def great_lectern(W=0.7, D=0.544, bed=0.956, lid0=1.157, wall=0.015):
 
 
 CONTAINERS = {'SM_DisplayCase_Lid': display_case_lid, 'SM_TeaChest_117_Open': tea_chest_open, 'SM_SeaChest': sea_chest,
-              'SM_MapDrawer': map_drawer, 'SM_GreatLectern': great_lectern}
+              'SM_MapDrawer': map_drawer, 'SM_ChairDrawer': chair_drawer, 'SM_GreatLectern': great_lectern}
 
 
 def boxes(mesh):
