@@ -1849,6 +1849,7 @@ static void idle_fall_check() {
     ticks(2);
 }
 #include "slice_stuck.inc"
+#include "slice_labels.inc"
 #include "slice_lid.inc"
 #include "slice_reach.inc"
 // WHAT THE CROSSHAIR IS ON IS WHAT IS PICKED, and a book is in the hands at its own size (the v0.1.2 playtest: a red book
@@ -2018,6 +2019,8 @@ static void pick_and_size_check() {
                     std::chrono::duration<double, std::milli>(std::chrono::steady_clock::now() - t1).count() / 400.0, sink < 0 ? " " : "", int(all.size()));
     }
 }
+#include "slice_menus.inc"
+#include "slice_flung.inc"
 static const char* turning_snap_path() {
     const char* e = std::getenv("MM_SLICE_SAVE_TURNING");
     return e && *e ? e : MM_PROJECT_DIR "/../build/slice-snapshots/turning.snap";
@@ -2209,8 +2212,51 @@ int main() {
         std::printf("mm_slice: %d checks, %d failed\n", g_checks, g_fail);
         return g_fail;
     }
+    if (const char* th = std::getenv("MM_SLICE_THROWN_ONLY"); th && *th == '1') {   // (a v0.1.5 New Game Plus, its thrown things brought home)
+        thrown_check();
+        std::printf("mm_slice: %d checks, %d failed\n", g_checks, g_fail);
+        return g_fail;
+    }
     if (const char* rc = std::getenv("MM_SLICE_REACH"); rc && *rc == '1') {   // (every item in the house, looked for from where a keeper walks)
         g_pl = E("Librarian");
+        ticks(20);
+        lost_and_found();
+        if (const char* ss = std::getenv("MM_SLICE_REACH_SEEDS"); ss && *ss) {   // ...on floors the run's seed has shuffled: "1,2,3"
+            int bad = 0;
+            for (const char* c = ss; *c; c = std::strchr(c, ',') ? std::strchr(c, ',') + 1 : "") {
+                CHECK(load_scene());
+                g_pl = E("Librarian");
+                ticks(3);
+                std::unordered_map<int, Vec3fp> was;
+                auto& cs = game::W_comps();
+                for (u32 i = 0; i < cs.instance_count(u32(T.item)); ++i) {
+                    const int e = cs.instance_entity(u32(T.item), i);
+                    if (I(e)->mode == IM_LOOSE || I(e)->mode == IM_FALLING) was[e] = world_pos(e);
+                }
+                shuffle_house(i32(std::strtoul(c, nullptr, 10)));
+                const int b = house_reach();
+                // (and it IS shuffled, room by room: not the authored floor, which the check passes too)
+                std::map<std::string, std::pair<int, int>> by;
+                int moved = 0, all = 0;
+                for (const auto& [e, p] : was) {
+                    const Vec3fp d = world_pos(e) - p;
+                    const bool m = std::hypot(stuck_f(d.x), stuck_f(d.z)) > 0.5f;
+                    auto& r = by[room_at(p) >= 0 ? object_name(room_at(p)) : "-"];
+                    ++r.second; r.first += m; ++all; moved += m;
+                }
+                for (const auto& [nm, r] : by) std::printf("  (seed %s: %s: %d of %d things moved)\n", std::string(c, std::strcspn(c, ",")).c_str(), nm.c_str(), r.first, r.second);
+                std::printf("reach: seed %d: %d of %d things moved\n", int(std::strtoul(c, nullptr, 10)), moved, all);
+                CHECK(moved * 5 > all);                      // (a drift of hundreds finds no place so large and stays)
+                int still = 0;
+                for (const auto& [nm, r] : by) still += r.first == 0 && r.second > 20;
+                CHECK(still <= 1);                           // (the Vestibule: its box goes down to the Undercroft, and it has never been shuffled)
+                std::printf("reach: seed %d: %d out of reach\n", int(std::strtoul(c, nullptr, 10)), b);
+                bad += b;
+            }
+            CHECK_EQ(bad, 0);
+            std::printf("mm_slice: %d checks, %d failed\n", g_checks, g_fail);
+            return g_fail;
+        }
         CHECK_EQ(house_reach(), 0);
         // ...and in a save from before any of it was put right (v0.1.2's), loaded as the game loads one
         const std::vector<unsigned char> old = stuck_file(MM_PROJECT_DIR "/../tests/fixtures/saves/v012_stuck_in_chair.sav");
@@ -2226,6 +2272,24 @@ int main() {
     if (const char* ld = std::getenv("MM_SLICE_LID_ONLY"); ld && *ld == '1') {   // (the Book Drop's lid: seconds)
         g_pl = E("Librarian");
         drop_lid_check();
+        std::printf("mm_slice: %d checks, %d failed\n", g_checks, g_fail);
+        return g_fail;
+    }
+    if (const char* lb = std::getenv("MM_SLICE_LABELS_ONLY"); lb && *lb == '1') {   // (the cases' labels: seconds)
+        g_pl = E("Librarian");
+        labels_check();
+        std::printf("mm_slice: %d checks, %d failed\n", g_checks, g_fail);
+        return g_fail;
+    }
+    if (const char* mn = std::getenv("MM_SLICE_MENUS_ONLY"); mn && *mn == '1') {   // (the menus before and after a load: seconds)
+        g_pl = E("Librarian");
+        menus_after_load_check();
+        std::printf("mm_slice: %d checks, %d failed\n", g_checks, g_fail);
+        return g_fail;
+    }
+    if (const char* fl = std::getenv("MM_SLICE_FLUNG_ONLY"); fl && *fl == '1') {   // (a box taken from under a book: seconds)
+        flung_check();
+        flung_heaps();
         std::printf("mm_slice: %d checks, %d failed\n", g_checks, g_fail);
         return g_fail;
     }
@@ -3570,7 +3634,34 @@ int main() {
                 CHECK(load_scene());
                 ticks(20);
                 g_pl = E("Librarian");
+                lost_and_found();
                 CHECK_EQ(house_reach(), 0);                  // (every item in the house, within a keeper's reach)
+                thrown_check();
+                if (n > 0) { std::memcpy(bliss_snapshot_buffer(), was.data(), was.size()); CHECK(bliss_snapshot_restore(n)); }
+                g_pl = E("Librarian");
+            }
+            {   // (a box taken from under a heap: it loads, so the world is put back after)
+                const int n = bliss_snapshot_write();
+                CHECK(n > 0);
+                const std::vector<unsigned char> was(bliss_snapshot_buffer(), bliss_snapshot_buffer() + (n > 0 ? n : 0));
+                flung_check();
+                flung_heaps();
+                if (n > 0) { std::memcpy(bliss_snapshot_buffer(), was.data(), was.size()); CHECK(bliss_snapshot_restore(n)); }
+                g_pl = E("Librarian");
+            }
+            {   // (the cases' labels: it loads, so the world is put back after)
+                const int n = bliss_snapshot_write();
+                CHECK(n > 0);
+                const std::vector<unsigned char> was(bliss_snapshot_buffer(), bliss_snapshot_buffer() + (n > 0 ? n : 0));
+                labels_check();
+                if (n > 0) { std::memcpy(bliss_snapshot_buffer(), was.data(), was.size()); CHECK(bliss_snapshot_restore(n)); }
+                g_pl = E("Librarian");
+            }
+            {   // (the menus before and after a load: it loads, so the world is put back after)
+                const int n = bliss_snapshot_write();
+                CHECK(n > 0);
+                const std::vector<unsigned char> was(bliss_snapshot_buffer(), bliss_snapshot_buffer() + (n > 0 ? n : 0));
+                menus_after_load_check();
                 if (n > 0) { std::memcpy(bliss_snapshot_buffer(), was.data(), was.size()); CHECK(bliss_snapshot_restore(n)); }
                 g_pl = E("Librarian");
             }

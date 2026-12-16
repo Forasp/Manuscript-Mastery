@@ -789,14 +789,17 @@ void held_cover_apply(int e, const char* want, std::string& shown) {
 // the other way (Held::across: the plain covers, held_of), 180 degrees about the stack's across (+Y), front cover up. Each turn keeps the book
 // where it was: about +X its height runs to -Y from its base (offset across +h/2), about +Y it runs to +Y (-h/2). A sheet
 // (the letter under the books) lies flat on the stack: its face's normal is its own +Y, turned onto the stack's up
-void seat_on_stack(int e, float under, const Held& hd) {
-    if (hd.doc) game::world_attach_offset(e, under + 0.002f, 0, 0, 0, 0, -90);
-    else if (hd.across) game::world_attach_offset(e, under + hd.t / 2, -hd.h / 2, 0, 0, 180, 0);
-    else game::world_attach_offset(e, under + hd.t / 2, hd.h / 2, 0, 180, 0, 0);
+void seat_on_stack(int e, float under, const Held& hd, const float* off = nullptr) {     // off: up, left and toward the eye, m
+    const float u = off ? off[0] : 0.f, l = off ? off[1] : 0.f, t = off ? off[2] : 0.f;
+    if (hd.doc) game::world_attach_offset(e, under + 0.002f + u, l, t, 0, 0, -90);
+    else if (hd.across) game::world_attach_offset(e, under + hd.t / 2 + u, -hd.h / 2 + l, t, 0, 180, 0);
+    else game::world_attach_offset(e, under + hd.t / 2 + u, hd.h / 2 + l, t, 180, 0, 0);
 }
 
 char g_held_material[256] = "";                  // (e2e: "<the held material wanted>|<the one set>", mm_debug_held_material)
 
+constexpr float TALL_SWING_M = 0.030f;           // taller than one case box by this: no reach that swings it (four thin books still reach)
+constexpr float FLY_MS = 300.f;                  // ...and the book's own way onto the stack, or off it into its slot
 constexpr float STACK_TOP_M = 0.100f;            // the tallest the hands hold a stack before it grows downward: one case box
 float g_hands_drop = 0.f;                        // (tests: how far down they are, m)
 void hands_frame(int pe, const PlayerState* p, const float* eye, float yaw, float pitch, float dt_ms) {
@@ -991,6 +994,8 @@ void hands_frame(int pe, const PlayerState* p, const float* eye, float yaw, floa
     // held, or its walk or sprint while moving (fp-arms 99dd1d19, docs/hands-spec.md). Read from what changed since the last
     // frame (the sim is untouched: this is the hands' own reading of it)
     static int held_was = -1, place_seen = -1, bag_was = 0, stack_was = 0, held_ticks_was = 0;
+    static float fly_ms = 0.f, fly_from[3] = {}, out_ms = 0.f, out_from[3] = {};
+    static int fly_item = -1, out_item = -1;
     static float one_shot_ms = 0.f, one_shot_t = 0.f;
     static const char* one_shot = nullptr;
     static int one_shot_item = -1;                 // (FP-17: the book a pickup one-shot carries)
@@ -1015,6 +1020,7 @@ void hands_frame(int pe, const PlayerState* p, const float* eye, float yaw, floa
         one_shot_item = -1;
         loop_now[0] = 0;
         g_hands_cast = g_hands_turn = false;
+        fly_item = out_item = -1;
     }
     const char* once = nullptr;
     int once_frames = 0;
@@ -1043,6 +1049,55 @@ void hands_frame(int pe, const PlayerState* p, const float* eye, float yaw, floa
     if (g_hands_turn) {                            // a page turned while reading: 30 frames, the page over at 15
         if (p->reading >= 0) { once = read_turn_clip(reading_layout_of(p->reading)); once_frames = 30; }
         g_hands_turn = false;
+    }
+    // A TALL STACK IS NOT SWUNG ABOUT (filmed with three case boxes: the pickup's and the shelving's reach carried the whole
+    // stack up over the crosshair, tilted, and the reaching hand was off the screen): it keeps its hold, and eases to its
+    // new height. A throw, a cast, a page and a book twisting free are still played
+    // The book itself is drawn on its way: from where it lay onto the top of the stack, and from there into its slot
+    const float fwd[3] = { -std::cos(b) * std::sin(a), std::sin(b), -std::cos(b) * std::cos(a) }, right[3] = { std::cos(a), 0.f, -std::sin(a) };
+    float top_at[3];                                       // about where the top of the stack is drawn
+    for (int k = 0; k < 3; ++k) top_at[k] = eye[k] + fwd[k] * 0.45f - up[k] * 0.16f;
+    if (once && (drop_to > TALL_SWING_M || drop > TALL_SWING_M)) {
+        const bool from_bag = !std::strcmp(once, "bag_out"), taken = from_bag || !std::strncmp(once, "pickup_", 7), shelved = !std::strcmp(once, "reach_shelve");
+        if (taken && p->held >= 0) {
+            const ItemState* it = state_of<ItemState>(T.item, p->held);
+            const float at[3] = { it ? float(it->home_x) / 1000.f : top_at[0], it ? float(it->home_y) / 1000.f : top_at[1], it ? float(it->home_z) / 1000.f : top_at[2] };
+            float d2 = 0.f;
+            for (int k = 0; k < 3; ++k) {                  // (the bag hangs at the right hip)
+                fly_from[k] = from_bag ? right[k] * 0.35f - up[k] * 0.45f : at[k] - top_at[k];
+                d2 += fly_from[k] * fly_from[k];
+            }
+            fly_item = d2 < 9.f ? p->held : -1;            // (called from afar by a spell: it is simply there)
+            fly_ms = FLY_MS;
+        }
+        if (shelved && held_was >= 0) {
+            out_item = held_was;
+            out_ms = FLY_MS;
+            for (int k = 0; k < 3; ++k) out_from[k] = top_at[k];
+        }
+        if (taken || shelved || !std::strcmp(once, "bag_in")) once = nullptr;
+    }
+    if (out_item >= 0) {                                   // into its slot: drawn from the stack to where it now stands
+        const ItemState* it = state_of<ItemState>(T.item, out_item);
+        out_ms -= dt_ms;
+        if (out_ms <= 0.f || !it || it->mode != IM_SLOTTED) out_item = -1;
+        else {
+            const float t = 1.f - out_ms / FLY_MS, s = t * t * (3.f - 2.f * t);
+            const Vec3fp w = world_pos(out_item);
+            const float to[3] = { w.x.to_float_presentation_only(), w.y.to_float_presentation_only(), w.z.to_float_presentation_only() };
+            const float* now = game::world_render_pos(out_item);
+            game::world_render_nudge(out_item, out_from[0] + (to[0] - out_from[0]) * s - now[0], out_from[1] + (to[1] - out_from[1]) * s - now[1],
+                                     out_from[2] + (to[2] - out_from[2]) * s - now[2]);
+        }
+    }
+    float fly[3] = { 0.f, 0.f, 0.f };                      // the held book's way still to go: up, left, toward the eye
+    if (fly_item >= 0) {
+        fly_ms -= dt_ms;
+        if (fly_ms <= 0.f || p->held != fly_item) fly_item = -1;
+        else {
+            const float t = 1.f - fly_ms / FLY_MS, s = 1.f - t * t * (3.f - 2.f * t);
+            for (int k = 0; k < 3; ++k) { fly[0] += fly_from[k] * up[k] * s; fly[1] -= fly_from[k] * right[k] * s; fly[2] -= fly_from[k] * fwd[k] * s; }
+        }
     }
     held_was = p->held;
     held_ticks_was = p->held_ticks;
@@ -1100,7 +1155,7 @@ void hands_frame(int pe, const PlayerState* p, const float* eye, float yaw, floa
             else if (grip || in_hand_dims.doc || lone_scroll) game::world_attach_offset(x, 0, 0, 0);   // (the roll's own frame)
             // THE SPINES TOWARD THE PLAYER (design ruling, 2026-12-13: "they're held with the spine facing away from you, so you can't
             // see which books are in the stack"): seat_on_stack, the held book as the stand-ins and SOCKET_Carry
-            else seat_on_stack(x, stack_under, in_hand_dims);
+            else seat_on_stack(x, stack_under, in_hand_dims, fly_item >= 0 ? fly : nullptr);
         });
     }
     // FP-12: the held book and the stand-ins wear their sharp covers; the one set down goes back to its own
@@ -1382,12 +1437,16 @@ int g_load_watch = 0;
 // browser pref (mm.finished) and began NG+ from the house behind the title; now it loads the quick save and, once that
 // has landed, begins NG+ from it only if its run has finished (an ending tried, a Turning, the run's end)
 bool g_ngplus_after_load = false;
-void quick_save() {
+// nullptr: saved; else why not, in a sentence (said on the HUD here, and in the shell's message: page_hook)
+const char* quick_save() {
+    static char why[160];
+    auto no = [&](const char* w) { std::snprintf(why, sizeof(why), "%s", w); message(MSG_WARN, "%s", why); return static_cast<const char*>(why); };
     // the save is the host's (GDD §4.9): a joiner's world is a copy, and the engine refuses its writes
-    if (!net_is_host()) { message(MSG_WARN, "Only the librarian keeps the save."); return; }
+    if (!net_is_host()) return no("Only the librarian keeps the save.");
     const int n = game::world_serialize();
-    if (n <= 0) { message(MSG_WARN, "Could not save: %s", game::world_serial_error()); return; }
-    game::world_file_write("mm/quick.sav", game::world_serialized(), n);
+    char err[160];
+    std::snprintf(err, sizeof(err), "Could not save: %s", n > 0 ? "the browser refused to write it." : game::world_serial_error());
+    if (n <= 0 || !game::world_file_write("mm/quick.sav", game::world_serialized(), n)) return no(err);
     {   // THE SAVE'S VERSION beside it (logic/save_version.h): quick_load reads it before it loads anything
         char v[12];
         const int vn = std::snprintf(v, sizeof(v), "%d", MM_SAVE_VERSION);
@@ -1403,6 +1462,7 @@ void quick_save() {
     }
     game::world_persist_flush();
     message(MSG_INFO, "Saved (%d bytes).", n);
+    return nullptr;
 }
 int quick_save_read(const unsigned char** data) {
     const int n = game::world_file_size("mm/quick.sav");
@@ -1463,7 +1523,7 @@ char g_export_name[64] = "";
 void save_export(bool save_now) {
     if (!net_is_host()) { message(MSG_WARN, "Only the librarian keeps the save."); return; }
     if (g_export_wait > 0) return;                             // one at a time
-    if (save_now) quick_save();                                // (from the title: the save as kept, not the title's house)
+    if (save_now && quick_save()) return;                      // (from the title: the save as kept, not the title's house; refused, it has said why: never the older one exported as if it were this)
     const int n = quick_save_read(nullptr);
     if (n <= 0) { message(MSG_WARN, "Could not export: there is no save to export."); return; }
     char scene[96] = {}, note[48] = {};
@@ -2063,9 +2123,9 @@ bool mm_frame(double now_ms, float dt) {
                     // said so in a line the card hid, and stayed). Alone in a browser it saves and goes back to the title,
                     // Continue chosen; in a session the house runs on for the others (and natively there is no title), so it
                     // saves and says so
-                    quick_save();
+                    const bool kept = !quick_save();       // (not saved: it has said why, and the game is not left)
 #ifdef __EMSCRIPTEN__
-                    const bool to_title = net_present_count() <= 1 && net_is_host();
+                    const bool to_title = kept && net_present_count() <= 1 && net_is_host();
 #else
                     const bool to_title = false;
 #endif
@@ -2076,7 +2136,7 @@ bool mm_frame(double now_ms, float dt) {
                         game::world_cmd_game(OP_PAUSE, pe, 1, 0, 0, 0);
                         g_title_sel = title_row_enabled(0) ? 0 : 1;
                         message(MSG_INFO, "Saved.");
-                    } else message(MSG_INFO, "Saved. Close the tab to leave; Esc to play on.");
+                    } else if (kept) message(MSG_INFO, "Saved. Close the tab to leave; Esc to play on.");
                 }
             }
             if (pressed(in, A.export_save)) save_export(true);
@@ -2581,6 +2641,21 @@ bool g_hook_cover = (game::player_register_boot_cover_fn(&boot_cover_fn), true);
 
 void scene_reset() { L = Local{}; g_view = FrameView{}; ++g_scene_epoch; g_markers[0] = -2; g_ever_shelved = false; g_row_held = -2; }
 bool g_hook3 = (game::game_register_scene_hooks(&scene_reset, nullptr), true);
+// THE PLAYER PRESSED SAVE ON A MESSAGE OF THE PAGE'S (the graphics device lost; a release that replaced this one while it was
+// open): the quick save, as Save and quit writes it, and an answer -- the message then says what came of it. The one time
+// the page asks: the game saves only when the player does (design ruling, 2026-12-15), never as the tab closes or a device
+// is lost. Nothing on the title (the house behind it is no one's game); a reason when a save would be a wrong one
+void page_hook(int event) {
+    if (event != game::PAGE_SAVE_ASKED) return;
+    const LibraryState* lib = library();
+    if (g_title == 1 || !lib || !lib->started) { game::world_page_nothing_to_save(); return; }
+    const char* why = g_load_watch > 0 ? "Your saved game is still loading. Try again in a moment."
+                    : replay_playing() ? "A replay is playing, not your own game."
+                    : g_run.active ? "A new run is just beginning. Try again in a moment."
+                    : quick_save();
+    game::world_page_saved(!why, why);
+}
+bool g_hook_page = (game::game_register_page_hook(&page_hook), true);
 // A SAVE LOADED WITHOUT ITS JOINERS (the lead, 2026-12-03; physics' quick-load soak): a co-op save keeps a simulacrum's body
 // and what it holds, but no leave fires for a joiner who is not there -- the first tick after a load out of a session, every
 // copy still in the house leaves as a leaving joiner does (what it held lands where it stood). Out of a session only: a

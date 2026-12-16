@@ -523,9 +523,84 @@ static_assert(sizeof(Ledger) == sizeof(i32) * MM_LEDGER_KEYS, "the library's led
 // are grouped first (each within 40 cm of another is one group: a heap, a fan, a book alone), and a
 // group is moved and turned about the vertical as one, every thing keeping its own pose and its height
 // above the floor (a flat book stays flat; nothing is dropped). A draw that puts any of a group inside
-// static geometry (a wall, a bookcase side) is drawn again. Items are taken in attach order, so the
+// static geometry (a wall, a bookcase side), on another pile, or where no keeper can get at it, is drawn again; with none found it stays put. Items are taken in attach order, so the
 // layout is a pure function of the scene and the seed: every peer, every replay. What stands on
 // furniture (a book on the desk, the register in the hopper, the case on the lectern) stays put.
+// WHERE A KEEPER GETS TO ON A ROOM'S FLOOR: a half-metre grid, walked from inside each of its doors (or from a keeper in it) by where a body stands
+// free with the floor under it, each step also clear half way. What is laid by the shuffle must lie within an arm's length
+// of such a place with nothing solid between: the rooms' boxes are larger than the rooms, and what is beyond a wall or
+// behind a bookcase is clear of everything too. Fixed point, the doors in attach order: the same on every peer
+struct FloorWalk {
+    static constexpr i32 CELL = 500, SPAN = 128;           // (mm; 64 m square about the room's middle)
+    std::vector<uint8_t> at;                               // 1: walked
+    std::vector<i32> walked;
+    Vec3fp mid{};                                          // the room's middle, on its floor
+    Vec3fp place(int i) const {
+        return { mid.x + milli_fp(UM(CELL) * (i % SPAN - SPAN / 2)), mid.y, mid.z + milli_fp(UM(CELL) * (i / SPAN - SPAN / 2)) };
+    }
+    static bool floored(const Vec3fp& p) {                 // the room's floor is under it, within 10 cm
+        const fp d = physics().cast_static(p + Vec3fp{ fp::from_int(0), milli_fp(UM(300)), fp::from_int(0) }, Vec3fp{ fp::from_int(0), fp::from_int(-1), fp::from_int(0) }, milli_fp(UM(1000)));
+        return d > milli_fp(UM(200)) && d < milli_fp(UM(400));
+    }
+    static bool stands(const Vec3fp& p) { return physics().body_fits(p, milli_fp(UM(300))) && floored(p); }
+    // `low`: the bottom of the room's box, a little under its floor; the floor itself is its doors'
+    void walk(int room, const Vec3fp& low) {
+        mid = low;
+        bool found = false;
+        at.assign(size_t(SPAN * SPAN), 0);
+        walked.clear();
+        auto& comps = game::W_comps();
+        auto& ents = game::W_entities();
+        auto take = [&](int x, int z) {
+            if (x < 0 || z < 0 || x >= SPAN || z >= SPAN || at[size_t(z * SPAN + x)]) return;
+            const int i = z * SPAN + x;
+            if (!stands(place(i))) return;
+            at[size_t(i)] = 1;
+            walked.push_back(i);
+        };
+        auto from = [&](const Vec3fp& p) {                     // a place to start from, if it is on this room's ground floor
+            const i64 dy = fp_milli(p.y - (found ? mid.y : low.y));
+            if (room_at(p) != room || dy > UM(found ? 100 : 600) || dy < -UM(100)) return;
+            if (!found) { found = true; mid.y = p.y; }
+            const i32 x = i32((fp_milli(p.x - mid.x) + i64(UM(CELL)) * (SPAN / 2) + UM(CELL) / 2) / UM(CELL));
+            const i32 z = i32((fp_milli(p.z - mid.z) + i64(UM(CELL)) * (SPAN / 2) + UM(CELL) / 2) / UM(CELL));
+            for (int a = -1; a <= 1; ++a) for (int b = -1; b <= 1; ++b) take(x + a, z + b);
+        };
+        for (u32 k = 0, n = T.door >= 0 ? comps.instance_count(u32(T.door)) : 0; k < n; ++k) {
+            const auto* d = static_cast<const DoorState*>(comps.instance_state(u32(T.door), k));
+            const bliss::Transform& w = ents.world(comps.instance_entity(u32(T.door), k));
+            const Vec3fp in = w.pos + bliss::q_rotate(w.rot, Vec3fp{ fp::from_int(0), fp::from_int(0), fp::from_int(-1) }) * milli_fp(d->spawn);
+            from(Vec3fp{ in.x, w.pos.y, in.z });
+        }
+        for (u32 k = 0, n = walked.empty() && T.player >= 0 ? comps.instance_count(u32(T.player)) : 0; k < n; ++k)   // (no door: from a keeper in it)
+            if (const int pe = comps.instance_entity(u32(T.player), k); in_world(pe)) from(world_pos(pe));
+        for (size_t k = 0; k < walked.size(); ++k) {
+            const int i = walked[k], x = i % SPAN, z = i / SPAN;
+            static const int DX[4] = { 1, -1, 0, 0 }, DZ[4] = { 0, 0, 1, -1 };
+            for (int d = 0; d < 4; ++d) {
+                const Vec3fp half = place(i) + Vec3fp{ milli_fp(UM(CELL) / 2 * DX[d]), fp::from_int(0), milli_fp(UM(CELL) / 2 * DZ[d]) };
+                if (physics().body_fits(half, milli_fp(UM(300)))) take(x + DX[d], z + DZ[d]);
+            }
+        }
+    }
+    bool in_reach(const Vec3fp& p) const {                 // `p` on the floor: seen from a standing eye no more than 1.3 m off
+        const i32 x = i32((fp_milli(p.x - mid.x) + i64(UM(CELL)) * (SPAN / 2) + UM(CELL) / 2) / UM(CELL));
+        const i32 z = i32((fp_milli(p.z - mid.z) + i64(UM(CELL)) * (SPAN / 2) + UM(CELL) / 2) / UM(CELL));
+        const Vec3fp to{ p.x, mid.y + milli_fp(UM(80)), p.z };
+        for (int b = -3; b <= 3; ++b) for (int a = -3; a <= 3; ++a) {
+            const int cx = x + a, cz = z + b;
+            if (cx < 0 || cz < 0 || cx >= SPAN || cz >= SPAN || !at[size_t(cz * SPAN + cx)]) continue;
+            const Vec3fp eye = place(cz * SPAN + cx) + Vec3fp{ fp::from_int(0), milli_fp(UM(1600)), fp::from_int(0) };
+            const Vec3fp v = to - eye;
+            const i64 hx = fp_milli(v.x), hz = fp_milli(v.z);
+            if (hx * hx + hz * hz > i64(UM(1300)) * UM(1300)) continue;
+            const fp l = bliss::fp_length(v);
+            if (physics().cast_static(eye, v * (fp::from_int(1) / l), l) >= l - milli_fp(UM(60))) return true;
+        }
+        return false;
+    }
+};
+constexpr int MESS_TRIES = 64;
 void lay_out_mess(LibraryState* lib) {
     auto& comps = game::W_comps();
     // ROOM BY ROOM (physics residency): a room's mess is laid the first tick it is live in this run -- its physics resident,
@@ -565,7 +640,7 @@ void lay_out_mess(LibraryState* lib) {
         const Vec3fp c = world_pos(re);
         const i32 mx = rs->half_x - UM(200), mz = rs->half_z - UM(200);    // keep 20 cm off the walls
         const fp floor = c.y - milli_fp(rs->half_y);
-        const fp on_floor = floor + milli_fp(UM(600)), probe_y = floor + milli_fp(UM(350));
+        const fp on_floor = floor + milli_fp(UM(600));
         int n = 0;
         for (u32 i = 0, ni = comps.instance_count(u32(T.item)); i < ni && n < 2048; ++i) {
             const int ie = comps.instance_entity(u32(T.item), i);
@@ -577,6 +652,11 @@ void lay_out_mess(LibraryState* lib) {
             ent[n] = ie; grp[n] = n; px[n] = fp_milli(w.x); pz[n] = fp_milli(w.z);
             ++n;
         }
+        static FloorWalk floor_walk;
+        if (n) floor_walk.walk(re, Vec3fp{ c.x, floor, c.z });
+        // (over the real floor: the room's box goes some way under it, and a test from there met the floor itself every time,
+        //  so every pile went to the last place drawn for it, whatever was there)
+        const fp probe_y = floor_walk.mid.y + milli_fp(UM(350));
         // the groups: each joined to the first thing within 40 cm of it (single linkage; the lowest index leads)
         auto root = [&](int i) { while (grp[i] != i) i = grp[i] = grp[grp[i]]; return i; };
         const i64 near2 = i64(UM(400)) * i64(UM(400));
@@ -587,26 +667,42 @@ void lay_out_mess(LibraryState* lib) {
                 const int a = root(i), b = root(j);
                 if (a != b) grp[a > b ? a : b] = a < b ? a : b;
             }
+        // WHAT LIES WHERE, in a quarter-metre grid over the floor: a pile let down on another is pushed apart by the physics,
+        // some of it into the floor. Every pile is looked for a place clear of all the others, moved already or not yet
+        static std::unordered_map<i64, std::vector<int>> lies;
+        lies.clear();
+        const auto cell = [](i64 x, i64 z) { const i64 q = UM(250); return ((x + (i64(1) << 40)) / q) * 4000037LL + (z + (i64(1) << 40)) / q; };
+        for (int i = 0; i < n; ++i) lies[cell(px[i], pz[i])].push_back(i);
+        const auto room_for = [&](int g, i64 x, i64 z) {
+            for (int a = -1; a <= 1; ++a) for (int b = -1; b <= 1; ++b) {
+                const auto f = lies.find(cell(x + a * UM(250), z + b * UM(250)));
+                if (f == lies.end()) continue;
+                for (int o : f->second)
+                    if (root(o) != g && (px[o] - x) * (px[o] - x) + (pz[o] - z) * (pz[o] - z) < i64(UM(240)) * UM(240)) return false;
+            }
+            return true;
+        };
         for (int g = 0; g < n; ++g) {
             if (root(g) != g) continue;
             i64 sx = 0, sz = 0;
             int m = 0;
             for (int i = g; i < n; ++i) if (root(i) == g) { sx += px[i]; sz += pz[i]; ++m; }
             const Vec3fp mid = { milli_fp(i32(sx / m)), fp::from_int(0), milli_fp(i32(sz / m)) };
-            for (int tries = 0; tries < 16; ++tries) {
+            for (int tries = 0; tries < MESS_TRIES; ++tries) {
                 const Vec3fp to = { c.x + milli_fp(mess_range(rng, -mx, mx)), fp::from_int(0), c.z + milli_fp(mess_range(rng, -mz, mz)) };
                 const Quatfp turn = yaw_quat(u32(mess_next(rng)));
-                const bool last = tries == 15;
                 bool clear = true;
                 for (int i = g; i < n && clear; ++i) {
                     if (root(i) != g) continue;
                     const Vec3fp w = world_pos(ent[i]);
                     const Vec3fp off = bliss::q_rotate(turn, Vec3fp{ w.x - mid.x, fp::from_int(0), w.z - mid.z });
                     const auto* it = state_of<ItemState>(T.item, ent[i]);
-                    clear = !physics().overlaps_static(Vec3fp{ to.x + off.x, probe_y, to.z + off.z }, milli_fp(it ? it->radius : UM(150))) &&
-                            !near_stair(Vec3fp{ to.x + off.x, probe_y, to.z + off.z });
+                    clear = room_for(g, fp_milli(to.x + off.x), fp_milli(to.z + off.z)) && !physics().overlaps_static(Vec3fp{ to.x + off.x, probe_y, to.z + off.z }, milli_fp(it ? it->radius : UM(150))) &&
+                            !near_stair(Vec3fp{ to.x + off.x, probe_y, to.z + off.z }) &&
+                            FloorWalk::floored(Vec3fp{ to.x + off.x, floor_walk.mid.y, to.z + off.z }) &&
+                            floor_walk.in_reach(Vec3fp{ to.x + off.x, floor_walk.mid.y, to.z + off.z });
                 }
-                if (!clear && !last) continue;
+                if (!clear) continue;                      // (no good place found: it stays where the scene laid it)
                 for (int i = g; i < n; ++i) {
                     if (root(i) != g) continue;
                     const auto& wt = game::W_entities().world(ent[i]);
@@ -614,6 +710,10 @@ void lay_out_mess(LibraryState* lib) {
                     const Vec3fp p = { to.x + off.x, wt.pos.y, to.z + off.z };
                     const Quatfp q = bliss::q_mul(turn, wt.rot);
                     physics().teleport(ent[i], p, q);
+                    auto& old = lies[cell(px[i], pz[i])];
+                    old.erase(std::remove(old.begin(), old.end(), i), old.end());
+                    px[i] = fp_milli(p.x); pz[i] = fp_milli(p.z);
+                    lies[cell(px[i], pz[i])].push_back(i);
                     if (auto* it = state_of<ItemState>(T.item, ent[i])) {
                         it->home_x = fp_milli(p.x); it->home_y = fp_milli(p.y); it->home_z = fp_milli(p.z);
                         it->home_qx = fp_milli(q.x); it->home_qy = fp_milli(q.y); it->home_qz = fp_milli(q.z); it->home_qw = fp_milli(q.w);
@@ -626,7 +726,82 @@ void lay_out_mess(LibraryState* lib) {
     lib->mess_done = 1;
 }
 
+// WHERE THE SCENE LAYS EACH THING, by its place in the catalogue: noted as a game starts (the title's own house, at the least),
+// before any shuffle; the same on every page of this build
+struct Authored { Vec3fp pos{}; Quatfp rot{}; bool known = false; };
+std::vector<Authored> g_authored;
+
+// THE THINGS THE OLD SHUFFLE MOVED, marked by mark_thrown, as their room wakes: what a keeper can reach stays where it is; what
+// none can goes where its scene laid it (its home_*, set by mark_thrown). From the sim's own state, so a save, a replay and
+// every peer agree
+void mend_thrown() {
+    static std::vector<int> due;
+    static std::unordered_map<int, std::vector<int>> by_room;
+    auto& comps = game::W_comps();
+    due.clear(); by_room.clear();
+    for (u32 i = 0, n = comps.instance_count(u32(T.item)); i < n; ++i) {
+        const auto* it = static_cast<const ItemState*>(comps.instance_state(u32(T.item), i));
+        if ((it->flags & IF_THROWN) && in_world(comps.instance_entity(u32(T.item), i))) due.push_back(comps.instance_entity(u32(T.item), i));
+    }
+    if (due.empty()) return;
+    physics().begin_tick(0);
+    for (u32 r = 0, nr = comps.instance_count(u32(T.room)); r < nr; ++r) {
+        const int re = comps.instance_entity(u32(T.room), r);
+        const auto* rs = static_cast<const RoomState*>(comps.instance_state(u32(T.room), r));
+        static FloorWalk walk;
+        bool walked = false;
+        for (int e : due) {
+            auto* it = state_of<ItemState>(T.item, e);
+            const Vec3fp home{ milli_fp(it->home_x), milli_fp(it->home_y), milli_fp(it->home_z) };
+            if (!(it->flags & IF_THROWN) || room_at(home) != re) continue;
+            if (!walked) { const Vec3fp c = world_pos(re); walk.walk(re, Vec3fp{ c.x, c.y - milli_fp(rs->half_y), c.z }); walked = true; }
+            it->flags &= ~IF_THROWN;
+            if (it->mode != IM_LOOSE && it->mode != IM_FALLING) continue;
+            const Vec3fp w = world_pos(e);
+            const i64 dy = fp_milli(w.y - walk.mid.y);
+            const bool in_solid = physics().overlaps_static(w + Vec3fp{ fp::from_int(0), milli_fp(UM(15)), fp::from_int(0) }, milli_fp(UM(5)));
+            if (dy > -UM(5) && !in_solid && walk.in_reach(w)) { it->flags |= IF_SETTLING; continue; }        // (under the floor's level at all: pressed into it, a wall or a chest)
+            physics().teleport(e, home + Vec3fp{ fp::from_int(0), milli_fp(UM(20)), fp::from_int(0) },
+                               Quatfp{ milli_fp(it->home_qx), milli_fp(it->home_qy), milli_fp(it->home_qz), milli_fp(it->home_qw) });
+        }
+    }
+}
+
 } // namespace
+
+void remember_authored() {
+    auto& comps = game::W_comps();
+    g_authored.assign(size_t(catalog().item_count), Authored{});
+    for (u32 i = 0, n = T.item >= 0 ? comps.instance_count(u32(T.item)) : 0; i < n; ++i) {
+        const auto* it = static_cast<const ItemState*>(comps.instance_state(u32(T.item), i));
+        if (it->cat < 0 || (it->mode != IM_LOOSE && it->mode != IM_FALLING)) continue;
+        const bliss::Transform& w = game::W_entities().world(comps.instance_entity(u32(T.item), i));
+        g_authored[size_t(it->cat)] = { w.pos, w.rot, true };
+    }
+}
+int mark_thrown() {
+    LibraryState* lib = library();
+    if (!lib || lib->mess_sound || !lib->run_seed) { if (lib) lib->mess_sound = 1; return 0; }
+    if (g_authored.size() != size_t(catalog().item_count)) return 0;   // (no house of this build's has started here: next time)
+    lib->mess_sound = 1;
+    auto& comps = game::W_comps();
+    int marked = 0;
+    for (u32 i = 0, n = comps.instance_count(u32(T.item)); i < n; ++i) {
+        auto* it = static_cast<ItemState*>(comps.instance_state(u32(T.item), i));
+        // (never in a hand since the scene laid it: what the player has moved, slotted or holds is theirs)
+        if (it->cat < 0 || (it->mode != IM_LOOSE && it->mode != IM_FALLING) || (it->flags & (IF_FOUND | IF_SPENT))) continue;
+        const Authored& a = g_authored[size_t(it->cat)];
+        const RoomState* rs = a.known ? state_of<RoomState>(T.room, room_at(a.pos)) : nullptr;
+        if (!rs || rs->mess < 500 || rs->mess_run != lib->run_seed) continue;        // (a room this run has not laid: laid by the new way)
+        const Vec3fp d = world_pos(comps.instance_entity(u32(T.item), i)) - a.pos;
+        if (bliss::fp_abs(d.x) < milli_fp(UM(300)) && bliss::fp_abs(d.z) < milli_fp(UM(300)) && bliss::fp_abs(d.y) < milli_fp(UM(1000))) continue;
+        it->home_x = fp_milli(a.pos.x); it->home_y = fp_milli(a.pos.y); it->home_z = fp_milli(a.pos.z);
+        it->home_qx = fp_milli(a.rot.x); it->home_qy = fp_milli(a.rot.y); it->home_qz = fp_milli(a.rot.z); it->home_qw = fp_milli(a.rot.w);
+        it->flags |= IF_THROWN;
+        ++marked;
+    }
+    return marked;
+}
 
 // ---- knowledge ---------------------------------------------------------------------------------
 KnowledgeView knowledge_view(int body) {
@@ -1378,6 +1553,8 @@ void library_sim_tick(u64) {
         lib->started = 1;
         { BootScope bs(BP_LAYOUT_HASH); lib->layout_hash = save_layout_hash(); }   // the house's slots as this build lays them (mm_save_compat.cpp)
         bring_out_strays();
+        remember_authored();
+        lib->mess_sound = 1;
         lib->save_version = MM_SAVE_VERSION;           // this build's ids, set once as the game starts (never rewritten: a
     }                                                  // joiner keeps the host's, and leaves when it is not its own)
     // THE TIMER: sim ticks, so loading (no ticks) never counts and a replay splits identically
@@ -1385,7 +1562,7 @@ void library_sim_tick(u64) {
     // THE CLOCK (GDD §4.14): it runs with play (or, with "steps_per_day", only with work:
     // clock_progress); a restored room or a night's sleep jumps it to the next dawn
     if (!clock_rules().step_ticks && !lib->paused) ++lib->clock_ticks;
-    if (lib->run_seed) { BootScope bs(BP_LAY_OUT_MESS); lay_out_mess(lib); }   // (room by room, as each is first live: physics residency)
+    if (lib->run_seed) { BootScope bs(BP_LAY_OUT_MESS); lay_out_mess(lib); mend_thrown(); }   // (room by room, as each is first live: physics residency)
     // margins that show while a body reads (a condition may come true under its eyes)
     for (u32 i = 0, n = comps.instance_count(u32(T.player)); i < n; ++i) {
         const auto* p = static_cast<const PlayerState*>(comps.instance_state(u32(T.player), i));
@@ -1493,6 +1670,13 @@ void library_sim_tick(u64) {
                 if (me >= 0) comps.set_field(u32(T.mesh), me, u32(f_cover), it->cover - 1000);
                 it->cover = 0;
             }
+            // NOTHING IS LOST UNDER THE HOUSE: a thing squeezed through a floor (a heap settling on it) falls for ever, and a
+            // room one book short is never whole. 30 m under where it last lay, it is put back there
+            if ((it->flags & IF_SETTLING) && it->mode != IM_FALLING && in_world(e)) it->flags &= ~IF_SETTLING;
+            if ((it->mode == IM_LOOSE || it->mode == IM_FALLING) && (it->flags & IF_HOME_SET) && in_world(e) &&
+                fp_milli(world_pos(e).y) < i64(it->home_y) - ((it->flags & IF_SETTLING) ? UM(350) : UM(30000)))
+                physics().teleport(e, Vec3fp{ milli_fp(it->home_x), milli_fp(it->home_y + UM(50)), milli_fp(it->home_z) },
+                                   Quatfp{ milli_fp(it->home_qx), milli_fp(it->home_qy), milli_fp(it->home_qz), milli_fp(it->home_qw) });
             bool shown = it->mode != IM_BAGGED && !(it->flags & IF_SPENT);
             // a book that ARRIVES (writing's arrives_when): out of the world until its condition first holds
             if (it->cat >= 0 && cat.items[it->cat].arrive >= 0 && !(it->flags & IF_ARRIVED)) {

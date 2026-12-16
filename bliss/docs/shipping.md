@@ -444,9 +444,11 @@ when the splash shows. `gate.theme` sets its colours (`background`, `panel`, `bo
 
 **After the gate.** The game page of a gated export knows its gate (`BLISS_GATE_PAGE`): if WebGPU
 fails there after all, it goes back to the gate with `?why=...` (the splash, with the reason) rather
-than offering its WebGL2 fallback; `?gpu=webgl2` still asks for WebGL2 on purpose. A device LOST in
-play (a driver reset) is not an unsupported browser: the game saves and asks for a reload, as
-before, and the reload meets the gate again.
+than offering its WebGL2 fallback. The same goes for a player who pressed **Try anyway**: if WebGPU fails they are told
+so on the game page, with a way back, and never given WebGL2. `?gpu=webgl2` still asks for it on purpose
+(`docs/lighting.md` ▸ What WebGL2 leaves out). A device LOST in
+play (a driver reset) is not an unsupported browser: the player is offered a save and a reload (Robustness, below), and
+the reload meets the gate again.
 
 **Proved:** `tests/e2e_boot.js` (the game's) opens `gate.html` in Edge (it goes on to the game),
 with `navigator.gpu` taken away and with no adapter (the splash, the reason, nothing heavy

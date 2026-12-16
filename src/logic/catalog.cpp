@@ -907,6 +907,27 @@ bool load_doors(Catalog& cat, const JDoc& d, const JVal* arr, char* err) {
     return true;
 }
 
+// ---- THE CASES' LABELS (case_labels.json) ------------------------------------------------------
+// {"blank": [title, numeral], "labels": {"<item id>": [title, numeral]}}: the file's own root
+static bool load_case_labels(Catalog& cat, const JDoc& d, const JVal* o, char* err) {
+    if (!d.get(o, "labels")) return true;
+    auto two = [&](const JVal* a, int32_t* t, int32_t* n) {
+        const JVal* x = a && a->type == J_ARR ? d.first(a) : nullptr;
+        const JVal* y = x ? d.next(x) : nullptr;
+        if (!x || !y || x->type != J_NUM || y->type != J_NUM) return false;
+        *t = int32_t(jint(x)); *n = int32_t(jint(y));
+        return *t >= 1 && *t < 4095 && *n >= 0 && *n < 4095;      // (title 0 is a spine's rubbed band: mm_library.cpp)
+    };
+    if (!two(d.get(o, "blank"), &cat.label_blank[0], &cat.label_blank[1])) { std::snprintf(err, 256, "case_labels: blank is [title, numeral], the title from 1"); return false; }
+    for (const JVal* v = d.first(d.get(o, "labels")); v; v = d.next(v)) {
+        const int i = cat.find_item(v->key);
+        if (i < 0 || !cat.items[i].is_book) { std::snprintf(err, 256, "case_labels: no book \"%s\"", v->key); return false; }
+        if (!two(v, &cat.items[i].label_title, &cat.items[i].label_numeral)) { std::snprintf(err, 256, "case_labels: %s is [title, numeral], the title from 1", v->key); return false; }
+        ++cat.label_count;
+    }
+    return true;
+}
+
 // ---- AUDIO CUES (audio_cues.json) -------------------------------------------------------------
 // Its schema, not its name, says it is the audio's: "events" and "clips" are objects keyed by id,
 // and it has "buses". The catalogue reads it into a cue table and none of its other passes
@@ -1446,7 +1467,7 @@ static uint8_t passes_wanted(const JDoc& d) {
         { "economy", "facts", "calendar", "spell_parts", "wheel", "pet" },
         { "curses", "spells", "spell_duds", "runs", "spell_start", nullptr },
         { "rooms", nullptr }, { "room_rules", "items", "books", nullptr },
-        { "puzzles", "doors", "uses", "recipes", "objectives" }, { "looks", nullptr }, { "steps", nullptr } };
+        { "puzzles", "doors", "uses", "recipes", "objectives", "labels" }, { "looks", nullptr }, { "steps", nullptr } };
     uint8_t m = 1;
     for (int p = 1; p < 7; ++p)
         for (int k = 0; k < 6 && KEYS[p][k]; ++k) if (d.get(root, KEYS[p][k])) { m |= uint8_t(1u << p); break; }
@@ -1477,7 +1498,8 @@ static bool load_pass_doc(Catalog& cat, const JDoc& d, int pass, char* err) {
     case 4: return load_puzzles(cat, d, d.get(root, "puzzles"), err) && load_doors(cat, d, d.get(root, "doors"), err) &&
                    load_actions(cat, d, d.get(root, "uses"), ACT_USE, err) &&
                    load_actions(cat, d, d.get(root, "recipes"), ACT_RECIPE, err) &&
-                   load_objectives(cat, d, d.get(root, "objectives"), err);
+                   load_objectives(cat, d, d.get(root, "objectives"), err) &&
+                   load_case_labels(cat, d, root, err);
     case 5: return load_looks(cat, d, d.get(root, "looks"), err);
     case 6: return load_steps(cat, d, d.get(root, "steps"), err);
     }

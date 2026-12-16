@@ -136,10 +136,10 @@ void apply_look(int e, PetState* s, bool force) {
             // THE FETCHED VOLUME ITSELF (art's r34 shot: a plain brown block held square across the face): the Mouthful
             // wears the carried item's own mesh, binding and variant at true size, gripped by its spine at the jaw and
             // hanging down and to one side, so the face shows (MeshRenderer: mesh 0, tint 1-3, vis_scale 4, material 6,
-            // variant 8; the item's own fields are string-table indices already in the sim's table)
+            // variant 8, its regions' 12 and 13 (a case's label, a spine's band); the item's own fields are string-table indices already in the sim's table)
             auto& comps = game::W_comps();
             if (T.mesh >= 0 && comps.has(u32(T.mesh), s->carrying) && comps.has(u32(T.mesh), mouthful))
-                for (int f : { 0, 1, 2, 3, 6, 8 }) {
+                for (int f : { 0, 1, 2, 3, 6, 8, 12, 13 }) {
                     const i32 v = comps.get_field(u32(T.mesh), s->carrying, f);
                     if (comps.get_field(u32(T.mesh), mouthful, f) != v) comps.set_field(u32(T.mesh), mouthful, f, v);
                 }
