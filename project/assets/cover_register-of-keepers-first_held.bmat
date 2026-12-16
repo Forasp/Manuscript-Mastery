@@ -25,5 +25,9 @@
  "wrap": "clamp",
  "source": "art/tools/held_covers.py",
  "held_of": "register-of-keepers-first",
- "blank": "SM_Book_CaseBox"
+ "blank": "SM_Book_CaseBox",
+ "regions": [
+  "case_titles",
+  "case_numerals"
+ ]
 }

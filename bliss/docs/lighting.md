@@ -33,8 +33,23 @@ This page is the reference: what a project sets, what each component carries, wh
 Editor: Project ▸ Settings ▸ LIGHTING edits every key but `shaft_steps` and `room_fit` (set
 those in `project.json`); the server clamps each key to the ranges above. The viewport switches
 at once, so what you author is what ships. **WebGL2 always draws the simple
-model** (it logs once that it is doing so). Game code may ask `world_lighting_model()` (0 / 1);
+model** (it logs once that it is doing so; What WebGL2 leaves out, below). Game code may ask `world_lighting_model()` (0 / 1);
 nothing it decides from it may reach the simulation.
+
+### What WebGL2 leaves out
+
+WebGL2 is a fallback that keeps a game running, not a second look for it. A game made for the advanced model looks plain
+and unfinished there. It draws each mesh with the texture stored **in the mesh**, its tint, one sun with a rim light, the
+sky panorama, sprites, the UI and bloom. It leaves out:
+- **materials** (`.bmat`): their maps, colours, variants and regions, glow, glass. A mesh with no texture of its own is
+  its tint alone, so props that get their look from a material are blank shapes;
+- **light:** point and spot lights, shadows, ambient occlusion, fog, beams, the day's light, auto-exposure and the grade;
+- **skinning:** a skinned mesh stands in its bind pose;
+- **decals, particle emitters and outlines.**
+
+Who can meet it: a page opened with `?gpu=webgl2`, a simple-model project in a browser without WebGPU, and a player who
+picks "Continue with basic graphics" (`docs/shipping.md` ▸ Robustness). A **gated export** never offers it, "Try anyway"
+included: without WebGPU its player is told that the browser could not start the game.
 
 The shells apply the block in `BlissLighting.setModel` (`shell/rhi_lighting.js`); the engine
 gets `bliss_set_lighting_model`, `bliss_set_shadow_budget` and `bliss_set_shadow_updates`, so
@@ -563,7 +578,8 @@ and it does not follow the sky (`emissive_sky`). The object's tint colours the b
 - **Streaming.** A material that is wanted brings its regions with it (they are fetched, kept
   and released together). A region's own regions are not followed.
 - **Which materials.** A material without `regions` ignores U past 1 as it always did (a tiled
-  wall keeps tiling). The simple model draws the body only.
+  wall keeps tiling). The simple model has no regions: on WebGL2 the player page leaves the region faces out, so
+  put them just over a complete body and the body shows there.
 - **Authoring.** Keep each region's UVs inside its own unit square, with no seams across the
   integer lines. Editor: the material editor's "regions" row (two material pickers); the
   inspector shows `variant2` and `variant3` on MeshRenderer.
@@ -1174,7 +1190,11 @@ requests drained. Both shells now stream:
   once and never releases; the editor's material editor uses it for the material being edited.
   A page that never calls `BlissLighting.stream()` (a tool) fetches everything, through the
   queue. `BlissLighting.streamStats()` reports requested / loaded / retried / failed / in flight
-  and what is resident.
+  and what is resident. Its `view` says whether what the camera sees is in: `n` materials drawn in
+  the last frame, `waiting` of them without all their maps on the GPU at the detail asked for,
+  `bare` of those with no base map yet, and up to 8 `names`. To wait after a camera move, read
+  `view.frame` as `f` at the move, then wait until `view.scan > f` and `view.waiting` is 0.
+  Textures that belong to a streamed mesh are not counted.
 - **Presentation only.** It reads the regions' awake flags and writes nothing back, and each peer
   loads what its own camera needs.
 

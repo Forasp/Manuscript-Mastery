@@ -999,17 +999,7 @@
   },
   "register-of-keepers-third": {
     "prompt": "The front face of a storage case that holds an old manuscript, seen perfectly flat and straight-on, as if scanned: the face fills the entire frame edge to edge (a round case is shown as its curved side unrolled flat), with no background, no table, no hands and no perspective. Hand-painted painterly texture for a stylized 3D game: visible confident brush strokes, simplified shapes, soft painted-in shading in recesses, even diffuse light, no cast shadows, no glare. Binding: five papyrus rolls standing upright in a round leather capsa with a strapped lid; each roll carries a parchment title-tag, and the open-hand watermark of the house is stamped in the lower margin of every sheet. The cover: A round bucket-shaped case of scuffed dark-brown leather, its lid held by a buckled strap. Five roll-ends stand just above the rim, each with a small dangling tag of yellowed parchment crowded with tiny Greek capitals. A blind-stamped open hand on the side of the case near its base. A later paper label is pasted to the lid: (left blank). Main colour: dark brown leather. Condition: worn. Made: kept in the Margin; the Third Keeping. There are no legible letters, words or numbers anywhere on it: every title, label or inscription is painted as an empty, plain area (a blank paper label, a blank gilt panel or bare leather), because the lettering is added afterwards. Script in other writing systems may appear only as soft, illegible painterly marks.",
-    "overlays": [
-      {
-        "text": "REGISTER · III",
-        "y": 0.2,
-        "on": "front",
-        "ink": "#2A221C",
-        "rough": 0.85,
-        "metal": 0.0,
-        "label": true
-      }
-    ],
+    "overlays": [],
     "model": "gpt-image-2.5-sunburst",
     "params": {
       "aspect_ratio": "2:3",

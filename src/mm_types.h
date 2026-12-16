@@ -111,7 +111,9 @@ enum ItemFlag : i32 { IF_READ = 1, IF_SHELVE_CLAIMED = 2, IF_IDENTIFIED = 4, IF_
                       IF_FOUND = 4096 /* picked up at least once: a secret (Novel's nose) is found */,
                       IF_OPENED_HELD = 8192 /* opened in a hand once: its open-curse has fired (curses act only while held) */,
                       IF_DISPELLED = 16384 /* its curse's own spell was cast on it (Quell on a Lodestone book): gone until the ending */,
-                      IF_PAGE_OUT = 32768 /* a page torn out of it (data effect "tear"): torn until mended (Mend, a press) */ };
+                      IF_PAGE_OUT = 32768 /* a page torn out of it (data effect "tear"): torn until mended (Mend, a press) */,
+                      IF_THROWN = 65536 /* moved by the old shuffle (mess_sound): looked at as its room next wakes */,
+                      IF_SETTLING = 131072 /* ...looked at, and left where it was: until it lies still a fall of 35 cm sends it home */ };
 struct ItemState {
     // ---- AUTHORED (ITEM_FIELDS) ----
     i32 item_id = 0;             // FIELD_STRING: the catalogue id (project/data)
@@ -340,6 +342,9 @@ struct LibraryState {
     // ---- APPENDED: THE BOOK DROP'S LID (a playtest: the Seventh's register lay under it and nothing opened it):
     //      how far it stands open, 0 shut .. 1000 (mm_hands.cpp drop_lid_tick); it stays open. 0 in every save before it ----
     SERIALIZED i32 drop_lid = 0;
+    // ---- APPENDED: THE SHUFFLE LAYS ONLY WITHIN REACH: 1 when this run's floors were laid by it. 0 in every save before it: a
+    //      run from a seed then has things thrown out of the house, and mend_thrown brings them home ----
+    SERIALIZED i32 mess_sound = 0;
 };
 enum PlaceOutcome : i32 { PLACE_WRONG = 0, PLACE_ROW = 1, PLACE_HOME = 2, PLACE_DOC = 3 };   // LibraryState.last_place_outcome
 
