@@ -18,6 +18,8 @@ still use the HUD's shared panel and move here one at a time.
 - A menu draws itself with `panel`, `label`, `text`, `icon` and `line`, in the order they lie. Nodes are kept from one drawing to the
   next, and a menu draws only when something it shows has changed.
 - A panel with a `hit` takes the pointer. `clicked()` and `hovered()` name it.
+- The ground is opaque, so the 3D view is not drawn while a menu is up (`world_view_covered`, said every frame). A menu that fades, or a
+  ground that can be seen through, must leave that call out.
 - The keeper stands still under a full-screen menu, and nothing in the world answers a key. It counts as a menu for possession, as the
   journal does.
 
