@@ -2210,6 +2210,11 @@ int main() {
         std::printf("mm_slice: %d checks, %d failed\n", g_checks, g_fail);
         return g_fail;
     }
+    if (const char* th = std::getenv("MM_SLICE_THROWN_ONLY"); th && *th == '1') {   // (a v0.1.5 New Game Plus, its thrown things brought home)
+        thrown_check();
+        std::printf("mm_slice: %d checks, %d failed\n", g_checks, g_fail);
+        return g_fail;
+    }
     if (const char* rc = std::getenv("MM_SLICE_REACH"); rc && *rc == '1') {   // (every item in the house, looked for from where a keeper walks)
         g_pl = E("Librarian");
         ticks(20);
@@ -3617,6 +3622,7 @@ int main() {
                 g_pl = E("Librarian");
                 lost_and_found();
                 CHECK_EQ(house_reach(), 0);                  // (every item in the house, within a keeper's reach)
+                thrown_check();
                 if (n > 0) { std::memcpy(bliss_snapshot_buffer(), was.data(), was.size()); CHECK(bliss_snapshot_restore(n)); }
                 g_pl = E("Librarian");
             }
