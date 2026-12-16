@@ -13,6 +13,7 @@ READABLE TEXT, and `shell/game.html` ▸ drawCaptions / applyA11y.
 int  world_caption(const char* text, int kind, int ms, int source);   // CAPTION_KEY / CAPTION_DETAIL
 void world_caption_end(int id);          // a loop that stopped: fade it now
 void world_captions_clear();
+void world_captions_band(float y);       // the lower edge for now (0: the project's)
 int  world_captions_mode();  void world_captions_set_mode(int mode);  // 0 off, 1 key (default), 2 every sound
 ```
 
@@ -28,6 +29,7 @@ int  world_captions_mode();  void world_captions_set_mode(int mode);  // 0 off, 
   in a band ABOVE the bottom edge: its lower edge sits at `project.json` ▸ `"captions": { "y":
   0.72 }` of the height, so the bottom stays clear. Text is 20 px × the UI scale and never under
   the minimum text size. Lines wrap at 70% of the width. Captions are drawn over every UI node.
+  `world_captions_band(y)` moves the lower edge while a full-screen menu is up; 0 gives the project's back.
 
 ## Reduced motion
 

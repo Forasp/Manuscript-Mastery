@@ -163,6 +163,12 @@ void world_ui_set_text(int entity, const char* s);
 // (docs/project-json.md ▸ Fonts), or any the browser has. Its weight is the node's text_weight.
 void world_ui_set_font(int entity, const char* family);
 const char* world_ui_font(int entity);
+// HOW WIDE A LABEL'S TEXT IS, in its canvas's reference px (the unit of its offsets): for a plate
+// that fits its words. A UiText or a button; its font, weight, size and letter spacing as drawn, the
+// player's minimum text size included. 0 for anything else. It is the text alone: a left- or
+// right-aligned label is drawn 8 CSS px in from its box's edge, so leave room for that. A font that
+// is still loading is measured as its fallback: ask again while the label shows (the answer is cached).
+float world_ui_text_width(int entity);
 
 // Swap a UiImage node's TEXTURE, by the same name a SpriteRenderer would use.
 // Unlike a label this has no runtime buffer of its own: the name is interned
@@ -1382,6 +1388,8 @@ enum : int { CAPTION_KEY = 0, CAPTION_DETAIL = 1 };
 int  world_caption(const char* text, int kind, int ms, int source);
 void world_caption_end(int id);
 void world_captions_clear();
+// the band's lower edge for now, a fraction of the height (a full-screen menu moves it off what it shows); 0: the project's
+void world_captions_band(float y);
 // the player's setting: 0 off, 1 key events (the default), 2 every sound
 int  world_captions_mode();
 void world_captions_set_mode(int mode);

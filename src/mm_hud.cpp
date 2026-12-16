@@ -1729,9 +1729,8 @@ void hud_frame(int, HudState* h, float dt_ms) {
         const int st = hud_stamp();
         if (panel == -2 || st != stamp) { stamp = st; panel = find_object("Run Panel"); shown = false; }
         const LibraryState* lib = library();
-        // the upgrade (U), bag (B) and crafting (Y) panels share the run panel's node (one is open at a time)
-        const char* other = upgrade_panel_open() ? upgrade_panel_text() : bag_panel_open() ? bag_panel_text()
-                          : craft_panel_open() ? craft_panel_text() : nullptr;
+        // the bag (B) and crafting (Y) panels share the run panel's node (one is open at a time)
+        const char* other = bag_panel_open() ? bag_panel_text() : craft_panel_open() ? craft_panel_text() : nullptr;
         const bool up = other && panel >= 0;
         const bool want = (v.run_open && lib && panel >= 0) || up;
         if (panel >= 0 && want != shown) { game::world_ui_set(panel, bliss::UIF_VISIBLE, want ? 1.f : 0.f); shown = want; }
@@ -2279,6 +2278,7 @@ void hud_frame(int, HudState* h, float dt_ms) {
     bl.mark("hud.10_reading");
 }
 
+void hud_accent(float out[3]) { std::memcpy(out, g_icon_tint, sizeof(g_icon_tint)); }     // (the full-screen menus wear it: mm_menu_frame.cpp)
 int hud_prompt_puzzle() { return g_prompt_puzzle; }
 
 // WHICH MEDALLION a UI node is (0 Pause .. 5 Crafting), -1 for none: mm_player.cpp takes a press on one as its key

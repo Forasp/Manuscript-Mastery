@@ -2804,7 +2804,7 @@ static void test_ui_font_field() {
     f.table.add_str("");                               // the scene table's invariant: "" at 0
     const int cv = f.ui.add(-1, UI_CANVAS), label = f.ui.add(cv, UI_TEXT), plain = f.ui.add(cv, UI_TEXT);
     const ComponentTypeDef& d = f.comps.type(u32(f.ui.type_text()));
-    CHECK(d.field_count == 9 && std::strcmp(d.fields[8].name, "font") == 0 && d.fields[8].kind == FIELD_STRING);
+    CHECK(d.field_count == 10 && std::strcmp(d.fields[8].name, "font") == 0 && d.fields[8].kind == FIELD_STRING);
     CHECK(std::strcmp(d.fields[7].name, "text_weight") == 0);       // every older field where it was
     CHECK(std::strcmp(f.ui.font_of(label), "") == 0);
     const u64 h = f.comps.hash(HASH_SEED);
@@ -2818,6 +2818,85 @@ static void test_ui_font_field() {
     f.ui.set_font(label, "");
     CHECK(std::strcmp(f.ui.font_of(label), "") == 0);
     CHECK(f.comps.hash(HASH_SEED) == h);               // the interface never reaches the tick hash
+}
+
+static void test_ui_letter_spacing() {
+    TEST("ui: letter spacing on a label and in rich text (ls=) reaches the measurer, the width and the draw list");
+    // 10 px a character whatever the font, plus its spacing
+    struct M { static float fn(const RichFont& f, const char*, int len, void*) { return (10.f + f.spacing) * float(len); } };
+    UiFixture f;
+    f.table.add_str("");
+    f.ui.set_measure(&M::fn, nullptr);
+    const int cv = f.ui.add(-1, UI_CANVAS), a = f.ui.add(cv, UI_TEXT), b = f.ui.add(cv, UI_BUTTON), p = f.ui.add(cv, UI_PANEL);
+    const ComponentTypeDef& d = f.comps.type(u32(f.ui.type_text()));
+    CHECK(std::strcmp(d.fields[9].name, "letter_spacing") == 0 && f.ui.get(a, UIF_LETTER_SPACING) == 0.f);
+    f.ui.set_text(a, "abcd"); f.ui.set_text(b, "abcd");
+    f.ui.set(a, UIF_TEXT_SIZE, 20); f.ui.set(b, UIF_TEXT_SIZE, 20);
+    CHECK(f.ui.text_width(a) == 40.f);
+    const u64 h = f.comps.hash(HASH_SEED);
+    f.ui.set(a, UIF_LETTER_SPACING, 0.1f);                              // 2 px a character at 20 px
+    CHECK(std::fabs(f.ui.text_width(a) - 48.f) < 0.01f && f.ui.text_width(b) == 40.f);
+    CHECK(f.ui.text_width(p) == 0.f && f.ui.text_width(-1) == 0.f);     // not a label
+    f.ui.set_text(b, "");
+    CHECK(f.ui.text_width(b) == 0.f);
+    CHECK(f.comps.hash(HASH_SEED) == h);
+    f.ui.solve(800, 600);
+    static float draw[UiSystem::DEFAULT_MAX_NODES * UI_DRAW_FLOATS];
+    const int n = f.ui.build_draw_list(draw, UiSystem::DEFAULT_MAX_NODES);
+    bool saw = false;
+    for (int i = 0; i < n; ++i) if (int(draw[i * UI_DRAW_FLOATS + 22]) == a) saw = std::fabs(draw[i * UI_DRAW_FLOATS + 47] - 0.1f) < 1e-6f;
+    CHECK(saw);
+    // the player's minimum text size: the label is drawn larger, and its width says so
+    const float s = static_cast<const RectTransformState*>(f.comps.state_c(u32(f.ui.type_rect()), a))->scale;
+    f.ui.set_min_text_px(40.f * s);
+    CHECK(std::fabs(f.ui.text_width(a) - 56.f) < 0.05f);                // 4 px a character at 40 px
+    // rich text: an inline attribute, in a paragraph's and in a named style's
+    RichBase rb; rb.size = 20.f;
+    RichLayout L;
+    rich_layout("ab<s=title>cd</s> <p ls=9>ef</p>", rb, 1000.f, 1000.f, nullptr, &M::fn, nullptr, L);
+    float widest = 0.f, clamped = 0.f;
+    for (const RichStyle& st : L.styles) if (st.spacing > clamped) clamped = st.spacing;
+    CHECK(clamped == 2.f);
+    RichLayout W;
+    rich_layout("<p ls=0.1>abcd</p>", rb, 1000.f, 1000.f, nullptr, &M::fn, nullptr, W);
+    for (const RichFrag& fr : W.frags) if (fr.w > widest) widest = fr.w;
+    CHECK(std::fabs(widest - 48.f) < 0.01f);
+    // and the approximation counts characters, not bytes
+    RichFont rf{ "", 20.f, 400, false };
+    const float w0 = rich_measure_approx(rf, "\xC3\xA9\xC3\xA9", 4, nullptr);
+    rf.spacing = 3.f;
+    CHECK(std::fabs(rich_measure_approx(rf, "\xC3\xA9\xC3\xA9", 4, nullptr) - w0 - 6.f) < 0.01f);
+}
+
+static void test_ui_dash_and_plain() {
+    TEST("ui: a border's dash length reaches the draw list, scaled; a plain button hovers and clicks but is drawn as at rest");
+    UiFixture f;
+    f.table.add_str("");
+    const int cv = f.ui.add(-1, UI_CANVAS);
+    f.ui.set(cv, UIF_REF_H, 300);                                       // drawn at 2x in a 600 px window
+    const int b = f.ui.add(cv, UI_BUTTON);
+    f.ui.set_event(b, "go");
+    f.ui.set(b, UIF_OFFSET_L, 10); f.ui.set(b, UIF_OFFSET_T, 10); f.ui.set(b, UIF_OFFSET_R, -110); f.ui.set(b, UIF_OFFSET_B, -50);
+    CHECK(f.ui.get(b, UIF_BORDER_DASH) == 0.f && f.ui.get(b, UIF_BUTTON_PLAIN) == 0.f);
+    static float draw[UiSystem::DEFAULT_MAX_NODES * UI_DRAW_FLOATS];
+    auto slot = [&](int s) {
+        const int n = f.ui.build_draw_list(draw, UiSystem::DEFAULT_MAX_NODES);
+        for (int i = 0; i < n; ++i) if (int(draw[i * UI_DRAW_FLOATS + 22]) == b) return draw[i * UI_DRAW_FLOATS + s];
+        return -1.f;
+    };
+    f.ui.solve(800, 600);
+    CHECK(slot(48) == 0.f);
+    f.ui.set(b, UIF_BORDER_DASH, 5);
+    CHECK(slot(48) == 10.f);
+    f.ui.pointer_move(100, 60);
+    CHECK(f.ui.hovered() == b && slot(21) == float(UI_HOVER));
+    f.ui.set(b, UIF_BUTTON_PLAIN, 1);
+    CHECK(f.ui.hovered() == b && slot(21) == float(UI_NORMAL) && f.ui.navigable(b));
+    f.ui.pointer_button(true, 100, 60);
+    CHECK(f.ui.pressed() == b && slot(21) == float(UI_NORMAL));
+    f.ui.pointer_button(false, 100, 60);
+    char ev[24];
+    CHECK(f.ui.poll_event(ev, 24) > 0 && std::strcmp(ev, "go") == 0);
 }
 
 static void test_ui_is_scene_objects() {
@@ -3077,7 +3156,7 @@ static void test_ui_image_texture() {
     // it lives on UiImage as real reflected fields, APPENDED after radius so
     // every .bsb written before them still reads back correctly
     int t = f.ui.type_image();
-    CHECK(f.comps.type(u32(t)).field_count == 16);
+    CHECK(f.comps.type(u32(t)).field_count == 17);
     CHECK(std::strcmp(f.comps.type(u32(t)).fields[10].name, "sprite") == 0);
     CHECK(std::strcmp(f.comps.type(u32(t)).fields[11].name, "img_fit") == 0);
     CHECK(std::strcmp(f.comps.type(u32(t)).fields[15].name, "img_a") == 0);
@@ -4346,6 +4425,8 @@ int main() {
     test_lockstep_dropin();
     test_ui_is_scene_objects();
     test_ui_font_field();
+    test_ui_letter_spacing();
+    test_ui_dash_and_plain();
     test_ui_rect_solve();
     test_ui_interaction();
     test_ui_rotation();
