@@ -119,6 +119,7 @@ bool frame(Which which, uint32_t signature) {
         g_hover = 0;
     }
     if (which == NONE) return false;
+    game::world_view_covered();                            // (the ground is opaque: the 3D view is not drawn this frame)
     const auto hit_of = [](int e) {
         for (int up = 0; up < 2 && e >= 0; ++up, e = game::W_entities().parent(e))
             for (size_t k = 0; k < g_nodes.size(); ++k) if (g_nodes[k].id == e && g_nodes[k].hit) return g_nodes[k].hit;
