@@ -90,7 +90,7 @@ const BlissWebGPU = (() => {
       let t = textureSample(tex, smp, i.uv).rgb;
       let base = mix(i.c, t * (0.62 + 0.55 * i.c), M.useTex);
       let diff = max(dot(n, l), 0.0);
-      let rim = pow(1.0 - max(dot(n, v), 0.0), 2.5);
+      let rim = pow(clamp(1.0 - dot(n, v), 0.0, 1.0), 2.5);
       let c = base * (0.25 + 0.9 * diff * F.lightCol.xyz) + base * rim * mix(1.6, 0.9, M.useTex);
       return vec4<f32>(c, 1.0);
     }`;
