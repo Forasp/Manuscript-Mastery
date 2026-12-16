@@ -90,7 +90,7 @@ a chosen tab is solid accent.
   Workings. It opens at the room one stands in.
 - A room's left page holds what is noted there (on Hard, only what was pinned). Facing it: the next steps, and the keeper's own notes.
 - **Notes** belong to a room. They are the keeper's as they are typed, and reach the disk only when the player saves. At most
-  `journal_note_max()` letters; from 80 % of it the page says how many. While the field has the keys no key is a command; Esc gives them back.
+  `journal_note_max()` characters; from 80 % of it the page says how many. While the field has the keys no key is a command; Esc gives them back.
 - A hint is offered only in the room one stands in, at the game's price (free on Easy, none on Hard).
 - What does not fit a page goes on to the next: Z and X (LT and RT), or the two arrows at its foot.
 - `menu::field` is the one field a menu may have. It lies on a layer over the rest, so a redrawing never takes the caret out of it.
