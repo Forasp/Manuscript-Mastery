@@ -240,13 +240,13 @@ int bring_out_strays() {
         { "letter-of-appointment",               -50, 1035,  -250,     -50, 1022, -1040 },   // over the middle of the horseshoe desk
         { "vestibule.bindery-key",               250, 1030,  -550,     420, 1036,  -950 },
         { "flett-letters-1",                 1748500,  670, 10400, 1748500,  522, 10400 },   // 15 cm over the reading chair's seat
-        { "memory-theatre.image-lamp",       2999200, 1050,     0, 2999200,    2,     0 },   // a metre over the pit
-        { "memory-theatre.image-key",        2998748, 1050,   938, 2998748,    2,   938 },
-        { "memory-theatre.image-ship",       2997733, 1050,  1170, 2997733,    2,  1170 },
-        { "memory-theatre.image-bell",       2996919, 1050,   521, 2997017,    2,   540 },
-        { "memory-theatre.image-thread",     2996919, 1050,  -521, 2997017,    2,  -501 },
-        { "memory-theatre.image-gate",       2997733, 1050, -1170, 2997733,    2, -1170 },
-        { "memory-theatre.image-hand",       2998748, 1050,  -938, 2998748,    2,  -938 },
+        { "memory-theatre.image-lamp",       2999200, 1050,     0, 2998971,    2,   516 },   // a metre over the pit (then laid flat, lay_boards)
+        { "memory-theatre.image-key",        2998748, 1050,   938, 2998202,    2,  1081 },
+        { "memory-theatre.image-ship",       2997733, 1050,  1170, 2997280,    2,   832 },
+        { "memory-theatre.image-bell",       2996919, 1050,   521, 2996901,    2,   -44 },
+        { "memory-theatre.image-thread",     2996919, 1050,  -521, 2997349,    2,  -887 },
+        { "memory-theatre.image-gate",       2997733, 1050, -1170, 2998287,    2, -1062 },
+        { "memory-theatre.image-hand",       2998748, 1050,  -938, 2999009,    2,  -437 },
     };
     auto& comps = game::W_comps();
     int cat[std::size(STRAYS)], moved = 0;
@@ -401,6 +401,7 @@ SaveLoadReport save_after_load(int file_version) {
     r.correct_after = count_put_right(false);
     if (lib) lib->layout_hash = now;
     bring_out_strays();
+    lay_boards();
     if (const int t = mark_thrown()) std::printf("[saves] a floor laid by the old shuffle: %d things to look at as their rooms wake\n", t);
     // v3 -> v4: THE OBJECTIVES (design ruling, 2026-12-13). A save from before them has none done: every one whose condition already
     // holds is marked done now, in order and quietly (no HUD note), its effects paid -- a keeper past the tutorial is past

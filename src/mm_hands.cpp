@@ -630,6 +630,39 @@ void grab_item(PlayerState* p, int pe, int target, bool ignore_reach);
 
 } // namespace
 
+// OLDER SAVES' BOARDS AND CARDS: a thin thing no hand has had, kept standing on its edge as an older scene laid it, is laid on
+// its back where it stands (mm_save_compat.cpp, after a load). How many
+int lay_boards() {
+    // (by what they are, not by their boxes: a sleeping room keeps none. mm, standing: the middle's height over the foot, the
+    //  foot's drop under the origin, half the thickness)
+    static const struct { const char* id; i32 middle, under, half; } BOARDS[] = {
+        { "memory-theatre.image-", 83, 0, 8 }, { "cipher-cabinet.card-", 38, 0, 4 }, { "map-gallery.tulls-map", 38, 0, 4 }, { "chapel-of-rites.flett-bookmark", 85, 30, 5 } };
+    auto& comps = game::W_comps();
+    auto& ents = game::W_entities();
+    const Quatfp back = bliss::q_from_axis_angle(Vec3fp{ fp::from_int(1), fp::from_int(0), fp::from_int(0) }, 1u << 30);
+    int laid = 0;
+    for (u32 i = 0, n = T.item >= 0 ? comps.instance_count(u32(T.item)) : 0; i < n; ++i) {
+        const auto* it = static_cast<const ItemState*>(comps.instance_state(u32(T.item), i));
+        if (it->cat < 0 || catalog().items[it->cat].is_book || (it->mode != IM_LOOSE && it->mode != IM_FALLING) || (it->flags & IF_FOUND)) continue;
+        for (const auto& b : BOARDS) {
+            if (std::strncmp(catalog().items[it->cat].id, b.id, std::strlen(b.id))) continue;
+            const int e = comps.instance_entity(u32(T.item), i);
+            const bool awake = in_world(e);
+            const Vec3fp at = awake ? world_pos(e) : ents.local(e).pos;
+            const Quatfp was = awake ? ents.world(e).rot : ents.local(e).rot;
+            if (bliss::q_rotate(was, Vec3fp{ fp::from_int(0), fp::from_int(1), fp::from_int(0) }).y < milli_fp(900)) break;   // (standing straight, as it was laid)
+            const Quatfp rot = bliss::q_normalize(bliss::q_mul(was, back));
+            const Vec3fp off = bliss::q_rotate(rot, Vec3fp{ fp::from_int(0), milli_fp(UM(b.middle)), fp::from_int(0) });
+            const Vec3fp to{ at.x - off.x, at.y - milli_fp(UM(b.under - b.half)), at.z - off.z };                              // (its middle over where it stood, on what it stood on)
+            if (awake) physics().teleport(e, to, rot);
+            else { ents.local(e).pos = to; ents.local(e).rot = rot; }
+            ++laid;
+            break;
+        }
+    }
+    return laid;
+}
+
 // (the slice's bulk shelving: a room's thousand volumes set in their slots as a keeper's place would, without the walk)
 void place_in_slot_now(int pe, int item, int slot_e) { place_in_slot(state_of<PlayerState>(T.player, pe), pe, item, slot_e); }
 

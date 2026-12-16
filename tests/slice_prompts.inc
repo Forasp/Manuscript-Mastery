@@ -62,11 +62,20 @@ static void strays_check() {
     struct Row { const char* id; float x, y, z, ox, oy, oz; };     // where each lies now, and where every release up to v0.1.7 laid it
     static const Row ROWS[] = {
         { "letter-of-appointment", -0.05f, 1.022f, -1.04f, -0.05f, 1.035f, -0.25f }, { "vestibule.bindery-key", 0.42f, 1.036f, -0.95f, 0.25f, 1.03f, -0.55f },
-        { "flett-letters-1", 1748.5f, 0.522f, 10.4f, 1748.5f, 0.67f, 10.4f }, { "memory-theatre.image-lamp", 2999.2f, 0.002f, 0.f, 2999.2f, 1.05f, 0.f },
-        { "memory-theatre.image-key", 2998.748f, 0.002f, 0.938f, 2998.748f, 1.05f, 0.938f }, { "memory-theatre.image-ship", 2997.733f, 0.002f, 1.17f, 2997.733f, 1.05f, 1.17f },
-        { "memory-theatre.image-bell", 2997.017f, 0.002f, 0.54f, 2996.919f, 1.05f, 0.521f }, { "memory-theatre.image-thread", 2997.017f, 0.002f, -0.501f, 2996.919f, 1.05f, -0.521f },
-        { "memory-theatre.image-gate", 2997.733f, 0.002f, -1.17f, 2997.733f, 1.05f, -1.17f }, { "memory-theatre.image-hand", 2998.748f, 0.002f, -0.938f, 2998.748f, 1.05f, -0.938f } };
-    auto where = [](int e) { return in_world(e) ? world_pos(e) : game::W_entities().local(e).pos; };
+        { "flett-letters-1", 1748.5f, 0.522f, 10.4f, 1748.5f, 0.67f, 10.4f }, { "memory-theatre.image-lamp", 2998.971f, 0.002f, 0.516f, 2999.2f, 1.05f, 0.f },
+        { "memory-theatre.image-key", 2998.202f, 0.002f, 1.081f, 2998.748f, 1.05f, 0.938f }, { "memory-theatre.image-ship", 2997.28f, 0.002f, 0.832f, 2997.733f, 1.05f, 1.17f },
+        { "memory-theatre.image-bell", 2996.901f, 0.002f, -0.044f, 2996.919f, 1.05f, 0.521f }, { "memory-theatre.image-thread", 2997.349f, 0.002f, -0.887f, 2996.919f, 1.05f, -0.521f },
+        { "memory-theatre.image-gate", 2998.287f, 0.002f, -1.062f, 2997.733f, 1.05f, -1.17f }, { "memory-theatre.image-hand", 2999.009f, 0.002f, -0.437f, 2998.748f, 1.05f, -0.938f } };
+    // (a board's place is under its middle: its origin is its foot, off to one side once it lies)
+    auto pose = [](int e) { return in_world(e) ? game::W_entities().world(e) : game::W_entities().local(e); };
+    auto where = [&](int e) {
+        const bliss::Transform w = pose(e);
+        if (std::strncmp(catalog().items[I(e)->cat].id, "memory-theatre.image-", 21)) return w.pos;
+        const Vec3fp half = bliss::q_rotate(w.rot, Vec3fp{ fp::from_int(0), milli_fp(mu(0.0825f)), fp::from_int(0) });
+        const bool flat = stuck_f(half.y) < 0.04f;
+        return Vec3fp{ w.pos.x + half.x, flat ? w.pos.y - milli_fp(mu(0.008f)) : w.pos.y, w.pos.z + half.z };
+    };
+    auto flat = [&](int e) { return stuck_f(bliss::q_rotate(pose(e).rot, Vec3fp{ fp::from_int(0), fp::from_int(0), fp::from_int(-1) }).y) > 0.99f; };
     auto at = [&](int e, float x, float y, float z) {
         const Vec3fp p = where(e);
         const bool ok = std::fabs(stuck_f(p.x) - x) < 0.05f && std::fabs(stuck_f(p.y) - y) < 0.05f && std::fabs(stuck_f(p.z) - z) < 0.05f;
@@ -89,14 +98,20 @@ static void strays_check() {
             const Vec3fp was{ milli_fp(mu(r.ox)), milli_fp(mu(r.oy)), milli_fp(mu(r.oz)) };
             if (in_world(e)) physics().teleport(e, was, game::W_entities().local(e).rot);
             else game::W_entities().local(e).pos = was;
+            if (!std::strncmp(r.id, "memory-theatre.image-", 21)) {     // (standing, as every release laid it)
+                if (in_world(e)) physics().teleport(e, was, Quatfp{ fp::from_int(0), fp::from_int(0), fp::from_int(0), fp::from_int(1) });
+                else game::W_entities().local(e).rot = Quatfp{ fp::from_int(0), fp::from_int(0), fp::from_int(0), fp::from_int(1) };
+            }
             if (moved) I(e)->flags |= IF_FOUND;               // taken once and put back where it was: the player's
         }
         save_after_load(4);
         for (const Row& r : ROWS) {
             const int e = item_named(r.id);
             CHECK(moved ? at(e, r.ox, r.oy, r.oz) : at(e, r.x, r.y, r.z));
+            if (!std::strncmp(r.id, "memory-theatre.image-", 21)) CHECK(flat(e) == !moved);
         }
         if (moved) continue;
+        CHECK_EQ(lay_boards(), 0);
         CHECK_EQ(bring_out_strays(), 0);                       // nothing is moved twice
         game::world_cmd_game(OP_PAUSE, g_pl, 0, 0, 0, 0);
         for (const char* room : { "Room: Vestibule", "Room: Chronicle Stacks", "Room: Memory Theatre" }) {     // at rest there, its room awake
