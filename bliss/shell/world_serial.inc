@@ -999,6 +999,7 @@ static void deserialize_pending() {
         return;
     }
     g_deser_status = deserialize_world(g_deser.data(), u32(g_deser.size())) ? 1 : -1;
+    ++g_view_epoch;
     if (g_deser_status < 0) std::printf("[bliss] deserialize refused: %s\n", g_ser_error);
     g_deser.clear(); g_deser.shrink_to_fit();
 }
