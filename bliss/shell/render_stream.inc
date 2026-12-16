@@ -151,6 +151,8 @@ bool world_view_ready() {
 }
 BLISS_EXPORT void bliss_view_judged(int on) { g_view.judged = on != 0; g_view.run = 0; }
 BLISS_EXPORT int bliss_view_asked() { return view_asking() ? 1 : 0; }
+// is the view still the one last judged (its world and its camera)? A page starts over what it waits for when not
+BLISS_EXPORT int bliss_view_same() { return view_is_judged_one() ? 1 : 0; }
 // the frame just drawn: was all of its view there?
 BLISS_EXPORT void bliss_view_judge_set(int in) {
     if (!view_is_judged_one()) g_view.run = 0;

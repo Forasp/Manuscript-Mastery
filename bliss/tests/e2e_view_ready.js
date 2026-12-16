@@ -7,8 +7,10 @@
 //   2. the camera turned to the back card: not ready again, until its map lands;
 //   3. the front card's mesh not here: not ready; it lands: ready;
 //   4. a mesh that failed (404) is not waited for; nor is a base map that failed;
-//   5. nobody asks: the page judges nothing;
-//   6. no page error; on WebGL2 the answer is always yes.
+//   5. the scene loaded again with the sim held: a room that will sleep is drawn until the first tick, and a mesh in it that
+//      nobody asks for is not waited for (the game's title held on one for good);
+//   6. nobody asks: the page judges nothing;
+//   7. no page error; on WebGL2 the answer is always yes.
 //   BLISS_PORT=8312 node tests/e2e_view_ready.js
 'use strict';
 const fs = require('fs');
@@ -38,6 +40,10 @@ const SCENE = `<?xml version="1.0" encoding="UTF-8"?>
 <scene format="3" name="View Probe" speed_milli="1000">
 ${card('vfront', 0)}
 ${card('vback', 40)}
+  <o name="Far Room" pos="0 0 0" rot="0 0 0 1000" scale="1000">
+    <c n="Region" control="2000" center_x="0" center_y="0" center_z="80000" half_x="5000" half_y="5000" half_z="5000"/>
+  ${card('vfar', 80)}
+  </o>
 </scene>
 `;
 
@@ -51,7 +57,7 @@ ${card('vback', 40)}
     const png = fs.readdirSync(A).find(f => /\.png$/.test(f));
     for (const f of fs.readdirSync(path.join(proj.dir, 'scenes'))) fs.rmSync(path.join(proj.dir, 'scenes', f));
     fs.writeFileSync(path.join(proj.dir, 'scenes', 'view.bscene'), SCENE);
-    for (const n of ['vfront', 'vback']) {
+    for (const n of ['vfront', 'vback', 'vfar']) {
       fs.writeFileSync(path.join(A, n + '.bmesh'), cardMesh());
       fs.copyFileSync(path.join(A, png), path.join(A, n + '_base.png'));
       fs.writeFileSync(path.join(A, n + '_mat.bmat'), JSON.stringify({ bmat: 1, base_color: [1, 1, 1], roughness: 1, base_map: n + '_base.png' }) + '\n');
@@ -134,12 +140,21 @@ ${card('vback', 40)}
     await g.evaluate(() => { window.__ready = []; });
     if (await becomes('a base map that failed')) ok('a base map that failed is not waited for');
     // 5
+    await g.evaluate(async () => { Module._bliss_set_sim_paused(1); await sceneRequestApply([{ op: 0, name: 'view' }]); window.__ready = []; });
+    await look(0);
+    if (await becomes('a sleeping room drawn')) {
+      const u = await g.evaluate(() => ({ unasked: BLISS_VIEW.unasked, state: STREAM.state.has('1:vfar') }));
+      if (u.unasked !== 'vfar' || u.state) bad('a sleeping room drawn: the test did not draw a mesh nobody asked for: ' + JSON.stringify(u));
+      else ok('a mesh drawn in a room that will sleep, asked for by nobody, is not waited for');
+    }
+    await g.evaluate(() => Module._bliss_set_sim_paused(0));
+    // 6
     await g.evaluate(() => { window.__ask = false; });
     await g.waitForTimeout(500);
     const idle = await g.evaluate(() => new Promise(r => { let n = 0; const was = viewMissing; viewMissing = () => { n++; return was(); };
       setTimeout(() => { viewMissing = was; r(n); }, 500); }));
     if (idle) bad(`nobody asks, and ${idle} frames were judged`); else ok('nobody asks: no frame is judged');
-    // 6
+    // 7
     if (errors.length) bad('page errors: ' + errors.slice(0, 3).join(' | ')); else ok('no page error');
     const w = await ctx.newPage();
     await booted(w, '&gpu=webgl2');
