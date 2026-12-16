@@ -911,6 +911,7 @@ at quarter resolution, and the composite adds it back.
 - **Advanced model:** the HDR image's brightest channel above 0.9 blooms (capped at 16), added
   ×0.8 before exposure and the ACES curve. A flame or an emissive surface above white blooms;
   a lit wall does not. Raise `emissive_strength` to make a material bloom.
+  An infinite or NaN pixel does not bloom: it stays one black pixel, which is a shader bug to fix.
 
 ### Budget — measured
 
