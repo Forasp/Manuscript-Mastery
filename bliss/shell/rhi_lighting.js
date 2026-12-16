@@ -297,6 +297,10 @@ const BlissLighting = (() => {
       o.w = w; o.uv = aUV;
       return o;
     }
+    // 1 - a cosine, never below 0. Two unit vectors that coincide can have a dot product just OVER 1 (rounding), and
+    // pow() of a negative number is undefined in WGSL: NaN, one black pixel where a lamp or a wall lines up exactly
+    // with the eye, which the bloom then spread into a white disc (2026-12-15)
+    fn oneLess(c: f32) -> f32 { return clamp(1.0 - c, 0.0, 1.0); }
     fn ggx(n: vec3<f32>, v: vec3<f32>, l: vec3<f32>, rough: f32, f0: vec3<f32>) -> vec3<f32> {
       let h = normalize(v + l);
       let nh = max(dot(n, h), 0.0); let nl = max(dot(n, l), 0.0); let nv = max(dot(n, v), 1e-3);
@@ -304,7 +308,7 @@ const BlissLighting = (() => {
       let d = a2 / (3.14159265 * pow(nh * nh * (a2 - 1.0) + 1.0, 2.0));
       let k = (rough + 1.0) * (rough + 1.0) / 8.0;
       let g = (nl / (nl * (1.0 - k) + k)) * (nv / (nv * (1.0 - k) + k));
-      let fr = f0 + (vec3<f32>(1.0) - f0) * pow(1.0 - max(dot(h, v), 0.0), 5.0);
+      let fr = f0 + (vec3<f32>(1.0) - f0) * pow(oneLess(max(dot(h, v), 0.0)), 5.0);
       return d * g * fr / max(4.0 * nl * nv, 1e-3) * nl;
     }
     // wrapped diffuse: a softer terminator than Lambert, for the painterly look
@@ -333,7 +337,7 @@ const BlissLighting = (() => {
       var c = diffC * wrapd(n, l) + ggx(n, v, l, rough, f0);
       if (sheenC.r + sheenC.g + sheenC.b > 0.0) { c += sheenC * sheenL(n, v, l, sheenR); }
       if (cc > 0.0) {
-        let fc = 0.04 + 0.96 * pow(1.0 - max(dot(ng, v), 0.0), 5.0);
+        let fc = 0.04 + 0.96 * pow(oneLess(max(dot(ng, v), 0.0)), 5.0);
         c = c * (1.0 - cc * fc) + ggx(ng, v, l, ccR, vec3<f32>(0.04)) * cc;
       }
       return c;
@@ -574,7 +578,7 @@ const BlissLighting = (() => {
         col += envC * envBRDF(vec3<f32>(0.04), ccR, max(dot(ng, v), 1e-3)) * cc * ao;
       }
       // the rim: the simple model's soft sheen, following the ambient (the sheen's own share when set)
-      let rim = pow(1.0 - nv, 3.0);
+      let rim = pow(oneLess(nv), 3.0);
       col += select(base * sheenAmt, sheenC, sheenSet) * rim * (hemi + fillO) * 0.6 * ao;
       var em = M.emissive.rgb * M.emissive.w;
       // a variant with its own emissive colour (a band that glows on this prop and not on that)
@@ -589,7 +593,7 @@ const BlissLighting = (() => {
       // pass, premultiplied: its lit surface at its opacity, more opaque at a grazing angle (Fresnel), and
       // its glow at full strength (a glowing pane still glows). Opaque materials: alpha 1, as before.
       let op = M.extra2.y;
-      let fr = 0.04 + 0.96 * pow(1.0 - nv, 5.0);
+      let fr = 0.04 + 0.96 * pow(oneLess(nv), 5.0);
       let a = select(1.0, clamp(op + (1.0 - op) * fr, 0.0, 1.0), op < 0.999);
       let lit_f = mix(col, F.fog.rgb, fogT);
       // LIGHT SHAFTS are added after this pass, from the depth buffer (WGSL_SHAFT_MARCH below)
@@ -889,6 +893,9 @@ const BlissLighting = (() => {
     @group(0) @binding(1) var smp: sampler;
     @fragment fn fs(i: VOut) -> @location(0) vec4<f32> {
       let c = textureSample(tex, smp, i.uv).rgb;
+      // an infinite or NaN pixel does not bloom: min() below would make it 16 and the blur a white disc. By its bits
+      // (the exponent all ones), as a compiler may take c != c to be false
+      if (any((bitcast<vec3<u32>>(c) & vec3<u32>(0x7f800000u)) == vec3<u32>(0x7f800000u))) { return vec4<f32>(0.0, 0.0, 0.0, 1.0); }
       let l = max(max(c.r, c.g), c.b);
       let k = max(l - 0.9, 0.0) / max(l, 1e-4);
       return vec4<f32>(min(c * k, vec3<f32>(16.0)), 1.0);
