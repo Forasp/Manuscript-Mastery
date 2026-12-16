@@ -15,6 +15,8 @@
 #endif
 #include "mm_look.h"
 #include "mm_physics.h"
+#include "logic/keepers_book.h"
+#include "mm_menu_data.h"
 #include "mm_view.h"
 #include "mm_menu_frame.h"
 #include "mm_teach.h"
@@ -1472,6 +1474,10 @@ const char* quick_save() {
     }
     const char* scene = game::world_scene_id(0);
     game::world_file_write("mm/quick.scene", reinterpret_cast<const unsigned char*>(scene), int(std::strlen(scene)));
+    {   // the keeper's own book: their notes, what they have seen and come across (logic/keepers_book.h)
+        const std::string book = journal_pack();
+        game::world_file_write("mm/quick.book", reinterpret_cast<const unsigned char*>(book.data()), int(book.size()));
+    }
     {   // the title's Continue row reads it: "Day N · Season"
         const ClockNow cn = clock_now_world();
         char note[48];
@@ -1481,6 +1487,11 @@ const char* quick_save() {
     game::world_persist_flush();
     message(MSG_INFO, "Saved (%d bytes).", n);
     return nullptr;
+}
+std::string quick_book_read() {                                // "" a save from before there was one
+    const int n = game::world_file_size("mm/quick.book");
+    std::string b(size_t(n > 0 ? n : 0), 0);
+    return n > 0 && game::world_file_read("mm/quick.book", reinterpret_cast<unsigned char*>(&b[0]), n) == n ? b : std::string();
 }
 int quick_save_read(const unsigned char** data) {
     const int n = game::world_file_size("mm/quick.sav");
@@ -1550,7 +1561,9 @@ void save_export(bool save_now) {
     char head[256];
     const int hn = save_pack_header(head, int(sizeof(head)), MM_SAVE_VERSION, scene, note);
     if (hn <= 0) { message(MSG_WARN, "Could not export the save."); return; }
-    std::vector<unsigned char> file(head, head + hn);
+    std::string headed(head, size_t(hn));
+    KeepersBook::into_header(headed, quick_book_read());
+    std::vector<unsigned char> file(headed.begin(), headed.end());
     file.insert(file.end(), g_load_buf.begin(), g_load_buf.begin() + n);
     int day = 0;                                               // the save's own day, from its title note ("N|Season")
     for (const char* c = note; *c >= '0' && *c <= '9'; ++c) day = day * 10 + (*c - '0');
@@ -1594,6 +1607,8 @@ const char* import_take() {
             if (vn > 0) game::world_file_write("mm/before-import.ver", small, vn);
             const int sn = game::world_file_read("mm/quick.scene", small, int(sizeof(small)));
             if (sn > 0) game::world_file_write("mm/before-import.scene", small, sn);
+            const std::string old = quick_book_read();
+            game::world_file_write("mm/before-import.book", reinterpret_cast<const unsigned char*>(old.data()), int(old.size()));
         }
     }
     game::world_file_write("mm/quick.sav", f.data() + at, n - at);
@@ -1601,6 +1616,8 @@ const char* import_take() {
     const int vn = std::snprintf(v, sizeof(v), "%d", ver);
     game::world_file_write("mm/quick.ver", reinterpret_cast<const unsigned char*>(v), vn);
     game::world_file_write("mm/quick.scene", reinterpret_cast<const unsigned char*>(scene), int(std::strlen(scene)));
+    const std::string book = KeepersBook::from_header(f.data(), at);
+    game::world_file_write("mm/quick.book", reinterpret_cast<const unsigned char*>(book.data()), int(book.size()));
     if (note[0]) game::world_persist_set("mm.save_note", note);
     game::world_persist_flush();
     return nullptr;
@@ -1660,6 +1677,7 @@ void request_run(bool ngplus, double now_ms, bool set_seed = false) {
     if (!lib || !ex || !net_is_host()) return;
     g_run.active = true;
     g_run.ngplus = ngplus;
+    if (!ngplus) journal_unpack("");                         // (a new keeper's book is blank; a New Game Plus keeps it)
     g_run.set_seed = set_seed;
     // a set seed is the category's published one; a random seed is any number (recorded, not re-derived)
     g_run.seed = set_seed ? int(catalog().run_set_seed) : int(u32(now_ms * 1000.0) * 2654435761u | 1u);
@@ -1921,6 +1939,7 @@ bool mm_frame(double now_ms, float dt) {
             // in its scenes, so no one plays on in a half-laid save (game core, 2026-12-08)
             message(MSG_WARN, "Could not load: %s. The house is as it was built.", game::world_serial_error());
             g_load_watch = 0;
+            journal_unpack("");
             g_ngplus_after_load = false;
             if (g_title_loading) g_title_failed = "couldn't be loaded";
             g_title_loading = 0;                          // (the title, if it asked, stays: its house stands still again below)
@@ -1929,6 +1948,7 @@ bool mm_frame(double now_ms, float dt) {
         }
         else if (st > 0) {
             g_load_watch = 0;
+            journal_unpack(quick_book_read());
             save_after_load(quick_save_version());        // its version's migrations, then this build's house (mm_save_compat.cpp)
             // A SAVE MADE FROM THE PAUSE CARD (Save and quit, the usual one) HOLDS A PAUSED HOUSE: played on from, its clock
             // and its run timer stood still until the card was opened and closed again. It runs, unless a card is up here
@@ -3130,6 +3150,13 @@ extern "C" EMSCRIPTEN_KEEPALIVE int mm_debug_mark_home(int item, int whole_room)
     for (i32& u : p->upgrades) if (u == ids[0] || u == ids[1]) u = 0;
     if (whole_room) for (i32 id : ids) for (i32& u : p->upgrades) if (!u) { u = id; break; }
     return home;
+}
+// (e2e_save_transfer: the keeper's own words in the Vestibule, written (1 some, 2 others) and read back)
+extern "C" EMSCRIPTEN_KEEPALIVE const char* mm_debug_journal_note(int write) {
+    using namespace mm;
+    const int room = catalog().find_room("vestibule");
+    if (write) journal_note_set(room, write == 1 ? "The words exported,\non two lines." : "Other words.");
+    return journal_note(room);
 }
 // (e2e_mark_shelf: Mark Shelf's last upgrade, given; and how much is marked, a MarkWhat, 0 nothing)
 extern "C" EMSCRIPTEN_KEEPALIVE int mm_debug_mark_case(int give) {

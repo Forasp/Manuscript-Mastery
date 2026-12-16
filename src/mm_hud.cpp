@@ -6,6 +6,7 @@
 // panel moves onto it when it lands (docs/game-core.md).
 #include <algorithm>
 #include "mm_world.h"
+#include "mm_menu_data.h"
 #include "mm_view.h"
 #include "mm_teach.h"
 #include "mm_look.h"
@@ -626,6 +627,7 @@ void hud_frame(int, HudState* h, float dt_ms) {
     }
     audio_frame(v.player, dt_ms);              // cues the sim named, the room's music and tone, footsteps
     pet_audio_frame();                         // Novel's paws
+    journal_frame(v.player, dt_ms);            // what this keeper has come across (mm_journal.cpp; the prompt is the last frame's)
     voice_frame(dt_ms, g_toast_up);           // the narration (mm_voice.cpp)
     moments_frame(dt_ms);                      // the endings' grade and the Turning's lamps (mm_moments.cpp)
     g_linked = 0;
@@ -2233,6 +2235,7 @@ void hud_frame(int, HudState* h, float dt_ms) {
 }
 
 void hud_accent(float out[3]) { std::memcpy(out, g_icon_tint, sizeof(g_icon_tint)); }     // (the full-screen menus wear it: mm_menu_frame.cpp)
+const char* fact_source(u32 fact) { return source_of(fact); }
 int hud_prompt_puzzle() { return g_prompt_puzzle; }
 const char* item_title_of(const ItemDef& d) { return item_title(d); }                     // (mm_menu_bag.cpp)
 int call_text_of(const ItemDef& d, const ItemState& it, char* out, int cap) { return call_text(d, it, out, cap); }
