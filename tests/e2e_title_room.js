@@ -1,0 +1,236 @@
+// THE ROOM AROUND THE PLAYER IS THERE WHEN THE TITLE GOES, in every direction (not only ahead): each thing in it has its mesh and
+// its basic colour texture. Without that a room shows as plain beige shapes until its textures come.
+//
+// An exported bundle, as a player downloads it, from a static host that sends whole packs (no HTTP Range), in headless
+// MICROSOFT EDGE with ?nolock=1. Each way in, at each speed, starts with nothing in the browser's cache and is pressed as soon
+// as the title shows:
+//   new        New Game, Normal
+//   continue   a game played a little and saved in the first room
+//   elsewhere  a save made in another room (tests/fixtures/saves, brought in by the title's import, then saved again)
+// For each:
+//   * ON THE FIRST FRAME WITHOUT THE TITLE nothing the drawn rooms want lacks its mesh or its base texture. The page's own
+//     loader is asked (what it wants now, at the first priority), with no look at where the camera points;
+//   * the player turns all the way round at once, eight pictures, and again when everything has had time to come: the two
+//     rounds are in --shots side by side by name, for the eye, with how alike each pair is in fine detail;
+//   * how long the title held, what it took off the network, and when the last base texture came are printed.
+//
+//   node tests/e2e_title_room.js --bundle <an exported bundle> [--ways new,continue,elsewhere] [--mbps 0,50,25] [--shots <dir>]
+//     --mbps: megabits a second, with 40 ms of latency; 0 is as fast as it goes
+'use strict';
+const fs = require('fs');
+const path = require('path');
+const zlib = require('zlib');
+const L = require('./lib/e2e_game.js');
+const { startStaticServer } = require('../bliss/tools/static_server.js');
+const { game } = L;
+
+const BUNDLE = path.resolve(L.arg('bundle', path.join(L.ROOT, 'build', 'web-export', 'bundle')));
+const SHOTS = path.resolve(L.arg('shots', path.join(L.ROOT, 'build', 'review-shots', 'title_room')));
+const WAYS = L.arg('ways', 'new,continue,elsewhere').split(',').filter(Boolean);
+const SPEEDS = L.arg('mbps', '0,50,25').split(',').map(Number);
+const SAVE = path.join(L.ROOT, 'tests', 'fixtures', 'saves', 'c30031db-40-chandlery.sav'), SAVE_VERSION = 2;
+const EDGE = L.edge();
+const r = L.reporter();
+const MB = b => (b / 1e6).toFixed(1) + ' MB';
+
+// a world save as the file a player exports: the game's header (src/logic/save_version.h) in the engine's container
+// (bliss/engine/core/save_file.h: stored, its CRC last)
+function exported(world, version) {
+  const name = JSON.parse(fs.readFileSync(path.join(L.ROOT, 'project', 'project.json'), 'utf8')).name || L.PROJECT;
+  const body = Buffer.concat([Buffer.from(`MMSAVE 1\nversion ${version}\nscene slice\nnote 1|Autumn\n\n`), world]);
+  const str = s => { const b = Buffer.from(s), n = Buffer.alloc(2); n.writeUInt16LE(b.length); return Buffer.concat([n, b]); };
+  const head = Buffer.alloc(24);
+  head.write('BSV1', 0, 'latin1'); head.writeUInt16LE(1, 4); head.writeUInt32LE(body.length, 16); head.writeUInt32LE(body.length, 20);
+  const file = Buffer.concat([head, str(name), str('a test save'), body]), crc = Buffer.alloc(4);
+  crc.writeUInt32LE(zlib.crc32 ? zlib.crc32(file) : crc32(file));
+  return Buffer.concat([file, crc]);
+}
+function crc32(b) { let c = ~0; for (const x of b) { c ^= x; for (let k = 0; k < 8; k++) c = c >>> 1 ^ (c & 1 ? 0xEDB88320 : 0); } return ~c >>> 0; }
+
+// IN THE PAGE: what the drawn rooms want and do not have yet. What has failed for good, or is in no index, is not counted
+const WATCH = title => {
+  const failed = k => { const s = STREAM.state.get(k); return !!(s && s.failed); };
+  const lacksBase = name => {
+    if (!STREAM.mats.has(name)) return false;
+    if (!STREAM.defs.has(name)) return !failed('0:' + name);
+    return !!BlissWebGPU.material(name) && !BlissWebGPU.materialBaseIn(name);
+  };
+  const missing = () => {
+    const mesh = [], base = []; let wanted = 0;
+    const advanced = typeof BlissLighting !== 'undefined' && BlissLighting.model === 'advanced';
+    for (const w of streamWants()) {
+      if (w.prio !== 0 || w.kind > 1) continue;
+      wanted++;
+      if (w.kind === 1) {
+        const m = meshIds[w.name] === undefined ? null : GL.meshes[meshIds[w.name]];
+        if ((!m || !m.vb || m.pendingUpload) && STREAM.known.has(w.name) && !failed('1:' + w.name)) mesh.push(w.name);
+      } else if (advanced) {
+        const d = STREAM.defs.get(w.name), also = d && Array.isArray(d.regions) ? d.regions.slice(0, 2).filter(x => typeof x === 'string') : [];
+        if (lacksBase(w.name) || also.some(lacksBase)) base.push(w.name);
+      }
+    }
+    return { wanted, mesh, base, advanced };
+  };
+  const shown = e => { for (let k = e; k > 0 && k !== 0xFFFFFFFF; k = Module._bliss_ui_parent(k)) if (Module._bliss_ui_get(k, 0) < 0.5) return false; return true; };
+  const W = window.__room = { gone: 0, first: null, line: [], back: false, missing };
+  let last = 0;
+  const f = () => {
+    const now = performance.now(), up = shown(title);
+    if (up && W.gone) W.back = true;
+    if (!up && !W.gone) { W.gone = now; W.first = missing(); }
+    if (now - last > 200 && W.line.length < 600) { last = now; const m = missing(); W.line.push([Math.round(now), m.mesh.length, m.base.length]); }
+    requestAnimationFrame(f);
+  };
+  requestAnimationFrame(f);
+};
+
+(async () => {
+  if (!fs.existsSync(path.join(BUNDLE, 'data'))) throw new Error(`no exported bundle in ${BUNDLE} (bliss/tools/export_static.js)`);
+  fs.mkdirSync(SHOTS, { recursive: true });
+  const entry = fs.existsSync(path.join(BUNDLE, 'play.html')) ? 'play.html' : 'index.html';
+  const srv = await startStaticServer({ root: BUNDLE, port: 0, range: false });
+  const browser = await L.launch(EDGE);
+
+  const run = async (way, mbps) => {
+    const tag = `${way}, ${mbps ? mbps + ' Mbps' : 'full speed'}`, file = `${way}_${mbps || 'full'}`;
+    const ctx = await browser.newContext({ viewport: { width: 1280, height: 720 } });
+    const H = await ctx.newPage();
+    H.on('pageerror', e => r.fail(`${tag}: page error: ${e.message}`));
+    H.on('console', m => { if (m.type() === 'error') r.fail(`${tag}: console error: ${m.text().slice(0, 240)}`); });
+    H.on('response', q => { if (q.status() >= 400) r.fail(`${tag}: HTTP ${q.status()}: ${q.url()}`); });
+    H.on('filechooser', () => {});                                    // (pickers are intercepted from the first one on)
+    const cdp = await ctx.newCDPSession(H);
+    let came = 0;                                                     // bytes the browser has received, as they come
+    cdp.on('Network.dataReceived', e => { came += e.encodedDataLength || 0; });
+    await cdp.send('Network.enable');
+    try {
+      let ids = {};
+      const shown = async n => ids[n] !== undefined && game.shown(H, ids[n]);
+      const until = async (f, frames) => { for (let k = 0; k < frames; k += 2) { if (await f()) return true; await game.frames(H, 2); } return false; };
+      const titleUp = async () => {
+        await H.waitForFunction(() => typeof inGame !== 'undefined' && inGame, null, { timeout: 240000, polling: 50 });
+        ids = await game.ids(H, ['Title', 'Title Row 0', 'Title Row 1', 'Title Card', 'HUD Pause Card', 'HUD Pause Button 3']);
+        if (!(await until(() => shown('Title'), 3600))) throw new Error('the title never showed');
+      };
+      const press = async n => {
+        if (ids[n] === undefined) throw new Error('no node named ' + n);
+        const [x, y] = await H.evaluate(e => { const c = document.querySelector('canvas').getBoundingClientRect(), q = k => Module._bliss_ui_rect(e, k);
+          return [c.left + q(0) + q(2) / 2, c.top + q(1) + q(3) / 2]; }, ids[n]);
+        await H.mouse.move(x, y); await game.frames(H, 2);
+        await H.mouse.down(); await game.frames(H, 1); await H.mouse.up();
+      };
+      const begin = async () => {                                     // New Game, Normal: the press that begins it last
+        await press('Title Row 1');
+        if (!(await until(() => shown('Title Card'), 120))) throw new Error('the difficulty card never showed');
+        await H.keyboard.press('Enter');
+      };
+      const url = `${srv.url}${entry}?nolock=1`;
+
+      // ---- a save to go on from, made at full speed ----
+      if (way !== 'new') {
+        await H.goto(url); await titleUp(); await game.frames(H, 60);
+        if (way === 'continue') await begin();
+        else {
+          const pick = H.waitForEvent('filechooser', { timeout: 30000 });
+          await H.keyboard.press('KeyI');
+          await (await pick).setFiles({ name: 'elsewhere.bsave', mimeType: 'application/octet-stream', buffer: exported(fs.readFileSync(SAVE), SAVE_VERSION) });
+        }
+        if (!(await until(async () => !(await shown('Title')), 1800))) throw new Error('the game to be saved never began');
+        await H.waitForTimeout(4000);
+        await H.keyboard.press('Escape');
+        if (!(await until(() => shown('HUD Pause Card'), 120))) throw new Error('no pause card');
+        await press('HUD Pause Button 3');
+        if (!(await until(() => shown('Title'), 300))) throw new Error('Save and quit did not come back to the title');
+        await H.waitForTimeout(2500);                                 // (the browser's storage)
+        await H.goto('about:blank');
+      }
+
+      // ---- nothing cached, the player's network, and the press as soon as the title is up ----
+      await cdp.send('Network.clearBrowserCache');
+      if (mbps) await cdp.send('Network.emulateNetworkConditions', { offline: false, latency: 40, downloadThroughput: mbps * 125000, uploadThroughput: mbps * 125000 });
+      const bytes0 = came;
+      await H.goto(url); await titleUp();
+      const backend = await H.evaluate(() => GL.backend);
+      if (backend !== 'webgpu') throw new Error(`the renderer is ${backend}: its textures do not stream, so this proves nothing`);
+      await H.evaluate(WATCH, ids['Title']);
+      const titleAt = await H.evaluate(() => performance.now());
+      if (way === 'new') await begin(); else await press('Title Row 0');
+      const pressedAt = await H.evaluate(() => performance.now());
+      await H.waitForFunction(() => window.__room.gone > 0, null, { timeout: 90000, polling: 'raf' });
+      const bytes1 = came;
+
+      // ---- all the way round, at once; then the same again when all has come ----
+      const heading = () => H.evaluate(() => { const b = Module._bliss_camera_basis() >> 2, F = Module.HEAPF32; return Math.atan2(F[b + 6], F[b + 8]); });
+      const wrap = a => Math.atan2(Math.sin(a), Math.cos(a));
+      let perRad = 1 / 0.0035;                                        // CSS pixels a radian (measured as it turns)
+      const drag = async px => {                                      // the right button held and the mouse moved: the game's own look
+        while (Math.abs(px) > 2) {
+          const d = Math.max(-900, Math.min(900, px));
+          await H.mouse.move(640 - d / 2, 500); await H.mouse.down({ button: 'right' }); await game.frames(H, 1);
+          await H.mouse.move(640 + d / 2, 500, { steps: 2 }); await game.frames(H, 1); await H.mouse.up({ button: 'right' });
+          px -= d;
+        }
+        await game.frames(H, 1);
+      };
+      const from = await heading();
+      const round = async (name) => {
+        const shots = [], at = [];
+        for (let k = 0; k < 8; k++) {
+          const goal = from - k * Math.PI / 4;
+          for (let t = 0; t < 3; t++) {
+            const off = wrap((await heading()) - goal);
+            if (Math.abs(off) < 0.03) break;
+            const was = await heading(), px = off * perRad;
+            await drag(px);
+            const moved = wrap(was - (await heading()));
+            if (Math.abs(moved) > 0.05 && Math.sign(moved) === Math.sign(px)) perRad = Math.max(50, Math.min(2000, px / moved));
+          }
+          at.push(wrap((await heading()) - goal));
+          shots.push(await H.screenshot({ path: path.join(SHOTS, `${file}_${k * 45}_${name}.png`) }));
+        }
+        return { shots, off: Math.max(...at.map(Math.abs)) };
+      };
+      const t0 = Date.now(), a = await round('a_at_once'), took = Date.now() - t0;
+      await H.waitForFunction(() => { const m = window.__room.missing(); return !m.mesh.length && !m.base.length; }, null, { timeout: 90000, polling: 250 }).catch(() => {});
+      await H.waitForTimeout(8000);
+      const b = await round('b_settled');
+      if (Math.max(a.off, b.off) < 0.1) r.ok(`${tag}: turned all the way round in ${(took / 1000).toFixed(1)} s`);
+      else r.fail(`${tag}: the view did not turn as asked (${Math.max(a.off, b.off).toFixed(2)} rad off): the pictures do not show the room all round`);
+
+      // ---- what was there ----
+      const w = await H.evaluate(() => { const W = window.__room; return { gone: W.gone, first: W.first, line: W.line, back: W.back, now: W.missing() }; });
+      const m = w.first, late = w.line.filter(x => x[1] || x[2]).pop();
+      const list = v => v.slice(0, 6).join(', ') + (v.length > 6 ? ', ...' : '');
+      console.log(`  (${tag}: the title up at ${Math.round(titleAt)} ms, held ${Math.round(w.gone - pressedAt)} ms after the press; ${MB(bytes1 - bytes0)} received by then;` +
+                  ` ${late && late[0] > w.gone ? `the last of it in ${((late[0] - w.gone) / 1000).toFixed(1)} s after the title went` : 'all in before the title went'})`);
+      if (!m.advanced) r.fail(`${tag}: the simple lighting model: its materials are not looked at, so this proves nothing`);
+      if (m.wanted < 50) r.fail(`${tag}: the rooms want only ${m.wanted} things: the list was not ready, so this proves nothing`);
+      else if (!m.mesh.length && !m.base.length) r.ok(`${tag}: all ${m.wanted} things the room wants are there as the title goes`);
+      else r.fail(`${tag}: as the title goes, of ${m.wanted} things the room wants ${m.base.length} have no base texture (${list(m.base)}) and ${m.mesh.length} no mesh (${list(m.mesh)})`);
+      if (w.back) r.fail(`${tag}: the title came back`);
+      if (w.now.mesh.length || w.now.base.length) r.fail(`${tag}: still missing at the end: ${list(w.now.mesh.concat(w.now.base))}`);
+      // (the eye adapts to the light meanwhile: each point against its neighbours in proportion, as in e2e_continue_quick.js)
+      const like = [];
+      for (let k = 0; k < 8; k++) like.push(await H.evaluate(async ([a, b]) => {
+        const W = 128, T = 52, read = async s => {
+          const im = await createImageBitmap(await (await fetch('data:image/png;base64,' + s)).blob(), { resizeWidth: 160, resizeHeight: 90, resizeQuality: 'high' });
+          const g = new OffscreenCanvas(160, 90).getContext('2d'); g.drawImage(im, 0, 0);
+          const d = g.getImageData(16, 34, W, T).data, l = [], o = [];
+          for (let i = 0; i < d.length; i += 4) l.push(0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2]);
+          for (let y = 1; y < T - 1; y++) for (let x = 1; x < W - 1; x++) { const q = y * W + x, n = (l[q - 1] + l[q + 1] + l[q - W] + l[q + W]) / 4; o.push((l[q] - n) / (n + 12)); }
+          return o; };
+        const p = await read(a), q = await read(b), mean = v => v.reduce((x, y) => x + y, 0) / v.length, mp = mean(p), mq = mean(q);
+        let pq = 0, pp = 0, qq = 0; for (let i = 0; i < p.length; i++) { const x = p[i] - mp, y = q[i] - mq; pq += x * y; pp += x * x; qq += y * y; }
+        return +(pq / (Math.sqrt(pp * qq) || 1)).toFixed(2);
+      }, [a.shots[k].toString('base64'), b.shots[k].toString('base64')]));
+      console.log(`  (${tag}: how alike the two rounds are, every 45 degrees: ${like.join(' ')})`);
+    } catch (e) {
+      r.fail(`${tag}: the run stopped: ${e && e.stack || e}`);
+    } finally { await ctx.close(); }
+  };
+
+  try { for (const way of WAYS) for (const s of SPEEDS) await run(way, s); }
+  finally { await browser.close(); await srv.close(); }
+  console.log(r.failures.length ? `FAILED: ${r.failures.length}` : 'PASS');
+  process.exit(r.failures.length ? 1 : 0);
+})().catch(e => { console.error('FAIL:', e && e.stack || e); process.exit(1); });
