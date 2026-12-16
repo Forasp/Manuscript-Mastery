@@ -1852,6 +1852,7 @@ static void idle_fall_check() {
 #include "slice_labels.inc"
 #include "slice_lid.inc"
 #include "slice_reach.inc"
+#include "slice_names.inc"
 // WHAT THE CROSSHAIR IS ON IS WHAT IS PICKED, and a book is in the hands at its own size (the v0.1.2 playtest: a red book
 // lying on a case box was offered while the box was squarely under the crosshair; case boxes stood inside each other)
 static void pick_and_size_check() {
@@ -2284,6 +2285,14 @@ int main() {
     if (const char* lb = std::getenv("MM_SLICE_LABELS_ONLY"); lb && *lb == '1') {   // (the cases' labels: seconds)
         g_pl = E("Librarian");
         labels_check();
+        std::printf("mm_slice: %d checks, %d failed\n", g_checks, g_fail);
+        return g_fail;
+    }
+    if (const char* nm = std::getenv("MM_SLICE_NAMES_ONLY"); nm && *nm == '1') {   // (what the hover calls things, the chair's drawer, a board let go: seconds)
+        g_pl = E("Librarian");
+        names_check();
+        chair_drawer_check();
+        board_check();
         std::printf("mm_slice: %d checks, %d failed\n", g_checks, g_fail);
         return g_fail;
     }
@@ -6460,6 +6469,24 @@ static int old_saves_load() {
         CHECK(rep.correct_after >= rep.correct_before);             // (the lead: every book put right stays put right)
         CHECK(rep.shelved_after >= rep.shelved_before - 6);
         CHECK(rep.loosened <= 6);
+        // AND EACH STANDS WHERE ITS SLOT IS NOW, turned as it is (the registers' and Wen's slots moved: a save from before has
+        // their books at the old places, over the shelf's edge and across the bays)
+        int astray = 0, seated = 0;
+        for (u32 i = 0, n = comps.instance_count(u32(T.item)); i < n; ++i) {
+            const auto* it = static_cast<const ItemState*>(comps.instance_state(u32(T.item), i));
+            if (it->mode != IM_SLOTTED || it->slot < 0 || !comps.has(u32(T.slot), it->slot)) continue;
+            ++seated;
+            const bliss::Transform &a = game::W_entities().world(comps.instance_entity(u32(T.item), i)), &b = game::W_entities().world(it->slot);
+            const Vec3fp d = a.pos - b.pos;
+            const i64 mx = fp_milli(d.x), my = fp_milli(d.y), mz = fp_milli(d.z);
+            const i64 dot = (i64(fp_milli(a.rot.x)) * fp_milli(b.rot.x) + i64(fp_milli(a.rot.y)) * fp_milli(b.rot.y) +
+                             i64(fp_milli(a.rot.z)) * fp_milli(b.rot.z) + i64(fp_milli(a.rot.w)) * fp_milli(b.rot.w)) / 1000;
+            if (mx * mx + my * my + mz * mz <= 30 * 30 && (dot >= 996 || dot <= -996)) continue;
+            if (++astray <= 5) std::printf("  (old save %s: %s is not at its slot, %s)\n", name.c_str(),
+                                           object_name(comps.instance_entity(u32(T.item), i)), object_name(it->slot));
+        }
+        std::printf("  (old save %s: %d shelved books at their slots, %d astray)\n", name.c_str(), seated - astray, astray);
+        CHECK_EQ(astray, 0);
         // THE OBJECTIVES CAUGHT UP (save version 4): a save from before them past the tutorial (checkpoint 40, the Chandlery,
         // and the one after the ending) has the tutorial done and Mark Shelf known; the start's has the first book still to do
         {

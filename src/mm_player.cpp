@@ -2263,7 +2263,7 @@ bool mm_frame(double now_ms, float dt) {
     v.holding = p->held;
     v.reading = p->reading;
     const bool any_hit = physics().raycast(eye, fwd, p->reach / 1000.f, mask, p->held, &hit);
-    if (any_hit) v.looked_at = hit.entity;
+    if (any_hit) v.looked_at = hit.what == Q_STATIC ? whole_of(hit.entity) : hit.entity;
     if (any_hit && hit.what != Q_STATIC) {
         v.target = hit.entity;
         v.what = hit.what;
