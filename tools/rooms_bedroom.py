@@ -117,7 +117,7 @@ def build(S, R, slots):
     br = R.piece(bed, "The Keeper's Bed", bpos, byaw, comps={'MMUse': {'use': 'keepers-bedroom.bed', 'kind': 0, 'radius': 1.4}})
     px, py, pz = sock(bed, 'SOCKET_Pillow')
     for k, dx in enumerate((-0.3, 0.3), 1):
-        slot(S, R, slots, f'Bed: Pillow {k}', S.at(bpos, byaw, (px + dx, py + 0.06, pz)), byaw, 'kind:pillow', radius=0.22)
+        slot(S, R, slots, f'Bed: Pillow {k}', S.at(bpos, byaw, (px + dx, py, pz)), byaw, 'kind:pillow', radius=0.22)
     # A WOKEN ONE SLEEPS AT THE FOOT OF THE BED (writing's of-the-wakeful-collar; art's SOCKET_CatFoot, use novel_sleeps):
     # where Novel, awake, curls up when the keeper sleeps (mm_pet.cpp pet_on_sleep), facing the bed's head (its -Z)
     if 'SOCKET_CatFoot' in {k.split('.')[0] for k in kit_sockets.sockets(bed)}:
@@ -131,7 +131,7 @@ def build(S, R, slots):
     # the slippers by the bed-steps; the pegs by the door; the washstand; the side table; the grate
     stp, sty = marker(R, 'bedroom.bed-steps')
     for k, dz in enumerate((-0.25, 0.25), 1):
-        slot(S, R, slots, f'Bedside: Slipper {k}', S.at(stp, sty, (0.5, 0.02, dz)), sty, 'kind:slipper', radius=0.2)
+        slot(S, R, slots, f'Bedside: Slipper {k}', S.at(stp, sty, (0.5, S.FLOOR_LIFT, dz)), sty, 'kind:slipper', radius=0.2)
     if any(p['mesh'] == 'SM_PegRail' for p in R.L['pieces']):      # art's peg rail (2dc9ca4): its first two pegs
         _, gpos_, gyaw_ = R.find('SM_PegRail')
         for k in (1, 2):
@@ -153,7 +153,7 @@ def build(S, R, slots):
         slot(S, R, slots, 'Nightstand: Candlestick', S.at(tpos, tyaw, sock('SM_SideTable', 'SOCKET_Book')), tyaw,
              'id:keepers-bedroom.candlestick', radius=0.15)
     _, gpos, gyaw = R.find('SM_Grate_Small')
-    slot(S, R, slots, 'Hearth: Brush', S.at(gpos, gyaw, (0.55, 0.02, -0.35)), gyaw, 'id:keepers-bedroom.hearth-brush', radius=0.2)
+    slot(S, R, slots, 'Hearth: Brush', S.at(gpos, gyaw, (0.55, S.FLOOR_LIFT, -0.35)), gyaw, 'id:keepers-bedroom.hearth-brush', radius=0.2)
     # the keepsake shelf (art d2bd9c4; before it, the keeper's own shelf's first places): keepsakes, not counted
     if any(p['mesh'] == 'SM_KeepsakeShelf' for p in R.L['pieces']):
         _, kpos, kyaw = R.find('SM_KeepsakeShelf')
@@ -293,9 +293,9 @@ def place_extras(S, rooms, rng, floors):
         if t:
             mr.update(tint_r=t[0], tint_g=t[1], tint_b=t[2])
         S.rigid_item(R, name, item, mesh, mr, p, rng.uniform(0, 360), half, mass, radius=0.18)
-    LS = rooms['long-stair']
+    LS = rooms['long-stair']                          # (on the half of the first landing the stair reaches)
     S.rigid_item(LS, 'The Enchanted Collar', 'novel-collar', 'SM_WakefulCollar', {'mesh': K['SM_WakefulCollar']['parts'][0]},
-                 LS.E(-3.2, 6.4, 3.05), 30, (0.07, 0.02, 0.07), 0.05, radius=0.15)
+                 LS.E(-0.5, 3.0, 3.0 + S.FLOOR_LIFT), 30, (0.07, 0.02, 0.07), 0.05, radius=0.15)
 
 
 def FLOORS(rooms):
