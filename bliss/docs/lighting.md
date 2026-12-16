@@ -1204,7 +1204,11 @@ requests drained. Both shells now stream:
   - It is false while a scene load, a `world_deserialize` or a `world_snapshot_restore` is waiting,
     and after one lands or the camera jumps (1 m or 15 degrees between frames), until the new view
     has been judged.
-  - A mesh that has not arrived has no known size, so it counts wherever it stands in the drawn
+  - Only what the loader wants now counts: the meshes of the rooms that are drawn, at priority 0.
+    After a load the page first waits for a tick, so the right rooms are awake, and for the
+    loader's next look. A mesh nobody asks for is never waited for; `BLISS_VIEW.unasked` names one
+    that was drawn all the same.
+  - A mesh that has not arrived has no known size, so it counts wherever it stands in those
     rooms. A file that failed, or that no index names, is not waited for. A slow one is: give up
     after a few seconds.
   - Decals, sprites and particles are not counted.

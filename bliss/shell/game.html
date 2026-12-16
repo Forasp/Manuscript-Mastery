@@ -3941,6 +3941,7 @@ const STREAM = { idx: null, owned: new Set(), mats: new Set(), lods: new Map(), 
                  state: new Map(),            // "kind:name" -> 'loading' | 'loaded' | 'failed'
                  defs: new Map(),             // a material's name -> its .bmat (which maps it names)
                  rooms: new Map(),            // a room's name -> the prio it was last prefetched at
+                 now: null,                   // the meshes the drawn rooms want, at the last look
                  bootWanted: 0, bootDone: 0, lastTick: 0, every: 250, retryMs: 30000,
                  stats: { requested: 0, loaded: 0, failed: 0, late: 0 } };
 window.BLISS_STREAM = STREAM;
@@ -4058,9 +4059,14 @@ function materialSync() {
 }
 // IS THE VIEW IN? (2026-12-15; render_stream.inc > world_view_ready) After a frame is drawn, and only while the game asks: is
 // every mesh the camera sees here, and the base map of each (its material's, or its own texture where the material names
-// none)? A mesh not here yet has no known size, so it counts wherever it stands in the drawn rooms. What has failed, or
+// none)? A mesh not here yet has no known size, so it counts wherever it stands in the rooms wanted now. What has failed, or
 // is in no index, is not waited for. Materials count in the advanced model only: the simple one draws a mesh's own.
-const VIEWJ = { sent: false, planes: new Float32Array(16), why: '' };       // why: what the last judging still missed
+// ONLY WHAT THE LOADER WANTS NOW COUNTS (streamTick's list at priority 0: the rooms the engine says are drawn, this player's own in
+// a session). A drawn list can hold more (right after a load every room is awake until the first tick), and what nobody
+// asks for never comes: the game's title once waited on a desk in another room. So each new view waits for one look at
+// the wants after its first tick (or half a second, for a held sim), then for what that look named.
+// why: what the last judging still missed; unasked: what it passed over, drawn here and wanted by no room
+const VIEWJ = { sent: false, planes: new Float32Array(16), why: '', unasked: '', last: 0, since: 0, tick: 0, settled: 0 };
 window.BLISS_VIEW = VIEWJ;
 function viewJudgeSync() {                              // before the first frame: the game's first ask is not answered unjudged
   if (VIEWJ.sent || !Module._bliss_view_judged) return;
@@ -4068,7 +4074,17 @@ function viewJudgeSync() {                              // before the first fram
   if (GL.backend === 'webgpu') Module._bliss_view_judged(1);
 }
 function viewJudge() {
-  if (VIEWJ.sent && Module._bliss_view_asked()) { VIEWJ.why = viewMissing(); Module._bliss_view_judge_set(VIEWJ.why ? 0 : 1); }
+  if (!VIEWJ.sent || !Module._bliss_view_asked()) return;
+  VIEWJ.why = viewWantsIn() ? viewMissing() : 'a look at what the rooms want';
+  Module._bliss_view_judge_set(VIEWJ.why ? 0 : 1);
+}
+function viewWantsIn() {                                // has the loader looked at this view's rooms yet?
+  if (GL.backend !== 'webgpu' || window.BLISS_EMBEDDED_ASSETS) return true;
+  const now = performance.now(), tick = Module._bliss_current_tick();
+  if (!Module._bliss_view_same() || now - VIEWJ.last > 500) { VIEWJ.since = now; VIEWJ.tick = tick; VIEWJ.settled = 0; }
+  VIEWJ.last = now;
+  if (!VIEWJ.settled && (tick !== VIEWJ.tick || now - VIEWJ.since > 500)) { VIEWJ.settled = now; STREAM.lastTick = 0; }   // it looks next frame
+  return VIEWJ.settled > 0 && STREAM.lastTick > VIEWJ.settled;
 }
 const streamFailed = key => { const s = STREAM.state.get(key); return !!(s && s.failed); };
 function viewMissing() {                                // '' when all of it is in, else the first thing missing
@@ -4086,18 +4102,20 @@ function viewMissing() {                                // '' when all of it is 
   const H = Module.HEAP32, dl = Module._bliss_render_draw_list() >> 2, dm = Module._bliss_render_draw_materials() >> 2;
   const I = Module.HEAPF32, at = Module._bliss_render_instance_data() >> 2;
   const advanced = typeof BlissLighting !== 'undefined' && BlissLighting.model === 'advanced';
+  const wanted = STREAM.now;                             // (none: a page that loaded everything it holds)
+  VIEWJ.unasked = '';
   const matMissing = name => {                          // a material not here, or here without its base map
     if (STREAM.mats.has(name) && !STREAM.defs.has(name)) return !streamFailed('0:' + name);
     return !!BlissWebGPU.material(name) && !BlissWebGPU.materialBaseIn(name);
   };
   for (let c = 0, n = H[dl]; c < n; c++) {
-    const tIdx = H[dl + 1 + c * 3], first = H[dl + 2 + c * 3], count = H[dl + 3 + c * 3], slot = glMeshFor(tIdx);
+    const tIdx = H[dl + 1 + c * 3], first = H[dl + 2 + c * 3], count = H[dl + 3 + c * 3], slot = glMeshFor(tIdx), name = tableStr(tIdx);
+    if (wanted && !wanted.has(name)) { if (slot < 0 && !VIEWJ.unasked) VIEWJ.unasked = name; continue; }
     if (slot < 0) {
-      const name = tableStr(tIdx);
       if (STREAM.known.has(name) && !streamFailed('1:' + name)) return 'mesh ' + name;
       continue;
     }
-    const m = GL.meshes[slot], mesh = tableStr(tIdx), mat = tableStr(H[dm + c]) || mesh;
+    const m = GL.meshes[slot], mesh = name, mat = tableStr(H[dm + c]) || mesh;
     // (its maps first: a bucket with nothing missing needs no look at where its instances are)
     const bare = !m || !m.vb || m.pendingUpload;
     const M = advanced ? BlissWebGPU.material(mat) : null, def = M && M.def;
@@ -4124,6 +4142,7 @@ function streamTick(now) {
   // would otherwise fetch the other players' rooms beside its own (render_stream.inc ▸ focus)
   if (Module._bliss_render_focus_local) Module._bliss_render_focus_local(Module._bliss_net_active && Module._bliss_net_active() ? 1 : 0);
   const wants = streamWants();
+  STREAM.now = new Set(wants.filter(w => w.prio === 0 && w.kind === 1).map(w => w.name));       // the meshes of the rooms drawn (viewMissing)
   streamPrefetchRooms();
   meshTexSweep(now);
   for (const w of wants) {
