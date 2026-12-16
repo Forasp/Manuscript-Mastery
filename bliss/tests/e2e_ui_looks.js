@@ -61,6 +61,11 @@ function scene() {
       `offset_l="${x}000" offset_t="${y}000" offset_r="${-(x + w)}000" offset_b="${-(y + h)}000" pivot_x="500" pivot_y="500" clip="0" rotation="0"/>` +
       `<c n="UiImage" bg_r="100" bg_g="100" bg_b="100" bg_a="1000" border_r="1000" border_g="1000" border_b="1000" border_a="1000" border_w="2000" radius="${r}000" border_dash="${dash}000"/>` +
       (btn ? `<c n="UiText" text="" letter_spacing="0"/><c n="UiButton" event="${btn}" plain="${btn === 'plain' ? 1000 : 0}"/>` : '') + '</o>');
+  // a text area whose selection is red, on white
+  out.push('    <o name="notes" pos="0 0 0" rot="0 0 0 1000" scale="1000"><c n="RectTransform" visible="1000" interactive="1000" anchor_min_x="0" anchor_min_y="0" anchor_max_x="0" anchor_max_y="0" ' +
+    'offset_l="130000" offset_t="470000" offset_r="-230000" offset_b="-570000" pivot_x="500" pivot_y="500" clip="0" rotation="0"/>' +
+    '<c n="UiImage" bg_r="1000" bg_g="1000" bg_b="1000" bg_a="1000" border_w="0" radius="0"/><c n="UiText" text="" text_size="30000" fg_r="0" fg_g="0" fg_b="0" fg_a="1000" letter_spacing="0"/>' +
+    '<c n="UiTextArea" placeholder="" change="" submit="" max_len="4000000" readonly="0" wrap="1000" line_height="1300" scroll_y="0" commit="" sel_r="1000" sel_g="0" sel_b="0"/></o>');
   // two lists 100 px high, 8 px wide bars seen by colour: one's content is twice its height, one's fits
   for (const [name, y, inner] of BARS)
     out.push(`    <o name="${name}" pos="0 0 0" rot="0 0 0 1000" scale="1000"><c n="RectTransform" visible="1000" interactive="0" anchor_min_x="0" anchor_min_y="0" anchor_max_x="0" anchor_max_y="0" ` +
@@ -183,6 +188,27 @@ async function judgeBars(where, pg, scale) {
   else bad(`${where}: the long list's bar is ${JSON.stringify(long)}, want a 96 px track and a 48 px thumb`);
   if (short.track === 0) ok(`${where}: a list that fits has no scroll bar`); else bad(`${where}: a list that fits has a bar, ${JSON.stringify(short)}`);
 }
+// "HHH" selected in the text area: the space behind the letters is the selection's red over white
+async function judgeSelection(pg) {
+  await pg.evaluate(() => {
+    for (let i = 0; i < Module._bliss_ui_count(); i++) {
+      const e = Module._bliss_ui_at(i);
+      if (Module._bliss_ui_type(e) === 7) { Module._bliss_ui_set_focus(e); Module.ccall('bliss_ui_insert_text', 'number', ['string'], ['HHH']); Module._bliss_ui_key(9, 0, 0); }
+    }
+    return new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+  });
+  const b64 = (await pg.screenshot({ clip: { x: 130, y: 470, width: 100, height: 100 } })).toString('base64');
+  const n = await pg.evaluate(async b => {
+    const bmp = await createImageBitmap(await (await fetch('data:image/png;base64,' + b)).blob());
+    const c = document.createElement('canvas'); c.width = bmp.width; c.height = bmp.height;
+    const g = c.getContext('2d'); g.drawImage(bmp, 0, 0);
+    const d = g.getImageData(0, 0, bmp.width, bmp.height).data; let red = 0, blue = 0;
+    for (let o = 0; o < d.length; o += 4) { if (d[o] > 240 && Math.abs(d[o + 1] - 140) < 8 && Math.abs(d[o + 2] - 140) < 8) red++; if (d[o + 2] > d[o] + 30) blue++; }
+    Module._bliss_ui_set_focus(-1);
+    return { red, blue };
+  }, b64);
+  if (n.red > 500 && n.blue === 0) ok(`player page: a text area's selection is drawn in its own colour (${n.red} px)`); else bad(`player page: the selection: ${JSON.stringify(n)}`);
+}
 async function judgeHover(pg) {
   const colour = (x, y) => pg.screenshot({ clip: { x, y, width: 1, height: 1 } }).then(b => b.toString('base64'));
   const two = () => pg.evaluate(() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))));
@@ -239,6 +265,7 @@ async function judgeHover(pg) {
     await judgeBorders('player page', g);
     await judgeBars('player page', g, 1);
     await judgeHover(g);
+    await judgeSelection(g);
     if (g.errors.length) bad('player page errors: ' + g.errors.slice(0, 3).join(' | '));
     await g.close();
     const dense = await browser.newContext({ viewport: { width: 1600, height: 900 }, deviceScaleFactor: 2 });
