@@ -129,6 +129,15 @@ bool journal_leads_shown() { return difficulty_now() != DIFF_HARD; }
 void journal_met(int puzzle) {
     if (puzzle >= 0 && puzzle < catalog().puzzle_count) g_book.met.insert(catalog().puzzles[puzzle].id);
 }
+// a lead stands under the room its thing stands in: the wall of one room's puzzle can be in the room before it
+static int lead_room(const PuzzleDef& z) {
+    const Catalog& cat = catalog();
+    const int e = z.prompt_object >= 0 ? find_object(cat.names.at(z.prompt_object)) : -1;
+    const int at = e >= 0 ? room_idx_at(world_pos(e)) : -1;
+    if (at >= 0) return at;
+    for (int r = 0; r < cat.room_count; ++r) if (puzzle_of_room(z, r)) return r;
+    return -1;
+}
 int journal_leads(int pe, JournalLead* out, int cap) {
     const Catalog& cat = catalog();
     int n = 0;
@@ -136,7 +145,7 @@ int journal_leads(int pe, JournalLead* out, int cap) {
     for (int r = 0; r < cat.room_count; ++r)
         for (int pi = 0; pi < cat.puzzle_count && n < cap; ++pi) {
             const PuzzleDef& z = cat.puzzles[pi];
-            if (!puzzle_of_room(z, r) || solved_puzzle(pi) || !puzzle_found(pi, pe)) continue;       // (a secret one: once it is found)
+            if (lead_room(z) != r || !room_seen(r) || solved_puzzle(pi) || !puzzle_found(pi, pe)) continue;       // (a secret one: once it is found)
             if (!g_book.met.count(z.id) && hints_bought(pi) <= 0) continue;
             char key[64];
             std::snprintf(key, sizeof(key), "lead.%s", z.id);
