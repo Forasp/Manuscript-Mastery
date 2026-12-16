@@ -10,6 +10,7 @@
 //   the bag of holding (§4.4)    OP_BAG_PUT / OP_BAG_TAKE: books and small items, never bulky ones
 //   spells (§4.4)                OP_COMPOSE a verb and an object into a spell (a discovery),
 //                                OP_CAST it (the fourteen of writing/spells.md), OP_UPGRADE along its tree
+#include "mm_menu_data.h"
 #include "mm_world.h"
 #include "mm_physics.h"
 
@@ -778,6 +779,7 @@ void collate_into(PlayerState* ex, int ex_e, PlayerState* copy, int copy_e) {
     // spells
     SpellView a = spell_view(ex), b = spell_view(copy);
     spells_collate(a, b);
+    failed_pairs_collate(ex, copy);
     // (curses: none to bring home; a curse is its book's: the director, 2026-11-28)
     // the bag: into the exemplar's while there is room; the rest is set down at its feet
     BagView eb = bag_view(ex), cb = bag_view(copy);
@@ -822,6 +824,7 @@ void body_cmd(int op, int pe, int a, int b) {
         const SpellBook& book = catalog().spellbook;
         const int si = spells_compose(book, sv, u32(a), u32(b), &fresh);
         if (si < 0) {
+            if (spells_knows_part(sv, u32(a)) && spells_knows_part(sv, u32(b))) pair_tried(p, u32(a), u32(b));
             const int dud = spells_knows_part(sv, u32(a)) && spells_knows_part(sv, u32(b)) ? book.find_dud(u32(a), u32(b)) : -1;
             message(MSG_INFO, "%s", dud >= 0 ? book.duds[dud].text : "The house does not answer.");
         } else if (fresh) {

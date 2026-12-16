@@ -267,6 +267,7 @@
   "recipes": [
     {
       "id": "hearth-hall.bannocks",
+      "name": "Bannocks",
       "station": "girdle",
       "inputs": [
         {
@@ -315,6 +316,7 @@
     },
     {
       "id": "lens-room.stratum-lens",
+      "name": "A stratum lens",
       "station": "lens-bench",
       "inputs": [
         {
