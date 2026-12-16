@@ -7348,6 +7348,15 @@ function renderUiInspector() {
 //   2 COVER    fill, aspect kept, overflow cropped — which needs the scissor.
 // The clip is the node's own rounded rect, so a rounded panel rounds its art
 // too instead of poking square corners out through the border.
+// A DASHED BORDER (UiImage.border_dash): dash and gap alike, as near `dash` long as fits a whole number
+// of them into the rounded rect's outline, so the last gap meets the first dash. Device px. Clear it
+// with setLineDash([]) after the stroke.
+function uiBorderDash(c2, w, h, rad, dash) {
+  const r = Math.max(0, Math.min(rad, w / 2, h / 2));
+  const around = 2 * (w + h) - 8 * r + 2 * Math.PI * r;
+  const len = around / (2 * Math.max(2, Math.round(around / (2 * dash))));
+  c2.setLineDash([len, len]);
+}
 function drawUiTexture(c2, nameIdx, x, y, w, h, rad, fit, r, g, b, a) {
   if (a <= 0.002 || w <= 0 || h <= 0) return;
   const img = spriteImage(nameIdx);
@@ -7381,14 +7390,15 @@ const RICH_DEC = new TextDecoder();
 const richFamily = f => !f ? RICH_FONT : (/[,"']/.test(f) || !/\s/.test(f)) ? f : `"${f}"`;
 const richFont = (italic, weight, size, family) => `${italic ? 'italic ' : ''}${weight} ${size}px ${richFamily(family)}`;
 const RICH_MEASURE = { ctx: null, cache: new Map() };
-function richMeasure(family, size, weight, italic, text) {
+function richMeasure(family, size, weight, italic, text, spacing) {
   const c = RICH_MEASURE.ctx || (RICH_MEASURE.ctx = document.createElement('canvas').getContext('2d'));
   const font = richFont(italic, weight, size, family);
-  const key = font + '\u0001' + text;
+  const key = font + (spacing ? '\u0001' + spacing : '') + '\u0001' + text;
   let w = RICH_MEASURE.cache.get(key);
   if (w === undefined) {
     c.font = font;
-    w = c.measureText(text).width;
+    c.letterSpacing = (spacing || 0) + 'px';
+    w = Math.max(0, c.measureText(text).width);
     if (RICH_MEASURE.cache.size > 60000) RICH_MEASURE.cache.clear();
     RICH_MEASURE.cache.set(key, w);
   }
@@ -7464,7 +7474,7 @@ function richPage(node) {
     styles.push({ family: UTF8ToString(Module._bliss_ui_rich_family(node, F[sp])), size: F[sp + 1],
                   weight: F[sp + 2], italic: F[sp + 3] > 0, u: F[sp + 4] > 0,
                   fill: `rgba(${F[sp + 5] * 255 | 0},${F[sp + 6] * 255 | 0},${F[sp + 7] * 255 | 0},${F[sp + 8]})`,
-                  rgba: [F[sp + 5], F[sp + 6], F[sp + 7], F[sp + 8]] });
+                  rgba: [F[sp + 5], F[sp + 6], F[sp + 7], F[sp + 8]], ls: F[sp + 9] });
   }
   const frags = [];
   const nf = Module._bliss_ui_rich_frag_count(node), FS = Module._bliss_ui_rich_frag_stride();
@@ -7513,7 +7523,9 @@ function drawRichPage(c2, node, x, y, d) {
     const fs = richFont(st.italic, st.weight, st.size * s, st.family);
     if (fs !== font) { c2.font = fs; font = fs; }
     c2.fillStyle = st.fill;
+    if (st.ls) c2.letterSpacing = st.ls * st.size * s + 'px';
     c2.fillText(f.text, x + f.x * s, y + f.y * s);
+    if (st.ls) c2.letterSpacing = '0px';
     if (st.u) c2.fillRect(x + f.x * s, y + (f.y + st.size * 0.12) * s, f.w * s, Math.max(1, st.size * s / 15));
   }
 }
@@ -7933,7 +7945,10 @@ function renderEditorUi() {
         ctx.roundRect(x, y, w, h, rad);
         ctx.lineWidth = F[o+17]*d;
         ctx.strokeStyle = `rgba(${F[o+13]*255|0},${F[o+14]*255|0},${F[o+15]*255|0},${F[o+16]})`;
+        const dash = S > 48 ? F[o+48] * d : 0;
+        if (dash > 0) uiBorderDash(ctx, w, h, rad, dash);
         ctx.stroke();
+        if (dash > 0) ctx.setLineDash([]);
       }
     }
     // a rich node's text can be a chapter long: never decoded per frame here (drawRich caches)
@@ -7957,7 +7972,10 @@ function renderEditorUi() {
       ctx.textBaseline = 'middle';
       const align = type === 3 ? 1 : F[o+20];
       ctx.textAlign = align === 1 ? 'center' : align === 2 ? 'right' : 'left';
+      const ls = S > 47 ? F[o+47] : 0;                 // letter spacing, em (UiText.letter_spacing)
+      if (ls) ctx.letterSpacing = ls * size + 'px';
       ctx.fillText(txt, align === 1 ? x + w/2 : align === 2 ? x + w - 8*d : x + 8*d, y + h/2);
+      if (ls) ctx.letterSpacing = '0px';
     }
     if (F[o+38] > 0 && !(Module._bliss_docview_node && Module._bliss_docview_node(3) === (F[o+22] | 0)))   // (the document view's scroll: no bar over its page)
       drawUiScrollbar(ctx, x, y, w, h, d, F[o+38] * d, F[o+40] * d);
@@ -8877,7 +8895,7 @@ function loadDataPack() {
 }
 let EDITOR_DATA_PACK_READ = false;
 var Module = {
-  blissMeasureText: (family, size, weight, italic, text) => richMeasure(family, size, weight, italic, text),
+  blissMeasureText: (family, size, weight, italic, text, spacing) => richMeasure(family, size, weight, italic, text, spacing),
   print: t => clog(t, 'engine'),
   printErr: t => clog(t, 'err'),
   onRuntimeInitialized() {
