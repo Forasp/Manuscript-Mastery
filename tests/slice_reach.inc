@@ -61,6 +61,14 @@ static int house_reach() {
         const auto t0 = std::chrono::steady_clock::now();
         put_player3(stuck_f(r.in[0].x), stuck_f(r.in[0].y), stuck_f(r.in[0].z));
         ticks(library()->run_seed ? 40 : 6);                  // (a shuffled floor settles first)
+        const auto settling = [&] {                           // (and what is still moving is the safety net's until it lies still)
+            for (u32 i = 0, n = comps.instance_count(u32(T.item)); i < n; ++i) {
+                const int e = comps.instance_entity(u32(T.item), i);
+                if ((static_cast<const ItemState*>(comps.instance_state(u32(T.item), i))->flags & IF_SETTLING) && in_world(e)) return true;
+            }
+            return false;
+        };
+        for (int k = 0; k < 40 && settling(); ++k) ticks(5);
         std::vector<Vec3fp> places;
         std::unordered_map<i64, int> have;
         for (const Vec3fp& in : r.in) {
