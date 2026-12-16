@@ -1442,6 +1442,7 @@ bool g_ngplus_after_load = false;
 // title; 1 asked: the title holds, its Continue row saying so, and takes no press; then the frames the loaded house is
 // still drawn behind it once it has landed. A load that fails leaves the title up, with the reason
 int g_title_loading = 0;
+const char* g_title_failed = nullptr;             // why the last one asked did not load, in a word or two: on the Continue row until another is asked
 constexpr int TITLE_UNCOVER_FRAMES = 12;
 // nullptr: saved; else why not, in a sentence (said on the HUD here, and in the shell's message: page_hook)
 const char* quick_save() {
@@ -1904,6 +1905,7 @@ bool mm_frame(double now_ms, float dt) {
             message(MSG_WARN, "Could not load: %s. The house is as it was built.", game::world_serial_error());
             g_load_watch = 0;
             g_ngplus_after_load = false;
+            if (g_title_loading) g_title_failed = "couldn't be loaded";
             g_title_loading = 0;                          // (the title, if it asked, stays: its house stands still again below)
             game::world_scene_go(game::world_scene_id(0));
             L.synced = false;
@@ -1919,6 +1921,7 @@ bool mm_frame(double now_ms, float dt) {
         }
         else if (--g_load_watch == 0 && g_title_loading) {
             g_title_loading = 0;
+            g_title_failed = "didn't load";
             g_ngplus_after_load = false;
             message(MSG_WARN, "Your saved game did not load. Try again.");
         }
@@ -2042,7 +2045,9 @@ bool mm_frame(double now_ms, float dt) {
         // a load asked from here: the title holds until it has landed and been drawn a few frames
         auto load_behind = [&](auto&& ask) {
             g_title_card = g_title_credits = false;
+            g_title_failed = nullptr;
             ask();
+            if (g_load_watch <= 0) g_title_failed = "couldn't be read";
             g_title_loading = g_load_watch > 0 ? 1 : 0;
         };
         bool admitted = false;
@@ -2081,12 +2086,12 @@ bool mm_frame(double now_ms, float dt) {
             g_title_sel = s;
             if (take && title_row_enabled(s)) {
                 if (s == 0) {                      // Continue: an older save is refused here, the title kept open
-                    if (const char* no = quick_load_refusal()) message(MSG_WARN, "%s", no);
+                    if (const char* no = quick_load_refusal()) { message(MSG_WARN, "%s", no); g_title_failed = "couldn't be read"; }
                     else load_behind([] { quick_load(); });
                 }
                 else if (s == 1) { g_title_card = true; g_title_card_sel = 1; }
                 else if (s == 2) {                 // New Game Plus: the save's own run, once it has finished (above)
-                    if (const char* no = quick_load_refusal()) message(MSG_WARN, "%s", no);
+                    if (const char* no = quick_load_refusal()) { message(MSG_WARN, "%s", no); g_title_failed = "couldn't be read"; }
                     else load_behind([] { title_ngplus_choose(); });
                 }
                 else if (s == 3) coop_join_set_open(true);
@@ -2736,6 +2741,7 @@ bool upgrade_panel_open() { return g_upgrade_open; }
 bool pause_card_open() { return g_pause_open; }
 bool title_open() { return g_title == 1; }
 bool title_loading() { return g_title == 1 && g_title_loading > 0; }
+const char* title_load_failed() { return g_title_failed; }
 int hud_stamp() { return g_scene_epoch * 4 + int(game::W_comps().instance_count(u32(T.hud))); }
 void held_size(int item, float* thick_m, float* tall_m) { const Held h = held_of(item); *thick_m = h.t; *tall_m = h.h; }   // tests
 bool menu_holds_screen() {

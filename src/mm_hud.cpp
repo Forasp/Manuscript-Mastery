@@ -1614,12 +1614,14 @@ void hud_frame(int, HudState* h, float dt_ms) {
                     set_lines(cred_body, cr, 70);
                 }
             }
-            const int loading = title_loading() ? 1 : 0;
-            if (loading != said_loading) {
+            const bool loading = title_loading();
+            const char* failed = loading ? nullptr : title_load_failed();
+            const int says = loading ? 1 : failed ? 2 + failed[0] + int(std::strlen(failed)) : 0;
+            if (says != said_loading) {
                 char b[160];
                 if (loading) { set_text(row_n[0], text_of(b, sizeof(b), "title_menu.rows.continue_loading", "Loading\xE2\x80\xA6")); }
-                else set_text(row_n[0], continue_note);
-                said_loading = loading;
+                else set_text(row_n[0], failed ? failed : continue_note);   // (the message says it in full, for a few seconds; the row keeps it)
+                said_loading = says;
             }
             const int sel = title_sel(), cs = title_card();
             for (int k = 0; k < 7; ++k) {
