@@ -164,8 +164,8 @@ bool draw_compose(const PlayerState* p, const SpellView& v, int verb, int matter
     char b[480], c[256], key[64];
     const Rgb acc = accent();
     label(X, Y, 700.f, 30.f, word(b, sizeof(b), "lead", "Set a verb against a matter. Books teach you new ones."), 23.f, TEXT_MID);
-    label(X + 700.f, Y, W - 700.f, 30.f, pad() ? word(b, sizeof(b), "keys_pad", "D-pad chooses, A composes, LB and RB change page")
-                                               : word(b, sizeof(b), "keys", "Arrows choose, Enter composes, Q and E change page"), 18.f, TEXT_LOW, RIGHT);
+    label(X + 700.f, Y, W - 700.f, 30.f, pad() ? word(b, sizeof(b), "keys_pad", "D-pad chooses, A composes, LT and RT change page")
+                                               : word(b, sizeof(b), "keys", "Arrows choose, Enter composes, Z and X change page"), 18.f, TEXT_LOW, RIGHT);
     label(X, Y + 51.f, 600.f, 30.f, word(b, sizeof(b), "verbs", "Verbs"), 22.f, acc, LEFT, DISPLAY, 1.f, 500, 0.04f);
     draw_parts(v, PART_VERB, verb, Y + 93.f);
     label(X, Y + 242.f, 600.f, 30.f, word(b, sizeof(b), "matters", "Matters"), 22.f, acc, LEFT, DISPLAY, 1.f, 500, 0.04f);
@@ -353,7 +353,7 @@ void menu_crafting(const bliss::InputSystem& in, int body, PlayerState* p, bool 
     if (*verb >= sb.part_count || !knows(v, *verb)) *verb = known_from(v, PART_VERB, -1, 0);
     if (*matter >= sb.part_count || !knows(v, *matter)) *matter = known_from(v, PART_OBJECT, -1, 0);
     static unsigned short a_prev = 0xFFFF, a_next = 0xFFFF;
-    if (a_prev == 0xFFFF) { a_prev = game::game_action_id("MenuPrev"); a_next = game::game_action_id("MenuNext"); }
+    if (a_prev == 0xFFFF) { a_prev = game::game_action_id("PagePrev"); a_next = game::game_action_id("PageNext"); }
     auto key = [&](unsigned short a, int nav) {
         if (game::world_nav_active() && game::world_nav_pressed(nav)) return true;
         for (u32 i = 0; i < in.event_count(); ++i) if (a != 0xFFFF && in.events()[i].action == a && in.events()[i].type == bliss::EV_PRESSED) return true;

@@ -10,6 +10,7 @@
 #include "mm_teach.h"
 #include "mm_look.h"
 #include "logic/gain_note.h"
+#include "mm_menu_frame.h"
 #include "logic/keepers_order.h"
 #include "logic/markup.h"
 
@@ -2225,7 +2226,7 @@ void hud_frame(int, HudState* h, float dt_ms) {
                 }
                 static unsigned short a_next = 0xFFFF, a_prev = 0xFFFF;
                 if (a_next == 0xFFFF) { a_next = game::game_action_id("PageNext"); a_prev = game::game_action_id("PagePrev"); }
-                const bliss::InputSystem* in = game::player_input();
+                const bliss::InputSystem* in = menu::open() ? nullptr : game::player_input();      // (a full-screen menu over the book has the page keys)
                 if (held_open) {                           // THE PAGES LAID OUT AGAIN (the director's FP playtest, FP-3): a web font that
                     // arrives after the book opened re-measures its text and the engine lays the pages out again; the count
                     // and the spread kept from the open were the fallback font's. Read again whenever the count moves
