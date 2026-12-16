@@ -98,4 +98,15 @@ static void craft_check() {
     int done = 0;
     for (int i = 0; i < k; ++i) done += r[i].done && !r[i].ready && !r[i].waits[0];
     CHECK_EQ(done, 1);
+    // ---- the satchel, mended at the press and used up: made, not missing (it asks for no flag of its own) ----
+    const auto satchel = [&]() -> const RecipeRow* {
+        const int m = recipe_rows(P(g_pl), g_pl, r, 16, &left);
+        for (int i = 0; i < m; ++i) if (!std::strcmp(catalog().actions[r[i].action].id, "bindery.satchel-mend")) return &r[i];
+        return nullptr;
+    };
+    CHECK(satchel() && !satchel()->done && satchel()->needs[0].have == 1);
+    const int bag = item_named("bindery.satchel");
+    CHECK(bag >= 0);
+    I(bag)->flags |= IF_SPENT;
+    CHECK(satchel() && satchel()->done && !satchel()->ready);
 }
