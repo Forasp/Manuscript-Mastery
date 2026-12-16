@@ -1,5 +1,6 @@
 // THE TEXT IN PLAY (src/mm_play_text.cpp): what the prompt and the held thing's pill say. Included by test_slice.cpp; alone:
 // MM_SLICE_PLAY_ONLY=1
+#include "../src/mm_menu_frame.h"
 #include "../src/mm_play_text.h"
 static void play_check() {
     // ---- a line in its parts ----
@@ -109,6 +110,22 @@ static void play_check() {
     // ---- the chips: what to do, and the spell chosen with its cost; nothing of either over a menu's words ----
     ticks(2);
     CHECK(objective_current() >= 0 && says(catalog().objectives[objective_current()].text));
+    // ---- a full-screen menu puts it all away, the layer too; a message that comes meanwhile waits for it to close ----
+    {
+        CHECK(!menu::open());
+        upgrade_panel_set_open(true);
+        {
+            ticks(4);
+            CHECK(menu::open() && !play::debug_text()[0]);
+            message(MSG_INFO, "Meanwhile.");
+            ticks(100);
+            CHECK(!play::debug_text()[0]);
+            upgrade_panel_set_open(false);
+            ticks(4);
+            CHECK(!menu::open() && says("Meanwhile."));
+            play::skip();
+        }
+    }
     // ---- every message's kind has a symbol, and what is dropped says nothing: a lamp put out ----
     const int at = message_serial();
     const int lamp = E("Lamp 1") >= 0 ? E("Lamp 1") : -1;

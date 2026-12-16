@@ -175,6 +175,11 @@ bool play_begin(float extra[2]) {
         set(g_play.stage, bliss::UIF_BG_A, 0.f); set(g_play.stage, bliss::UIF_BORDER_W, 0.f); set(g_play.stage, bliss::UIF_BORDER_A, 0.f);
         set(g_play.stage, bliss::UIF_INTERACTIVE, 0.f);
     }
+    // (a full-screen menu up: the whole layer stands aside, as the HUD does, and nothing of it is drawn or takes a click)
+    static int shown = -1, shown_of = -1;
+    const int show = open() ? 0 : 1;
+    if (show != shown || shown_of != g_play_canvas) { shown = show; shown_of = g_play_canvas; set(g_play_canvas, bliss::UIF_VISIBLE, float(show)); }
+    if (!show) return false;
     extra[0] = extra[1] = 0.f;
     float r[4];
     if (game::world_ui_rect(g_play_canvas, r) && r[2] > 0.f && r[3] > 0.f) {

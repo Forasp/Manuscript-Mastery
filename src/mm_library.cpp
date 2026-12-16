@@ -1213,7 +1213,7 @@ void hint_cmd(int e, int a, int b) {
             set_nibble(lib->steps_paid, a, steps_paid(a) + 1);
         }
         set_nibble(lib->hints_bought, a, k + 1);
-        say(MSG_INFO, "journal.hint.noted", "The next step is noted in the Commonplace Book.");
+        say(MSG_INFO, "journal.hint.noted", "The next step is noted in your journal.");
         sfx_event("ui.click");
         return;
     }

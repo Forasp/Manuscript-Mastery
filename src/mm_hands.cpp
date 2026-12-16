@@ -1296,7 +1296,7 @@ void read(PlayerState* p, int pe, int a) {
     KnowledgeView kv = knowledge_view(pe);                  // this body's own knowledge (co-op: nothing shared)
     if (kv.known && nf) {
         const int fresh = knowledge_read(kv, facts, nf, difficulty_now());
-        if (fresh && difficulty_now() != DIFF_HARD) message(MSG_INFO, "Noted in the Commonplace Book.");
+        if (fresh && difficulty_now() != DIFF_HARD) message(MSG_INFO, "Noted in your journal.");
     }
     notes_refresh(item, pe);                                 // the margins that show to this reader; musings, clues
     if (d->mystery[0]) {                                     // a book's own clue (writing's clues: C-26 opens Flett's shelves,
@@ -1329,7 +1329,7 @@ void pin(PlayerState* p, int pe, int a, int which) {
     if (!kv.journal || !nf) return;
     int k = which;
     if (k < 0) { k = 0; while (k < nf && knowledge_in_journal(kv, facts[k])) ++k; }
-    if (k >= nf) { message(MSG_INFO, "Everything in it is already in your Commonplace Book."); return; }
+    if (k >= nf) { message(MSG_INFO, "Everything in it is already in your journal."); return; }
     if (knowledge_pin(kv, facts[k])) {
         sfx_event("book.pin", pe);
         const int fi = catalog().find_fact_hash(facts[k]);
