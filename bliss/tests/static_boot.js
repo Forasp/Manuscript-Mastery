@@ -6,12 +6,14 @@
 //   * any request for /api/... (the bundle must need no server API);
 //   * any request the host answered with an error, or that failed;
 //   * an uncaught page error;
-//   * no boot within the time allowed, or a blank frame.
+//   * no boot within the time allowed, or a blank frame;
+//   * more than --max-unlisted files (3) read that the project's first-load list does not have, all of them named.
 // Run it with the host answering Range (the packs are read member by member) and without
 // (--no-range: whole packs), as the two kinds of static host do.
 //
 //   BLISS_CHROMIUM=<edge> node tests/static_boot.js <bundle dir> [--no-range] [--ticks 60]
 //        [--timeout 120] [--shot file.png] [--entry index.html]
+//        [--max-unlisted 3] [--record-first-load <file.json>]
 //   const { staticBoot } = require('./static_boot.js');
 'use strict';
 const fs = require('fs');
@@ -20,7 +22,20 @@ const { chromium } = require('playwright');
 const { startStaticServer } = require('../tools/static_server.js');
 const { bundleDirFile } = require('../tools/export_static.js');
 
-async function staticBoot({ dir, range = true, ticks = 60, timeoutS = 120, shot = null, entry = 'index.html', reads = null, record = null, log = console.log }) {
+// WHAT A BOOT READ THAT THE FIRST-LOAD LIST DOES NOT HAVE (project.json export.first_load, docs/shipping.md > Packs and
+// the first load). dir: the bundle's directory (first_packs: how many packs hold the boot files and the list; only an
+// export with a list has it); reads: static_fetch's [file, pack, offset, length]. costMB is what those files make a
+// host without Range send: every pack outside the first ones that holds one of them, whole. null: nothing to compare.
+function firstLoad(dir, reads) {
+  if (!dir || !dir.first_packs) return null;
+  const seen = new Map(); for (const r of reads) if (!seen.has(r[0])) seen.set(r[0], r);
+  const miss = [...seen.values()].filter(r => r[1] >= dir.first_packs);
+  const mb = n => +(n / 1048576).toFixed(1), packs = [...new Set(miss.map(r => r[1]))];
+  return { read: seen.size, unlisted: miss.length, unlistedMB: mb(miss.reduce((s, r) => s + r[3], 0)),
+           packs: packs.length, costMB: mb(packs.reduce((s, p) => s + dir.sizes[p], 0)), names: miss.map(r => r[0]) };
+}
+
+async function staticBoot({ dir, range = true, ticks = 60, timeoutS = 120, shot = null, entry = 'index.html', reads = null, record = null, maxUnlisted = 3, log = console.log }) {
   const srv = await startStaticServer({ root: dir, port: 0, range });
   const browser = await chromium.launch({ executablePath: require('./chromium_path.js') });
   const problems = [];
@@ -86,22 +101,19 @@ async function staticBoot({ dir, range = true, ticks = 60, timeoutS = 120, shot 
     // THE FIRST-LOAD LIST (project.json export.first_load, docs/shipping.md > Packs and the first load): what this boot
     // read that the list did not have, from the bundle's own layout (its directory's first_packs); --record-first-load writes it
     const readList = (info.stats && info.stats.reads) || [];
-    const seenAt = new Map(); for (const r of readList) if (!seenAt.has(r[0])) seenAt.set(r[0], r);
     let first = null;
-    try {
-      const dir2 = JSON.parse(fs.readFileSync(bundleDirFile(dir), 'utf8'));
-      if (dir2.first_packs) {
-        const miss = [...seenAt.values()].filter(r => r[1] >= dir2.first_packs);
-        first = { read: seenAt.size, unlisted: miss.length, unlistedMB: +(miss.reduce((s, r) => s + r[3], 0) / 1048576).toFixed(1),
-                  share: seenAt.size ? miss.length / seenAt.size : 0, names: miss.slice(0, 5).map(r => r[0]) };
-      }
-    } catch (e) { /* a bundle of plain files has no packs */ }
+    try { first = firstLoad(JSON.parse(fs.readFileSync(bundleDirFile(dir), 'utf8')), readList); }
+    catch (e) { /* a bundle of plain files has no packs */ }
+    // (recording is what mends it, so it is no failure then)
+    if (first && !record && first.unlisted > maxUnlisted)
+      problems.push(`${first.unlisted} files of the first load are not in the first-load list (at most ${maxUnlisted}): record it again (docs/shipping.md > Packs and the first load)`);
     if (record) {
-      if (problems.length || !seenAt.size) problems.push('--record-first-load: nothing recorded (a clean boot of a packed bundle is needed)');
+      const seen = [...new Set(readList.map(r => r[0]))];
+      if (problems.length || !seen.length) problems.push('--record-first-load: nothing recorded (a clean boot of a packed bundle is needed)');
       else {
         fs.writeFileSync(record, JSON.stringify({ what: 'The files a first load reads, in order. Recorded, not edited: bliss/docs/shipping.md > Packs and the first load',
-                                                  files: [...seenAt.keys()] }, null, 1) + '\n');
-        log(`  recorded ${seenAt.size} files to ${record}`);
+                                                  files: seen }, null, 1) + '\n');
+        log(`  recorded ${seen.length} files to ${record}`);
       }
     }
     const res = { ok: problems.length === 0, first, problems, bootMs, tick: info.tick, title: info.title, stats: info.stats,
@@ -112,9 +124,10 @@ async function staticBoot({ dir, range = true, ticks = 60, timeoutS = 120, shot 
         `(${res.ranged} ranged), ${(bytes / 1048576).toFixed(1)} MB` +
         (res.stats ? `; packs: ${res.stats.members} members read, ${res.stats.ranged} by range, ${res.stats.wholePacks} whole` : ''));
     if (first) {
-      const pct = Math.round(first.share * 100);
-      log(`  first load: ${first.read} files read, ${first.unlisted} not in the first-load list (${pct} %, ${first.unlistedMB} MB)` + (first.unlisted ? `: ${first.names.join(', ')}${first.unlisted > 5 ? ', ...' : ''}` : ''));
-      if (first.share > 0.1) log(`  WARNING: ${pct} % of what a first load reads is not in the list: record it again (docs/shipping.md > Packs and the first load)`);
+      log(`  first load: ${first.read} files read, ${first.unlisted} not in the first-load list` +
+          (first.unlisted ? ` (${first.unlistedMB} MB; without Range they cost ${first.packs} more packs, ${first.costMB} MB):` : ''));
+      for (const n of first.names.slice(0, 40)) log('    ' + n);
+      if (first.unlisted > 40) log(`    ... and ${first.unlisted - 40} more`);
     }
     for (const p of problems.slice(0, 20)) log('  ' + p);
     return res;
@@ -124,13 +137,14 @@ async function staticBoot({ dir, range = true, ticks = 60, timeoutS = 120, shot 
   }
 }
 
-module.exports = { staticBoot };
+module.exports = { staticBoot, firstLoad };
 
 if (require.main === module) {
   const arg = (n, d) => { const i = process.argv.indexOf('--' + n); return i >= 0 ? process.argv[i + 1] : d; };
   const dir = process.argv[2];
-  if (!dir || dir.startsWith('--')) { console.error('usage: node tests/static_boot.js <bundle dir> [--no-range] [--ticks N] [--reads <file.json>] [--record-first-load <file.json>]'); process.exit(2); }
+  if (!dir || dir.startsWith('--')) { console.error('usage: node tests/static_boot.js <bundle dir> [--no-range] [--ticks N] [--reads <file.json>] [--max-unlisted N] [--record-first-load <file.json>]'); process.exit(2); }
   staticBoot({ dir, range: !process.argv.includes('--no-range'), ticks: +arg('ticks', 60), timeoutS: +arg('timeout', 120),
-               shot: arg('shot', null), entry: arg('entry', 'index.html'), reads: arg('reads', null), record: arg('record-first-load', null) })
+               shot: arg('shot', null), entry: arg('entry', 'index.html'), reads: arg('reads', null), record: arg('record-first-load', null),
+               maxUnlisted: +arg('max-unlisted', 3) })
     .then(r => process.exit(r.ok ? 0 : 1), e => { console.error('FAIL: ' + (e && e.stack || e)); process.exit(1); });
 }

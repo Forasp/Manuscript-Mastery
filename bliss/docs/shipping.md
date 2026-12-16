@@ -275,7 +275,8 @@ one small file downloads its whole pack, so what a first load costs depends on w
 
 The export lays packs out in sections, and a pack never holds two:
 1. **the boot files:** the wasm, the data pack, the index, the start scene, the fonts;
-2. **the first load:** the files listed in project.json `export.first_load`, in the order a real boot read them;
+2. **the first load:** the files listed in project.json `export.first_load`, in the order a real boot read them, then
+   the sounds the export adds to them (below);
 3. **each room:** the files of one room not in the first two, nearest the start first;
 4. **the rest:** what no scene names.
 
@@ -289,9 +290,18 @@ BLISS_CHROMIUM=<edge> node bliss/tests/static_boot.js <the bundle> --no-range --
 
 Record it again when the start changes, or when one of these says so:
 - **the export** prints how many listed files no longer exist, and warns over 10 %;
-- **`static_boot.js`** prints how much of what a boot read is not in the list, and warns over 10 %.
+- **`static_boot.js`** names every file the boot read that is not in the list, with what they cost, and **fails over
+  3** (`--max-unlisted N`). Run it on the renderer players get: a WebGL2 boot does not stream textures, reads far
+  fewer files, and can pass with an old list.
 
-An old list breaks nothing: a file missing from it loads from its room's pack, at the cost of that pack.
+**Sounds the recording cannot have.** A sound with numbered takes (`name_01.ogg`, `name_02.ogg`) is usually played by a
+random pick, and nobody walks or turns a page during a recorded boot. So the export adds to the list itself:
+- **every take of a set**, when the list has one of them;
+- **the files in `export.first_load_also`**, for what the first minute plays once someone plays. One take names its
+  whole set. This one is written by hand, and a name the export does not have is a warning.
+
+An old list breaks nothing: a file missing from it loads from its room's pack. Without Range that costs the whole
+pack, so a few small files can add several packs to the first load.
 
 **Reading-view art is not part of the first load.** The page fetches it one image at a time once both fetch queues
 have been quiet for 2 s. A book opened before that asks for its own art at once. Until it
@@ -396,6 +406,7 @@ node bliss/tools/export_static.js --project <name> --engine-dir build/web-ship/b
 | `pack_mb` | the pack size, as `--pack-mb` (which wins over it) |
 | `pack_salt` | any text; empty by default. Changes every pack's name and bytes (▸ A page open across a release) |
 | `first_load` | a project file listing what a first load reads (▸ Packs and the first load) |
+| `first_load_also` | files to pack with the first load that a recorded boot does not read, such as footsteps: `["audio/step_01.ogg"]`. One take of a sound brings its whole numbered set. Needs `first_load` |
 | `cache_mb` | how many MB of fetched room blocks the page keeps (default 96) |
 
 ## The size report

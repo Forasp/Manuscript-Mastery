@@ -7,6 +7,16 @@
     "entry": "index.html",
     "pack_mb": 5,
     "first_load": "export/first_load.json",
+    "first_load_also": [
+      "audio/sfx_step_stone_01.ogg", "audio/sfx_carry_rustle_01.ogg", "audio/sfx_book_pickup_01.ogg", "audio/sfx_place_correct_01.ogg",
+      "audio/sfx_place_wrong_01.ogg", "audio/sfx_shelve_slide_01.ogg", "audio/sfx_shelve_row_01.ogg", "audio/sfx_teja_gain_01.ogg",
+      "audio/sfx_book_open_01.ogg", "audio/sfx_book_close_01.ogg", "audio/sfx_page_turn_01.ogg", "audio/sfx_book_pin_01.ogg",
+      "audio/sfx_bag_put_01.ogg", "audio/sfx_candle_light_01.ogg", "audio/sfx_candle_snuff_01.ogg", "audio/sfx_door_locked_01.ogg",
+      "audio/ui_click_01.ogg", "audio/sfx_ui_menu_open_01.ogg", "audio/sfx_ui_menu_close_01.ogg", "audio/sfx_ui_pause_01.ogg",
+      "audio/sfx_ui_resume_01.ogg", "audio/stg_puzzle_solve_01.ogg",
+      "audio/sfx_far_steps_stone_01.ogg", "audio/sfx_far_drip_01.ogg", "audio/sfx_far_timber_tick_01.ogg", "audio/sfx_far_latch_01.ogg",
+      "audio/sfx_far_window_gust_01.ogg", "audio/sfx_far_page_flutter_01.ogg"
+    ],
     "gate": {
       "play": "play.html",
       "font": "assets/fonts/cinzel/Cinzel[wght].ttf",
