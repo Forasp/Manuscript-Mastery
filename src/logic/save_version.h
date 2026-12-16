@@ -16,7 +16,9 @@ namespace mm {
 // 4 (game core, 2026-12-13): THE OBJECTIVES (LibraryState.objectives_done). A save before it is caught up on load: every
 //    objective whose condition already holds is marked done, in order and quietly, its effects paid (Mark Shelf learned
 //    by a keeper who has shelved ten books) -- mm_save_compat.cpp migrate_to_v4
-constexpr int MM_SAVE_VERSION = 4;
+// 5: THE NARRATION (PlayerState.voice_heard, voice_version). A save before it has heard nothing and has no
+//    version settled, which is what its zeros say: mm_save_compat.cpp migrate_to_v5 only makes sure of it
+constexpr int MM_SAVE_VERSION = 5;
 
 // the version file's bytes ("2") as a version; 0 for none, empty or anything else
 inline int save_version_of(const unsigned char* b, int n) {

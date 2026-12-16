@@ -13,6 +13,7 @@
 #include "calendar.h"
 #include "knowledge.h"
 #include "ledger.h"
+#include "narration.h"
 #include "spells.h"
 
 #include <cstdint>
@@ -532,6 +533,7 @@ struct Catalog {
     bool is_musing_hand(const char* hand) const;
     int find_ending_hash(uint32_t h) const;
     int text_used = 0;
+    VoiceData voice;                           // the narration: its lines, and when they play (data "voice_lines", "voice_rules")
     NameTable names;
     CondPool conds;
     LedgerNames ledger;

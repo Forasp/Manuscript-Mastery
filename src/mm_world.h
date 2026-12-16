@@ -72,9 +72,10 @@ enum : int {
     OP_HINT = 123,       // e = body; a = catalogue puzzle index: on Normal, buy its next hint (5, 10, 20 teja)
     OP_TAUGHT = 124,     // e = body; a = mm_teach.h TeachId: that prompt has shown once more (PlayerState.taught, saved)
     OP_UNSTICK = 125,    // e = body; "I'm stuck" (the pause card): this body to the nearest place it can stand and walk
-    OP_LAST = OP_UNSTICK, // the engine hands the game ops FIRST..LAST only: a new op past it never arrives (OP_PAUSE did not)
+    OP_HEARD = 126,      // e = body; a = a narration line's hash, b = the version it is of (0 it has one): heard this run
+    OP_LAST = OP_HEARD, // the engine hands the game ops FIRST..LAST only: a new op past it never arrives (OP_PAUSE did not)
 };
-static_assert(OP_PAUSE <= OP_LAST && OP_DEBUG_SHELVE <= OP_LAST && OP_HINT <= OP_LAST && OP_TAUGHT <= OP_LAST && OP_UNSTICK <= OP_LAST,
+static_assert(OP_PAUSE <= OP_LAST && OP_DEBUG_SHELVE <= OP_LAST && OP_HINT <= OP_LAST && OP_TAUGHT <= OP_LAST && OP_UNSTICK <= OP_LAST && OP_HEARD <= OP_LAST,
               "every game op is inside the range registered with the engine");
 int hints_bought(int puzzle);
 int hint_price(int bought);                         // Normal's next step: 5, 10, 20 teja
@@ -236,6 +237,19 @@ int runs_overflowed();                     // slots the last tick's run table co
 int library_pct_now();                     // the house so far: every room's places put right, in percent
 bool upgrade_panel_open();                 // the upgrade panel (U) is open on this screen (presentation)
 bool pause_card_open();                    // the pause card (Esc): presentation
+bool any_menu_open();                      // anything that takes the keys or the pointer: the title, a card, a panel, the journal, a text field
+// THE NARRATION (mm_voice.cpp; docs/narration.md): presentation, but for OP_HEARD
+void voice_frame(float dt_ms, bool message_up);
+void voice_scene_reset();
+bool voice_on();                           // the player's switch (Settings; kept in the browser)
+void voice_set_on(bool on);
+bool voice_holds_turning();                // an ending's line is still to be said: the Turning holds its dark
+void voice_set_enabled(bool on);           // tests: a native build has no speakers, and says nothing unless asked to
+const char* voice_state_text();            // tests: what it says, what waits, its clocks
+void voice_debug_clock(float since_ms, float quiet_ms);
+bool voice_debug_offer(const char* group, int item);
+bool voice_at_place(const char* group);     // tests: the keeper is at this place now, as the narration reads it
+int voice_places_found(const char** missing);   // tests: the rules' places with something to stand by in this scene
 bool menu_holds_screen();                  // a menu or a panel holds the screen (not a page, the journal or a prompt)
 void held_size(int item, float* thick_m, float* tall_m);   // the size a book is drawn at in the hands (tests)
 bool title_open();                         // the title and main menu is up (presentation; once a page load)

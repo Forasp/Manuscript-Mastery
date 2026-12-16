@@ -186,7 +186,7 @@ add_subdirectory(bliss)
 if(NOT EMSCRIPTEN)
     enable_testing()
     # Pure logic: no engine.
-    add_executable(mm_tests tests/test_logic.cpp tests/test_audio.cpp ${MM_LOGIC_SOURCES})
+    add_executable(mm_tests tests/test_logic.cpp tests/test_audio.cpp tests/test_narration.cpp ${MM_LOGIC_SOURCES})
     target_include_directories(mm_tests PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/src")
     target_compile_definitions(mm_tests PRIVATE MM_DATA_DIR="${MM_DATA_DIR}" MM_WRITING_DATA_DIR="${MM_WRITING_DATA_DIR}")
     target_compile_options(mm_tests PRIVATE -fno-exceptions -fno-rtti -Wall -Wextra)

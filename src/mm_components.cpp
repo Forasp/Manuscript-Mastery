@@ -786,7 +786,7 @@ static void mm_cmd(int op, int entity, int a, int b, int c, int d, int, int, int
     else if (op == OP_DIFFICULTY || op == OP_NEW_RUN || op == OP_CARRY || op == OP_REFINE || op == OP_SLEEP || op == OP_PAUSE ||
              op == OP_HINT)
         library_cmd(op, entity, a, b, c, d);
-    else if ((op >= OP_BAG_PUT && op <= OP_UPGRADE) || op == OP_SETTING || op == OP_TAUGHT) body_cmd(op, entity, a, b);
+    else if ((op >= OP_BAG_PUT && op <= OP_UPGRADE) || op == OP_SETTING || op == OP_TAUGHT || op == OP_HEARD) body_cmd(op, entity, a, b);
     else hands_cmd(op, entity, a, b, c, d);
 }
 
