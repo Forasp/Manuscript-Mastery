@@ -78,37 +78,13 @@ const TIPS = ['Settings, save and quit', 'Everything you are carrying', "This ru
     await page.mouse.move(640, 500);
     await game.frames(page, 8);
     // ---- click: each menu opens and closes; nothing in the world taken ----
-    const panelShown = async () => ids['Run Panel'] !== undefined && game.shown(page, ids['Run Panel']);
-    for (const [k, re] of [[2, /The Run/]]) {
-      const [x, y] = await centre(ids['HUD Medallion ' + MENUS[k]]);
-      await page.mouse.move(x, y);
-      await game.frames(page, 4);
-      await game.opens(page, r, MENUS[k], ids['Run Panel'], async () => {
-        await page.mouse.down(); await game.frames(page, 2); await page.mouse.up();
-        await game.frames(page, 12);
-      });
-      const open = await panelShown();
-      const line = (await game.hud(page)).find(s => re.test(s));
-      if (open && line) r.ok(`click ${MENUS[k]}: its panel opens ("${line.trim().slice(0, 60)}")`);
-      else r.fail(`click ${MENUS[k]}: no panel (${open ? 'shown, no ' + re : 'hidden'})`);
-      await page.mouse.move(640, 500);
-      await game.frames(page, 6);
-      await shot(`02_open_${k}_${MENUS[k].replace(/ /g, '_').toLowerCase()}`);
-      await game.drawn(page, r, MENUS[k]);
-      await page.mouse.move(x, y);
-      await game.frames(page, 4);
-      await page.mouse.down(); await game.frames(page, 2); await page.mouse.up();
-      await game.frames(page, 10);
-      if (!await panelShown()) r.ok(`click ${MENUS[k]} again: it closes`);
-      else r.fail(`click ${MENUS[k]} again: still open`);
-    }
-    // menus over the whole screen (tests/e2e_menu_upgrades.js, e2e_menu_crafting.js and e2e_menu_bag.js have the rest of them); the HUD stands aside
-    for (const [k, name, re] of [[4, 'Upgrades', /change branch/], [5, 'Crafting', /^Your materials$/], [1, 'Bag', /^In your hands$/]]) {
+    // menus over the whole screen (tests/e2e_menu_upgrades.js, e2e_menu_crafting.js, e2e_menu_bag.js and e2e_menu_run.js have the rest of them); the HUD stands aside
+    for (const [k, name, re] of [[4, 'Upgrades', /change branch/], [5, 'Crafting', /^Your materials$/], [1, 'Bag', /^In your hands$/], [2, 'Run Info', /^Rooms restored$/]]) {
       const medal = 'HUD Medallion ' + name, [x, y] = await centre(ids[medal]);
       await page.mouse.move(x, y); await game.frames(page, 4);
       await page.mouse.down(); await game.frames(page, 2); await page.mouse.up(); await game.frames(page, 14);
       await page.mouse.move(640, 500); await game.frames(page, 6);
-      await shot(`02_open_${k}_${name.toLowerCase()}`);
+      await shot(`02_open_${k}_${name.replace(/ /g, '_').toLowerCase()}`);
       const up = (await game.hud(page)).some(s => re.test(s)), aside = !(await game.shown(page, ids[medal]));
       if (up && aside) r.ok(`click ${name}: its menu opens over the whole screen, the HUD aside`);
       else r.fail(`click ${name}: ${up ? 'the HUD still shown' : 'no menu'}`);
@@ -149,9 +125,8 @@ const TIPS = ['Settings, save and quit', 'Everything you are carrying', "This ru
       await page.keyboard.press('Escape'); await game.frames(page, 10);
       if (await game.shown(page, b['HUD Pause Card'])) r.fail('Escape did not close the pause card');
     }
-    // (the Run Info panel's lines, opened above: art/tools/run_icons.py, the lead's design B)
-    const want = ['icon_res_pamor', 'icon_run_hourglass', 'icon_run_books', 'icon_run_door', 'icon_run_pencil',
-                  'icon_run_open'];   // (design C: each record's status ring)
+    // (the menus' own, opened above)
+    const want = ['icon_res_pamor', 'icon_wax', 'icon_menu_lock'];
     for (const w of want) {
       if (icons.has(w)) r.ok(`the panel icon ${w}.png loaded`);
       else r.fail(`the panel icon ${w}.png was never requested (icons seen: ${[...icons].join(', ') || 'none'})`);
