@@ -33,7 +33,8 @@
 //     to look inside.
 // project.json "export" (all optional): { "title": "...", "icon": "<path in the project, .png
 //   or .svg, or a data: URI>", "entry": "index.html", "signal_url": "<co-op signaling URL>",
-//   "pack_mb": 24, "pack_salt": "", "cache_mb": 96, "first_load": "<path in the project>.json" }. Title falls back to project.json "title", then the project name.
+//   "pack_mb": 24, "pack_salt": "", "cache_mb": 96, "first_load": "<path in the project>.json",
+//   "first_load_also": ["audio/step_01.ogg", ...] }. Title falls back to project.json "title", then the project name.
 // THE HOST'S PER-FILE CAP (2026-12-14): the export fails when any file it wrote is 25 MiB or more
 // (tools/check_file_cap.js; Cloudflare's static assets refuse such a file). So the default pack is
 // 24 MB (it was 32, itself past the cap), and a member bigger than a pack, which gets a pack to itself,
@@ -69,6 +70,27 @@ const walk = (dir, out = [], rel = '') => {
 };
 const MB = n => (n / 1048576).toFixed(n < 10485760 ? 2 : 1) + ' MB';
 const htmlEscape = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+// THE FIRST LOAD'S FILES, IN ORDER (project.json export.first_load and first_load_also; docs/shipping.md > Packs and the
+// first load). list: what a recorded boot read; also: what the first minute plays that a boot with nobody at the keys
+// does not. A SOUND WITH NUMBERED TAKES (name_01.ogg, name_02.ogg) is played by a random pick, so a recording has only
+// the takes it happened to hear: one take of a set brings the whole set. What was added goes last, so the recorded
+// files keep the order they were read in. have: the Set of files this export holds.
+const TAKE = /^(.*_)\d+(\.(?:ogg|mp3|wav|m4a|flac))$/i;
+function firstLoadFiles(list, also, have) {
+  const takes = new Map();
+  for (const f of [...have].sort()) {
+    const m = TAKE.exec(f);
+    if (m) { const k = m[1] + '*' + m[2]; if (!takes.has(k)) takes.set(k, []); takes.get(k).push(f); }
+  }
+  const files = new Set(list.filter(f => have.has(f))), recorded = files.size;
+  for (const f of [...files, ...also.filter(f => have.has(f))]) {
+    files.add(f);
+    const m = TAKE.exec(f);
+    if (m) for (const s of takes.get(m[1] + '*' + m[2])) files.add(s);
+  }
+  return { files: [...files], added: files.size - recorded, gone: list.filter(f => !have.has(f)), alsoGone: also.filter(f => !have.has(f)) };
+}
 
 function category(rel) {
   if (RUNTIME.includes(rel) || rel === 'static_fetch.js' || rel.endsWith('.html') || rel.startsWith('icon.')) return 'engine and page';
@@ -348,9 +370,11 @@ async function exportStatic({ project, engineDir, out, zip = null, packMb = null
       let list = [];
       try { list = JSON.parse(fs.readFileSync(p, 'utf8')).files || []; }
       catch (e) { log(`warning: export first_load ${ex.first_load} cannot be read (${e.message}): no first-load packs`); }
-      const gone = list.filter(f => !staged.has(f));
-      for (const f of list) if (staged.has(f) && !bootFile(f) && !firstAt.has(f)) firstAt.set(f, firstAt.size);
-      log(`  first load: ${list.length} files listed, ${gone.length} no longer exist` + (gone.length ? ` (${gone.slice(0, 5).join(', ')}${gone.length > 5 ? ', ...' : ''})` : ''));
+      const also = list.length && Array.isArray(ex.first_load_also) ? ex.first_load_also.map(String) : [];
+      const { files: first, added, gone, alsoGone } = firstLoadFiles(list, also, staged);
+      for (const f of first) if (!bootFile(f)) firstAt.set(f, firstAt.size);
+      if (alsoGone.length) log(`warning: export first_load_also names ${alsoGone.length} file(s) this export does not have: ${alsoGone.join(', ')}`);
+      log(`  first load: ${list.length} files listed, ${added} added (other takes of their sounds, and first_load_also), ${gone.length} no longer exist` + (gone.length ? ` (${gone.slice(0, 5).join(', ')}${gone.length > 5 ? ', ...' : ''})` : ''));
       if (list.length && gone.length > list.length * 0.1)
         log(`warning: ${Math.round(gone.length / list.length * 100)} % of the first-load list no longer exists: record it again (docs/shipping.md > Packs and the first load)`);
     }
@@ -535,7 +559,7 @@ function bundleDirFile(bundle) {
   return f.length === 1 ? path.join(d, f[0]) : null;
 }
 
-module.exports = { exportStatic, writeZip, bundleDirFile };
+module.exports = { exportStatic, writeZip, bundleDirFile, firstLoadFiles };
 
 if (require.main === module) {
   const arg = (n, d) => { const i = process.argv.indexOf('--' + n); return i >= 0 ? process.argv[i + 1] : d; };
