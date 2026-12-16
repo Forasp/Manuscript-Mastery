@@ -10,6 +10,7 @@
 //   the bag of holding (§4.4)    OP_BAG_PUT / OP_BAG_TAKE: books and small items, never bulky ones
 //   spells (§4.4)                OP_COMPOSE a verb and an object into a spell (a discovery),
 //                                OP_CAST it (the fourteen of writing/spells.md), OP_UPGRADE along its tree
+#include "mm_menu_data.h"
 #include "mm_world.h"
 #include "mm_physics.h"
 
@@ -444,15 +445,24 @@ void cast_effect(PlayerState* p, int pe, const SpellDef* s, int target) {
         else if (const ItemState* it = item_of(target); it && it->mode == IM_SLOTTED) slot = it->slot;
         if (slot < 0) slot = slot_on_aim(player_eye(p, pe), forward_of(u32(p->yaw), u32(p->pitch)), range);
         if (slot < 0 || !in_world(slot) || !within(slot)) { message(MSG_WARN, "Mark Shelf finds no shelf."); return; }
-        if (p->mark_slot >= 0 && same_shelf_row(p->mark_slot, slot)) {
+        const int next = mark_next(p, slot);
+        if (next == MARK_OFF) {
+            message(MSG_INFO, p->mark_what == MARK_CASE ? "The mark fades from the bookcase." : "The mark fades from the shelf.");
             p->mark_slot = -1;
+            p->mark_what = MARK_OLD;
             g_cast_paid = true;                            // (the hands cast it; taking a mark off is free)
-            message(MSG_INFO, "The mark fades from the shelf.");
+            return;
+        }
+        if (next == MARK_CASE) {                           // (the shelf's own mark, widened: nothing more to pay)
+            p->mark_what = MARK_CASE;
+            g_cast_paid = true;
+            message(MSG_INFO, "The whole bookcase is marked.");
             return;
         }
         if (!pay(s, pr)) return;
         g_cast_paid = true;
         p->mark_slot = slot;
+        p->mark_what = MARK_SHELF;
         library_set_flag("marked-a-shelf");                // (the tutorial's "Mark a shelf.": objectives.json)
         message(MSG_INFO, "The shelf is marked. Its books stand outlined as you near them.");
         return;
@@ -769,6 +779,7 @@ void collate_into(PlayerState* ex, int ex_e, PlayerState* copy, int copy_e) {
     // spells
     SpellView a = spell_view(ex), b = spell_view(copy);
     spells_collate(a, b);
+    failed_pairs_collate(ex, copy);
     // (curses: none to bring home; a curse is its book's: the director, 2026-11-28)
     // the bag: into the exemplar's while there is room; the rest is set down at its feet
     BagView eb = bag_view(ex), cb = bag_view(copy);
@@ -813,6 +824,7 @@ void body_cmd(int op, int pe, int a, int b) {
         const SpellBook& book = catalog().spellbook;
         const int si = spells_compose(book, sv, u32(a), u32(b), &fresh);
         if (si < 0) {
+            if (spells_knows_part(sv, u32(a)) && spells_knows_part(sv, u32(b))) pair_tried(p, u32(a), u32(b));
             const int dud = spells_knows_part(sv, u32(a)) && spells_knows_part(sv, u32(b)) ? book.find_dud(u32(a), u32(b)) : -1;
             message(MSG_INFO, "%s", dud >= 0 ? book.duds[dud].text : "The house does not answer.");
         } else if (fresh) {

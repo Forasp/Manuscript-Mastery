@@ -2053,6 +2053,9 @@ static void ending_try(const char* who, const char* id) {
 }
 
 #include "slice_voice.inc"
+#include "slice_gains.inc"
+#include "slice_mark.inc"
+#include "slice_craft.inc"
 // ======================================================================================================== THE SECTION RUNNER
 // (design ruling, 2026-12-10: most changes need a few sections, not 3 hours.) Each top-level section of main is a SECTION_BLOCK(N, label),
 // N counted from 1 in file order. A FULL run writes a checkpoint at each section's start -- the world as a SAVE
@@ -2278,6 +2281,23 @@ int main() {
     }
     if (const char* vo = std::getenv("MM_SLICE_VOICE_ONLY"); vo && *vo == '1') {   // (the narration: a minute)
         voice_check();
+        std::printf("mm_slice: %d checks, %d failed\n", g_checks, g_fail);
+        return g_fail;
+    }
+    if (const char* cr = std::getenv("MM_SLICE_CRAFT_ONLY"); cr && *cr == '1') {   // (the crafting menu's data: seconds)
+        craft_check();
+        std::printf("mm_slice: %d checks, %d failed\n", g_checks, g_fail);
+        return g_fail;
+    }
+    if (const char* mk = std::getenv("MM_SLICE_MARK_ONLY"); mk && *mk == '1') {   // (Mark Shelf's steps: seconds)
+        mark_check();
+        spent_check();
+        std::printf("mm_slice: %d checks, %d failed\n", g_checks, g_fail);
+        return g_fail;
+    }
+    if (const char* gn = std::getenv("MM_SLICE_GAINS_ONLY"); gn && *gn == '1') {   // (the "+1" by the counters: seconds)
+        gains_check();
+        colours_check();
         std::printf("mm_slice: %d checks, %d failed\n", g_checks, g_fail);
         return g_fail;
     }
