@@ -296,7 +296,9 @@ void moments_frame(float dt_ms);           // the endings' grade and the Turning
 int pause_card_sel();                      // its chosen button (0 Resume .. 3 Save and quit, 4 Export, 5 Import)
 int pause_row_count();                     // 6 when the scene has the Export and Import rows (hud_ops.py), else 4
 bool bag_panel_open();                     // the bag panel (B)
-const char* bag_panel_text();
+const char* item_bag_icon(const ItemDef& d, const ItemState& it);   // a thing's symbol: its curse's or boon's, else its kind's (mm_player.cpp)
+const char* item_title_of(const ItemDef& d);                       // its name to a player, the turned one after a Turning (mm_hud.cpp)
+int call_text_of(const ItemDef& d, const ItemState& it, char* out, int cap);   // what its spine says; "?" for a stratum not yet known
 bool craft_panel_open();                   // the crafting panel (Y)
 enum { MROW_NONE = 0, MROW_TITLE, MROW_TITLE_OPTION, MROW_PAUSE, MROW_CARD };
 int hud_menu_row_at(int ui_node, int* row); // mm_hud.cpp: which menu row a UI node is (a title row, a card option, a pause button)

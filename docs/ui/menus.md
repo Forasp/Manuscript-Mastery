@@ -1,6 +1,6 @@
 # The full-screen menus
 
-The menus behind the HUD's medallions, drawn over the whole screen. So far: **Upgrades** (U) and **Crafting** (Y). Bag, Run Info and the journal
+The menus behind the HUD's medallions, drawn over the whole screen. So far: **Upgrades** (U), **Crafting** (Y) and the **Bag** (B). Run Info and the journal
 still use the HUD's shared panel and move here one at a time.
 
 | File | What it holds |
@@ -8,6 +8,7 @@ still use the HUD's shared panel and move here one at a time.
 | `src/mm_menu_frame.h/.cpp` | What every menu shares: the canvas, the ground, the title, the close button, and the drawing calls |
 | `src/mm_menu_upgrades.cpp` | The skill tree |
 | `src/mm_menu_crafting.cpp` | Composing, the recipes, refining, and the materials |
+| `src/mm_menu_bag.cpp` | The bag's places, the hands, and the chosen thing |
 | `src/mm_menu_data.h/.cpp` | What the menus show, read from the world; no layout |
 | `art/tools/menu_sprites.py` | The sprites: the tree's symbols, the glow, the ground |
 | `art/tools/font_widths.py` | The two faces' letter widths, for labels that fit their words (`src/mm_menu_widths.inc`) |
@@ -54,3 +55,15 @@ a chosen tab is solid accent.
 - Refining works at the circulation desk. Elsewhere the button is off and says so.
 - The words are in `writing/panel-texts.yaml`, `crafting_menu`.
 - **Test:** `tests/e2e_menu_crafting.js`.
+
+## Bag
+
+- Twelve places, as cards: filled, empty, or still needing a satchel upgrade. Under them, what the hands hold; beside them, the chosen
+  thing with its whole name.
+- On a card a long name takes three lines and is cut with an ellipsis, before its volume number.
+- **A book not yet read** shows no author and no date, and "?" for its stratum: they would give away the cataloguing puzzle.
+- A thing is taken into empty hands only. A button that would be refused is off and says why.
+- Arrows choose a place, and Down from the last row goes to the hands. Enter takes out, or puts in from the hands; P puts in from anywhere.
+  On a pad LB and RB go round the menus, as the bag has no pages.
+- The words are in `writing/panel-texts.yaml`, `bag_menu`.
+- **Test:** `tests/e2e_menu_bag.js`.

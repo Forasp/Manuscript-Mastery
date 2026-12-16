@@ -81,8 +81,8 @@ void caption_end_loop(uint32_t event, int entity) {
 }
 
 void caption_event(uint32_t event, int entity) {
-    static const uint32_t SHOWN[2] = { fact_hash("spell.upgrade"), fact_hash("teja.refine") };
-    if ((event == SHOWN[0] || event == SHOWN[1]) && menu::open()) return;      // (the menu it was done in shows it)
+    static const uint32_t SHOWN[3] = { fact_hash("spell.upgrade"), fact_hash("teja.refine"), fact_hash("bag.put") };
+    if ((event == SHOWN[0] || event == SHOWN[1] || event == SHOWN[2]) && menu::open()) return;      // (the menu it was done in shows it)
     const AudioCues& cues = catalog().audio;
     const AudioCaption* c = cues.caption(event);
     if (!c) return;

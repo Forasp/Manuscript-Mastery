@@ -1766,13 +1766,9 @@ void hud_frame(int, HudState* h, float dt_ms) {
         const int st = hud_stamp();
         if (panel == -2 || st != stamp) { stamp = st; panel = find_object("Run Panel"); shown = false; }
         const LibraryState* lib = library();
-        // the bag's panel (B) shares the run panel's node (one is open at a time)
-        const char* other = bag_panel_open() ? bag_panel_text() : nullptr;
-        const bool up = other && panel >= 0;
-        const bool want = (v.run_open && lib && panel >= 0) || up;
+        const bool want = v.run_open && lib && panel >= 0;
         if (panel >= 0 && want != shown) { game::world_ui_set(panel, bliss::UIF_VISIBLE, want ? 1.f : 0.f); shown = want; }
-        if (up) set_lines(panel, other, 60);
-        else if (want) {
+        if (want) {
             static char txt[4096];
             const RunRecord rr = run_record();
             const int hz = game::world_sim_hz();
@@ -2317,6 +2313,8 @@ void hud_frame(int, HudState* h, float dt_ms) {
 
 void hud_accent(float out[3]) { std::memcpy(out, g_icon_tint, sizeof(g_icon_tint)); }     // (the full-screen menus wear it: mm_menu_frame.cpp)
 int hud_prompt_puzzle() { return g_prompt_puzzle; }
+const char* item_title_of(const ItemDef& d) { return item_title(d); }                     // (mm_menu_bag.cpp)
+int call_text_of(const ItemDef& d, const ItemState& it, char* out, int cap) { return call_text(d, it, out, cap); }
 
 // WHICH MEDALLION a UI node is (0 Pause .. 5 Crafting), -1 for none: mm_player.cpp takes a press on one as its key
 int hud_medallion_at(int node) {
