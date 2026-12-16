@@ -243,6 +243,7 @@ void notes_refresh(int item, int body);    // which margin notes show to this bo
 int musings_found_count();
 int runs_overflowed();                     // slots the last tick's run table could not take (0: every run judged)
 int library_pct_now();                     // the house so far: every room's places put right, in percent
+bool upgrade_panel_set_open(bool on);      // tests: as U leaves it
 bool upgrade_panel_open();                 // the upgrade panel (U) is open on this screen (presentation)
 bool pause_card_open();                    // the pause card (Esc): presentation
 bool any_menu_open();                      // anything that takes the keys or the pointer: the title, a card, a panel, the journal, a text field

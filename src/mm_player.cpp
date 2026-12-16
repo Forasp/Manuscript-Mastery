@@ -2770,6 +2770,7 @@ void g_view_debug_toggle() { g_debug = !g_debug; }
 void journal_set_open(bool on) { g_journal = on; }
 void run_panel_set_open(bool on) { g_run_panel = on; }
 bool upgrade_panel_open() { return g_upgrade_open; }
+bool upgrade_panel_set_open(bool on) { g_upgrade_open = on; return true; }
 bool pause_card_open() { return g_pause_open; }
 bool any_menu_open() { return menu_open_now(); }
 bool title_open() { return g_title == 1; }
