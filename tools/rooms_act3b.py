@@ -299,7 +299,8 @@ def keepers_quarters(S, R, bays, slots, books, special):
     ri, rpos, ryaw = R.find('SM_Fireplace')
     slot(S, R, slots, 'On the Range', S.at(rpos, ryaw, (0.3, 0.9, -0.2)), ryaw, 'id:keepers-quarters.kettle', radius=0.2, counted=False)
     mark_used(R, 'SM_OilJar')
-    slot(S, R, slots, 'keepers-quarters.kitchen-table', S.at(rpos, ryaw, (-1.4, 0.8, -1.2)), ryaw, 'id:for-the-relief', radius=0.25)
+    _, tpos, tyaw = R.find('SM_SideTable')               # (art's dressing has side tables too: find passes those over)
+    slot(S, R, slots, 'keepers-quarters.kitchen-table', S.at(tpos, tyaw, (0, 0.652, 0)), tyaw, 'id:for-the-relief', radius=0.25)
     # the oilskin's peg by the front door: its home (the lead's call, 2026-11-28: one thing, one home; the Vestibule's hook
     # takes the porter's coat)
     m = next(m for m in R.L['markers'] if m['id'] == 'keepers-quarters.oilskin-peg')

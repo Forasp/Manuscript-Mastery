@@ -269,7 +269,7 @@ def memory_theatre(S, R, bays, slots, books, special):
     locus('The Window Locus', -4.6, 7, 'id:where-id-put-you')
     S.obj('The Empty Locus', R.E(3.4, 7.35, TIER_H * 4 + 0.9), parent=R.root)   # tier 4, the door that is not there: nothing holds
     st = R.E(2.0, 0.0, 1.0)
-    S.obj('The Stage', st, parent=R.root)
+    S.obj('The Stage', R.E(2.0, -6.0, 1.0), parent=R.root)   # the middle of the deck (4 x 8 m, its top at 1 m), not the pit before it
     card(S, R, 'The Speech (on the stage)', (st[0], 0.0, st[2] - 1.0), 0, False, tint=(1.4, 1.3, 0.9))
     lads = sorted((i for i, p in enumerate(R.L['pieces']) if p['mesh'].startswith('SM_Ladder_Fixed')), key=lambda i: R.L['pieces'][i]['pos'][2])
     for k, i in enumerate(lads, 1):
