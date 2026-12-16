@@ -118,6 +118,9 @@ const PAD = () => {
     await H.evaluate(() => Module.ccall('bliss_caption', 'number', ['string', 'number', 'number', 'number'], ['[a bell, low]', 0, 3000, -1]));
     await game.frames(H, 20);
     await shot('04_bought');
+    // ("Now" stands only on a step that can be taken next)
+    const says = async re => !!(await find(re));
+    check(await says(/^Before$/) && await says(/^With this$/) && !(await says(/^Now$/)), 'the step just taken says "Before", not "Now"');
     // ---- the keyboard ----
     const name = async () => { const n = (await nodes(false)).filter(x => x.r[0] > 1390 && x.s); return n.map(x => x.s).join(' / '); };
     const a = await name(); await key('ArrowRight'); const c = await name(); await key('ArrowUp'); const d = await name();
