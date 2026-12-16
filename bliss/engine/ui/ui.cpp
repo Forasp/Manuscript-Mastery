@@ -46,6 +46,8 @@ static const FieldDef IMAGE_FIELDS[] = {
     { "img_fit", 0, 0, 2000, 1000 },
     { "img_r", 1000, 0, 1000, 10 }, { "img_g", 1000, 0, 1000, 10 },
     { "img_b", 1000, 0, 1000, 10 }, { "img_a", 1000, 0, 1000, 10 },
+    // APPENDED 2026-12-16: the border's dash length (0 solid)
+    { "border_dash", 0, 0, 200000, 500 },
 };
 static const FieldDef TEXT_FIELDS[] = {
     { "text", 0, 0, 0, 0, FIELD_STRING },
@@ -59,9 +61,13 @@ static const FieldDef TEXT_FIELDS[] = {
     { "text_weight", 400000, 100000, 900000, 100000 },
     // APPENDED 2026-11-27: the font family ("" = the UI font), project fonts
     { "font", 0, 0, 0, 0, FIELD_STRING },
+    // APPENDED 2026-12-16: milli-em after every character
+    { "letter_spacing", 0, -500, 2000, 10 },
 };
 static const FieldDef BUTTON_FIELDS[] = {
     { "event", 0, 0, 0, 0, FIELD_STRING },
+    // APPENDED 2026-12-16: no built-in hover and press look
+    { "plain", 0, 0, 1000, 1000 },
 };
 // A NEW COMPONENT, REGISTERED LAST among the UI types (see register_types).
 // Order is a serialized contract, so it goes on the end; the engine's own
@@ -282,7 +288,7 @@ void UiSystem::register_types(ComponentSystem& cs) {
 
     d = ComponentTypeDef{};
     d.name = "UiImage";
-    d.fields = IMAGE_FIELDS; d.field_count = 16;
+    d.fields = IMAGE_FIELDS; d.field_count = sizeof(IMAGE_FIELDS) / sizeof(IMAGE_FIELDS[0]);
     d.state_size = sizeof(UiImageState);
     d.capacity = MAX_NODES;
     t_image_ = cs.register_type(d);
@@ -297,7 +303,7 @@ void UiSystem::register_types(ComponentSystem& cs) {
 
     d = ComponentTypeDef{};
     d.name = "UiButton";
-    d.fields = BUTTON_FIELDS; d.field_count = 1;
+    d.fields = BUTTON_FIELDS; d.field_count = sizeof(BUTTON_FIELDS) / sizeof(BUTTON_FIELDS[0]);
     d.state_size = sizeof(UiButtonState);
     d.capacity = MAX_NODES;
     d.on_field_changed = button_field_changed;
@@ -401,6 +407,8 @@ static const UiFieldMap UI_FIELD_MAP[UIF_COUNT] = {
     { UC_RICH, 11 }, { UC_RICH, 12 }, { UC_RICH, 13 }, { UC_RICH, 14 },  // para_space, indent, drop_cap, page
     { UC_TA, 5 }, { UC_TA, 6 }, { UC_TA, 7 },             // text area: wrap, line_height, scroll_y
     { UC_RICH, 15 },                                      // rich: the ink's blend
+    { UC_TEXT, 9 },                                       // letter_spacing
+    { UC_IMAGE, 16 }, { UC_BUTTON, 1 },                   // border_dash, button plain
 };
 
 int UiSystem::type_of(int e) const {
@@ -1883,6 +1891,24 @@ int UiSystem::find_by_event(const char* ev) const {
     return -1;
 }
 
+float UiSystem::text_width(int e) const {
+    const int type = valid(e) ? type_of(e) : -1;
+    if (type != UI_TEXT && type != UI_BUTTON) return 0.f;
+    const UiTextState* t = text_state(e);
+    const int len = t ? int(std::strlen(t->text)) : 0;
+    if (!len) return 0.f;
+    float size = float(t->text_size) / 1000.f;
+    const RectTransformState* n = rect_state(e);
+    if (n && n->scale > 0.f) {                              // the floor build_draw_list puts under it
+        const float floor_px = min_text_px_ * player_scale_ / n->scale;
+        if (size < floor_px) size = floor_px;
+    }
+    const RichFont f{ table_ ? table_->get_str(u32(t->font_idx)) : "", size, t->text_weight / 1000, false,
+                      float(t->letter_spacing) / 1000.f * size };
+    const float w = rich_ && rich_->fn ? rich_->fn(f, t->text, len, rich_->user) : -1.f;
+    return w >= 0.f ? w : rich_measure_approx(f, t->text, len, nullptr);
+}
+
 // ---- readable text (accessibility) ------------------------------------------------
 namespace {
 float srgb_lin(float c) { return c <= 0.04045f ? c / 12.92f : std::pow((c + 0.055f) / 1.055f, 2.4f); }
@@ -1966,6 +1992,10 @@ int UiSystem::build_draw_list(float* out, int max_nodes) const {
         }
         o[20] = txt ? float(txt->align) / 1000.f : 0;
         o[21] = float(n->state);
+        if (type == UI_BUTTON) {                        // a plain button: no look of the shell's own
+            const auto* bt = static_cast<const UiButtonState*>(comps_->state_c(u32(t_button_), e));
+            if (bt && bt->plain >= 500) o[21] = float(UI_NORMAL);
+        }
         o[22] = float(e);
         // NOT scaled by n->scale: a weight is not a pixel measurement.
         o[23] = txt ? float(txt->text_weight) / 1000.f : 400.f;
@@ -2026,6 +2056,8 @@ int UiSystem::build_draw_list(float* out, int max_nodes) const {
         // THE TRANSFORM (rotation): identity for every node nothing turns, so a
         // shell tests one slot (41 == 1 && 42 == 0 ...) or just applies it.
         for (int k = 0; k < 6; ++k) o[41 + k] = n->xf[k];
+        o[47] = txt ? float(txt->letter_spacing) / 1000.f : 0.f;
+        o[48] = img ? float(img->border_dash) / 1000.f * n->scale : 0.f;
         ++w;
     }
     return w;
@@ -2067,6 +2099,8 @@ static const UiFieldSchema UI_SCHEMA[UIF_COUNT] = {
     { "rich_drop_cap", 0, 8, 1 }, { "page", 0, 100000, 1 },
     { "ta_wrap", 0, 1, 1 }, { "ta_line_height", 0.8f, 4, 0.05f }, { "ta_scroll_y", 0, 100000, 1 },
     { "rich_blend", 0, 1, 1 },
+    { "letter_spacing", -0.5f, 2, 0.01f },
+    { "border_dash", 0, 200, 0.5f }, { "button_plain", 0, 1, 1 },
 };
 
 const char* ui_schema_json() {
