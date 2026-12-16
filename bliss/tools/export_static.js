@@ -311,7 +311,14 @@ async function exportStatic({ project, engineDir, out, zip = null, packMb = null
     // (the directory's "rooms": a room's spans; shell/static_fetch.js ▸ prefetch). Other scenes'
     // rooms come after the start scene's; files no scene names, last, by type.
     const staged = new Set(packable);
-    const baseMaps = new Set();                       // every material's base map (filesOf)
+    // every material's base map, from every .bmat there is: the materials a .bmat's regions draw with are named by no scene
+    const baseMaps = new Set();
+    for (const bm of staged) if (bm.endsWith('.bmat')) {
+      let def = {};
+      try { def = JSON.parse(fs.readFileSync(path.join(stage, bm), 'utf8')); } catch (e) { def = {}; }
+      for (const f of [def.base_map, ...(Array.isArray(def.base_maps) ? def.base_maps : [])])
+        if (typeof f === 'string' && f) baseMaps.add('published/assets/' + f);
+    }
     const filesOf = (name, kind) => {
       if (kind === 1) return [`published/assets/${name}.bmesh`, ...[...staged].filter(r => r.startsWith(`published/assets/${name}_LOD`) && r.endsWith('.bmesh'))];
       if (kind === 2) return idx.audio && idx.audio[name] ? ['audio/' + idx.audio[name]] : [];
@@ -319,8 +326,6 @@ async function exportStatic({ project, engineDir, out, zip = null, packMb = null
       if (!staged.has(bm)) return [];
       let def = {};
       try { def = JSON.parse(fs.readFileSync(path.join(stage, bm), 'utf8')); } catch (e) { def = {}; }
-      for (const f of [def.base_map, ...(Array.isArray(def.base_maps) ? def.base_maps : [])])
-        if (typeof f === 'string' && f) baseMaps.add('published/assets/' + f);
       const maps = ['base_map', 'normal_map', 'orm_map', 'emissive_map'].map(k => def[k])
         .concat(...['base_maps', 'normal_maps', 'orm_maps', 'emissive_maps'].map(k => Array.isArray(def[k]) ? def[k] : []));
       return [bm, ...maps.filter(f => typeof f === 'string' && f).map(f => 'published/assets/' + f)];
