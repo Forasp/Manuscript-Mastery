@@ -75,7 +75,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 90
     container:
-      image: emscripten/emsdk:7.0.1
+      # Google's public mirror of Docker Hub: shared runners meet Docker Hub's own pull limit (429). The same image, pinned by digest
+      image: mirror.gcr.io/emscripten/emsdk:7.0.1@sha256:73aece2e0ab748487945ad117b79fc4d277e9f656e54fc800a9b1a0a6562715b
     steps:
       - name: Tools
         # (zstd: the cache action compresses with it when it is there, and only then can this job read the cache

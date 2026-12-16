@@ -163,6 +163,12 @@ void world_ui_set_text(int entity, const char* s);
 // (docs/project-json.md ▸ Fonts), or any the browser has. Its weight is the node's text_weight.
 void world_ui_set_font(int entity, const char* family);
 const char* world_ui_font(int entity);
+// HOW WIDE A LABEL'S TEXT IS, in its canvas's reference px (the unit of its offsets): for a plate
+// that fits its words. A UiText or a button; its font, weight, size and letter spacing as drawn, the
+// player's minimum text size included. 0 for anything else. It is the text alone: a left- or
+// right-aligned label is drawn 8 CSS px in from its box's edge, so leave room for that. A font that
+// is still loading is measured as its fallback: ask again while the label shows (the answer is cached).
+float world_ui_text_width(int entity);
 
 // Swap a UiImage node's TEXTURE, by the same name a SpriteRenderer would use.
 // Unlike a label this has no runtime buffer of its own: the name is interned
@@ -359,6 +365,11 @@ bool world_material_published(const char* name);
 // after a few seconds: a file that failed is not waited for, a slow one is. It answers under a full-screen UI too.
 // A shell that loads everything first (native, the editor) and the WebGL2 fallback: true. Presentation only.
 bool world_view_ready();
+// NOTHING OF THE WORLD SHOWS (2026-12-16): a full-screen, opaque UI covers it. Call it EVERY FRAME while that is so,
+// from the game's frame hook; the page then leaves out drawing the 3D view for that frame. The UI is drawn, ticks run and
+// textures go on arriving. The first frame without the call draws the world again, so a menu that is fading out must
+// stop calling before any of the world shows. Presentation only.
+void world_view_covered();
 // Which lighting model this project renders with: 0 simple (one sun), 1 advanced
 // (project.json "lighting_model"; docs/decisions.md ▸ Lighting models). Presentation: a game
 // may choose what to spawn by it, but nothing it decides from it may reach the simulation.
@@ -1382,6 +1393,8 @@ enum : int { CAPTION_KEY = 0, CAPTION_DETAIL = 1 };
 int  world_caption(const char* text, int kind, int ms, int source);
 void world_caption_end(int id);
 void world_captions_clear();
+// the band's lower edge for now, a fraction of the height (a full-screen menu moves it off what it shows); 0: the project's
+void world_captions_band(float y);
 // the player's setting: 0 off, 1 key events (the default), 2 every sound
 int  world_captions_mode();
 void world_captions_set_mode(int mode);

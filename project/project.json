@@ -47,7 +47,10 @@
     },
     {
       "family": "Cormorant",
-      "src": "assets/fonts/cormorant/Cormorant[wght].ttf"
+      "src": "assets/fonts/cormorant/Cormorant[wght].ttf",
+      "features": [
+        "lnum"
+      ]
     },
     {
       "family": "EB Garamond",
@@ -141,6 +144,7 @@
     "ao_radius": 0.6
   },
   "caps": {
+    "ui_nodes": 1024,
     "colliders": 16384,
     "collider_pairs": 32768,
     "scene_roots": 4096,
