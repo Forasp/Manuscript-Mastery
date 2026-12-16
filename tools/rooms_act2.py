@@ -270,7 +270,7 @@ def memory_theatre(S, R, bays, slots, books, special):
     S.obj('The Empty Locus', R.E(3.4, 7.35, TIER_H * 4 + 0.9), parent=R.root)   # tier 4, the door that is not there: nothing holds
     st = R.E(2.0, 0.0, 1.0)
     S.obj('The Stage', R.E(2.0, -6.0, 1.0), parent=R.root)   # the middle of the deck (4 x 8 m, its top at 1 m), not the pit before it
-    card(S, R, 'The Speech (on the stage)', (st[0], 0.0, st[2] - 1.0), 0, False, tint=(1.4, 1.3, 0.9))
+    card(S, R, 'The Speech (on the stage)', (st[0], 0.0, st[2] - 1.0), 0, False, tint=(1.4, 1.3, 0.9), flat=True)
     lads = sorted((i for i, p in enumerate(R.L['pieces']) if p['mesh'].startswith('SM_Ladder_Fixed')), key=lambda i: R.L['pieces'][i]['pos'][2])
     for k, i in enumerate(lads, 1):
         ladder_h(S, R, f'memory-theatre.ladder-{k}', i, TIER_H, f'Tier Ladder {k}')
@@ -309,15 +309,17 @@ def place_extras(S, rooms, rng, floors):
                      p, rng.uniform(0, 360), (0.06, 0.03, 0.12), 0.05, radius=0.12)
     for letter, p in zip(sorted(BELL), S.scatter(rng, CC, floors[CC.id], 26)):
         S.rigid_item(CC, f'Letter-card {letter}', f'cipher-cabinet.card-{letter}', 'SM_CatalogueCard', {'mesh': 'SM_CatalogueCard'},
-                     p, rng.uniform(0, 360), (0.06, 0.005, 0.04), 0.01, radius=0.1)
+                     p, rng.uniform(0, 360), S.CARD, 0.01, radius=0.1, flat=True)
     st = MT.E(2.0, 0.0, 1.0)
     for k, image in enumerate(LOCI):
-        a = 2 * math.pi * k / len(LOCI)
+        # (the ring turned and drawn in a little, so that each board lies clear of the books about it)
+        a = 2 * math.pi * k / len(LOCI) + math.radians(28)
         # (on the pit's floor: the stage's deck is 4 m south of here, 1 m up and railed)
-        p = (st[0] + 1.2 * math.cos(a), S.FLOOR_LIFT, st[2] + 1.2 * math.sin(a))
+        p = (st[0] + 1.1 * math.cos(a), S.FLOOR_LIFT, st[2] + 1.1 * math.sin(a))
         # THE PAINTED IMAGES (fp-art-ui 2026-12-08, SM_ImageBoard_<Image>: "a lamp too bright to look at, painted on a board"):
         # each its own painted board, the catalogue card's size and frame, so the collider and vis_scale stay
         board = f'SM_ImageBoard_{image.capitalize()}'
         mr = {'mesh': board, 'vis_scale': 2.0} if board in S.KIT else             {'mesh': 'SM_CatalogueCard', 'tint_r': 1.2, 'tint_g': 1.0, 'tint_b': 0.7, 'vis_scale': 2.0}
+        # (a board 22 x 16.5 cm and 16 mm thick, made standing: laid on its back, its picture up, each turned its own way)
         S.rigid_item(MT, f'An Image: a {image.capitalize()}', f'memory-theatre.image-{image}', mr['mesh'], mr,
-                     p, rng.uniform(0, 360), (0.12, 0.01, 0.08), 0.1, radius=0.15)
+                     p, rng.uniform(0, 360), (0.11, 0.0825, 0.008), 0.1, radius=0.15, flat=True)

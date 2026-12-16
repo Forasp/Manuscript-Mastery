@@ -209,7 +209,7 @@ def ash_stack(S, R, bays, slots, books, special):
     # the clean patch inside the door, the shape of a folded sheet: where the cool letter lies
     door = next(p for p in R.L['portals'] if p['id'] == 'ash-stack.iron-door')
     patch = R.E(door['pos'][0] + 1.2, door['pos'][1] + 2.0, 0.0)
-    card(S, R, 'A Clean Patch (folded sheet)', (patch[0], 0.01, patch[2]), 0, True, tint=(1.3, 1.25, 1.15))
+    card(S, R, 'A Clean Patch (folded sheet)', (patch[0], 0.01, patch[2]), 0, True, tint=(1.3, 1.25, 1.15), flat=True)
     # (on the folded sheet, not in it: round 41, the card's collider is 4 cm high)
     special['the-letter-that-came-back'] = ('ash-stack', 'at', (patch[0], 0.045, patch[2] + 0.1), 20)
     R.lights({})
