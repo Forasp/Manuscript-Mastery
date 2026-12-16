@@ -37,6 +37,7 @@ BUDGET_AND_REACH = ['THE SCENE\'S BUDGET', 'the slice\'s 42 books', 'EVERY HOME 
 RULES = [
     ('docs/**', {}), ('*.md', {}),
     ('bliss', {'full': True, 'engine': True}),
+    ('bliss/shell/rhi_lighting.js', {'full': True, 'e2e': ['e2e_lit_finite', 'e2e_boot']}),
     ('src/logic/**', {'full': True, 'mm_tests': True, 'mm_world': True}),
     ('src/mm_types.h', {'full': True, 'mm_tests': True, 'mm_world': True}),
     ('src/mm_components.cpp', {'full': True, 'mm_world': True}),
