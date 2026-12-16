@@ -10,6 +10,7 @@
 #include "logic/conditions.h"
 #include "logic/curses.h"
 #include "logic/gain_note.h"
+#include "logic/keepers_book.h"
 #include "logic/json.h"
 #include "logic/keepers_order.h"
 #include "logic/ledger.h"
@@ -41,6 +42,32 @@ int test_narration(int* checks, const mm::Catalog& cat);   // tests/test_narrati
 static Catalog g_cat;   // big: static
 
 // ---- JSON ---------------------------------------------------------------------------------
+static void test_keepers_book() {
+    KeepersBook b;
+    b.pages["bindery"].note = KeepersBook::fit("two\nlines \\ and a slash\t\x01 \xE2\x80\x94");
+    b.pages["bindery"].seen = 0xDEADBEEFu;
+    b.pages["orrery"].seen = 7;
+    b.met = { "bindery.five-threads", "orrery.push" };
+    CHECK(b.pages["bindery"].note == "two\nlines \\ and a slash \xE2\x80\x94");        // (no tab, no control character)
+    KeepersBook c;
+    CHECK(c.unpack(b.pack()) && c.pack() == b.pack() && c.pages["bindery"].note == b.pages["bindery"].note && c.met.size() == 2);
+    CHECK(c.unpack("MMBOOK 1\nlater something new\nmet x\n") && c.met.count("x") == 1);      // (a line from a later build is passed over)
+    CHECK(!c.unpack("") && c.empty() && !c.unpack("MMBOOK 9\nmet x\n") && c.empty());
+    CHECK(KeepersBook::fit("ab\xC3").size() == 2 && KeepersBook::fit("\xFF\xFEok") == "ok");     // (half a character is none)
+    // in an exported save's header: what this build and an older one read of it
+    char head[256];
+    const int hn = save_pack_header(head, int(sizeof(head)), 5, "slice", "3|Autumn");
+    std::string h(head, size_t(hn));
+    KeepersBook::into_header(h, b.pack());
+    const std::string file = h + "WORLD";
+    const auto* f = reinterpret_cast<const unsigned char*>(file.data());
+    int ver = 0;
+    char scene[32], note[32];
+    const int at = save_unpack(f, int(file.size()), &ver, scene, 32, note, 32);
+    CHECK(at > 0 && file.substr(size_t(at)) == "WORLD" && ver == 5 && !std::strcmp(scene, "slice") && !std::strcmp(note, "3|Autumn"));
+    CHECK(KeepersBook::from_header(f, at) == b.pack());
+    CHECK(KeepersBook::from_header(reinterpret_cast<const unsigned char*>(head), hn).empty());
+}
 static void test_gain_note() {
     GainNote g;
     g.step(40, 16.f);
@@ -1597,6 +1624,7 @@ int main() {
 #endif
     test_save_version();
     test_gain_note();
+    test_keepers_book();
     test_spells_and_calendar();
     test_markup();
     test_ranges();
