@@ -117,10 +117,10 @@ static void spent_check() {
         look_set(int(std::atan2(dx, dz) * 1000.f), int(std::atan2(-dy, std::sqrt(dx * dx + dz * dz)) * 1000.f));
         ticks(3);
         if (frame_view().target != e || frame_view().what != Q_USE) continue;   // (something before it, or a lamp, whose own line it is)
-        const std::string before = game::world_ui_text(H->target);
+        const std::string before = play::debug_text();
         u->count = catalog().actions[u->act].limit;
         ticks(2);
-        const std::string after = game::world_ui_text(H->target);
+        const std::string after = play::debug_text();
         ++seen;
         if (before.find("[LMB]") == std::string::npos || after.find("[LMB]") != std::string::npos || after.empty())
             std::printf("  (%s: \"%s\", then \"%s\")\n", object_name(e), before.c_str(), after.c_str());

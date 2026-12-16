@@ -39,6 +39,10 @@ void begin(const char* title, const char* close_word, const char* close_key);
 void end();
 bool open();                                      // a full-screen menu is up
 
+// The text in play (mm_play_text.cpp): the same calls on a layer of its own, between these two, every frame
+bool play_begin(float extra[2]);
+void play_end();
+
 void panel(float x, float y, float w, float h, const Box& b);
 void label(float x, float y, float w, float h, const char* s, float size, Rgb c, Align a = LEFT, Font f = BODY, float alpha = 1.f, int weight = 500,
            float spacing = 0.f);                  // (letter spacing, ems)

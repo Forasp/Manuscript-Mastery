@@ -6,6 +6,7 @@
 // panel moves onto it when it lands (docs/game-core.md).
 #include <algorithm>
 #include "mm_world.h"
+#include "mm_play_text.h"
 #include "mm_view.h"
 #include "mm_teach.h"
 #include "mm_look.h"
@@ -279,59 +280,6 @@ void set_status(int first_line, const char* text) {
     if (box == -2 || st != stamp) { stamp = st; box = find_object("HUD Status"); }
     if (box >= 0) set_lines(box, text, 92);
     else set_text(first_line, text);
-}
-
-// THE PROMPT IN TWO LINES WHEN ONE IS TOO LONG: the house's longest titles ran off both sides of the screen. Its keys go to the
-// second line; a title longer than a line by itself goes on there, before them, and what still does not fit is cut with an
-// ellipsis from the title, never from the keys. The second line is a label under the prompt's own, made the first time
-int letters(const char* s, const char* end) { int n = 0; for (; s < end && *s; ++s) n += (static_cast<unsigned char>(*s) & 0xC0) != 0x80; return n; }
-void set_prompt(int node, const char* s) {
-    constexpr int LINE = 110;                             // letters that fit the prompt's box at its size
-    static int under = -1, under_of = -1;
-    static char a[512], b[512];
-    if (node < 0) return;
-    b[0] = 0;
-    const char* end = s + std::strlen(s);
-    if (letters(s, end) <= LINE) std::snprintf(a, sizeof(a), "%s", s);
-    else {
-        const char* keys = std::strstr(s, "      [");       // ("<name>      [LMB] take   [F] read")
-        if (!keys) keys = end;
-        const char* cut = keys;
-        if (letters(s, keys) > LINE)                      // the name alone is too long: its last whole word that fits
-            for (const char* c = s; c < keys && letters(s, c) <= LINE; ++c) if (*c == ' ') cut = c;
-        std::snprintf(a, sizeof(a), "%.*s", int(cut - s), s);
-        while (*cut == ' ') ++cut;
-        const char* k = keys;
-        while (*k == ' ') ++k;
-        const char* name_end = cut < keys ? keys : cut;
-        // (a set's volume is told by its name's end, ", III.19": that stays, and the ellipsis goes before it)
-        const char* tail = keys;
-        for (const char* c = cut; c < keys; ++c) if (*c == ',' && letters(c, keys) <= 14) { tail = c; break; }
-        const int whole = LINE - letters(k, end) - 6;     // what the keys leave the rest of the name
-        const bool shortened = cut < keys && letters(cut, keys) > whole;
-        const int room = shortened ? whole - letters(tail, keys) - 1 : whole;
-        if (shortened) name_end = tail;
-        while (name_end > cut && letters(cut, name_end) > room) {
-            do --name_end; while (name_end > cut && (static_cast<unsigned char>(*name_end) & 0xC0) == 0x80);
-        }
-        if (name_end > cut) std::snprintf(b, sizeof(b), "%.*s%s%.*s      %s", int(name_end - cut), cut, shortened ? "\xE2\x80\xA6" : "", shortened ? int(keys - tail) : 0, tail, k);
-        else std::snprintf(b, sizeof(b), "%s", k);
-    }
-    set_text(node, a);
-    auto& ents = game::W_entities();
-    if (under >= 0 && (under_of != node || !ents.is_object(under) || ents.parent(under) != node)) under = -1;   // (a load took it)
-    if (under < 0 && b[0]) {
-        under = game::world_ui_add(node, bliss::UI_TEXT);
-        under_of = node;
-        if (under < 0) return;
-        const float f[][2] = { { bliss::UIF_ANCHOR_MIN_X, 0.f }, { bliss::UIF_ANCHOR_MAX_X, 1.f }, { bliss::UIF_ANCHOR_MIN_Y, 1.f }, { bliss::UIF_ANCHOR_MAX_Y, 1.f },
-                               { bliss::UIF_OFFSET_L, 0.f }, { bliss::UIF_OFFSET_R, 0.f }, { bliss::UIF_OFFSET_T, -6.f }, { bliss::UIF_OFFSET_B, -30.f },
-                               { bliss::UIF_TEXT_SIZE, 23.3f }, { bliss::UIF_ALIGN, 1.f }, { bliss::UIF_TEXT_WEIGHT, 500.f }, { bliss::UIF_INTERACTIVE, 0.f },
-                               { bliss::UIF_FG_R, 0.953f }, { bliss::UIF_FG_G, 0.925f }, { bliss::UIF_FG_B, 0.855f }, { bliss::UIF_FG_A, 1.f } };
-        for (const auto& kv : f) game::world_ui_set(under, int(kv[0]), kv[1]);
-        game::world_ui_set_font(under, "Cormorant");
-    }
-    if (under >= 0) set_text(under, b);
 }
 
 int call_text(const ItemDef& d, const ItemState& it, char* out, int cap) {
@@ -792,23 +740,10 @@ void hud_frame(int, HudState* h, float dt_ms) {
     }
     // a menu up (the pause card, a menu panel) has the floor too: the world's prompt and the toasts wait behind it
     const bool menu_up = menu_holds_screen();
-    set_prompt(h->target, (p->reading >= 0 || v.journal_open || menu_up) ? "" : on_pad(line));    // an open page has the floor
-    // THE PROMPT STANDS CLEAR OF THE MARKER (the lead, round 19's shot: the pale marker poked through the text): aimed at a
-    // gap with a book in hand, the prompt goes a line above the marker's projected top, else at 33 %
-    if (h->target >= 0) {
-        float y = 0.33f;
-        if (p->held >= 0 && v.mark_top > -0.5f) {              // (the player projects the marker's top: its look, the lens)
-            if (v.mark_top - 0.07f < y) y = v.mark_top - 0.07f;
-            if (y < 0.12f) y = 0.12f;
-        }
-        static float shown_y = -1.f;
-        if (std::fabs(y - shown_y) > 0.004f) {               // (by its offsets from the authored 33 % anchor: the layout
-            shown_y = y;                                     //  re-solves an offset change, as the hint's move does)
-            const float dpx = (y - 0.33f) * 900.f;           // the canvas is 900 tall
-            game::world_ui_set(h->target, bliss::UIF_OFFSET_T, -18.f + dpx);
-            game::world_ui_set(h->target, bliss::UIF_OFFSET_B, -18.f - dpx);   // (measured inward: negated)
-        }
-    }
+    // (the prompt stands over the crosshair on its plate, clear of the pale marker in the gap aimed at: mm_play_text.cpp)
+    const bool has_floor = p->reading >= 0 || v.journal_open || menu_up;
+    set_text(h->target, "");
+    play::prompt(has_floor ? "" : on_pad(line), p->held >= 0 ? v.mark_top : -1.f);
 
     bl.mark("hud.1_hands_hover");
     // ---- THE EDGE GLOW (design ruling, r41: "the edges of the screen don't glow in the direction of an off-screen shelf when holding
@@ -909,36 +844,28 @@ void hud_frame(int, HudState* h, float dt_ms) {
     // ---- what they hold ----
     if (const ItemState* it = state_of<ItemState>(T.item, p->held)) {
         const ItemDef* d = it->cat >= 0 ? &catalog().items[it->cat] : nullptr;
-        // THE LESSON (the playtest): until a book has gone home, the holding line says how. The title on its own line, the
-        // keys on the next (bot chunk 3: a long title wrapped the line mid-hint, "[F] read" alone below)
-        int len = shelving_taught()
-            ? std::snprintf(line, sizeof(line), "Holding %s\n[LMB] shelve / set down   [G] drop   [R]/[T] turn   [F] read",
-                            d ? item_title(*d) : object_name(p->held))
-            : row_frame_shown() >= 0
-            ? std::snprintf(line, sizeof(line), "Holding %s.\n[LMB] a slot on the glowing shelf   [G] drop   [F] read",
-                            d ? item_title(*d) : object_name(p->held))
-            // (a home with no row frame: a fixture, a hook, the letter's rack: writing's onboarding gap 6)
-            : std::snprintf(line, sizeof(line), "Holding %s.\nIts place is shown pale: [LMB] there.   [G] drop   [F] read",
-                            d ? item_title(*d) : object_name(p->held));
+        // (the title and its keys on the pill at the top; what to do with it is the teaching's to say, and the prompt's)
+        const Catalog::Look* L = d && !d->is_book ? catalog().look_of(1, it->cat) : nullptr;
+        std::snprintf(line, sizeof(line), "%s      [G] drop   [F] %s", d ? item_title(*d) : object_name(p->held), L && L->examine[0] ? "examine" : "read");
+        play::held(on_pad(line));
+        line[0] = 0;
+        if (p->reading >= 0) std::snprintf(line, sizeof(line), "%s", difficulty_now() == DIFF_HARD ? "[F] close the book   [P] pin a passage to the Commonplace Book" : "[F] close the book");
         uint32_t hf[1];
         const int nf = (d && d->place_fact >= 0) ? 1 : 0;      // where it shelves
         if (nf) hf[0] = catalog().facts[d->place_fact].hash;
         hint_for(hf, nf);
-        (void)len;
     } else {
+        play::held("");
         // ([P] only on Hard: on Easy and Normal reading notes every fact, so P had nothing to do: writing's gap 12)
         std::snprintf(line, sizeof(line), "%s", p->reading < 0 ? "" : difficulty_now() == DIFF_HARD ?
                       "[F] close the book   [P] pin a passage to the Commonplace Book" : "[F] close the book");
     }
     {   // THE TEACHING'S LINE (writing/teaching.yaml): the status box's spare line, under what the hands hold; until the
         // view is captured, the word to click (writing's onboarding gap 14: the first click was spent unexplained)
-        const char* teach = !look_captured() && !menu_up ? "Click to look around." : teach_line();
-        if (teach && *teach) {
-            const size_t n = std::strlen(line);
-            std::snprintf(line + n, sizeof(line) - n, "%s%s", n ? "\n" : "", teach);
-        }
+        play::tip(!look_captured() && !menu_up ? "Click to look around." : teach_line());
     }
     set_status(h->status, line);
+    play::frame(has_floor);
 
     // ---- the ledger ----
     {

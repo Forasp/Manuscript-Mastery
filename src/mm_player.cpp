@@ -15,6 +15,7 @@
 #endif
 #include "mm_look.h"
 #include "mm_physics.h"
+#include "mm_play_text.h"
 #include "mm_view.h"
 #include "mm_menu_frame.h"
 #include "mm_teach.h"
@@ -3212,6 +3213,8 @@ extern "C" EMSCRIPTEN_KEEPALIVE int mm_debug_mark_home(int item, int whole_room)
     if (whole_room) for (i32 id : ids) for (i32& u : p->upgrades) if (!u) { u = id; break; }
     return home;
 }
+// (every e2e that reads the HUD: the words of the text in play, as given, a line each -- its nodes hold them in pieces)
+extern "C" EMSCRIPTEN_KEEPALIVE const char* mm_debug_play_text() { return mm::play::debug_text(); }
 // (e2e_mark_shelf: Mark Shelf's last upgrade, given; and how much is marked, a MarkWhat, 0 nothing)
 extern "C" EMSCRIPTEN_KEEPALIVE int mm_debug_mark_case(int give) {
     using namespace mm;

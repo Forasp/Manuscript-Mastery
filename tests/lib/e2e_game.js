@@ -403,6 +403,8 @@ const game = {
       const p = Module._bliss_ui_text(e);
       if (p) { const s = UTF8ToString(p); if (s) out.push(s); }
     }
+    // (the text in play stands in pieces, a key on its cap: its lines as the game said them)
+    if (Module._mm_debug_play_text) out.push(...UTF8ToString(Module._mm_debug_play_text()).split('\n').filter(s => s));
     return out;
   }),
   // WHAT IS PAINTED, not what the layout says: the share (0..1) of a screen rectangle's pixels, as a player sees them, within
