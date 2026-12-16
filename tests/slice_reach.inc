@@ -3,6 +3,26 @@
 // must then show some part of itself, within reach of the eye, from one of those places, with no static piece between. Other
 // items do not count as hiding it (they can be lifted off). What opens is opened first: the Book Drop's lid. Every item that
 // fails is named, with what stands before it. MM_SLICE_REACH=1; included by test_slice.cpp
+// a run's seed, set on the house as it stands: each room's floor is laid out by it as the room is next awake (a run begun
+// from a seed, New Game Plus)
+static void shuffle_house(i32 seed) {
+    auto& comps = game::W_comps();
+    library()->run_seed = seed;
+    library()->mess_done = 0;
+    for (u32 r = 0; r < comps.instance_count(u32(T.room)); ++r) static_cast<RoomState*>(comps.instance_state(u32(T.room), r))->mess_run = 0;
+}
+// a book that has slipped through the floor comes back to where it last lay
+static void lost_and_found() {
+    const int e = item_named("shelf-list-2");
+    const float x = X(e, 0), y = X(e, 1), z = X(e, 2);
+    physics().teleport(e, Vec3fp{ milli_fp(mu(x)), milli_fp(mu(-12.f)), milli_fp(mu(z)) }, game::W_entities().local(e).rot);
+    ticks(4);
+    const float down = X(e, 1);
+    ticks(60);
+    std::printf("a book under the floor: at %.1f m, then at %.2f %.2f %.2f, where it lay at %.2f %.2f %.2f\n", down, X(e, 0), X(e, 1), X(e, 2), x, y, z);
+    CHECK(down < -10.f);
+    CHECK(std::fabs(X(e, 1) - y) < 0.3f && std::hypot(X(e, 0) - x, X(e, 2) - z) < 0.6f);
+}
 static int house_reach() {
     auto& comps = game::W_comps();
     auto& ents = game::W_entities();
@@ -35,7 +55,7 @@ static int house_reach() {
     for (const Room& r : rooms) {
         const auto t0 = std::chrono::steady_clock::now();
         put_player3(stuck_f(r.in[0].x), stuck_f(r.in[0].y), stuck_f(r.in[0].z));
-        ticks(6);
+        ticks(library()->run_seed ? 40 : 6);                  // (a shuffled floor settles first)
         std::vector<Vec3fp> places;
         std::unordered_map<i64, int> have;
         for (const Vec3fp& in : r.in) {
@@ -135,4 +155,46 @@ static int house_reach() {
     CHECK_EQ(nowhere, 0);
     CHECK_EQ(by_spell, 2);
     return bad;
+}
+// A NEW GAME PLUS SAVED BY v0.1.5, whose shuffle threw hundreds of things out of its rooms (its own code made the fixture: seed 1,
+// five rooms entered, one book the player had moved): loaded, everything is within reach again, the rest of the shuffled floor
+// is as it was, and the player's book lies where they left it
+static void thrown_check() {
+    CHECK(load_scene());
+    ticks(20);
+    auto& comps = game::W_comps();
+    std::unordered_map<int, Vec3fp> laid;
+    for (u32 i = 0, n = comps.instance_count(u32(T.item)); i < n; ++i) laid[comps.instance_entity(u32(T.item), i)] = world_pos(comps.instance_entity(u32(T.item), i));
+    const std::vector<unsigned char> old = stuck_file(MM_PROJECT_DIR "/../tests/fixtures/saves/v015_ngplus_thrown.sav");
+    CHECK(old.size() > 1000 && load_scene() && bliss_deserialize_now(old.data(), int(old.size())) != 0);
+    g_pl = E("Librarian");
+    const int mine = item_named("letters-from-the-eastern-settlement.v19");
+    save_after_load(4);
+    CHECK(library()->run_seed == 1 && library()->ngplus == 1 && library()->mess_sound == 1);
+    std::unordered_map<int, Vec3fp> saved;
+    int marked = 0;
+    for (const auto& [e, p] : laid) { saved[e] = world_pos(e); marked += (I(e)->flags & IF_THROWN) != 0; }
+    game::world_cmd_game(OP_PAUSE, g_pl, 0, 0, 0, 0);
+    ticks(3);
+    const int bad = house_reach();
+    int kept = 0, home = 0, left = 0;
+    for (const auto& [e, p] : laid) {
+        left += (I(e)->flags & IF_THROWN) != 0;
+        const Vec3fp a = saved[e] - p, b = world_pos(e) - p;
+        if (std::hypot(stuck_f(a.x), stuck_f(a.z)) < 0.5f) continue;         // (not moved by the old shuffle)
+        if (std::hypot(stuck_f(b.x), stuck_f(b.z)) < 0.5f) ++home; else ++kept;
+    }
+    const float off = std::hypot(X(mine, 0) - stuck_f(saved[mine].x), X(mine, 2) - stuck_f(saved[mine].z));
+    std::printf("a v0.1.5 New Game Plus: %d things marked, %d sent home, %d shuffled ones left where they were, %d still marked; %d out of reach; the player's book %.2f m from where it was\n", marked, home, kept, left, bad, off);
+    CHECK_EQ(bad, 0);
+    CHECK(home > 500 && kept > 500 && left == 0);
+    CHECK(off < 0.2f);
+    // saved and loaded again, nothing is looked for twice
+    const int n = bliss_serialize();
+    const std::vector<unsigned char> again(bliss_serialized(), bliss_serialized() + (n > 0 ? n : 0));
+    CHECK(load_scene() && bliss_deserialize_now(again.data(), int(again.size())) != 0);
+    save_after_load(4);
+    int m2 = 0;
+    for (u32 i = 0, k = comps.instance_count(u32(T.item)); i < k; ++i) m2 += (static_cast<const ItemState*>(comps.instance_state(u32(T.item), i))->flags & IF_THROWN) != 0;
+    CHECK_EQ(m2, 0);
 }
