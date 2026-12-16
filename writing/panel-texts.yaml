@@ -194,8 +194,8 @@ upgrade_tree:
   unknown_button: "Unknown"
   more: "{n} more {cur} needed"
   needs: "Needs {name} first"
-  keys: "Arrows move, Enter takes, Q and E change branch"
-  keys_pad: "D-pad moves, A takes, LB and RB change branch"
+  keys: "Arrows move, Enter takes, Z and X change branch"
+  keys_pad: "D-pad moves, A takes, LT and RT change branch"
 
 consumables:
   candle: { name: "Candle", line: "A keeper’s candle, for a holder or a lamp." }
