@@ -131,6 +131,8 @@ enum UiField : int {
     // APPENDED (2026-12-16): the border's dash length, px (UiImage.border_dash, 0 = solid), and a button
     // without the shell's own hover and press look (UiButton.plain)
     UIF_BORDER_DASH, UIF_BUTTON_PLAIN,
+    // APPENDED (2026-12-16): a scroll viewport's bar colour (white by default)
+    UIF_BAR_R, UIF_BAR_G, UIF_BAR_B,
     UIF_COUNT,
 };
 
@@ -376,6 +378,8 @@ struct UiScrollState {
     // How far one wheel notch moves it. A field and not a constant because
     // "one notch" is a different distance in a chat log and in a map of tiles.
     i32 wheel_step = 60000;
+    // THE BAR'S COLOUR, milli (a text area's bar takes its text's colour). APPENDED 2026-12-16.
+    i32 bar_r = 1000, bar_g = 1000, bar_b = 1000;
     // ---- runtime: MEASURED from the children, in reference px ----
     float content_w = 0, content_h = 0;
 };
@@ -435,6 +439,7 @@ struct UiTextStyleState {
 //      a shell can draw a scrollbar from the same numbers the layout used,
 //      instead of calling back per node per frame to ask.
 // [41..46] the node's transform (rotation), layout to screen
+// (a scroll viewport has no text: its fg, [9..11], is its scroll bar's colour)
 // [47] letter spacing, em of the text size
 // [48] border dash length (0 = solid)
 inline constexpr int UI_DRAW_FLOATS = 49;

@@ -2173,7 +2173,6 @@ function drawUiTextArea(c2, F, o, x, y, w, h, d, nodeId, value, family) {
     }
   }
   c2.restore();
-  drawUiScrollbar(c2, x, y, w, h, d, A.content, A.scroll);
 }
 
 // A SCROLLBAR DRAWN FROM THE SAME NUMBERS THE LAYOUT USED. Slots 37..40 carry
@@ -2181,7 +2180,9 @@ function drawUiTextArea(c2, F, o, x, y, w, h, d, nodeId, value, family) {
 // units, so this needs no callback and cannot disagree with where the children
 // actually ended up. An indicator, not a control: dragging it is a gesture
 // nobody has asked for yet, and the wheel already works.
-function drawUiScrollbar(c2, x, y, w, h, d, contentCss, scrollCss) {
+// The rect is in device px, the content and the scroll in CSS px; rgb: the bar's colour, 'r,g,b' (a text
+// area's text colour, a viewport's bar colour).
+function drawUiScrollbar(c2, x, y, w, h, d, contentCss, scrollCss, rgb) {
   const view = h / d;
   if (!(contentCss > view + 0.5)) return;          // nothing to scroll: no bar
   const barW = 4 * d, pad = 2 * d;
@@ -2189,9 +2190,9 @@ function drawUiScrollbar(c2, x, y, w, h, d, contentCss, scrollCss) {
   const thumb = Math.max(16 * d, track * (view / contentCss));
   const t = Math.max(0, Math.min(1, scrollCss / (contentCss - view)));
   const bx = x + w - barW - pad;
-  c2.fillStyle = 'rgba(255,255,255,0.10)';
+  c2.fillStyle = `rgba(${rgb},0.10)`;
   c2.fillRect(bx, y + pad, barW, track);
-  c2.fillStyle = 'rgba(255,255,255,0.34)';
+  c2.fillStyle = `rgba(${rgb},0.34)`;
   c2.fillRect(bx, y + pad + (track - thumb) * t, barW, thumb);
 }
 
@@ -2362,7 +2363,7 @@ function renderBlissUI() {
       }
     }
     if (F[o+38] > 0 && !(Module._bliss_docview_node && Module._bliss_docview_node(3) === (F[o+22] | 0)))   // (the document view's scroll: no bar over its page)
-      drawUiScrollbar(ctx, x, y, w, h, d, F[o+38] * d, F[o+40] * d);
+      drawUiScrollbar(ctx, x, y, w, h, d, F[o+38], F[o+40], `${F[o+9] * 255 | 0},${F[o+10] * 255 | 0},${F[o+11] * 255 | 0}`);
     if (clipped) ctx.restore();
     if (turned) ctx.restore();
   }

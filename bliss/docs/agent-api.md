@@ -724,6 +724,9 @@ A PLAIN BUTTON. `UIF_BUTTON_PLAIN` (UiButton `plain`) turns off the shell's own
 hover and press look, for a game that draws its own from `world_ui_hover()` and
 `world_ui_pressed_since()`. The button clicks and takes navigation as before.
 
+A SCROLL BAR'S COLOUR. A text area's bar takes its text's colour; a viewport's is
+`UIF_BAR_R`, `_G`, `_B` (UiScroll `bar_r` ..), white by default.
+
 LETTER SPACING. `UIF_LETTER_SPACING` (UiText `letter_spacing`) spaces a label or
 a button's label, in em of its size (0.08 for a title); `ls=0.08` does the same in
 rich text, in a tag, a paragraph or a named style. Wrapping and
