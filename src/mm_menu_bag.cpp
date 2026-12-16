@@ -166,12 +166,12 @@ void draw_chosen(PlayerState* p, const int* items, int n, int body) {
     y += text(IX, y, IW, name, size, TEXT_HI, 1.25f, LEFT, DISPLAY);
     if (d && d->is_book) {
         const bool secret = d->needs_identify && !(it->flags & IF_IDENTIFIED);
-        if (secret) word(b, sizeof(b), "unread", "Read it to learn who wrote it, and when.");
-        else std::snprintf(b, sizeof(b), "%s%s%s", d->author, d->author[0] && d->era[0] ? ". " : "", d->era);
+        if (secret) word(b, sizeof(b), "unread", "Read it to learn more about it.");
+        else std::snprintf(b, sizeof(b), "%s%s%s", d->author, d->author[0] && d->era[0] ? ", " : "", d->era);
         if (b[0]) y += 12.f + text(IX, y + 12.f, IW, b, 22.f, secret ? TEXT_LOW : BUTTON);
         char cn[64];
         if (call_text_of(*d, *it, cn, sizeof(cn)) > 0) {
-            label(IX, y + 24.f, IW, 25.f, word(b, sizeof(b), "spine", "On the spine"), 19.f, acc);
+            label(IX, y + 24.f, IW, 25.f, word(b, sizeof(b), "spine", "Call number"), 19.f, acc);
             label(IX, y + 49.f, IW, 36.f, cn, 28.f, TEXT_HI);
         }
     } else if (d) {

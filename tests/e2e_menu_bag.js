@@ -101,7 +101,7 @@ const PAD = () => {
     const titles = (await nodes(false)).map(n => ({ s: bare(n.s), r: n.r })).filter(n => /^The Statistical Account/.test(n.s));
     check(titles.some(n => n.r[0] < 1390 && /\u2026, III\.19$/.test(n.s)), 'on its card the longest title is cut before its volume number', titles.map(n => n.s).join(' | '));
     check(titles.some(n => n.r[0] > 1390 && /Parishioners, III\.19$/.test(n.s)), 'beside it, it is whole');
-    check(!(await said(AUTHOR)) && await said(/^Read it to learn who wrote it, and when\.$/) && await said(/^\? /), 'not read yet: no author, no date, "?" for its stratum');
+    check(!(await said(AUTHOR)) && await said(/^Read it to learn more about it\.$/) && await said(/^\? /), 'not read yet: no author, no date, "?" for its stratum');
     await shot('02_bag'); await onScreen('the bag');
     await game.drawn(H, r, 'the Bag menu');
     // ---- out and in ----
