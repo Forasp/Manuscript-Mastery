@@ -183,6 +183,9 @@ void world_ui_set_image(int entity, const char* name);
 // fills, a panel that hides, or a colour that answers a number needs; the
 // authored value is untouched exactly as with set_text.
 void world_ui_set(int entity, int field, float v);
+// ...and read one, in the same units: where a list or a text area is scrolled to (UIF_SCROLL_Y,
+// UIF_TA_SCROLL_Y), so what is drawn behind it can move with it. 0 when the node has no such field.
+float world_ui_get(int entity, int field);
 
 // READ a UiText node's live label. The other half of world_ui_set_text, and the
 // reason it now exists: a UiInput's VALUE is its UiText live buffer, so this is
