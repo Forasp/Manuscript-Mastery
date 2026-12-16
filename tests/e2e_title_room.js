@@ -49,8 +49,26 @@ function exported(world, version) {
 }
 function crc32(b) { let c = ~0; for (const x of b) { c ^= x; for (let k = 0; k < 8; k++) c = c >>> 1 ^ (c & 1 ? 0xEDB88320 : 0); } return ~c >>> 0; }
 
+// IN THE PAGE: a menu's node by its name, or -1. From the UI's own list, which a public build has too (game.ids needs a hook it
+// leaves out); looked up again when the number it had is no longer that node's: a load gives the nodes new ones
+const NODES = () => {
+  const had = {}, name = e => UTF8ToString(Module._bliss_object_name(e));
+  window.__node = n => {
+    if (had[n] !== undefined && name(had[n]) === n) return had[n];
+    delete had[n];
+    for (let i = 0, e; (e = Module._bliss_ui_at(i)) >= 0; i++) if (name(e) === n) return had[n] = e;
+    return -1;
+  };
+  window.__shown = n => {
+    const e = window.__node(n);
+    if (e < 0) return false;
+    for (let k = e; k > 0 && k !== 0xFFFFFFFF; k = Module._bliss_ui_parent(k)) if (Module._bliss_ui_get(k, 0) < 0.5) return false;
+    return true;
+  };
+};
+
 // IN THE PAGE: what the drawn rooms want and do not have yet. What has failed for good, or is in no index, is not counted
-const WATCH = title => {
+const WATCH = () => {
   const failed = k => { const s = STREAM.state.get(k); return !!(s && s.failed); };
   const lacksBase = name => {
     if (!STREAM.mats.has(name)) return false;
@@ -74,13 +92,14 @@ const WATCH = title => {
     }
     return { wanted, mesh, base, fine, advanced };
   };
-  const shown = e => { for (let k = e; k > 0 && k !== 0xFFFFFFFF; k = Module._bliss_ui_parent(k)) if (Module._bliss_ui_get(k, 0) < 0.5) return false; return true; };
-  const W = window.__room = { gone: 0, first: null, line: [], back: false, missing };
+  const W = window.__room = { gone: 0, lost: 0, first: null, line: [], back: false, missing };
   let last = 0;
   const f = () => {
-    const now = performance.now(), up = shown(title);
+    // (a frame with no node of that name, in the middle of a load, says nothing of the title)
+    const now = performance.now(), there = window.__node('Title') >= 0, up = there && window.__shown('Title');
+    if (!there) W.lost++;
     if (up && W.gone) W.back = true;
-    if (!up && !W.gone) { W.gone = now; W.first = missing(); W.packs = window.BLISS_STATIC_STATS ? BLISS_STATIC_STATS.wholePacks : -1; }
+    if (there && !up && !W.gone) { W.gone = now; W.first = missing(); W.packs = window.BLISS_STATIC_STATS ? BLISS_STATIC_STATS.wholePacks : -1; }
     if (now - last > 200 && W.line.length < 600) { last = now; const m = missing(); W.line.push([Math.round(now), m.mesh.length, m.base.length, m.fine]); }
     requestAnimationFrame(f);
   };
@@ -97,6 +116,7 @@ const WATCH = title => {
   const run = async (way, mbps) => {
     const tag = `${way}, ${mbps ? mbps + ' Mbps' : 'full speed'}`, file = `${way}_${mbps || 'full'}`;
     const ctx = await browser.newContext({ viewport: { width: 1280, height: 720 } });
+    await ctx.addInitScript(NODES);
     const H = await ctx.newPage();
     H.on('pageerror', e => r.fail(`${tag}: page error: ${e.message}`));
     H.on('console', m => { if (m.type() === 'error') r.fail(`${tag}: console error: ${m.text().slice(0, 240)}`); });
@@ -107,18 +127,18 @@ const WATCH = title => {
     cdp.on('Network.dataReceived', e => { came += e.encodedDataLength || 0; });
     await cdp.send('Network.enable');
     try {
-      let ids = {};
-      const shown = async n => ids[n] !== undefined && game.shown(H, ids[n]);
+      const shown = n => H.evaluate(n => window.__shown(n), n);
       const until = async (f, frames) => { for (let k = 0; k < frames; k += 2) { if (await f()) return true; await game.frames(H, 2); } return false; };
       const titleUp = async () => {
         await H.waitForFunction(() => typeof inGame !== 'undefined' && inGame, null, { timeout: 240000, polling: 50 });
-        ids = await game.ids(H, ['Title', 'Title Row 0', 'Title Row 1', 'Title Card', 'HUD Pause Card', 'HUD Pause Button 3']);
-        if (!(await until(() => shown('Title'), 3600))) throw new Error('the title never showed');
+        if (!(await until(() => shown('Title'), 3600))) throw new Error('the title never showed' +
+          await H.evaluate(() => window.__node('Title') < 0 ? ' (no node of that name)' : ' (its node is there, hidden)'));
       };
       const press = async n => {
-        if (ids[n] === undefined) throw new Error('no node named ' + n);
-        const [x, y] = await H.evaluate(e => { const c = document.querySelector('canvas').getBoundingClientRect(), q = k => Module._bliss_ui_rect(e, k);
-          return [c.left + q(0) + q(2) / 2, c.top + q(1) + q(3) / 2]; }, ids[n]);
+        const at = await H.evaluate(n => { const e = window.__node(n), c = document.querySelector('canvas').getBoundingClientRect(), q = k => Module._bliss_ui_rect(e, k);
+          return e < 0 ? null : [c.left + q(0) + q(2) / 2, c.top + q(1) + q(3) / 2]; }, n);
+        if (!at) throw new Error('no node named ' + n);
+        const [x, y] = at;
         await H.mouse.move(x, y); await game.frames(H, 2);
         await H.mouse.down(); await game.frames(H, 1); await H.mouse.up();
       };
@@ -155,11 +175,12 @@ const WATCH = title => {
       await H.goto(url); await titleUp();
       const backend = await H.evaluate(() => GL.backend);
       if (backend !== 'webgpu') throw new Error(`the renderer is ${backend}: its textures do not stream, so this proves nothing`);
-      await H.evaluate(WATCH, ids['Title']);
+      await H.evaluate(WATCH);
       const titleAt = await H.evaluate(() => performance.now());
       if (way === 'new') await begin(); else await press('Title Row 0');
       const pressedAt = await H.evaluate(() => performance.now());
-      await H.waitForFunction(() => window.__room.gone > 0, null, { timeout: 90000, polling: 'raf' });
+      await H.waitForFunction(() => window.__room.gone > 0, null, { timeout: 90000, polling: 'raf' }).catch(async () => {
+        throw new Error(`the title never went (${await H.evaluate(() => window.__room.lost)} frames had no node of that name)`); });
       const bytes1 = came;
 
       // ---- all the way round, at once; then the same again when all has come ----
