@@ -235,7 +235,11 @@ const char* mark_offer(const FrameView& v, const PlayerState* p, int slot) {
     const SlotState* s = state_of<SlotState>(T.slot, slot);
     const SlotRule* r = s ? slot_rule(s->rule_idx) : nullptr;
     if (!r || r->kind != RULE_SHELF) return "";
-    return p->mark_slot >= 0 && same_shelf_row(p->mark_slot, slot) ? "   [RMB] unmark this shelf" : "   [RMB] mark this shelf";
+    switch (mark_next(p, slot)) {                              // (what the next cast here does)
+    case MARK_CASE: return "   [RMB] mark the whole bookcase";
+    case MARK_OFF: return p->mark_what == MARK_CASE ? "   [RMB] unmark this bookcase" : "   [RMB] unmark this shelf";
+    default: return "   [RMB] mark this shelf";
+    }
 }
 const char* on_pad(const char* s) {
     if (!s || game::world_input_device() != game::INPUT_PAD) return s;
