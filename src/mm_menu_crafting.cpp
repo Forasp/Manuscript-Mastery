@@ -196,7 +196,7 @@ bool draw_compose(const PlayerState* p, const SpellView& v, int verb, int matter
             }
             word(say, sizeof(say), "known", "You know this");
         } else if (st == PAIR_FAILED) {
-            word(name, sizeof(name), "failed", "Nothing comes");
+            word(name, sizeof(name), "failed", "Not a working");
             const int dud = sb.find_dud(sb.parts[verb].hash, sb.parts[matter].hash);            // (what the house said when it was tried)
             if (dud >= 0) std::snprintf(b, sizeof(b), "%s", sb.duds[dud].text);
             else word(b, sizeof(b), "failed_line", "You have tried this pair. The house does not answer.");
@@ -255,16 +255,20 @@ void draw_recipes() {
             total += w[i] + 22.f;
         }
         constexpr float NX = X + 511.f, NW = 508.f;
-        const bool waits = !r.done && !r.ready && !miss && r.waits[0];
+        // (the menu's own words for what else the station wants: what the station says is for one who has not learned it)
+        char wk[80], wants[160] = "";
+        std::snprintf(wk, sizeof(wk), "crafting_menu.waits.%s", catalog().actions[r.action].id);
+        if (!r.done && !r.ready && !miss) std::snprintf(wants, sizeof(wants), "%s", catalog().message_text(wk, ""));
+        const bool waits = wants[0];
         const bool two = total - 22.f > NW;
-        const float wl = waits && !two ? (width_of(r.waits, 18.f) * 1.06f > NW ? 2.f : 1.f) * 21.f : 0.f;
+        const float wl = waits && !two ? (width_of(wants, 18.f) * 1.06f > NW ? 2.f : 1.f) * 21.f : 0.f;
         float x = NX, ny = y + h / 2.f - (two ? 27.f : 14.f + wl / 2.f);
         for (int i = 0; i < r.need_count; ++i) {
             if (x > NX && x + w[i] > NX + NW) { x = NX; ny += 27.f; }
             label(x, ny, w[i] + 4.f, 28.f, said[i], fitted(said[i], 21.f, NW, BODY), r.needs[i].have < r.needs[i].need && !r.done ? WANT : TEXT);
             x += w[i] + 22.f;
         }
-        if (wl > 0.f) text(NX, ny + 28.f, NW, r.waits, 18.f, TEXT_LOW, 1.15f);
+        if (wl > 0.f) text(NX, ny + 28.f, NW, wants, 18.f, TEXT_LOW, 1.15f);
         if (r.done) word(c, sizeof(c), "done", "Made");
         else if (r.ready) word(c, sizeof(c), "ready", "Ready to make");
         else if (miss) {
@@ -279,8 +283,8 @@ void draw_recipes() {
         sheet(X, y, W, h, DASHED, 1.f, 14.f, 4.f);
         icon("menu.unknown", X + 44.f, y + h / 2.f, 46.f, TEXT_LOW);
         std::snprintf(n0, sizeof(n0), "%d", g_unlearned);
-        const char* s = g_unlearned == 1 ? word(b, sizeof(b), g_nrows ? "more_one" : "first_one", "1 more recipe, not yet learned. A book somewhere tells how.")
-                                         : word(b, sizeof(b), g_nrows ? "more" : "first", "{n} more recipes, not yet learned. A book somewhere tells how.", { "{n}", n0 });
+        const char* s = g_unlearned == 1 ? word(b, sizeof(b), g_nrows ? "more_one" : "first_one", "1 more recipe, not yet learned. The house has it somewhere.")
+                                         : word(b, sizeof(b), g_nrows ? "more" : "first", "{n} more recipes, not yet learned. The house has them somewhere.", { "{n}", n0 });
         label(X + 89.f, y, W - 120.f, h, s, 23.f, TEXT_LOW);
     }
 }

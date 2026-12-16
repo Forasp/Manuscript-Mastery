@@ -18,7 +18,9 @@ const SHOTS = path.resolve(L.arg('shots', path.join(L.ROOT, 'build', 'review-sho
 const r = L.reporter();
 const CARRY = 109, SHELVE = 121;                              // (src/mm_world.h OP_CARRY, OP_DEBUG_SHELVE)
 const BOOK = JSON.parse(fs.readFileSync(path.join(L.ROOT, 'project', 'data', 'spells.json'), 'utf8'));
-const RECIPES = JSON.parse(fs.readFileSync(path.join(L.ROOT, 'project', 'data', 'rooms', 'slice.json'), 'utf8')).recipes;
+const DATA = path.join(L.ROOT, 'project', 'data');
+const RECIPES = fs.readdirSync(DATA, { recursive: true }).map(String).filter(f => f.endsWith('.json'))
+  .flatMap(f => { const d = JSON.parse(fs.readFileSync(path.join(DATA, f), 'utf8')); return Array.isArray(d.recipes) ? d.recipes : []; });
 const VERBS = ['draw', 'light', 'join', 'lift'], MATTERS = ['book', 'flame', 'thread', 'dust'];
 const works = (v, m) => BOOK.spells.find(s => s.parts && s.parts[0] === v && s.parts[1] === m);
 const pairs = VERBS.flatMap(v => MATTERS.map(m => [v, m]));
@@ -110,7 +112,7 @@ const PAD = () => {
     check(!!(await button(/^You know this$/)) && !!(await find(word(works(...GOOD).name))), `composed, it is ${works(...GOOD).name}`);
     await shot('03_found');
     await choose(BAD); await doIt();
-    check(!!(await find(/^Nothing comes$/)) && !!(await button(/^Tried$/)), `${BAD.join(' + ')}: nothing comes, and it is remembered as tried`);
+    check(!!(await find(/^Not a working$/)) && !!(await button(/^Tried$/)), `${BAD.join(' + ')}: not a working, and it is remembered as tried`);
     await shot('04_failed');
     // ---- the keyboard ----
     const sum = async () => ((await find(/^[A-Z][a-z]+ \+ [a-z]+$/)) || {}).s;
@@ -133,8 +135,12 @@ const PAD = () => {
     const facts = []; const walk = o => { if (o && typeof o === 'object') for (const [k, v] of Object.entries(o)) { if (k === 'knows') facts.push(...[].concat(v)); else walk(v); } };
     RECIPES.forEach(x => walk(x.needs)); await carry(0, facts.filter(f => typeof f === 'string'));
     await key('KeyY', 15); await game.frames(H, 30);
-    const rows = []; for (const x of RECIPES) if (await find(word(x.name.replace(/[.*+?]/g, '\\$&')))) rows.push(x.id);
-    check(rows.length >= 6, `${rows.length} of the ${RECIPES.length} recipes learned are rows`);
+    // (a recipe told by a book read, or by a thing found, is not learned this way)
+    const taught = RECIPES.filter(x => x.needs && !JSON.stringify(x.needs).includes('"read"'));
+    const missing = []; for (const x of taught) if (!(await find(word(x.name.replace(/[.*+?]/g, '\\$&'))))) missing.push(x.name);
+    check(taught.length >= 4 && !missing.length, `the ${taught.length} recipes taught by a fact are rows`, missing.join(', '));
+    check(!!(await find(new RegExp('^' + (RECIPES.length - taught.length) + ' more recipes, not yet learned'))), 'the others are still a count');
+    await unsaid('recipes', RECIPES.filter(x => !taught.includes(x)).map(x => x.name));
     await shot('06_recipes_most'); await onScreen('recipes');
     // ---- refining: at the desk, and away from it ----
     const d = await game.where(H, ids['Circulation Desk']), here = await game.where(H, pl);
