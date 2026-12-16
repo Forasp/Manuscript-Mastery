@@ -10,6 +10,7 @@
 #include "mm_teach.h"
 #include "mm_look.h"
 #include "logic/gain_note.h"
+#include "mm_menu_frame.h"
 #include "logic/keepers_order.h"
 #include "logic/markup.h"
 
@@ -584,8 +585,26 @@ const char* display_name(int e) {
     }
     return object_name(e);
 }
+// a name that is an authoring id ("cellar-archive.chest-117 (note)"), not words for a player
+bool is_authoring_id(const char* nm) {
+    const char* dot = std::strchr(nm, '.');
+    const char* space = std::strchr(nm, ' ');
+    return dot && dot[1] && dot[1] != ' ' && (!space || dot < space);
+}
+// a place's name: its own, or (named by its authoring id) the place of the thing it takes, by that thing's own name
+// (lighting's round 27 recheck)
+const char* place_name(int slot, char* out, size_t cap) {
+    const char* nm = display_name(slot);
+    const SlotState* s = state_of<SlotState>(T.slot, slot);
+    const SlotRule* r = s ? slot_rule(s->rule_idx) : nullptr;
+    if (!r || r->kind != RULE_ID || !is_authoring_id(nm)) return nm;
+    const int ci = catalog().find_item(r->text);
+    std::snprintf(out, cap, "The place for %s", ci >= 0 ? catalog().items[ci].name : "it");
+    return out;
+}
 // EXAMINE (F, design ruling 2026-11-27): what a thing's examine line says ("" for none): writing's look line, else (a
 // prompt object) its puzzle's prompt words; a thing that is not a book: its look line
+bool is_prompt_object(int e) { return prompt_for(e) != nullptr; }
 const char* examine_text(int e) {
     if (const Catalog::Look* L = look_for(e); L && L->examine[0]) return L->examine;
     if (const PuzzleDef* pz = prompt_for(e)) return pz->prompt;
@@ -663,15 +682,8 @@ void hud_frame(int, HudState* h, float dt_ms) {
         if (s) {
             // NAME + ACTION: a shelf's place, or the place's own name (a hook, a socket); nothing on a taken one
             const SlotRule* r = slot_rule(s->rule_idx);
-            // (a place named by its authoring id, "cellar-archive.iron-door-plate": the place of the thing it takes, by that
-            //  thing's own name; lighting's round 27 recheck)
-            const char* nm = display_name(v.target);
             char place[200];
-            if (r && r->kind == RULE_ID && std::strchr(nm, '.') && !std::strchr(nm, ' ')) {
-                const int ci = catalog().find_item(r->text);
-                std::snprintf(place, sizeof(place), "The place for %s", ci >= 0 ? catalog().items[ci].name : "it");
-                nm = place;
-            }
+            const char* nm = place_name(v.target, place, sizeof(place));
             if (s->occupant < 0)
                 std::snprintf(line, sizeof(line), "%s      [LMB] shelve it here%s", (r && r->kind == RULE_SHELF) ? "Shelf" : nm,
                               mark_offer(v, p, v.target));
@@ -1561,7 +1573,7 @@ void hud_frame(int, HudState* h, float dt_ms) {
     //      panel-texts title_menu): rows idle, chosen (accent fill, full border) or locked (43 % text, its note) ----
     {
         static int root = -2, stamp = -1;
-        static int rows[7], row_t[7], row_n[7], card = -1, opt[3], opt_n[3], opt_l[3], cred = -1, cred_body = -1, card_note = -1;
+        static int rows[7], row_t[7], row_n[7], card = -1, opt[3], opt_n[3], opt_l[3], cred = -1, cred_body = -1, card_note = -1, card_warn[2] = { -1, -1 };
         static bool shown = false, texts = false;
         const int st = hud_stamp();
         if (root == -2 || st != stamp) {
@@ -1584,6 +1596,28 @@ void hud_frame(int, HudState* h, float dt_ms) {
             for (int k = 0; k < 7; ++k) make_hit(g_title_row_ids[k] = rows[k]);
             for (int k = 0; k < 3; ++k) make_hit(g_title_opt_ids[k] = opt[k]);
             make_hit(g_title_card_id = card);
+            // THE CARD, WIDER than the scene has it (Easy's and Normal's lines ran past its edge), and under its note two lines of
+            // room for the warning that a save will be replaced. Canvas units; right and bottom are measured inward, so negated
+            card_warn[0] = card_warn[1] = -1;
+            if (card >= 0) {
+                constexpr float W = 700.f / 1.2f;              // (the scene's: 560)
+                auto right = [](int e, float x) { if (e >= 0) game::world_ui_set(e, bliss::UIF_OFFSET_R, -x); };
+                right(card, 720.f / 1.2f + W);
+                for (int k = 0; k < 3; ++k) { right(opt[k], W - 16.f / 1.2f); right(opt_n[k], W - 48.f / 1.2f); right(opt_l[k], W - 48.f / 1.2f); }
+                right(card_note, W - 32.f / 1.2f);
+                for (int k = 0; k < 2; ++k) {
+                    const int e = card_warn[k] = game::world_ui_add(card, bliss::UI_TEXT);
+                    if (e < 0) break;
+                    const float top = (360.f + 26.f * float(k)) / 1.2f;
+                    const float f[][2] = { { bliss::UIF_ANCHOR_MIN_X, 0.f }, { bliss::UIF_ANCHOR_MAX_X, 0.f }, { bliss::UIF_ANCHOR_MIN_Y, 0.f }, { bliss::UIF_ANCHOR_MAX_Y, 0.f },
+                                           { bliss::UIF_OFFSET_L, 32.f / 1.2f }, { bliss::UIF_OFFSET_R, -(W - 32.f / 1.2f) }, { bliss::UIF_OFFSET_T, top },
+                                           { bliss::UIF_OFFSET_B, -(top + 26.f / 1.2f) }, { bliss::UIF_TEXT_SIZE, 18.f / 1.2f }, { bliss::UIF_TEXT_WEIGHT, 600.f },
+                                           { bliss::UIF_INTERACTIVE, 0.f }, { bliss::UIF_FG_R, 0.941f }, { bliss::UIF_FG_G, 0.639f }, { bliss::UIF_FG_B, 0.478f },
+                                           { bliss::UIF_FG_A, 1.f } };
+                    for (const auto& kv : f) game::world_ui_set(e, int(kv[0]), kv[1]);
+                    game::world_ui_set_font(e, "Cormorant");
+                }
+            }
         }
         // (Settings opened from the title draws in the title's place: the title screen stood over it, so the panel that
         //  had the keys could not be seen -- the live build's "frozen" title)
@@ -1647,11 +1681,19 @@ void hud_frame(int, HudState* h, float dt_ms) {
                 }
                 static const char* const DK[3] = { "easy", "normal", "hard" };
                 static const char* const DN[3] = { "Easy", "Normal", "Hard" };
-                static const char* const DL[3] = { "Your Commonplace Book notes each room for you. Hints are free.",
-                                                   "Your Commonplace Book notes each room for you. Hints cost teja.",
-                                                   "No hints. Your Commonplace Book holds only what you write." };
+                static const char* const DL[3] = { "Your journal notes each room for you. Hints are free.",
+                                                   "Your journal notes each room for you. Hints cost teja.",
+                                                   "No hints. Your journal notes only what you pin." };
                 if (card_note >= 0)
                     set_text(card_note, text_of(b, sizeof(b), "title_menu.difficulty.note", "Chosen once, for this house. It can't be changed later."));
+                {   // the warning, in two lines: broken after a sentence, or else at a space
+                    text_of(b, sizeof(b), "title_menu.difficulty.replaces", "Your saved game stays until you save in the new one. That first save replaces it.");
+                    char* cut = nullptr;
+                    if (std::strlen(b) > 76) for (char* c = b; *c && c - b <= 76; ++c) if (*c == ' ') { if (c > b && c[-1] == '.') { cut = c; break; } cut = c; }
+                    if (cut) *cut = 0;
+                    set_text(card_warn[0], b);
+                    set_text(card_warn[1], cut ? cut + 1 : "");
+                }
                 for (int k = 0; k < 3; ++k) {
                     char key[64];
                     std::snprintf(key, sizeof(key), "title_menu.difficulty.%s.name", DK[k]);
@@ -1692,6 +1734,12 @@ void hud_frame(int, HudState* h, float dt_ms) {
                 rgb(row_t[k], bliss::UIF_FG_R, opened ? ink : txt, en ? 1.f : 0.43f);
             }
             if (card >= 0) game::world_ui_set(card, bliss::UIF_VISIBLE, cs >= 0 ? 1.f : 0.f);
+            if (card >= 0 && cs >= 0) {
+                // (one save is kept, and only the player's own press writes it: a new game's first save takes the old one's place)
+                const bool kept = game::world_file_size("mm/quick.sav") > 0;
+                game::world_ui_set(card, bliss::UIF_OFFSET_B, -(490.f + (kept ? 432.f : 372.f)) / 1.2f);
+                for (const int e : card_warn) if (e >= 0) game::world_ui_set(e, bliss::UIF_VISIBLE, kept ? 1.f : 0.f);
+            }
             for (int k = 0; k < 3; ++k) {
                 rgb(opt[k], bliss::UIF_BG_R, acc, k == cs ? 0.22f : 0.f);
                 rgb(opt[k], bliss::UIF_BORDER_R, acc, k == cs ? 1.f : 0.f);
@@ -1983,7 +2031,7 @@ void hud_frame(int, HudState* h, float dt_ms) {
                 }
                 if (!bl) {
                     text_of(jl, sizeof(jl), diff == DIFF_HARD ? "journal.room_empty_hard" : "journal.room_empty",
-                            diff == DIFF_HARD ? "Nothing but what you write." : "Nothing noted here yet.");
+                            diff == DIFF_HARD ? "Nothing pinned here yet." : "Nothing noted here yet.");
                     note(body, bl, sizeof(body), jl, false);
                 }
                 (void)any_auto;
@@ -2229,7 +2277,7 @@ void hud_frame(int, HudState* h, float dt_ms) {
                 }
                 static unsigned short a_next = 0xFFFF, a_prev = 0xFFFF;
                 if (a_next == 0xFFFF) { a_next = game::game_action_id("PageNext"); a_prev = game::game_action_id("PagePrev"); }
-                const bliss::InputSystem* in = game::player_input();
+                const bliss::InputSystem* in = menu::open() ? nullptr : game::player_input();      // (a full-screen menu over the book has the page keys)
                 if (held_open) {                           // THE PAGES LAID OUT AGAIN (the director's FP playtest, FP-3): a web font that
                     // arrives after the book opened re-measures its text and the engine lays the pages out again; the count
                     // and the spread kept from the open were the fallback font's. Read again whenever the count moves
