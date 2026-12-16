@@ -773,7 +773,7 @@ bool use_object(PlayerState* p, int pe, int target) {
     if (u->kind == UK_USE) {                                    // the cot, a drawer, the glue-pot
         if (u->act < 0) return true;
         const ActionDef& a = cat.actions[u->act];
-        if (a.limit > 0 && u->count >= a.limit) { message(MSG_INFO, "There is nothing more here."); return true; }
+        if (use_spent(u)) { message(MSG_INFO, "There is nothing more here."); return true; }
         if (!needs_hold(a)) { if (a.refuse[0]) message(MSG_WARN, "%s", a.refuse); return true; }
         if (!ledger_try_spend(a.cost)) { message(MSG_WARN, "You do not have what that takes."); return true; }
         ++u->count;
@@ -1632,6 +1632,11 @@ bool same_shelf_row(int a, int b) {
     if (ents.parent(a) != ents.parent(b) || ents.parent(a) <= 0) return false;
     const i64 dy = fp_milli(ents.local(a).pos.y - ents.local(b).pos.y);
     return dy > -UM(30) && dy < UM(30);
+}
+bool use_spent(const UseState* u) {
+    if (!u || u->kind != UK_USE || u->act < 0) return false;
+    const ActionDef& a = catalog().actions[u->act];
+    return a.limit > 0 && u->count >= a.limit;
 }
 bool same_bookcase(int a, int b) {
     if (!state_of<SlotState>(T.slot, a) || !state_of<SlotState>(T.slot, b)) return false;
