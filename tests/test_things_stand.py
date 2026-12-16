@@ -38,10 +38,7 @@ HUNG_NAMES = {'Pencil on the Clock Wall', 'Daylight (the high window)', 'Bannock
               'The Eleventh Canvas (pencil)', 'Rail Card (pencil)', 'Wound Key (clock door)', 'Oh. There you are. (pencil)',
               'Orrery Season Hand'}
 # Known faults, each to be taken out when it is put right:
-KNOWN = {
-    # it rests on the arm chair's collider, one box 0.66 m high; the seat that is drawn is 15 cm lower
-    'flett-letters-1',
-}
+KNOWN = set()
 # Places that stand by themselves in the scene and need a table under them (the one by the kitchen range hung in the air)
 PLACES = {'keepers-quarters.kitchen-table'}
 places = {}

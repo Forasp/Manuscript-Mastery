@@ -696,7 +696,9 @@ def arm_chair(coll):
         for sy in (-1, 1):
             mm.add_lathe(bm, [(0.03, 0), (0.035, 0.06), (0.025, 0.12)], 8, WOOD, axis_origin=(sx * (W / 2 - 0.06), sy * (D / 2 - 0.06), 0))
     ob = finish('SM_ArmChair', bm, coll, smooth_angle=40)
-    mm.collider_box('COL_ArmChair_Seat', (-W / 2, -D / 2, 0), (W / 2, D / 2, 0.66), coll)
+    mm.collider_box('COL_ArmChair_Seat', (-W / 2 + 0.12, -D / 2, 0), (W / 2 - 0.12, D / 2, 0.52), coll)     # the cushion's top
+    for sx, side in ((-1, 'L'), (1, 'R')):
+        mm.collider_box(f'COL_ArmChair_Arm_{side}', (min(sx * W / 2, sx * (W / 2 - 0.12)), -D / 2, 0), (max(sx * W / 2, sx * (W / 2 - 0.12)), D / 2, 0.66), coll)
     mm.collider_box('COL_ArmChair_Back', (-W / 2, D / 2 - 0.16, 0.42), (W / 2, D / 2, 1.15), coll)
     mm.socket('SOCKET_Seat', (0, -0.05, 0.52), coll, sit=True, owner='the Eleventh Keeper')
     return ob

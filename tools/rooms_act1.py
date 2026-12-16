@@ -366,9 +366,9 @@ def chronicle_stacks(S, R, bays, slots, books, special):
     ch, chpos, chy = R.special('SM_ArmChair', 'Reading Chair')
     li = next(i for i, p in enumerate(R.L['pieces']) if p['mesh'] == 'SM_LetterBundle')
     R.used.add(li)
-    # on the seat, not in it (round 41: the layout's bundle lay 0.21 m down in the arm chair's seat collider, 0.66 m high)
+    # on the cushion, 0.52 m up, where the chair's seat collider has its top
     lp = R.E(*R.L['pieces'][li]['pos'])
-    special['flett-letters-1'] = ('chronicle-stacks', 'at', (lp[0], max(lp[1], chpos[1] + 0.67), lp[2]), chy, {'mesh': 'SM_LetterBundle'})
+    special['flett-letters-1'] = ('chronicle-stacks', 'at', (lp[0], chpos[1] + 0.522, lp[2]), chy, {'mesh': 'SM_LetterBundle'})
     drawer = S.newref('chronicle-stacks.chair-drawer')
     S.obj('chronicle-stacks.chair-drawer', S.at(chpos, chy, (0, 0.12, -0.38)),
           {'MeshRenderer': {'mesh': S.KIT['SM_MapDrawer']['parts'][0]},
