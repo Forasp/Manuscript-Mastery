@@ -3717,7 +3717,7 @@ const GFX_KEYS = ['preset', 'render_scale', 'dynamic_res', 'dyn_min', 'lighting_
                   'shadow_size', 'cascade_size', 'shafts', 'particles', 'frame_cap', 'shading', 'ssao'];
 const GFX_STORE = 'bliss:graphics:' + location.pathname;
 const GFX = { version: -1, scale: 1, cur: 1, dyn: false, dynMin: 0.5, cap: 0, prev: 0,
-              ema: 0, refresh: 1000 / 60, nextEval: 0, holdUp: 0, booted: false,
+              ema: 0, refresh: 1000 / 60, nextEval: 0, holdUp: 0, back: 3000, upAt: -1e9, lowAt: -1e9, booted: false,
               detect: null, bench: null, resizes: 0, draws: 0,
               gpuT: [], gpu: null, gpuEvery: 4, gpuHooked: false };
 // GPU TIME (2026-12-02): what the GPU itself spends on a frame, from the renderer's pass timestamps where the
@@ -3816,7 +3816,7 @@ function gfxBenchmark() {
       if (n === 0) t0 = now;
       if (++n <= 90) { requestAnimationFrame(tick); return; }
       const ms = (now - t0) / 90, p = gfxGet('preset'), w = want(), gpu = gfxGpuMs();
-      const slow = ms > w * 1.3, gpuOver = gpu === null ? null : gpu > w * 0.8;
+      const slow = ms > w * 1.3, gpuOver = gfxGpuSlow(gpu, ms, w);
       const bound = !slow ? 'none' : gpu === null ? 'unknown' : gpuOver ? 'gpu' : 'cpu';
       steps.push({ preset: p, ms: +ms.toFixed(2), want: +w.toFixed(2), gpu: gpu === null ? null : +gpu.toFixed(2), bound });
       if (gpu !== null) GFX.bench.timed = true;
@@ -3881,7 +3881,7 @@ function gfxApply() {
   GFX.dynMin = Math.min(GFX.scale, s.dyn_min / 1000);
   GFX.cur = GFX.scale;                    // a change starts from the full scale; dynamic resolution walks down if it must
   GFX.cap = s.frame_cap;
-  GFX.ema = 0;
+  GFX.ema = 0; GFX.back = 3000; GFX.upAt = GFX.lowAt = -1e9;
   GFX.nextEval = performance.now() + 1500;   // a change's own hitch (new shadow maps) is not a slow machine
   resize();
   if (GFX.booted) gfxSave();
@@ -3909,10 +3909,18 @@ function gfxFrame(now) {
   // with the GPU's own time known: fewer pixels only when the GPU is the slow part (over 0.8 of the frame),
   // more again whenever it has room (under 0.55), whatever the CPU is doing; without it, the frame time alone
   const gpu = gfxGpuMs();
-  const gpuOver = gpu === null ? true : gpu > want * 0.8, gpuRoom = gpu === null ? false : gpu < want * 0.55;
+  const gpuOver = gfxGpuSlow(gpu, GFX.ema, want) !== false, gpuRoom = gpu === null ? false : gpu < want * 0.55;
   let next = GFX.cur;
-  if (GFX.ema > want * 1.25 && gpuOver) { next = Math.max(GFX.dynMin, GFX.cur * 0.85); GFX.holdUp = now + 3000; }
-  else if ((GFX.ema < want * 1.08 || gpuRoom) && now > GFX.holdUp && GFX.cur < GFX.scale) { next = Math.min(GFX.scale, GFX.cur * 1.08); GFX.holdUp = now + 1500; }
+  if (GFX.ema > want * 1.25 && gpuOver) {
+    next = Math.max(GFX.dynMin, GFX.cur * 0.85);
+    // a climb that did not last is tried again later each time (6 s to a minute): at the edge of what the GPU can do the
+    // scale went up and down every few seconds, and each step makes the render targets anew
+    if (GFX.upAt > GFX.lowAt) GFX.back = now - GFX.upAt < 10000 ? Math.min(60000, GFX.back * 2) : 3000;
+    GFX.lowAt = now; GFX.holdUp = now + GFX.back;
+  }
+  else if ((GFX.ema < want * 1.08 || gpuRoom) && now > (gpuRoom ? Math.min(GFX.holdUp, GFX.lowAt + 3000) : GFX.holdUp) && GFX.cur < GFX.scale) {
+    next = Math.min(GFX.scale, GFX.cur * 1.08); GFX.upAt = now; GFX.holdUp = now + 1500;
+  }
   if (Math.abs(next - GFX.cur) >= 0.04 || (next !== GFX.cur && (next === GFX.scale || next === GFX.dynMin))) {
     GFX.cur = next; resize();
     // a resize makes a new set of render targets and lets the old go only once the GPU is done with it: 1.5 s before
@@ -3971,7 +3979,16 @@ GFX.pacer = capPacer();
 // true when this rAF should be skipped (the sim catches up on the next one)
 function gfxSkip(now) { return GFX.pacer.skip(now, GFX.cap); }
 // what a frame should take: the cap's interval, as the display can keep it, or the display's own
-function gfxWant() { return GFX.cap ? Math.max(GFX.pacer.interval(GFX.cap), GFX.refresh) : GFX.refresh; }
+// (the pacer's interval only where it holds frames back, 2 refreshes or more: on a page slow from its first frame the
+// rhythm it learns is the page's own, and measured against that nothing would ever be slow)
+function gfxWant() {
+  if (!GFX.cap) return GFX.refresh;
+  return Math.max(GFX.pacer.every(GFX.cap) > 1 ? GFX.pacer.interval(GFX.cap) : 1000 / GFX.cap, GFX.refresh);
+}
+// IS THE GPU WHAT MAKES THE FRAMES SLOW (2026-12-16)? Over its budget, and at least half of the frame. The budget alone is not
+// enough: at 165 Hz it is 4.8 ms, which an ordinary GPU passes while the CPU takes 45, and the picture was made smaller
+// for nothing. (Half: a GPU just over one refresh shows in frames of two.) null: the GPU is not timed here
+function gfxGpuSlow(gpu, frame, want) { return gpu === null ? null : gpu > want * 0.8 && gpu > frame * 0.5; }
 // for a game's tests and the Settings screen's "what was detected" line
 window.blissGraphics = { get: gfxAll, get detect() { return GFX.detect; }, get bench() { return GFX.bench; }, get restored() { return !!GFX.restored; },
                          get scale() { return GFX.cur; }, get cap() { return GFX.cap; },
