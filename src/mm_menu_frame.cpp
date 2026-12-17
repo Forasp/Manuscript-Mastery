@@ -158,8 +158,8 @@ void end() {
 }
 
 // THE TEXT IN PLAY (mm_play_text.cpp) is drawn with the same calls on a canvas of its own, under the menus and over the HUD, every frame:
-// a node is written only where it changes. *extra: how far the screen reaches past the design's 1920x1080 at each side, and above
-bool play_begin(float extra[2]) {
+// a node is written only where it changes. *extra: how far the screen reaches past the design's 1920x1080 at each side, and above, and the scale
+bool play_begin(float extra[3]) {
     auto& ents = game::W_entities();
     if (g_play_canvas >= 0 && (g_play_stamp != hud_stamp() || !ents.is_object(g_play_canvas))) { g_play_canvas = g_play.stage = -1; g_play.nodes.clear(); }
     if (g_play_canvas < 0) {
@@ -181,11 +181,13 @@ bool play_begin(float extra[2]) {
     if (show != shown || shown_of != g_play_canvas) { shown = show; shown_of = g_play_canvas; set(g_play_canvas, bliss::UIF_VISIBLE, float(show)); }
     if (!show) return false;
     extra[0] = extra[1] = 0.f;
+    extra[2] = 1.f;
     float r[4];
     if (game::world_ui_rect(g_play_canvas, r) && r[2] > 0.f && r[3] > 0.f) {
         const float k = std::fmin(r[2] / W, r[3] / H);
         extra[0] = (r[2] / k - W) / 2.f;
         extra[1] = (r[3] / k - H) / 2.f;
+        extra[2] = k;
     }
     g_to = &g_play;
     g_play.at = 0;

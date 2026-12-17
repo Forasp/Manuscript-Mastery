@@ -33,6 +33,7 @@ void frame(float dt_ms, bool page, bool menu);
 
 // the words drawn now, a line each, as one would read them: for the tests
 const char* debug_text();
+const float* debug_plate();          // the prompt's plate: x, y, w, h in the 1920x1080 design
 
 // ---- the parts, by themselves (tests/test_logic.cpp) ----
 struct Key { char cap[24]; char act[64]; };

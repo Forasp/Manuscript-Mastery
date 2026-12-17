@@ -40,7 +40,7 @@ void end();
 bool open();                                      // a full-screen menu is up
 
 // The text in play (mm_play_text.cpp): the same calls on a layer of its own, between these two, every frame
-bool play_begin(float extra[2]);
+bool play_begin(float extra[3]);                  // how far the screen reaches past the design at each side and above, and the scale
 void play_end();
 
 void panel(float x, float y, float w, float h, const Box& b);

@@ -2189,6 +2189,14 @@
   ],
   "colliders": true
  },
+ "SM_ChairDrawer": {
+  "parts": [
+   "SM_ChairDrawer",
+   "SM_ChairDrawer-1",
+   "SM_ChairDrawer-2"
+  ],
+  "colliders": true
+ },
  "SM_Chair_Coat": {
   "parts": [
    "SM_Chair_Coat",
@@ -2515,6 +2523,12 @@
    "SM_DisplayCase-1",
    "SM_DisplayCase-2",
    "SM_DisplayCase-3"
+  ],
+  "colliders": true
+ },
+ "SM_DisplayCase_Lid": {
+  "parts": [
+   "SM_DisplayCase_Lid"
   ],
   "colliders": true
  },
@@ -5158,8 +5172,7 @@
    "SM_WakefulCollar",
    "SM_WakefulCollar-1",
    "SM_WakefulCollar-2",
-   "SM_WakefulCollar-3",
-   "SM_WakefulCollar-4"
+   "SM_WakefulCollar-3"
   ],
   "colliders": true
  },

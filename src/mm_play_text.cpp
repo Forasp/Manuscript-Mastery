@@ -7,6 +7,7 @@
 #include <string>
 #include <vector>
 
+#include "../bliss/game/world_api.h"
 #include "mm_menu_frame.h"
 #include "mm_view.h"
 
@@ -49,6 +50,7 @@ constexpr float MIDDLE = 960.f;
 constexpr Rgb CAP = hex(0x121114);
 std::string g_prompt, g_held, g_tip, g_said;
 float g_marker_top = -1.f;
+float g_plate[4] = {};                            // the prompt's plate, as last drawn (tests)
 
 Box plate(float radius) {
     Box b;
@@ -227,18 +229,33 @@ void draw_chips(const float extra[2]) {
     }
 }
 
-void draw_prompt() {
+// THE COUNTERS at the top right, where the HUD really has them (design coordinates): their left end, their top, and their foot with the "+1" under it
+struct Edge { float left = 1e9f, top = 0.f, foot = 0.f; };
+Edge counters(const float extra[3]) {
+    static int node = -1, stamp = -1;
+    if (stamp != hud_stamp()) { stamp = hud_stamp(); node = find_object("HUD Resource 0"); }
+    Edge e;
+    float r[4];
+    if (node < 0 || !game::world_ui_rect(node, r) || r[2] <= 0.f) return e;
+    e.left = r[0] / extra[2] - extra[0];
+    e.top = r[1] / extra[2] - extra[1];
+    e.foot = (r[1] + r[3]) / extra[2] - extra[1] + 30.f;
+    return e;
+}
+void draw_prompt(const float extra[3]) {
     Line l;
     split(g_prompt.c_str(), &l);
     say(g_prompt);
-    constexpr float SIZE = 28.f, LINE = 33.6f, KEYS = 21.f, GAP = 26.f, PAD = 28.f;
-    // level with the counters on the right (190 to 224) it is kept clear of them: they begin 392 from the middle
-    constexpr float MOST = 820.f, BESIDE = 752.f, COUNTERS = 232.f;
+    constexpr float SIZE = 28.f, LINE = 33.6f, KEYS = 21.f, GAP = 26.f, PAD = 28.f, MOST = 820.f, APART = 16.f, ROOM_NAME = 490.f;
+    const Edge c = counters(extra);
     std::string t[2];
     int n = 0;
-    float kw = 0.f, w = 0.f, h = 0.f, y = 0.f;
+    float kw = 0.f, w = 0.f, h = 0.f, x = 0.f, y = 0.f;
     for (int i = 0; i < l.key_count; ++i) kw += (i ? GAP : 0.f) + key_width(l.keys[i], KEYS);
-    for (const float most : { MOST, BESIDE }) {
+    // (aimed high, the plate rises to stand clear of the pale book, level with the counters: there it is no wider than what lies between them
+    //  and the room's name, and stands that much to the left)
+    const float beside = c.left - APART - ROOM_NAME;
+    for (const float most : { MOST, std::fmax(beside, 420.f) }) {
         t[0].clear(); t[1].clear();
         n = in_lines(l.title, SIZE, most - 2 * PAD, 2, t);
         float tw = 0.f;
@@ -248,12 +265,16 @@ void draw_prompt() {
         y = 344.f;
         if (g_marker_top >= 0.f) y = std::fmin(y, g_marker_top * 1080.f - 24.f - h);     // clear of the pale book in the gap
         if (y < 104.f) y = 104.f;                                                       // (and of the pill)
-        if (w <= BESIDE || y >= COUNTERS) break;
+        x = MIDDLE - w / 2.f;
+        const bool level = y < c.foot + APART && y + h > c.top - APART && x + w > c.left - APART;
+        if (!level) break;
+        x = c.left - APART - w;
+        if (w <= beside) break;
     }
-    const float x = MIDDLE - w / 2.f;
+    g_plate[0] = x; g_plate[1] = y; g_plate[2] = w; g_plate[3] = h;
     panel(x, y, w, h, plate(16.f));
     for (int i = 0; i < n; ++i) label(x, y + 16.f + float(i) * LINE, w, LINE, t[i].c_str(), SIZE, TEXT_HI, CENTER, BODY, 1.f, 600);
-    float at = MIDDLE - kw / 2.f;
+    float at = x + w / 2.f - kw / 2.f;
     const float cy = y + h - 18.f - CAP_H / 2.f;
     for (int i = 0; i < l.key_count; ++i) { if (i) at += GAP; key(l.keys[i], at, cy, KEYS); at += key_width(l.keys[i], KEYS); }
 }
@@ -333,12 +354,12 @@ void frame(float dt_ms, bool page, bool menu) {
         g_examine.away_ms = looked_at(g_examine.entity) && !page ? 0.f : g_examine.away_ms + dt_ms;
         if (g_examine.away_ms > 330.f) g_examine = Centre{};
     }
-    float extra[2];
+    float extra[3];
     if (!play_begin(extra)) return;
     if (!page) {
         draw_chips(extra);
         if (!g_held.empty()) draw_held();
-        if (!g_prompt.empty()) draw_prompt();
+        if (!g_prompt.empty()) draw_prompt(extra);
         if (!g_examine.body.empty()) draw_centre(g_examine);
         else if (g_story.left_ms > 0.f) draw_centre(g_story);
     }
@@ -346,6 +367,7 @@ void frame(float dt_ms, bool page, bool menu) {
     play_end();
 }
 const char* debug_text() { return g_said.c_str(); }
+const float* debug_plate() { return g_plate; }
 
 } // namespace play
 } // namespace mm
