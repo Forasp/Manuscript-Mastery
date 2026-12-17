@@ -47,7 +47,7 @@ static void looks_check() {
     // ---- a save in which it was already solved ----
     const int gap = cat.find_puzzle_name(cat.names.find("vestibule.register-gap"));
     CHECK(gap >= 0);
-    for (i32& s : lib->solved) if (!s) { s = i32(fact_hash("vestibule.register-gap")); break; }
+    for (i32& s : lib->solved) if (!s) { s = i32(name_hash("vestibule.register-gap")); break; }
     const int n = bliss_serialize();
     const std::vector<unsigned char> save(bliss_serialized(), bliss_serialized() + (n > 0 ? n : 0));
     CHECK(load_scene() && bliss_deserialize_now(save.data(), int(save.size())) != 0);
