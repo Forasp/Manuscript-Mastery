@@ -544,7 +544,7 @@ static const Catalog::Look* look_for(int e) {
             const Catalog::Look* L = cat.look_of(0, i);
             if (!L) continue;
             if (!(lib && bit_get(reinterpret_cast<const uint32_t*>(lib->solved_bits), i))) return L;
-            if (!solved) solved = L;
+            if (!solved || (!solved->done[0] && L->done[0])) solved = L;      // (two on one thing, both solved: the one that says so)
         }
         if (solved) return solved;
     }
@@ -608,7 +608,11 @@ const char* place_name(int slot, char* out, size_t cap) {
 // prompt object) its puzzle's prompt words; a thing that is not a book: its look line
 bool is_prompt_object(int e) { return prompt_for(e) != nullptr; }
 const char* examine_text(int e) {
-    if (const Catalog::Look* L = look_for(e); L && L->examine[0]) return L->examine;
+    if (const Catalog::Look* L = look_for(e); L && L->examine[0]) {
+        // (a puzzle's thing once it is solved: look_for gives a solved one only when none on it is open)
+        const LibraryState* lib = library();
+        return L->kind == 0 && L->done[0] && lib && bit_get(reinterpret_cast<const uint32_t*>(lib->solved_bits), L->index) ? L->done : L->examine;
+    }
     if (const PuzzleDef* pz = prompt_for(e)) return pz->prompt;
     if (const ItemState* it = state_of<ItemState>(T.item, e); it && it->cat >= 0 && !catalog().items[it->cat].is_book)
         if (const Catalog::Look* L = catalog().look_of(1, it->cat); L && L->examine[0]) return L->examine;

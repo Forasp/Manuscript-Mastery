@@ -2059,6 +2059,7 @@ static void ending_try(const char* who, const char* id) {
 #include "slice_gains.inc"
 #include "slice_play.inc"
 #include "slice_mark.inc"
+#include "slice_looks.inc"
 // ======================================================================================================== THE SECTION RUNNER
 // (design ruling, 2026-12-10: most changes need a few sections, not 3 hours.) Each top-level section of main is a SECTION_BLOCK(N, label),
 // N counted from 1 in file order. A FULL run writes a checkpoint at each section's start -- the world as a SAVE
@@ -2289,6 +2290,11 @@ int main() {
     }
     if (const char* py = std::getenv("MM_SLICE_PLAY_ONLY"); py && *py == '1') {   // (the text in play: seconds)
         play_check();
+        std::printf("mm_slice: %d checks, %d failed\n", g_checks, g_fail);
+        return g_fail;
+    }
+    if (const char* lk = std::getenv("MM_SLICE_LOOKS_ONLY"); lk && *lk == '1') {   // (what a puzzle's thing says, before and after)
+        looks_check();
         std::printf("mm_slice: %d checks, %d failed\n", g_checks, g_fail);
         return g_fail;
     }
