@@ -1,0 +1,173 @@
+// PLAYING BY TOUCH (docs/ui/touch.md), in headless MICROSOFT EDGE with ?nolock=1 on a page the size of a phone held sideways,
+// with real touch events (the browser's own, over the debugging protocol):
+//   * from the title: New Game and its card by taps alone;
+//   * a drag on the right turns the view, right is right; one on the left walks, pushed to the edge it runs; both at once;
+//   * a drag takes nothing; a finger that rests takes nothing;
+//   * a tap on a book OFF the middle of the view takes it; a tap on its place on the shelf puts it there;
+//   * a tap beside the middle never asks for the pointer; the picture and the touches are the same size;
+//   * a key ends touch mode, the next finger begins it again.
+// A screenshot at each step goes to --shots (default build/review-shots/touch). Fails on any console or page error, failed
+// request or HTTP error (tests/lib/e2e_game.js watchedPage).
+//
+//   node tests/e2e_touch.js [--web build/web/bliss] [--no-publish] [--shots <dir>]
+'use strict';
+const fs = require('fs');
+const path = require('path');
+const L = require('./lib/e2e_game.js');
+const { OP, game } = L;
+
+const WEB = path.resolve(L.arg('web', path.join(L.ROOT, 'build', 'web', 'bliss')));
+const SHOTS = path.resolve(L.arg('shots', path.join(L.ROOT, 'build', 'review-shots', 'touch')));
+const EDGE = L.edge();
+const r = L.reporter();
+const W = 844, H_ = 390;
+
+(async () => {
+  fs.mkdirSync(SHOTS, { recursive: true });
+  L.checkWriting(WEB, r);
+  if (!L.flag('no-publish')) L.publish(WEB, r);
+  const srv = await L.serve(WEB);
+  const browser = await L.launch(EDGE);
+  try {
+    const H = await L.watchedPage(browser, srv.base, '', '', r, { title: true });
+    const cdp = await H.context().newCDPSession(H);
+    await H.setViewportSize({ width: W, height: H_ });
+    await cdp.send('Emulation.setTouchEmulationEnabled', { enabled: true, maxTouchPoints: 5 });
+    const fingers = new Map();
+    const send = type => cdp.send('Input.dispatchTouchEvent', { type, touchPoints: [...fingers].map(([id, p]) => ({ id, x: p[0], y: p[1] })) });
+    const down = async (id, x, y) => { fingers.set(id, [x, y]); await send('touchStart'); };
+    const move = async (id, x, y) => { fingers.set(id, [x, y]); await send('touchMove'); };
+    const up = async id => { fingers.delete(id); await send('touchEnd'); };
+    const tap = async (x, y) => { await down(1, x, y); await game.frames(H, 2); await up(1); await game.frames(H, 8); };
+    const shot = async name => H.screenshot({ path: path.join(SHOTS, name + '.png') });
+    const until = async (f, frames) => { for (let k = 0; k < frames; k += 2) { if (await f()) return true; await game.frames(H, 2); } return false; };
+    await H.waitForFunction(() => typeof inGame !== 'undefined' && inGame && Module._bliss_current_tick() > 5, null, { timeout: 240000 });
+    const ids = await game.ids(H, ['Title', 'Title Row 1', 'Title Card', 'Title Card Option 1', 'Librarian', 'Room: Vestibule']);
+    const shown = n => game.shown(H, ids[n]);
+    const tapOn = async n => {
+      const [x, y, w, h] = await H.evaluate(e => [0, 1, 2, 3].map(k => Module._bliss_ui_rect(e, k)), ids[n]);
+      await tap(x + w / 2, y + h / 2);
+    };
+    const size = await H.evaluate(() => { const c = canvas.getBoundingClientRect(); return [c.width, c.height, innerWidth, innerHeight]; });
+    if (size[0] === size[2] && size[1] === size[3]) r.ok('the picture is as large as the page: ' + size.slice(2).join(' x ')); else r.fail('the picture is ' + size.join(' '));
+
+    // ---- the title, by taps ----
+    if (!(await until(() => shown('Title'), 3600))) throw new Error('the title never showed');
+    await game.frames(H, 20);
+    await shot('01_title');
+    await tapOn('Title Row 1');
+    if (await until(() => shown('Title Card'), 60)) r.ok('a tap on New Game opens its card'); else r.fail('a tap on New Game did nothing');
+    await shot('02_card');
+    await tapOn('Title Card Option 1');
+    if (await until(async () => !(await shown('Title')), 600)) r.ok('a tap on its middle line begins the game'); else r.fail('a tap on the card did not begin the game');
+    await H.waitForTimeout(2500); await game.frames(H, 30);
+    await shot('03_play');
+
+    const pl = ids.Librarian, centre = await game.where(H, ids['Room: Vestibule']);
+    const held = () => H.evaluate(() => { const m = /held (-?\d+)/.exec(UTF8ToString(Module._mm_debug_hands_text())); return m ? +m[1] : -9; });
+    const look = () => H.evaluate(() => [Module._mm_debug_look_yaw() / 1000, Module._mm_debug_look_pitch() / 1000]);
+    const turned = (a, b) => { let d = b - a; while (d > Math.PI) d -= 2 * Math.PI; while (d < -Math.PI) d += 2 * Math.PI; return d; };
+    const device = () => H.evaluate(() => Module._bliss_input_device());
+    const lookAt = async (q, off = 0) => {
+      const e = await game.where(H, pl), dx = q[0] - e[0], dz = q[2] - e[2];
+      await H.evaluate(([y, p]) => Module._mm_debug_look(y, p), [Math.round((Math.atan2(dx, dz) + off) * 1000), Math.round(Math.atan2(e[1] + 1.6 - q[1], Math.hypot(dx, dz)) * 1000)]);
+      await game.frames(H, 12);
+    };
+    // where a place in the world is on the screen (the page's own view matrix)
+    const onScreen = q => H.evaluate(([x, y, z]) => {
+      const c = k => VP[k] * x + VP[4 + k] * y + VP[8 + k] * z + VP[12 + k];
+      return c(3) > 0 ? [(c(0) / c(3) * 0.5 + 0.5) * innerWidth, (0.5 - c(1) / c(3) * 0.5) * innerHeight] : null;
+    }, q);
+
+    // ---- look and walk ----
+    if (await held() >= 0) { await game.cmd(H, OP.PLACE, pl, -1); await game.frames(H, 30); }
+    const hands0 = await held();
+    await H.evaluate(() => Module._mm_debug_look(0, 0)); await game.frames(H, 5);
+    let a = await look();
+    await down(2, 600, 200); for (let k = 1; k <= 10; k++) { await move(2, 600 + 12 * k, 200); await game.frames(H, 1); }
+    await up(2); await game.frames(H, 4);
+    let b = await look();
+    // (yaw grows to the left; a drag to the right turns right)
+    if (turned(a[0], b[0]) < -0.3 && Math.abs(b[1] - a[1]) < 0.05) r.ok(`a drag on the right turns the view (${turned(a[0], b[0]).toFixed(2)} rad)`);
+    else r.fail(`a drag on the right: yaw ${a[0]} to ${b[0]}, pitch ${a[1]} to ${b[1]}`);
+    const walk = async push => {
+      await game.cmd(H, OP.GOTO, pl, Math.round(centre[0] * 1000), 0, Math.round(centre[2] * 1000)); await game.frames(H, 20);
+      const p = await game.where(H, pl), t0 = await H.evaluate(() => Module._bliss_current_tick());
+      await down(3, 150, 250); await move(3, 150, 250 - push / 2); await move(3, 150, 250 - push);
+      await game.frames(H, 30);
+      if (push > 60) await shot('04_run');
+      const q = await game.where(H, pl), t1 = await H.evaluate(() => Module._bliss_current_tick());
+      await up(3); await game.frames(H, 15);
+      return Math.hypot(q[0] - p[0], q[2] - p[2]) / Math.max(1, t1 - t0);
+    };
+    const slow = await walk(45), fast = await walk(90);
+    if (slow > 0 && fast > slow * 1.2) r.ok(`a drag on the left walks, at the edge it runs (${(slow * 1000).toFixed(0)} and ${(fast * 1000).toFixed(0)} mm a tick)`);
+    else r.fail(`a drag on the left: ${slow} and ${fast} m a tick`);
+    a = await look();
+    const p0 = await game.where(H, pl);
+    await down(4, 150, 250); await move(4, 150, 190); await down(5, 600, 200); await move(5, 560, 200);
+    for (let k = 1; k <= 10; k++) { await move(5, 560 - 8 * k, 200); await game.frames(H, 2); }
+    b = await look();
+    const p1 = await game.where(H, pl);
+    await up(4); await up(5); await game.frames(H, 10);
+    if (turned(a[0], b[0]) > 0.2 && Math.hypot(p1[0] - p0[0], p1[2] - p0[2]) > 0.1) r.ok('both thumbs at once walk and look'); else r.fail('both thumbs at once: ' + [a, b, p0, p1].join(' / '));
+    if (await held() === hands0) r.ok('none of the drags took anything'); else r.fail('a drag took something: ' + await held());
+
+    // ---- a tap takes the book under the finger ----
+    let book = -1, at = null;
+    for (let k = 0; k < 20 && book < 0; k++) {
+      const c = await H.evaluate(k => Module._mm_debug_plain_book_near(k), k);
+      if (c < 0) break;
+      await game.standBy(H, pl, c, centre);
+      for (const off of [0.3, -0.3]) {
+        const q = await game.where(H, c);
+        await lookAt(q, off);
+        at = await onScreen([q[0], q[1] + 0.01, q[2]]);
+        if (!at || Math.abs(at[0] - W / 2) < 60 || at[0] < 10 || at[0] > W - 10 || at[1] < 10 || at[1] > H_ - 10) continue;
+        await down(6, at[0], at[1]); await H.waitForTimeout(500); await game.frames(H, 4);
+        const under = await H.evaluate(() => Module._mm_debug_target());
+        if (under === c) await shot('05_rest');
+        await up(6); await game.frames(H, 10);
+        if (under === c) { book = c; break; }
+      }
+    }
+    if (book < 0) throw new Error('no book could be pointed at off the middle of the view');
+    r.ok(`a finger resting on a book ${Math.round(at[0] - W / 2)} px beside the middle points at it`);
+    if (await held() < 0) r.ok('...and lifted after half a second it takes nothing'); else r.fail('a rest took ' + await held());
+    if (await H.evaluate(() => Module._mm_debug_target()) !== book) r.ok('...the middle of the view is on something else'); else r.fail('the book is in the middle: the test proves nothing');
+    await tap(at[0], at[1]); await game.frames(H, 30);
+    await shot('06_taken');
+    if (await held() === book) r.ok('a tap takes it'); else r.fail(`a tap took ${await held()}, not ${book}`);
+
+    // ---- a tap shelves it ----
+    const home = await H.evaluate(() => Module._mm_debug_home_slot());
+    await game.standBy(H, pl, home, centre);
+    const s = await game.where(H, home);
+    await lookAt(s, 0.2);
+    at = await onScreen(s);
+    if (!at) throw new Error('the shelf is behind the keeper');
+    await down(7, at[0], at[1]); await H.waitForTimeout(250); await game.frames(H, 4); await shot('07_slot'); await move(7, at[0] + 1, at[1]);
+    const aimed = await H.evaluate(() => Module._mm_debug_aim_slot());
+    await H.waitForTimeout(200); await up(7); await game.frames(H, 6);
+    if (aimed === home) r.ok('a finger on its place shows the pale book there'); else r.fail(`the finger is on place ${aimed}, the home is ${home}`);
+    await tap(at[0], at[1]); await game.frames(H, 40);
+    await shot('08_shelved');
+    if (await held() !== book) r.ok('a tap puts it there'); else r.fail('the book is still in the hands');
+
+    // ---- the device ----
+    const asked = await H.evaluate(() => PLOCK.refused + PLOCK.requests);
+    if (asked === 0) r.ok('nothing asked for the pointer'); else r.fail(`the pointer was asked for ${asked} times`);
+    if (await device() === 1) r.ok('touch is the device in use'); else r.fail('device ' + await device());
+    await H.keyboard.press('KeyC'); await game.frames(H, 3);
+    if (await device() === 0) r.ok('a key ends touch mode'); else r.fail('a key did not end touch mode');
+    await tap(700, 60);
+    if (await device() === 1) r.ok('...and the next finger begins it again'); else r.fail('a finger did not begin it again');
+  } catch (e) {
+    r.fail('the run stopped: ' + (e && e.stack || e));
+  } finally {
+    await browser.close();
+    srv.stop();
+  }
+  console.log(r.failures.length ? `FAILED: ${r.failures.length}` : 'PASS');
+  process.exit(r.failures.length ? 1 : 0);
+})().catch(e => { console.error('FAIL:', e && e.stack || e); process.exit(1); });
