@@ -13,9 +13,12 @@
 // BLISS_HIGH_PERF_GPU=1 asks for the discrete GPU; without it the browser chooses, as for a player.
 //   cap 60, 55, 82.5, none   the same walk in the Vestibule at each frame cap (--caps)
 //   after a book  a book taken, read 2 s and closed, then 10 s standing, timed from the closing (the lead, 12-17: from
-//                 about 6 s after a closing, slow frames come with nothing on the page's side). Twice: the pointer
-//                 let go, as a player reading does, and held. The split is given for the whole leg and for 5.5 s on.
-//                 Pictures at 1, 4, 7 and 9 s after the closing (book-*.png) show what is on the screen then.
+//                 about 6 s after a closing, slow frames come with nothing on the page's side). Four cases, to tell
+//                 the suspects apart: the book with the pointer let go (as a player reading does), the book with it
+//                 held, a message card with nothing else (a toast leaves 6-8 s after it came: mm_debug_message, in
+//                 builds that have it), and the pointer let go with nothing else. Each says how many messages came
+//                 with the book and in the timed 10 s. The split is given for the whole leg and for 5.5 s on;
+//                 pictures at 1, 4, 7 and 9 s (book-*.png) show what is on the screen then.
 // --bench: a fresh player's start, the first-run benchmark with it (else it is skipped, and the preset is the detected one).
 // --preset 1: Medium, set by hand (0 Low, 1 Medium, 2 High, 3 Ultra). Only Low and Medium change their resolution as they go.
 // Works on any build from v0.1.7 on: --web <build> --no-publish.
@@ -141,6 +144,7 @@ const busy = (a, b) => 100 * (1 - (b[0] - a[0]) / Math.max(1, b[1] - a[1]));
         const off = share.map((v, i) => [i, v]).filter(([, v]) => v < med * 0.6);
         if (off.length) say += `\n  RHYTHM BROKEN in ${off.length} second(s) (${off.map(([i, v]) => i + ': ' + (100 * v).toFixed(0) + ' %').join(', ')} on one step, against ${(100 * med).toFixed(0)} % in the middle second): the machine, not the page?`;
       }
+      if (o.after) say += '\n' + await o.after();
       const over = [15, 20, 33.5].map(v => (100 * gaps.filter(q => q > v).length / gaps.length).toFixed(1) + ' %').join(' / ');
       const file = name.replace(/[^a-z0-9]+/gi, '-').toLowerCase();
       fs.writeFileSync(path.join(OUT, file + '.txt'), say + `\n  displayed gaps over 15 / 20 / 33 ms: ${over}\n`); fs.writeFileSync(path.join(OUT, file + '.json'), JSON.stringify(rec));
@@ -169,18 +173,33 @@ const busy = (a, b) => 100 * (1 - (b[0] - a[0]) / Math.max(1, b[1] - a[1]));
       await run(`${ROOM} lap 1`, SECS, { walk: true, turn: true, cold: true, before: () => game.cmd(p, OP.GOTO, pl, Math.round(at[0] * 1000), Math.round((at[1] > 2 ? at[1] : 0) * 1000) + 50, Math.round(at[2] * 1000)) });
       await run(`${ROOM} lap 2`, SECS, { walk: true, turn: true });
     }
-    // after a book: taken, read 2 s, closed; timed from the closing, 10 s standing (the pointer let go, then held)
+    // after a book, and its suspects one at a time: each timed 10 s standing, from the closing (or the message)
     if (!L.flag('no-book')) {
       const reg = await game.byField0(p, 'MMItem', 'register-of-keepers-second');
+      const serial = () => p.evaluate(() => Module._mm_debug_message_serial ? Module._mm_debug_message_serial() : -1);
+      const canSay = await p.evaluate(() => !!Module._mm_debug_message);
+      const read = async () => {
+        await lock(false); await game.standBy(p, pl, reg, [0, 0, 0]); await game.cmd(p, OP.GRAB, pl, reg); await p.waitForTimeout(1200);
+        await p.keyboard.press('KeyF'); await p.waitForTimeout(2000); await p.keyboard.press('KeyF');
+      };
+      const cases = [
+        { name: 'after a book, pointer let go', tag: 'book-let-go', book: true, lock: false },
+        { name: 'after a book, pointer held', tag: 'book-held', book: true, lock: true },
+        { name: 'a message, nothing else', tag: 'message', say: true, lock: true },
+        { name: 'pointer let go, nothing else', tag: 'let-go', lock: false },
+      ];
       if (!(reg > 0)) r.fail('no register-of-keepers-second to read');
-      else for (const held of [false, true]) {
-        const tag = held ? 'held' : 'let-go';
+      for (const c of cases) {
+        if (c.book && !(reg > 0)) continue;
+        if (c.say && !canSay) { console.log(`${c.name}: this build has no mm_debug_message; left out`); continue; }
         await game.cmd(p, OP.GOTO, pl, ...home.map((v, k) => Math.round(v * 1000) + (k === 1 ? 50 : 0)));
-        await p.waitForTimeout(1500);
-        await run(`after a book, pointer ${held ? 'held' : 'let go'}`, 10, { lock: held, late: 5.5, shots: [1, 4, 7, 9], shotName: 'book-' + tag, pre: async () => {
-          await lock(false); await game.standBy(p, pl, reg, [0, 0, 0]); await game.cmd(p, OP.GRAB, pl, reg); await p.waitForTimeout(1200);
-          await p.keyboard.press('KeyF'); await p.waitForTimeout(2000); await p.keyboard.press('KeyF'); } });
-        await game.cmd(p, OP.PLACE, pl, -1); await p.waitForTimeout(800);
+        await lock(true); await p.waitForTimeout(9000);      // past any message of the last case
+        const n = [await serial(), 0, 0];
+        await run(c.name, 10, { lock: c.lock, late: 5.5, shots: [1, 4, 7, 9], shotName: c.tag,
+          pre: async () => { if (c.book) await read(); n[1] = await serial(); },
+          before: async () => { if (c.say) await p.evaluate(() => { Module.ccall('mm_debug_message', null, ['string'], ['A message for the probe, as long as a usual one.']); }); },
+          after: async () => { n[2] = await serial(); return n[0] < 0 ? '  messages: not counted in this build' : `  messages: ${n[1] - n[0]} with the book, ${n[2] - n[1]} in the timed 10 s`; } });
+        if (c.book) { await game.cmd(p, OP.PLACE, pl, -1); await p.waitForTimeout(800); }
       }
     }
     // the frame cap: how even the same walk is at each (the page's own cap again afterwards)
