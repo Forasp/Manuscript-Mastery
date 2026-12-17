@@ -1503,9 +1503,9 @@ same beat, in ticks.
 
 ### Presets (the editor's asset browser ▸ Effects)
 
-- **Ink Lift:** dark motes lifting off a surface. A box of half-size `extent`; they rise
+- **Dark Motes:** dark motes lifting off a surface. A box of half-size `extent`; they rise
   (gravity +0.18), drift and fade over 5 s, 0.04 → 0.025 m.
-- **Green Points:** small green points (#2E6E46) that stay put with a faint glow of their own.
+- **Glow Points:** small points that stay put with a faint glow of their own (green as made: change the colour).
 
 ### ParticleEmitter capacity
 

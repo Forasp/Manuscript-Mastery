@@ -59,8 +59,8 @@ What it drives:
 | hemisphere ambient, fog, exposure | ✓ (replacing the Environment's) | — (simple has none) |
 | light shafts | ✓ | — |
 
-Editor: Assets ▸ Environment ▸ **Day & Seasons** makes an Atmosphere (opening at noon, season
-3.4), a shadowed **Window Light** it drives, and eight keys (dawn, noon, dusk and night for
+Editor: Assets ▸ Environment ▸ **Day & Seasons** makes an Atmosphere (opening at noon in
+spring, season 1), a shadowed **Window Light** it drives, and eight keys (dawn, noon, dusk and night for
 every season; winter, summer and autumn noons; autumn dusk), all ordinary objects you can edit.
 Select the Atmosphere and drag its `time` / `season` to watch the day.
 
@@ -254,6 +254,8 @@ object. Each is an ordinary component with these fields set; edit them freely.
 | **Candle Smoke** | ParticleEmitter | a thin soft plume that widens as it rises (64 slots) |
 | **Magic Wisps** | ParticleEmitter | purple-to-teal glowing wisps curling around a 0.4 m sphere (additive, unlit, emissive 2) |
 | **Embers** | ParticleEmitter | orange sparks thrown up and falling back (additive, unlit, emissive 3) |
+| **Dark Motes** | ParticleEmitter | dark lit motes lifting off a surface, from a 2 m box (600 slots) |
+| **Glow Points** | ParticleEmitter | a few still points with a faint glow (additive, unlit, emissive 1.6) |
 | **Soot** | Decal | a dark multiply patch, 1.2 m |
 | **Dust Patch** | Decal | a pale lit-paint patch, 2 m |
 | **Tea Stain** | Decal | a brown multiply ring mark, 0.8 m |
