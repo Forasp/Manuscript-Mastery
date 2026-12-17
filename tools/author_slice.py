@@ -2839,8 +2839,11 @@ def build(books_by_room, spec):
         # book lying in place (src/mm_player.cpp hands_frame); the older hands keep the turned attach
         try:
             with open(os.path.join(ROOT, 'project', 'assets', 'SK_KeeperHands.bmesh'), 'rb') as hf:
-                if b'SOCKET_Letter' in hf.read():
+                sockets = hf.read()
+                if b'SOCKET_Letter' in sockets:
                     obj('Keeper Hands Contract', (0, -100, 0))
+                if b'SOCKET_Small' in sockets:         # (the one-handed hold: hold_small, walk_small, sprint_small)
+                    obj('Keeper Hands Small', (0, -100, 0))
         except OSError:
             pass
         for k in range(1, 4):

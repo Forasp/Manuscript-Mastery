@@ -97,6 +97,7 @@
       "kind": "offering",
       "name": "A Blank Page",
       "weight": 0.02,
+      "hold": "flat",
       "text": "A page with nothing on it, both sides."
     },
     {
@@ -349,6 +350,7 @@
       "kind": "kettle",
       "name": "The Kettle",
       "weight": 0.8,
+      "hold": "small",
       "text": "A black kettle, filled. It belongs on the range."
     },
     {

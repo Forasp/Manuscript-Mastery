@@ -1,0 +1,61 @@
+// EVERY THING THE KEEPER CAN PICK UP THAT IS NO BOOK, in the hands (src/logic/hold.h; a key once lay across two palms as an octavo would).
+// Included by test_slice.cpp; alone: MM_SLICE_HOLD_ONLY=1
+#include "../src/logic/hold.h"
+extern "C" const char* mm_debug_hands_text();
+static void hold_check() {
+    CHECK(load_scene());
+    g_pl = E("Librarian");
+    ticks(10);
+    while (P(g_pl)->held >= 0) { game::world_cmd_game(OP_PLACE, g_pl, -1, 0, 0, 0); ticks(3); }
+    auto& comps = game::W_comps();
+    u32 f_mesh = 0;
+    const bliss::ComponentTypeDef& td = comps.type(u32(T.mesh));
+    for (u32 i = 0; i < td.field_count; ++i) if (td.fields[i].name && !std::strcmp(td.fields[i].name, "mesh")) f_mesh = i;
+    std::map<std::string, std::vector<int>> by_mesh;
+    std::set<std::string> placed;
+    int kinds[4] = { 0, 0, 0, 0 }, blocks = 0;
+    for (u32 i = 0, n = comps.instance_count(u32(T.item)); i < n; ++i) {
+        const int e = comps.instance_entity(u32(T.item), i);
+        if (I(e)->cat < 0) continue;
+        const ItemDef& d = catalog().items[I(e)->cat];
+        const char* m = comps.has(u32(T.mesh), e) ? game::W_table().get_str(u32(comps.get_field(u32(T.mesh), e, f_mesh))) : "";
+        // ---- nothing that can be held is still a graybox block ----
+        if (!m || !*m || !std::strncmp(m, "gb_", 3)) { ++blocks; std::printf("  (%s is still held as the block \"%s\")\n", d.id, m ? m : ""); }
+        const int kind = hold_kind(e);
+        if (d.is_book) { if (kind) { std::printf("  (the book %s has a thing's hold)\n", d.id); CHECK(false); } continue; }
+        // ---- no thing has a book's hold ----
+        if (!kind) std::printf("  (%s has a book's hold)\n", d.id);
+        CHECK(kind != HOLD_AUTO);
+        ++kinds[kind];
+        placed.insert(d.id);
+        by_mesh[m ? m : ""].push_back(e);
+    }
+    CHECK_EQ(blocks, 0);
+    std::printf("hold: %d small, %d flat, %d wide things, of %d meshes\n", kinds[HOLD_SMALL], kinds[HOLD_FLAT], kinds[HOLD_WIDE], int(by_mesh.size()));
+    CHECK(placed.size() > 100);
+    // ---- one of each mesh taken up: never on a book's socket, its pill offers only what it can do ----
+    int taken = 0;
+    for (const auto& kv : by_mesh) {
+        int e = -1;
+        for (int x : kv.second) if (I(x)->mode == IM_LOOSE && in_world(x)) { e = x; break; }
+        if (e < 0) continue;
+        go_to(e);
+        ticks(1);
+        game::world_cmd_game(OP_GRAB, g_pl, e, 0, 0, 0);
+        ticks(20);                                              // (past the pickup)
+        if (P(g_pl)->held != e) continue;
+        ++taken;
+        const std::string hands = mm_debug_hands_text(), pill = play::debug_text();
+        const bool book = hands.find("SOCKET_Stack") != std::string::npos || hands.find("SOCKET_Scroll") != std::string::npos;
+        if (book) std::printf("  (%s: %s)\n", kv.first.c_str(), hands.c_str());
+        CHECK(!book);
+        CHECK(pill.find("[LMB] set down") != std::string::npos && pill.find("[G] drop") != std::string::npos && pill.find("turn") == std::string::npos);
+        const ItemDef& d = catalog().items[I(e)->cat];
+        const Catalog::Look* L = catalog().look_of(1, I(e)->cat);
+        if (!(L && L->examine[0]) && d.text < 0) CHECK(pill.find("[F]") == std::string::npos);
+        CHECK_EQ(int(stacks_in_hands(e)), int(hold_kind(e) == HOLD_FLAT && d.text >= 0));
+        for (int k = 0; k < 5 && P(g_pl)->held >= 0; ++k) { game::world_cmd_game(OP_PLACE, g_pl, -1, 0, 0, 0); ticks(3); }
+    }
+    std::printf("hold: %d of them taken up and set down\n", taken);
+    CHECK(taken > 30);
+}

@@ -10,6 +10,7 @@
 #include "logic/conditions.h"
 #include "logic/curses.h"
 #include "logic/gain_note.h"
+#include "logic/hold.h"
 #include "logic/json.h"
 #include "logic/keepers_order.h"
 #include "logic/ledger.h"
@@ -41,6 +42,25 @@ int test_narration(int* checks, const mm::Catalog& cat);   // tests/test_narrati
 static Catalog g_cat;   // big: static
 
 // ---- JSON ---------------------------------------------------------------------------------
+// a thing's hold by its size, in mm, and where it sits (logic/hold.h)
+static void test_hold() {
+    CHECK_EQ(int(hold_of_size(100, 30, 40, false)), int(HOLD_SMALL));      // a key
+    CHECK_EQ(int(hold_of_size(120, 140, 120, false)), int(HOLD_SMALL));    // a cup
+    CHECK_EQ(int(hold_of_size(40, 20, 300, false)), int(HOLD_SMALL));      // a quill
+    CHECK_EQ(int(hold_of_size(100, 20, 100, false)), int(HOLD_SMALL));     // a lens, not a sheet
+    CHECK_EQ(int(hold_of_size(126, 76, 8, false)), int(HOLD_FLAT));        // a card, standing
+    CHECK_EQ(int(hold_of_size(290, 8, 220, false)), int(HOLD_FLAT));       // a letter, lying
+    CHECK_EQ(int(hold_of_size(260, 20, 260, false)), int(HOLD_FLAT));      // a record
+    CHECK_EQ(int(hold_of_size(700, 150, 440, false)), int(HOLD_WIDE));     // a pillow
+    CHECK_EQ(int(hold_of_size(200, 40, 720, false)), int(HOLD_WIDE));      // a crowbar
+    CHECK_EQ(int(hold_of_size(100, 30, 40, true)), int(HOLD_WIDE));        // bulky says so itself
+    uint8_t k = 9;
+    CHECK(hold_parse("flat", &k) && k == HOLD_FLAT && hold_parse("", &k) && k == HOLD_AUTO && !hold_parse("book", &k));
+    const Seat cup = hold_seat(HOLD_SMALL, 0.12f, 0.14f, 0.12f), quill = hold_seat(HOLD_SMALL, 0.04f, 0.02f, 0.30f), card = hold_seat(HOLD_FLAT, 0.126f, 0.076f, 0.008f);
+    CHECK(cup.y < -0.069f && cup.y > -0.071f && cup.rx == 0 && cup.rz == 0);
+    CHECK(quill.y > 0.07f && quill.rx == -90);
+    CHECK(card.rx == -90 && card.z > 0.037f);
+}
 static void test_gain_note() {
     GainNote g;
     g.step(40, 16.f);
@@ -1636,6 +1656,7 @@ int main() {
 #endif
     test_save_version();
     test_gain_note();
+    test_hold();
     test_spells_and_calendar();
     test_markup();
     test_ranges();

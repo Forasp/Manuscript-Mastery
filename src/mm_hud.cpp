@@ -12,6 +12,7 @@
 #include "mm_teach.h"
 #include "mm_look.h"
 #include "logic/gain_note.h"
+#include "logic/hold.h"
 #include "mm_menu_frame.h"
 #include "logic/keepers_order.h"
 #include "logic/markup.h"
@@ -232,6 +233,12 @@ void set_lines(int panel, const char* text, int width_chars) {
 // MARK SHELF, SAID WHERE IT WORKS (the playtest: no one could find how to mark a shelf): while Mark Shelf is the chosen spell
 // and the hands are on a shelf -- a place on it, or a book shelved in it -- the hover line offers it, or its undoing on
 // the shelf already marked. [RMB] casts (Q too; on a pad, on_pad says its button)
+// WHAT F DOES WITH A THING, said only when it does something: a book or a sheet is read; anything else with words of its own is looked at
+const char* f_offer(const ItemDef* d, const Catalog::Look* L, int item) {
+    if (!d || d->is_book) return "   [F] read";
+    if (L && L->examine[0]) return "   [F] examine";
+    return d->text < 0 ? "" : hold_kind(item) == HOLD_FLAT ? "   [F] read" : "   [F] examine";
+}
 const char* mark_offer(const FrameView& v, const PlayerState* p, int slot) {
     const SpellBook& b = catalog().spellbook;
     if (!p || slot < 0 || v.spell < 0 || v.spell >= b.spell_count || b.spells[v.spell].hash != fact_hash("mark")) return "";
@@ -669,8 +676,8 @@ void hud_frame(int, HudState* h, float dt_ms) {
             if (p->held >= 0)                              // the stack of four: a loose book while one is held
                 std::snprintf(line, sizeof(line), "%s      [LMB] stack it", item_title(*d));
             else
-                std::snprintf(line, sizeof(line), "%s%s%s%s      [LMB] take   [F] %s%s", item_title(*d), cn[0] ? "   " : "", cn, extra,
-                              L && L->examine[0] ? "examine" : "read", mark_offer(v, p, it->mode == IM_SLOTTED ? it->slot : -1));
+                std::snprintf(line, sizeof(line), "%s%s%s%s      [LMB] take%s%s", item_title(*d), cn[0] ? "   " : "", cn, extra,
+                              f_offer(d, L, v.target), mark_offer(v, p, it->mode == IM_SLOTTED ? it->slot : -1));
         }
     } else if (v.target >= 0 && v.what == Q_LAMPS) {
         const LampState* l = state_of<LampState>(T.lamp, v.target);
@@ -687,7 +694,7 @@ void hud_frame(int, HudState* h, float dt_ms) {
             char place[200];
             const char* nm = place_name(v.target, place, sizeof(place));
             if (s->occupant < 0)
-                std::snprintf(line, sizeof(line), "%s      [LMB] shelve it here%s", (r && r->kind == RULE_SHELF) ? "Shelf" : nm,
+                std::snprintf(line, sizeof(line), "%s      [LMB] %s%s", (r && r->kind == RULE_SHELF) ? "Shelf" : nm, hold_kind(p->held) ? "put it here" : "shelve it here",
                               mark_offer(v, p, v.target));
         }
     } else if (v.target >= 0 && v.what == Q_USE) {
@@ -860,7 +867,7 @@ void hud_frame(int, HudState* h, float dt_ms) {
         const ItemDef* d = it->cat >= 0 ? &catalog().items[it->cat] : nullptr;
         // (the title and its keys on the pill at the top; what to do with it is the teaching's to say, and the prompt's)
         const Catalog::Look* L = d && !d->is_book ? catalog().look_of(1, it->cat) : nullptr;
-        std::snprintf(line, sizeof(line), "%s      [G] drop   [F] %s", d ? item_title(*d) : object_name(p->held), L && L->examine[0] ? "examine" : "read");
+        std::snprintf(line, sizeof(line), "%s      %s[G] drop%s", d ? item_title(*d) : object_name(p->held), d && !d->is_book ? "[LMB] set down   " : "", f_offer(d, L, p->held));
         play::held(on_pad(line));
         line[0] = 0;
         if (p->reading >= 0) std::snprintf(line, sizeof(line), "%s", difficulty_now() == DIFF_HARD ? "[F] close the book   [P] pin a passage in your journal" : "[F] close the book");
