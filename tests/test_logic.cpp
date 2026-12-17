@@ -9,6 +9,7 @@
 #include "logic/catalog.h"
 #include "logic/conditions.h"
 #include "logic/curses.h"
+#include "logic/gain_note.h"
 #include "logic/json.h"
 #include "logic/keepers_order.h"
 #include "logic/ledger.h"
@@ -40,6 +41,29 @@ int test_narration(int* checks, const mm::Catalog& cat);   // tests/test_narrati
 static Catalog g_cat;   // big: static
 
 // ---- JSON ---------------------------------------------------------------------------------
+static void test_gain_note() {
+    GainNote g;
+    g.step(40, 16.f);
+    CHECK_EQ(g.sum, 0);                                       // (the first balance seen is no gain)
+    int have = 40;
+    for (int k = 1; k <= 10; ++k) {                           // ten in ten seconds add up in place
+        g.step(++have, 16.f);
+        CHECK_EQ(g.sum, k);
+        CHECK(g.alpha() == 1.f && g.drift() == 0.f);          // (each starts the fade again)
+        for (int t = 0; t < 59; ++t) g.step(have, 16.f);
+        CHECK(g.sum == k && g.alpha() < 1.f && g.drift() > 0.f);
+    }
+    for (int t = 0; t < 100; ++t) g.step(have, 16.f);
+    CHECK(g.sum == 0 && g.alpha() == 0.f);
+    g.step(have += 2, 16.f);
+    g.step(have -= 5, 16.f);
+    CHECK_EQ(g.sum, -5);                                      // (the other way: a new sum)
+    g.step(have -= 1, 16.f);
+    CHECK_EQ(g.sum, -6);
+    g.forget();
+    g.step(900, 16.f);
+    CHECK_EQ(g.sum, 0);
+}
 static void test_json() {
     static JVal vals[256];
     static char strs[4096];
@@ -1611,6 +1635,7 @@ int main() {
     return 2;
 #endif
     test_save_version();
+    test_gain_note();
     test_spells_and_calendar();
     test_markup();
     test_ranges();

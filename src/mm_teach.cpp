@@ -159,7 +159,7 @@ void teach_frame(const FrameView& v, float dt_ms) {
     }
     if (hd && hd->is_book) {
         teach(TEACH_first_hold);
-        if (v.what == Q_SLOTS && v.mark_top > -0.5f) teach(TEACH_first_look_row);
+        if (v.what == Q_SLOTS && v.mark_top > -0.5f) teach(TEACH_first_look_row, { "{colours}", slot_colours_taught() });
         if (hd->set_index > 0) {
             char num[16];
             const int vol = hd->set_index >= 100 ? hd->set_index / 100 : hd->set_index;
@@ -229,12 +229,7 @@ void teach_frame(const FrameView& v, float dt_ms) {
     // the shelving's outcome, the local body's own placing
     if (lib->place_serial != g_seen_place) {
         if (g_seen_place >= 0 && lib->last_place_body == v.player) {
-            switch (lib->last_place_outcome) {
-            case PLACE_HOME: teach(TEACH_first_shelved); break;
-            case PLACE_ROW: teach(TEACH_right_row_wrong_slot); break;
-            case PLACE_WRONG: teach(TEACH_wrong_row); break;
-            default: break;
-            }
+            // (which shelf and which place: the slot's colour says it before the book is put down)
         }
         g_seen_place = lib->place_serial;
     }
@@ -246,7 +241,7 @@ void teach_frame(const FrameView& v, float dt_ms) {
         int kind = 0;
         const char* t = message_text(back, &kind);
         if (!std::strncmp(t, "Noted in the Commonplace Book", 29)) teach(TEACH_first_noted);
-        if (std::strstr(t, "% restored. Renown")) teach(TEACH_first_run_panel);
+        if (kind == MSG_GAIN && std::strstr(t, "% restored.")) teach(TEACH_first_run_panel);
         if (!std::strcmp(t, "The house does not answer.")) teach(TEACH_first_dud);
         // A DOOR THAT ASKS PAMOR (writing/teaching.yaml 31: "an upgrade whose cost is pamor, a door that asks it"): a door
         // whose opening the keeper cannot pay says so (mm_hands.cpp try_open_door); when what it asks is pamor, the fold

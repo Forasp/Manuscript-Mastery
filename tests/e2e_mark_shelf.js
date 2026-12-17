@@ -6,7 +6,8 @@
 //   * N: the HUD's spell line names Mark Shelf;
 //   * looking at a shelf: the hover line offers "[RMB] mark this shelf";
 //   * a right click: "The shelf is marked." -- and the hover line then offers "[RMB] unmark this shelf";
-//   * a book of that shelf set down at the keeper's feet is outlined, and back in its place is not.
+//   * a book of that shelf set down at the keeper's feet is outlined, and back in its place is not;
+//   * with the spell's last upgrade, on a gamepad: cast at the same shelf again and its bookcase is marked, then nothing.
 // A screenshot at each step goes to --shots (default build/review-shots/mark_shelf). Fails on any console or page error,
 // failed request or HTTP error (tests/lib/e2e_game.js watchedPage).
 //
@@ -191,6 +192,29 @@ const r = L.reporter();
       const back = await waitLines(v => v[0] === home[0] && v[1] === home[0], 240);
       if (back[0] === home[0] && back[1] === home[0]) r.ok('...and back in its place it is not');
       else r.fail(`back in its place: ${back[0]} books marked (want ${home[0]}), ${back[1]} outlines`);
+
+      // ---- 5. with its last upgrade, on a gamepad: the shelf (marked above), its bookcase, nothing, the shelf again ----
+      await H.evaluate(() => {
+        Module._mm_debug_mark_case(1);
+        window.__pad = {};
+        navigator.getGamepads = () => [{ id: 'Test pad (STANDARD GAMEPAD Vendor: 045e Product: 02ea)', index: 0, connected: true, mapping: 'standard',
+          timestamp: performance.now(), axes: [0, 0, 0, 0],
+          buttons: Array.from({ length: 17 }, (_, k) => ({ pressed: !!window.__pad[k], touched: !!window.__pad[k], value: window.__pad[k] ? 1 : 0 })) }, null, null, null];
+      });
+      await lookAtPoint(await game.where(H, lastSlot)); await game.frames(H, 10);
+      const padPress = async b => {
+        await H.evaluate(b => { window.__pad[b] = 1; }, b); await game.frames(H, 4);
+        await H.evaluate(b => { window.__pad[b] = 0; }, b); await game.frames(H, 10);
+      };
+      const marked = () => H.evaluate(() => Module._mm_debug_mark_case(0));
+      const CAST = 14;                                        // (D-pad Left)
+      for (const [now, next, name] of [[2, /unmark this bookcase/, 'the whole bookcase'], [0, /mark this shelf/, 'nothing'], [1, /mark the whole bookcase/, 'the shelf'], [2, /unmark this bookcase/, 'the whole bookcase']]) {
+        await padPress(CAST);
+        const at = await marked();
+        if (at === now && await waitHud(next, 30)) r.ok(`D-pad Left at the shelf: ${name} is marked, and the line offers the next step`);
+        else r.fail(`D-pad Left at the shelf: marked ${at} (want ${now}: ${name}); the HUD: ${(await game.hud(H)).join(' | ').slice(0, 300)}`);
+        await shot(`06_case_${now}`);
+      }
     }
   } catch (e) {
     r.fail('the run stopped: ' + (e && e.stack || e));
