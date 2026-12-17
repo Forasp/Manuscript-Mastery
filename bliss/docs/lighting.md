@@ -1185,7 +1185,7 @@ requests drained. Both shells now stream:
   - priority 1: in a dormant room one engine `Portal` away, or a room the game names with
     `world_render_prefetch_region(region, on)` (for games whose doors are their own components).
 
-  A shell asks for the list every 8 frames. A material is fetched the first time it is wanted,
+  A shell asks for the list every 8 frames, or every 150 ms when frames are slow. A material is fetched the first time it is wanted,
   and released (its GPU textures destroyed) once nothing has wanted it for
   `texture_release_s` (30 s). Until its images arrive, a material draws with its colours and
   no maps.
