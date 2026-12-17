@@ -1,9 +1,9 @@
 {
   "bmat": 1,
   "base_color": [
-    0.331,
-    0.442,
-    0.772
+    0.252,
+    0.337,
+    0.588
   ],
   "base_map": "",
   "normal_map": "",
@@ -13,9 +13,9 @@
   "metallic": 0.0,
   "occlusion_strength": 1.0,
   "emissive": [
-    0.278,
-    0.256,
-    0.134
+    0.183,
+    0.183,
+    0.088
   ],
   "emissive_strength": 1.0,
   "emissive_map": "",
@@ -26,5 +26,5 @@
   "wrap": "repeat",
   "source": "the shelf marker, in the colour of what shelving there comes to (src/mm_player.cpp, colour_marker)",
   "cast_shadows": false,
-  "opacity": 0.62
+  "opacity": 0.58
 }
