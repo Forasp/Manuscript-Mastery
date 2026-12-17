@@ -11,6 +11,8 @@
 // The last leg, "untimed", is lap 2 again with the tool switched off: its frame times say what the timing itself costs.
 //   node tests/probe_slow_frames.js --web build/web/bliss [--no-publish] [--secs 20; 3 for a quick check] [--out dir]
 // BLISS_HIGH_PERF_GPU=1 asks for the discrete GPU; without it the browser chooses, as for a player.
+//   cap 60, 55, 82.5, none   the same walk in the Vestibule at each frame cap (--caps)
+// Works on any build from v0.1.7 on: --web <build> --no-publish.
 // Each leg also says how EVENLY things moved, which a frame's length does not tell: the view's speed from frame to frame,
 // how long each picture stayed up, and how far the hands were drawn from the eye they hang at.
 // Writes dir/<leg>.txt (the split) and dir/<leg>.json (every frame, every part); prints the splits.
@@ -84,7 +86,7 @@ const busy = (a, b) => 100 * (1 - (b[0] - a[0]) / Math.max(1, b[1] - a[1]));
       return `  evenness: the view's speed ${m.toFixed(2)} m/s, spread ${at.length > 20 ? (sd(at) / m).toFixed(2) : '-'}; a picture stays up ${Object.keys(up).map(Number).sort((x, y) => x - y).slice(0, 6).map(k => `${(k * rec.refresh).toFixed(0)} ms ${(100 * up[k] / (F.length - 1)).toFixed(0)} %`).join(', ')}\n` +
         (so.length ? `  the hands from the eye: ${mean(off).toFixed(1)} mm (spread ${sd(off).toFixed(1)}, 95 % under ${so[Math.floor(so.length * 0.95)].toFixed(1)}); turned from the look by 95 % under ${da[Math.floor(da.length * 0.95)].toFixed(2)} degrees` : '  the hands: not drawn');
     };
-    const rows = [];
+    const rows = [], home = await game.where(p, pl);
     const run = async (name, secs, o) => {
       await lock(!!o.turn); await p.mouse.move(x, 360); await p.waitForTimeout(o.cold ? 0 : 500);
       const c0 = cpuNow(), w0 = await game.where(p, pl);
@@ -128,6 +130,16 @@ const busy = (a, b) => 100 * (1 - (b[0] - a[0]) / Math.max(1, b[1] - a[1]));
       await run(`${ROOM} lap 1`, SECS, { walk: true, turn: true, cold: true, before: () => game.cmd(p, OP.GOTO, pl, Math.round(at[0] * 1000), Math.round((at[1] > 2 ? at[1] : 0) * 1000) + 50, Math.round(at[2] * 1000)) });
       await run(`${ROOM} lap 2`, SECS, { walk: true, turn: true });
     }
+    // the frame cap: how even the same walk is at each (the page's own cap again afterwards)
+    const own = await p.evaluate(() => GFX.cap);
+    await game.cmd(p, OP.GOTO, pl, ...home.map((v, k) => Math.round(v * 1000) + (k === 1 ? 50 : 0)));
+    await p.waitForTimeout(1500);
+    for (const cap of L.arg('caps', '60,55,82.5,0').split(',').filter(Boolean).map(Number)) {
+      await p.evaluate(c => { GFX.cap = c; GFX.due = 0; }, cap);
+      await p.waitForTimeout(700);
+      await run(`Vestibule cap ${cap || 'none'}`, short, { walk: true, turn: true });
+    }
+    await p.evaluate(c => { GFX.cap = c; GFX.due = 0; }, own);
     await lock(false);
     fs.writeFileSync(path.join(OUT, 'end.png'), await p.screenshot());
     console.log('ALL LEGS, slow frames and the three largest shares of their extra time');
