@@ -136,6 +136,11 @@ pressed a button; a game switches its PRESENTATION on `device()` (`world_input_d
 it is offered only what the UI declined (`feed_touch_under`), so buttons drawn over it still work. Lay the same drag zone out
 twice and a second finger can tap while the first one drags.
 
+**A finger on the UI** (the player page). A press and its release are the UI's, as the mouse's are, and the cursor is where the
+finger is. On a scroll viewport or text area with more than it shows, nothing is pressed until the finger lifts where it
+landed; moved, it drags the list (`pan`). A text field gets the keyboard as the finger lifts: a phone opens it only then.
+`pointer_pressed()` is the world's press from either: the left button, or a finger neither a zone nor the UI took.
+
 **Analog values.** `value(action)` / `value_in(ctx, action)` is how far the action is pushed
 (a key is 1). `stick(0|1, &x, &y)` is a stick's raw vector after the deadzone, the largest of
 the pads and the virtual sticks.

@@ -1815,7 +1815,10 @@ float UiSystem::content_size(int e, int axis) const {
     return sc ? (axis == 0 ? sc->content_w : sc->content_h) : 0;
 }
 
-bool UiSystem::wheel(float x_, float y_, float dx, float dy) {
+bool UiSystem::wheel(float x, float y, float dx, float dy) { return scroll_at(x, y, dx, dy, false); }
+bool UiSystem::pan(float x, float y, float dx, float dy) { return scroll_at(x, y, -dx, -dy, true); }
+
+bool UiSystem::scroll_at(float x_, float y_, float dx, float dy, bool pixels) {
     if (!comps_) return false;
     // TOPMOST FIRST, so a list inside a scrolling panel takes the wheel and
     // the panel behind it does not also move. Deliberately NOT gated on
@@ -1835,8 +1838,9 @@ bool UiSystem::wheel(float x_, float y_, float dx, float dy) {
                 (x < n->clip_rect[0] || x > n->clip_rect[0] + n->clip_rect[2] ||
                  y < n->clip_rect[1] || y > n->clip_rect[1] + n->clip_rect[3])) continue;
             TaEntry* en = ta_entry(e);
-            if (!en || dy == 0 || ta->content_h <= en->view_h + 0.5f) continue;
-            ta->scroll_y += i32((dy > 0 ? 3.f : -3.f) * en->line_px * 1000.f);
+            if (!en || (dy == 0 && !pixels) || ta->content_h <= en->view_h + 0.5f) continue;
+            ta->scroll_y += pixels ? i32(dy / (n->scale > 0 ? n->scale : 1.f) * 1000.f)
+                                   : i32((dy > 0 ? 3.f : -3.f) * en->line_px * 1000.f);
             if (ta->scroll_y < 0) ta->scroll_y = 0;   // the far end is clamped by solve()
             return true;
         }
@@ -1858,13 +1862,13 @@ bool UiSystem::wheel(float x_, float y_, float dx, float dy) {
         // reports pixels), so the sign and a magnitude capped at one notch is
         // the portable reading of it.
         auto notches = [](float d) { return d > 0 ? 1.f : d < 0 ? -1.f : 0.f; };
-        float mx = notches(dx) * step, my = notches(dy) * step;
+        float mx = pixels ? dx / s : notches(dx) * step, my = pixels ? dy / s : notches(dy) * step;
         // Nothing to scroll on this axis = not consumed, so a page-tall list
         // that fits does not silently eat the camera's zoom.
         const float view_w = n->rect[2] / s, view_h = n->rect[3] / s;
         bool can_x = sc->content_w > view_w + 0.5f;
         bool can_y = sc->content_h > view_h + 0.5f;
-        if ((!can_x || mx == 0) && (!can_y || my == 0)) continue;
+        if (pixels ? !can_x && !can_y : (!can_x || mx == 0) && (!can_y || my == 0)) continue;
         if (can_x) sc->scroll_x += i32(mx * 1000.f);
         if (can_y) sc->scroll_y += i32(my * 1000.f);
         // The clamp lives in solve(), where the content size is known; this

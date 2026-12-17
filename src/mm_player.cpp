@@ -2072,7 +2072,7 @@ bool mm_frame(double now_ms, float dt) {
         if (!game::world_pointer_locked()) {
             int k = -1;
             if (ui_p >= 0 && ui_p != ui_pressed_was) k = ui_p;
-            else if (in.button_pressed(0)) k = game::world_ui_hover();
+            else if (in.pointer_pressed()) k = game::world_ui_hover();
             if (k >= 0 && now_ms - last_click_ms >= 150.0) { ui_click = k; last_click_ms = now_ms; }
             else if (k >= 0) ui_click = -2;
         }
@@ -2135,7 +2135,7 @@ bool mm_frame(double now_ms, float dt) {
             // goes without a command (this world was replaced; the host's is not ours to unpause)
             if (admitted) { g_title = 0; g_title_card = g_title_credits = false; }
         } else if (g_title_credits) {
-            if (pressed(in, A.pause) || m_ok || m_back || ui_click >= 0 || in.button_pressed(0)) g_title_credits = false;
+            if (pressed(in, A.pause) || m_ok || m_back || ui_click >= 0 || in.pointer_pressed()) g_title_credits = false;
         } else if (g_title_card) {
             if (hov_kind == MROW_TITLE_OPTION) g_title_card_sel = hov_row;
             if (m_up && g_title_card_sel > 0) --g_title_card_sel;
@@ -2143,7 +2143,7 @@ bool mm_frame(double now_ms, float dt) {
             const bool clicked = click_kind == MROW_TITLE_OPTION;
             if (clicked) g_title_card_sel = click_row;
             // (a click off the card, on the title's rows or the backdrop, steps back as Esc does)
-            if (pressed(in, A.pause) || m_back || (click_kind == MROW_TITLE || (ui_click == -1 && in.button_pressed(0)))) g_title_card = false;
+            if (pressed(in, A.pause) || m_back || (click_kind == MROW_TITLE || (ui_click == -1 && in.pointer_pressed()))) g_title_card = false;
             else if (m_ok || clicked) {
                 game::world_cmd_game(OP_DIFFICULTY, pe, g_title_card_sel, 0, 0, 0);
                 g_behind_is_save = false;
@@ -2203,7 +2203,7 @@ bool mm_frame(double now_ms, float dt) {
             else set_pause(!g_pause_open);
         } else if (g_pause_open && g_med_click >= 1) {
             set_pause(false);                              // another medallion: the card goes, that menu opens below
-        } else if (g_pause_open && !sound_panel_open() && !g_controls_open && in.button_pressed(0) && ui_click == -1 &&
+        } else if (g_pause_open && !sound_panel_open() && !g_controls_open && in.pointer_pressed() && ui_click == -1 &&
                    game::world_ui_hover() < 0) {
             // a click back into the game resumes it (the lead, 12-04: a player must never be stuck in the card; its
             // buttons are keys only, so a click is never one of them), and the same click takes the pointer below
@@ -2246,7 +2246,7 @@ bool mm_frame(double now_ms, float dt) {
             }
             if (pressed(in, A.export_save)) save_export(true);
             if (pressed(in, A.import_save)) save_import();
-        } else if (g_controls_open && (m_ok || ui_click >= 0 || in.button_pressed(0))) g_controls_open = false;
+        } else if (g_controls_open && (m_ok || ui_click >= 0 || in.pointer_pressed())) g_controls_open = false;
         coop_pause_frame(in, g_pause_open && !sound_panel_open() && !g_controls_open);   // its host line (M / Y: open the house)
         if (imported) { set_pause(false); quick_load(); }             // an import finished: it is played at once
     }
@@ -2498,7 +2498,7 @@ bool mm_frame(double now_ms, float dt) {
     // A CLICK WITH A MENU UP IS THE MENU'S (design ruling, 2026-12-10): it never asks for the lock and never takes the world (E, the
     // key, still takes: only the mouse's button is spent); the lock comes back as the last menu closes (below)
     const bool menu_up = menu_open_now();
-    const bool ui_spent = ui_click != -1 || (menu_up && in.button_pressed(0));
+    const bool ui_spent = ui_click != -1 || (menu_up && in.pointer_pressed());
     const bool click_spent = !typing && (look_click_takes_lock(pressed(in, A.grab) && !ui_spent && !menu_up) || g_click_resumed);
     g_click_resumed = false;
     // THE TURNING: the library complete, the house goes dark: the host begins the next turn (NG+), the bridge room

@@ -247,7 +247,7 @@ void InputSystem::release_all() {
     dragx_ = dragy_ = 0.f;
     tap_n_ = 0;
     free_n_ = 0;
-    touch_ptr_down_ = false;
+    touch_ptr_down_ = touch_pressed_ = false;
     for (u32& n : nav_down_) n = 0;
     mdx_ = mdy_ = 0.f;                   // motion from before the focus left is not this frame's
 }
@@ -436,7 +436,7 @@ void InputSystem::feed_touch_pointer(u8 phase, float x, float y) {
     static const u32 POINT = input_hash("TouchPoint");
     note_device(DEV_TOUCH);
     cx_ = x; cy_ = y;
-    if (phase == TOUCH_DOWN && !touch_ptr_down_) { touch_ptr_down_ = true; press_code(POINT, SRC_TOUCH_PTR, 1.f); }
+    if (phase == TOUCH_DOWN && !touch_ptr_down_) { touch_ptr_down_ = touch_pressed_ = true; press_code(POINT, SRC_TOUCH_PTR, 1.f); }
     else if ((phase == TOUCH_UP || phase == TOUCH_CANCEL) && touch_ptr_down_) { touch_ptr_down_ = false; release_code(POINT, SRC_TOUCH_PTR); }
 }
 
@@ -533,6 +533,7 @@ void InputSystem::swap_frame(double now_ms) {
     px_ = cx_; py_ = cy_;
     fpressed_ = pressed_; freleased_ = released_; pressed_ = released_ = 0;
     fwheel_ = wheel_; wheel_ = 0;
+    ftouch_pressed_ = touch_pressed_; touch_pressed_ = false;
     // the nav verbs: what went down since the last frame, and the directions' AUTO-REPEAT
     // (first after nav_first_, then every nav_every_, while held)
     nav_pressed_ = nav_pending_;

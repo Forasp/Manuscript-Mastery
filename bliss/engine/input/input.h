@@ -210,6 +210,9 @@ public:
     // A free touch the UI declined is the POINTER: it moves the cursor and presses
     // the code "TouchPoint" (phase TOUCH_DOWN / MOVE / UP).
     void feed_touch_pointer(u8 phase, float x, float y);
+    // A touch the UI holds: the cursor is where the finger is (a game that reads a slider under it),
+    // and nothing is pressed.
+    void feed_touch_cursor(float x, float y) { cx_ = x; cy_ = y; }
 
     // ---- per-frame (engine) ----
     void swap_frame(double now_ms = -1.0);   // publish events; latch cursor delta; nav repeat
@@ -231,6 +234,8 @@ public:
     bool button_down(int b) const { return b >= 0 && b < 3 && (buttons_ >> b & 1u); }
     bool button_pressed(int b) const { return b >= 0 && b < 3 && (fpressed_ >> b & 1u); }
     bool button_released(int b) const { return b >= 0 && b < 3 && (freleased_ >> b & 1u); }
+    // the pointer went down in the world during the last frame: the left button, or a finger no zone and no UI took
+    bool pointer_pressed() const { return button_pressed(0) || ftouch_pressed_; }
     float wheel() const { return fwheel_; }
     bool code_held(u32 code) const;
     // The raw stick vector after the deadzone, -1..1 (y down): `which` 0 left, 1 right. The
@@ -420,6 +425,7 @@ private:
     Free free_[MAX_FREE_TOUCHES] = {};
     u32 free_n_ = 0;
     bool touch_ptr_down_ = false;
+    bool touch_pressed_ = false, ftouch_pressed_ = false;
     u32 touch_order_ = 0;
     float dragx_ = 0.f, dragy_ = 0.f, fdragx_ = 0.f, fdragy_ = 0.f;
     TouchTap taps_[MAX_TAPS], ftaps_[MAX_TAPS];
