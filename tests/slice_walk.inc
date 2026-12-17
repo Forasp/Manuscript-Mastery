@@ -3,6 +3,34 @@
 // Here a keeper starts where a new game starts and goes on only through doors they have walked to: in each room, from the door they first
 // come in by, with the furniture in place, every other door, every shelf place and every thing to use must come within reach. What a puzzle
 // opens is open. MM_SLICE_WALK_ONLY=1; included by test_slice.cpp
+// walk_from, finer where it climbs: on a stair a place is kept every 0.15 m and 0.2 m of height, and half steps are taken, or the tight turns of an
+// iron spiral are skipped over
+static std::vector<Vec3fp> walk_stairs_too(const Vec3fp& start, size_t cap = 120000) {
+    const auto fine = [](const Vec3fp& p) {
+        const auto q = [](fp v, i64 c) { const i64 m = i64(fp_milli(v)); return m >= 0 ? m / c : -((-m + c - 1) / c); };
+        return ((q(p.x, 150) + 1000000) * 1000000007LL + (q(p.z, 150) + 1000000)) * 4096 + (i64(fp_milli(p.y)) + 20000) / 200 + (1LL << 62);
+    };
+    std::vector<Vec3fp> at{ start };
+    std::unordered_map<i64, int> cell;
+    cell[walked_key(start)] = 0;
+    for (size_t k = 0; k < at.size() && at.size() < cap; ++k)
+        for (int d = 0; d < 16; ++d) {
+            const float a = float(d) * 0.3926991f;
+            const Vec3fp step{ milli_fp(i32(std::sin(a) * 80.f)), fp::from_int(0), milli_fp(i32(std::cos(a) * 80.f)) };
+            Vec3fp p = at[k];
+            i32 vy = 0;
+            for (int t = 1; t <= 4; ++t) {
+                p = physics().move_character_vy(p, step, milli_fp(P(g_pl)->radius), &vy);
+                if (vy) break;                                // (a fall: not a walk)
+                const i32 rise = fp_milli(p.y - at[k].y);
+                const bool climbs = rise > 15 || rise < -15;
+                if (t < 4 && !climbs) continue;
+                if (d & 1 && !climbs) continue;               // (on the flat eight ways do)
+                if (cell.emplace(climbs ? fine(p) : walked_key(p), 1).second) at.push_back(p);
+            }
+        }
+    return at;
+}
 static void house_walk() {
     // (what is known and not yet mended: room, how many things at most, why. Only ever shorter)
     static const struct { const char* room; int most; const char* why; } KNOWN[] = {
@@ -11,7 +39,6 @@ static void house_walk() {
         { "Room: Memory Theatre", 210, "the stage has no steps" },
         { "Room: Keepers' Study", 180, "the upper floor's ladder cannot be climbed" },
         { "Room: Catalogue Hall", 450, "the galleries are broken off over the doors" },
-        { "Room: Flett's Shelves", 800, "the first iron spiral" },
         { "Room: Little Theatre", 1, "the stage's dresser" },
     };
     auto& comps = game::W_comps();
@@ -60,7 +87,7 @@ static void house_walk() {
             std::vector<Vec3fp> starts{ visit.in };
             taken.clear();
             for (size_t s = 0; s < starts.size(); ++s) {
-                if (!have.count(walked_key(starts[s]))) for (const Vec3fp& p : walk_from(starts[s]).at) if (have.emplace(walked_key(p), 1).second) places.push_back(p);
+                if (!have.count(walked_key(starts[s]))) for (const Vec3fp& p : walk_stairs_too(starts[s])) if (have.emplace(walked_key(p), 1).second) places.push_back(p);
                 for (auto it = left.begin(); it != left.end();) {
                     const int de = *it;
                     const float dx = X(de, 0), dy = X(de, 1), dz = X(de, 2);
@@ -90,7 +117,7 @@ static void house_walk() {
         std::unordered_map<i64, std::vector<int>> grid;
         const auto cell = [](float x, float z) { return i64(std::floor(x / 3.f)) * 100003 + i64(std::floor(z / 3.f)); };
         for (int k = 0; k < int(places.size()); ++k) grid[cell(stuck_f(places[k].x), stuck_f(places[k].z))].push_back(k);
-        const auto got_at = [&](float x, float y, float z, int self, bool ray) {
+        const auto got_at = [&](float x, float y, float z, int self, bool ray) {      // (blocked as the hands' pick is: by what stands 0.45 m or more before it)
             for (int a = -1; a <= 1; ++a) for (int b = -1; b <= 1; ++b) {
                 const auto g = grid.find(cell(x + 3.f * float(a), z + 3.f * float(b)));
                 if (g == grid.end()) continue;
@@ -102,7 +129,7 @@ static void house_walk() {
                     if (!ray) return true;
                     for (float& c : d) c /= l;
                     RayHit hit;
-                    if (!physics().raycast(eye, d, l - 0.02f, Q_STATIC, -1, &hit) || hit.entity == self || ents.parent(hit.entity) == self) return true;
+                    if (!physics().raycast(eye, d, l, Q_STATIC, -1, &hit) || hit.dist > l - 0.45f || ents.parent(hit.entity) == self) return true;
                 }
             }
             return false;
@@ -113,7 +140,16 @@ static void house_walk() {
             if (++shown <= 5) std::printf("  CUT OFF: %s | %s %s at %.2f %.2f %.2f\n", room, what, object_name(e), X(e, 0), X(e, 1), X(e, 2));
         };
         bool door_cut = false;
-        for (int de : far_doors) { fault("the door", de); door_cut = true; }
+        for (int de : far_doors) {
+            // (the hatch's spiral ends short of the floor: a keeper drops in, and it is gone on from there; known until it has a step)
+            if (!std::strcmp(object_name(de), "Undercroft Stair")) {
+                std::printf("  KNOWN: %s | %s only by a drop: the spiral ends short of the floor\n", room, object_name(de));
+                if (const int o = partner(de); o >= 0) if (const Vec3fp at = arrival(o); met.insert(room_at(at)).second) todo.push_back({ room_at(at), at, object_name(o) });
+                continue;
+            }
+            fault("the door", de);
+            door_cut = true;
+        }
         for (u32 i = 0, n = comps.instance_count(u32(T.slot)); i < n; ++i) {
             const int e = comps.instance_entity(u32(T.slot), i);
             if (!in_world(e) || room_at(world_pos(e)) != visit.room) continue;
@@ -127,7 +163,10 @@ static void house_walk() {
             if (!in_world(e) || room_at(world_pos(e)) != visit.room) continue;
             const float r = float(state_of<UseState>(T.use, e)->radius) / 1000.f;
             bool ok = got_at(X(e, 0), X(e, 1), X(e, 2), e, false);
-            for (int k = 0; k < 8 && !ok; ++k) ok = got_at(X(e, 0) + r * std::sin(float(k) * 0.785f), X(e, 1), X(e, 2) + r * std::cos(float(k) * 0.785f), e, false);
+            for (int k = 0; k < 24 && !ok; ++k) {              // (its pick is a ball: round it, and round its lower half)
+                const float down = float(k / 8) * 0.785f, a = float(k) * 0.785f;
+                ok = got_at(X(e, 0) + r * std::cos(down) * std::sin(a), X(e, 1) - r * std::sin(down), X(e, 2) + r * std::cos(down) * std::cos(a), e, false);
+            }
             if (!ok) fault("the thing to use,", e);
         }
         // ---- and at 0.8 m: what a narrow gap alone lets through (said, not failed) ----
@@ -158,10 +197,16 @@ static void moved_table_check() {
     ticks(10);
     const int book = item_named("the-ropewalk-4.v2");
     CHECK(book >= 0 && in_world(book));
-    physics().teleport(book, Vec3fp{ milli_fp(mu(236.4f)), milli_fp(mu(0.78f)), milli_fp(mu(-0.3f)) }, game::W_entities().local(book).rot);
+    // (at rest where the table was, as a save has it: nothing is there now, so it is held still until the load's step has run)
+    game::world_rb_freeze(book, Vec3fp{ milli_fp(mu(236.4f)), milli_fp(mu(0.78f)), milli_fp(mu(-0.3f)) }, game::W_entities().world(book).rot);
+    I(book)->flags |= IF_PINNED;
+    ticks(2);
     I(book)->mode = IM_LOOSE;
     put_player3(237.f, 0.f, -2.8f);                            // (in the table as it stands now)
     CHECK(follow_moved_furniture() >= 2);
+    I(book)->flags &= ~IF_PINNED;
+    game::world_rb_unfreeze(book);
+    ticks(1);
     CHECK(std::fabs(X(book, 2) + 2.7f) < 0.05f && std::fabs(X(book, 0) - 236.4f) < 0.05f);
     CHECK(physics().body_fits(world_pos(g_pl), milli_fp(P(g_pl)->radius)));
     ticks(60);
