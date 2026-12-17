@@ -416,7 +416,7 @@ facts:
     serves: [curse:darkens, curse:whispers]
   - id: dream-gallery:sleeping-lock
     kind: puzzle
-    statement: "The glass case opens to a sleeper: sleep a night (in your bed), and in the morning it is unlocked."
+    statement: "The glass case opens to a sleeper: sleep a night (in your bed), and in the morning it stands open."
     hint: "The case opens to the sleeper. Sleep a night, then come back."
     needed_in: dream-gallery
     serves: [dream-gallery.sleeping-lock]
@@ -1370,7 +1370,7 @@ puzzles:
         needs: [dream-gallery:sleeping-lock]
         books: [the-locked-dream]
         done: "flag:slept-in-bed, with read:the-locked-dream"
-      - line: "Come back in the morning. The display case is unlocked: take The Book of the Still Hour."
+      - line: "Come back in the morning. The display case stands open: take The Book of the Still Hour."
         needs: [dream-gallery:sleeping-lock]
         books: [the-locked-dream]
         done: "flag:case-open"

@@ -643,6 +643,7 @@ props:
   SM_CandleStand: {name: "Candle Stand", examine: "A tall stand for a single candle."}
   SM_CandleStubs: {name: "Candle Stubs", examine: "Three candles burnt down to stubs, sunk in their own wax on a tin saucer."}
   SM_Candlestick: {name: "Candlestick", examine: "A brass chamberstick with a ring handle and a half-burnt candle."}
+  SM_ChairDrawer: {name: "Chair Drawer", examine: "A shallow drawer under the cushion, with a small brass pull."}
   SM_CardDrawer: {name: "Card Drawer", examine: "An oak catalogue drawer, a brass label holder on its front and a rod to keep the cards in order."}
   SM_Carrel: {name: "Carrel", examine: "A study booth of oak: a desk, a shelf above it, and sides high enough to keep the room out."}
   SM_Chair: {name: "Chair"}
@@ -785,6 +786,7 @@ props_by_room:
     SM_ThreadCabinet: {name: "Instrument Store", examine: "A cabinet of small labelled drawers for strings, reeds and rosin."}
   still-room:
     SM_StandingPress: {name: "Seed Press", examine: "An iron screw press between oak boards, put to crushing seed."}
+    SM_OilJar: {name: "Salt Crock", examine: "A squat crock of coarse salt, its lid sat a little crooked."}
     SM_DrawerCabinet_1m: {name: "Herb Drawers", examine: "Deep drawers for herbs, their fronts labelled in more than one hand."}
 
 messages:

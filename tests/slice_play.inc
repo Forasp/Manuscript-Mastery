@@ -1,6 +1,7 @@
 // THE TEXT IN PLAY (src/mm_play_text.cpp): what the prompt and the held thing's pill say. Included by test_slice.cpp; alone:
 // MM_SLICE_PLAY_ONLY=1
 #include "../src/mm_menu_frame.h"
+#include "../bliss/engine/ui/ui.h"
 #include "../src/mm_play_text.h"
 static void play_check() {
     // ---- a line in its parts ----
@@ -129,6 +130,47 @@ static void play_check() {
             CHECK(says("Composed by key."));                          // (no menu up: it is said)
             play::skip();
         }
+    }
+    // ---- AT 1280 x 720 THE PROMPT'S PLATE TOUCHES NOTHING, however high the thing aimed at: not the counters, the clock, the pill, the room's name, nor
+    //      the first message card ----
+    {
+        bliss_set_viewport(1280.f, 720.f, 1.f);
+        ticks(3);
+        const float k = 720.f / 1080.f;
+        const char* const LINES[] = { "Shelf      [LMB] shelve it here   [RMB] unmark this bookcase", "Shelf      [LMB] shelve it here   [RMB] mark the whole bookcase",
+            "The Statistical Account of the Parish of Kilcolm, in the Stewartry of Kirkcudbright, Drawn Up by the Minister from the Answers of the Parishioners, III.15      [LMB] take   [F] read   [RMB] mark the whole bookcase",
+            "Shelf      [X] shelve it here   [D-pad Left] unmark this bookcase" };
+        int looked = 0, touched = 0, moved = 0;
+        for (const char* line : LINES)
+            for (float top = -1.f; top < 0.62f; top += top < 0.f ? 1.02f : 0.02f) {
+                play::prompt(line, top);
+                play::frame(16.f, false, false);
+                const float* q = play::debug_plate();
+                ++looked;
+                moved += std::fabs(q[0] + q[2] / 2.f - 960.f) > 1.f;
+                const auto clear_of = [&](const char* what, float x, float y, float w, float h) {
+                    if (q[0] + q[2] <= x || x + w <= q[0] || q[1] + q[3] <= y || y + h <= q[1]) return;
+                    if (++touched <= 6) std::printf("  (the prompt at %.0f %.0f %.0f %.0f touches %s at %.0f %.0f %.0f %.0f; the marker's top %.2f)\n", q[0], q[1], q[2], q[3], what, x, y, w, h, top);
+                };
+                for (const char* nm : { "HUD Resource 0", "HUD Resource 1", "HUD Resource 2", "HUD Resource 3", "HUD Resource 4", "HUD Almanac", "HUD Run Line", "HUD Menu" })
+                    if (const int e = find_object(nm); e >= 0 && bliss_ui_rect(e, 2) > 0.f)
+                        clear_of(nm, bliss_ui_rect(e, 0) / k, bliss_ui_rect(e, 1) / k, bliss_ui_rect(e, 2) / k, bliss_ui_rect(e, 3) / k);
+                for (const char* nm : { "HUD Room Name", "HUD Room Progress" })      // (a label's words, not its box: the longest room's, all of it restored)
+                    if (const int e = find_object(nm); e >= 0) {
+                        const bool name = nm[9] == 'N';
+                        float wide = name ? 0.f : menu::width_of("100% restored \xC2\xB7 1117 / 1117", bliss_ui_get(e, int(bliss::UIF_TEXT_SIZE)) * 1.2f);
+                        for (int r = 0; name && r < catalog().room_count; ++r) wide = std::max(wide, menu::width_of(catalog().rooms[r].name, bliss_ui_get(e, int(bliss::UIF_TEXT_SIZE)) * 1.2f, menu::DISPLAY, 0.05f));
+                        clear_of(nm, bliss_ui_rect(e, 0) / k, bliss_ui_rect(e, 1) / k, 10.f + wide, bliss_ui_rect(e, 3) / k);
+                    }
+                clear_of("the +1", bliss_ui_rect(E("HUD Resource 0"), 0) / k, bliss_ui_rect(E("HUD Resource 0"), 1) / k, 60.f, 56.f);
+                clear_of("the held thing's pill", 580.f, 32.f, 760.f, 62.f);
+                clear_of("a message card", 1450.f, 272.f, 430.f, 300.f);
+                CHECK(q[0] >= 0.f && q[0] + q[2] <= 1920.f);
+            }
+        std::printf("play: the prompt's plate in %d places, %d beside the counters, %d touching something\n", looked, moved, touched);
+        CHECK(looked > 100 && moved > 0);
+        CHECK_EQ(touched, 0);
+        play::prompt("", -1.f);
     }
     // ---- every message's kind has a symbol, and what is dropped says nothing: a lamp put out ----
     const int at = message_serial();

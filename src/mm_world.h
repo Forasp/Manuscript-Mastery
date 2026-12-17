@@ -280,6 +280,9 @@ int  open_container(int e);                // `e` is (a part of) the open Book D
 int  drop_hopper();                        // the hopper, or -1
 bool drop_lid_shut(int e);                 // `e` is the hopper or its lid (or a part of either), and the lid is shut
 bool drop_hopper_part(int e);              // `e` is the hopper, its lid, or a part of either
+int  whole_of(int e);                      // the Glass Case, for a part of its lid (an object of its own); else `e`
+void chair_drawer_tick(LibraryState* lib); // the reading chair's drawer, slid out once it has been opened
+void glass_lid_tick(LibraryState* lib);    // the Glass Case's lid, thrown back once its puzzle opens it
 void drop_lid_tick(LibraryState* lib);     // the swing, and its place after a load
 bool controls_open();                      // Pause > Controls
 // CO-OP BY ROOM CODE (mm_coop.cpp): the title's Join co-op panel and the pause card's host line (presentation)
@@ -369,6 +372,8 @@ struct SaveLoadReport { int from = 0, hashes_renamed = 0, slots_emptied = 0, reh
 SaveLoadReport save_after_load(int file_version);
 // THINGS NOBODY COULD GET AT (mm_save_compat.cpp): those the scene lays behind a case, past a wall or on a landing no stair
 // climbs to are brought to a place a keeper walks, if they still lie where they were laid. At a game's start and after a load
+int  lay_boards();                         // after a load: thin things an older scene left standing on an edge, laid flat
+int  reseat_wheels();                      // after a load: a turned wheel whose stand has moved since, put where it is now
 int  bring_out_strays();
 // THE OLD SHUFFLE'S THROWN THINGS (mm_library.cpp): where the scene lays each loose thing is remembered as a game starts; a
 // seeded run from before the shuffle kept within reach has what it moved marked on loading, and what is out of reach sent home
