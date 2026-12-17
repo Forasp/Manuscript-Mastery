@@ -12,6 +12,7 @@ Made with generative tools on plans that grant the creator commercial ownership 
 | Book-cover paintings, look-dev images, some textures and prop art | **OpenAI image model** (gpt-image), run through ElevenLabs | `art/textures/cover_art/`, `project/assets/cover_*`, `art/textures/source/T_*_gpt.png` | 289 generations (276 covers) |
 | Concept images (locus images, reading-view concepts) | **Google AI** image generation | `art/concepts/` | 16 tagged files (IPTC "Made with Google AI") |
 | Voice, sound effects, ambience and music | **ElevenLabs** | `audio/src/` (MP3 sources, with C2PA content credentials) → `project/assets/audio/` (OGG) | 742 source takes, 717 game files |
+| The narration | **ElevenLabs** (a voice made for this game from a written description) | `project/assets/audio/vo_flett_*.ogg` | 258 lines |
 
 **Not used:** no model from the Tripo community gallery (its paid-plan uploads are licensed for non-commercial use only). No marketplace or asset-store packs.
 

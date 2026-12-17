@@ -27,12 +27,14 @@
 #include "../bliss/engine/core/prof.h"   // (the census's tick split: the engine profiler's zones)
 
 #include <cmath>
+#include <fstream>
 #include <cstdio>
 #include <cstdlib>
 #include <filesystem>
 #include <unordered_map>
 #include <cstring>
 #include <string>
+#include <unordered_set>
 #include <functional>
 #include <map>
 #include <set>
@@ -1848,6 +1850,180 @@ static void idle_fall_check() {
     ticks(2);
 }
 #include "slice_stuck.inc"
+#include "slice_labels.inc"
+#include "slice_lid.inc"
+#include "slice_reach.inc"
+#include "slice_names.inc"
+#include "slice_prompts.inc"
+// WHAT THE CROSSHAIR IS ON IS WHAT IS PICKED, and a book is in the hands at its own size (the v0.1.2 playtest: a red book
+// lying on a case box was offered while the box was squarely under the crosshair; case boxes stood inside each other)
+static void pick_and_size_check() {
+    auto& comps = game::W_comps();
+    auto& ents = game::W_entities();
+    // ---- every item has its box, none past the ray's bound; every book's size in the hands is its box's ----
+    {
+        int none = 0, wrong = 0, books = 0, table = 0;
+        float far_ = 0.f;
+        std::unordered_set<std::string> kinds;
+        for (u32 i = 0, n = comps.instance_count(u32(T.item)); i < n; ++i) {
+            const int e = comps.instance_entity(u32(T.item), i);
+            ItemBox b;
+            if (!item_box(e, &b)) {                         // (a room asleep keeps no bodies: there the shelves' table is the size)
+                if (in_world(e) && none++ < 5) std::printf("  (no box: %s)\n", object_name(e));
+                const char* m = game::W_table().get_str(u32(comps.get_field(u32(T.mesh), e, 0)));
+                i32 h = 0, d = 0, w = 0;
+                if ((!std::strncmp(m, "SM_Book_", 8) || !std::strncmp(m, "SM_Vol_", 7)) && book_fit_size(e, &h, &d, &w)) {
+                    float t = 0, tall = 0;
+                    held_size(e, &t, &tall);
+                    ++table;
+                    if ((std::fabs(t - float(w) / 1000.f) > 0.0015f || std::fabs(tall - float(h) / 1000.f) > 0.0015f) && wrong++ < 8)
+                        std::printf("  (%s, asleep, is held as %.0f x %.0f mm, want %d x %d)\n", m, t * 1000, tall * 1000, w, h);
+                }
+                continue;
+            }
+            const float h[3] = { b.half.x.to_float_presentation_only(), b.half.y.to_float_presentation_only(), b.half.z.to_float_presentation_only() };
+            const float up = ents.local(b.body).pos.y.to_float_presentation_only();
+            const float r = std::sqrt(h[0] * h[0] + (up + h[1]) * (up + h[1]) + h[2] * h[2]);
+            if (r > far_) far_ = r;
+            const char* m = game::W_table().get_str(u32(comps.get_field(u32(T.mesh), e, 0)));
+            if (std::strncmp(m, "SM_Book_", 8) && std::strncmp(m, "SM_Vol_", 7)) continue;
+            ++books;
+            float t = 0, tall = 0;
+            held_size(e, &t, &tall);
+            const bool ok = std::fabs(t - 2 * h[0]) < 0.0015f && std::fabs(tall - 2 * h[1]) < 0.0015f;
+            if (kinds.insert(m).second) std::printf("  (%s: %.0f mm thick, %.0f tall)\n", m, t * 1000, tall * 1000);
+            {   // the two agree: a book is one size with its room awake or asleep
+                i32 hh = 0, dd = 0, ww = 0;
+                if (book_fit_size(e, &hh, &dd, &ww) && (std::fabs(float(ww) - 2000 * h[0]) > 4.f || std::fabs(float(hh) - 2000 * h[1]) > 4.f) && wrong++ < 8)
+                    std::printf("  (%s: the shelves' table says %d x %d mm, its box %.0f x %.0f)\n", m, ww, hh, h[0] * 2000, h[1] * 2000);
+            }
+            if (!ok && wrong++ < 8) std::printf("  (%s is held as %.0f x %.0f mm, its box %.0f x %.0f)\n", m, t * 1000, tall * 1000, h[0] * 2000, h[1] * 2000);
+        }
+        std::printf("items' boxes: %d in the world without, the furthest reach %.2f m; %d books of %d meshes held by their boxes and %d asleep by the table, %d not at their own size\n", none, far_, books, int(kinds.size()), table, wrong);
+        CHECK_EQ(none, 0); CHECK(far_ < 2.4f); CHECK_EQ(wrong, 0);
+    }
+    const int vest = E("Room: Vestibule");
+    put_player(X(vest, 0), X(vest, 2));
+    ticks(4);
+    // ---- the playtest's pile: a case box lying down, a book lying on it, the crosshair on the box ----
+    {
+        int box = -1, red = -1;
+        for (u32 i = 0, n = comps.instance_count(u32(T.item)); i < n && (box < 0 || red < 0); ++i) {
+            const int e = comps.instance_entity(u32(T.item), i);
+            const ItemState* it = I(e);
+            if (it->mode != IM_LOOSE || !active(e) || !in_world(e) || P(g_pl)->held == e) continue;
+            const char* m = game::W_table().get_str(u32(comps.get_field(u32(T.mesh), e, 0)));
+            if (box < 0 && !std::strcmp(m, "SM_Book_CaseBox")) box = e;
+            else if (red < 0 && !std::strncmp(m, "SM_Vol_Octavo_36", 16)) red = e;
+        }
+        CHECK(box >= 0 && red >= 0);
+        if (box >= 0 && red >= 0) {
+            const float x = X(g_pl, 0), z = X(g_pl, 2) - 1.2f;
+            const float s = 0.70710678f;                    // laid on its side: its height along +X, its thickness up
+            const Quatfp lying{ fp::from_int(0), fp::from_int(0), milli_fp(-707), milli_fp(707) };
+            ents.local(box).rot = lying; ents.local(red).rot = lying;
+            physics().teleport(box, Vec3fp{ milli_fp(mu(x - 0.16f)), milli_fp(mu(0.05f)), milli_fp(mu(z)) }, lying);
+            physics().teleport(red, Vec3fp{ milli_fp(mu(x + 0.02f)), milli_fp(mu(0.118f)), milli_fp(mu(z)) }, lying);
+            (void)s;
+            ticks(1);
+            ItemBox b;
+            CHECK(item_box(box, &b));
+            const float* c = game::world_render_pos(b.body);
+            int right = 0, old_right = 0, n = 0;
+            for (int k = -6; k <= 6; ++k) {                 // along the box's front face, the side the keeper sees
+                const float eye[3] = { x, 1.6f, z + 1.2f }, at[3] = { c[0] + 0.022f * float(k), c[1], c[2] + 0.11f };
+                float d[3] = { at[0] - eye[0], at[1] - eye[1], at[2] - eye[2] };
+                const float l = std::sqrt(d[0] * d[0] + d[1] * d[1] + d[2] * d[2]);
+                for (float& v : d) v /= l;
+                RayHit h;
+                ++n;
+                if (physics().raycast(eye, d, 2.5f, Q_ITEMS | Q_STATIC, -1, &h) && h.entity == box) ++right;
+                else std::printf("  (line %d met %s, what %u at %.2f m; box at %.2f %.2f %.2f, eye %.2f %.2f %.2f)\n", k, h.entity >= 0 ? object_name(h.entity) : "-", h.what, h.dist, c[0], c[1], c[2], eye[0], eye[1], eye[2]);
+                float bt = 1e9f; int be = -1;                // as it was: a sphere round each one's origin
+                for (int e : { box, red }) {
+                    const float* p = game::world_render_pos(e);
+                    const float r = float(I(e)->radius) / 1000.f, ox = eye[0] - p[0], oy = eye[1] - p[1], oz = eye[2] - p[2];
+                    const float q = ox * d[0] + oy * d[1] + oz * d[2], disc = q * q - (ox * ox + oy * oy + oz * oz - r * r);
+                    if (disc >= 0 && -q - std::sqrt(disc) < bt) { bt = -q - std::sqrt(disc); be = e; }
+                }
+                old_right += be == box;
+            }
+            std::printf("the pile: the crosshair on the case box's face, the box picked %d of %d times (by the old spheres %d)\n", right, n, old_right);
+            CHECK_EQ(right, n);
+        }
+    }
+    // ---- the whole mess, against a slow second way: a point carried along the line until it is in a box ----
+    {
+        struct B { int e; float c[3], r; bliss::Quatfp q; Vec3fp half; };
+        std::vector<B> all;
+        for (u32 i = 0, n = comps.instance_count(u32(T.item)); i < n; ++i) {
+            const int e = comps.instance_entity(u32(T.item), i);
+            if (I(e)->mode == IM_HELD || !in_world(e)) continue;
+            ItemBox b;
+            if (!item_box(e, &b)) continue;
+            const float* c = game::world_render_pos(b.body);
+            if (std::hypot(c[0] - X(g_pl, 0), c[2] - X(g_pl, 2)) > 4.5f) continue;
+            all.push_back({ e, { c[0], c[1], c[2] }, bliss::fp_length(b.half).to_float_presentation_only(), ents.world(b.body).rot, b.half });
+        }
+        const float eye[3] = { X(g_pl, 0), X(g_pl, 1) + 1.6f, X(g_pl, 2) };
+        int lines = 0, agree = 0, on = 0, old_agree = 0;
+        for (int a = 0; a < 180; ++a) for (int p = 0; p < 16; ++p) {
+            const float ya = float(a) * 0.0349066f + 0.013f, pi = -0.30f - 0.05f * float(p);
+            const float d[3] = { std::sin(ya) * std::cos(pi), std::sin(pi), std::cos(ya) * std::cos(pi) };
+            std::vector<const B*> near_;
+            for (const B& b : all) {
+                const float r[3] = { b.c[0] - eye[0], b.c[1] - eye[1], b.c[2] - eye[2] }, t = r[0] * d[0] + r[1] * d[1] + r[2] * d[2];
+                if (r[0] * r[0] + r[1] * r[1] + r[2] * r[2] - t * t < (b.r + 0.01f) * (b.r + 0.01f) && t > -b.r) near_.push_back(&b);
+            }
+            int truth = -1;
+            for (float t = 0.f; t < 4.f && truth < 0; t += 0.002f)
+                for (const B* b : near_) {
+                    const Vec3fp l = bliss::q_rotate(bliss::q_conjugate(b->q), Vec3fp{ milli_fp(mu(eye[0] + d[0] * t - b->c[0])), milli_fp(mu(eye[1] + d[1] * t - b->c[1])),
+                                                                                       milli_fp(mu(eye[2] + d[2] * t - b->c[2])) });
+                    if (bliss::fp_abs(l.x) <= b->half.x && bliss::fp_abs(l.y) <= b->half.y && bliss::fp_abs(l.z) <= b->half.z) { truth = b->e; break; }
+                }
+            RayHit h;
+            const int got = physics().raycast(eye, d, 4.f, Q_ITEMS, -1, &h) ? h.entity : -1;
+            float bt = 4.f; int be = -1;
+            for (const B& b : all) {
+                const float* q0 = game::world_render_pos(b.e);
+                const float r = float(I(b.e)->radius) / 1000.f, ox = eye[0] - q0[0], oy = eye[1] - q0[1], oz = eye[2] - q0[2];
+                const float q = ox * d[0] + oy * d[1] + oz * d[2], disc = q * q - (ox * ox + oy * oy + oz * oz - r * r);
+                if (disc >= 0 && -q - std::sqrt(disc) > 0 && -q - std::sqrt(disc) < bt) { bt = -q - std::sqrt(disc); be = b.e; }
+            }
+            ++lines; agree += got == truth; if (truth >= 0) { ++on; old_agree += be == truth; }
+        }
+        std::printf("the mess: %d lines of sight, %d on a thing; the ray and the slow way agree on %d; of those on a thing the old spheres had %d right\n", lines, on, agree, old_agree);
+        CHECK(on > 100);
+        CHECK(agree * 1000 >= lines * 985);                  // (the slow way steps 2 mm: an edge grazed between two steps)
+        // ---- what it costs, a frame: the aim's ray ----
+        const auto t0 = std::chrono::steady_clock::now();
+        for (int k = 0; k < 400; ++k) {
+            const float ya = float(k) * 0.0157f, d[3] = { std::sin(ya) * 0.9f, -0.43589f, std::cos(ya) * 0.9f };
+            RayHit h;
+            physics().raycast(eye, d, 2.5f, Q_ITEMS, -1, &h);
+        }
+        const double now_ms = std::chrono::duration<double, std::milli>(std::chrono::steady_clock::now() - t0).count() / 400.0;
+        const auto t1 = std::chrono::steady_clock::now();    // (as it was: each thing's sphere)
+        float sink = 0.f;
+        for (int k = 0; k < 400; ++k) {
+            const float ya = float(k) * 0.0157f, d[3] = { std::sin(ya) * 0.9f, -0.43589f, std::cos(ya) * 0.9f };
+            for (u32 i = 0, n = comps.instance_count(u32(T.item)); i < n; ++i) {
+                const int e = comps.instance_entity(u32(T.item), i);
+                if (!in_world(e)) continue;
+                const auto* it = static_cast<const ItemState*>(comps.instance_state(u32(T.item), i));
+                const float* q0 = game::world_render_pos(e);
+                const float r = float(it->radius) / 1000.f, ox = eye[0] - q0[0], oy = eye[1] - q0[1], oz = eye[2] - q0[2];
+                const float q = ox * d[0] + oy * d[1] + oz * d[2], disc = q * q - (ox * ox + oy * oy + oz * oz - r * r);
+                if (disc >= 0) sink += std::sqrt(disc);
+            }
+        }
+        std::printf("the aim's ray over the room's things: %.3f ms each (the spheres: %.3f ms%s; %d things near)\n", now_ms,
+                    std::chrono::duration<double, std::milli>(std::chrono::steady_clock::now() - t1).count() / 400.0, sink < 0 ? " " : "", int(all.size()));
+    }
+}
+#include "slice_menus.inc"
+#include "slice_flung.inc"
 static const char* turning_snap_path() {
     const char* e = std::getenv("MM_SLICE_SAVE_TURNING");
     return e && *e ? e : MM_PROJECT_DIR "/../build/slice-snapshots/turning.snap";
@@ -1879,6 +2055,9 @@ static void ending_try(const char* who, const char* id) {
                 ending_name(before), ending_name(lib->ending), int(lib->run_end), int(lib->wheel_ready), int(lib->turning));
 }
 
+#include "slice_voice.inc"
+#include "slice_gains.inc"
+#include "slice_mark.inc"
 // ======================================================================================================== THE SECTION RUNNER
 // (design ruling, 2026-12-10: most changes need a few sections, not 3 hours.) Each top-level section of main is a SECTION_BLOCK(N, label),
 // N counted from 1 in file order. A FULL run writes a checkpoint at each section's start -- the world as a SAVE
@@ -2039,6 +2218,122 @@ int main() {
         std::printf("mm_slice: %d checks, %d failed\n", g_checks, g_fail);
         return g_fail;
     }
+    if (const char* th = std::getenv("MM_SLICE_THROWN_ONLY"); th && *th == '1') {   // (a v0.1.5 New Game Plus, its thrown things brought home)
+        thrown_check();
+        std::printf("mm_slice: %d checks, %d failed\n", g_checks, g_fail);
+        return g_fail;
+    }
+    if (const char* rc = std::getenv("MM_SLICE_REACH"); rc && *rc == '1') {   // (every item in the house, looked for from where a keeper walks)
+        g_pl = E("Librarian");
+        ticks(20);
+        lost_and_found();
+        if (const char* ss = std::getenv("MM_SLICE_REACH_SEEDS"); ss && *ss) {   // ...on floors the run's seed has shuffled: "1,2,3"
+            int bad = 0;
+            for (const char* c = ss; *c; c = std::strchr(c, ',') ? std::strchr(c, ',') + 1 : "") {
+                CHECK(load_scene());
+                g_pl = E("Librarian");
+                ticks(3);
+                std::unordered_map<int, Vec3fp> was;
+                auto& cs = game::W_comps();
+                for (u32 i = 0; i < cs.instance_count(u32(T.item)); ++i) {
+                    const int e = cs.instance_entity(u32(T.item), i);
+                    if (I(e)->mode == IM_LOOSE || I(e)->mode == IM_FALLING) was[e] = world_pos(e);
+                }
+                shuffle_house(i32(std::strtoul(c, nullptr, 10)));
+                const int b = house_reach();
+                // (and it IS shuffled, room by room: not the authored floor, which the check passes too)
+                std::map<std::string, std::pair<int, int>> by;
+                int moved = 0, all = 0;
+                for (const auto& [e, p] : was) {
+                    const Vec3fp d = world_pos(e) - p;
+                    const bool m = std::hypot(stuck_f(d.x), stuck_f(d.z)) > 0.5f;
+                    auto& r = by[room_at(p) >= 0 ? object_name(room_at(p)) : "-"];
+                    ++r.second; r.first += m; ++all; moved += m;
+                }
+                for (const auto& [nm, r] : by) std::printf("  (seed %s: %s: %d of %d things moved)\n", std::string(c, std::strcspn(c, ",")).c_str(), nm.c_str(), r.first, r.second);
+                std::printf("reach: seed %d: %d of %d things moved\n", int(std::strtoul(c, nullptr, 10)), moved, all);
+                CHECK(moved * 5 > all);                      // (a drift of hundreds finds no place so large and stays)
+                int still = 0;
+                for (const auto& [nm, r] : by) still += r.first == 0 && r.second > 20;
+                CHECK(still <= 1);                           // (the Vestibule: its box goes down to the Undercroft, and it has never been shuffled)
+                std::printf("reach: seed %d: %d out of reach\n", int(std::strtoul(c, nullptr, 10)), b);
+                bad += b;
+            }
+            CHECK_EQ(bad, 0);
+            std::printf("mm_slice: %d checks, %d failed\n", g_checks, g_fail);
+            return g_fail;
+        }
+        CHECK_EQ(house_reach(), 0);
+        // ...and in a save from before any of it was put right (v0.1.2's), loaded as the game loads one
+        const std::vector<unsigned char> old = stuck_file(MM_PROJECT_DIR "/../tests/fixtures/saves/v012_stuck_in_chair.sav");
+        CHECK(!old.empty() && load_scene() && bliss_deserialize_now(old.data(), int(old.size())) != 0);
+        save_after_load(0);
+        g_pl = E("Librarian");
+        game::world_cmd_game(OP_PAUSE, g_pl, 0, 0, 0, 0);
+        ticks(3);
+        CHECK_EQ(house_reach(), 0);
+        std::printf("mm_slice: %d checks, %d failed\n", g_checks, g_fail);
+        return g_fail;
+    }
+    if (const char* ld = std::getenv("MM_SLICE_LID_ONLY"); ld && *ld == '1') {   // (the Book Drop's lid: seconds)
+        g_pl = E("Librarian");
+        drop_lid_check();
+        std::printf("mm_slice: %d checks, %d failed\n", g_checks, g_fail);
+        return g_fail;
+    }
+    if (const char* vo = std::getenv("MM_SLICE_VOICE_ONLY"); vo && *vo == '1') {   // (the narration: a minute)
+        voice_check();
+        std::printf("mm_slice: %d checks, %d failed\n", g_checks, g_fail);
+        return g_fail;
+    }
+    if (const char* mk = std::getenv("MM_SLICE_MARK_ONLY"); mk && *mk == '1') {   // (Mark Shelf's steps: seconds)
+        mark_check();
+        spent_check();
+        std::printf("mm_slice: %d checks, %d failed\n", g_checks, g_fail);
+        return g_fail;
+    }
+    if (const char* gn = std::getenv("MM_SLICE_GAINS_ONLY"); gn && *gn == '1') {   // (the "+1" by the counters: seconds)
+        gains_check();
+        colours_check();
+        std::printf("mm_slice: %d checks, %d failed\n", g_checks, g_fail);
+        return g_fail;
+    }
+    if (const char* lb = std::getenv("MM_SLICE_LABELS_ONLY"); lb && *lb == '1') {   // (the cases' labels: seconds)
+        g_pl = E("Librarian");
+        labels_check();
+        std::printf("mm_slice: %d checks, %d failed\n", g_checks, g_fail);
+        return g_fail;
+    }
+    if (const char* nm = std::getenv("MM_SLICE_NAMES_ONLY"); nm && *nm == '1') {   // (what the hover calls things, the chair's drawer, a board let go: seconds)
+        g_pl = E("Librarian");
+        names_check();
+        chair_drawer_check();
+        board_check();
+        std::printf("mm_slice: %d checks, %d failed\n", g_checks, g_fail);
+        return g_fail;
+    }
+    if (const char* pr = std::getenv("MM_SLICE_PROMPTS_ONLY"); pr && *pr == '1') {   // (what hung in older saves, and every prompt looked at: seconds)
+        strays_check();
+        wheels_check();
+        CHECK(load_scene());
+        g_pl = E("Librarian");
+        prompts_check();
+        std::printf("mm_slice: %d checks, %d failed\n", g_checks, g_fail);
+        return g_fail;
+    }
+    if (const char* mn = std::getenv("MM_SLICE_MENUS_ONLY"); mn && *mn == '1') {   // (the menus before and after a load: seconds)
+        g_pl = E("Librarian");
+        menus_after_load_check();
+        unfound_names_check();
+        std::printf("mm_slice: %d checks, %d failed\n", g_checks, g_fail);
+        return g_fail;
+    }
+    if (const char* fl = std::getenv("MM_SLICE_FLUNG_ONLY"); fl && *fl == '1') {   // (a box taken from under a book: seconds)
+        flung_check();
+        flung_heaps();
+        std::printf("mm_slice: %d checks, %d failed\n", g_checks, g_fail);
+        return g_fail;
+    }
     if (const char* sk = std::getenv("MM_SLICE_STUCK_ONLY"); sk && *sk == '1') {   // (the same, checked: seconds)
         g_pl = E("Librarian");
         stuck_check();
@@ -2049,6 +2344,12 @@ int main() {
         g_pl = E("Librarian");
         std::printf("mm_slice: %d walks ended stuck\n", stuck_repro());
         return 0;
+    }
+    if (const char* po = std::getenv("MM_SLICE_PICK_ONLY"); po && *po == '1') {   // (the pick and the sizes alone: seconds)
+        g_pl = E("Librarian");
+        pick_and_size_check();
+        std::printf("mm_slice: %d checks, %d failed\n", g_checks, g_fail);
+        return g_fail;
     }
     if (const char* os = std::getenv("MM_SLICE_OLD_SAVES_ONLY"); os && *os == '1') {   // (old saves alone: seconds, not a run)
         old_saves_load();
@@ -3366,11 +3667,66 @@ int main() {
             put_player(X(E("Room: Vestibule"), 0), X(E("Room: Vestibule"), 2));
             ticks(2);
             idle_fall_check();                                     // ... and when it opens, an idle keeper falls
+            {   // (the Book Drop's lid: it loads, so the world is put back after)
+                const int n = bliss_snapshot_write();
+                CHECK(n > 0);
+                const std::vector<unsigned char> was(bliss_snapshot_buffer(), bliss_snapshot_buffer() + (n > 0 ? n : 0));
+                drop_lid_check();
+                CHECK(load_scene());
+                ticks(20);
+                g_pl = E("Librarian");
+                lost_and_found();
+                CHECK_EQ(house_reach(), 0);                  // (every item in the house, within a keeper's reach)
+                thrown_check();
+                if (n > 0) { std::memcpy(bliss_snapshot_buffer(), was.data(), was.size()); CHECK(bliss_snapshot_restore(n)); }
+                g_pl = E("Librarian");
+            }
+            {   // (a box taken from under a heap: it loads, so the world is put back after)
+                const int n = bliss_snapshot_write();
+                CHECK(n > 0);
+                const std::vector<unsigned char> was(bliss_snapshot_buffer(), bliss_snapshot_buffer() + (n > 0 ? n : 0));
+                flung_check();
+                flung_heaps();
+                if (n > 0) { std::memcpy(bliss_snapshot_buffer(), was.data(), was.size()); CHECK(bliss_snapshot_restore(n)); }
+                g_pl = E("Librarian");
+            }
+            {   // (the cases' labels: it loads, so the world is put back after)
+                const int n = bliss_snapshot_write();
+                CHECK(n > 0);
+                const std::vector<unsigned char> was(bliss_snapshot_buffer(), bliss_snapshot_buffer() + (n > 0 ? n : 0));
+                labels_check();
+                if (n > 0) { std::memcpy(bliss_snapshot_buffer(), was.data(), was.size()); CHECK(bliss_snapshot_restore(n)); }
+                g_pl = E("Librarian");
+            }
+            {   // (the menus before and after a load: it loads, so the world is put back after)
+                const int n = bliss_snapshot_write();
+                CHECK(n > 0);
+                const std::vector<unsigned char> was(bliss_snapshot_buffer(), bliss_snapshot_buffer() + (n > 0 ? n : 0));
+                menus_after_load_check();
+                if (n > 0) { std::memcpy(bliss_snapshot_buffer(), was.data(), was.size()); CHECK(bliss_snapshot_restore(n)); }
+                g_pl = E("Librarian");
+            }
+            {   // (the narration: it loads, so the world is put back after)
+                const int n = bliss_snapshot_write();
+                CHECK(n > 0);
+                const std::vector<unsigned char> was(bliss_snapshot_buffer(), bliss_snapshot_buffer() + (n > 0 ? n : 0));
+                voice_check();
+                if (n > 0) { std::memcpy(bliss_snapshot_buffer(), was.data(), was.size()); CHECK(bliss_snapshot_restore(n)); }
+                g_pl = E("Librarian");
+            }
             {   // (the toppled chair and "I'm stuck": it loads a save of its own, so the world is put back after)
                 const int n = bliss_snapshot_write();
                 CHECK(n > 0);
                 const std::vector<unsigned char> was(bliss_snapshot_buffer(), bliss_snapshot_buffer() + (n > 0 ? n : 0));
                 stuck_check();
+                if (n > 0) { std::memcpy(bliss_snapshot_buffer(), was.data(), was.size()); CHECK(bliss_snapshot_restore(n)); }
+                g_pl = E("Librarian");
+            }
+            {   // (the pick, and the sizes in the hands: it lays a pile of its own, so the world is put back after)
+                const int n = bliss_snapshot_write();
+                CHECK(n > 0);
+                const std::vector<unsigned char> was(bliss_snapshot_buffer(), bliss_snapshot_buffer() + (n > 0 ? n : 0));
+                pick_and_size_check();
                 if (n > 0) { std::memcpy(bliss_snapshot_buffer(), was.data(), was.size()); CHECK(bliss_snapshot_restore(n)); }
                 g_pl = E("Librarian");
             }
@@ -6139,6 +6495,24 @@ static int old_saves_load() {
         CHECK(rep.correct_after >= rep.correct_before);             // (the lead: every book put right stays put right)
         CHECK(rep.shelved_after >= rep.shelved_before - 6);
         CHECK(rep.loosened <= 6);
+        // AND EACH STANDS WHERE ITS SLOT IS NOW, turned as it is (the registers' and Wen's slots moved: a save from before has
+        // their books at the old places, over the shelf's edge and across the bays)
+        int astray = 0, seated = 0;
+        for (u32 i = 0, n = comps.instance_count(u32(T.item)); i < n; ++i) {
+            const auto* it = static_cast<const ItemState*>(comps.instance_state(u32(T.item), i));
+            if (it->mode != IM_SLOTTED || it->slot < 0 || !comps.has(u32(T.slot), it->slot)) continue;
+            ++seated;
+            const bliss::Transform &a = game::W_entities().world(comps.instance_entity(u32(T.item), i)), &b = game::W_entities().world(it->slot);
+            const Vec3fp d = a.pos - b.pos;
+            const i64 mx = fp_milli(d.x), my = fp_milli(d.y), mz = fp_milli(d.z);
+            const i64 dot = (i64(fp_milli(a.rot.x)) * fp_milli(b.rot.x) + i64(fp_milli(a.rot.y)) * fp_milli(b.rot.y) +
+                             i64(fp_milli(a.rot.z)) * fp_milli(b.rot.z) + i64(fp_milli(a.rot.w)) * fp_milli(b.rot.w)) / 1000;
+            if (mx * mx + my * my + mz * mz <= 30 * 30 && (dot >= 996 || dot <= -996)) continue;
+            if (++astray <= 5) std::printf("  (old save %s: %s is not at its slot, %s)\n", name.c_str(),
+                                           object_name(comps.instance_entity(u32(T.item), i)), object_name(it->slot));
+        }
+        std::printf("  (old save %s: %d shelved books at their slots, %d astray)\n", name.c_str(), seated - astray, astray);
+        CHECK_EQ(astray, 0);
         // THE OBJECTIVES CAUGHT UP (save version 4): a save from before them past the tutorial (checkpoint 40, the Chandlery,
         // and the one after the ending) has the tutorial done and Mark Shelf known; the start's has the first book still to do
         {

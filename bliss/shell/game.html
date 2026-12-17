@@ -183,7 +183,7 @@ function webgpuGate() {
     return new Promise(go => BlissDiag.show('nowebgpu', {
       title: 'This game needs WebGPU',
       message: ['Your browser could not start WebGPU (' + GPU_FALLBACK + '). The game can still run with basic ' +
-                'graphics (WebGL2): simpler lighting, no lamp shadows.'],
+                'graphics (WebGL2), but it will look plain and unfinished: many objects without their textures, simple light and no shadows.'],
       hints: GPU_HINTS,
       actions: [{ id: 'continue', label: 'Continue with basic graphics', primary: true, run: () => { BlissDiag.hide(); go(); } },
                 { id: 'reload', label: 'Try again', run: () => location.reload() }] }));
@@ -304,14 +304,18 @@ function initWebGL2() {
     in vec3 vN; in vec3 vC; in vec3 vW; in vec2 vUV;
     uniform vec3 uEye; uniform sampler2D uTex; uniform float uUseTex;
     uniform vec3 uLightDir; uniform vec3 uLightCol;
+    uniform float uRegions;
     out vec4 frag;
     void main() {
+      // a face of a material's REGION (docs/lighting.md ▸ Material regions): this model has none, and draws the body only
+      // (just past 1: a body face may run to U = 1 exactly, and its edge pixels round up to it)
+      if (uRegions > 0.5 && vUV.x > 1.0001 && vUV.x < 3.0) discard;
       vec3 n = normalize(vN);
       vec3 l = normalize(uLightDir);
       vec3 v = normalize(uEye - vW);
       vec3 base = mix(vC, texture(uTex, vUV).rgb * (0.62 + 0.55 * vC), uUseTex);
       float diff = max(dot(n, l), 0.0);
-      float rim = pow(1.0 - max(dot(n, v), 0.0), 2.5);
+      float rim = pow(clamp(1.0 - dot(n, v), 0.0, 1.0), 2.5);
       vec3 c = base * (0.25 + 0.9 * diff * uLightCol) + base * rim * mix(1.6, 0.9, uUseTex);
       frag = vec4(c, 1.0);
     }`);
@@ -322,6 +326,7 @@ function initWebGL2() {
     useTex: gl.getUniformLocation(GL.meshProg, 'uUseTex'),
     lightDir: gl.getUniformLocation(GL.meshProg, 'uLightDir'),
     lightCol: gl.getUniformLocation(GL.meshProg, 'uLightCol'),
+    regions: gl.getUniformLocation(GL.meshProg, 'uRegions'),
   };
   GL.whiteTex = gl.createTexture();
   gl.bindTexture(gl.TEXTURE_2D, GL.whiteTex);
@@ -773,7 +778,20 @@ function pollEnvironment() {
   }
   syncSky();
 }
-function renderGL(sprites) {
+// does the material (its name's table index; the WebGL2 draw) name regions? Kept once its .bmat is in
+const REGION_MATS = new Map();
+function matHasRegions(nameIdx) {
+  const was = REGION_MATS.get(nameIdx);
+  if (was !== undefined) return was;
+  const def = STREAM.defs.get(tableStr(nameIdx));
+  if (!def) return false;
+  const r = Array.isArray(def.regions) && def.regions.some(n => typeof n === 'string' && n);
+  REGION_MATS.set(nameIdx, r);
+  return r;
+}
+// the game covers the whole view with an opaque UI this frame (world_view_covered): the 3D view is not drawn
+const viewCovered = () => !!(Module._bliss_view_covered && Module._bliss_view_covered());
+function renderGL(sprites, covered) {
   // a skinned mesh's sockets, told to the engine once it is loaded (Attach; either backend)
   if (typeof BlissLighting !== 'undefined' && BlissLighting.sendSockets) BlissLighting.sendSockets(Module, meshIds);
   if (GL.backend === 'webgpu') {
@@ -786,6 +804,7 @@ function renderGL(sprites) {
     // the ADVANCED lighting model's inputs (null for a simple project): shell/rhi_lighting.js
     // texture streaming: fetch the materials the drawn rooms use (both lighting models read them)
     if (typeof BlissLighting !== 'undefined' && BlissLighting.stream) BlissLighting.stream(Module, tableStr);
+    if (covered) { if (BlissWebGPU.landUploads) BlissWebGPU.landUploads(); drawCalls = 0; return; }   // (what it needs goes on arriving)
     const LX = typeof BlissLighting !== 'undefined' ? BlissLighting.frameInputs(Module, GL.backend, tableStr, meshIds) : null;
     BlissWebGPU.outlines(Module);                        // world_outline_set's objects, as drawn this frame
     drawCalls = BlissWebGPU.render(VP, EYE, ENV, inst, dl, glMeshFor, devicePixelRatio, sprites, LX);
@@ -793,6 +812,7 @@ function renderGL(sprites) {
   }
   const gl = GL.gl; if (!gl) return;
   drawCalls = 0;
+  if (covered) return;
   const n = Module._bliss_render_instance_count();
   const ptr = Module._bliss_render_instances();
   const inst = Module.HEAPF32.subarray(ptr >> 2, (ptr >> 2) + n * INST_FLOATS);
@@ -824,7 +844,7 @@ function renderGL(sprites) {
   gl.activeTexture(gl.TEXTURE0);
   const dlPtr = Module._bliss_render_draw_list() >> 2;
   const dl = Module.HEAP32;
-  const cmdCount = dl[dlPtr];
+  const cmdCount = dl[dlPtr], dm = Module._bliss_render_draw_materials ? Module._bliss_render_draw_materials() >> 2 : 0;
   for (let c = 0; c < cmdCount; c++) {
     const mesh = dl[dlPtr + 1 + c*3], first = dl[dlPtr + 2 + c*3], count = dl[dlPtr + 3 + c*3];
     const m = GL.meshes[glMeshFor(mesh)] || GL.meshes[0];
@@ -832,6 +852,7 @@ function renderGL(sprites) {
     bindInstances(gl, first * INST_FLOATS * 4);
     gl.bindTexture(gl.TEXTURE_2D, m.tex || GL.whiteTex);
     gl.uniform1f(GL.uni.useTex, m.tex ? 1 : 0);
+    gl.uniform1f(GL.uni.regions, dm && matHasRegions(dl[dm + c]) ? 1 : 0);
     if (m.indexed) gl.drawElementsInstanced(gl.TRIANGLES, m.count, gl.UNSIGNED_SHORT, 0, count);
     else gl.drawArraysInstanced(gl.TRIANGLES, 0, m.count, count);
     drawCalls++;
@@ -955,13 +976,13 @@ function spriteDataUri(packed) {
 function spriteImage(nameIdx) {
   return spriteImageByName(UTF8ToString(Module._bliss_table_str(nameIdx | 0)) || 'square');
 }
-// THE READING VIEW'S PLACEHOLDER PAPER (shell/reading.inc): sprites named "@parchment_spread"
-// (an open book, 1600 x 1000) and "@parchment_scroll" (a sheet between two rollers, 900 x 1400) are
-// painted here, procedurally and the same every time, until art's backgrounds replace them in a
+// THE DOCUMENT VIEW'S PLACEHOLDER PAPER (shell/docview.inc): sprites named "@paper_spread"
+// (two facing pages, 1600 x 1000) and "@paper_single" (one sheet, 900 x 1400) are
+// painted here, procedurally and the same every time, until a project's own backgrounds replace them in a
 // layout's "image". The same block is in shell/game.html and shell/editor.html.
-function parchmentDataUri(name) {
-  const scroll = name === '@parchment_scroll';
-  const W = scroll ? 900 : 1600, H = scroll ? 1400 : 1000;
+function paperDataUri(name) {
+  const single = name === '@paper_single';
+  const W = single ? 900 : 1600, H = single ? 1400 : 1000;
   const c = document.createElement('canvas'); c.width = W; c.height = H;
   const g = c.getContext('2d');
   let seed = 0x9e3779b9;                                 // a fixed seed: the same paper every time
@@ -992,8 +1013,8 @@ function parchmentDataUri(name) {
     g.fillStyle = u; g.fillRect(x, y, w, h);
     g.restore();
   };
-  if (!scroll) {
-    g.fillStyle = 'rgba(40,24,12,0.9)';                  // the boards under the pages
+  if (!single) {
+    g.fillStyle = 'rgba(40,24,12,0.9)';                  // the cover under the pages
     g.beginPath(); g.roundRect(40, 30, W - 80, H - 60, 18); g.fill();
     for (let k = 3; k >= 0; k--) {                       // the page block's edges
       g.fillStyle = `rgb(${200 - k * 12},${182 - k * 12},${140 - k * 12})`;
@@ -1006,22 +1027,7 @@ function parchmentDataUri(name) {
     gut.addColorStop(0.5, 'rgba(40,22,10,0.45)'); gut.addColorStop(0.55, 'rgba(60,35,15,0.28)'); gut.addColorStop(1, 'rgba(60,35,15,0)');
     g.fillStyle = gut; g.fillRect(W / 2 - 90, 46, 180, H - 98);
   } else {
-    paper(110, 120, W - 220, H - 240, 4);
-    const roller = (y) => {                              // a wooden roller with its knobs
-      const r = g.createLinearGradient(0, y - 34, 0, y + 34);
-      r.addColorStop(0, '#2a170b'); r.addColorStop(0.35, '#7a4a24'); r.addColorStop(0.55, '#5a3418'); r.addColorStop(1, '#1e1007');
-      g.fillStyle = r; g.beginPath(); g.roundRect(70, y - 34, W - 140, 68, 30); g.fill();
-      for (const kx of [48, W - 48]) {
-        const k = g.createRadialGradient(kx - 8, y - 8, 4, kx, y, 30);
-        k.addColorStop(0, '#a8763f'); k.addColorStop(1, '#2a170b');
-        g.fillStyle = k; g.beginPath(); g.arc(kx, y, 30, 0, Math.PI * 2); g.fill();
-      }
-      const curl = g.createLinearGradient(0, y < H / 2 ? y + 34 : y - 90, 0, y < H / 2 ? y + 90 : y - 34);   // the paper curling onto it
-      curl.addColorStop(0, y < H / 2 ? 'rgba(70,40,15,0.35)' : 'rgba(70,40,15,0)');
-      curl.addColorStop(1, y < H / 2 ? 'rgba(70,40,15,0)' : 'rgba(70,40,15,0.35)');
-      g.fillStyle = curl; g.fillRect(110, y < H / 2 ? y + 34 : y - 90, W - 220, 56);
-    };
-    roller(120); roller(H - 120);
+    paper(40, 40, W - 80, H - 80, 8);
   }
   return c.toDataURL('image/png');
 }
@@ -1029,9 +1035,9 @@ function parchmentDataUri(name) {
 function spriteImageByName(name, urgent) {
   if (!SPRITE_IMG.has(name)) {
     const img = new Image();
-    if (urgent) img.fetchPriority = 'high';          // ahead of the packs still coming (a book opened on a cold load)
-    if (name.startsWith('@parchment')) {             // the reading view's placeholder paper
-      img.src = parchmentDataUri(name);
+    if (urgent) img.fetchPriority = 'high';          // ahead of the packs still coming (a document opened on a cold load)
+    if (name.startsWith('@paper')) {             // the document view's placeholder paper
+      img.src = paperDataUri(name);
       SPRITE_IMG.set(name, img);
       return img;
     }
@@ -1460,6 +1466,13 @@ function buildSpriteBatch() {
 }
 function renderViewport() {
   refreshCamera();
+  if (viewCovered()) {                    // only the UI
+    renderGL(null, true);
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    selrect.style.display = 'none';
+    renderBlissUI();
+    return;
+  }
   const batch = buildSpriteBatch();       // the world sprites, for the GPU (null: the 2D painter below)
   renderGL(batch);
   ctx.clearRect(0, 0, canvas.width, canvas.height);
@@ -1625,6 +1638,15 @@ function persistFlush() {
 //   2 COVER    fill, aspect kept, overflow cropped — which needs the scissor.
 // The clip is the node's own rounded rect, so a rounded panel rounds its art
 // too instead of poking square corners out through the border.
+// A DASHED BORDER (UiImage.border_dash): dash and gap alike, as near `dash` long as fits a whole number
+// of them into the rounded rect's outline, so the last gap meets the first dash. Device px. Clear it
+// with setLineDash([]) after the stroke.
+function uiBorderDash(c2, w, h, rad, dash) {
+  const r = Math.max(0, Math.min(rad, w / 2, h / 2));
+  const around = 2 * (w + h) - 8 * r + 2 * Math.PI * r;
+  const len = around / (2 * Math.max(2, Math.round(around / (2 * dash))));
+  c2.setLineDash([len, len]);
+}
 function drawUiTexture(c2, nameIdx, x, y, w, h, rad, fit, r, g, b, a) {
   if (a <= 0.002 || w <= 0 || h <= 0) return;
   const img = spriteImage(nameIdx);
@@ -1658,14 +1680,15 @@ const RICH_DEC = new TextDecoder();
 const richFamily = f => !f ? RICH_FONT : (/[,"']/.test(f) || !/\s/.test(f)) ? f : `"${f}"`;
 const richFont = (italic, weight, size, family) => `${italic ? 'italic ' : ''}${weight} ${size}px ${richFamily(family)}`;
 const RICH_MEASURE = { ctx: null, cache: new Map() };
-function richMeasure(family, size, weight, italic, text) {
+function richMeasure(family, size, weight, italic, text, spacing) {
   const c = RICH_MEASURE.ctx || (RICH_MEASURE.ctx = document.createElement('canvas').getContext('2d'));
   const font = richFont(italic, weight, size, family);
-  const key = font + '\u0001' + text;
+  const key = font + (spacing ? '\u0001' + spacing : '') + '\u0001' + text;
   let w = RICH_MEASURE.cache.get(key);
   if (w === undefined) {
     c.font = font;
-    w = c.measureText(text).width;
+    c.letterSpacing = (spacing || 0) + 'px';
+    w = Math.max(0, c.measureText(text).width);
     if (RICH_MEASURE.cache.size > 60000) RICH_MEASURE.cache.clear();
     RICH_MEASURE.cache.set(key, w);
   }
@@ -1694,18 +1717,31 @@ function fontBytesFromBase64(b64) {
   for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i);
   return u.buffer;
 }
+// An entry's "features" (["lnum", "ss01", "cv05=2"]: OpenType tags, each on, or at a value) as the
+// FontFace descriptor, so every text drawn or measured in that family has them. A tag that is not
+// four letters or digits is named in a warning and left out.
+function fontFeatureCss(list, family) {
+  const out = [];
+  for (const t of Array.isArray(list) ? list : list ? [list] : []) {
+    const m = /^([A-Za-z0-9]{4})(?:=(\d{1,3}))?$/.exec(String(t).trim());
+    if (m) out.push(`"${m[1]}" ${m[2] === undefined ? 1 : +m[2]}`);
+    else console.warn(`[bliss] font "${family}": "${t}" is not an OpenType feature tag; left out`);
+  }
+  return out.join(', ') || 'normal';
+}
 async function loadProjectFonts(list, bytesFor) {
   if (!Array.isArray(list) || !list.length || typeof FontFace === 'undefined' || !document.fonts) return;
   await Promise.all(list.map(async e => {
     const family = String((e && e.family) || '').trim(), src = String((e && (e.src || e.file)) || '');
-    const key = family + '|' + src + '|' + (e && e.weight) + '|' + (e && e.style);
+    const key = family + '|' + src + '|' + (e && e.weight) + '|' + (e && e.style) + '|' + (e && e.features);
     if (PROJECT_FONTS.keys.has(key)) return;             // this page has it already
     try {
       if (!family) throw new Error('the entry names no family');
       const buf = await bytesFor(e);
       if (!buf) throw new Error('no such file');
       const face = new FontFace(family, buf, { weight: String((e && e.weight) || '100 900'),
-                                               style: String((e && e.style) || 'normal') });
+                                               style: String((e && e.style) || 'normal'),
+                                               featureSettings: fontFeatureCss(e && e.features, family) });
       await face.load();
       document.fonts.add(face);
       PROJECT_FONTS.keys.add(key);
@@ -1739,7 +1775,7 @@ function richPage(node) {
     styles.push({ family: UTF8ToString(Module._bliss_ui_rich_family(node, F[sp])), size: F[sp + 1],
                   weight: F[sp + 2], italic: F[sp + 3] > 0, u: F[sp + 4] > 0,
                   fill: `rgba(${F[sp + 5] * 255 | 0},${F[sp + 6] * 255 | 0},${F[sp + 7] * 255 | 0},${F[sp + 8]})`,
-                  rgba: [F[sp + 5], F[sp + 6], F[sp + 7], F[sp + 8]] });
+                  rgba: [F[sp + 5], F[sp + 6], F[sp + 7], F[sp + 8]], ls: F[sp + 9] });
   }
   const frags = [];
   const nf = Module._bliss_ui_rich_frag_count(node), FS = Module._bliss_ui_rich_frag_stride();
@@ -1758,7 +1794,7 @@ function richPage(node) {
   return (RICH_CACHE[node] = { rev, page, styles, frags });
 }
 function drawRich(c2, node, x, y, d) {
-  // INK ON PAPER (UiRichText "blend", the reading view): the letters multiply what is under them
+  // INK ON PAPER (UiRichText "blend", the document view): the letters multiply what is under them
   if (Module._bliss_ui_rich_blend && Module._bliss_ui_rich_blend(node)) {
     c2.save(); c2.globalCompositeOperation = 'multiply';
     try { drawRichPage(c2, node, x, y, d); } finally { c2.restore(); }
@@ -1788,7 +1824,9 @@ function drawRichPage(c2, node, x, y, d) {
     const fs = richFont(st.italic, st.weight, st.size * s, st.family);
     if (fs !== font) { c2.font = fs; font = fs; }
     c2.fillStyle = st.fill;
+    if (st.ls) c2.letterSpacing = st.ls * st.size * s + 'px';
     c2.fillText(f.text, x + f.x * s, y + f.y * s);
+    if (st.ls) c2.letterSpacing = '0px';
     if (st.u) c2.fillRect(x + f.x * s, y + (f.y + st.size * 0.12) * s, f.w * s, Math.max(1, st.size * s / 15));
   }
 }
@@ -2081,6 +2119,8 @@ function drawUiTextArea(c2, F, o, x, y, w, h, d, nodeId, value, family) {
   const sub = (a, b) => UI_DEC.decode(B.bytes.subarray(a, b));
   const caret = F[o + 30], selLo = F[o + 31], selHi = F[o + 32];
   const ins = A.inset * d, lh = A.lineH * d, size = F[o + 19] * d;
+  const selRgb = a => Module._bliss_ui_draw_stride() > 51   // its own selection colour (UiTextArea sel_r ..)
+    ? `rgba(${Math.round(F[o + 49] * 255)},${Math.round(F[o + 50] * 255)},${Math.round(F[o + 51] * 255)},${a})` : `rgba(74,144,226,${a})`;
   const top = y + ins - A.scroll * d;
   const fg = a => `rgba(${F[o+9]*255|0},${F[o+10]*255|0},${F[o+11]*255|0},${a})`;
   c2.save();
@@ -2101,7 +2141,7 @@ function drawUiTextArea(c2, F, o, x, y, w, h, d, nodeId, value, family) {
       const xa = c2.measureText(sub(s, a)).width, xb = c2.measureText(sub(s, b)).width;
       // a selection that runs on past this line's end covers its newline too: a sliver
       const more = selHi > e && i + 1 < A.lines.length ? size * 0.3 : 0;
-      c2.fillStyle = 'rgba(74,144,226,0.45)';
+      c2.fillStyle = selRgb(0.45);
       c2.fillRect(x + ins + xa, ly, xb - xa + more, lh);
     }
     if (e > s) { c2.fillStyle = fg(F[o + 12]); c2.fillText(sub(s, e), x + ins, ly + lh / 2); }
@@ -2116,7 +2156,7 @@ function drawUiTextArea(c2, F, o, x, y, w, h, d, nodeId, value, family) {
     let cx = x + ins + c2.measureText(sub(A.lines[li][0], Math.min(caret, A.lines[li][1]))).width;
     if (uiPreedit) {                    // the composition, underlined, ahead of the caret
       const pw = c2.measureText(uiPreedit).width;
-      c2.fillStyle = 'rgba(74,144,226,0.18)';
+      c2.fillStyle = selRgb(0.18);
       c2.fillRect(cx, ly, pw, lh);
       c2.fillStyle = fg(F[o + 12]);
       c2.fillText(uiPreedit, cx, ly + lh / 2);
@@ -2135,7 +2175,6 @@ function drawUiTextArea(c2, F, o, x, y, w, h, d, nodeId, value, family) {
     }
   }
   c2.restore();
-  drawUiScrollbar(c2, x, y, w, h, d, A.content, A.scroll);
 }
 
 // A SCROLLBAR DRAWN FROM THE SAME NUMBERS THE LAYOUT USED. Slots 37..40 carry
@@ -2143,7 +2182,9 @@ function drawUiTextArea(c2, F, o, x, y, w, h, d, nodeId, value, family) {
 // units, so this needs no callback and cannot disagree with where the children
 // actually ended up. An indicator, not a control: dragging it is a gesture
 // nobody has asked for yet, and the wheel already works.
-function drawUiScrollbar(c2, x, y, w, h, d, contentCss, scrollCss) {
+// The rect is in device px, the content and the scroll in CSS px; rgb: the bar's colour, 'r,g,b' (a text
+// area's text colour, a viewport's bar colour).
+function drawUiScrollbar(c2, x, y, w, h, d, contentCss, scrollCss, rgb) {
   const view = h / d;
   if (!(contentCss > view + 0.5)) return;          // nothing to scroll: no bar
   const barW = 4 * d, pad = 2 * d;
@@ -2151,9 +2192,9 @@ function drawUiScrollbar(c2, x, y, w, h, d, contentCss, scrollCss) {
   const thumb = Math.max(16 * d, track * (view / contentCss));
   const t = Math.max(0, Math.min(1, scrollCss / (contentCss - view)));
   const bx = x + w - barW - pad;
-  c2.fillStyle = 'rgba(255,255,255,0.10)';
+  c2.fillStyle = `rgba(${rgb},0.10)`;
   c2.fillRect(bx, y + pad, barW, track);
-  c2.fillStyle = 'rgba(255,255,255,0.34)';
+  c2.fillStyle = `rgba(${rgb},0.34)`;
   c2.fillRect(bx, y + pad + (track - thumb) * t, barW, thumb);
 }
 
@@ -2192,12 +2233,13 @@ function uiFontCss(weight, size, fam) {
 }
 function renderBlissUI() {
   if (!Module._bliss_ui_draw_list) return;
-  readingSheet();
+  docviewSheet();
   if (Module._bliss_ui_text_rev) {
     const v = Module._bliss_ui_text_rev();
     if (v !== uiTextRev) {
       uiTextRev = v;
       for (const k of Object.keys(uiTextCache)) delete uiTextCache[k];
+      for (const k of Object.keys(uiFontCache)) delete uiFontCache[k];   // (a label's family too: a node given another one, or its id reused, kept the old)
     }
   }
   uiSyncKeyboardFocus();
@@ -2209,7 +2251,7 @@ function renderBlissUI() {
   // the day the engine adds a column, every label in this loop reads its
   // neighbour's number instead — the sprite buffer's exact bug.
   const S = Module._bliss_ui_draw_stride();
-  const sheet = READING_SHEET.on ? READING_SHEET.page : -1;      // a book whose art is not here yet
+  const sheet = DOCVIEW_SHEET.on ? DOCVIEW_SHEET.page : -1;      // a document whose background is not here yet
   for (let i = 0; i < count; i++) {
     const o = ptr + i * S;
     const type = F[o], state = F[o + 21], nodeId = F[o + 22] | 0;
@@ -2260,7 +2302,10 @@ function renderBlissUI() {
         ctx.lineWidth = F[o+17] * d;
         ctx.strokeStyle = state >= 1 && type === 3
           ? rgba(0.56, 0.78, 1, borA) : rgba(F[o+13], F[o+14], F[o+15], borA);
+        const dash = S > 48 ? F[o+48] * d : 0;
+        if (dash > 0) uiBorderDash(ctx, w, h, rad, dash);
         ctx.stroke();
+        if (dash > 0) ctx.setLineDash([]);
       }
     }
     if (type === 4) {                                // text entry field
@@ -2298,6 +2343,8 @@ function renderBlissUI() {
         // 1080p window and regular on a 720p one. The editor's own preview,
         // which never had the rule, disagreed with the game about both.
         ctx.font = uiFontCss(F[o+23], size, fam);
+        const ls = S > 47 ? F[o+47] : 0;                             // letter spacing, em (UiText.letter_spacing)
+        if (ls) ctx.letterSpacing = ls * size + 'px';
         ctx.textBaseline = 'middle';
         const align = type === 3 ? 1 : F[o+20];
         ctx.textAlign = align === 1 ? 'center' : align === 2 ? 'right' : 'left';
@@ -2314,10 +2361,11 @@ function renderBlissUI() {
         }
         ctx.fillStyle = rgba(F[o+9], F[o+10], F[o+11], F[o+12]);
         ctx.fillText(txt, tx, y + h / 2 + size * 0.05);
+        if (ls) ctx.letterSpacing = '0px';
       }
     }
-    if (F[o+38] > 0 && !(Module._bliss_reading_node && Module._bliss_reading_node(3) === (F[o+22] | 0)))   // (a reading scroll: its rollers are its bar)
-      drawUiScrollbar(ctx, x, y, w, h, d, F[o+38] * d, F[o+40] * d);
+    if (F[o+38] > 0 && !(Module._bliss_docview_node && Module._bliss_docview_node(3) === (F[o+22] | 0)))   // (the document view's scroll: no bar over its page)
+      drawUiScrollbar(ctx, x, y, w, h, d, F[o+38], F[o+40], `${F[o+9] * 255 | 0},${F[o+10] * 255 | 0},${F[o+11] * 255 | 0}`);
     if (clipped) ctx.restore();
     if (turned) ctx.restore();
   }
@@ -2327,6 +2375,26 @@ function renderBlissUI() {
 // bliss_captions_y() of the height: project.json "captions"), centred, oldest line first, each on
 // an ink plate, cream text at the player's size (20 px x the UI scale, never under the minimum),
 // with where the sound came from: "‹ " left, " ›" right, "(behind) ".
+// (A caption's rows and their widths are measured once, not every frame it is up: a word-by-word wrap is twenty or so
+//  measureText a frame. Kept for the captions on screen, by text, size and width)
+let captionRows = new Map();
+function captionWrap(ctx, t, size, room) {
+  const key = size + '|' + room + '|' + t;
+  let c = captionRows.get(key);
+  if (c) return c;
+  if (captionRows.size > 16) captionRows.clear();
+  const rows = [];
+  let cur = '';
+  for (const wd of t.split(' ')) {
+    const tryS = cur ? cur + ' ' + wd : wd;
+    if (cur && ctx.measureText(tryS).width > room) { rows.push(cur); cur = wd; } else cur = tryS;
+  }
+  if (cur) rows.push(cur);
+  c = { rows, w: Math.max(...rows.map(q => ctx.measureText(q).width)) };
+  captionRows.set(key, c);
+  captionWrap.made = (captionWrap.made || 0) + 1;                // (for tests: how many were measured)
+  return c;
+}
 function drawCaptions(ctx) {
   if (!Module._bliss_captions_count) return;
   const n = Module._bliss_captions_count();
@@ -2344,19 +2412,15 @@ function drawCaptions(ctx) {
     let t = UTF8ToString(Module._bliss_caption_text(i));
     const dir = Module._bliss_caption_dir(i);
     if (dir === -1) t = '\u2039 ' + t; else if (dir === 1) t = t + ' \u203a'; else if (dir === 2) t = '(behind) ' + t;
-    // a long caption wraps at 70% of the width
-    const words = t.split(' '), wrapped = [];
-    let cur = '';
-    for (const wd of words) { const tryS = cur ? cur + ' ' + wd : wd; if (cur && ctx.measureText(tryS).width > maxW - 2 * pad) { wrapped.push(cur); cur = wd; } else cur = tryS; }
-    if (cur) wrapped.push(cur);
-    lines.push({ rows: wrapped, a: Module._bliss_caption_alpha(i) });
+    const c = captionWrap(ctx, t, size, maxW - 2 * pad);   // a long caption wraps at 70% of the width
+    lines.push({ rows: c.rows, w: c.w, a: Module._bliss_caption_alpha(i) });
   }
   const lineH = size * 1.25;
   let total = 0;
   for (const l of lines) total += l.rows.length * lineH + 2 * pad * 0.6 + gap;
   let yy = H * Module._bliss_captions_y() - total;
   for (const l of lines) {
-    const bw = Math.min(maxW, Math.max(...l.rows.map(r => ctx.measureText(r).width)) + 2 * pad), bh = l.rows.length * lineH + 2 * pad * 0.6;
+    const bw = Math.min(maxW, l.w + 2 * pad), bh = l.rows.length * lineH + 2 * pad * 0.6;
     ctx.globalAlpha = l.a;
     ctx.fillStyle = 'rgba(10,10,14,0.82)';
     ctx.beginPath(); ctx.roundRect(W / 2 - bw / 2, yy, bw, bh, 0.3 * size); ctx.fill();
@@ -3249,36 +3313,40 @@ function actionsList() {
 //   actions     the project's input action table (replaces the engine's built-in one)
 //   caps        the engine's pool sizes, set before boot
 //   heaps       the engine's heap budgets (MB), set before boot (built pages: BLISS_HEAPS)
-// THE READING VIEW'S LAYOUTS (docs/reading.md ▸ Layouts): a project's assets/reading/<name>.json,
-// carried in the published index (a built page's BLISS_PROJECT), defined in the engine by name.
-// ART'S SIDECAR -> a layout: normalised [x0, y0, x1, y1] rects to the image's pixels; "spread" is a
-// book, "page" and "tablet" a page, "scroll" (or "scroll": true) a scroll; its ink and font are
-// HINTS, and a "text" block of the layout's own wins over them.
-// HELD by default (design ruling, 2026-11-30: the book is held in front of the camera, the world behind it):
-// "fit": "cover" or "contain" for a full-screen view. A held book is sized by its FORM ("form":
-// duodecimo .. folio, else the name's: reading_octavo.png is an octavo; or a "scale" of its own) at "hold" of the screen's height (0.8), its centre
+// THE DOCUMENT VIEW'S LAYOUTS (docs/docview.md ▸ Layouts): a project's assets/docview/<name>.json and its
+// backgrounds' sidecars, carried in the published index (a built page's BLISS_PROJECT) and defined in the engine by name.
+// A BACKGROUND'S SIDECAR -> a layout: normalised [x0, y0, x1, y1] rects to the image's pixels; "spread" is
+// two facing pages, "scroll" (or "scroll": true) one long page in a window, anything else a single page. Its
+// ink and font are HINTS, and a "text" block of the layout's own wins over them.
+// HELD by default (design ruling, 2026-11-30: a document is held in front of the camera, the world behind it):
+// "fit": "cover" or "contain" for a full-screen view. A held one is sized by its FORM: the project's own names and
+// scales (project.json "docview": { "forms": { "<form>": scale } }), by the sidecar's "form" or else the last part of the
+// image's name ("page_pocket" is a "pocket"), or a "scale" of its own, at "hold" of the screen's height (0.8), its centre
 // "hold_y" below the middle (0.04); "dim" (0.18) and "blur" (2.5 px at 1080 lines) for the world
 // behind, "sway" (1; 0 still), "grips" [[x, y], [x, y]] for the hands, fractions of the image.
+// The sidecar's "font" is a name in the project's table ("docview": { "fonts": { "<name>": "<families>" } }), or a family.
 // The type's size, when nothing gives one, follows the image's height: held, 2.6% over the form's
-// scale (so a small book holds fewer words, not smaller ones); full screen, 2.2% for a page, 2.6% for
+// scale (so a small form holds fewer words, not smaller ones); full screen, 2.2% for a page, 2.6% for
 // a scroll.
-const READING_FONTS = { garamond: '"EB Garamond", Garamond, "Palatino Linotype", "Book Antiqua", Georgia, serif',
-                        fell: '"IM Fell English", "EB Garamond", Garamond, "Palatino Linotype", Georgia, serif' };
-const READING_FORMS = { duodecimo: 0.75, octavo: 0.88, quarto: 0.95, folio: 1.08, ledger: 1.04, scroll: 1.15, tablet: 0.85 };
-function readingFromArt(A) {
+function docviewCfg(table, key) {
+  const t = (projectCfg('docview') || {})[table];
+  if (!t || typeof t !== 'object') return undefined;
+  const k = Object.keys(t).find(n => n.toLowerCase() === String(key).toLowerCase());
+  return k === undefined ? undefined : t[k];
+}
+function docviewFromSidecar(A) {
   const w = +(A.size && A.size[0]) || 0, h = +(A.size && A.size[1]) || 0;
-  const kind = (A.scroll === true || A.kind === 'scroll') ? 'scroll' : A.kind === 'spread' ? 'book' : 'page';
-  const pages = A.rects.slice(0, kind === 'book' ? 2 : 1)
+  const kind = (A.scroll === true || A.kind === 'scroll') ? 'scroll' : A.kind === 'spread' ? 'spread' : 'single';
+  const pages = A.rects.slice(0, kind === 'spread' ? 2 : 1)
     .map(r => [r[0] * w, r[1] * h, (r[2] - r[0]) * w, (r[3] - r[1]) * h]);
   const hint = {};
   if (A.ink) hint.ink = A.ink;
-  if (A.font) hint.font = READING_FONTS[String(A.font).toLowerCase()] || `"${A.font}", Garamond, Georgia, serif`;
+  if (A.font) hint.font = docviewCfg('fonts', A.font) || `"${A.font}", Georgia, serif`;
   const fit = A.fit || 'held';
-  // the form: the sidecar's "form", else its name's (art ships them as reading_<form>.png)
-  const form = String(A.form || (/^reading_([a-z]+)$/i.exec(String(A.image || '')) || [])[1] || '').toLowerCase();
-  const scale = +A.scale > 0 ? +A.scale : (READING_FORMS[form] || 1);
+  const form = A.form || String(A.image || '').split('_').pop();
+  const scale = +A.scale > 0 ? +A.scale : (+docviewCfg('forms', form) || 1);
   hint.size = fit === 'held' ? h * 0.026 / scale : h * (kind === 'scroll' ? 0.026 : 0.022);
-  // RULED pages (a ledger): "rule_pitch" and "rule_first", fractions of the image's height, one for
+  // RULED pages: "rule_pitch" and "rule_first", fractions of the image's height, one for
   // all pages or one per page; baselines then sit on the rules
   const perPage = v => (Array.isArray(v) ? v : [v, v]).map(x => (+x || 0) * h);
   return { kind, image: A.image, size: [w, h], pages, text: Object.assign(hint, A.text || {}),
@@ -3286,9 +3354,9 @@ function readingFromArt(A) {
            hold: A.hold, hold_y: A.hold_y, scale, blur: A.blur, sway: A.sway, grips: A.grips,
            rule_pitch: A.rule_pitch ? perPage(A.rule_pitch) : null, rule_first: A.rule_first ? perPage(A.rule_first) : null };
 }
-function applyReadingLayouts() {
-  const all = projectCfg('reading');
-  if (!all || typeof all !== 'object' || !Module._bliss_reading_define) return;
+function applyDocviewLayouts() {
+  const all = (projectCfg('docview') || {}).layouts;
+  if (!all || typeof all !== 'object' || !Module._bliss_docview_define) return;
   const rgba = (h, fallback) => {
     if (Array.isArray(h) && h.length === 4) return h.map(Number);
     const m = /^#?([0-9a-f]{6})([0-9a-f]{2})?$/i.exec(String(h || ''));
@@ -3298,7 +3366,7 @@ function applyReadingLayouts() {
   };
   for (const [name, L0] of Object.entries(all)) {
     if (!L0 || typeof L0 !== 'object') continue;
-    const L = Array.isArray(L0.rects) ? readingFromArt(L0) : L0;
+    const L = Array.isArray(L0.rects) ? docviewFromSidecar(L0) : L0;
     const t = L.text || {}, pages = Array.isArray(L.pages) ? L.pages : [], size = L.size || [0, 0];
     const rect = i => (Array.isArray(pages[i]) && pages[i].length === 4 ? pages[i] : [0, 0, 0, 0]).map(Number);
     const nums = [+size[0] || 0, +size[1] || 0, ...rect(0), ...rect(1),
@@ -3307,26 +3375,26 @@ function applyReadingLayouts() {
       ...rgba(t.ink, [0, 0, 0, 0]), ...rgba(L.backdrop, [0, 0, 0, -1]),
       ({ cover: 1, held: 2 })[L.fit] ?? 0,
       ...(Array.isArray(L.rule_pitch) ? L.rule_pitch : [0, 0]).map(Number), ...(Array.isArray(L.rule_first) ? L.rule_first : [0, 0]).map(Number),
-      // the held book (each < 0 or 0 = the engine's default)
+      // held (each < 0 or 0 = the engine's default)
       +L.hold || 0, L.hold_y !== undefined ? +L.hold_y : -1, +L.scale || 0, L.blur !== undefined ? +L.blur : -1, L.sway !== undefined ? +L.sway : -1,
       ...[0, 1].flatMap(g => Array.isArray(L.grips) && Array.isArray(L.grips[g]) ? L.grips[g].slice(0, 2).map(Number) : [-1, -1]), 0];
-    Module.HEAPF32.set(nums.map(Number), Module._bliss_reading_scratch() >> 2);
-    const ok = Module.ccall('bliss_reading_define', 'number', ['string', 'number', 'string', 'string', 'number', 'number'],
-      [name, ({ book: 0, page: 1, scroll: 2 })[L.kind] ?? 0, String(L.image || ''), String(t.font || ''),
-       Module._bliss_reading_scratch(), nums.length]);
-    if (!ok) console.warn('[bliss] reading layout "' + name + '" refused (its size, or a book without two pages)');
-    else if (L.image) READING_IMAGES.add(String(L.image));
+    Module.HEAPF32.set(nums.map(Number), Module._bliss_docview_scratch() >> 2);
+    const ok = Module.ccall('bliss_docview_define', 'number', ['string', 'number', 'string', 'string', 'number', 'number'],
+      [name, ({ spread: 0, single: 1, scroll: 2 })[L.kind] ?? 0, String(L.image || ''), String(t.font || ''),
+       Module._bliss_docview_scratch(), nums.length]);
+    if (!ok) console.warn('[bliss] document view: layout "' + name + '" refused (its size, or a spread without two pages)');
+    else if (L.image) DOCVIEW_IMAGES.add(String(L.image));
   }
-  // THE CUT-OUTS FETCHED AHEAD (FP-2, 2026-12-13: "blur, no book"): a layout's image loaded only when a book was
-  // first drawn, so the first read of a form showed the world blurred and no book until it came. Fetched once the
-  // FIRST LOAD HAS SETTLED (2026-12-14: 11 MB of it stood in the first load's way), one at a time, so a book opens on
-  // art already here. One opened before that asks for its own at once, on a plain sheet meanwhile (readingSheet).
-  readingPrefetch();
+  // THE BACKGROUNDS FETCHED AHEAD (2026-12-13): a layout's image loaded only when a document was first drawn, so the
+  // first of a form showed the world blurred and nothing in front of it until it came. Fetched once the
+  // FIRST LOAD HAS SETTLED (2026-12-14: 11 MB of it stood in the first load's way), one at a time, so a document opens
+  // on an image already here. One opened before that asks for its own at once, on a plain sheet meanwhile (docviewSheet).
+  docviewPrefetch();
 }
 // settled: nothing asked for or waiting in either fetch queue for 2 s (looked at twice a second); after 3 minutes, anyway
-function readingPrefetch() {
-  if (READING_FETCH.on) return;
-  READING_FETCH.on = true;
+function docviewPrefetch() {
+  if (DOCVIEW_FETCH.on) return;
+  DOCVIEW_FETCH.on = true;
   const t0 = performance.now();
   let quiet = 0;
   const busy = () => {
@@ -3337,7 +3405,7 @@ function readingPrefetch() {
   const look = () => {
     const now = performance.now();
     if (now - t0 < 4000 || busy()) quiet = 0; else quiet = quiet || now;
-    if ((quiet && now - quiet >= 2000) || now - t0 > 180000) { READING_FETCH.started = now; next([...READING_IMAGES]); }
+    if ((quiet && now - quiet >= 2000) || now - t0 > 180000) { DOCVIEW_FETCH.started = now; next([...DOCVIEW_IMAGES]); }
     else setTimeout(look, 500);
   };
   const next = names => {
@@ -3350,46 +3418,46 @@ function readingPrefetch() {
   };
   look();
 }
-const READING_FETCH = { on: false, started: 0 };
-const READING_IMAGES = new Set();
-// A HELD book's world behind it, blurred (depth of field): a filter on the 3D canvas while the view
+const DOCVIEW_FETCH = { on: false, started: 0 };
+const DOCVIEW_IMAGES = new Set();
+// A HELD document's world behind it, blurred (depth of field): a filter on the 3D canvas while the view
 // is open, gone when it closes. Presentation only.
-let readingBlur = 0;
-const READING_RETRY = { name: '', at: 0, tries: 0 };
-// The open view's book, drawable yet? A cut-out that failed to load is cached as missing (null) and was never asked
-// for again: tried again here every 2 s, 5 times a name, while a view wants it (FP-2).
-function readingBookReady() {
-  if (!Module._bliss_reading_node || !Module._bliss_ui_image) return true;
-  const node = Module._bliss_reading_node(2);
+let docviewBlur = 0;
+const DOCVIEW_RETRY = { name: '', at: 0, tries: 0 };
+// The open view's background, drawable yet? An image that failed to load is cached as missing (null) and was never asked
+// for again: tried again here every 2 s, 5 times a name, while a view wants it.
+function docviewImageReady() {
+  if (!Module._bliss_docview_node || !Module._bliss_ui_image) return true;
+  const node = Module._bliss_docview_node(2);
   if (node < 0) return true;
   const name = UTF8ToString(Module._bliss_ui_image(node));
   if (!name) return true;
   if (SPRITE_IMG.get(name) === null) {
     const now = performance.now();
-    if (READING_RETRY.name !== name) { READING_RETRY.name = name; READING_RETRY.tries = 0; READING_RETRY.at = 0; }
-    if (READING_RETRY.tries < 5 && now - READING_RETRY.at > 2000) {
-      READING_RETRY.tries++; READING_RETRY.at = now;
+    if (DOCVIEW_RETRY.name !== name) { DOCVIEW_RETRY.name = name; DOCVIEW_RETRY.tries = 0; DOCVIEW_RETRY.at = 0; }
+    if (DOCVIEW_RETRY.tries < 5 && now - DOCVIEW_RETRY.at > 2000) {
+      DOCVIEW_RETRY.tries++; DOCVIEW_RETRY.at = now;
       SPRITE_IMG.delete(name);
-      console.warn('[bliss] reading: the book "' + name + '" did not load; asking again (' + READING_RETRY.tries + ' of 5)');
+      console.warn('[bliss] document view: the background "' + name + '" did not load; asking again (' + DOCVIEW_RETRY.tries + ' of 5)');
     }
   }
   const img = spriteImageByName(name, true);
   return !!(img && img.complete && img.naturalWidth);
 }
-// A BOOK OPENED BEFORE ITS ART IS HERE (a cold load, a slow line, art that never comes): a plain sheet of paper stands in
-// for it from the first frame, with the text on it, and the cut-out takes its place when it arrives. Never bare text over
-// the world, and never a dimmed world with nothing in it. Called once a frame, before the UI is drawn.
-const READING_SHEET = { on: false, page: -1 };
-function readingSheet() {
-  READING_SHEET.on = !!(Module._bliss_reading_is_open && Module._bliss_reading_is_open()) && !readingBookReady();
-  if (READING_SHEET.on) READING_SHEET.page = Module._bliss_reading_node(2);
+// A DOCUMENT OPENED BEFORE ITS BACKGROUND IS HERE (a cold load, a slow line, an image that never comes): a plain sheet of
+// paper stands in for it from the first frame, with the text on it, and the image takes its place when it arrives. Never
+// bare text over the world, and never a dimmed world with nothing in it. Called once a frame, before the UI is drawn.
+const DOCVIEW_SHEET = { on: false, page: -1 };
+function docviewSheet() {
+  DOCVIEW_SHEET.on = !!(Module._bliss_docview_is_open && Module._bliss_docview_is_open()) && !docviewImageReady();
+  if (DOCVIEW_SHEET.on) DOCVIEW_SHEET.page = Module._bliss_docview_node(2);
 }
-function readingWorldFx() {
-  // (there is always something in front of it to read: the book, or the plain sheet until it comes)
-  const fx = Module._bliss_reading_fx ? Module._bliss_reading_fx(1) : 0;
+function docviewWorldFx() {
+  // (there is always something in front of it to read: the document, or the plain sheet until it comes)
+  const fx = Module._bliss_docview_fx ? Module._bliss_docview_fx(1) : 0;
   const b = fx > 0 ? Math.round(fx * 10) / 10 : 0;
-  if (b === readingBlur) return;
-  readingBlur = b;
+  if (b === docviewBlur) return;
+  docviewBlur = b;
   glcanvas.style.filter = b > 0 ? `blur(${b}px)` : '';
 }
 function projectCfg(key) {
@@ -3824,6 +3892,7 @@ function gfxFrame(now) {
   if (!Module._bliss_graphics_version) return;
   if (Module._bliss_graphics_version() !== GFX.version) gfxApply();
   GFX.drawnAt = now; GFX.draws++;
+  if (viewCovered()) { GFX.prev = now; GFX.nextEval = now + 1000; return; }   // its frame times say nothing about the 3D view's
   // the next frame timed by the GPU (every gpuEvery-th; the renderer clears the tag after each frame)
   gfxGpuHook();
   if (GFX.gpuHooked && GFX.draws % GFX.gpuEvery === 0) BlissWebGPU.beginGpuFrame(7);
@@ -3890,8 +3959,10 @@ async function loadAssets() {
       catch (e) { console.warn('embedded asset failed', name, e); }
     }
     if (window.BLISS_EMBEDDED_MATERIALS && typeof BlissLighting !== 'undefined')
-      for (const [name, def] of Object.entries(BLISS_EMBEDDED_MATERIALS))
+      for (const [name, def] of Object.entries(BLISS_EMBEDDED_MATERIALS)) {
+        STREAM.defs.set(name, def);
         BlissLighting.loadMaterial(name, def, f => (window.BLISS_EMBEDDED_TEXTURES || {})[f] || null);
+      }
     return;
   }
   const idx = (await readIndex()) || {};
@@ -3933,6 +4004,7 @@ const STREAM = { idx: null, owned: new Set(), mats: new Set(), lods: new Map(), 
                  state: new Map(),            // "kind:name" -> 'loading' | 'loaded' | 'failed'
                  defs: new Map(),             // a material's name -> its .bmat (which maps it names)
                  rooms: new Map(),            // a room's name -> the prio it was last prefetched at
+                 now: null,                   // the meshes the drawn rooms want, at the last look
                  bootWanted: 0, bootDone: 0, lastTick: 0, every: 250, retryMs: 30000,
                  stats: { requested: 0, loaded: 0, failed: 0, late: 0 } };
 window.BLISS_STREAM = STREAM;
@@ -4048,6 +4120,84 @@ function materialSync() {
   }
   for (let k = 0; k < n; k++) Module._bliss_material_ready_set(k, BlissWebGPU.materialReady(MATSYNC.list[k]) ? 1 : 0);
 }
+// IS THE VIEW IN? (2026-12-15; render_stream.inc > world_view_ready) After a frame is drawn, and only while the game asks: is
+// every mesh the camera sees here, and the base map of each (its material's, or its own texture where the material names
+// none)? A mesh not here yet has no known size, so it counts wherever it stands in the rooms wanted now. What has failed, or
+// is in no index, is not waited for. Materials count in the advanced model only: the simple one draws a mesh's own.
+// ONLY WHAT THE LOADER WANTS NOW COUNTS (streamTick's list at priority 0: the rooms the engine says are drawn, this player's own in
+// a session). A drawn list can hold more (right after a load every room is awake until the first tick), and what nobody
+// asks for never comes: the game's title once waited on a desk in another room. So each new view waits for one look at
+// the wants after its first tick (or half a second, for a held sim), then for what that look named.
+// why: what the last judging still missed; unasked: what it passed over, drawn here and wanted by no room
+const VIEWJ = { sent: false, planes: new Float32Array(16), why: '', unasked: '', last: 0, since: 0, tick: 0, settled: 0 };
+window.BLISS_VIEW = VIEWJ;
+function viewJudgeSync() {                              // before the first frame: the game's first ask is not answered unjudged
+  if (VIEWJ.sent || !Module._bliss_view_judged) return;
+  VIEWJ.sent = true;
+  if (GL.backend === 'webgpu') Module._bliss_view_judged(1);
+}
+function viewJudge() {
+  if (!VIEWJ.sent || !Module._bliss_view_asked()) return;
+  VIEWJ.why = viewWantsIn() ? viewMissing() : 'a look at what the rooms want';
+  Module._bliss_view_judge_set(VIEWJ.why ? 0 : 1);
+}
+function viewWantsIn() {                                // has the loader looked at this view's rooms yet?
+  if (GL.backend !== 'webgpu' || window.BLISS_EMBEDDED_ASSETS) return true;
+  const now = performance.now(), tick = Module._bliss_current_tick();
+  if (!Module._bliss_view_same() || now - VIEWJ.last > 500) { VIEWJ.since = now; VIEWJ.tick = tick; VIEWJ.settled = 0; }
+  VIEWJ.last = now;
+  if (!VIEWJ.settled && (tick !== VIEWJ.tick || now - VIEWJ.since > 500)) { VIEWJ.settled = now; STREAM.lastTick = 0; }   // it looks next frame
+  return VIEWJ.settled > 0 && STREAM.lastTick > VIEWJ.settled;
+}
+const streamFailed = key => { const s = STREAM.state.get(key); return !!(s && s.failed); };
+function viewMissing() {                                // '' when all of it is in, else the first thing missing
+  if (GL.backend !== 'webgpu') return '';               // (the device lost, the WebGL2 fallback)
+  if (!STREAM.idx && !window.BLISS_EMBEDDED_ASSETS) return 'the index';
+  // the view's four side planes (the near and far ones left out: a little more than is drawn), inward, normalised
+  const P = VIEWJ.planes;
+  for (let i = 0; i < 4; i++) {
+    const r = i >> 1, s = i & 1 ? -1 : 1, o = i * 4;
+    for (let k = 0; k < 4; k++) P[o + k] = VP[k * 4 + 3] + s * VP[k * 4 + r];
+    const l = Math.hypot(P[o], P[o + 1], P[o + 2]) || 1;
+    for (let k = 0; k < 4; k++) P[o + k] /= l;
+  }
+  // (the lists of the frame just drawn)
+  const H = Module.HEAP32, dl = Module._bliss_render_draw_list() >> 2, dm = Module._bliss_render_draw_materials() >> 2;
+  const I = Module.HEAPF32, at = Module._bliss_render_instance_data() >> 2;
+  const advanced = typeof BlissLighting !== 'undefined' && BlissLighting.model === 'advanced';
+  const wanted = STREAM.now;                             // (none: a page that loaded everything it holds)
+  VIEWJ.unasked = '';
+  const matMissing = name => {                          // a material not here, or here without its base map
+    if (STREAM.mats.has(name) && !STREAM.defs.has(name)) return !streamFailed('0:' + name);
+    return !!BlissWebGPU.material(name) && !BlissWebGPU.materialBaseIn(name);
+  };
+  for (let c = 0, n = H[dl]; c < n; c++) {
+    const tIdx = H[dl + 1 + c * 3], first = H[dl + 2 + c * 3], count = H[dl + 3 + c * 3], slot = glMeshFor(tIdx), name = tableStr(tIdx);
+    if (wanted && !wanted.has(name)) { if (slot < 0 && !VIEWJ.unasked) VIEWJ.unasked = name; continue; }
+    if (slot < 0) {
+      if (STREAM.known.has(name) && !streamFailed('1:' + name)) return 'mesh ' + name;
+      continue;
+    }
+    const m = GL.meshes[slot], mesh = name, mat = tableStr(H[dm + c]) || mesh;
+    // (its maps first: a bucket with nothing missing needs no look at where its instances are)
+    const bare = !m || !m.vb || m.pendingUpload;
+    const M = advanced ? BlissWebGPU.material(mat) : null, def = M && M.def;
+    let miss = bare ? 'mesh ' + mesh : advanced && matMissing(mat) ? 'material ' + mat : '';
+    if (!miss && def && Array.isArray(def.regions)) for (const r of def.regions.slice(0, 2)) if (typeof r === 'string' && matMissing(r)) miss = 'material ' + r;
+    if (!miss && m.texDue && !(def && (def.base_map || (Array.isArray(def.base_maps) && def.base_maps.length)))) miss = 'texture of ' + mesh;
+    if (!miss) continue;
+    const bc = (m && m.bc) || [0, 0, 0], br = (m && (m.br || m.radius)) || Infinity;
+    // the sphere about its origin that holds it however it is turned
+    const reach = br + Math.hypot(bc[0], bc[1], bc[2]);
+    for (let k = first; k < first + count; k++) {
+      const o = at + k * INST_FLOATS, r = reach * I[o + 7] * Math.max(I[o + 12], I[o + 13], I[o + 14]);
+      let seen = true;
+      for (let p = 0; p < 16 && seen; p += 4) if (P[p] * I[o] + P[p + 1] * I[o + 1] + P[p + 2] * I[o + 2] + P[p + 3] < -r) seen = false;
+      if (seen) return miss;
+    }
+  }
+  return '';
+}
 function streamTick(now) {
   if (!STREAM.bootDone || now - STREAM.lastTick < STREAM.every) return;
   STREAM.lastTick = now;
@@ -4055,6 +4205,7 @@ function streamTick(now) {
   // would otherwise fetch the other players' rooms beside its own (render_stream.inc ▸ focus)
   if (Module._bliss_render_focus_local) Module._bliss_render_focus_local(Module._bliss_net_active && Module._bliss_net_active() ? 1 : 0);
   const wants = streamWants();
+  STREAM.now = new Set(wants.filter(w => w.prio === 0 && w.kind === 1).map(w => w.name));       // the meshes of the rooms drawn (viewMissing)
   streamPrefetchRooms();
   meshTexSweep(now);
   for (const w of wants) {
@@ -4105,7 +4256,8 @@ function meshTexReload(name, prio) {
   const key = MESHTEX.key.get(name);
   if (key && BlissWebGPU.shareMeshTexture && BlissWebGPU.shareMeshTexture(id, key)) { MESHTEX.stats.reloaded++; MESHTEX.stats.reshared++; return; }
   fetchQ(url, prio, name + '.bmesh', 'buffer').then(buf => {
-    if (!buf || MESHTEX.released.has(name)) return;      // released again while it came
+    if (!buf) { GL.meshes[id].texDue = false; return; }   // it will not come (viewJudge waits for nothing)
+    if (MESHTEX.released.has(name)) return;              // released again while it came
     const p = bmeshTexture(buf);
     if (p && BlissWebGPU.setMeshTexture(id, p)) MESHTEX.stats.reloaded++;
   }).catch(e => console.warn('mesh texture reload failed', name, e));
@@ -4255,7 +4407,7 @@ var Module = {
                     : 'The game engine stopped unexpectedly (' + String(what).slice(0, 160) + '). Reload to continue.'],
       actions: [BlissDiag.reload] });
   },
-  blissMeasureText: (family, size, weight, italic, text) => richMeasure(family, size, weight, italic, text),
+  blissMeasureText: (family, size, weight, italic, text, spacing) => richMeasure(family, size, weight, italic, text, spacing),
   print: t => console.log(t),
   printErr: t => console.warn(t),
   onRuntimeInitialized() {
@@ -4329,13 +4481,13 @@ function bootEngine(idx) {
     filesReady.then(() => bootMark('files')).then(loadIndex)
       .then(() => bootMark('index')).then(applyProjectConfig)
       .then(webgpuGate)            // no WebGPU for an advanced-lighting project: the player decides
-      .then(applyReadingLayouts)
+      .then(applyDocviewLayouts)
       // the project's fonts load beside the start scene and its assets; the first frame waits
       // for them FONTS_WAIT_MS at most, and a font that never comes falls back (loadProjectFonts)
       .then(() => { bootMark('config');
-        // FONTS AFTER THE BOOT (2026-12-13, MM's lead: the reading and margin faces must not delay the first view): an
+        // FONTS AFTER THE BOOT (2026-12-13: a face only a document or a margin note uses must not delay the first view): an
         // entry with "after_boot": true is not waited for here; it is fetched once the first frame is up (below), and
-        // the rich text lays out again when it lands (loadProjectFonts invalidates; reading.inc re-places the pages)
+        // the rich text lays out again when it lands (loadProjectFonts invalidates; docview.inc re-places the pages)
         const allFonts = projectCfg('fonts'), bootFonts = Array.isArray(allFonts) ? allFonts.filter(f => !(f && f.after_boot)) : allFonts;
         LATE_FONTS = Array.isArray(allFonts) ? allFonts.filter(f => f && f.after_boot) : [];
         BOOT_FONTS = Promise.race([loadProjectFonts(bootFonts, gameFontBytes).catch(e => console.warn('[bliss] fonts:', e)),
@@ -4370,6 +4522,7 @@ function bootEngine(idx) {
       // chunks and the replay (rejoins 10-28 s). The drawn room still comes first, at that pace.
       if (!(NETS && NETS.busy) || now - STREAM_PACED >= 250) { STREAM_PACED = now; streamTick(now); }
       materialSync();        // which asked-for materials are in (world_material_ready)
+      viewJudgeSync();
       pollPads();            // the gamepads' state, fed before the frame reads input
       // never a negative dt: the first rAF timestamp can predate `last` (engine begin_frame clamps it too)
       const f0 = BLISS_BOOT.first_frame === undefined ? performance.now() : 0;
@@ -4406,7 +4559,8 @@ function bootEngine(idx) {
       if (!catching || now - CATCHUP_DRAWN >= 250) {
         if (catching) CATCHUP_DRAWN = now;
         renderViewport();
-        readingWorldFx();
+        viewJudge();         // is all of it there? (world_view_ready)
+        docviewWorldFx();
         gfxFrame(now);
       }
       requestAnimationFrame(loop);

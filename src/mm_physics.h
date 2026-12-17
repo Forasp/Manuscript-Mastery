@@ -40,6 +40,14 @@ struct RayHit {
     float dist = 0;
 };
 
+// AN ITEM'S OWN BOX: its body's collider (every item has one, a child: author_slice.py), the size it is drawn at. An item's
+// origin is its base, so for a book lying down that is one END of it: nothing may take the origin for the middle. The half
+// sizes are in the body's frame: x the thickness, y half the height, z half the width. False: no such body
+struct ItemBox { int body = -1; Vec3fp half{}; };
+bool item_box(int item, ItemBox* out);
+// the distance from a point to the item's box (0 inside it); the origin's when it has none. Deterministic (the sim's reach)
+bliss::fp item_box_distance(int item, const Vec3fp& from);
+
 struct HoldParams {
     i32 stiffness_milli = 1000;  // 1000 = follows the hand exactly; less = lags (a heavy book)
     // A GENTLE HAND (physics, 2026-12-03: at the engine's 150 N on a 250 g book the hold pulls ~600 m/s^2, and a book
@@ -78,6 +86,10 @@ public:
     virtual fp cast_static(const Vec3fp& origin, const Vec3fp& dir_unit, fp max) = 0;
     // The carried-body joint.
     virtual void hold_begin(int body, const HoldParams& p) = 0;
+    // the held body put where the hand is AT ONCE, through nothing (a thing just picked up: drawn in the hands from the first
+    // frame, it must not be pulled there through what lay on it); held as before
+    virtual void hold_jump(int body, const Vec3fp& at, const Quatfp& rot, const HoldParams& p) { place(body, at, rot); hold_begin(body, p); }
+    virtual void rouse(int body) { (void)body; }           // a thing at rest looks again at what it rests on
     virtual void hold_drive(int body, const Vec3fp& target, const Quatfp& rot) = 0;
     virtual void hold_end(int body) = 0;                  // let go: the body is loose again
     // SHELVED (GDD, ruled 2b44e2d): put a body exactly here and make it STATIC: it snaps to the

@@ -82,6 +82,12 @@ bool in_reach(const PlayerState* p, int pe, int target, i32 extra_milli) {
     return d <= milli_fp(p->reach + extra_milli + reach_bonus(p));
 }
 
+// an ITEM is in reach by the nearest of it, not only by its origin (one end of a book lying down): what the hands' ray
+// offers within reach (mm_physics_simple.cpp raycast, its box) is never then refused
+bool item_in_reach(const PlayerState* p, int pe, int target, const ItemState* it) {
+    return in_reach(p, pe, target, it->radius) || item_box_distance(target, player_eye(p, pe)) <= milli_fp(p->reach + reach_bonus(p));
+}
+
 void every_body_drop_source(int item) {
     auto& comps = game::W_comps();
     for (u32 i = 0, n = comps.instance_count(u32(T.player)); i < n; ++i) {
@@ -100,12 +106,14 @@ void claim(const Amounts& a, int32_t scale_milli, const char* what) {
     if (!got.n) return;
     ledger_grant(got);
     clock_progress();                                        // reading and shelving are the work that moves the day
+    // (what has a counter on the screen says it there, "+1"; a line only for what has none)
     char line[160];
     int len = 0;
     for (int i = 0; i < got.n && len < int(sizeof(line)) - 40; ++i)
-        len += std::snprintf(line + len, sizeof(line) - size_t(len), "%s+%d %s", i ? ", " : "", got.amount[i],
-                             catalog().ledger.name[got.key[i]]);
-    message(MSG_GAIN, "%s: %s", what, line);
+        if (resource_counter(got.key[i]) < 0)
+            len += std::snprintf(line + len, sizeof(line) - size_t(len), "%s+%d %s", len ? ", " : "", got.amount[i],
+                                 catalog().ledger.name[got.key[i]]);
+    if (len) message(MSG_GAIN, "%s: %s", what, line);
 }
 
 void light_room_lamps(int room_idx) {
@@ -454,15 +462,35 @@ void shelve_sound(bool right_slot, int slot_e) {
     else sfx(SFX_PAGE, slot_e);                                // stand-in: the gentle one
 }
 
+} // namespace
+
+// WHAT SHELVING THIS HERE COMES TO: the shelving itself asks this, and so does the slot's colour, so they cannot disagree.
+// *returns: a recursive Forbidden book, which goes back where it was found unless this is its room
+PlaceOutcome place_outcome(const PlayerState* p, int item, int slot_e, bool* returns) {
+    const ItemState* it = item_of(item);
+    const SlotState* s = state_of<SlotState>(T.slot, slot_e);
+    const ItemDef* d = def_of(it);
+    if (returns) *returns = false;
+    if (!s || !d) return PLACE_WRONG;
+    int froom = -1;
+    const bool unlocked = forbidden_unlocked(d, &froom, p, it);
+    const bool back = forbidden_returns(d->forbidden, unlocked, s->room_idx == froom && froom >= 0);
+    if (returns) *returns = back;
+    const SlotRule* rule = slot_rule(s->rule_idx);
+    if (back || !rule || !slot_rule_accepts(*rule, catalog(), *d)) return PLACE_WRONG;
+    return shelf_home_slot(item) == slot_e ? PLACE_HOME : PLACE_ROW;
+}
+
+namespace {
+
 void place_in_slot(PlayerState* p, int pe, int item, int slot_e) {
     ItemState* it = item_of(item);
     SlotState* s = state_of<SlotState>(T.slot, slot_e);
     const ItemDef* d = def_of(it);
     if (!it || !s) return;
-    // recursive Forbidden books go home unless this is their room
-    int froom = -1;
-    const bool unlocked = forbidden_unlocked(d, &froom, p, it);
-    if (d && forbidden_returns(d->forbidden, unlocked, s->room_idx == froom && froom >= 0)) {
+    bool returns = false;
+    const PlaceOutcome outcome = place_outcome(p, item, slot_e, &returns);
+    if (returns) {
         item_release_from(item, pe);
         const Vec3fp home = { milli_fp(it->home_x), milli_fp(it->home_y), milli_fp(it->home_z) };
         const Quatfp hq = { milli_fp(it->home_qx), milli_fp(it->home_qy), milli_fp(it->home_qz), milli_fp(it->home_qw) };
@@ -482,13 +510,11 @@ void place_in_slot(PlayerState* p, int pe, int item, int slot_e) {
     if (!d) return;
     if (d->forbidden == FB_HOT) sfx_event("closed.ash.held_end", item);            // shelved: the heat settles
     else if (d->forbidden == FB_HEAVY) sfx_event("closed.lead.set_down", slot_e);
-    const SlotRule* rule = slot_rule(s->rule_idx);
-    const bool correct = rule && slot_rule_accepts(*rule, catalog(), *d);
-    const bool own = correct && shelf_home_slot(item) == slot_e;
+    const bool correct = outcome != PLACE_WRONG, own = outcome == PLACE_HOME;
     if (LibraryState* lib = library()) {
         lib->last_place_slot = slot_e;
         lib->last_place_body = pe;
-        lib->last_place_outcome = !d->is_book ? PLACE_DOC : own ? PLACE_HOME : correct ? PLACE_ROW : PLACE_WRONG;
+        lib->last_place_outcome = d->is_book ? outcome : PLACE_DOC;
         ++lib->place_serial;
     }
     if (correct) shelve_sound(own, slot_e);           // right row: gentle; its own slot: the slide
@@ -500,8 +526,6 @@ void place_in_slot(PlayerState* p, int pe, int item, int slot_e) {
             it->flags |= IF_SHELVE_CLAIMED;
             item_flags_changed();                      // (item_shelved's index)
             claim(d->shelve_yield, (it->flags & IF_WRONG_CLAIMED) ? 750 : 1000, d->name);
-        } else if (own) {                              // (writing's gap 7: "home" only at its own slot, as the slide says)
-            say(MSG_INFO, "is_home", "{book} is home.", "{book}", d->name);
         }
         // remedy: correct placement breaks a shelve-remedied curse
         if (d->curse >= 0 && it->curse_active && catalog().curses[d->curse].remedy == RM_SHELVE) {
@@ -515,12 +539,29 @@ void place_in_slot(PlayerState* p, int pe, int item, int slot_e) {
         if (!(it->flags & (IF_WRONG_CLAIMED | IF_SHELVE_CLAIMED))) {
             it->flags |= IF_WRONG_CLAIMED;
             claim(d->shelve_yield, 250, "A guess");
-        } else {
-            message(MSG_INFO, "%s does not quite belong there.", d->name);
         }
         item_apply_curse_trigger(item, pe, TR_MISSHELVE);
     }
     (void)p;
+}
+
+// A CARD, A BOARD, A SHEET (made standing, its face to -Z, thin) let go lies on its back, its face up and its top away from the
+// keeper: let go as it was held, it stood balanced on its edge. The pose it is let go in, its middle where it was
+bool laid_flat(int item, u32 yaw, Vec3fp* at, Quatfp* rot) {
+    const ItemDef* d = def_of(item_of(item));
+    auto& ents = game::W_entities();
+    auto& comps = game::W_comps();
+    const int body = ents.first_child(item);
+    if (!d || d->is_book || body < 0 || T.collider < 0 || !comps.has(u32(T.collider), body)) return false;
+    const i32 hx = comps.get_field(u32(T.collider), body, 3), hy = comps.get_field(u32(T.collider), body, 4), hz = comps.get_field(u32(T.collider), body, 5);
+    if (hz > UM(10) || hy < hz * 2 || hx < hz * 2) return false;
+    const Vec3fp mid = ents.local(body).pos;
+    const Vec3fp c = *at + bliss::q_rotate(*rot, mid);
+    const Quatfp turn = bliss::q_from_axis_angle(Vec3fp{ fp::from_int(0), fp::from_int(1), fp::from_int(0) }, yaw);
+    const Quatfp back = bliss::q_from_axis_angle(Vec3fp{ fp::from_int(1), fp::from_int(0), fp::from_int(0) }, 1u << 30);   // (a quarter turn)
+    *rot = bliss::q_normalize(bliss::q_mul(turn, back));
+    *at = c - bliss::q_rotate(*rot, mid);
+    return true;
 }
 
 void drop_here(PlayerState* p, int pe, int item) {
@@ -590,18 +631,53 @@ void drop_here(PlayerState* p, int pe, int item) {
     // linear and angular velocity), wherever it is put
     // (moved only when it must be -- in a static, past a wall, over no floor: 3e45d575's gate, a book set down just
     //  through a door was not in the room after, with every set-down a teleport; else it is only stilled where it is)
-    if (!moved && at.x == w.pos.x && at.y == w.pos.y && at.z == w.pos.z) {
+    Quatfp rot = w.rot;
+    const bool flat = laid_flat(item, p ? u32(p->yaw) : 0u, &at, &rot);
+    if (!flat && !moved && at.x == w.pos.x && at.y == w.pos.y && at.z == w.pos.z) {
         const Vec3fp v = physics().velocity(item);
         physics().impulse(item, Vec3fp{ fp::from_int(0) - v.x, fp::from_int(0) - v.y, fp::from_int(0) - v.z });
         return;
     }
     item_to_room_at(item, at);
-    physics().teleport(item, at, w.rot);
+    physics().teleport(item, at, rot);
 }
 
 void grab_item(PlayerState* p, int pe, int target, bool ignore_reach);
 
 } // namespace
+
+// OLDER SAVES' BOARDS AND CARDS: a thin thing no hand has had, kept standing on its edge as an older scene laid it, is laid on
+// its back where it stands (mm_save_compat.cpp, after a load). How many
+int lay_boards() {
+    // (by what they are, not by their boxes: a sleeping room keeps none. mm, standing: the middle's height over the foot, the
+    //  foot's drop under the origin, half the thickness)
+    static const struct { const char* id; i32 middle, under, half; } BOARDS[] = {
+        { "memory-theatre.image-", 83, 0, 8 }, { "cipher-cabinet.card-", 38, 0, 4 }, { "map-gallery.tulls-map", 38, 0, 4 }, { "chapel-of-rites.flett-bookmark", 85, 30, 5 } };
+    auto& comps = game::W_comps();
+    auto& ents = game::W_entities();
+    const Quatfp back = bliss::q_from_axis_angle(Vec3fp{ fp::from_int(1), fp::from_int(0), fp::from_int(0) }, 1u << 30);
+    int laid = 0;
+    for (u32 i = 0, n = T.item >= 0 ? comps.instance_count(u32(T.item)) : 0; i < n; ++i) {
+        const auto* it = static_cast<const ItemState*>(comps.instance_state(u32(T.item), i));
+        if (it->cat < 0 || catalog().items[it->cat].is_book || (it->mode != IM_LOOSE && it->mode != IM_FALLING) || (it->flags & IF_FOUND)) continue;
+        for (const auto& b : BOARDS) {
+            if (std::strncmp(catalog().items[it->cat].id, b.id, std::strlen(b.id))) continue;
+            const int e = comps.instance_entity(u32(T.item), i);
+            const bool awake = in_world(e);
+            const Vec3fp at = awake ? world_pos(e) : ents.local(e).pos;
+            const Quatfp was = awake ? ents.world(e).rot : ents.local(e).rot;
+            if (bliss::q_rotate(was, Vec3fp{ fp::from_int(0), fp::from_int(1), fp::from_int(0) }).y < milli_fp(900)) break;   // (standing straight, as it was laid)
+            const Quatfp rot = bliss::q_normalize(bliss::q_mul(was, back));
+            const Vec3fp off = bliss::q_rotate(rot, Vec3fp{ fp::from_int(0), milli_fp(UM(b.middle)), fp::from_int(0) });
+            const Vec3fp to{ at.x - off.x, at.y - milli_fp(UM(b.under - b.half)), at.z - off.z };                              // (its middle over where it stood, on what it stood on)
+            if (awake) physics().teleport(e, to, rot);
+            else { ents.local(e).pos = to; ents.local(e).rot = rot; }
+            ++laid;
+            break;
+        }
+    }
+    return laid;
+}
 
 // (the slice's bulk shelving: a room's thousand volumes set in their slots as a keeper's place would, without the walk)
 void place_in_slot_now(int pe, int item, int slot_e) { place_in_slot(state_of<PlayerState>(T.player, pe), pe, item, slot_e); }
@@ -751,7 +827,7 @@ bool use_object(PlayerState* p, int pe, int target) {
     if (u->kind == UK_USE) {                                    // the cot, a drawer, the glue-pot
         if (u->act < 0) return true;
         const ActionDef& a = cat.actions[u->act];
-        if (a.limit > 0 && u->count >= a.limit) { message(MSG_INFO, "There is nothing more here."); return true; }
+        if (use_spent(u)) { message(MSG_INFO, "There is nothing more here."); return true; }
         if (!needs_hold(a)) { if (a.refuse[0]) message(MSG_WARN, "%s", a.refuse); return true; }
         if (!ledger_try_spend(a.cost)) { message(MSG_WARN, "You do not have what that takes."); return true; }
         ++u->count;
@@ -984,12 +1060,37 @@ bool stack_push_held(PlayerState* p, int pe) {
     return true;
 }
 
+// THE BOOK DROP'S LID: a thing of its own in the scene, its origin on its hinge, shut over the hopper's mouth. One press on it
+// or on the hopper swings it back 110 degrees, its collider with it, and it stays so; what lies on it (the Loop diary) comes
+// down by the keeper's feet. Its shut turn is the hopper's own: the two stand square to each other
+bool open_drop_lid(PlayerState* p, int pe, int target) {
+    LibraryState* lib = library();
+    if (!lib || !drop_lid_shut(target)) return false;
+    if (!in_reach(p, pe, drop_hopper(), UM(1000))) return true;
+    const int lid = find_object("Hopper Lid");
+    const bliss::Transform& w = game::W_entities().world(lid);
+    auto& comps = game::W_comps();
+    std::vector<int> on;
+    for (u32 i = 0, n = comps.instance_count(u32(T.item)); i < n; ++i) {
+        const int e = comps.instance_entity(u32(T.item), i);
+        const auto* it = static_cast<const ItemState*>(comps.instance_state(u32(T.item), i));
+        if ((it->mode != IM_LOOSE && it->mode != IM_FALLING) || !in_world(e)) continue;
+        const Vec3fp l = bliss::q_rotate(bliss::q_conjugate(w.rot), world_pos(e) - w.pos);   // (the lid: 0.79 wide, 0.59 from its hinge)
+        if (bliss::fp_abs(l.x) < milli_fp(UM(500)) && l.z < milli_fp(UM(100)) && l.z > -milli_fp(UM(700)) && l.y > -milli_fp(UM(20)) && l.y < milli_fp(UM(800)))
+            on.push_back(e);
+    }
+    for (size_t k = 0; k < on.size(); ++k) set_at_feet(p, pe, on[k], int(k));
+    lib->drop_lid = 1;
+    sfx_event("furniture.drawer", lid);
+    return true;
+}
 void grab(PlayerState* p, int pe, int target) {
+    if (open_drop_lid(p, pe, target)) return;
     if (p->held >= 0 && target >= 0 && state_of<DoorState>(T.door, target)) { use_door(p, pe, target); return; }
     if (p->held >= 0 && target >= 0 && in_world(target)) {              // a book onto the stack in the hands
         const ItemState* tt = item_of(target);
         const ItemDef* td = def_of(tt);
-        if (!tt || !td || !td->is_book || tt->mode == IM_HELD || tt->mode == IM_BAGGED || !in_reach(p, pe, target, tt->radius)) return;
+        if (!tt || !td || !td->is_book || tt->mode == IM_HELD || tt->mode == IM_BAGGED || !item_in_reach(p, pe, target, tt)) return;
         if (!stack_push_held(p, pe)) return;
         grab_item(p, pe, target, false);
         if (p->held < 0) stack_pop_into_hands(p, pe);    // it would not come: the one tucked under comes back up
@@ -1040,8 +1141,7 @@ void grab(PlayerState* p, int pe, int target) {
         l->kindled = 1;
         if (again && catalog().audio.event(fact_hash("lamp.relight"))) sfx_event("lamp.relight", target);
         else sfx(SFX_KINDLE_LAMP, target);
-        if (cost.n) message(MSG_INFO, "You kindle %s (-%d %s).", lamp, int(cost.amount[0]), fname);
-        else message(MSG_INFO, "You kindle %s.", lamp);
+        // (nothing said: the lamp is seen to light, and what it took stands beside its counter)
         return;
     }
     grab_item(p, pe, target, false);
@@ -1055,14 +1155,14 @@ void grab_item(PlayerState* p, int pe, int target, bool ignore_reach) {
     if (it->mode == IM_HELD) {
         PlayerState* hp = state_of<PlayerState>(T.player, it->holder);
         if (it->holder == pe || !hp || !hp->fit || !possessed_by(hp, target)) return;
-        if (!ignore_reach && !in_reach(p, pe, target, it->radius)) return;
+        if (!ignore_reach && !item_in_reach(p, pe, target, it)) return;
         possession_end(hp, true);
         item_release_from(target, it->holder);
         it->mode = IM_LOOSE;
         say(MSG_INFO, "copy_takes_from_fit", "You take the book out of your other hands, and the fit lets go.");
     }
     if (it->mode == IM_HELD || it->mode == IM_BAGGED) return;
-    if (!ignore_reach && !in_reach(p, pe, target, it->radius)) return;
+    if (!ignore_reach && !item_in_reach(p, pe, target, it)) return;
     const ItemDef* d = def_of(it);
     // Forbidden: impossibly heavy — it can only be dragged an inch toward you
     if (d && forbidden_grab(d->forbidden, forbidden_unlocked(d, nullptr, p, it)) == GRAB_REFUSED_HEAVY) {
@@ -1102,7 +1202,25 @@ void grab_item(PlayerState* p, int pe, int target, bool ignore_reach) {
     if (d && d->curse >= 0 && catalog().curses[d->curse].kind == CK_HEAVY && hp.stiffness_milli > catalog().curses[d->curse].magnitude)
         hp.stiffness_milli = catalog().curses[d->curse].magnitude;
     if (p->levitate > 0) hp.stiffness_milli = 1000;          // Levitate: nothing drags
-    physics().hold_begin(target, hp);
+    // IN THE HAND AT ONCE: pulled there by the hold's spring, a box under a heap threw what lay on it over a metre
+    {
+        const Vec3fp eye = player_eye(p, pe), fwd = forward_of(u32(p->yaw), u32(p->pitch));
+        fp dist = milli_fp(p->hold_dist + p->hold_extra);
+        const fp limit = physics().cast_static(eye, fwd, dist + milli_fp(it->radius)) - milli_fp(it->radius);
+        if (limit < dist) dist = bliss::fp_max(limit, milli_fp(UM(150)));
+        const Vec3fp was = game::W_entities().world(target).pos;
+        physics().hold_jump(target, eye + fwd * dist, yaw_quat(u32(p->yaw)), hp);
+        // (what lay on it, and round it, is at rest on nothing now: woken, it comes down where it is)
+        auto& comps = game::W_comps();
+        for (u32 i = 0, n = comps.instance_count(u32(T.item)); i < n; ++i) {
+            const auto* o = static_cast<const ItemState*>(comps.instance_state(u32(T.item), i));
+            if (o->mode != IM_LOOSE) continue;
+            const int oe = comps.instance_entity(u32(T.item), i);
+            const Vec3fp d = world_pos(oe) - was;
+            if (oe != target && bliss::fp_abs(d.x) < milli_fp(UM(600)) && bliss::fp_abs(d.z) < milli_fp(UM(600)) && bliss::fp_abs(d.y) < milli_fp(UM(600)) && in_world(oe))
+                physics().rouse(oe);
+        }
+    }
     item_apply_curse_trigger(target, pe, TR_CARRY);
     if (d && d->forbidden == FB_HOT && !forbidden_unlocked(d, nullptr, p, item_of(target))) { message(MSG_CURSE, "%s is hot to the touch.", d->name); sfx_event("closed.ash.too_hot", target); }
     if (d && d->forbidden == FB_HOT && !(it->flags & IF_DISPELLED)) sfx_event("closed.ash.held", target);   // the heat, carried with it until shelved
@@ -1221,7 +1339,7 @@ void read(PlayerState* p, int pe, int a) {
     const int item = a >= 0 ? a : p->held;
     ItemState* it = item_of(item);
     if (!it) return;
-    if (item != p->held && !in_reach(p, pe, item, it->radius)) return;
+    if (item != p->held && !item_in_reach(p, pe, item, it)) return;
     p->reading = item;
     if (is_scroll(item)) sfx_event("read.scroll.open");
     else sfx(SFX_OPEN);
@@ -1511,6 +1629,85 @@ bool book_fit_size(int item, i32* h, i32* d, i32* w) {
     return false;
 }
 
+int drop_hopper() { return find_object("Hopper"); }
+bool drop_lid_shut(int e) {
+    const LibraryState* lib = library();
+    return lib && lib->drop_lid <= 0 && drop_hopper_part(e);
+}
+bool drop_hopper_part(int e) {
+    if (e < 0) return false;
+    const int hopper = drop_hopper(), lid = find_object("Hopper Lid");
+    if (hopper < 0 || lid < 0) return false;
+    auto& ents = game::W_entities();
+    for (int k = e; k > 0 && ents.is_object(k); k = ents.parent(k)) if (k == hopper || k == lid) return true;
+    return false;
+}
+static bool glass_case_open(const LibraryState* lib) {
+    static const u32 open = name_hash("case-open");             // (dream-gallery.sleeping-lock)
+    for (int f = 0; f < MM_FLAG_CAP; ++f) if (u32(lib->flags[f]) == open) return true;
+    return false;
+}
+// the Glass Case, for a part of it or of its lid (an object of its own, so that it swings); else the thing itself
+int whole_of(int e) {
+    const int lid = find_object("Glass Case Lid");
+    auto& ents = game::W_entities();
+    for (int k = e, up = 0; lid >= 0 && k > 0 && ents.is_object(k) && up < 3; k = ents.parent(k), ++up)
+        if (k == lid) return find_object("The Glass Case");
+    return e;
+}
+// THE READING CHAIR'S DRAWER (the Chronicle Stacks): slid out to its mark, the empty object beside it, once it has been opened
+// (its use sets the flag "chair-drawer", saved; a save with it opened finds it out)
+void chair_drawer_tick(LibraryState* lib) {
+    static const u32 flag = name_hash("chair-drawer");
+    bool opened = false;
+    for (int f = 0; f < MM_FLAG_CAP && !opened; ++f) opened = u32(lib->flags[f]) == flag;
+    if (!opened) return;
+    const int drawer = find_object("chronicle-stacks.chair-drawer"), out = find_object("Chair Drawer (out)");
+    if (drawer < 0 || out < 0) return;
+    auto& ents = game::W_entities();
+    const Vec3fp d = ents.local(out).pos - ents.local(drawer).pos;
+    const i32 hz = game::world_sim_hz() > 0 ? game::world_sim_hz() : 10;
+    const i64 dx = fp_milli(d.x), dy = fp_milli(d.y), dz = fp_milli(d.z), step = UM(240) / hz;      // (24 cm a second)
+    if (!dx && !dy && !dz) return;
+    if (dx * dx + dy * dy + dz * dz <= step * step) { ents.local(drawer).pos = ents.local(out).pos; return; }
+    const i64 most = std::max(std::max(dx < 0 ? -dx : dx, dy < 0 ? -dy : dy), dz < 0 ? -dz : dz);
+    ents.local(drawer).pos = ents.local(drawer).pos + Vec3fp{ milli_fp(i32(dx * step / most)), milli_fp(i32(dy * step / most)), milli_fp(i32(dz * step / most)) };
+}
+int open_container(int e) {
+    const LibraryState* lib = library();
+    if (!lib || e < 0) return -1;
+    if (lib->drop_lid > 0 && drop_hopper_part(e)) return drop_hopper();
+    const int glass = find_object("The Glass Case"), lid = find_object("Glass Case Lid");
+    auto& ents = game::W_entities();
+    for (int k = e; glass >= 0 && k > 0 && ents.is_object(k); k = ents.parent(k))
+        if (k == glass || k == lid) return glass_case_open(lib) ? glass : -1;
+    return -1;
+}
+// THE GLASS CASE'S LID (the Dream Gallery; a thing of its own, its origin on its hinge): thrown back 100 degrees about the
+// hinge, its collider with it, once the night is slept (the flag "case-open", saved). Nobody is there to see it swing, so
+// it is simply found open, and after a load too
+void glass_lid_tick(LibraryState* lib) {
+    const int lid = find_object("Glass Case Lid"), glass = find_object("The Glass Case");
+    if (lid < 0 || glass < 0 || !glass_case_open(lib)) return;
+    const u32 half = u32(i64(50) * 4294967296LL / 360LL);       // half of 100 degrees
+    const bliss::Quatfp want = bliss::q_mul(game::W_entities().local(glass).rot, bliss::Quatfp{ bliss::fp_sin(half), fp::from_int(0), fp::from_int(0), bliss::fp_cos(half) });
+    bliss::Quatfp& at = game::W_entities().local(lid).rot;
+    if (at.x.raw != want.x.raw || at.y.raw != want.y.raw || at.z.raw != want.z.raw || at.w.raw != want.w.raw) at = want;
+}
+void drop_lid_tick(LibraryState* lib) {
+    if (lib->drop_lid <= 0) return;
+    const int hopper = drop_hopper(), lid = find_object("Hopper Lid");
+    if (hopper < 0 || lid < 0) return;
+    const int hz = game::world_sim_hz() > 0 ? game::world_sim_hz() : 10;
+    if (lib->drop_lid < 1000) { lib->drop_lid += 1000 / (hz * 7 / 10 > 0 ? hz * 7 / 10 : 1) + 1; if (lib->drop_lid > 1000) lib->drop_lid = 1000; }   // (0.7 s)
+    const i64 half = i64(110000) * lib->drop_lid / 1000 * 4294967296LL / 720000LL;      // half the turn about its hinge (its X)
+    const bliss::Quatfp swing{ bliss::fp_sin(u32(half)), fp::from_int(0), fp::from_int(0), bliss::fp_cos(u32(half)) };
+    auto& ents = game::W_entities();
+    const bliss::Quatfp want = bliss::q_mul(ents.local(hopper).rot, swing);
+    bliss::Quatfp& at = ents.local(lid).rot;
+    if (at.x.raw != want.x.raw || at.y.raw != want.y.raw || at.z.raw != want.z.raw || at.w.raw != want.w.raw) at = want;
+}
+
 bool slot_fits(int slot, int item) {
     const SlotState* s = state_of<SlotState>(T.slot, slot);
     if (!s) return false;
@@ -1527,6 +1724,42 @@ bool same_shelf_row(int a, int b) {
     if (ents.parent(a) != ents.parent(b) || ents.parent(a) <= 0) return false;
     const i64 dy = fp_milli(ents.local(a).pos.y - ents.local(b).pos.y);
     return dy > -UM(30) && dy < UM(30);
+}
+bool use_spent(const UseState* u) {
+    if (!u || u->kind != UK_USE || u->act < 0) return false;
+    const ActionDef& a = catalog().actions[u->act];
+    return a.limit > 0 && u->count >= a.limit;
+}
+bool same_bookcase(int a, int b) {
+    if (!state_of<SlotState>(T.slot, a) || !state_of<SlotState>(T.slot, b)) return false;
+    auto& ents = game::W_entities();
+    return same_shelf_row(a, b) || (ents.parent(a) == ents.parent(b) && ents.parent(a) > 0);
+}
+bool knows_mark_case(const PlayerState* p) {
+    static const u32 id = fact_hash("mark.case");
+    if (p) for (i32 u : p->upgrades) if (u32(u) == id) return true;
+    return false;
+}
+// MARK SHELF, STEP BY STEP: a shelf; with the upgrade, again at the same shelf, its whole bookcase; again, nothing. With a case marked any
+// shelf of it takes the mark off; a shelf elsewhere always starts there with that one shelf. The cast and the hover line both ask this
+int mark_next(const PlayerState* p, int slot) {
+    if (!p || p->mark_slot < 0 || !state_of<SlotState>(T.slot, p->mark_slot)) return MARK_SHELF;
+    if (p->mark_what == MARK_CASE) return same_bookcase(p->mark_slot, slot) ? MARK_OFF : MARK_SHELF;
+    if (!same_shelf_row(p->mark_slot, slot)) return MARK_SHELF;
+    if (!knows_mark_case(p)) return MARK_OFF;
+    auto& comps = game::W_comps();                             // (a case of one shelf has nothing more to mark)
+    for (u32 i = 0, n = comps.instance_count(u32(T.slot)); i < n; ++i) {
+        const int e = comps.instance_entity(u32(T.slot), i);
+        if (same_bookcase(slot, e) && !same_shelf_row(slot, e)) return MARK_CASE;
+    }
+    return MARK_OFF;
+}
+void marks_after_load() {
+    auto& comps = game::W_comps();
+    for (u32 i = 0, n = T.player >= 0 ? comps.instance_count(u32(T.player)) : 0; i < n; ++i) {
+        auto* p = static_cast<PlayerState*>(comps.instance_state(u32(T.player), i));
+        if (p->mark_slot >= 0 && p->mark_what == MARK_OLD) p->mark_what = knows_mark_case(p) ? MARK_CASE : MARK_SHELF;
+    }
 }
 int slot_on_aim(const Vec3fp& eye, const Vec3fp& fwd, fp range) {
     auto& comps = game::W_comps();

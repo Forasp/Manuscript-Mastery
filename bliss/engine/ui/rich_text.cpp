@@ -35,11 +35,13 @@ static u32 utf8_decode(const char* s, int len, int* i) {
 }
 float rich_measure_approx(const RichFont& f, const char* s, int len, void*) {
     float em = 0.f;
-    for (int i = 0; i < len;) em += approx_advance(utf8_decode(s, len, &i));
+    int chars = 0;
+    for (int i = 0; i < len; ++chars) em += approx_advance(utf8_decode(s, len, &i));
     float k = f.size;
     if (f.weight >= 600) k *= 1.06f;
     if (f.italic) k *= 0.98f;
-    return em * k;
+    const float w = em * k + f.spacing * float(chars);
+    return w > 0.f ? w : 0.f;
 }
 
 const RichIcon* RichLayout::icon_at(int byte) const {
@@ -71,6 +73,7 @@ struct Inline {
     bool has_color = false; float rgba[4] = { 1, 1, 1, 1 };
     bool has_font = false; std::string font;
     bool has_w = false; int w = 400;
+    bool has_ls = false; float ls = 0.f;
 };
 struct ParaAttrs {
     bool has_align = false; int align = RICH_LEFT;
@@ -118,6 +121,7 @@ void apply_pair(const char* k, int kn, const char* v, int vn, Inline* in, ParaAt
         if (keyis(k, kn, "color") && parse_color(v, vn, in->rgba)) { in->has_color = true; return; }
         if (keyis(k, kn, "font")) { in->has_font = true; in->font.assign(v, size_t(vn)); return; }
         if (keyis(k, kn, "w") && vn > 0) { in->has_w = true; in->w = int(num(v, vn)); return; }
+        if (keyis(k, kn, "ls") && vn > 0) { const float q = num(v, vn); in->has_ls = true; in->ls = q < -0.5f ? -0.5f : q > 2.f ? 2.f : q; return; }
     }
     if (pa) {
         if (keyis(k, kn, "align")) {
@@ -206,6 +210,7 @@ struct Builder {
         if (in.has_b) st.weight = in.b ? 700 : 400;
         if (in.has_w) st.weight = in.w < 100 ? 100 : in.w > 900 ? 900 : in.w;
         if (in.has_i) st.italic = in.i;
+        if (in.has_ls) st.spacing = in.ls;
         if (in.has_u) st.underline = in.u;
         if (in.has_size && in.size > 0.f) st.size = in.size_pct ? st.size * in.size / 100.f : in.size;
         if (st.size < 1.f) st.size = 1.f;
@@ -222,7 +227,7 @@ struct Builder {
         for (size_t k = 0; k < out.styles.size(); ++k) {
             const RichStyle& o = out.styles[k];
             if (o.family == st.family && o.size == st.size && o.weight == st.weight && o.italic == st.italic &&
-                o.underline == st.underline && o.r == st.r && o.g == st.g && o.b == st.b && o.a == st.a)
+                o.underline == st.underline && o.spacing == st.spacing && o.r == st.r && o.g == st.g && o.b == st.b && o.a == st.a)
                 return int(k);
         }
         out.styles.push_back(st);
@@ -346,6 +351,7 @@ struct Builder {
         if (inl.has_color) { b.has_color = true; for (int k = 0; k < 4; ++k) b.rgba[k] = inl.rgba[k]; }
         if (inl.has_font) { b.has_font = true; b.font = inl.font; }
         if (inl.has_w) { b.has_w = true; b.w = inl.w; }
+        if (inl.has_ls) { b.has_ls = true; b.ls = inl.ls; }
     }
     void push_frame(const char* tag, int tn, const char* rest, int rn) {
         Frame f; f.tag.assign(tag, size_t(tn));
@@ -466,7 +472,7 @@ struct Measurer {
             const RichIcon* ic = L.icon_at(int(s - L.plain.data()));
             return ic ? ic->size(st.size) : st.size;
         }
-        RichFont f{ L.families[size_t(st.family)].c_str(), st.size, st.weight, st.italic };
+        RichFont f{ L.families[size_t(st.family)].c_str(), st.size, st.weight, st.italic, st.spacing * st.size };
         float w = fn ? fn(f, s, n, user) : -1.f;
         if (!(w >= 0.f)) w = rich_measure_approx(f, s, n, nullptr);
         return w;
@@ -684,7 +690,7 @@ void rich_layout(const char* markup, const RichBase& base, float box_w, float bo
             const float dw = M.width(dst, out.plain.data() + s0.start, k - s0.start);
             dropf = RichFrag{ 0.f, 0.f, dw, dst, s0.start, k - s0.start, RICH_FRAG_DROP, 0 };
             // the gap after it grows with the cap: a big serif's arm reaches past its advance (a T's,
-            // an F's) and would cover the next letter (2026-11-30, the held reading view's shots)
+            // an F's) and would cover the next letter (2026-11-30, the held document view's shots)
             drop_w = dw + body * 0.25f + ds.size * 0.05f;
             has_drop = true;
             s0.len -= k - s0.start; s0.start = k;

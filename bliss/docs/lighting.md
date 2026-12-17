@@ -33,8 +33,23 @@ This page is the reference: what a project sets, what each component carries, wh
 Editor: Project ▸ Settings ▸ LIGHTING edits every key but `shaft_steps` and `room_fit` (set
 those in `project.json`); the server clamps each key to the ranges above. The viewport switches
 at once, so what you author is what ships. **WebGL2 always draws the simple
-model** (it logs once that it is doing so). Game code may ask `world_lighting_model()` (0 / 1);
+model** (it logs once that it is doing so; What WebGL2 leaves out, below). Game code may ask `world_lighting_model()` (0 / 1);
 nothing it decides from it may reach the simulation.
+
+### What WebGL2 leaves out
+
+WebGL2 is a fallback that keeps a game running, not a second look for it. A game made for the advanced model looks plain
+and unfinished there. It draws each mesh with the texture stored **in the mesh**, its tint, one sun with a rim light, the
+sky panorama, sprites, the UI and bloom. It leaves out:
+- **materials** (`.bmat`): their maps, colours, variants and regions, glow, glass. A mesh with no texture of its own is
+  its tint alone, so props that get their look from a material are blank shapes;
+- **light:** point and spot lights, shadows, ambient occlusion, fog, beams, the day's light, auto-exposure and the grade;
+- **skinning:** a skinned mesh stands in its bind pose;
+- **decals, particle emitters and outlines.**
+
+Who can meet it: a page opened with `?gpu=webgl2`, a simple-model project in a browser without WebGPU, and a player who
+picks "Continue with basic graphics" (`docs/shipping.md` ▸ Robustness). A **gated export** never offers it, "Try anyway"
+included: without WebGPU its player is told that the browser could not start the game.
 
 The shells apply the block in `BlissLighting.setModel` (`shell/rhi_lighting.js`); the engine
 gets `bliss_set_lighting_model`, `bliss_set_shadow_budget` and `bliss_set_shadow_updates`, so
@@ -563,7 +578,8 @@ and it does not follow the sky (`emissive_sky`). The object's tint colours the b
 - **Streaming.** A material that is wanted brings its regions with it (they are fetched, kept
   and released together). A region's own regions are not followed.
 - **Which materials.** A material without `regions` ignores U past 1 as it always did (a tiled
-  wall keeps tiling). The simple model draws the body only.
+  wall keeps tiling). The simple model has no regions: on WebGL2 the player page leaves the region faces out, so
+  put them just over a complete body and the body shows there.
 - **Authoring.** Keep each region's UVs inside its own unit square, with no seams across the
   integer lines. Editor: the material editor's "regions" row (two material pickers); the
   inspector shows `variant2` and `variant3` on MeshRenderer.
@@ -895,6 +911,7 @@ at quarter resolution, and the composite adds it back.
 - **Advanced model:** the HDR image's brightest channel above 0.9 blooms (capped at 16), added
   ×0.8 before exposure and the ACES curve. A flame or an emissive surface above white blooms;
   a lit wall does not. Raise `emissive_strength` to make a material bloom.
+  An infinite or NaN pixel does not bloom: it stays one black pixel, which is a shader bug to fix.
 
 ### Budget — measured
 
@@ -1174,7 +1191,33 @@ requests drained. Both shells now stream:
   once and never releases; the editor's material editor uses it for the material being edited.
   A page that never calls `BlissLighting.stream()` (a tool) fetches everything, through the
   queue. `BlissLighting.streamStats()` reports requested / loaded / retried / failed / in flight
-  and what is resident.
+  and what is resident. Its `view` says whether what the camera sees is in: `n` materials drawn in
+  the last frame, `waiting` of them without all their maps on the GPU at the detail asked for,
+  `bare` of those with no base map yet, and up to 8 `names`. To wait after a camera move, read
+  `view.frame` as `f` at the move, then wait until `view.scan > f` and `view.waiting` is 0.
+  Textures that belong to a streamed mesh are not counted.
+- **Is the view covered?** While an opaque, full-screen UI covers the world, a game calls
+  `world_view_covered()` every frame, and the page leaves out drawing the 3D view. The UI is drawn,
+  ticks run and textures go on arriving. The first frame without the call draws the world again.
+- **Is the view in?** A game asks `world_view_ready()` (`game/world_api.h`), for example to keep a
+  title up until a loaded game can be shown. True: the frames just drawn had every mesh the camera
+  sees, and the base map of each (the material's, or the mesh's own texture where the material
+  names none). Sharper levels and the other maps may still be coming.
+  - Ask every frame while waiting. The page judges a frame only while the game is asking, and it
+    takes three good frames running to say true.
+  - It is false while a scene load, a `world_deserialize` or a `world_snapshot_restore` is waiting,
+    and after one lands or the camera jumps (1 m or 15 degrees between frames), until the new view
+    has been judged.
+  - Only what the loader wants now counts: the meshes of the rooms that are drawn, at priority 0.
+    After a load the page first waits for a tick, so the right rooms are awake, and for the
+    loader's next look. A mesh nobody asks for is never waited for; `BLISS_VIEW.unasked` names one
+    that was drawn all the same.
+  - A mesh that has not arrived has no known size, so it counts wherever it stands in those
+    rooms. A file that failed, or that no index names, is not waited for. A slow one is: give up
+    after a few seconds.
+  - Decals, sprites and particles are not counted.
+  - Native shells, the editor and the WebGL2 fallback answer true.
+  - `BLISS_VIEW.why` in the page names the first thing the last judging missed.
 - **Presentation only.** It reads the regions' awake flags and writes nothing back, and each peer
   loads what its own camera needs.
 
@@ -1460,9 +1503,9 @@ same beat, in ticks.
 
 ### Presets (the editor's asset browser ▸ Effects)
 
-- **Ink Lift:** dark motes lifting off a surface. A box of half-size `extent`; they rise
+- **Dark Motes:** dark motes lifting off a surface. A box of half-size `extent`; they rise
   (gravity +0.18), drift and fade over 5 s, 0.04 → 0.025 m.
-- **Green Points:** small green points (#2E6E46) that stay put with a faint glow of their own.
+- **Glow Points:** small points that stay put with a faint glow of their own (green as made: change the colour).
 
 ### ParticleEmitter capacity
 

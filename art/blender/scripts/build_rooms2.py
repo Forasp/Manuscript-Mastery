@@ -17,7 +17,7 @@ Chandlery:       SM_DippingRack, SM_WaxVat (station), SM_CandleMould, SM_Candle,
                  SM_CandleBundle, SM_OilJar, SM_Lantern
 Scriptorium:     SM_ScribeDesk, SM_ScribeDesk_Four (station), SM_Stool, SM_InkRack,
                  SM_Inkwell, SM_Quill, SM_ExemplarStand
-Chronicle Stacks: SM_CageBay, SM_CageDoor, SM_ArmChair, SM_HangingLamp,
+Chronicle Stacks: SM_CageBay, SM_CageDoor, SM_ArmChair, SM_ChairDrawer, SM_HangingLamp,
                  SM_LetterBundle (Flett's letter 1), SM_DocumentBox
 """
 import math
@@ -696,9 +696,40 @@ def arm_chair(coll):
         for sy in (-1, 1):
             mm.add_lathe(bm, [(0.03, 0), (0.035, 0.06), (0.025, 0.12)], 8, WOOD, axis_origin=(sx * (W / 2 - 0.06), sy * (D / 2 - 0.06), 0))
     ob = finish('SM_ArmChair', bm, coll, smooth_angle=40)
-    mm.collider_box('COL_ArmChair_Seat', (-W / 2, -D / 2, 0), (W / 2, D / 2, 0.66), coll)
+    mm.collider_box('COL_ArmChair_Seat', (-W / 2 + 0.12, -D / 2, 0), (W / 2 - 0.12, D / 2, 0.52), coll)     # the cushion's top
+    for sx, side in ((-1, 'L'), (1, 'R')):
+        mm.collider_box(f'COL_ArmChair_Arm_{side}', (min(sx * W / 2, sx * (W / 2 - 0.12)), -D / 2, 0), (max(sx * W / 2, sx * (W / 2 - 0.12)), D / 2, 0.66), coll)
     mm.collider_box('COL_ArmChair_Back', (-W / 2, D / 2 - 0.16, 0.42), (W / 2, D / 2, 1.15), coll)
     mm.socket('SOCKET_Seat', (0, -0.05, 0.52), coll, sit=True, owner='the Eleventh Keeper')
+    return ob
+
+
+def chair_drawer(coll):
+    """The shallow drawer in the front of the reading chair, under its cushion. A piece of its own: SM_ArmChair has none.
+    Its origin is the foot of its front, on the plane the front lies against: the chair's, at (0, -0.40, 0.19). It slides out along
+    -Y, 0.2 at most: its tray is 0.34 deep, and the chair's base behind it is solid."""
+    W, h, D, t = 0.54, 0.14, 0.34, 0.018
+    bm = bmesh.new()
+    front = mm.add_box(bm, (-W / 2, -t, 0), (W / 2, 0, h), WOOD)
+    bmesh.ops.bevel(bm, geom=list({e for f in front for e in f.edges if all(v.co.y < -t / 2 for v in e.verts)}), offset=0.005,
+                    segments=2, profile=0.6, affect='EDGES')
+    mm.add_box(bm, (-W / 2 + 0.022, -t - 0.003, 0.02), (W / 2 - 0.022, -t + 0.002, h - 0.02), LEATHER, skip=('+y',))      # its leather field
+    x1, z0, z1 = W / 2 - 0.025, 0.012, 0.1                                                    # the tray: floor, sides and back
+    mm.add_box(bm, (-x1, 0, z0), (x1, D, z0 + 0.008), LEATHER)
+    for sx in (-1, 1):
+        mm.add_box(bm, (min(sx * x1, sx * (x1 - 0.012)), 0, z0), (max(sx * x1, sx * (x1 - 0.012)), D, z1), WOOD)
+    mm.add_box(bm, (-x1 + 0.012, D - 0.012, z0), (x1 - 0.012, D, z1), WOOD)
+    y = -t - 0.003                                                                            # the pull: a plate, two posts, a bar
+    plate = mm.add_box(bm, (-0.055, y - 0.003, h / 2 - 0.018), (0.055, y + 0.001, h / 2 + 0.018), BRASS, skip=('+y',))
+    bmesh.ops.bevel(bm, geom=list({e for f in plate for e in f.edges if abs(e.verts[0].co.y - e.verts[1].co.y) > 0.002}), offset=0.006,
+                    segments=2, profile=0.5, affect='EDGES')
+    for sx in (-1, 1):
+        mm.add_cylinder_between(bm, (sx * 0.034, y, h / 2), (sx * 0.034, y - 0.02, h / 2), 0.0045, 8, BRASS)
+    mm.add_cylinder_between(bm, (-0.04, y - 0.02, h / 2), (0.04, y - 0.02, h / 2), 0.0055, 10, BRASS)
+    ob = finish('SM_ChairDrawer', bm, coll)
+    mm.box_uv(ob, grain={WOOD: 'cross'})                         # (this wood's grain runs up its picture: along the boards so)
+    for cn, lo, hi in container_colliders.chair_drawer(W, h, D, t, x1, z0, z1):               # hollow: something can lie in it
+        mm.collider_box(cn, lo, hi, coll)
     return ob
 
 
@@ -773,7 +804,7 @@ PROPS = [
     ('SM_ScribeDesk', lambda c: scribe_desk(c)), ('SM_ScribeDesk_Four', lambda c: scribe_desk(c, 'SM_ScribeDesk_Four', 4)),
     ('SM_Stool', stool), ('SM_InkRack', ink_rack), ('SM_Inkwell', inkwell), ('SM_Quill', quill),
     ('SM_ExemplarStand', exemplar_stand),
-    ('SM_CageBay', cage_bay), ('SM_CageDoor', cage_door), ('SM_ArmChair', arm_chair), ('SM_HangingLamp', hanging_lamp),
+    ('SM_CageBay', cage_bay), ('SM_CageDoor', cage_door), ('SM_ArmChair', arm_chair), ('SM_ChairDrawer', chair_drawer), ('SM_HangingLamp', hanging_lamp),
     ('SM_LetterBundle', letter_bundle), ('SM_DocumentBox', document_box),
 ]
 
@@ -798,7 +829,7 @@ ROOMS = {
                     'SM_Chart_1', 'SM_Chart_2', 'SM_Chart_3', 'SM_Chart_4', 'SM_Chart_5', 'SM_DateWheel'],
     'chandlery': ['SM_WaxVat', 'SM_DippingRack', 'SM_CandleMould', 'SM_Candle', 'SM_CandleBundle', 'SM_OilJar', 'SM_Lantern'],
     'scriptorium': ['SM_ScribeDesk_Four', 'SM_ScribeDesk', 'SM_Stool', 'SM_InkRack', 'SM_Inkwell', 'SM_Quill', 'SM_ExemplarStand'],
-    'chronicle_stacks': ['SM_CageBay', 'SM_CageDoor', 'SM_ArmChair', 'SM_HangingLamp', 'SM_LetterBundle', 'SM_DocumentBox'],
+    'chronicle_stacks': ['SM_CageBay', 'SM_CageDoor', 'SM_ArmChair', 'SM_ChairDrawer', 'SM_HangingLamp', 'SM_LetterBundle', 'SM_DocumentBox'],
 }
 
 

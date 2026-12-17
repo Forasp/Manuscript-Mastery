@@ -8,6 +8,7 @@
 // Simulation (the motion hook, fixed point): apply the intent — walk or crouch-walk along the
 // yaw, collide-and-slide through the adapter, ease the eye height — then drive the held item.
 // Bodies are root objects; their transforms are the sim state the engine hashes and saves.
+#include "../bliss/engine/ui/ui.h"
 #include "mm_world.h"
 #ifdef __EMSCRIPTEN__
 #include <emscripten.h>
@@ -15,6 +16,7 @@
 #include "mm_look.h"
 #include "mm_physics.h"
 #include "mm_view.h"
+#include "mm_menu_frame.h"
 #include "mm_teach.h"
 #include "logic/spine_art.h"
 
@@ -148,12 +150,6 @@ const char* bag_icon(const ItemDef& d, const ItemState& it) {
     }
     return item_icon(d);
 }
-const char* spell_icon(const SpellDef& s) {
-    static char buf[48];
-    if (!std::strcmp(s.id, "satchel")) return "item";   // (the satchel ability has no icon of its own)
-    std::snprintf(buf, sizeof(buf), "spell.%s", s.id);
-    return buf;
-}
 bool g_lock_lost_now = false;  // the pointer let go this frame (read once: an edge)
 bool g_upgrade_open = false;   // the upgrade panel (U)
 bool g_pause_open = false, g_controls_open = false;   // the pause card (Esc), Pause > Controls
@@ -165,7 +161,6 @@ int g_pause_sel = 0;
 bool g_bag_open = false, g_craft_open = false;        // the bag (B) and crafting (Y) panels
 int g_bag_sel = 0;
 char g_bag_text[2048], g_craft_text[1024];
-int g_up_sel = 0;
 // ANY MENU, PANEL, CARD OR TEXT FIELD UP ON THIS SCREEN: while one is, the mouse is the UI's (design ruling, 2026-12-10)
 static bool menu_open_now() {
     return g_title == 1 || g_title_card || g_title_credits || g_pause_open || g_controls_open || sound_panel_open() || coop_join_open() ||
@@ -182,10 +177,9 @@ void panel_tab(int step) {                       // 0 bag, 1 crafting, 2 upgrade
     const int cur = g_bag_open ? 0 : g_craft_open ? 1 : g_upgrade_open ? 2 : 3;
     const int to = (cur + 4 + step) % 4;
     g_bag_open = to == 0; g_craft_open = to == 1; g_upgrade_open = to == 2; g_run_panel = to == 3;
-    g_bag_sel = g_up_sel = g_craft_sel = 0;
+    g_bag_sel = g_craft_sel = 0;
     sfx_event("ui.click");
 }
-char g_up_text[4096];
 float g_frame_fade = 0.f;      // a portal journey's fade (presentation)
 int g_sel_spell = -1, g_sel_verb = -1, g_sel_object = -1;     // presentation: what the keys compose / cast
 int g_spell_pick_serial = 0;                                   // presentation: N pressed (the HUD's spell line flashes)
@@ -197,6 +191,7 @@ bool pressed(const bliss::InputSystem& in, unsigned short a);
 bool g_page_is_held = false;                       // the held thing is being read, and not drawn in the hands (mm_debug_page_is_held)
 char g_hands_dbg[192] = "";                       // (the hands' own state, for e2e_hands: mm_debug_hands_text)
 bool g_hands_cast = false;                        // set by Q: the keeper's hands' cast plays once (hands_frame)
+int nearest_item(const float* eye, const float* fwd, float reach_m, float static_dist, int held);   // the forgiving pick (below)
 void spell_keys(const bliss::InputSystem& in, int pe, PlayerState* p, int target, const float* eye, const float* fwd) {
     const SpellBook& b = catalog().spellbook;
     SpellView sv = spell_view(p);
@@ -242,51 +237,16 @@ void spell_keys(const bliss::InputSystem& in, int pe, PlayerState* p, int target
         if (target < 0) {
             const SpellParams pr = spells_params(b.spells[g_sel_spell], sv);
             RayHit hit;
-            if (physics().raycast(eye, fwd, pr.range / 1000.f * float(UNITS_PER_METRE), Q_ITEMS | Q_LAMPS | Q_STATIC, p->held, &hit) &&
-                hit.what != Q_STATIC)
-                target = hit.entity;
+            const float range = pr.range / 1000.f * float(UNITS_PER_METRE);
+            const bool any = physics().raycast(eye, fwd, range, Q_ITEMS | Q_LAMPS | Q_STATIC, p->held, &hit);
+            if (any && hit.what != Q_STATIC) target = hit.entity;
+            else target = nearest_item(eye, fwd, range, any ? hit.dist : 0.f, -1);   // (metres off, a book is a thin mark to hit)
         }
         game::world_cmd_game(OP_CAST, pe, int(b.spells[g_sel_spell].hash), target, 0, 0);
     }
-    if (pressed(in, A.upgrade) || g_med_click == 4) { g_bag_open = g_craft_open = g_run_panel = false; }
-    // THE UPGRADE PANEL (design ruling, playtest 2026-11-27d #7: "U for upgrade doesn't bring up any menus"; it bought the selected
-    // spell's first affordable upgrade, silently): U opens a panel of every known spell's upgrades, its cost and whether
-    // it can be had; Up/Down choose, Enter buys (OP_UPGRADE, as before), U closes
-    if (pressed(in, A.upgrade) || g_med_click == 4) { g_upgrade_open = !g_upgrade_open; g_up_sel = 0; }
-    if (!g_upgrade_open) return;
-    struct Row { int spell, up; UpgradeVerdict v; };
-    Row rows[64];
-    int n = 0;
-    for (int i = 0; i < b.spell_count && n < 64; ++i) {
-        if (!spells_knows(sv, b.spells[i].hash)) continue;
-        for (int k = 0; k < b.spells[i].upgrade_count && n < 64; ++k) rows[n++] = { i, k, spells_can_upgrade(b.spells[i], sv, k) };
-    }
-    if ((pressed(in, A.menu_up) || nav_now(game::NAV_UP_V)) && g_up_sel > 0) --g_up_sel;
-    if ((pressed(in, A.menu_down) || nav_now(game::NAV_DOWN_V)) && g_up_sel + 1 < n) ++g_up_sel;
-    if (g_up_sel >= n) g_up_sel = n ? n - 1 : 0;
-    for (int r = 0; r < n; ++r)                       // (the teaching: the first time one is ready and affordable)
-        if (rows[r].v == UP_OK && library() &&
-            ledger_can_afford(*reinterpret_cast<const Ledger*>(library()->ledger), b.spells[rows[r].spell].upgrades[rows[r].up].cost)) {
-            teach(TEACH_first_upgrade);
-            break;
-        }
-    if ((pressed(in, A.confirm) || nav_now(game::NAV_ACCEPT_V)) && n && rows[g_up_sel].v == UP_OK)
-        game::world_cmd_game(OP_UPGRADE, pe, int(b.spells[rows[g_up_sel].spell].hash), rows[g_up_sel].up, 0, 0);
-    int len = std::snprintf(g_up_text, sizeof(g_up_text), "Upgrades\n%s\n\n",
-                            pad_in_use() ? "[D-pad] choose   [A] take   [B] close   [LB] [RB] bag, crafting"
-                                         : "[Up] [Down] choose   [Enter] take   [U] close");
-    if (!n) len += std::snprintf(g_up_text + len, sizeof(g_up_text) - size_t(len), "  No spell known yet has an upgrade.\n");
-    for (int r = 0; r < n && len < int(sizeof(g_up_text)) - 160; ++r) {
-        const SpellDef& s = b.spells[rows[r].spell];
-        const SpellUpgrade& u = s.upgrades[rows[r].up];
-        const char* state = rows[r].v == UP_OK ? "ready" : rows[r].v == UP_OWNED ? "taken" : rows[r].v == UP_NEEDS ? "needs an earlier one" : "-";
-        char cost[64] = "";
-        for (int c = 0; c < u.cost.n; ++c)
-            std::snprintf(cost + std::strlen(cost), sizeof(cost) - std::strlen(cost), "%s%d %s", c ? ", " : "", int(u.cost.amount[c]),
-                          catalog().ledger.name[u.cost.key[c]]);
-        len += std::snprintf(g_up_text + len, sizeof(g_up_text) - size_t(len), "\x01%s\x02%s %s: %s   %s   (%s)\n", spell_icon(s),
-                             r == g_up_sel ? ">" : " ", s.name, u.name, cost[0] ? cost : "free", state);
-    }
+    if (pressed(in, A.upgrade) || g_med_click == 4) { g_bag_open = g_craft_open = g_run_panel = g_journal = false; }
+    // THE UPGRADES MENU (U): the whole screen, and its own (mm_menu_upgrades.cpp); it is put away in full_menu_keys
+    if (pressed(in, A.upgrade) || g_med_click == 4) g_upgrade_open = true;
 }
 
 bool pressed(const bliss::InputSystem& in, unsigned short a) {
@@ -294,6 +254,21 @@ bool pressed(const bliss::InputSystem& in, unsigned short a) {
     for (u32 i = 0; i < in.event_count(); ++i)
         if (in.events()[i].action == a && in.events()[i].type == bliss::EV_PRESSED) return true;
     return false;
+}
+// THE FULL-SCREEN MENUS (mm_menu_frame.h): while one is up the world takes no key. Its own key puts it away, another menu's
+// opens that one instead, and on a pad, where LB and RB turn the menu's own pages, X and Y go round the menus
+bool full_menu_open() { return g_upgrade_open; }
+void full_menu_close() { g_upgrade_open = false; }
+void full_menu_keys(const bliss::InputSystem& in) {
+    if (pressed(in, A.upgrade)) { full_menu_close(); return; }
+    if (nav_now(game::NAV_ALT1_V)) { panel_tab(-1); return; }
+    if (nav_now(game::NAV_ALT2_V)) { panel_tab(1); return; }
+    bool* const to = pressed(in, A.bag) ? &g_bag_open : pressed(in, A.refine) ? &g_craft_open : pressed(in, A.run_panel) ? &g_run_panel
+                   : pressed(in, A.journal) ? &g_journal : nullptr;
+    if (!to) return;
+    full_menu_close();
+    *to = true;
+    g_bag_sel = g_craft_sel = 0;
 }
 float wheel_of(const bliss::InputSystem& in, unsigned short a) {
     float v = 0;
@@ -372,31 +347,58 @@ int nearest_slot(const float* eye, const float* fwd, float reach_m, float static
     return g_aim_slot;
 }
 // A FORGIVING PICK (design ruling, playtest 2026-11-27d #1: "some books can only be picked up when looking at just the correct
-// angle"): a book lying flat on the floor is a few centimetres tall, and the ray grazed past it. When the ray finds no
-// item, the hands take the loose one NEAREST THE LINE OF SIGHT: its body within 14 cm of it (a book is measured at its
-// origin and at its body's middle, half a book apart when it lies flat), inside reach, not behind a wall
-int nearest_item(const float* eye, const float* fwd, float reach_m, float static_dist) {
+// angle"): a book lying flat on the floor is a few centimetres tall, and the ray grazed past it. Only when the ray meets no
+// item's own box, the hands take the one whose box is NEAREST THE LINE OF SIGHT, inside reach, not behind a wall: a loose
+// one within 8 cm of it, a small thing in a place of its own (a tag on its hook) too, a shelved book within 4 (its
+// neighbours stand close). Holding a book, only a loose BOOK to stack, within 5 (a click on the floor beside one sets down)
+int nearest_item(const float* eye, const float* fwd, float reach_m, float static_dist, int held) {
     auto& comps = game::W_comps();
     auto& ents = game::W_entities();
     if (T.item < 0) return -1;
     int best = -1;
-    float best_d = 0.14f;
+    float best_d = 1e9f;
     for (u32 i = 0, n = comps.instance_count(u32(T.item)); i < n; ++i) {
         const int e = comps.instance_entity(u32(T.item), i);
         const auto* it = static_cast<const ItemState*>(comps.instance_state(u32(T.item), i));
-        if (it->mode != IM_LOOSE || !in_world(e) || !ents.active_world(e)) continue;
-        const int body = ents.first_child(e);
-        for (int at : { e, body }) {
-            if (at < 0) continue;
-            const float* w = game::world_render_pos(at);
-            const float dx = w[0] - eye[0], dy = w[1] - eye[1], dz = w[2] - eye[2];
-            const float t = dx * fwd[0] + dy * fwd[1] + dz * fwd[2];
-            if (t < 0.2f || t > reach_m) continue;
-            if (static_dist > 0.f && static_dist < t - 0.2f) continue;        // a wall or a case in front of it
-            const float px = dx - fwd[0] * t, py = dy - fwd[1] * t, pz = dz - fwd[2] * t;
-            const float d = std::sqrt(px * px + py * py + pz * pz);
-            if (d < best_d) { best_d = d; best = e; }
+        if (e == held || (it->mode != IM_LOOSE && (it->mode != IM_SLOTTED || held >= 0)) || !in_world(e) || !ents.active_world(e)) continue;
+        const float* o = game::world_render_pos(e);
+        constexpr float BOUND = 2.5f;                       // (as the ray's: no box reaches further from its origin)
+        const float ox = o[0] - eye[0], oy = o[1] - eye[1], oz = o[2] - eye[2], along = ox * fwd[0] + oy * fwd[1] + oz * fwd[2];
+        if (along < -BOUND || along > reach_m + BOUND || ox * ox + oy * oy + oz * oz - along * along > BOUND * BOUND) continue;
+        const bool book = it->cat >= 0 && catalog().items[it->cat].is_book;
+        if (held >= 0 && !book) continue;
+        const float limit = held >= 0 ? 0.05f : it->mode == IM_SLOTTED && book ? 0.04f : 0.08f;
+        ItemBox b;
+        if (!item_box(e, &b)) continue;
+        const float* c = game::world_render_pos(b.body);
+        const float h[3] = { b.half.x.to_float_presentation_only(), b.half.y.to_float_presentation_only(), b.half.z.to_float_presentation_only() };
+        const float cx = c[0] - eye[0], cy = c[1] - eye[1], cz = c[2] - eye[2];
+        float t = cx * fwd[0] + cy * fwd[1] + cz * fwd[2];
+        const float room = std::sqrt(h[0] * h[0] + h[1] * h[1] + h[2] * h[2]) + limit;
+        if (cx * cx + cy * cy + cz * cz - t * t > room * room) continue;
+        // the nearest the line of sight comes to the box: back and forth between the two, three times (both are convex)
+        const bliss::Transform& w = ents.world(b.body);
+        const Vec3fp ax[3] = { bliss::q_rotate(w.rot, Vec3fp{ fp::from_int(1), fp::from_int(0), fp::from_int(0) }),
+                               bliss::q_rotate(w.rot, Vec3fp{ fp::from_int(0), fp::from_int(1), fp::from_int(0) }),
+                               bliss::q_rotate(w.rot, Vec3fp{ fp::from_int(0), fp::from_int(0), fp::from_int(1) }) };
+        float d = 1e9f;
+        for (int k = 0; k < 3; ++k) {
+            if (t < 0.2f) t = 0.2f;
+            const float q[3] = { fwd[0] * t - cx, fwd[1] * t - cy, fwd[2] * t - cz };
+            float n3[3] = { cx, cy, cz };
+            for (int j = 0; j < 3; ++j) {
+                const float a[3] = { ax[j].x.to_float_presentation_only(), ax[j].y.to_float_presentation_only(), ax[j].z.to_float_presentation_only() };
+                float m = q[0] * a[0] + q[1] * a[1] + q[2] * a[2];
+                m = m > h[j] ? h[j] : m < -h[j] ? -h[j] : m;
+                for (int x = 0; x < 3; ++x) n3[x] += a[x] * m;
+            }
+            const float dx = n3[0] - fwd[0] * t, dy = n3[1] - fwd[1] * t, dz = n3[2] - fwd[2] * t;
+            d = std::sqrt(dx * dx + dy * dy + dz * dz);
+            t = n3[0] * fwd[0] + n3[1] * fwd[1] + n3[2] * fwd[2];
         }
+        if (d > limit || t < 0.2f || t > reach_m) continue;
+        if (static_dist > 0.f && static_dist < t - 0.2f) continue;            // a wall or a case in front of it
+        if (d < best_d) { best_d = d; best = e; }
     }
     return best;
 }
@@ -413,8 +415,47 @@ int marker_form_of(int item) {
         if (std::strstr(mesh, MARKER_FORMS[k])) return k;
     return 0;                                                // an octavo, a duodecimo, a volume of either
 }
+// THE AIMED SLOT SAYS WHAT SHELVING THERE WOULD COME TO, before the book is put down: green, its own place; yellow, the right
+// shelf but not the place; red, another shelf. The same see-through marker for all three, only its hue changed. Books only, and not on
+// a puzzle's own places (a slot with room "-"); which difficulties show it: economy.json slot_colours
+int g_slot_colour = -1;
+bool g_marker_dressed = true;                               // (false: its colour's own material is still on its way)
+} // namespace
+int slot_colour(const PlayerState* p, int item, int slot_e) {
+    const ItemState* it = state_of<ItemState>(T.item, item);
+    const SlotState* s = state_of<SlotState>(T.slot, slot_e);
+    const int diff = difficulty_now();
+    if (!it || it->cat < 0 || !catalog().items[it->cat].is_book || !s || s->room_idx < 0 || diff < 0 || diff > 2 || !catalog().slot_colours[diff]) return -1;
+    return place_outcome(p, item, slot_e);
+}
+int slot_colour_shown() { return g_slot_colour; }
+const char* slot_colours_taught() { return g_slot_colour >= 0 ? catalog().message_text("teach.slot_colours", "") : ""; }
+namespace {
+void colour_marker(int e, int colour) {
+    auto& comps = game::W_comps();
+    if (e < 0 || T.mesh < 0 || !comps.has(u32(T.mesh), e)) return;
+    // A GHOST OF A BOOK: see-through, matt and without an outline (its materials, opacity under 1). A colour is the mesh's tint, which is
+    // all the plain renderer draws, with a material of its own, made for that tint, whose faint light of its own has the colour too
+    static const struct { int tint[3]; const char* material; } LOOK[3] = {
+        { { 700, 90, 70 }, "shelf_marker_wrong" },           // PLACE_WRONG
+        { { 1900, 1650, 300 }, "shelf_marker_row" },         // PLACE_ROW
+        { { 250, 1350, 500 }, "shelf_marker_home" } };       // PLACE_HOME
+    const int b[3] = { comps.get_field(u32(T.mesh), e, 1), comps.get_field(u32(T.mesh), e, 2), comps.get_field(u32(T.mesh), e, 3) };
+    g_marker_dressed = true;
+    if (colour < 0 || colour > 2) {
+        game::world_mesh_tint(e, b[0], b[1], b[2]);
+        game::world_mesh_material(e, "");
+        return;
+    }
+    const auto& k = LOOK[colour];
+    for (const auto& l : LOOK) game::world_material_prefetch(l.material);      // (all three, so the next is at hand)
+    g_marker_dressed = game::world_material_ready(k.material);
+    const int* t = g_marker_dressed ? k.tint : b;             // (until it has streamed: the plain ghost)
+    game::world_mesh_tint(e, b[0] * t[0] / 1000, b[1] * t[1] / 1000, b[2] * t[2] / 1000);
+    game::world_mesh_material(e, g_marker_dressed ? k.material : "");
+}
 float g_marker_h = 0.30f;                                   // the shown marker's height, metres (the prompt clears it)
-void show_marker(int slot, int held = -1) {
+void show_marker(int slot, int held = -1, int colour = -1) {
     const int stamp = int(game::W_comps().instance_count(u32(T.slot)));
     if (g_markers[0] == -2 || stamp != g_marker_stamp) {
         for (int k = 0; k < 7; ++k) {
@@ -427,9 +468,13 @@ void show_marker(int slot, int held = -1) {
     }
     int form = slot >= 0 ? marker_form_of(held) : -1;
     if (form >= 0 && g_markers[form] < 0) form = 0;
-    static int g_marker_held = -2;
-    if (slot == g_marker_at && form == g_marker_form && held == g_marker_held) return;
+    static int g_marker_held = -2, g_marker_gen = -1;
+    if (slot == g_marker_at && form == g_marker_form && held == g_marker_held && colour == g_slot_colour &&
+        (colour < 0 || form < 0 || (g_marker_dressed && g_marker_gen == g_hands_scene_gen))) return;      // (a load takes its colour with it)
+    g_marker_gen = g_hands_scene_gen;
+    if (form != g_marker_form && g_marker_form >= 0 && g_slot_colour >= 0) colour_marker(g_markers[g_marker_form], -1);   // (the one it leaves)
     g_marker_held = held;
+    g_slot_colour = form >= 0 ? colour : -1;
     g_marker_at = slot;
     g_marker_form = form;
     for (int k = 0; k < 7; ++k)
@@ -472,6 +517,7 @@ void show_marker(int slot, int held = -1) {
             }
         }
     }
+    colour_marker(g_markers[form], g_slot_colour);
     game::world_mesh_shown(g_markers[form], true);
 }
 bool g_ever_shelved = false;                                // presentation: the holding line teaches until one is
@@ -573,7 +619,9 @@ const char* hold_socket(char form, bool lone_scroll) {
     }
 }
 // A HELD THING'S SIZE, BY ITS MESH (art's held-item contract, 2026-11-30): SM_Vol_<Form>_<mm> is a book <mm> thick and its
-// form's height tall (origin at the base centre); SM_Doc_* a sheet (origin at its centre)
+// form's height tall (origin at the base centre); SM_Doc_* a sheet (origin at its centre).
+// A BOOK'S SIZE IS ITS OWN BOX'S (item_box): the number in its mesh's name was read for its thickness, and one with none
+// (SM_Book_CaseBox, 100 mm thick and 320 tall) was taken for an octavo of 28, so a stack of them stood inside itself
 struct Held { float t, h; bool doc; bool across = false; };   // across: its spine art reads upright turned about the stack's across
 Held held_of(int e) {
     Held r{ 0.028f, 0.23f, false, false };
@@ -594,12 +642,17 @@ Held held_of(int e) {
         const char* mat = game::W_table().get_str(u32(comps.get_field(u32(T.mesh), e, 6)));
         r.across = spine_turn(m, mat) == SPINE_ACROSS;
     }
-    static const struct { const char* form; float h; } FORMS[] = {
-        { "Duodecimo", 0.17f }, { "Octavo", 0.23f }, { "Quarto", 0.30f }, { "Folio", 0.42f }, { "Scroll", 0.064f }, { "Tablet", 0.20f } };
-    for (const auto& f : FORMS) if (std::strstr(m, f.form)) { r.h = f.h; break; }
-    if (const char* u = std::strrchr(m, '_')) {
-        const int mm = std::atoi(u + 1);
-        if (mm > 0 && mm < 200) r.t = float(mm) / 1000.f;
+    // (a thing from a room asleep has no body: its size from the shelves' own table, by the same mesh)
+    ItemBox b;
+    i32 tall = 0, deep = 0, thick = 0;
+    if (!std::strncmp(m, "SM_Book_", 8) || !std::strncmp(m, "SM_Vol_", 7)) {
+        if (item_box(e, &b)) {
+            r.t = 2.f * b.half.x.to_float_presentation_only();
+            r.h = 2.f * b.half.y.to_float_presentation_only();
+        } else if (book_fit_size(e, &tall, &deep, &thick)) {
+            r.t = float(thick) / 1000.f;
+            r.h = float(tall) / 1000.f;
+        }
     }
     return r;
 }
@@ -753,14 +806,19 @@ void held_cover_apply(int e, const char* want, std::string& shown) {
 // the other way (Held::across: the plain covers, held_of), 180 degrees about the stack's across (+Y), front cover up. Each turn keeps the book
 // where it was: about +X its height runs to -Y from its base (offset across +h/2), about +Y it runs to +Y (-h/2). A sheet
 // (the letter under the books) lies flat on the stack: its face's normal is its own +Y, turned onto the stack's up
-void seat_on_stack(int e, float under, const Held& hd) {
-    if (hd.doc) game::world_attach_offset(e, under + 0.002f, 0, 0, 0, 0, -90);
-    else if (hd.across) game::world_attach_offset(e, under + hd.t / 2, -hd.h / 2, 0, 0, 180, 0);
-    else game::world_attach_offset(e, under + hd.t / 2, hd.h / 2, 0, 180, 0, 0);
+void seat_on_stack(int e, float under, const Held& hd, const float* off = nullptr) {     // off: up, left and toward the eye, m
+    const float u = off ? off[0] : 0.f, l = off ? off[1] : 0.f, t = off ? off[2] : 0.f;
+    if (hd.doc) game::world_attach_offset(e, under + 0.002f + u, l, t, 0, 0, -90);
+    else if (hd.across) game::world_attach_offset(e, under + hd.t / 2 + u, -hd.h / 2 + l, t, 0, 180, 0);
+    else game::world_attach_offset(e, under + hd.t / 2 + u, hd.h / 2 + l, t, 180, 0, 0);
 }
 
 char g_held_material[256] = "";                  // (e2e: "<the held material wanted>|<the one set>", mm_debug_held_material)
 
+constexpr float TALL_SWING_M = 0.030f;           // taller than one case box by this: no reach that swings it (four thin books still reach)
+constexpr float FLY_MS = 300.f;                  // ...and the book's own way onto the stack, or off it into its slot
+constexpr float STACK_TOP_M = 0.100f;            // the tallest the hands hold a stack before it grows downward: one case box
+float g_hands_drop = 0.f;                        // (tests: how far down they are, m)
 void hands_frame(int pe, const PlayerState* p, const float* eye, float yaw, float pitch, float dt_ms) {
     static int hands = -2, stack_books[3] = { -1, -1, -1 }, stamp = -1;
     static bool contract = false;                 // art's held-item contract: zero rotation, each socket a book in place
@@ -862,9 +920,20 @@ void hands_frame(int pe, const PlayerState* p, const float* eye, float yaw, floa
     // THE HANDS AT THE EYE (authored in the camera's frame: forward -Z, up +Y): the view's yaw turned half round, its pitch
     const float a = yaw + 3.14159265f, b = -pitch;
     const float wy = std::cos(a / 2), yy = std::sin(a / 2), wx = std::cos(b / 2), xx = std::sin(b / 2);
-    game::world_set_world_pos_milli(hands, int(eye[0] * 1000.f), int(eye[1] * 1000.f), int(eye[2] * 1000.f));
-    game::world_set_local_rot(hands, bliss::Quatfp{ milli_fp(int(wy * xx * 1000.f)), milli_fp(int(yy * wx * 1000.f)),
-                                                    milli_fp(int(-yy * xx * 1000.f)), milli_fp(int(wy * wx * 1000.f)) });
+    // A TALL STACK GROWS DOWNWARD (the director: the crosshair, the prompt and the slot aimed at are never behind it): its top
+    // stays where one case box's is, below the crosshair, and the hands and all they hold go down by what it is taller --
+    // along the view's own up, so it is the same looking level, down or up. Eased, so a book more or less is no jump
+    static float drop = 0.f, drop_to = 0.f;
+    static int drop_gen = -1;
+    if (drop_gen != g_hands_scene_gen) { drop_gen = g_hands_scene_gen; drop = drop_to; }
+    drop += (drop_to - drop) * (1.f - std::exp(-dt_ms / 110.f));
+    if (std::fabs(drop_to - drop) < 0.0005f) drop = drop_to;
+    g_hands_drop = drop;
+    const float up[3] = { std::sin(b) * std::sin(a), std::cos(b), std::sin(b) * std::cos(a) };
+    // (finer than a millimetre: this near the eye one is two or three pixels, and the hands shivered as the view turned)
+    const float hands_at[3] = { eye[0] - up[0] * drop, eye[1] - up[1] * drop, eye[2] - up[2] * drop };
+    const float hands_rot[4] = { wy * xx, yy * wx, -yy * xx, wy * wx };
+    game::world_set_world_pose_frame(hands, hands_at, hands_rot);
     // what is held: the held book on SOCKET_Stack, on top of the stack's stand-ins
     int nstack = 0;
     int bottom = -1;
@@ -933,10 +1002,17 @@ void hands_frame(int pe, const PlayerState* p, const float* eye, float yaw, floa
         under += hd.doc ? 0.004f : hd.t;                   // (a sheet under the books: the letter, a few mm)
     }
     const float stack_under = under;
+    {   // (a page being read has its own pose, at the eye)
+        const Held top = held_of(p->held);
+        const float tall = stack_under + (p->held >= 0 && !top.doc && !lone_scroll ? top.t : 0.f);
+        drop_to = contract && p->reading < 0 && tall > STACK_TOP_M ? tall - STACK_TOP_M : 0.f;
+    }
     // THE CLIP: a one-shot when something was just done (picked up, bagged, thrown, shelved, cast), else the hold for what is
     // held, or its walk or sprint while moving (fp-arms 99dd1d19, docs/hands-spec.md). Read from what changed since the last
     // frame (the sim is untouched: this is the hands' own reading of it)
     static int held_was = -1, place_seen = -1, bag_was = 0, stack_was = 0, held_ticks_was = 0;
+    static float fly_ms = 0.f, fly_from[3] = {}, out_ms = 0.f, out_from[3] = {};
+    static int fly_item = -1, out_item = -1;
     static float one_shot_ms = 0.f, one_shot_t = 0.f;
     static const char* one_shot = nullptr;
     static int one_shot_item = -1;                 // (FP-17: the book a pickup one-shot carries)
@@ -961,6 +1037,7 @@ void hands_frame(int pe, const PlayerState* p, const float* eye, float yaw, floa
         one_shot_item = -1;
         loop_now[0] = 0;
         g_hands_cast = g_hands_turn = false;
+        fly_item = out_item = -1;
     }
     const char* once = nullptr;
     int once_frames = 0;
@@ -989,6 +1066,55 @@ void hands_frame(int pe, const PlayerState* p, const float* eye, float yaw, floa
     if (g_hands_turn) {                            // a page turned while reading: 30 frames, the page over at 15
         if (p->reading >= 0) { once = read_turn_clip(reading_layout_of(p->reading)); once_frames = 30; }
         g_hands_turn = false;
+    }
+    // A TALL STACK IS NOT SWUNG ABOUT (filmed with three case boxes: the pickup's and the shelving's reach carried the whole
+    // stack up over the crosshair, tilted, and the reaching hand was off the screen): it keeps its hold, and eases to its
+    // new height. A throw, a cast, a page and a book twisting free are still played
+    // The book itself is drawn on its way: from where it lay onto the top of the stack, and from there into its slot
+    const float fwd[3] = { -std::cos(b) * std::sin(a), std::sin(b), -std::cos(b) * std::cos(a) }, right[3] = { std::cos(a), 0.f, -std::sin(a) };
+    float top_at[3];                                       // about where the top of the stack is drawn
+    for (int k = 0; k < 3; ++k) top_at[k] = eye[k] + fwd[k] * 0.45f - up[k] * 0.16f;
+    if (once && (drop_to > TALL_SWING_M || drop > TALL_SWING_M)) {
+        const bool from_bag = !std::strcmp(once, "bag_out"), taken = from_bag || !std::strncmp(once, "pickup_", 7), shelved = !std::strcmp(once, "reach_shelve");
+        if (taken && p->held >= 0) {
+            const ItemState* it = state_of<ItemState>(T.item, p->held);
+            const float at[3] = { it ? float(it->home_x) / 1000.f : top_at[0], it ? float(it->home_y) / 1000.f : top_at[1], it ? float(it->home_z) / 1000.f : top_at[2] };
+            float d2 = 0.f;
+            for (int k = 0; k < 3; ++k) {                  // (the bag hangs at the right hip)
+                fly_from[k] = from_bag ? right[k] * 0.35f - up[k] * 0.45f : at[k] - top_at[k];
+                d2 += fly_from[k] * fly_from[k];
+            }
+            fly_item = d2 < 9.f ? p->held : -1;            // (called from afar by a spell: it is simply there)
+            fly_ms = FLY_MS;
+        }
+        if (shelved && held_was >= 0) {
+            out_item = held_was;
+            out_ms = FLY_MS;
+            for (int k = 0; k < 3; ++k) out_from[k] = top_at[k];
+        }
+        if (taken || shelved || !std::strcmp(once, "bag_in")) once = nullptr;
+    }
+    if (out_item >= 0) {                                   // into its slot: drawn from the stack to where it now stands
+        const ItemState* it = state_of<ItemState>(T.item, out_item);
+        out_ms -= dt_ms;
+        if (out_ms <= 0.f || !it || it->mode != IM_SLOTTED) out_item = -1;
+        else {
+            const float t = 1.f - out_ms / FLY_MS, s = t * t * (3.f - 2.f * t);
+            const Vec3fp w = world_pos(out_item);
+            const float to[3] = { w.x.to_float_presentation_only(), w.y.to_float_presentation_only(), w.z.to_float_presentation_only() };
+            const float* now = game::world_render_pos(out_item);
+            game::world_render_nudge(out_item, out_from[0] + (to[0] - out_from[0]) * s - now[0], out_from[1] + (to[1] - out_from[1]) * s - now[1],
+                                     out_from[2] + (to[2] - out_from[2]) * s - now[2]);
+        }
+    }
+    float fly[3] = { 0.f, 0.f, 0.f };                      // the held book's way still to go: up, left, toward the eye
+    if (fly_item >= 0) {
+        fly_ms -= dt_ms;
+        if (fly_ms <= 0.f || p->held != fly_item) fly_item = -1;
+        else {
+            const float t = 1.f - fly_ms / FLY_MS, s = 1.f - t * t * (3.f - 2.f * t);
+            for (int k = 0; k < 3; ++k) { fly[0] += fly_from[k] * up[k] * s; fly[1] -= fly_from[k] * right[k] * s; fly[2] -= fly_from[k] * fwd[k] * s; }
+        }
     }
     held_was = p->held;
     held_ticks_was = p->held_ticks;
@@ -1046,7 +1172,7 @@ void hands_frame(int pe, const PlayerState* p, const float* eye, float yaw, floa
             else if (grip || in_hand_dims.doc || lone_scroll) game::world_attach_offset(x, 0, 0, 0);   // (the roll's own frame)
             // THE SPINES TOWARD THE PLAYER (design ruling, 2026-12-13: "they're held with the spine facing away from you, so you can't
             // see which books are in the stack"): seat_on_stack, the held book as the stand-ins and SOCKET_Carry
-            else seat_on_stack(x, stack_under, in_hand_dims);
+            else seat_on_stack(x, stack_under, in_hand_dims, fly_item >= 0 ? fly : nullptr);
         });
     }
     // FP-12: the held book and the stand-ins wear their sharp covers; the one set down goes back to its own
@@ -1220,7 +1346,7 @@ void light_row(int held) {
 }
 
 // MARK SHELF'S OUTLINE (design ruling, 2026-12-13): while the local keeper has a shelf marked (PlayerState.mark_slot), each book whose
-// home is on that shelf (the whole bookcase with mark.case), and is not home -- loose, or on any slot but its own -- stands
+// home is on that shelf (or its whole bookcase: PlayerState.mark_what), and is not home -- loose, or on any slot but its own -- stands
 // outlined in gold
 // when it is within the spell's reach of the keeper, straight-line from the keeper's body, feet to eye (4.5 ft; 7.5 ft
 // and 15 ft with the upgrades -- each half again on the playtest's "it kicks in at about 2 ft"; the whole room with the
@@ -1228,6 +1354,9 @@ void light_row(int held) {
 // reach across the floor, and only one above the eye loses some to height. PRESENTATION: a bright line
 // round the book's edges (world_outline_set), steady -- it was a warm tint, which barely showed on a floor book.
 // The books are found once a mark is set (the house's home pass, cached), and again every few seconds
+// ON EASY THROUGH EVERYTHING (the director's ruling): a book of the marked shelf shows its whole outline through walls,
+// furniture and the books on it; on Normal and Hard only what is in view. The house's own difficulty says which (the host's,
+// in co-op), so it follows a Continue or a new run by itself; the reach and the same-room rule are the same on all
 int g_mark_glow_n = 0;                            // (tests: books glowing this frame, mm_debug_mark_glow)
 void mark_glow_frame(int pe, const PlayerState* p) {
     static std::vector<int> books, lit;
@@ -1235,8 +1364,7 @@ void mark_glow_frame(int pe, const PlayerState* p) {
     static bool for_case = false;
     auto& comps = game::W_comps();
     const int mark = p && p->mark_slot >= 0 && state_of<SlotState>(T.slot, p->mark_slot) ? p->mark_slot : -1;
-    bool whole_case = false;                                // the fourth upgrade: every shelf of the marked bookcase
-    if (p) for (i32 u : p->upgrades) whole_case = whole_case || u32(u) == fact_hash("mark.case");
+    const bool whole_case = p && p->mark_what == MARK_CASE;   // every shelf of the marked bookcase
     if (mark != for_slot || whole_case != for_case || ++frames >= 180) {
         for_slot = mark;
         for_case = whole_case;
@@ -1249,8 +1377,7 @@ void mark_glow_frame(int pe, const PlayerState* p) {
                 const int e = comps.instance_entity(u32(T.item), i);
                 const int home = shelf_home_slot(e);
                 if (home < 0) continue;
-                auto& ents = game::W_entities();
-                if (whole_case ? (ents.parent(home) == ents.parent(mark) && ents.parent(mark) > 0) : same_shelf_row(home, mark))
+                if (whole_case ? same_bookcase(home, mark) : same_shelf_row(home, mark))
                     books.push_back(e);
             }
     }
@@ -1288,7 +1415,10 @@ void mark_glow_frame(int pe, const PlayerState* p) {
     // set as a book comes into reach, and again if the engine has let it go (a load, a new run: a new world has nothing
     // outlined); cleared as it leaves. The outline is its own line round the book: the hover's and the hint's tints are theirs
     for (int x : lit) if (std::find(now.begin(), now.end(), x) == now.end()) game::world_outline_clear(x);
-    for (int x : now) if (!game::world_outlined(x)) game::world_outline_set(x, 1.f, 0.8f, 0.2f, 1.f, 3.f, 0);
+    static int as_set = 0;
+    const int flags = difficulty_now() == DIFF_EASY ? game::OUTLINE_THROUGH : 0;
+    for (int x : now) if (flags != as_set || !game::world_outlined(x)) game::world_outline_set(x, 1.f, 0.8f, 0.2f, 1.f, 3.f, flags);
+    as_set = flags;
     lit.swap(now);
     g_mark_glow_n = int(lit.size());
 }
@@ -1322,12 +1452,28 @@ int g_load_watch = 0;
 // browser pref (mm.finished) and began NG+ from the house behind the title; now it loads the quick save and, once that
 // has landed, begins NG+ from it only if its run has finished (an ending tried, a Turning, the run's end)
 bool g_ngplus_after_load = false;
-void quick_save() {
+// THE TITLE STAYS UP UNTIL THE SAVE IS THERE (Continue pressed within half a second of a fresh page's title: the title went at
+// once, and for a second or so the player saw a bare wall and the clock of a house not begun). 0 no load asked from the
+// title; 1 asked: the title holds, its Continue row saying so, and takes no press; 2 landed: it holds until what the keeper
+// will see is there to draw (world_view_ready: its meshes and their first textures; a fresh page is still fetching them for a
+// second or two), 8 s at the most. A load that fails leaves the title up, with the reason
+int g_title_loading = 0;
+const char* g_title_failed = nullptr;             // why the last one asked did not load, in a word or two: on the Continue row until another is asked
+double g_title_landed_ms = 0.0;
+// THE HOUSE BEHIND THE TITLE IS THE SAVE (Save and quit has just gone to the title, and nothing has been loaded since): Continue
+// shows it at once, as it always has, and loads the save under it; there is nothing to wait for
+bool g_behind_is_save = false;
+constexpr double TITLE_HOLD_MS = 8000.0;
+// nullptr: saved; else why not, in a sentence (said on the HUD here, and in the shell's message: page_hook)
+const char* quick_save() {
+    static char why[160];
+    auto no = [&](const char* w) { std::snprintf(why, sizeof(why), "%s", w); message(MSG_WARN, "%s", why); return static_cast<const char*>(why); };
     // the save is the host's (GDD §4.9): a joiner's world is a copy, and the engine refuses its writes
-    if (!net_is_host()) { message(MSG_WARN, "Only the librarian keeps the save."); return; }
+    if (!net_is_host()) return no("Only the librarian keeps the save.");
     const int n = game::world_serialize();
-    if (n <= 0) { message(MSG_WARN, "Could not save: %s", game::world_serial_error()); return; }
-    game::world_file_write("mm/quick.sav", game::world_serialized(), n);
+    char err[160];
+    std::snprintf(err, sizeof(err), "Could not save: %s", n > 0 ? "the browser refused to write it." : game::world_serial_error());
+    if (n <= 0 || !game::world_file_write("mm/quick.sav", game::world_serialized(), n)) return no(err);
     {   // THE SAVE'S VERSION beside it (logic/save_version.h): quick_load reads it before it loads anything
         char v[12];
         const int vn = std::snprintf(v, sizeof(v), "%d", MM_SAVE_VERSION);
@@ -1343,6 +1489,7 @@ void quick_save() {
     }
     game::world_persist_flush();
     message(MSG_INFO, "Saved (%d bytes).", n);
+    return nullptr;
 }
 int quick_save_read(const unsigned char** data) {
     const int n = game::world_file_size("mm/quick.sav");
@@ -1403,7 +1550,7 @@ char g_export_name[64] = "";
 void save_export(bool save_now) {
     if (!net_is_host()) { message(MSG_WARN, "Only the librarian keeps the save."); return; }
     if (g_export_wait > 0) return;                             // one at a time
-    if (save_now) quick_save();                                // (from the title: the save as kept, not the title's house)
+    if (save_now && quick_save()) return;                      // (from the title: the save as kept, not the title's house; refused, it has said why: never the older one exported as if it were this)
     const int n = quick_save_read(nullptr);
     if (n <= 0) { message(MSG_WARN, "Could not export: there is no save to export."); return; }
     char scene[96] = {}, note[48] = {};
@@ -1743,10 +1890,78 @@ static void pred_frame(int pe, PlayerState* p, int now_packed, u32 now_yaw, floa
     for (int k = 0; k < MM_STACK_CAP; ++k) if (p->stack_items[k] >= 0) game::world_render_nudge(p->stack_items[k], nd[0], nd[1], nd[2]);
 }
 
+// the loose thing in an open container (open_container: the hopper, the Glass Case) nearest the line of sight, -1 none;
+// holding, a book to stack on a book
+static int container_item(int hopper, const float* eye, const float* fwd, int held) {
+    auto& comps = game::W_comps();
+    const ItemState* hi = state_of<ItemState>(T.item, held);
+    if (hopper < 0 || T.item < 0 || (held >= 0 && !(hi && hi->cat >= 0 && (catalog().items[hi->cat].is_book || catalog().items[hi->cat].text >= 0)))) return -1;
+    const bliss::Transform& w = game::W_entities().world(hopper);
+    int best = -1;
+    float best_d = 1e9f;
+    for (u32 i = 0, n = comps.instance_count(u32(T.item)); i < n; ++i) {
+        const int e = comps.instance_entity(u32(T.item), i);
+        const auto* it = static_cast<const ItemState*>(comps.instance_state(u32(T.item), i));
+        if (e == held || it->mode != IM_LOOSE || !in_world(e) || (held >= 0 && !(it->cat >= 0 && catalog().items[it->cat].is_book))) continue;
+        const Vec3fp l = bliss::q_rotate(bliss::q_conjugate(w.rot), world_pos(e) - w.pos);          // (the hopper 0.75 by 0.55 and 0.85 deep, the case no larger)
+        if (bliss::fp_abs(l.x) > milli_fp(UM(375)) || bliss::fp_abs(l.z) > milli_fp(UM(275)) || l.y < fp::from_int(0) || l.y > milli_fp(UM(1000))) continue;
+        const float* o = game::world_render_pos(e);
+        const float dx = o[0] - eye[0], dy = o[1] - eye[1], dz = o[2] - eye[2], t = dx * fwd[0] + dy * fwd[1] + dz * fwd[2];
+        const float d = dx * dx + dy * dy + dz * dz - t * t;
+        if (d < best_d) { best_d = d; best = e; }
+    }
+    return best;
+}
+
+// A PUZZLE'S OBJECT THAT IS ONLY A PLACE (a bare sill, an empty peg, a stage's middle): nothing of it meets the hands' ray, and a
+// place for a thing is aimed at only with a thing in hand, so its words were never seen. The one whose place the line of
+// sight passes within its reach of (`prompt_within`, else a hand's breadth), no farther than what the ray met, -1 none
+static int place_looked_at(const float* eye, const float* fwd, float reach_m, float met_m) {
+    struct Place { int e; float r; };
+    static std::vector<Place> places;
+    static int of = -1;
+    auto& comps = game::W_comps();
+    auto& ents = game::W_entities();
+    if (of != g_scene_epoch) {
+        of = g_scene_epoch;
+        places.clear();
+        const Catalog& cat = catalog();
+        for (int i = 0; i < cat.puzzle_count; ++i) {
+            const PuzzleDef& z = cat.puzzles[i];
+            if (z.tier == TIER_SILENT || z.prompt_object < 0 || !z.prompt[0]) continue;
+            const int e = find_object(cat.names.at(z.prompt_object));
+            if (e < 0 || state_of<UseState>(T.use, e) || state_of<DoorState>(T.door, e) || state_of<LampState>(T.lamp, e) || state_of<ItemState>(T.item, e)) continue;
+            bool solid = T.collider >= 0 && comps.has(u32(T.collider), e);
+            for (int c = ents.first_child(e); c >= 0 && ents.is_object(c) && !solid; c = ents.next_sibling(c)) solid = T.collider >= 0 && comps.has(u32(T.collider), c);
+            if (!solid) places.push_back({ e, z.prompt_within > 0 ? float(UM(z.prompt_within)) / 1000.f : 0.35f * float(UNITS_PER_METRE) });
+        }
+    }
+    const float far_ = met_m > 0.f && met_m < reach_m ? met_m : reach_m;
+    int best = -1;
+    float best_d = 1e9f;
+    for (const Place& q : places) {
+        if (!in_world(q.e)) continue;
+        const float* o = game::world_render_pos(q.e);
+        const float d[3] = { o[0] - eye[0], o[1] - eye[1], o[2] - eye[2] };
+        float t = d[0] * fwd[0] + d[1] * fwd[1] + d[2] * fwd[2];
+        if (t < 0.f) continue;
+        if (t > far_) t = far_;                               // (the end of the look: what it met, or an arm's length)
+        const float off = std::sqrt((d[0] - fwd[0] * t) * (d[0] - fwd[0] * t) + (d[1] - fwd[1] * t) * (d[1] - fwd[1] * t) + (d[2] - fwd[2] * t) * (d[2] - fwd[2] * t));
+        if (off <= q.r && off < best_d) { best_d = off; best = q.e; }
+    }
+    return best;
+}
+
 // The engine's player frame hook (bliss/game/player.h PlayerFrameHook): dt is in SECONDS. The look
 // takes seconds; the fade and the hold-to-drop count milliseconds (dt_ms).
 bool mm_frame(double now_ms, float dt) {
     const float dt_ms = dt * 1000.f;
+    // (the house a load builds again has its title hidden, as authored: up again in the same frame, so nothing shows between)
+    {   // (once for each house built, not every frame: a field set is a layout done again)
+        static int shown_for = -1;
+        if (g_title != 1 || !g_title_loading) shown_for = -1;
+        else if (shown_for != int(g_scene_epoch)) if (const int root = find_object("Title"); root >= 0) { game::world_ui_set(root, bliss::UIF_VISIBLE, 1.f); shown_for = int(g_scene_epoch); }
+    }
     if (g_load_watch > 0) {
         const int st = game::world_deserialize_status();
         if (st < 0) {
@@ -1755,6 +1970,8 @@ bool mm_frame(double now_ms, float dt) {
             message(MSG_WARN, "Could not load: %s. The house is as it was built.", game::world_serial_error());
             g_load_watch = 0;
             g_ngplus_after_load = false;
+            if (g_title_loading) g_title_failed = "couldn't be loaded";
+            g_title_loading = 0;                          // (the title, if it asked, stays: its house stands still again below)
             game::world_scene_go(game::world_scene_id(0));
             L.synced = false;
         }
@@ -1764,9 +1981,15 @@ bool mm_frame(double now_ms, float dt) {
             // A SAVE MADE FROM THE PAUSE CARD (Save and quit, the usual one) HOLDS A PAUSED HOUSE: played on from, its clock
             // and its run timer stood still until the card was opened and closed again. It runs, unless a card is up here
             if (!g_pause_open && g_title != 1) game::world_cmd_game(OP_PAUSE, body_for_slot(0), 0, 0, 0, 0);
-            title_ngplus_landed(now_ms);
+            if (g_title_loading) { g_title_loading = 2; g_title_landed_ms = now_ms; game::world_cmd_game(OP_PAUSE, body_for_slot(0), 1, 0, 0, 0); }
+            title_ngplus_landed(now_ms);                 // (its new run is begun behind the title too)
         }
-        else --g_load_watch;
+        else if (--g_load_watch == 0 && g_title_loading) {
+            g_title_loading = 0;
+            g_title_failed = "didn't load";
+            g_ngplus_after_load = false;
+            message(MSG_WARN, "Your saved game did not load. Try again.");
+        }
     }
     bool imported = save_transfer_frame();
     if (!library() || game::world_authoring()) { g_view = FrameView{}; set_highlight(-1); return false; }
@@ -1864,7 +2087,7 @@ bool mm_frame(double now_ms, float dt) {
     // inside the press): while the title's rows or the pause card can take an import, the web shell opens the picker itself
     // in the I press; the game hears world_save_import_taken and watches the import as save_import does
     {
-        const bool welcome = net_is_host() && !g_import_wait &&
+        const bool welcome = net_is_host() && !g_import_wait && !g_title_loading &&
                              ((g_title == 1 && !g_title_card && !g_title_credits && !sound_panel_open() && !coop_join_open()) ||
                               (g_title != 1 && g_pause_open && !sound_panel_open() && !g_controls_open));
         game::world_save_import_offer(welcome ? IMPORT_SLOT : "", "ImportSave");
@@ -1873,16 +2096,29 @@ bool mm_frame(double now_ms, float dt) {
             message(MSG_INFO, "Choose a saved game (.bsave) to bring in.");
         }
     }
+    // (the house behind the title stands still, the one just built again by a load too)
+    if (g_title == 1 && net_is_host() && library()->started && !library()->paused && g_load_watch == 0) game::world_cmd_game(OP_PAUSE, pe, 1, 0, 0, 0);
     if (g_title == 1) {
         auto close_title = [&]() {
             g_title = 0;
+            g_title_loading = 0;
             g_title_card = g_title_credits = false;
             game::world_cmd_game(OP_PAUSE, pe, 0, 0, 0, 0);
             // (no pointer request here: one the browser refuses reads as the lock lost, which opened the pause card; the
             //  first click takes the view, "Click to look around." saying so: writing's checklist, 2026-11-28)
         };
+        // a load asked from here: the title holds until it has landed and been drawn a few frames
+        auto load_behind = [&](auto&& ask) {
+            g_title_card = g_title_credits = false;
+            g_title_failed = nullptr;
+            ask();
+            if (g_load_watch <= 0) g_title_failed = "couldn't be read";
+            g_title_loading = g_load_watch > 0 ? 1 : 0;
+        };
         bool admitted = false;
-        if (sound_panel_open()) {
+        if (g_title_loading) {
+            if (g_title_loading > 1 && !g_run.active && (game::world_view_ready() || now_ms - g_title_landed_ms > TITLE_HOLD_MS)) close_title();
+        } else if (sound_panel_open()) {
             // Settings has the keys and the pointer (sound_panel_frame below). BACK TO THE TITLE: Esc or the pad's B here;
             // Back or a click off the panel there (the live build froze here: Settings opened from the title under the title's own screen, and nothing
             // on this path closed it -- the arrows moved a panel no one could see, and every other key and click was lost)
@@ -1903,6 +2139,7 @@ bool mm_frame(double now_ms, float dt) {
             if (pressed(in, A.pause) || m_back || (click_kind == MROW_TITLE || (ui_click == -1 && in.button_pressed(0)))) g_title_card = false;
             else if (m_ok || clicked) {
                 game::world_cmd_game(OP_DIFFICULTY, pe, g_title_card_sel, 0, 0, 0);
+                g_behind_is_save = false;
                 close_title();
             }
         } else {
@@ -1915,13 +2152,14 @@ bool mm_frame(double now_ms, float dt) {
             g_title_sel = s;
             if (take && title_row_enabled(s)) {
                 if (s == 0) {                      // Continue: an older save is refused here, the title kept open
-                    if (const char* no = quick_load_refusal()) message(MSG_WARN, "%s", no);
-                    else { close_title(); quick_load(); }
+                    if (const char* no = quick_load_refusal()) { message(MSG_WARN, "%s", no); g_title_failed = "couldn't be read"; }
+                    else if (g_behind_is_save) { g_title_failed = nullptr; close_title(); quick_load(); }
+                    else load_behind([] { quick_load(); });
                 }
                 else if (s == 1) { g_title_card = true; g_title_card_sel = 1; }
                 else if (s == 2) {                 // New Game Plus: the save's own run, once it has finished (above)
-                    if (const char* no = quick_load_refusal()) message(MSG_WARN, "%s", no);
-                    else { close_title(); title_ngplus_choose(); }
+                    if (const char* no = quick_load_refusal()) { message(MSG_WARN, "%s", no); g_title_failed = "couldn't be read"; }
+                    else load_behind([] { title_ngplus_choose(); });
                 }
                 else if (s == 3) coop_join_set_open(true);
                 else if (s == 4) sound_panel_set_open(true);
@@ -1934,7 +2172,7 @@ bool mm_frame(double now_ms, float dt) {
             }
             if (pressed(in, A.import_save)) save_import();
         }
-        if (imported) { imported = false; close_title(); quick_load(); }
+        if (imported) { imported = false; g_behind_is_save = false; load_behind([] { quick_load(); }); }
     }
     if (g_title != 1) {
         auto set_pause = [&](bool on) {
@@ -1950,6 +2188,8 @@ bool mm_frame(double now_ms, float dt) {
         if (g_lock_lost_now && !g_pause_open && !learned_popup_open()) set_pause(true);
         if (learned_popup_open()) {
             // (the "learned" card has the keys: its Esc closes it, not opens the pause card -- learned_popup_frame below)
+        } else if (full_menu_open() && (pressed(in, A.pause) || m_back)) {
+            full_menu_close();                             // (Esc puts a full-screen menu away before it is the pause card's)
         } else if (pressed(in, A.pause) || (m_back && g_pause_open) || g_med_click == 0) {
             if (g_pause_open && sound_panel_open()) sound_panel_set_open(false);
             else if (g_controls_open) g_controls_open = false;
@@ -1980,20 +2220,21 @@ bool mm_frame(double now_ms, float dt) {
                     // said so in a line the card hid, and stayed). Alone in a browser it saves and goes back to the title,
                     // Continue chosen; in a session the house runs on for the others (and natively there is no title), so it
                     // saves and says so
-                    quick_save();
+                    const bool kept = !quick_save();       // (not saved: it has said why, and the game is not left)
 #ifdef __EMSCRIPTEN__
-                    const bool to_title = net_present_count() <= 1 && net_is_host();
+                    const bool to_title = kept && net_present_count() <= 1 && net_is_host();
 #else
                     const bool to_title = false;
 #endif
                     if (to_title) {
                         set_pause(false);
                         g_title = 1;
+                        g_behind_is_save = true;
                         g_title_card = g_title_credits = false;
                         game::world_cmd_game(OP_PAUSE, pe, 1, 0, 0, 0);
                         g_title_sel = title_row_enabled(0) ? 0 : 1;
                         message(MSG_INFO, "Saved.");
-                    } else message(MSG_INFO, "Saved. Close the tab to leave; Esc to play on.");
+                    } else if (kept) message(MSG_INFO, "Saved. Close the tab to leave; Esc to play on.");
                 }
             }
             if (pressed(in, A.export_save)) save_export(true);
@@ -2010,6 +2251,7 @@ bool mm_frame(double now_ms, float dt) {
                                                   g_run_panel || g_journal || p->reading >= 0 || game::world_ui_focus() >= 0 ||
                                                   (library() && library()->turning));   // (not over the Turning: the next turn shows it)
     const bool typing = settings_keys || learned_keys || g_pause_open || g_title == 1 || game::world_ui_focus() >= 0;
+    const bool blind = typing || full_menu_open();        // (a menu over the whole screen: the keeper stands still under it)
     {   // the nav layer while a menu holds the screen (above); off in play, so the pad's buttons are the game's actions
         const bool want_nav = g_title == 1 || g_pause_open || settings_keys || g_bag_open || g_craft_open || g_upgrade_open || g_run_panel;
         if (want_nav != game::world_nav_active()) game::world_nav_set_active(want_nav);
@@ -2019,7 +2261,7 @@ bool mm_frame(double now_ms, float dt) {
     if (p->fit && !p->gentle) {                 // possessed: the eyes go where the body is turned
         L.yaw = bam_to_rad(u32(p->yaw));
         L.last_yaw = rad_to_bam(L.yaw);
-    } else if (!typing) {
+    } else if (!blind) {
         const LookDelta ld = look_sample(in, dt);
         // THE CAMERA'S YAW GROWS TO THE LEFT (bliss camera_basis: forward (sin y, 0, cos y), right (-cos y, 0, sin y),
         // the game's right_of too): a look that turns right (LookDelta +yaw) is a smaller yaw. Adding it turned the
@@ -2035,7 +2277,7 @@ bool mm_frame(double now_ms, float dt) {
     // ---- intent ----
     int f = 0, s = 0;
     bool crouch = false, sprint = false;
-    if (!typing) {
+    if (!blind) {
         f = (in.held(A.fwd) ? 1 : 0) - (in.held(A.back) ? 1 : 0);
         s = (in.held(A.right) ? 1 : 0) - (in.held(A.left) ? 1 : 0);
         crouch = in.held(A.crouch);
@@ -2102,7 +2344,7 @@ bool mm_frame(double now_ms, float dt) {
     v.holding = p->held;
     v.reading = p->reading;
     const bool any_hit = physics().raycast(eye, fwd, p->reach / 1000.f, mask, p->held, &hit);
-    if (any_hit) v.looked_at = hit.entity;
+    if (any_hit) v.looked_at = hit.what == Q_STATIC ? whole_of(hit.entity) : hit.entity;
     if (any_hit && hit.what != Q_STATIC) {
         v.target = hit.entity;
         v.what = hit.what;
@@ -2132,18 +2374,34 @@ bool mm_frame(double now_ms, float dt) {
             v.what = lh.what;
         }
     }
+    // THE BOOK DROP'S LID, shut: the hopper or the lid under the crosshair is to be opened, by full hands too (before the
+    // forgiving pick: the diary lying on the lid is taken by looking at it)
+    if (any_hit && hit.what == Q_STATIC && drop_lid_shut(hit.entity)) { v.target = drop_hopper(); v.what = Q_USE; }
+    // ...and OPEN, what lies in it is taken by pointing at the hopper (and what lies in the Glass Case, once that is open): it is deep, and a book on its floor shows only to a
+    // keeper leaning right over it. The thing in it nearest the line of sight
+    else if (const int box = any_hit && hit.what == Q_STATIC && v.what != Q_ITEMS ? open_container(hit.entity) : -1; box >= 0) {
+        const int in_it = container_item(box, eye, fwd, p->held);
+        if (in_it >= 0) { v.target = in_it; v.what = Q_ITEMS; }
+    }
     if (!holding && v.what != Q_ITEMS && v.what != Q_LAMPS && v.what != Q_USE &&
         !(any_hit && (hit.what == Q_USE || hit.what == Q_LAMPS))) {   // a forgiving pick
-        const int it = nearest_item(eye, fwd, p->reach / 1000.f, any_hit && hit.what == Q_STATIC ? hit.dist : 0.f);
+        const int it = nearest_item(eye, fwd, p->reach / 1000.f, any_hit && hit.what == Q_STATIC ? hit.dist : 0.f, -1);
         if (it >= 0) { v.target = it; v.what = Q_ITEMS; }
     }
-    if (holding && v.what != Q_SLOTS && v.what != Q_ITEMS) {   // SHELVING, SHOWN: the free slot nearest the crosshair
+    if (holding && v.what != Q_SLOTS && v.what != Q_ITEMS && v.what != Q_USE) {   // SHELVING, SHOWN: the free slot nearest the crosshair
         const int s = nearest_slot(eye, fwd, p->reach / 1000.f, any_hit && hit.what == Q_STATIC ? hit.dist : 0.f, p->held);
         if (s >= 0) { v.target = s; v.what = Q_SLOTS; }
         // A SHELVED BOOK ONTO THE STACK (the director's FP playtest, FP-9; his rule 2026-12-13, "only when no slot nearby"): while a
         // book is held, the shelved book under the crosshair is the target only when no free slot is near the line of
         // sight; any slot there keeps the aim (the steady shelving of 2026-12-10 stays the rule). LMB / E stacks it
         else if (shelved_on_ray >= 0) { v.target = shelved_on_ray; v.what = Q_ITEMS; }
+        // ...and the forgiving pick while holding: the ray on no item, no slot near it, a loose book just off it stacks
+        else if (!any_hit || hit.what != Q_ITEMS) {
+            const ItemState* hi = state_of<ItemState>(T.item, p->held);
+            const int b = hi && hi->cat >= 0 && (catalog().items[hi->cat].is_book || catalog().items[hi->cat].text >= 0)
+                        ? nearest_item(eye, fwd, p->reach / 1000.f, any_hit && hit.what == Q_STATIC ? hit.dist : 0.f, p->held) : -1;
+            if (b >= 0) { v.target = b; v.what = Q_ITEMS; }
+        }
     }
     {
         const SlotState* ss = (holding && v.what == Q_SLOTS) ? state_of<SlotState>(T.slot, v.target) : nullptr;
@@ -2155,7 +2413,7 @@ bool mm_frame(double now_ms, float dt) {
             const SlotState* hs = state_of<SlotState>(T.slot, g_row_slot);
             if (hs && hs->occupant < 0) mark = g_row_slot;
         }
-        show_marker(mark, p->held);
+        show_marker(mark, p->held, mark >= 0 && ss && mark == v.target ? slot_colour(p, p->held, mark) : -1);
         // THE MARKER'S TOP ON SCREEN (the lead, round 19: the prompt sat on the pale marker): the marker's top projected
         // through this frame's camera (its look, the lens in use), as a fraction of the screen's height from the top
         if (mark >= 0 && in_world(mark)) {
@@ -2172,6 +2430,8 @@ bool mm_frame(double now_ms, float dt) {
                 g_ever_shelved = (static_cast<const ItemState*>(ic.instance_state(u32(T.item), i))->flags & IF_SHELVE_CLAIMED) != 0;
         }
     }
+    if (v.target < 0 && (v.looked_at < 0 || !is_prompt_object(v.looked_at)))
+        if (const int q = place_looked_at(eye, fwd, p->reach / 1000.f, any_hit ? hit.dist : 0.f); q >= 0) v.looked_at = q;
     v.look_mode = look_mode();
     v.spell = g_sel_spell;
     v.verb = g_sel_verb;
@@ -2242,12 +2502,13 @@ bool mm_frame(double now_ms, float dt) {
         if (!lb || !lb->turning) turning_held = -1.0;
         else if (!lb->paused && g_title != 1) turning_held = turning_held < 0.0 ? 0.0 : turning_held + double(dt) * 1000.0;
         // (NEW GAME PLUS AFTER ANY ENDING, a design ruling: the title's NG+ row reads it from the save, g_ngplus_after_load)
-        if (lb && lb->turning && !lb->paused && g_title != 1 && !g_run.active && net_is_host() && turning_held >= TURNING_BEAT_MS) request_run(true, now_ms);
+        if (lb && lb->turning && !lb->paused && g_title != 1 && !g_run.active && net_is_host() && turning_held >= TURNING_BEAT_MS && !voice_holds_turning()) request_run(true, now_ms);
     }
-    if (!typing && !click_spent) {
+    if (!typing && full_menu_open()) full_menu_keys(in);   // (its own keys, and the other menus'; nothing of the world's)
+    else if (!typing && !click_spent) {
         if (pressed(in, A.grab) && !ui_spent) {
             if (!holding && v.target >= 0) game::world_cmd_game(OP_GRAB, pe, v.target, 0, 0, 0);
-            else if (holding && v.what == Q_ITEMS && v.target >= 0) game::world_cmd_game(OP_GRAB, pe, v.target, 0, 0, 0);   // stack it
+            else if (holding && (v.what == Q_ITEMS || v.what == Q_USE) && v.target >= 0) game::world_cmd_game(OP_GRAB, pe, v.target, 0, 0, 0);   // stack it (or the Book Drop's lid)
             else if (holding) game::world_cmd_game(OP_PLACE, pe, v.what == Q_SLOTS ? v.target : -1, 0, 0, 0);
         }
         // DROP; while a book has you, HOLD it for a second: that always lets go (b = 1)
@@ -2423,6 +2684,12 @@ bool mm_frame(double now_ms, float dt) {
         }
         if (dev && pressed(in, A.debug)) g_view_debug_toggle();
     }
+    {   // THE FULL-SCREEN MENUS draw themselves, and say when their close button was pressed
+        bool close = false;
+        if (!full_menu_open()) menu::frame(menu::NONE, 0);
+        menu_upgrades(in, pe, p, g_upgrade_open, &close);
+        if (close) full_menu_close();
+    }
     // THE PANELS' BRASS CLICK (audio_cues ui.menu.open / ui.menu.close): a panel coming up plays the open, the last one
     // going down the close; swapping one for another is an open. Presentation only (the pause card has ui.pause).
     {
@@ -2448,7 +2715,7 @@ bool mm_frame(double now_ms, float dt) {
     // SAFE GROUND: the sim hears when a menu or the journal is open on this screen (no episode starts
     // under one). Sent on a change, and again a half second on while the body has not caught up.
     {
-        const int open = (g_journal || sound_panel_open()) ? 1 : 0;
+        const int open = (g_journal || sound_panel_open() || full_menu_open()) ? 1 : 0;
         if (open != p->menu && (open != L.menu_sent || now_ms - L.menu_ms >= 500.0)) {
             game::world_cmd_game(OP_SETTING, pe, 1, open, 0, 0);
             L.menu_ms = now_ms;
@@ -2480,8 +2747,23 @@ int boot_cover_fn() {
 }
 bool g_hook_cover = (game::player_register_boot_cover_fn(&boot_cover_fn), true);
 
-void scene_reset() { L = Local{}; g_view = FrameView{}; ++g_scene_epoch; g_markers[0] = -2; g_ever_shelved = false; g_row_held = -2; }
+void scene_reset() { g_behind_is_save = false; L = Local{}; g_view = FrameView{}; ++g_scene_epoch; g_markers[0] = -2; g_ever_shelved = false; g_row_held = -2; }
 bool g_hook3 = (game::game_register_scene_hooks(&scene_reset, nullptr), true);
+// THE PLAYER PRESSED SAVE ON A MESSAGE OF THE PAGE'S (the graphics device lost; a release that replaced this one while it was
+// open): the quick save, as Save and quit writes it, and an answer -- the message then says what came of it. The one time
+// the page asks: the game saves only when the player does (design ruling, 2026-12-15), never as the tab closes or a device
+// is lost. Nothing on the title (the house behind it is no one's game); a reason when a save would be a wrong one
+void page_hook(int event) {
+    if (event != game::PAGE_SAVE_ASKED) return;
+    const LibraryState* lib = library();
+    if (g_title == 1 || !lib || !lib->started) { game::world_page_nothing_to_save(); return; }
+    const char* why = g_load_watch > 0 ? "Your saved game is still loading. Try again in a moment."
+                    : replay_playing() ? "A replay is playing, not your own game."
+                    : g_run.active ? "A new run is just beginning. Try again in a moment."
+                    : quick_save();
+    game::world_page_saved(!why, why);
+}
+bool g_hook_page = (game::game_register_page_hook(&page_hook), true);
 // A SAVE LOADED WITHOUT ITS JOINERS (the lead, 2026-12-03; physics' quick-load soak): a co-op save keeps a simulacrum's body
 // and what it holds, but no leave fires for a joiner who is not there -- the first tick after a load out of a session, every
 // copy still in the house leaves as a leaving joiner does (what it held lands where it stood). Out of a session only: a
@@ -2536,9 +2818,14 @@ void g_view_debug_toggle() { g_debug = !g_debug; }
 void journal_set_open(bool on) { g_journal = on; }
 void run_panel_set_open(bool on) { g_run_panel = on; }
 bool upgrade_panel_open() { return g_upgrade_open; }
+bool upgrade_panel_set_open(bool on) { g_upgrade_open = on; return true; }
 bool pause_card_open() { return g_pause_open; }
+bool any_menu_open() { return menu_open_now(); }
 bool title_open() { return g_title == 1; }
+bool title_loading() { return g_title == 1 && g_title_loading > 0; }
+const char* title_load_failed() { return g_title_failed; }
 int hud_stamp() { return g_scene_epoch * 4 + int(game::W_comps().instance_count(u32(T.hud))); }
+void held_size(int item, float* thick_m, float* tall_m) { const Held h = held_of(item); *thick_m = h.t; *tall_m = h.h; }   // tests
 bool menu_holds_screen() {
     return pause_card_open() || controls_open() || sound_panel_open() || upgrade_panel_open() || bag_panel_open() ||
            craft_panel_open() || g_run_panel || title_open();
@@ -2578,7 +2865,6 @@ bool bag_panel_open() { return g_bag_open; }
 const char* bag_panel_text() { return g_bag_text; }
 bool craft_panel_open() { return g_craft_open; }
 const char* craft_panel_text() { return g_craft_text; }
-const char* upgrade_panel_text() { return g_up_text; }
 bool view_debug() { return g_debug; }
 
 // ---- simulation ----------------------------------------------------------------------------
@@ -2913,15 +3199,48 @@ extern "C" EMSCRIPTEN_KEEPALIVE void mm_debug_look(int yaw_milli, int pitch_mill
 // THE AIM, AS THE HANDS HAVE IT (e2e_shelving): the slot a press of LMB would place into this frame (-1 none), and the
 // held book's home slot (-1 none or nothing held)
 extern "C" EMSCRIPTEN_KEEPALIVE int mm_debug_aim_slot() { return mm::g_view.what == mm::Q_SLOTS ? mm::g_view.target : -1; }
+// (e2e_slot_colours: what the marker says of the slot aimed at -- -1 nothing, 0 another shelf, 1 its shelf, 2 its place)
+extern "C" EMSCRIPTEN_KEEPALIVE int mm_debug_slot_colour() { return mm::slot_colour_shown(); }
 extern "C" EMSCRIPTEN_KEEPALIVE int mm_debug_home_slot() {
     const int pe = mm::local_player();
     const mm::PlayerState* p = pe >= 0 ? mm::state_of<mm::PlayerState>(mm::T.player, pe) : nullptr;
     return p && p->held >= 0 ? mm::shelf_home_slot(p->held) : -1;
 }
 // (the hands' shots: their cast once, as Q would play it, without a spell to hand)
+// (e2e_pick_stack: what the hands would take; the k-th loose thing of a mesh in the keeper's room, the nearest first; and
+//  one laid on its side at a place, its height along +X, as a pile has it)
+extern "C" EMSCRIPTEN_KEEPALIVE int mm_debug_target() { return mm::g_view.what == mm::Q_ITEMS ? mm::g_view.target : -1; }
+extern "C" EMSCRIPTEN_KEEPALIVE int mm_debug_loose_of_mesh(int kind, int k) {
+    using namespace mm;
+    static const char* const MESHES[] = { "SM_Book_CaseBox", "SM_Vol_Octavo_36", "SM_Vol_Octavo_20", "SM_Vol_Quarto_45", "SM_Vol_Folio_45" };
+    if (kind < 0 || kind >= 5) return -1;
+    const char* mesh = MESHES[kind];
+    const int pe = local_player();
+    auto& comps = game::W_comps();
+    std::vector<std::pair<i64, int>> found;
+    if (pe < 0 || T.item < 0 || T.mesh < 0) return -1;
+    for (u32 i = 0, n = comps.instance_count(u32(T.item)); i < n; ++i) {
+        const int e = comps.instance_entity(u32(T.item), i);
+        const auto* it = static_cast<const ItemState*>(comps.instance_state(u32(T.item), i));
+        if (it->mode != IM_LOOSE || !in_world(e) || !comps.has(u32(T.mesh), e)) continue;
+        const char* m = game::W_table().get_str(u32(comps.get_field(u32(T.mesh), e, 0)));
+        if (!m || std::strcmp(m, mesh)) continue;
+        if (it->cat < 0 || catalog().items[it->cat].curse >= 0 || catalog().items[it->cat].forbidden != FB_NONE) continue;
+        found.push_back({ i64(fp_milli(bliss::fp_length(world_pos(e) - world_pos(pe)))), e });
+    }
+    std::sort(found.begin(), found.end());
+    return k >= 0 && k < int(found.size()) ? found[size_t(k)].second : -1;
+}
+extern "C" EMSCRIPTEN_KEEPALIVE void mm_debug_lay(int e, int x_milli, int y_milli, int z_milli) {
+    using namespace mm;
+    if (state_of<ItemState>(T.item, e))
+        physics().teleport(e, Vec3fp{ milli_fp(x_milli), milli_fp(y_milli), milli_fp(z_milli) },
+                           bliss::Quatfp{ fp::from_int(0), fp::from_int(0), milli_fp(-707), milli_fp(707) });
+}
 extern "C" EMSCRIPTEN_KEEPALIVE int mm_debug_page_is_held() { return mm::g_page_is_held ? 1 : 0; }
+extern "C" EMSCRIPTEN_KEEPALIVE int mm_debug_hands_drop() { return int(std::lround(mm::g_hands_drop * 1000.f)); }   // (e2e_pick_stack: mm)
 extern "C" EMSCRIPTEN_KEEPALIVE void mm_debug_hands_cast() { mm::g_hands_cast = true; }
-// (e2e_hands: the reader's page turn, as PageNext turns it -- world_reading_turn and the hands' read_turn; 1 when it turned)
+// (e2e_hands: the reader's page turn, as PageNext turns it -- world_docview_turn and the hands' read_turn; 1 when it turned)
 extern "C" EMSCRIPTEN_KEEPALIVE int mm_debug_page_next() { return mm::debug_page_next(); }
 extern "C" EMSCRIPTEN_KEEPALIVE const char* mm_debug_hands_text() { return mm::g_hands_dbg; }
 // (e2e: the engine's UI band, [base, high): a scene whose HUD is marked ui="1" keeps it there, past bliss_high_index; the
@@ -2931,6 +3250,27 @@ extern "C" EMSCRIPTEN_KEEPALIVE int mm_debug_ui_high() { return int(game::W_enti
 namespace mm { extern char g_objective_dbg[480]; }
 // (e2e: the objectives -- the HUD's line and note this frame -- and how many books Mark Shelf has glowing)
 extern "C" EMSCRIPTEN_KEEPALIVE const char* mm_debug_objective() { return mm::g_objective_dbg; }
+// (e2e_mark_easy: the shelf `item` belongs on, marked, with the whole room's reach or the spell's first)
+extern "C" EMSCRIPTEN_KEEPALIVE int mm_debug_mark_home(int item, int whole_room) {
+    using namespace mm;
+    auto* p = state_of<PlayerState>(T.player, local_player());
+    const int home = item >= 0 && state_of<ItemState>(T.item, item) ? shelf_home_slot(item) : -1;
+    if (!p) return -1;
+    p->mark_slot = home;
+    p->mark_what = MARK_SHELF;
+    const i32 ids[2] = { i32(fact_hash("mark.ten")), i32(fact_hash("mark.room")) };
+    for (i32& u : p->upgrades) if (u == ids[0] || u == ids[1]) u = 0;
+    if (whole_room) for (i32 id : ids) for (i32& u : p->upgrades) if (!u) { u = id; break; }
+    return home;
+}
+// (e2e_mark_shelf: Mark Shelf's last upgrade, given; and how much is marked, a MarkWhat, 0 nothing)
+extern "C" EMSCRIPTEN_KEEPALIVE int mm_debug_mark_case(int give) {
+    using namespace mm;
+    auto* p = state_of<PlayerState>(T.player, local_player());
+    if (!p) return -1;
+    if (give && !knows_mark_case(p)) for (i32& u : p->upgrades) if (!u) { u = i32(fact_hash("mark.case")); break; }
+    return p->mark_slot >= 0 ? int(p->mark_what) : 0;
+}
 extern "C" EMSCRIPTEN_KEEPALIVE int mm_debug_mark_glow() { return mm::g_mark_glow_n; }   // (e2e_hands: what the hands play and hold)
 // (e2e_hands, FP-12: the held book's sharp cover, "<wanted>|<set>": wanted "" -- none published; set "" -- not yet streamed)
 extern "C" EMSCRIPTEN_KEEPALIVE const char* mm_debug_held_material() { return mm::g_held_material; }

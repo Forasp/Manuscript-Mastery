@@ -189,7 +189,7 @@ async function publish({ project, out = null, engine = null,
 
   // PROJECT FONTS (project.json "fonts", docs/project-json.md ▸ Fonts): each file, a path inside
   // the project, is copied to <out>/fonts/ and named in the index ({ family, file, weight?,
-  // style? }), so the player page fetches it from beside its scenes: nothing external. A file that
+  // style?, features? }), so the player page fetches it from beside its scenes: nothing external. A file that
   // is missing, outside the project or not a font is named in a warning and left out; the page
   // then draws that text in its UI font.
   const fonts = [];
@@ -212,6 +212,7 @@ async function publish({ project, out = null, engine = null,
       const e = { family, file, src };
       if (f.weight !== undefined) e.weight = String(f.weight);
       if (f.style !== undefined) e.style = String(f.style);
+      if (f.features !== undefined) e.features = f.features;   // OpenType features (the shells read them)
       if (f.after_boot) e.after_boot = true;          // fetched once the first frame is up, not waited for (game.html)
       fonts.push(e);
     }
@@ -236,19 +237,19 @@ async function publish({ project, out = null, engine = null,
     audio: Object.fromEntries(Object.entries(audioIndex).map(([k, v]) => [k, v.file])),
     fonts,                                  // <out>/fonts/<file>, project fonts
   };
-  // THE READING VIEW'S LAYOUTS (docs/reading.md): assets/reading/<name>.json, carried whole; their
+  // THE DOCUMENT VIEW'S LAYOUTS (docs/docview.md): assets/docview/<name>.json, carried whole; their
   // images are sprites (assets/sprites/<image>.png), staged with the rest
-  const readingDir = path.join(base, 'assets', 'reading');
-  const reading = {};
-  for (const f of (fs.existsSync(readingDir) ? fs.readdirSync(readingDir) : []).filter(f => f.endsWith('.json')).sort()) {
-    try { reading[f.replace(/\.json$/, '')] = JSON.parse(fs.readFileSync(path.join(readingDir, f), 'utf8')); }
-    catch (e) { console.warn(`reading layout ${f}: not JSON (${e.message}); left out`); }
+  const docviewDir = path.join(base, 'assets', 'docview');
+  const layouts = {};
+  for (const f of (fs.existsSync(docviewDir) ? fs.readdirSync(docviewDir) : []).filter(f => f.endsWith('.json')).sort()) {
+    try { layouts[f.replace(/\.json$/, '')] = JSON.parse(fs.readFileSync(path.join(docviewDir, f), 'utf8')); }
+    catch (e) { console.warn(`document layout ${f}: not JSON (${e.message}); left out`); }
   }
-  // ART'S SIDECARS (the one source of truth per background; art/tools/reading_mock.py reads the same
-  // file): assets/sprites/<background>.reading.json beside <background>.png, {"kind": "spread" | "page" |
-  // "scroll" | "tablet", "rects": [[x0, y0, x1, y1], ...] normalised to the image, "scroll", "ink",
+  // THE BACKGROUNDS' SIDECARS (the one source of truth per background):
+  // assets/sprites/<background>.docview.json beside <background>.png, {"kind": "spread" | "scroll" | any
+  // other name for a single page, "rects": [[x0, y0, x1, y1], ...] normalised to the image, "scroll", "ink",
   // "font"}. Carried as they are, with the image's name and its pixel size (from the PNG); the shell
-  // turns them into layouts (game.html ▸ readingFromArt).
+  // turns them into layouts (game.html ▸ docviewFromSidecar).
   const spritesDir = path.join(base, 'assets', 'sprites');
   const pngSize = f => {
     try {
@@ -257,14 +258,15 @@ async function publish({ project, out = null, engine = null,
     } catch (e) { /* missing */ }
     return null;
   };
-  for (const f of (fs.existsSync(spritesDir) ? fs.readdirSync(spritesDir) : []).filter(f => f.endsWith('.reading.json')).sort()) {
-    const name = f.slice(0, -'.reading.json'.length);
+  for (const f of (fs.existsSync(spritesDir) ? fs.readdirSync(spritesDir) : []).filter(f => f.endsWith('.docview.json')).sort()) {
+    const name = f.slice(0, -'.docview.json'.length);
     const size = pngSize(path.join(spritesDir, name + '.png'));
-    if (!size) { console.warn(`reading layout ${f}: no ${name}.png beside it (a background is a PNG sprite); left out`); continue; }
-    try { reading[name] = Object.assign({ image: name }, JSON.parse(fs.readFileSync(path.join(spritesDir, f), 'utf8')), { size }); }
-    catch (e) { console.warn(`reading layout ${f}: not JSON (${e.message}); left out`); }
+    if (!size) { console.warn(`document layout ${f}: no ${name}.png beside it (a background is a PNG sprite); left out`); continue; }
+    try { layouts[name] = Object.assign({ image: name }, JSON.parse(fs.readFileSync(path.join(spritesDir, f), 'utf8')), { size }); }
+    catch (e) { console.warn(`document layout ${f}: not JSON (${e.message}); left out`); }
   }
-  if (Object.keys(reading).length) index.reading = reading;
+  // ...and the project's own forms and fonts for them (project.json "docview")
+  if (Object.keys(layouts).length || pj.docview) index.docview = { ...(pj.docview || {}), layouts };
   // the project's own shell data travels the same road a built page's does
   // (tools/build_game.py ▸ window.BLISS_PROJECT; game.html ▸ projectCfg): its
   // action table and caps. Passed through as data, never interpreted here.

@@ -120,6 +120,56 @@ BLISS_EXPORT void bliss_material_prefetch_end(const char* name) { game::world_ma
 BLISS_EXPORT int bliss_material_is_ready(const char* name) { return game::world_material_ready(name) ? 1 : 0; }
 BLISS_EXPORT int bliss_material_is_published(const char* name) { return game::world_material_published(name) ? 1 : 0; }
 
+// ---- IS THE VIEW IN? (2026-12-15; world_view_ready) -----------------------------------------------------------------
+// Only the page knows what has arrived (game.html > viewJudge), and only for a frame it has drawn. A page that streams says
+// so (bliss_view_judged); while the game asks (bliss_view_asked), it judges each frame it draws (bliss_view_judge_set). An
+// answer holds for the world and the camera it was given for: another world (g_view_epoch), or an eye VIEW_MOVE_M
+// off or a look VIEW_TURN_COS round since, and the judging starts over. VIEW_RUN good frames running make it true: what
+// a room shows can change in the first frame or two after a load (its regions wake, a camera settles).
+static constexpr int VIEW_RUN = 3;
+static constexpr u64 VIEW_ASK_FRAMES = 8;        // an ask this recent keeps the judging going (a game may ask from a tick)
+static constexpr float VIEW_MOVE_M = 1.f, VIEW_TURN_COS = 0.966f;        // 1 m, 15 degrees
+static struct { bool judged = false, any = false; u64 asked = 0; u32 epoch = 0; int run = 0; float eye[3] = {}, fwd[3] = {}; } g_view;
+static bool view_is_judged_one() {
+    if (g_view.epoch != g_view_epoch) return false;
+    const float* e = game::player_eye(); const float* f = game::player_camera_basis() + 6;
+    float d2 = 0.f, c = 0.f;
+    for (int k = 0; k < 3; ++k) { d2 += (e[k] - g_view.eye[k]) * (e[k] - g_view.eye[k]); c += f[k] * g_view.fwd[k]; }
+    return d2 <= VIEW_MOVE_M * VIEW_MOVE_M && c >= VIEW_TURN_COS;
+}
+// a scene, a save or a snapshot still to be laid: what is drawn is the old world
+static bool view_load_waiting() { return scene_requests_outstanding() || g_deser_pending || g_restore_pending; }
+static bool view_asking() { return g_view.any && g_frames_run - g_view.asked <= VIEW_ASK_FRAMES; }
+namespace game {
+bool world_view_ready() {
+    if (!g_view.judged) return true;
+    if (!view_asking()) g_view.run = 0;          // nobody was asking: what was judged then is old
+    g_view.any = true;
+    g_view.asked = g_frames_run;
+    return g_view.run >= VIEW_RUN && !view_load_waiting() && view_is_judged_one();
+}
+}
+BLISS_EXPORT void bliss_view_judged(int on) { g_view.judged = on != 0; g_view.run = 0; }
+BLISS_EXPORT int bliss_view_asked() { return view_asking() ? 1 : 0; }
+// is the view still the one last judged (its world and its camera)? A page starts over what it waits for when not
+BLISS_EXPORT int bliss_view_same() { return view_is_judged_one() ? 1 : 0; }
+// the frame just drawn: was all of its view there?
+BLISS_EXPORT void bliss_view_judge_set(int in) {
+    if (!view_is_judged_one()) g_view.run = 0;
+    g_view.run = in ? (g_view.run < VIEW_RUN ? g_view.run + 1 : VIEW_RUN) : 0;
+    g_view.epoch = g_view_epoch;
+    const float* e = game::player_eye(); const float* f = game::player_camera_basis() + 6;
+    for (int k = 0; k < 3; ++k) { g_view.eye[k] = e[k]; g_view.fwd[k] = f[k]; }
+}
+BLISS_EXPORT int bliss_view_ready() { return game::world_view_ready() ? 1 : 0; }
+
+// IS THE WORLD COVERED? (2026-12-16; world_view_covered) The game said so in the frame just run (g_frames_run counts
+// the frame in progress), or it is not: nothing to clear, so no menu can leave the world undrawn.
+static u64 g_view_covered = ~u64(0);
+namespace game { void world_view_covered() { g_view_covered = g_frames_run; } }
+BLISS_EXPORT void bliss_view_cover() { game::world_view_covered(); }
+BLISS_EXPORT int bliss_view_covered() { return g_view_covered == g_frames_run ? 1 : 0; }
+
 // DORMANT AUDIO SOURCES (2026-12-08, the web memory audit): a source the game will not play for now
 // (a room tone of another season: four seasons x ruined/restored are authored per room, one pair
 // sounds) is left out of the clip wants and the audio shell's prewarm, so its clip is neither

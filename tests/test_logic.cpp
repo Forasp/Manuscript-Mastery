@@ -9,6 +9,7 @@
 #include "logic/catalog.h"
 #include "logic/conditions.h"
 #include "logic/curses.h"
+#include "logic/gain_note.h"
 #include "logic/json.h"
 #include "logic/keepers_order.h"
 #include "logic/ledger.h"
@@ -30,6 +31,7 @@ using namespace mm;
 
 static int g_fail = 0, g_checks = 0;
 int test_audio_rules(int* checks);   // tests/test_audio.cpp
+int test_narration(int* checks, const mm::Catalog& cat);   // tests/test_narration.cpp
 #define CHECK(c) do { ++g_checks; if (!(c)) { ++g_fail; std::printf("FAIL %s:%d: %s\n", __FILE__, __LINE__, #c); } } while (0)
 #define CHECK_EQ(a, b) do { ++g_checks; auto _a = (a); auto _b = (b); if (!(_a == _b)) { ++g_fail; \
     std::printf("FAIL %s:%d: %s == %s (%lld vs %lld)\n", __FILE__, __LINE__, #a, #b, (long long)_a, (long long)_b); } } while (0)
@@ -39,6 +41,29 @@ int test_audio_rules(int* checks);   // tests/test_audio.cpp
 static Catalog g_cat;   // big: static
 
 // ---- JSON ---------------------------------------------------------------------------------
+static void test_gain_note() {
+    GainNote g;
+    g.step(40, 16.f);
+    CHECK_EQ(g.sum, 0);                                       // (the first balance seen is no gain)
+    int have = 40;
+    for (int k = 1; k <= 10; ++k) {                           // ten in ten seconds add up in place
+        g.step(++have, 16.f);
+        CHECK_EQ(g.sum, k);
+        CHECK(g.alpha() == 1.f && g.drift() == 0.f);          // (each starts the fade again)
+        for (int t = 0; t < 59; ++t) g.step(have, 16.f);
+        CHECK(g.sum == k && g.alpha() < 1.f && g.drift() > 0.f);
+    }
+    for (int t = 0; t < 100; ++t) g.step(have, 16.f);
+    CHECK(g.sum == 0 && g.alpha() == 0.f);
+    g.step(have += 2, 16.f);
+    g.step(have -= 5, 16.f);
+    CHECK_EQ(g.sum, -5);                                      // (the other way: a new sum)
+    g.step(have -= 1, 16.f);
+    CHECK_EQ(g.sum, -6);
+    g.forget();
+    g.step(900, 16.f);
+    CHECK_EQ(g.sum, 0);
+}
 static void test_json() {
     static JVal vals[256];
     static char strs[4096];
@@ -1563,6 +1588,45 @@ static void test_save_version() {
     }
 }
 
+// ONE KEY, ONE ACTION (project.json "actions"): the engine keeps one action a code and the later one takes it, so a key given to
+// a second action is lost to the first, everywhere (a menu's own E took Grab's: nothing could be picked up with it). A pair may
+// share a code only by standing here, with the reason it is safe. None does today
+struct SharedKey { const char* code; const char* a; const char* b; const char* why; };
+static const SharedKey SHARED_KEYS[] = { { nullptr, nullptr, nullptr, nullptr } };
+static void test_one_key_one_action() {
+    std::string text;
+    if (FILE* f = std::fopen(MM_DATA_DIR "/../project.json", "rb")) {
+        char buf[4096];
+        for (size_t n; (n = std::fread(buf, 1, sizeof(buf), f)) > 0;) text.append(buf, n);
+        std::fclose(f);
+    }
+    int32_t nv = 0, nb = 0;
+    json_measure(text.c_str(), int32_t(text.size()), &nv, &nb);
+    std::vector<JVal> vals(size_t(nv) + 1);
+    std::vector<char> strs(size_t(nb) + 1);
+    JDoc d; d.vals = vals.data(); d.cap = nv + 1; d.strs = strs.data(); d.str_cap = nb + 1;
+    CHECK(!text.empty() && json_parse(d, text.c_str(), int32_t(text.size())));
+    const JVal* acts = d.get(d.at(d.root), "actions");
+    CHECK(acts && acts->count > 40);
+    std::vector<std::pair<std::string, std::string>> seen;      // code, its action
+    int codes = 0;
+    for (const JVal* a = d.first(acts); a; a = d.next(a))
+        for (const JVal* k = d.first(d.get(a, "keys")); k; k = d.next(k)) {
+            const std::string code = k->s ? k->s : "", name = d.str(a, "name");
+            ++codes;
+            for (const auto& s : seen) {
+                if (s.first != code) continue;
+                bool allowed = false;
+                for (const SharedKey& x : SHARED_KEYS) allowed = allowed || (x.code && code == x.code && s.second == x.a && name == x.b);
+                if (!allowed) std::printf("project.json: %s is both %s's and %s's; %s loses it\n", code.c_str(), s.second.c_str(), name.c_str(), s.second.c_str());
+                CHECK(allowed);
+            }
+            seen.push_back({ code, name });
+        }
+    CHECK(codes > 60);
+    std::printf("input: %d keys and buttons, each its own action's\n", codes);
+}
+
 int main() {
 #ifdef NDEBUG
     // ASSERTS ARE PART OF THE TEST (design ruling, 2026-12-10: the gate builds optimised, RelWithDebInfo with -DNDEBUG stripped in
@@ -1571,6 +1635,7 @@ int main() {
     return 2;
 #endif
     test_save_version();
+    test_gain_note();
     test_spells_and_calendar();
     test_markup();
     test_ranges();
@@ -1578,6 +1643,7 @@ int main() {
     test_runs();
     test_facts_and_coverage();
     test_json();
+    test_one_key_one_action();
     test_big_room_file();
     test_call_numbers();
     test_shelf_order();
@@ -1591,6 +1657,7 @@ int main() {
     test_spine_turns();
     test_shipped_data();
     test_shipped_objectives();
+    g_fail += test_narration(&g_checks, g_cat);  // tests/test_narration.cpp: the narration, over the shipped catalogue
     g_fail += test_audio_rules(&g_checks);   // tests/test_audio.cpp: the sound player's rules
     std::printf("mm_tests: %d checks, %d failed\n", g_checks, g_fail);
     return g_fail;

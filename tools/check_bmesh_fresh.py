@@ -12,7 +12,7 @@ or listed are named too (ORPHAN), and parts it makes that nothing committed hold
 
 The texture maps beside a part (<part>_base.jpg ... renamed KIT_*) are not compared here: tools/import_kit.py shares them.
 
-A piece that passed is remembered (build/bmesh-fresh-cache.json, by the sha1 of the glb, the compiler and the committed
+A piece that passed is remembered (build/bmesh-fresh-cache.json, by the sha1 of the glb, the compiler, tools/case_backs.py and the committed
 files), so a run after it costs only the pieces that changed.
 
   python tools/check_bmesh_fresh.py [--only SM_A,SM_B] [--jobs 2] [--no-cache] [--json out.json]
@@ -32,6 +32,7 @@ import tempfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, 'tools'))
+import case_backs        # noqa: E402
 import import_kit as K   # noqa: E402
 
 COMPILER = os.path.join(ROOT, 'bliss', 'tools', 'mesh_compiler.py')
@@ -82,6 +83,7 @@ def check_piece(name, glb, listed, compiler_sha):
         if r.returncode != 0:
             out['error'] = (r.stderr or r.stdout).strip()[-600:]
             return out
+        case_backs.close_case(td, name)        # (as import_kit does to what the importer wrote)
         made = {f[:-6] for f in os.listdir(td) if f.endswith('.bmesh')}
         parts = {p for p in made if not LOD.search(p)}
         for p in sorted(made):
@@ -130,7 +132,7 @@ def main():
     kit.pop('_doc', None)
     src = K.sources()
     names = [n for n in a.only.split(',') if n] or sorted(src)
-    compiler_sha = sha1(COMPILER)
+    compiler_sha = sha1(COMPILER) + sha1(case_backs.__file__)     # (the bookcases' rule is part of the compile)
     cache = {}
     if not a.no_cache and os.path.exists(CACHE):
         try:

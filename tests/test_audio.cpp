@@ -85,7 +85,7 @@ void test_shipped_cues() {
         ACHECK_EQ(rd->on_event[1], fact_hash("read.scroll.open"));   // the reading view's scroll too
         ACHECK_EQ(rd->off_event[1], fact_hash("read.scroll.close"));
     }
-    // the reading view's sounds (bliss/docs/reading.md): a folio's heavier leaf, a scroll's ends and its rollers
+    // the reading view's sounds (bliss/docs/docview.md): a folio's heavier leaf, a scroll's ends and its rollers
     for (const char* id : { "book.page_turn_folio", "read.scroll.open", "read.scroll.close", "read.scroll.creak" }) {
         const AudioEventDef* ev = a.event(fact_hash(id));
         ACHECK(ev != nullptr);

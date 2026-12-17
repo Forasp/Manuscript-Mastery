@@ -90,6 +90,10 @@ bool load_economy(Catalog& cat, const JDoc& d, const JVal* e, char* err) {
         cat.hand_stack = int32_t(d.num(e, "hand_stack", 4));
         if (cat.hand_stack < 1 || cat.hand_stack > 9) { std::snprintf(err, 256, "economy.hand_stack: 1 to 9 books"); return false; }
     }
+    if (const JVal* sc = d.get(e, "slot_colours")) {
+        static const char* const DIFF[3] = { "easy", "normal", "hard" };
+        for (int k = 0; k < 3; ++k) cat.slot_colours[k] = d.flag(sc, DIFF[k], cat.slot_colours[k]);
+    }
     if (const JVal* st = d.get(e, "start")) {
         cat.start = Amounts{};
         if (!amounts(cat, d, st, &cat.start, err, "economy.start")) return false;
@@ -763,6 +767,7 @@ bool load_puzzles(Catalog& cat, const JDoc& d, const JVal* arr, char* err) {
         if (!d.get(c, "when")) { std::snprintf(err, 256, "puzzle %s: needs a \"when\" condition", p.id); return false; }
         const char* po = d.str(c, "prompt_object", "");
         p.prompt_object = *po ? cat.names.intern(po) : -1;
+        p.prompt_within = int32_t(d.milli(c, "prompt_within", 0));
         copy(p.prompt, sizeof(p.prompt), d.str(c, "prompt"));
         copy(p.solved_text, sizeof(p.solved_text), d.str(c, "solved_text"));
         if (p.tier == TIER_SILENT && (p.prompt[0] || p.solved_text[0])) {
@@ -903,6 +908,27 @@ bool load_doors(Catalog& cat, const JDoc& d, const JVal* arr, char* err) {
             if (dd.lock < 0) { std::snprintf(err, 256, "door %s lock: %s", dd.id, cerr); return false; }
         }
         ++cat.door_count;
+    }
+    return true;
+}
+
+// ---- THE CASES' LABELS (case_labels.json) ------------------------------------------------------
+// {"blank": [title, numeral], "labels": {"<item id>": [title, numeral]}}: the file's own root
+static bool load_case_labels(Catalog& cat, const JDoc& d, const JVal* o, char* err) {
+    if (!d.get(o, "labels")) return true;
+    auto two = [&](const JVal* a, int32_t* t, int32_t* n) {
+        const JVal* x = a && a->type == J_ARR ? d.first(a) : nullptr;
+        const JVal* y = x ? d.next(x) : nullptr;
+        if (!x || !y || x->type != J_NUM || y->type != J_NUM) return false;
+        *t = int32_t(jint(x)); *n = int32_t(jint(y));
+        return *t >= 1 && *t < 4095 && *n >= 0 && *n < 4095;      // (title 0 is a spine's rubbed band: mm_library.cpp)
+    };
+    if (!two(d.get(o, "blank"), &cat.label_blank[0], &cat.label_blank[1])) { std::snprintf(err, 256, "case_labels: blank is [title, numeral], the title from 1"); return false; }
+    for (const JVal* v = d.first(d.get(o, "labels")); v; v = d.next(v)) {
+        const int i = cat.find_item(v->key);
+        if (i < 0 || !cat.items[i].is_book) { std::snprintf(err, 256, "case_labels: no book \"%s\"", v->key); return false; }
+        if (!two(v, &cat.items[i].label_title, &cat.items[i].label_numeral)) { std::snprintf(err, 256, "case_labels: %s is [title, numeral], the title from 1", v->key); return false; }
+        ++cat.label_count;
     }
     return true;
 }
@@ -1181,6 +1207,7 @@ void Catalog::clear() {
     audio.event_count = audio.room_count = audio.clip_count = audio.mix_state_count = audio.puzzle_count = audio.caption_count = 0;
     audio.restoration = AudioRestoration{};
     door_count = 0;
+    voice.clear();
     audio.text.clear();
     text_used = 0;
     text.clear();
@@ -1191,6 +1218,8 @@ void Catalog::clear() {
     refine_from = refine_to = -1;
     refine_rate = 0;
     hand_stack = 4;
+    slot_colours[0] = slot_colours[1] = true;
+    slot_colours[2] = false;
     clock = ClockRules{};
     spellbook.part_count = spellbook.spell_count = spellbook.dud_count = 0;
     note_count = ending_count = hand_count = musings_total = 0;
@@ -1442,14 +1471,15 @@ static bool parse_kept(KeptDoc& k, const DataFile& f, char* err) {
 static uint8_t passes_wanted(const JDoc& d) {
     const JVal* root = d.at(d.root);
     if (is_audio_cues(d, root) || is_captions(d, root)) return 1;
-    static const char* const KEYS[7][6] = {
+    static const char* const KEYS[7][7] = {
         { "economy", "facts", "calendar", "spell_parts", "wheel", "pet" },
         { "curses", "spells", "spell_duds", "runs", "spell_start", nullptr },
         { "rooms", nullptr }, { "room_rules", "items", "books", nullptr },
-        { "puzzles", "doors", "uses", "recipes", "objectives" }, { "looks", nullptr }, { "steps", nullptr } };
+        { "puzzles", "doors", "uses", "recipes", "objectives", "labels", "voice_lines" },
+        { "looks", "voice_rules", nullptr }, { "steps", nullptr } };
     uint8_t m = 1;
     for (int p = 1; p < 7; ++p)
-        for (int k = 0; k < 6 && KEYS[p][k]; ++k) if (d.get(root, KEYS[p][k])) { m |= uint8_t(1u << p); break; }
+        for (int k = 0; k < 7 && KEYS[p][k]; ++k) if (d.get(root, KEYS[p][k])) { m |= uint8_t(1u << p); break; }
     return m;
 }
 static bool load_pass_doc(Catalog& cat, const JDoc& d, int pass, char* err) {
@@ -1477,8 +1507,9 @@ static bool load_pass_doc(Catalog& cat, const JDoc& d, int pass, char* err) {
     case 4: return load_puzzles(cat, d, d.get(root, "puzzles"), err) && load_doors(cat, d, d.get(root, "doors"), err) &&
                    load_actions(cat, d, d.get(root, "uses"), ACT_USE, err) &&
                    load_actions(cat, d, d.get(root, "recipes"), ACT_RECIPE, err) &&
-                   load_objectives(cat, d, d.get(root, "objectives"), err);
-    case 5: return load_looks(cat, d, d.get(root, "looks"), err);
+                   load_objectives(cat, d, d.get(root, "objectives"), err) &&
+                   load_case_labels(cat, d, root, err) && load_voice_lines(cat, d, d.get(root, "voice_lines"), err);
+    case 5: return load_looks(cat, d, d.get(root, "looks"), err) && load_voice_rules(cat, d, d.get(root, "voice_rules"), err);
     case 6: return load_steps(cat, d, d.get(root, "steps"), err);
     }
     return true;

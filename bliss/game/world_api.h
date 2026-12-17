@@ -100,6 +100,22 @@ void world_audio_set_clip_volume(int handle, int vol_milli, int ramp_ms = 0);
 // Is this handle a loop the engine believes is sounding (asked, not stopped, world not rebuilt)?
 bool world_audio_clip_playing(int handle);
 
+// ONE LONG SOUND, HELD BY ITS HANDLE: a named clip played once, unpositioned -- a narration, a recording, a song a
+// radio plays -- that the game can pause, take up again from any point, stop, and ask where it is (to time captions
+// or a scene by it). Unlike a one-shot it WAITS for its clip (fetched when asked for, never prewarmed) and for the
+// browser's autoplay gate, and its decoded sound is dropped as it ends rather than kept in the clip cache. On the voice
+// bus it does not join the queue: the game has the handle and orders its own. Returns a handle > 0, or 0 when refused
+// (no name, a name of 64 bytes or more, 8 already held, or a peer replaying the past). Presentation: nothing in the
+// sim, safe from a tick. A handle dies as its sound ends, fails, is stopped, or the world is rebuilt.
+enum : int { SHOT_DEAD = 0 /* ended, stopped, or never was */, SHOT_WAITING = 1 /* for its clip, or the autoplay gate */,
+             SHOT_SOUNDING = 2, SHOT_PAUSED = 3, SHOT_FAILED = 4 /* no clip, or no audio here: said until it is stopped */ };
+int  world_audio_shot_2d(const char* clip, int bus, int vol_milli = 1000, int fade_ms = 0);
+// on: silence over fade_ms, holding the place it was at. Off: on again, from `from_ms` (-1: where it was held).
+void world_audio_shot_pause(int handle, bool on, int fade_ms = 0, int from_ms = -1);
+void world_audio_shot_stop(int handle, int fade_ms = 0);
+int  world_audio_shot_state(int handle);          // SHOT_*
+int  world_audio_shot_ms(int handle);             // how far into the clip it is, 0 before it sounds
+
 // A START GROUP: play every source at ONE instant, once all their clips are decoded — stems
 // of one piece that must stay in time. Returns how many it started. fade_ms ramps each in.
 int  world_audio_play_group(const int* entities, int n, int fade_ms = 0);
@@ -147,6 +163,12 @@ void world_ui_set_text(int entity, const char* s);
 // (docs/project-json.md ▸ Fonts), or any the browser has. Its weight is the node's text_weight.
 void world_ui_set_font(int entity, const char* family);
 const char* world_ui_font(int entity);
+// HOW WIDE A LABEL'S TEXT IS, in its canvas's reference px (the unit of its offsets): for a plate
+// that fits its words. A UiText or a button; its font, weight, size and letter spacing as drawn, the
+// player's minimum text size included. 0 for anything else. It is the text alone: a left- or
+// right-aligned label is drawn 8 CSS px in from its box's edge, so leave room for that. A font that
+// is still loading is measured as its fallback: ask again while the label shows (the answer is cached).
+float world_ui_text_width(int entity);
 
 // Swap a UiImage node's TEXTURE, by the same name a SpriteRenderer would use.
 // Unlike a label this has no runtime buffer of its own: the name is interned
@@ -161,6 +183,15 @@ void world_ui_set_image(int entity, const char* name);
 // fills, a panel that hides, or a colour that answers a number needs; the
 // authored value is untouched exactly as with set_text.
 void world_ui_set(int entity, int field, float v);
+// ...and read one, in the same units: where a list or a text area is scrolled to (UIF_SCROLL_Y,
+// UIF_TA_SCROLL_Y), so what is drawn behind it can move with it. 0 when the node has no such field.
+float world_ui_get(int entity, int field);
+// THE STRINGS OF A FIELD OR A BUTTON MADE WITH world_ui_add. The hint a text field shows while it is empty (63 bytes;
+// it may change at any time: "Write here", or why one cannot). And the event it pushes through world_ui_poll_event
+// (23 bytes): a button's click; a one-line field's Enter; of a text area, `which` 0 its commit (it lost the focus), 1 its
+// change, 2 its submit (Ctrl+Enter).
+void world_ui_set_placeholder(int entity, const char* hint);
+void world_ui_set_event(int entity, const char* name, int which = 0);
 
 // READ a UiText node's live label. The other half of world_ui_set_text, and the
 // reason it now exists: a UiInput's VALUE is its UiText live buffer, so this is
@@ -194,7 +225,8 @@ void world_ui_text_style(const char* name, const char* attrs);
 // set with world_ui_set: UIF_MAX_LEN (characters, default 4000, at most 16384), UIF_READONLY,
 // UIF_TA_WRAP, UIF_TA_LINE_HEIGHT (x the size), UIF_TA_SCROLL_Y — all of them at run time too (a
 // journal locks its field with UIF_READONLY); its placeholder and its three event names
-// (`change`, `submit`, `commit`: string fields 1, 2 and 8) are authored string fields.
+// (`change`, `submit`, `commit`: string fields 1, 2 and 8) are authored string fields, or set at
+// run time with world_ui_set_placeholder and world_ui_set_event. UIF_SEL_R, _G, _B: its selection's colour.
 //   * THE VALUE is world_ui_set_text / world_ui_text, UNBOUNDED here (up to max_len); a new line is
 //     a '\n' byte. A game's set_text sends no event and puts the caret at the end, the view at the top.
 //   * A PLAYER's edit (typing, a paste, a cut, a deletion, an IME commit) pushes its `change`
@@ -208,75 +240,73 @@ void world_ui_text_style(const char* name, const char* attrs);
 //     the screen.
 //   * PRESENTATION: never hashed, never sent. A game that keeps what was typed saves it itself.
 
-// THE READING VIEW (2026-11-30; docs/reading.md): reading as a page of a book, not a HUD panel. A
-// page background with the text laid out into its text rects, in a period serif, in ink that
-// multiplies the paper: HELD in front of the camera over the running world (art's cut-outs), or
-// full screen (contain / cover). While it is open no other UI canvas is drawn (the HUD comes back
-// as it was). LAYOUTS are data: a project's assets/reading/<name>.json (published, and
-// defined by the shell at boot), or world_reading_define. Built in: "book" (a two-page spread) and
-// "scroll" (one tall window between rolled ends), on a procedural parchment until art's arrive.
-//   * world_reading_open(layout, markup, page): rich markup (rich_text.h: <i>, <b>, <p ...>, a blank
-//     line a paragraph); `page` where to open (a book: any page of the spread). false: no such layout.
-//   * world_reading_turn(+1 / -1): a book a spread, a page a page, a scroll most of a window.
-//   * world_reading_drive(), once a frame while open: Left/Right/LB/RB turn (keys, D-pad), Up/Down
+// THE DOCUMENT VIEW (2026-11-30; docs/docview.md): a document shown as one, not a HUD panel. A background with
+// the text laid out into its text rects, in ink that multiplies the paper: HELD in front of the camera over the
+// running world, or full screen (contain / cover). While it is open no other UI canvas is drawn (the HUD comes back
+// as it was). LAYOUTS are data: a project's assets/docview/<name>.json (published, and
+// defined by the shell at boot), or world_docview_define. Built in: "spread" (two facing pages), "single" (one page)
+// and "scroll" (one tall window), on a procedural paper until a project's own arrive.
+//   * world_docview_open(layout, markup, page): rich markup (rich_text.h: <i>, <b>, <p ...>, a blank
+//     line a paragraph); `page` where to open (a spread: any page of it). false: no such layout.
+//   * world_docview_turn(+1 / -1): a spread two pages, a single one, a scroll most of a window.
+//   * world_docview_drive(), once a frame while open: Left/Right/LB/RB turn (keys, D-pad), Up/Down
 //     scroll a scroll, a click on the left / right half of the page turns (unless the pointer is
 //     locked). Returns 1 when it turned, -1 when the player pressed Back (close if you agree), 0.
-//   * world_reading_page() (a book: its left page; a scroll: its scroll, ref px) to keep a bookmark,
-//     world_reading_goto(page) to return to it; world_reading_page_count().
+//   * world_docview_page() (a spread: its left page; a scroll: its scroll, ref px) to keep a bookmark,
+//     world_docview_goto(page) to return to it; world_docview_page_count().
 //   * The pointer lock is the game's: release it on open if pages should take clicks.
-//   * HELD: world_reading_placement() says where the book is on screen this frame (it sways), and
-//     where its two grips are, for the keeper's hands to hold it by.
-// Presentation only: never sim state, never hashed or sent.
-enum : int { READING_BOOK = 0, READING_PAGE = 1, READING_SCROLL = 2 };
-enum : int { READING_FIT_CONTAIN = 0, READING_FIT_COVER = 1, READING_FIT_HELD = 2 };
-struct ReadingLayoutDef {
+//   * HELD: world_docview_placement() says where the document is on screen this frame (it sways), and
+//     where its left and right grips are, for a game whose hands hold it.
+//   * Presentation only: never sim state, never hashed, never sent.
+enum : int { DOCVIEW_SPREAD = 0, DOCVIEW_SINGLE = 1, DOCVIEW_SCROLL = 2 };
+enum : int { DOCVIEW_FIT_CONTAIN = 0, DOCVIEW_FIT_COVER = 1, DOCVIEW_FIT_HELD = 2 };
+struct DocviewLayoutDef {
     const char* name = nullptr;
-    int kind = READING_BOOK;
+    int kind = DOCVIEW_SPREAD;
     const char* image = nullptr;       // the background's sprite name (assets/sprites/<image>.png)
     float image_w = 0, image_h = 0;    // its pixels: the rects and the type are in them
-    float rect[2][4] = {};             // text rects x, y, w, h: a book's left and right, else one
-    const char* font = nullptr;        // a font family list; null or "" = the period serif
+    float rect[2][4] = {};             // text rects x, y, w, h: a spread's left and right, else one
+    const char* font = nullptr;        // a font family list; null or "" = a plain serif
     float size = 0;                    // type size, image px (0 = 22)
     float line_height = 0;             // x the size (0 = 1.45)
     float para_space = -1, indent = -1;   // px (-1 = 8, 22)
     float margin = 0;                  // px inside each rect
     int align = 3;                     // 0 left 1 centre 2 right 3 justify
     int drop_cap = 3;                  // lines (0 none)
-    float ink[4] = { 0, 0, 0, 0 };     // rgba 0..1 (alpha 0 = the default iron-gall brown)
+    float ink[4] = { 0, 0, 0, 0 };     // rgba 0..1 (alpha 0 = the default dark brown)
     bool multiply = true;              // the ink multiplies the paper
     float backdrop[4] = { 0, 0, 0, -1 };  // what is around the page (alpha < 0 = the default dim)
-    // APPENDED (2026-11-30, art's round 1):
-    int fit = READING_FIT_CONTAIN;     // CONTAIN: the whole image on screen; COVER: it fills the screen,
+    int fit = DOCVIEW_FIT_CONTAIN;     // CONTAIN: the whole image on screen; COVER: it fills the screen,
                                        // as far as every text rect stays on it (cropping only the rest)
-    float rule_pitch[2] = { 0, 0 };    // a RULED page (a ledger): its rules' spacing, image px, per page
+    float rule_pitch[2] = { 0, 0 };    // a RULED page: its rules' spacing, image px, per page
     float rule_first[2] = { 0, 0 };    // ...and the y of a rule on it; baselines then sit on the rules
-    // APPENDED (2026-11-30, art's round 2): fit READING_FIT_HELD, the book held in front of the
+    // fit DOCVIEW_FIT_HELD: the document held in front of the
     // camera, the world going on behind it. The image (a cut-out with alpha) keeps its aspect.
     float hold = 0;                    // its height, a fraction of the screen's (0 = 0.8)
     float hold_y = -1;                 // its centre below the screen's, a fraction of the screen's height (< 0 = 0.04)
-    float scale = 0;                   // the form's size, x hold (0 = 1): a duodecimo less, a folio more
+    float scale = 0;                   // the form's size, x hold (0 = 1): a pocket form less, a large one more
     float blur = -1;                   // the world behind, blurred: px at 1080 lines (< 0 = 2.5; 0 none)
     float sway = -1;                   // the idle sway and breathing bob, x the default (< 0 = 1; 0 still)
     float grip[2][2] = { { -1, -1 }, { -1, -1 } };   // the hands' grips, fractions of the image (x, y)
 };
-// HELD, where the book is this frame, for the keeper's hands (UI px, the screen's top-left origin):
+// HELD, where the document is this frame, for the hands that hold it (UI px, the screen's top-left origin):
 // its rect x, y, w, h and the left / right grips (x, y). false when no view is open. A full-screen
 // view answers too (held false): its image's rect.
-struct ReadingPlacement {
+struct DocviewPlacement {
     bool held = false;
     float rect[4] = {};
     float grip[2][2] = {};
 };
-bool world_reading_placement(ReadingPlacement& out);
-bool world_reading_define(const ReadingLayoutDef& layout);
-bool world_reading_open(const char* layout, const char* markup, int page);
-void world_reading_close();
-bool world_reading_is_open();
-void world_reading_turn(int dir);
-int  world_reading_drive();
-int  world_reading_page();
-int  world_reading_page_count();
-void world_reading_goto(int page);
+bool world_docview_placement(DocviewPlacement& out);
+bool world_docview_define(const DocviewLayoutDef& layout);
+bool world_docview_open(const char* layout, const char* markup, int page);
+void world_docview_close();
+bool world_docview_is_open();
+void world_docview_turn(int dir);
+int  world_docview_drive();
+int  world_docview_page();
+int  world_docview_page_count();
+void world_docview_goto(int page);
 
 // KEYBOARD FOCUS. Exactly one node holds it, a UiInput or a UiTextArea. Game code
 // asks before treating a key as a binding — with a field focused, WASD is a
@@ -337,6 +367,19 @@ void world_material_prefetch(const char* name);
 void world_material_prefetch_end(const char* name);
 bool world_material_ready(const char* name);
 bool world_material_published(const char* name);
+// IS THE VIEW IN? (2026-12-15; a title held up until a loaded game can be shown; docs/lighting.md > Is the view in?)
+// True: the frames just drawn had every mesh the camera sees, and none of them without its base map (finer maps and
+// sharper levels may still be coming). False at the first call, while a scene load, a world_deserialize or a
+// world_snapshot_restore is waiting, and after one of them or a jump of the camera until a few frames of the new view
+// have been drawn and judged. So ask EVERY FRAME while waiting (the judging runs only while someone asks), and give up
+// after a few seconds: a file that failed is not waited for, a slow one is. It answers under a full-screen UI too.
+// A shell that loads everything first (native, the editor) and the WebGL2 fallback: true. Presentation only.
+bool world_view_ready();
+// NOTHING OF THE WORLD SHOWS (2026-12-16): a full-screen, opaque UI covers it. Call it EVERY FRAME while that is so,
+// from the game's frame hook; the page then leaves out drawing the 3D view for that frame. The UI is drawn, ticks run and
+// textures go on arriving. The first frame without the call draws the world again, so a menu that is fading out must
+// stop calling before any of the world shows. Presentation only.
+void world_view_covered();
 // Which lighting model this project renders with: 0 simple (one sun), 1 advanced
 // (project.json "lighting_model"; docs/decisions.md ▸ Lighting models). Presentation: a game
 // may choose what to spawn by it, but nothing it decides from it may reach the simulation.
@@ -935,6 +978,10 @@ int  world_get_world_pos_milli(int entity, int axis);
 int  world_get_pos_milli(int entity, int axis);                  // local
 void world_set_pos_milli(int entity, int xm, int ym, int zm);    // local (+sync)
 void world_set_world_pos_milli(int entity, int xm, int ym, int zm);
+// PRESENTATION, from a frame hook: where an object of this player's own view stands THIS frame (what hangs at the eye),
+// world position in metres and rotation x y z w, to a micrometre. It is drawn there in the same frame, not blended
+// between ticks (docs/agent-api.md). Never for an object the sim reads or hashes: the floats are this machine's.
+void world_set_world_pose_frame(int entity, const float* pos3, const float* quat4);
 
 // ---- runtime instantiate/destroy (the prefab primitives) --------------------
 int  world_instantiate(int src_entity, int parent);   // deep copy, -1 on fail
@@ -1359,7 +1406,12 @@ void  world_ui_set_scale(float s);
 enum : int { CAPTION_KEY = 0, CAPTION_DETAIL = 1 };
 int  world_caption(const char* text, int kind, int ms, int source);
 void world_caption_end(int id);
+// The next words of one speaker: caption `id` says `text` now, where it stood, for `ms` -- no second line over a fading first.
+// A caption that has gone is asked for afresh. Returns its id, 0 when the player's mode does not show it.
+int  world_caption_next(int id, const char* text, int ms);
 void world_captions_clear();
+// the band's lower edge for now, a fraction of the height (a full-screen menu moves it off what it shows); 0: the project's
+void world_captions_band(float y);
 // the player's setting: 0 off, 1 key events (the default), 2 every sound
 int  world_captions_mode();
 void world_captions_set_mode(int mode);

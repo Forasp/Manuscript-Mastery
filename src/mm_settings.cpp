@@ -42,7 +42,7 @@ bool pressed(const bliss::InputSystem& in, unsigned short a) {
 }
 
 enum RowKind { RK_BUS = 0, RK_GENTLE, RK_DIFFICULTY, RK_TEXT, RK_FOOTSTEPS, RK_CONTRAST, RK_RENDER_SCALE, RK_FRAME_CAP,
-               RK_CAPTIONS, RK_PAD_SPEED, RK_PAD_INVERT };
+               RK_CAPTIONS, RK_PAD_SPEED, RK_PAD_INVERT, RK_NARRATION };
 struct Row { const char* label; int kind; int bus; };
 const Row ROWS[] = { { "Master", RK_BUS, game::BUS_MASTER }, { "Music", RK_BUS, game::BUS_MUSIC },
                      { "Effects", RK_BUS, game::BUS_SFX }, { "Ambience", RK_BUS, game::BUS_AMBIENCE },
@@ -59,6 +59,8 @@ const Row ROWS[] = { { "Master", RK_BUS, game::BUS_MASTER }, { "Music", RK_BUS, 
                      // sound, the shell's and kept in the browser) and the pad's look (mm/input-gamepad: the right stick's own
                      // speed and invert). These rows are not in the authored panel (tools/hud_ops.py): add_runtime_rows makes
                      // them under it, so no scene is re-authored for them
+                     // THE NARRATION (mm_voice.cpp): its own switch, and the voice bus's level (nothing else is on that bus)
+                     { "Narration", RK_NARRATION, 0 }, { "Voice", RK_BUS, game::BUS_VOICE },
                      { "Captions", RK_CAPTIONS, 0 }, { "Pad look speed", RK_PAD_SPEED, 0 }, { "Pad invert look", RK_PAD_INVERT, 0 } };
 const int FRAME_CAPS[] = { 0, 30, 60, 90, 120, 144 };   // 0: the display's own rate
 constexpr int NCAPS = int(sizeof(FRAME_CAPS) / sizeof(FRAME_CAPS[0]));
@@ -80,6 +82,8 @@ int g_stamp = -1;
 int g_runtime_for = -1;                              // the panel the run-time rows were made under
 const char* const CAPTION_NAMES[] = { "Off", "Key sounds", "Every sound" };
 
+bool barred(int k) { return ROWS[k].kind == RK_BUS || ROWS[k].kind == RK_FOOTSTEPS; }
+
 // the rows past the authored ones: a label and a value under the panel, in the authored rows' places and
 // colours (hud_ops.py: 42 px apart from 52), the panel grown to hold them. Keys and pad only (no - / + buttons)
 void add_runtime_rows() {
@@ -92,7 +96,8 @@ void add_runtime_rows() {
     const int extra = NROWS - AUTHORED_ROWS;
     const int help = find_object("Sound: Help");
     const float first = help >= 0 ? 52.f + float(AUTHORED_ROWS) * 42.f : 512.f;     // the first run-time row's top
-    const float foot = first + float(extra) * 42.f + (help >= 0 ? 40.f : 4.f) + 44.f;   // the panel's height (+ Back)
+    constexpr float ROW = 42.f;                        // (the authored rows')
+    const float foot = first + float(extra) * ROW + (help >= 0 ? 40.f : 4.f) + 44.f;   // the panel's height (+ Back)
     const float half = foot / 2.f > 256.f ? foot / 2.f : 256.f;
     game::world_ui_set(g_panel, bliss::UIF_OFFSET_T, -half);
     // (the right and bottom offsets are measured INWARD from their anchors, as everywhere in mm_hud.cpp: negated. They were
@@ -121,7 +126,7 @@ void add_runtime_rows() {
     };
     g_back = button(168.f, 2.f * half - 44.f, 288.f, 2.f * half - 12.f, "Back");
     for (int k = AUTHORED_ROWS; k < NROWS; ++k) {
-        const float y = first + float(k - AUTHORED_ROWS) * 42.f;
+        const float y = first + float(k - AUTHORED_ROWS) * ROW;
         auto text = [&](float l, float r, float size, int align, float fr, float fg, float fb) {
             const int e = game::world_ui_add(g_panel, bliss::UI_TEXT);
             if (e < 0) return -1;
@@ -137,13 +142,33 @@ void add_runtime_rows() {
             return e;
         };
         g_label[k] = text(20.f, 250.f, 15.f, bliss::UI_ALIGN_LEFT, 0.9f, 0.88f, 0.8f);
-        g_value[k] = text(290.f, 408.f, 14.f, bliss::UI_ALIGN_CENTER, 0.8f, 0.8f, 0.75f);
+        const bool bar = barred(k);                    // (a level: the authored sliders' places)
+        g_value[k] = text(bar ? 384.f : 290.f, bar ? 450.f : 408.f, 14.f, bar ? bliss::UI_ALIGN_RIGHT : bliss::UI_ALIGN_CENTER, 0.8f, 0.8f, 0.75f);
         if (g_label[k] >= 0) game::world_ui_set_text(g_label[k], ROWS[k].label);
         for (int e : { g_label[k], g_value[k] }) if (e >= 0) game::world_ui_set(e, bliss::UIF_INTERACTIVE, 1.f);
-        g_less[k] = button(260.f, y, 286.f, y + 26.f, "<");
-        g_more[k] = button(412.f, y, 438.f, y + 26.f, ">");
+        g_less[k] = bar ? button(124.f, y, 150.f, y + 26.f, "-") : button(260.f, y, 286.f, y + 26.f, "<");
+        g_more[k] = bar ? button(355.f, y, 381.f, y + 26.f, "+") : button(412.f, y, 438.f, y + 26.f, ">");
         g_fill[k] = -1;
         g_bar[k] = -1;
+        if (bar) {                                     // a level's bar, as the authored rows have: a track, and the fill in it
+            auto panel = [&](int parent, float l, float t, float r, float b, float cr, float cg, float cb) {
+                const int e = game::world_ui_add(parent, bliss::UI_PANEL);
+                if (e < 0) return -1;
+                game::world_ui_set(e, bliss::UIF_ANCHOR_MIN_X, 0.f); game::world_ui_set(e, bliss::UIF_ANCHOR_MIN_Y, 0.f);
+                game::world_ui_set(e, bliss::UIF_ANCHOR_MAX_X, 0.f); game::world_ui_set(e, bliss::UIF_ANCHOR_MAX_Y, 0.f);
+                game::world_ui_set(e, bliss::UIF_OFFSET_L, l); game::world_ui_set(e, bliss::UIF_OFFSET_T, t);
+                game::world_ui_set(e, bliss::UIF_OFFSET_R, -r); game::world_ui_set(e, bliss::UIF_OFFSET_B, -b);
+                game::world_ui_set(e, bliss::UIF_BG_R, cr); game::world_ui_set(e, bliss::UIF_BG_G, cg); game::world_ui_set(e, bliss::UIF_BG_B, cb);
+                game::world_ui_set(e, bliss::UIF_BG_A, 1.f); game::world_ui_set(e, bliss::UIF_BORDER_W, 0.f); game::world_ui_set(e, bliss::UIF_VISIBLE, 1.f);
+                return e;
+            };
+            g_bar[k] = panel(g_panel, 158.f, y + 9.f, 348.f, y + 17.f, 0.30f, 0.26f, 0.22f);
+            if (g_bar[k] >= 0) {
+                game::world_ui_set(g_bar[k], bliss::UIF_INTERACTIVE, 1.f);
+                g_fill[k] = panel(g_bar[k], 0.f, 0.f, 0.f, 0.f, 0.831f, 0.698f, 0.416f);
+                if (g_fill[k] >= 0) game::world_ui_set(g_fill[k], bliss::UIF_ANCHOR_MAX_Y, 1.f);   // (its right anchor is the level: draw)
+            }
+        }
     }
 }
 
@@ -156,7 +181,6 @@ void set_right_stick(const Stick& s) { game::world_input_set_stick_tuning(1, s.d
 // on while a menu holds the screen, and then those codes stop producing actions)
 bool nav(int verb) { return game::world_nav_active() && game::world_nav_pressed(verb); }
 
-bool barred(int k) { return ROWS[k].kind == RK_BUS || ROWS[k].kind == RK_FOOTSTEPS; }
 const char* prefix(int k) { return barred(k) ? "Sound" : "Setting"; }
 
 void look_up_nodes() {
@@ -214,6 +238,7 @@ void nudge(int row, int dir) {
         g_contrast = high_contrast() ? 0 : 1;
         game::world_persist_set("mm.contrast", g_contrast ? "1" : "0");
         break;
+    case RK_NARRATION: voice_set_on(!voice_on()); break;
     case RK_CAPTIONS: game::world_captions_set_mode((game::world_captions_mode() + 3 + dir) % 3); break;
     case RK_PAD_SPEED: {                              // 25 % .. 300 % in quarters
         Stick s = right_stick();
@@ -244,6 +269,19 @@ void draw() {
     if (g_panel < 0) return;
     game::world_ui_set(g_panel, bliss::UIF_VISIBLE, g_open ? 1.f : 0.f);
     if (!g_open) return;
+    {   // THE CAPTIONS ROW SAYS WHAT EACH CHOICE SHOWS, on the key line while it is the picked one
+        static int help = -1, for_panel = -1;
+        static std::string keys;
+        if (for_panel != g_panel) {
+            for_panel = g_panel;
+            help = find_object("Sound: Help");
+            keys = help >= 0 && game::world_ui_text(help) ? game::world_ui_text(help) : "";
+        }
+        static const char* const SHOWS[3] = { "No captions", "Curses, locks, bells and other key sounds", "Every sound, down to steps and each book shelved" };
+        const int m = game::world_captions_mode();
+        const bool on = g_row >= 0 && g_row < NROWS && ROWS[g_row].kind == RK_CAPTIONS;
+        if (help >= 0) game::world_ui_set_text(help, on ? SHOWS[m >= 0 && m < 3 ? m : 1] : keys.c_str());
+    }
     for (int k = 0; k < NROWS; ++k) {
         char t[24] = "";
         if (barred(k)) {
@@ -265,6 +303,8 @@ void draw() {
             const int v = game::world_graphics_get("frame_cap");
             if (v > 0) std::snprintf(t, sizeof(t), "%d fps", v);
             else std::snprintf(t, sizeof(t), "Display");
+        } else if (ROWS[k].kind == RK_NARRATION) {
+            std::snprintf(t, sizeof(t), "%s", voice_on() ? "On" : "Off");
         } else if (ROWS[k].kind == RK_CAPTIONS) {
             const int m = game::world_captions_mode();
             std::snprintf(t, sizeof(t), "%s", CAPTION_NAMES[m >= 0 && m < 3 ? m : 1]);

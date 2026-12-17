@@ -518,11 +518,27 @@ static const char* str_field(i32 idx) { return game::W_table().get_str(u32(idx))
 
 static void player_start(i32 e, void* st) { player_on_start(e, static_cast<PlayerState*>(st)); }
 
+// A CASE'S LABEL (art's case_titles and case_numerals, the two regions of the case's material): the volume's own tiles, or a
+// clean label. Set as each item starts, so a game begun, one loaded and a sleeping room all have it; MeshRenderer is not saved
+static void case_label(int e, int cat) {
+    auto& comps = game::W_comps();
+    if (T.mesh < 0 || cat < 0 || g_catalog.label_blank[0] < 1) return;
+    int me = comps.has(u32(T.mesh), e) ? e : game::W_entities().first_child(e);   // (or its "~0" child's mesh)
+    if (me < 0 || !comps.has(u32(T.mesh), me)) return;
+    const char* m = game::W_table().get_str(u32(comps.get_field(u32(T.mesh), me, 0)));
+    if (!m || std::strncmp(m, "SM_Book_Case", 12)) return;
+    const ItemDef& d = g_catalog.items[cat];
+    const bool row = d.label_title >= 1;
+    const i32 v[2] = { (row ? d.label_title : g_catalog.label_blank[0]) * 1000, (row ? d.label_numeral : g_catalog.label_blank[1]) * 1000 };
+    for (int k = 0; k < 2; ++k)                                                    // (variant2 and variant3)
+        if (comps.get_field(u32(T.mesh), me, u32(12 + k)) != v[k]) comps.set_field(u32(T.mesh), me, u32(12 + k), v[k]);
+}
 static void item_start(i32 e, void* st) {
     auto* it = static_cast<ItemState*>(st);
     it->cat = g_catalog.find_item(str_field(it->item_id));
     if (it->cat < 0) { it->cat = -2; message(MSG_WARN, "%s: unknown item id \"%s\"", object_name(e), str_field(it->item_id)); }
     item_flags_changed();                                 // (item_shelved's index: a catalogue entry set)
+    case_label(e, it->cat);
     if (!it->inited) {
         const bliss::Transform& w = game::W_entities().world(e);
         it->home_x = fp_milli(w.pos.x); it->home_y = fp_milli(w.pos.y); it->home_z = fp_milli(w.pos.z);
@@ -770,7 +786,7 @@ static void mm_cmd(int op, int entity, int a, int b, int c, int d, int, int, int
     else if (op == OP_DIFFICULTY || op == OP_NEW_RUN || op == OP_CARRY || op == OP_REFINE || op == OP_SLEEP || op == OP_PAUSE ||
              op == OP_HINT)
         library_cmd(op, entity, a, b, c, d);
-    else if ((op >= OP_BAG_PUT && op <= OP_UPGRADE) || op == OP_SETTING || op == OP_TAUGHT) body_cmd(op, entity, a, b);
+    else if ((op >= OP_BAG_PUT && op <= OP_UPGRADE) || op == OP_SETTING || op == OP_TAUGHT || op == OP_HEARD) body_cmd(op, entity, a, b);
     else hands_cmd(op, entity, a, b, c, d);
 }
 

@@ -116,6 +116,19 @@ const frames = (page, n) => page.evaluate(k => new Promise(r => {
     bad(`Day & Seasons preset: ${JSON.stringify(made)}`);
   else ok('"Day & Seasons" made an Atmosphere, its Window Light (which it drives) and 8 keys');
   await page.evaluate(() => doUndo());
+  // every effect preset makes its object, with its component
+  const fx = await page.evaluate(() => {
+    const out = [];
+    for (const a of assetItems.filter(x => EFFECT_PRESETS.some(p => p.name === x.name))) {
+      const p = EFFECT_PRESETS.find(p => p.name === a.name), T = COMPID[p.comp][0], n = Module._bliss_comp_count(T);
+      Module._bliss_select_clear(); pollSelection(true); currentFolder = a.folder; buildAssets();
+      document.querySelector(`[data-asset="${a.id}"]`).click();
+      out.push([p.name, Module._bliss_comp_count(T) - n]);
+      doUndo();
+    }
+    return { out, want: EFFECT_PRESETS.length };
+  });
+  if (fx.out.length !== fx.want || fx.out.some(x => x[1] !== 1)) bad('effect presets: ' + JSON.stringify(fx)); else ok(`each of the ${fx.want} effect presets makes its object (${fx.out.map(x => x[0]).join(', ')})`);
   // scrub: the inspector's time field on the room's Atmosphere is the authored value, mirrored to runtime
   const scrub = await page.evaluate(() => {
     const A = COMPID.Atmosphere, e = names.indexOf('Atmosphere');

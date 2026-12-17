@@ -69,6 +69,7 @@ The script's set is a minimum. A failure upstream of a wanted section is not see
 | `src/mm_hands.cpp`, `src/mm_player.cpp` | mm_slice FULL (shelving is in every room); e2e_hands (and e2e_hud_menus for the player) |
 | `src/logic/**`, `src/mm_types.h`, `src/mm_components.cpp`, `src/mm_library.cpp`, `src/mm_bodies.cpp`, any other `src/**` | everything: mm_tests, mm_world, mm_slice FULL |
 | `project/project.json` | mm_slice FULL; e2e_boot |
+| `bliss/shell/rhi_lighting.js` (the advanced lighting's shaders) | mm_slice FULL; e2e_lit_finite, e2e_boot |
 | `bliss` (the engine pin) | everything, plus the engine's own suites |
 | `tests/test_logic.cpp` / `test_world.cpp` / `test_slice.cpp` | mm_tests / mm_world / mm_slice FULL |
 | `tests/e2e_<name>.js` | that e2e |

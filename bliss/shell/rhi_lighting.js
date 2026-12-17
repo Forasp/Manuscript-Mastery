@@ -297,6 +297,10 @@ const BlissLighting = (() => {
       o.w = w; o.uv = aUV;
       return o;
     }
+    // 1 - a cosine, never below 0. Two unit vectors that coincide can have a dot product just OVER 1 (rounding), and
+    // pow() of a negative number is undefined in WGSL: NaN, one black pixel where a lamp or a wall lines up exactly
+    // with the eye, which the bloom then spread into a white disc (2026-12-15)
+    fn oneLess(c: f32) -> f32 { return clamp(1.0 - c, 0.0, 1.0); }
     fn ggx(n: vec3<f32>, v: vec3<f32>, l: vec3<f32>, rough: f32, f0: vec3<f32>) -> vec3<f32> {
       let h = normalize(v + l);
       let nh = max(dot(n, h), 0.0); let nl = max(dot(n, l), 0.0); let nv = max(dot(n, v), 1e-3);
@@ -304,7 +308,7 @@ const BlissLighting = (() => {
       let d = a2 / (3.14159265 * pow(nh * nh * (a2 - 1.0) + 1.0, 2.0));
       let k = (rough + 1.0) * (rough + 1.0) / 8.0;
       let g = (nl / (nl * (1.0 - k) + k)) * (nv / (nv * (1.0 - k) + k));
-      let fr = f0 + (vec3<f32>(1.0) - f0) * pow(1.0 - max(dot(h, v), 0.0), 5.0);
+      let fr = f0 + (vec3<f32>(1.0) - f0) * pow(oneLess(max(dot(h, v), 0.0)), 5.0);
       return d * g * fr / max(4.0 * nl * nv, 1e-3) * nl;
     }
     // wrapped diffuse: a softer terminator than Lambert, for the painterly look
@@ -333,7 +337,7 @@ const BlissLighting = (() => {
       var c = diffC * wrapd(n, l) + ggx(n, v, l, rough, f0);
       if (sheenC.r + sheenC.g + sheenC.b > 0.0) { c += sheenC * sheenL(n, v, l, sheenR); }
       if (cc > 0.0) {
-        let fc = 0.04 + 0.96 * pow(1.0 - max(dot(ng, v), 0.0), 5.0);
+        let fc = 0.04 + 0.96 * pow(oneLess(max(dot(ng, v), 0.0)), 5.0);
         c = c * (1.0 - cc * fc) + ggx(ng, v, l, ccR, vec3<f32>(0.04)) * cc;
       }
       return c;
@@ -574,7 +578,7 @@ const BlissLighting = (() => {
         col += envC * envBRDF(vec3<f32>(0.04), ccR, max(dot(ng, v), 1e-3)) * cc * ao;
       }
       // the rim: the simple model's soft sheen, following the ambient (the sheen's own share when set)
-      let rim = pow(1.0 - nv, 3.0);
+      let rim = pow(oneLess(nv), 3.0);
       col += select(base * sheenAmt, sheenC, sheenSet) * rim * (hemi + fillO) * 0.6 * ao;
       var em = M.emissive.rgb * M.emissive.w;
       // a variant with its own emissive colour (a band that glows on this prop and not on that)
@@ -589,7 +593,7 @@ const BlissLighting = (() => {
       // pass, premultiplied: its lit surface at its opacity, more opaque at a grazing angle (Fresnel), and
       // its glow at full strength (a glowing pane still glows). Opaque materials: alpha 1, as before.
       let op = M.extra2.y;
-      let fr = 0.04 + 0.96 * pow(1.0 - nv, 5.0);
+      let fr = 0.04 + 0.96 * pow(oneLess(nv), 5.0);
       let a = select(1.0, clamp(op + (1.0 - op) * fr, 0.0, 1.0), op < 0.999);
       let lit_f = mix(col, F.fog.rgb, fogT);
       // LIGHT SHAFTS are added after this pass, from the depth buffer (WGSL_SHAFT_MARCH below)
@@ -889,6 +893,9 @@ const BlissLighting = (() => {
     @group(0) @binding(1) var smp: sampler;
     @fragment fn fs(i: VOut) -> @location(0) vec4<f32> {
       let c = textureSample(tex, smp, i.uv).rgb;
+      // an infinite or NaN pixel does not bloom: min() below would make it 16 and the blur a white disc. By its bits
+      // (the exponent all ones), as a compiler may take c != c to be false
+      if (any((bitcast<vec3<u32>>(c) & vec3<u32>(0x7f800000u)) == vec3<u32>(0x7f800000u))) { return vec4<f32>(0.0, 0.0, 0.0, 1.0); }
       let l = max(max(c.r, c.g), c.b);
       let k = max(l - 0.9, 0.0) / max(l, 1e-4);
       return vec4<f32>(min(c * k, vec3<f32>(16.0)), 1.0);
@@ -1587,7 +1594,7 @@ const BlissLighting = (() => {
                    roomFit: cfg.room_fit === undefined ? true : !!cfg.room_fit,
                    // 1 full shading (metals reflect the room, sheen, clearcoat), 0 simple (the graphics settings' Low)
                    shading: cfg.shading === 0 ? 0 : 1,
-                   // SMALL CASTERS (2026-11-28, docs/lighting.md ▸ Books at scale): a caster whose bounding
+                   // SMALL CASTERS (2026-11-28, docs/lighting.md ▸ Small props at scale): a caster whose bounding
                    // radius is under small_caster metres (0 = off: every caster casts everywhere) casts no
                    // sun shadow, and into a lamp's cube only within small_caster_reach metres of the lamp
                    smallCaster: cfg.small_caster > 0 ? Math.min(2, +cfg.small_caster) : 0,
@@ -3024,7 +3031,7 @@ const BlissLighting = (() => {
     if (Module && Module._bliss_set_shadow_work)
       Module._bliss_set_shadow_work(cfg && cfg.shadow_work !== undefined ? Math.max(0, cfg.shadow_work | 0) : 12000);
     configure(cfg || {});
-    // small casters (docs/lighting.md ▸ Books at scale): which casters a cube's dirty test counts
+    // small casters (docs/lighting.md ▸ Small props at scale): which casters a cube's dirty test counts
     if (Module && Module._bliss_set_small_caster)
       Module._bliss_set_small_caster(Math.round(CFG.smallCaster * 1000), Math.round(CFG.smallReach * 1000));
     warnedGL = false;
@@ -3611,6 +3618,10 @@ const BlissLighting = (() => {
     if (++ST.frame - ST.lastScan < ST.scanEvery) return;
     ST.lastScan = ST.frame;
     const now = performance.now();
+    // A DETAIL-ONLY RELOAD needs every other map already in: it gives the material a new record on the GPU side, which
+    // drops what the old one was still waiting for, so a base map in flight was lost and the material drew without it
+    // until its next whole reload. Still loading: reload it whole (the files come from the HTTP cache).
+    const mapsIn = e => e.state === 'resident' && BlissWebGPU.materialReady(e.name);
     const one = (e, prio, d) => {
       e.lastWanted = now; e.scan = ST.frame;
       const tier = tierFor(e, d, now);
@@ -3623,7 +3634,7 @@ const BlissLighting = (() => {
       }
       if (e.state === 'cold') msLoad(e, prio, tier, false, dtier);
       else if (tier !== (e.tier | 0)) { ST.tierChanges++; msLoad(e, Math.min(prio, e.prio), tier, true, dtier); }
-      else if (dtier !== (e.dtier | 0)) { ST.detailChanges = (ST.detailChanges || 0) + 1; msLoad(e, Math.min(prio, e.prio), tier, true, dtier, true); }
+      else if (dtier !== (e.dtier | 0)) { ST.detailChanges = (ST.detailChanges || 0) + 1; msLoad(e, Math.min(prio, e.prio), tier, true, dtier, mapsIn(e)); }
       else {                                                                // waiting: a better priority, and the use's distance now
         const better = prio < e.prio; if (better) e.prio = prio;
         for (const it of e.items) tqSetPrio(it, better ? prio : Infinity, d);
@@ -3728,10 +3739,31 @@ const BlissLighting = (() => {
              screen: popSum(POP.screen), warm: { ...popSum(POP.warm), zero: POP.warmZero }, decodes: { max: DQ.max, active: DQ.active, waiting: DQ.waiting.length, peak: DQ.peak, decoded: DQ.decoded },
              parts: { wait: popSum(POPP.wait), fetch: popSum(POPP.fetch), dwait: popSum(POPP.dwait), decode: popSum(POPP.decode) } };
   }
+  // IS WHAT THE CAMERA SEES IN? The materials the last frame drew (ST.view, and the ones their regions draw with):
+  // waiting: those whose maps are not all on the GPU at the detail asked for (a material's 'resident' is earlier: its
+  // maps decoded, their copies still queued); bare: those of them with no base map to draw with yet. The streamed
+  // meshes' own textures are not counted. After a camera move the answer holds once a frame has been drawn AND
+  // a scan has asked for the new view's detail: with f = view.frame read at the move, view.scan > f and waiting 0.
+  function viewStats() {
+    const names = new Set(), waiting = []; let bare = 0;
+    for (const name of ST.view) {
+      const e = MS.get(name);
+      if (!e) continue;                                                 // not a streamed material
+      names.add(name);
+      if (Array.isArray(e.def.regions)) for (const rn of e.def.regions.slice(0, 2)) if (MS.has(rn)) names.add(rn);
+    }
+    for (const name of names) {
+      if (MS.get(name).state === 'resident' && BlissWebGPU.materialReady(name)) continue;
+      const m = BlissWebGPU.material(name), d = MS.get(name).def;
+      waiting.push(name);
+      if ((d.base_map || (Array.isArray(d.base_maps) && d.base_maps.length)) && !(m && m.tex.base)) bare++;
+    }
+    return { n: names.size, waiting: waiting.length, bare, names: waiting.slice(0, 8), frame: ST.frame, scan: ST.lastScan };
+  }
   function streamStats() {
     const by = { cold: [], loading: [], resident: [] };
     for (const e of MS.values()) by[e.state].push(e.name);
-    return { ...TQ.stats, inFlight: TQ.active, queued: TQ.queue.filter(x => !x.cancelled).length,
+    return { ...TQ.stats, inFlight: TQ.active, queued: TQ.queue.filter(x => !x.cancelled).length, view: viewStats(),
              resident: by.resident.sort(), loading: by.loading.sort(), cold: by.cold.length, fetches: TQ.max,
              releaseMs: ST.releaseMs, popIn: popStats(), imagePath: { jpeg: PIX.jpeg, pixels: PIX.pixels, yuv: PIX.yuv, yuvLimited: PIX.yuvLimited || 0, bitmaps: PIX.bitmaps, fallback: PIX.fallback, on: PIX.on, yuvOn: PIX.yuvOn,
                           ...(PIX.yuvOther ? { yuvOther: PIX.yuvOther } : {}) },

@@ -23,6 +23,7 @@ inline constexpr int MM_KNOWN_CAP = 4096;     // facts read (hashes): the house 
 inline constexpr int MM_JOURNAL_CAP = 4096;   // the Commonplace Book (hashes)
 inline constexpr int MM_STACK_CAP = 8;       // books carried under the held one (design ruling, playtest 2026-11-27d #6; the cap in play: economy.json hand_stack)
 inline constexpr int MM_BAG_CAP = 20;        // the bag's columns: 12 slots by the end of the game (GDD, ruled 8fc66ed), and Hoist's floating extra on top
+inline constexpr int MM_VOICE_CAP = 320;     // narration lines heard this run (hashes): 258 lines, 11 of them second versions
 inline constexpr int MM_PART_CAP = 32;       // spell parts and abilities learned (hashes)
 inline constexpr int MM_SPELL_CAP = 32;      // spells discovered (hashes)
 inline constexpr int MM_UPGRADE_CAP = 64;    // upgrades bought (hashes)
@@ -101,6 +102,14 @@ struct PlayerState {
     // ---- APPENDED: THE LAST PLACE WALKED FREELY (the v0.1.2 playtest: a keeper shut in by a toppled chair, and saved there):
     //      its feet, milli units, noted as it walks (player_motion); "I'm stuck" (OP_UNSTICK) goes back to it ----
     SERIALIZED i32 free_x = 0, free_y = 0, free_z = 0, free_set = 0;
+    // ---- APPENDED: HOW MUCH OF IT IS MARKED: a MarkWhat. MARK_OLD in a save from before this (then the upgrade alone decided;
+    //      settled on load, marks_after_load) ----
+    SERIALIZED i32 mark_what = 0;
+    // ---- APPENDED: THE NARRATION (docs/narration.md; save version 5): the lines this body has heard this run (fact_hash of the
+    //      line's id, 0 empty: kept by id, so lines may be added or reordered), and which versions the run plays of those
+    //      that have two (0 not settled, 1 the first, 2 the second). OP_HEARD writes both ----
+    SERIALIZED i32 voice_heard[MM_VOICE_CAP] = {};
+    SERIALIZED i32 voice_version = 0;
 };
 
 // ---- MMItem: anything that can be picked up (a book, a key, a candlestick) --------------
@@ -111,7 +120,9 @@ enum ItemFlag : i32 { IF_READ = 1, IF_SHELVE_CLAIMED = 2, IF_IDENTIFIED = 4, IF_
                       IF_FOUND = 4096 /* picked up at least once: a secret (Novel's nose) is found */,
                       IF_OPENED_HELD = 8192 /* opened in a hand once: its open-curse has fired (curses act only while held) */,
                       IF_DISPELLED = 16384 /* its curse's own spell was cast on it (Quell on a Lodestone book): gone until the ending */,
-                      IF_PAGE_OUT = 32768 /* a page torn out of it (data effect "tear"): torn until mended (Mend, a press) */ };
+                      IF_PAGE_OUT = 32768 /* a page torn out of it (data effect "tear"): torn until mended (Mend, a press) */,
+                      IF_THROWN = 65536 /* moved by the old shuffle (mess_sound): looked at as its room next wakes */,
+                      IF_SETTLING = 131072 /* ...looked at, and left where it was: until it lies still a fall of 35 cm sends it home */ };
 struct ItemState {
     // ---- AUTHORED (ITEM_FIELDS) ----
     i32 item_id = 0;             // FIELD_STRING: the catalogue id (project/data)
@@ -337,7 +348,14 @@ struct LibraryState {
     SERIALIZED i32 objectives_done[96] = {};
     SERIALIZED i32 objective_serial = 0;
     SERIALIZED i32 objective_last = 0;
+    // ---- APPENDED: THE BOOK DROP'S LID (a playtest: the Seventh's register lay under it and nothing opened it):
+    //      how far it stands open, 0 shut .. 1000 (mm_hands.cpp drop_lid_tick); it stays open. 0 in every save before it ----
+    SERIALIZED i32 drop_lid = 0;
+    // ---- APPENDED: THE SHUFFLE LAYS ONLY WITHIN REACH: 1 when this run's floors were laid by it. 0 in every save before it: a
+    //      run from a seed then has things thrown out of the house, and mend_thrown brings them home ----
+    SERIALIZED i32 mess_sound = 0;
 };
+enum MarkWhat : i32 { MARK_OLD = 0, MARK_SHELF = 1, MARK_CASE = 2, MARK_OFF = 3 };   // PlayerState.mark_what (MARK_OFF: only what a cast would do)
 enum PlaceOutcome : i32 { PLACE_WRONG = 0, PLACE_ROW = 1, PLACE_HOME = 2, PLACE_DOC = 3 };   // LibraryState.last_place_outcome
 
 // ---- MMHud: presentation only — which UI nodes say what -------------------------------------

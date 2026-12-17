@@ -97,6 +97,10 @@ with none they sit at the origin facing −Z.
 | `world_audio_move_clip(handle, x, y, z)` | carry a positioned loop: the voice follows, and so does the room it is heard in. Unchanged positions queue nothing; an unpositioned loop ignores it |
 | `world_audio_set_clip_volume(handle, milli, ramp_ms)` | its live volume, ramped (a replay starts at it) |
 | `world_audio_clip_playing(handle)` | asked, not stopped, world not rebuilt |
+| `world_audio_shot_2d(clip, bus, vol, fade_ms)` -> handle | **one long sound held by its handle**: played once, unpositioned (a narration, a recording). It waits for its clip (fetched when asked for, never prewarmed) and for the autoplay gate; its decoded sound is its own, outside the clip cache, and is dropped as it ends. On the voice bus it does not join the queue. 0 when refused (no name, a name of 64 bytes or more, 8 held, a peer replaying the past) |
+| `world_audio_shot_pause(handle, on, fade_ms, from_ms)` | silence, keeping its place; off, on again from there or from `from_ms` |
+| `world_audio_shot_stop(handle, fade_ms)` | end it |
+| `world_audio_shot_state(handle)`, `world_audio_shot_ms(handle)` | `SHOT_DEAD` (ended or stopped), `WAITING`, `SOUNDING`, `PAUSED`, `FAILED` (no clip, or no audio here); how far into the clip it is. The shell says so each frame (`bliss_audio_shot_note`) |
 | `world_audio_play_group(entities, n, fade_ms)` | a **start group**: every source waits for every clip to decode, then all start at one context time — stems that must not drift. Returns how many it started |
 | `world_audio_duck_bus(bus, gain, ramp_ms)` | the game's duck (above) |
 | `world_audio_set_bus_volume(bus, v, ramp_ms)`, `world_audio_bus_volume(bus)` | the player's mix (above) |
@@ -104,7 +108,7 @@ with none they sit at the origin facing −Z.
 
 JS mirrors for the shells, a console and the suites: `bliss_audio_play_clip`,
 `_play_clip_2d`, `_loop_clip`, `_loop_clip_2d`, `_stop_clip`, `_move_clip`, `_set_clip_volume`,
-`_clip_loop_count`, `_set_volume`, `_duck_bus`, `_play_group` (+ `_group_buffer`),
+`_clip_loop_count`, `_shot_2d`, `_shot_pause`, `_shot_stop`, `_shot_state`, `_shot_ms`, `_set_volume`, `_duck_bus`, `_play_group` (+ `_group_buffer`),
 `_set_bus_volume`, `_ears`, `_entity_pos`.
 
 Event record (stride exported by `bliss_audio_event_stride()`, 19 floats; fields
@@ -112,7 +116,7 @@ only ever appended; at most 128 events a frame):
 `0 entity 1 clip 2 vol 3 pitch 4 bus 5 loop 6 x 7 z 8 op 9 fade 10 y
 11 loop_start 12 loop_end 13 group 14 spatial 15 ref 16 max 17 rolloff
 18 region`; ops 0 play, 1 stop, 2 volume, 3 clip (name: `bliss_audio_event_name(k)`),
-4 duck, 5 move. Times in the record are seconds. Field 18 (record v4, rooms) is the room
+4 duck, 5 move, 6 shot (named, key -1 - handle in 0), 7 pause, 8 resume (from field 11 seconds, -1 where it was). Times in the record are seconds. Field 18 (record v4, rooms) is the room
 the sound is in (-1 none). A clip with loop set and entity <= -2 is a looping clip
 with a handle, filed by the shell under that key (-1 - handle): a stop, a volume or
 a move (op 5: x y z in 6/10/7, room in 18) naming the key reaches that voice alone.

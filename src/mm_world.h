@@ -72,9 +72,10 @@ enum : int {
     OP_HINT = 123,       // e = body; a = catalogue puzzle index: on Normal, buy its next hint (5, 10, 20 teja)
     OP_TAUGHT = 124,     // e = body; a = mm_teach.h TeachId: that prompt has shown once more (PlayerState.taught, saved)
     OP_UNSTICK = 125,    // e = body; "I'm stuck" (the pause card): this body to the nearest place it can stand and walk
-    OP_LAST = OP_UNSTICK, // the engine hands the game ops FIRST..LAST only: a new op past it never arrives (OP_PAUSE did not)
+    OP_HEARD = 126,      // e = body; a = a narration line's hash, b = the version it is of (0 it has one): heard this run
+    OP_LAST = OP_HEARD, // the engine hands the game ops FIRST..LAST only: a new op past it never arrives (OP_PAUSE did not)
 };
-static_assert(OP_PAUSE <= OP_LAST && OP_DEBUG_SHELVE <= OP_LAST && OP_HINT <= OP_LAST && OP_TAUGHT <= OP_LAST && OP_UNSTICK <= OP_LAST,
+static_assert(OP_PAUSE <= OP_LAST && OP_DEBUG_SHELVE <= OP_LAST && OP_HINT <= OP_LAST && OP_TAUGHT <= OP_LAST && OP_UNSTICK <= OP_LAST && OP_HEARD <= OP_LAST,
               "every game op is inside the range registered with the engine");
 int hints_bought(int puzzle);
 int hint_price(int bought);                         // Normal's next step: 5, 10, 20 teja
@@ -130,6 +131,11 @@ Vec3fp forward_of(u32 yaw_bam, u32 pitch_bam);      // unit, matches the engine 
 // A SHELF ROW (Mark Shelf, mm_hands.cpp): two slots on one shelf (the same case, the same height within 3 cm); the slot
 // nearest a ray (within 35 cm of it, out to `range`), -1 none
 bool same_shelf_row(int slot_a, int slot_b);
+bool use_spent(const UseState* u);                             // a thing used as often as it gives: a drawer open, a jar empty
+bool same_bookcase(int slot_a, int slot_b);
+bool knows_mark_case(const PlayerState* p);                    // Mark Shelf's last upgrade
+int  mark_next(const PlayerState* p, int slot);                // what Mark Shelf cast at this slot would do: a MarkWhat
+void marks_after_load();                                       // an older save's mark: the shelf, or with the upgrade the case, as it was
 int slot_on_aim(const Vec3fp& eye, const Vec3fp& fwd, fp range);
 Vec3fp right_of(u32 yaw_bam);
 u32 name_hash(const char* s);                        // FNV-1a, never 0
@@ -148,6 +154,9 @@ bool room_try_unlock(int room_idx);
 i32 ledger_balance(int key);
 bool ledger_try_spend(const Amounts& a);
 void ledger_grant(const Amounts& a);
+int  resource_counter(int key);                      // which of the screen's five counters shows a ledger key, -1 none
+void hud_gains_forget();                             // a world loaded: what it holds is no gain
+const char* hud_gain_text(int counter);              // what stands beside a counter just now ("+3"), "" nothing
 void library_set_flag(const char* name);
 bool library_flag(const char* name);                // a flag set (the sim's own)
 
@@ -228,14 +237,30 @@ bool in_world(int e);
 void ensure_started();
 // after a body has moved between rooms: what it holds goes to its hand, in its new room
 void bring_held_along(PlayerState* p, int pe);
+void set_at_feet(PlayerState* p, int pe, int item, int k);   // a loose thing let down by the body's feet, the k-th of a few
 void place_in_slot_now(int pe, int item, int slot_e);   // a place into this slot, no walk and no reach (the slice's bulk shelving)
 void notes_refresh(int item, int body);    // which margin notes show to this body now; musings and clues found
 int musings_found_count();
 int runs_overflowed();                     // slots the last tick's run table could not take (0: every run judged)
 int library_pct_now();                     // the house so far: every room's places put right, in percent
+bool upgrade_panel_set_open(bool on);      // tests: as U leaves it
 bool upgrade_panel_open();                 // the upgrade panel (U) is open on this screen (presentation)
 bool pause_card_open();                    // the pause card (Esc): presentation
+bool any_menu_open();                      // anything that takes the keys or the pointer: the title, a card, a panel, the journal, a text field
+// THE NARRATION (mm_voice.cpp; docs/narration.md): presentation, but for OP_HEARD
+void voice_frame(float dt_ms, bool message_up);
+void voice_scene_reset();
+bool voice_on();                           // the player's switch (Settings; kept in the browser)
+void voice_set_on(bool on);
+bool voice_holds_turning();                // an ending's line is still to be said: the Turning holds its dark
+void voice_set_enabled(bool on);           // tests: a native build has no speakers, and says nothing unless asked to
+const char* voice_state_text();            // tests: what it says, what waits, its clocks
+void voice_debug_clock(float since_ms, float quiet_ms);
+bool voice_debug_offer(const char* group, int item);
+bool voice_at_place(const char* group);     // tests: the keeper is at this place now, as the narration reads it
+int voice_places_found(const char** missing);   // tests: the rules' places with something to stand by in this scene
 bool menu_holds_screen();                  // a menu or a panel holds the screen (not a page, the journal or a prompt)
+void held_size(int item, float* thick_m, float* tall_m);   // the size a book is drawn at in the hands (tests)
 bool title_open();                         // the title and main menu is up (presentation; once a page load)
 // WHICH HUD THIS IS: changes when a scene is loaded (a save, a new run), whose HUD is the authored one again: what was set
 // on its nodes as the game ran (which take the mouse, the rows and buttons made) is to be done again. The number of HUDs
@@ -245,8 +270,19 @@ bool high_contrast();                      // Settings > High contrast (this pla
 bool dev_mode();                           // the debug keys answer (native builds; a browser with the pref mm.dev=1; never in an MM_PUBLIC_BUILD)
 int title_sel();                           // its chosen row (0 Continue .. 6 Quit)
 int title_card();                          // the difficulty card's chosen option (0 Easy .. 2 Hard), -1 shut
+const char* title_load_failed();           // the last save asked from it did not load: why, in a word or two (nullptr: it did)
+bool title_loading();                      // a save asked from it is on its way: its Continue row says so
 bool title_credits();                      // the credits are open over it
 bool title_row_enabled(int row);           // a row that can be chosen now
+// THE BOOK DROP'S HOPPER (the drop room): its lid is shut over what has come in, and opens at a press, for good
+int  open_container(int e);                // `e` is (a part of) the open Book Drop hopper or the opened Glass Case: which; else -1
+int  drop_hopper();                        // the hopper, or -1
+bool drop_lid_shut(int e);                 // `e` is the hopper or its lid (or a part of either), and the lid is shut
+bool drop_hopper_part(int e);              // `e` is the hopper, its lid, or a part of either
+int  whole_of(int e);                      // the Glass Case, for a part of its lid (an object of its own); else `e`
+void chair_drawer_tick(LibraryState* lib); // the reading chair's drawer, slid out once it has been opened
+void glass_lid_tick(LibraryState* lib);    // the Glass Case's lid, thrown back once its puzzle opens it
+void drop_lid_tick(LibraryState* lib);     // the swing, and its place after a load
 bool controls_open();                      // Pause > Controls
 // CO-OP BY ROOM CODE (mm_coop.cpp): the title's Join co-op panel and the pause card's host line (presentation)
 // CO-OP OFFERED AT ALL (the public-build review): not on the public site until it has a signalling server and co-op command
@@ -266,7 +302,6 @@ enum { MROW_NONE = 0, MROW_TITLE, MROW_TITLE_OPTION, MROW_PAUSE, MROW_CARD };
 int hud_menu_row_at(int ui_node, int* row); // mm_hud.cpp: which menu row a UI node is (a title row, a card option, a pause button)
 int hud_medallion_at(int ui_node);         // mm_hud.cpp: which HUD medallion a UI node is (0 Pause .. 5 Crafting), else -1
 const char* craft_panel_text();
-const char* upgrade_panel_text();          // its lines
 int row_frame_shown();                     // the row outline frame drawn now (presentation), -1 none
 // THE SHELF GLOW (FP-5/7): a warm light inside the compartment of a set of slots, `radius` m; a key per user (n = 0: off)
 constexpr int SHELF_GLOW_KEYS = 4;
@@ -310,6 +345,7 @@ bool hands_shelve(int pe, int item, int slot);       // into a slot from anywher
 // fit the slot's clear space -- its height, width and depth? A slot without authored sizes (0) takes anything. The aim,
 // the home marker, the row glow and the shelving all ask it: a book that does not fit is never offered, never placed
 bool slot_fits(int slot, int item);
+bool book_fit_size(int item, i32* h, i32* d, i32* w);   // a book's height, depth and thickness, mm, by its mesh (the shelves' table); false: not one
 bool book_fit_size(int item, i32* h, i32* d, i32* w);   // its height, depth and thickness, mm (false: not measured)
 // the holder lets go (keeps the item where it is); into_bag: into the holder's bag, which counts as held (design ruling,
 // 2026-11-27): its curses go on working on that body
@@ -322,6 +358,10 @@ void possession_end(PlayerState* p, bool say);       // the fit lets go (the pos
 bool possessed_by(const PlayerState* p, int item);
 void hands_take(int pe, int item);
 void pet_wake_carried(int species);                  // NG+: Novel awake from the start, its kind (OP_CARRY 10)                  // into a body's empty hands, wherever it lies (the sim's own)
+PlaceOutcome place_outcome(const PlayerState* p, int item, int slot_e, bool* returns = nullptr);   // what shelving it there would come to
+int slot_colour(const PlayerState* p, int item, int slot_e);   // the colour the aimed slot takes: a PlaceOutcome, -1 none
+int slot_colour_shown();                                       // and the one drawn now
+const char* slot_colours_taught();                             // the teaching's sentence on the colours, "" while none is drawn (Hard)
 int shelf_home_slot(int item);                       // a book's own slot (its run, its rank in the Keeper's Order), -1
 int shelf_home_slot_one(int item);                   // the same, asked for this one book alone (the slice's cross-check)
 void shelf_home_slots_all(std::vector<int>& out, int only_room = -1);   // every item instance's shelf_home_slot, one pass
@@ -329,6 +369,15 @@ void shelf_home_slots_all(std::vector<int>& out, int only_room = -1);   // every
 // to this build's and the reconciliation with this build's house; what each did
 struct SaveLoadReport { int from = 0, hashes_renamed = 0, slots_emptied = 0, rehomed = 0, loosened = 0, hands_cleared = 0, reseated = 0, objectives_caught_up = 0, reshelved = 0, shelved_before = 0, shelved_after = 0, correct_before = 0, correct_after = 0; bool layout_changed = false; };
 SaveLoadReport save_after_load(int file_version);
+// THINGS NOBODY COULD GET AT (mm_save_compat.cpp): those the scene lays behind a case, past a wall or on a landing no stair
+// climbs to are brought to a place a keeper walks, if they still lie where they were laid. At a game's start and after a load
+int  lay_boards();                         // after a load: thin things an older scene left standing on an edge, laid flat
+int  reseat_wheels();                      // after a load: a turned wheel whose stand has moved since, put where it is now
+int  bring_out_strays();
+// THE OLD SHUFFLE'S THROWN THINGS (mm_library.cpp): where the scene lays each loose thing is remembered as a game starts; a
+// seeded run from before the shuffle kept within reach has what it moved marked on loading, and what is out of reach sent home
+void remember_authored();
+int  mark_thrown();
 i32 save_layout_hash();                               // the house's shelf slots as this build lays them (key, rule, place)
 void save_reconcile(SaveLoadReport& r);
 void item_flags_changed();     // an item's shelved flag or catalogue entry changed (item_shelved's index is built again)

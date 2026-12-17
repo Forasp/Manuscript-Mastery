@@ -16,6 +16,7 @@ kept in the file and ignored.
 | `title` | string | the start scene's name | build_game.py, editor | the page title of a built game and the name on its boot curtain |
 | `icon` | string | none | build_game.py, export_static.js, editor | a `data:image/...` URI, the built page's favicon. Anything else is ignored (an export also takes a file, under `export`) |
 | `web` | object | none | the player shell, publish_project.js, build_game.py, export_static.js | the player page's messages: `theme` (`background`, `text`, `accent`, `backdrop`, `font`) and `require_webgpu` (default true for an advanced-lighting project: ask before falling back to WebGL2); see `docs/shipping.md` ▸ Robustness. `build_gone`: the words of the notice a page shows when a release has replaced its build (▸ A page open across a release), each with a default: `title`, `message`, `message_save` (when the game can save), `save`, `reload`, `keep`, `saving`, `failed`, `not_saved`, `retry`, `reload_anyway` |
+| `docview` | object | none | publish_project.js, build_game.py, the player shell | the document view's `forms` (a name and its scale in the hand) and `fonts` (a name and its family list); see `docs/docview.md` ▸ Forms and fonts |
 | `export` | object | none | export_static.js | the static web bundle's title, icon, entry page, co-op signaling URL and pack size; see **Export** |
 | `default_scene` | string | none (a publish takes the first scene) | publish_project.js, dev server (`/api/build`, scene create / rename / delete), editor | the scene a game boots into and the editor opens, as a file name (`main.bscene`). A build with no start scene, or one whose name does not end in `.bscene`, is refused. The server sets it when the first scene is created and keeps it in step on a rename |
 | `scenes` | array of strings | every `.bscene` in `scenes/` | publish_project.js, dev server (`/api/build`), editor | the `.bscene` files that make up the game. A publish compiles each one. A build embeds each one that exists, plus the start scene (absent: the start scene only) |
@@ -366,6 +367,7 @@ The project's own fonts, which its UI names by family (2026-11-27):
 | `src` | required | the file, a path inside the project (`.ttf`, `.otf`, `.woff`, `.woff2`); a name with brackets is fine |
 | `weight` | `"100 900"` | the weights the file answers: the full axis of a variable `[wght]` font by default; `"400"` for a static one |
 | `style` | `"normal"` | `"italic"` for an italic file |
+| `features` | none | OpenType features to turn on in this family, as tags: `["lnum"]` for lining figures, `["lnum", "tnum"]` for lining figures of one width, `"cv05=2"` for a feature with a value. They hold for all text in the family, measured and drawn. A feature the font lacks does nothing. To have both looks, list the file twice under two family names |
 | `after_boot` | `false` | `true`: not waited for at boot. The player page fetches and registers it once the first frame is up, and rich text lays out again when it lands. A static export keeps it out of the boot pack. For faces the first view does not show (a book's pages, a margin hand) |
 
 - **Each shell registers every entry with `FontFace`** under its family before the UI uses
@@ -389,7 +391,7 @@ The project's own fonts, which its UI names by family (2026-11-27):
 
 `tests/e2e_project_fonts.js` checks all of it in Edge on the player page, a built page and the
 editor. It uses a static and a variable test font (`tests/fixtures/make_test_fonts.js`) and
-proves each label's font by the width it draws. `bliss_tests` ▸ ui font field and
+proves each label's font, and a font feature, by the width it draws. `bliss_tests` ▸ ui font field and
 `bliss_smoke` ▸ "ui font" (a `.bsb` round trip) cover the field.
 
 ## Heaps

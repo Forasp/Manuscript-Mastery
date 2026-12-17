@@ -444,15 +444,24 @@ void cast_effect(PlayerState* p, int pe, const SpellDef* s, int target) {
         else if (const ItemState* it = item_of(target); it && it->mode == IM_SLOTTED) slot = it->slot;
         if (slot < 0) slot = slot_on_aim(player_eye(p, pe), forward_of(u32(p->yaw), u32(p->pitch)), range);
         if (slot < 0 || !in_world(slot) || !within(slot)) { message(MSG_WARN, "Mark Shelf finds no shelf."); return; }
-        if (p->mark_slot >= 0 && same_shelf_row(p->mark_slot, slot)) {
+        const int next = mark_next(p, slot);
+        if (next == MARK_OFF) {
+            message(MSG_INFO, p->mark_what == MARK_CASE ? "The mark fades from the bookcase." : "The mark fades from the shelf.");
             p->mark_slot = -1;
+            p->mark_what = MARK_OLD;
             g_cast_paid = true;                            // (the hands cast it; taking a mark off is free)
-            message(MSG_INFO, "The mark fades from the shelf.");
+            return;
+        }
+        if (next == MARK_CASE) {                           // (the shelf's own mark, widened: nothing more to pay)
+            p->mark_what = MARK_CASE;
+            g_cast_paid = true;
+            message(MSG_INFO, "The whole bookcase is marked.");
             return;
         }
         if (!pay(s, pr)) return;
         g_cast_paid = true;
         p->mark_slot = slot;
+        p->mark_what = MARK_SHELF;
         library_set_flag("marked-a-shelf");                // (the tutorial's "Mark a shelf.": objectives.json)
         message(MSG_INFO, "The shelf is marked. Its books stand outlined as you near them.");
         return;
@@ -799,6 +808,7 @@ void collate_into(PlayerState* ex, int ex_e, PlayerState* copy, int copy_e) {
     }
 }
 
+void set_at_feet(PlayerState* p, int pe, int item, int k) { drop_at_feet(p, pe, item, k); }   // (mm_hands.cpp: what lay on the Book Drop's lid)
 void body_cmd(int op, int pe, int a, int b) {
     PlayerState* p = state_of<PlayerState>(T.player, pe);
     if (!p || !in_world(pe)) return;
@@ -840,6 +850,16 @@ void body_cmd(int op, int pe, int a, int b) {
             if (n < 3) w = i32((u32(w) & ~(3u << sh)) | (u32(n + 1) << sh));
         }
         break;
+    case OP_HEARD: {                                   // a line of the narration heard this run
+        int at = -1;
+        for (int i = MM_VOICE_CAP - 1; i >= 0; --i) {
+            if (p->voice_heard[i] == a) { at = -1; break; }
+            if (!p->voice_heard[i]) at = i;
+        }
+        if (a && at >= 0) p->voice_heard[at] = a;
+        if ((b == 1 || b == 2) && !p->voice_version) p->voice_version = b;
+        break;
+    }
     case OP_UPGRADE: {
         const SpellDef* s = spell_of(u32(a));
         if (!s) return;

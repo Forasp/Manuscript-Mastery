@@ -220,28 +220,30 @@ def main():
             for k in ("weight", "style"):
                 if f.get(k) is not None:
                     e[k] = str(f[k])
+            if f.get("features") is not None:
+                e["features"] = f["features"]         # OpenType features (the shells read them)
             if f.get("after_boot"):
                 e["after_boot"] = True              # registered once the first frame is up (game.html)
             fonts.append(e)
         project_shell["fonts"] = fonts
-    # THE READING VIEW'S LAYOUTS (docs/reading.md): assets/reading/<name>.json, carried whole as
-    # BLISS_PROJECT.reading (their images are sprites, embedded with the rest)
+    # THE DOCUMENT VIEW'S LAYOUTS (docs/docview.md): assets/docview/<name>.json, carried whole as
+    # BLISS_PROJECT.docview.layouts (their images are sprites, embedded with the rest)
     if args["project_json"]:
-        rdir = os.path.join(os.path.dirname(os.path.abspath(args["project_json"])), "assets", "reading")
-        reading = {}
+        rdir = os.path.join(os.path.dirname(os.path.abspath(args["project_json"])), "assets", "docview")
+        layouts = {}
         for f in sorted(os.listdir(rdir)) if os.path.isdir(rdir) else []:
             if f.endswith(".json"):
                 try:
                     with open(os.path.join(rdir, f), encoding="utf-8") as fh:
-                        reading[f[:-5]] = json.load(fh)
+                        layouts[f[:-5]] = json.load(fh)
                 except ValueError as e:
-                    print(f"warning: reading layout {f} is not JSON ({e}); left out")
-        # art's sidecars beside the sprites, with the image's pixel size (tools/publish_project.js)
+                    print(f"warning: document layout {f} is not JSON ({e}); left out")
+        # the backgrounds' sidecars beside the sprites, with the image's pixel size (tools/publish_project.js)
         sdir = os.path.join(os.path.dirname(os.path.abspath(args["project_json"])), "assets", "sprites")
         for f in sorted(os.listdir(sdir)) if os.path.isdir(sdir) else []:
-            if not f.endswith(".reading.json"):
+            if not f.endswith(".docview.json"):
                 continue
-            name = f[:-len(".reading.json")]
+            name = f[:-len(".docview.json")]
             png = os.path.join(sdir, name + ".png")
             size = None
             try:
@@ -252,16 +254,19 @@ def main():
             except OSError:
                 pass
             if not size:
-                print(f"warning: reading layout {f}: no {name}.png beside it; left out")
+                print(f"warning: document layout {f}: no {name}.png beside it; left out")
                 continue
             try:
                 with open(os.path.join(sdir, f), encoding="utf-8") as fh:
                     lay = json.load(fh)
-                reading[name] = dict({"image": name}, **lay, size=size)
+                layouts[name] = dict({"image": name}, **lay, size=size)
             except ValueError as e:
-                print(f"warning: reading layout {f} is not JSON ({e}); left out")
-        if reading:
-            project_shell["reading"] = reading
+                print(f"warning: document layout {f} is not JSON ({e}); left out")
+        # ...and the project's own forms and fonts for them (project.json "docview")
+        with open(args["project_json"], encoding="utf-8") as fh:
+            own = json.load(fh).get("docview") or {}
+        if layouts or own:
+            project_shell["docview"] = {**own, "layouts": layouts}
 
     # a build with a data pack has it beside bliss.js (CMakeLists ▸ BLISS_DATA_PACK)
     data_pack = os.path.join(build_dir, "game_data.bdp")

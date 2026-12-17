@@ -272,6 +272,9 @@ class Canvas:
             os.remove(stem + '_emissive.png')
 
 
+WORDS = [True]        # off while a stand-in is painted (compose)
+
+
 class Region:
     """Maps physical coordinates (metres, origin top-left, as you look at
     the face) into a pixel rect. Non-uniform scale is fine: the mesh UVs
@@ -293,7 +296,9 @@ class Region:
 
     def text(self, canvas_mask, s, cx, cy, size_m, kind='serif', max_w=None, rotate=0, fill=255):
         """Draw text centred at (cx, cy) metres, cap height ~size_m, keeping
-        the glyphs' true proportions in physical space."""
+        the glyphs' true proportions in physical space. Nothing on a stand-in: it belongs to no book, so it has no words."""
+        if not WORDS[0]:
+            return
         ppm = 4000.0                                  # working resolution
         f = font(kind, size_m * ppm)
         tmp = Image.new('L', (8, 8))
@@ -971,7 +976,7 @@ def case_kind(book):
 def compose_case(book, size=None, state='identified'):
     """Codex cases (form c): the generated art is the case's face (box) or
     wraps its side (round); sides, lid and base take the material tinted to
-    the art; the call-number tag sits on the edge region."""
+    the art."""
     lay = SPEC['uv_layouts']['case']
     size = size or lay['texture_px']
     rng = random.Random(int(hashlib.md5(book['id'].encode()).hexdigest()[:8], 16))
@@ -988,6 +993,8 @@ def compose_case(book, size=None, state='identified'):
         face = Region(cv, R['front'], 0.24, 0.32)
         back = Region(cv, R['back'], 0.24, 0.32)
     edges = Region(cv, R['edges'], 0.6, 0.1)
+    gutter = [0.0, R['front'][3] - 0.01, 1.0, R['edges'][1] + 0.01]     # no bare canvas between the regions
+    cv.fill_material(*material_for(book), Region(cv, gutter, 0.6, 0.03).rect, 0.6, 0.03, random.Random(7))
     era = era_of((book.get('date') or {}).get('year'))
     if art is not None:
         colour = paint_cover_art(cv, face, art, glow=False)
@@ -1001,23 +1008,13 @@ def compose_case(book, size=None, state='identified'):
             echo = np.asarray(art.transpose(Image.FLIP_LEFT_RIGHT).resize((bx1 - bx0, by1 - by0), Image.LANCZOS), np.float32) / 255.0
             cv.col[by0:by1, bx0:bx1] = cv.col[by0:by1, bx0:bx1] * 0.45 + tt.gaussian(echo, 4) * 0.55
     cv.fill_material(mat, colour, edges.rect, 0.6, 0.1, rng)
-    # call-number tag and the stratum band as a ribbon on the tag
-    parts = call_number(book)
-    m = cv.mask(); ImageDraw.Draw(m).rounded_rectangle(edges.box(0.33, 0.012, 0.58, 0.088), radius=2 * SS, fill=255)
-    cv.paint(m, '#E8DFC6', height=0.6, rough=0.92)
-    mt = cv.mask()
-    edges.text(mt, ' · '.join(parts[:2]), 0.455, 0.035, 0.012, 'label', max_w=0.23)
-    edges.text(mt, ' · '.join(parts[2:]), 0.455, 0.065, 0.012, 'label', max_w=0.23)
-    cv.paint(mt, '#1B1714', height=0.55)
-    if state != 'rubbed':
-        st = band_style(stratum, bool(book.get('still')))
-        mb = cv.mask(); ImageDraw.Draw(mb).rectangle(edges.box(0.33, 0.0, 0.58, 0.01), fill=255)
-        cv.paint(mb, st['band'], rough=0.6, metal=st.get('metal', 0.0), emis=st.get('emissive'))
+    # (no tag: a case's label is its own faces, drawn from art/tools/case_labels.py's atlases)
     wear(cv, [edges], rng, (book.get('physical') or {}).get('condition', 'sound'))
     return cv, glows_by_stratum(book, stratum)
 
 
 def compose(book, size=None, state='identified'):
+    WORDS[0] = not book['id'].startswith('blank_')
     if (book.get('form') or '') == 'c':
         return compose_case(book, size, state)
     form = FORM_KEY.get(book.get('form', '') or '', 'o')

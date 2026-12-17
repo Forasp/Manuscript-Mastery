@@ -78,12 +78,12 @@
 // page: Module.blissMeasureText, which both shells define with the canvas that also DRAWS the
 // text, so what is measured is what is drawn. Under node (the headless tools) there is no such
 // function and -1 says "use the approximation".
-EM_JS(double, bliss_js_measure, (const char* family, double size, int weight, int italic, const char* text, int len), {
+EM_JS(double, bliss_js_measure, (const char* family, double size, int weight, int italic, const char* text, int len, double spacing), {
     if (!Module.blissMeasureText) return -1;
-    return Module.blissMeasureText(UTF8ToString(family), size, weight, italic, UTF8ToString(text, len));
+    return Module.blissMeasureText(UTF8ToString(family), size, weight, italic, UTF8ToString(text, len), spacing);
 });
 static float rich_js_measure(const bliss::RichFont& f, const char* s, int len, void*) {
-    return float(bliss_js_measure(f.family ? f.family : "", double(f.size), f.weight, f.italic ? 1 : 0, s, len));
+    return float(bliss_js_measure(f.family ? f.family : "", double(f.size), f.weight, f.italic ? 1 : 0, s, len, double(f.spacing)));
 }
 #define BLISS_EXPORT extern "C" EMSCRIPTEN_KEEPALIVE
 #else
@@ -172,6 +172,7 @@ static constexpr u32 PTABLE_ENTRIES = 512, PTABLE_BYTES = 32 * KB;
 static char g_scene_name[32] = "Untitled";
 static u32 g_speed_milli = 1000;
 static u64 g_state_hash = 0;
+static u32 g_view_epoch = 1;        // another world (a load, a restore): world_view_ready judges afresh
 static u64 g_frames_run = 0;        // bliss_frame calls (render_stream.inc composes its lists once a frame)
 // Collider pairs touching at the end of the last tick (diagnostic export).
 static u32 g_contact_pairs = 0;
@@ -793,6 +794,9 @@ static constexpr float AUDIO_OP_VOLUME = 2.f;
 static constexpr float AUDIO_OP_CLIP = 3.f;
 static constexpr float AUDIO_OP_DUCK = 4.f;
 static constexpr float AUDIO_OP_MOVE = 5.f;
+static constexpr float AUDIO_OP_SHOT = 6.f;      // one long sound held by its handle (world_audio_shot_2d): named, key in 0
+static constexpr float AUDIO_OP_PAUSE = 7.f;     // ...held where it is, over `fade`
+static constexpr float AUDIO_OP_RESUME = 8.f;    // ...on again, from loop_start (11) seconds, or where it was (-1)
 static float g_audio_events[AUDIO_EVENT_CAP * AUDIO_EVENT_FLOATS];
 static u32 g_audio_event_count = 0;
 // A one-shot's clip NAME, per event slot. Not the data table: interning a presentation
@@ -814,6 +818,12 @@ struct AudioClipLoop {
 static AudioClipLoop g_audio_clip_loops[AUDIO_CLIP_LOOP_CAP];
 static u32 g_audio_clip_loop_count = 0;
 static i32 g_audio_clip_next = 0;        // handles: a presentation counter, never reset
+
+// LONG SOUNDS HELD BY A HANDLE (world_audio_shot_2d): what the game asked for and what the shell last said of each
+// (bliss_audio_shot_note). Presentation, like the loops above; their handles come from the same counter.
+static constexpr u32 AUDIO_SHOT_CAP = 8;
+struct AudioShot { i32 handle = 0, state = 0, ms = 0; bool paused = false; };
+static AudioShot g_audio_shots[AUDIO_SHOT_CAP];
 
 // Muted is ENGINE state, persisted by the shell. It lives here rather than
 // purely in JavaScript because game code has to be able to read and toggle it:
@@ -1305,6 +1315,19 @@ static float (*g_world_curr)[7] = nullptr;
 // (EntityPool::world_stamp). A row whose object's world has not changed since is left alone.
 static i32* g_world_row_ent = nullptr;       // RENDER_CAP
 static u32* g_world_row_stamp = nullptr;     // RENDER_CAP
+// WHAT A FRAME MOVED IS DRAWN WHERE IT IS (2026-12-16), as sprites and tracked objects already were. These rows are
+// filled in the tick, so a mesh a frame hook moves (what hangs at a first-person eye) was drawn between its places at
+// the last two ticks: ~95 mm behind at a walk, by an amount that changed with every frame's length (bliss_smoke
+// --frame-moved). A world composed after the tick's last compose was moved by a frame: it is drawn raw. The row
+// remembers the object (g_world_row_framed), and the next tick's roll starts its blend where it stands, so an object
+// that stops does not slide back to an older tick's place.
+static i32* g_world_row_framed = nullptr;    // RENDER_CAP; the entity, or 0
+static u32 g_tick_composed = 0;              // EntityPool::compose_count after the tick's last compose
+static bool frame_moved(u32 row, i32 e) {
+    if (i32(g_entities.world_stamp(e) - g_tick_composed) <= 0) return false;
+    g_world_row_framed[row] = e;
+    return true;
+}
 // ONLY WHAT MOVED (web perf, 2026-11-28). The tick's roll (prev = curr) was a copy of every row
 // and the refresh a walk over every MeshRenderer: 41k rows, each twice a tick, to find the few
 // hundred that moved. Now:
@@ -1430,7 +1453,7 @@ static void cache_world_floats(bool init_prev) {
     }
     g_cw_log = nc; g_cw_ver = g_entities.structure_version(); g_cw_layout = g_comps.layout_version();
     g_cw_count = n; g_cw_primed = true;
-    if (init_prev) { g_rows_moved_n = 0; g_rows_moved_all = false; g_rows_rolled_n = n; }   // prev = curr everywhere
+    if (init_prev) { g_rows_moved_n = 0; g_rows_moved_all = false; g_rows_rolled_n = n; g_tick_composed = g_entities.compose_count(); }   // prev = curr everywhere
     g_snap_n = 0;
 }
 BLISS_EXPORT double bliss_cache_world_stat(int which) {
@@ -1458,7 +1481,9 @@ static void cache_world_row(u32 i, bool init_prev) {
         c[4] = w.rot.y.to_float_presentation_only();
         c[5] = w.rot.z.to_float_presentation_only();
         c[6] = w.rot.w.to_float_presentation_only();
-        if (init_prev || (g_snap_n && snap_wanted(e)))
+        const bool framed = g_world_row_framed[i] == e;      // a frame put it there: drawn there since, so it starts there
+        g_world_row_framed[i] = 0;
+        if (init_prev || framed || (g_snap_n && snap_wanted(e)))
             for (int k = 0; k < 7; ++k) g_world_prev[i][k] = c[k];
         else rows_moved_note(i);             // prev differs from curr until the next roll
     }
@@ -1540,6 +1565,7 @@ static void scene_new(const char* name) {
     // genuinely is starting from nothing, and leaving a stale registry behind
     // would leave ids that unload objects belonging to somebody else.
     g_loaded_count = 0;
+    ++g_view_epoch;
     render_lists_clear();
     outline_reset();                    // a new world has nothing outlined
     audio_dormant_clear();
@@ -1553,6 +1579,7 @@ static void scene_new(const char* name) {
     g_ptable.clear();
     g_uisys.clear();
     g_audio_clip_loop_count = 0;        // a looping clip's handle dies with the world it was asked in
+    for (AudioShot& s : g_audio_shots) s = AudioShot{};   // ...and so does a long sound's
     g_pending_count = 0;
     g_contact_pairs = 0;
     g_speed_milli = 1000;
@@ -1765,9 +1792,13 @@ static bool region_gate_walk() {
         g_frozen_stack[sp++] = root;
         while (sp) {
             const i32 e = g_frozen_stack[--sp];
-            if (g_frozen[e]) continue;      // a dormant region inside a dormant one: walked already
-            g_frozen[e] = g_comps.has(u32(T_REGION), e) ? 2 : 1;   // 2: a Region, still hashed
-            if (u32(e) >= g_frozen_hi) g_frozen_hi = u32(e) + 1;
+            // a STORED object keeps its mark, and what is under it is walked all the same (2026-12-16: the mesh parts of a
+            // stored body, objects with no physics of their own, were left out: drawn and ticked in a sleeping room)
+            if (g_frozen[e] != 3) {
+                if (g_frozen[e]) continue;  // a dormant region inside a dormant one: walked already
+                g_frozen[e] = g_comps.has(u32(T_REGION), e) ? 2 : 1;   // 2: a Region, still hashed
+                if (u32(e) >= g_frozen_hi) g_frozen_hi = u32(e) + 1;
+            }
             for (i32 c = g_entities.first_child(e); c != ENTITY_NONE; c = g_entities.next_sibling(c))
                 if (sp < ENTITY_CAP) g_frozen_stack[sp++] = c;
         }
@@ -4505,6 +4536,7 @@ static int bsb_load_impl(int byte_len, bool additive, const char* id) {
             return 0;
         }
         slot = g_loaded_count++;
+        ++g_view_epoch;
     }
     LoadedScene& rec = g_loaded[slot];
     loaded_reset(slot);
@@ -4708,6 +4740,7 @@ BLISS_DEV_EXPORT int bliss_scene_unload(const char* id) {
     for (int j = i + 1; j < g_loaded_count; ++j) g_loaded[j - 1] = g_loaded[j];
     --g_loaded_count;
     g_loaded[g_loaded_count] = LoadedScene{};
+    ++g_view_epoch;
     g_entities.update_world();
     cache_world_floats(true);
     render_lists_clear();
@@ -4959,6 +4992,7 @@ static int snapshot_restore_impl(const u8* data, u32 len, bool apply) {
     if (!r.ok) { load_fail("truncated (hash)"); return 0; }
     if (!apply) return 1;
     g_loaded_count = int(nloaded);
+    ++g_view_epoch;
     g_uid_next_restore(uid_next);
     region_gate_dirty();                // the restored Regions' awake
     g_entities.update_world();
@@ -5590,7 +5624,7 @@ static int g_action_m_count = 0;
 static bool g_capturing = false;
 
 static void captions_tick(double dt_ms);   // accessibility.inc
-static void reading_frame(double dt_ms);   // reading.inc
+static void docview_frame(double dt_ms);   // docview.inc
 BLISS_EXPORT void bliss_frame(double dt_ms) {
     g_nudge_n = 0;                           // world_render_nudge lasts one frame
     ++g_frames_run;
@@ -5650,6 +5684,7 @@ BLISS_EXPORT void bliss_frame(double dt_ms) {
     if (g_engine.current_tick() != tick_before) {
         BLISS_PROF_SCOPE("scene.compose_after_tick");
         g_entities.update_world();
+        g_tick_composed = g_entities.compose_count();
         ensure_sprite_cache();
     }
     {
@@ -5719,7 +5754,7 @@ BLISS_EXPORT void bliss_frame(double dt_ms) {
         BLISS_PROF_SCOPE("scene.update_world_frame");
         g_entities.update_world();
     }
-    reading_frame(dt_ms);                  // reading.inc: the fit or the held book's place, a scroll cut to its height
+    docview_frame(dt_ms);                  // docview.inc: the fit or the held document's place, a scroll cut to its height
     {
         BLISS_PROF_SCOPE("ui.solve");
         g_uisys.solve(g_ui_vw, g_ui_vh);
@@ -6432,6 +6467,7 @@ static bool alloc_cap_buffers() {
     g_world_curr = reinterpret_cast<float(*)[7]>(cap_alloc<float>(usize(RENDER_CAP) * 7));
     g_world_row_ent = cap_alloc<i32>(RENDER_CAP);
     g_world_row_stamp = cap_alloc<u32>(RENDER_CAP);
+    g_world_row_framed = cap_alloc<i32>(RENDER_CAP);
     for (int i = 0; i < SCENE_SLOTS; ++i) {
         g_loaded_roots[i] = cap_alloc<i32>(usize(SCENE_ROOTS_MAX));
         g_loaded[i].roots = g_loaded_roots[i];
@@ -6471,7 +6507,7 @@ static bool alloc_cap_buffers() {
     g_str_map_cap = TABLE_ENTRIES;
     g_fix_cap = 2 * ENTITY_CAP;
     bool ok = g_table_region && g_table2_region && g_addtab_region && g_table_blob && g_str_map &&
-              g_frozen && g_frozen_stack && g_spr_prev && g_spr_curr && g_spr_stamp && g_world_prev && g_world_curr && g_world_row_ent && g_world_row_stamp &&
+              g_frozen && g_frozen_stack && g_spr_prev && g_spr_curr && g_spr_stamp && g_world_prev && g_world_curr && g_world_row_ent && g_world_row_stamp && g_world_row_framed &&
               g_bodies && g_body_inst && g_body_pairs && g_pairs_now && g_pairs_was &&
               g_bsb && g_bsav && g_dfs && g_serial_of && g_instances &&
               g_sprite_buf && g_sprite_key && g_sprite_scratch && g_sprite_sorted &&
@@ -6577,6 +6613,22 @@ BLISS_EXPORT void bliss_audio_stop_clip(int handle, int fade_ms) { game::world_a
 BLISS_EXPORT void bliss_audio_move_clip(int handle, int xm, int ym, int zm) { game::world_audio_move_clip(handle, xm, ym, zm); }
 BLISS_EXPORT void bliss_audio_set_clip_volume(int handle, int vol, int ramp_ms) { game::world_audio_set_clip_volume(handle, vol, ramp_ms); }
 BLISS_EXPORT int bliss_audio_clip_loop_count() { return int(g_audio_clip_loop_count); }
+// the long sounds held by a handle (world_audio_shot_2d), for the shells' tests and tools
+BLISS_EXPORT int bliss_audio_shot_2d(const char* clip, int bus, int vol, int fade_ms) { return game::world_audio_shot_2d(clip, bus, vol, fade_ms); }
+BLISS_EXPORT void bliss_audio_shot_pause(int handle, int on, int fade_ms, int from_ms) { game::world_audio_shot_pause(handle, on != 0, fade_ms, from_ms); }
+BLISS_EXPORT void bliss_audio_shot_stop(int handle, int fade_ms) { game::world_audio_shot_stop(handle, fade_ms); }
+BLISS_EXPORT int bliss_audio_shot_state(int handle) { return game::world_audio_shot_state(handle); }
+BLISS_EXPORT int bliss_audio_shot_ms(int handle) { return game::world_audio_shot_ms(handle); }
+// THE SHELL'S WORD on a long sound, each frame: 1 waiting, 2 sounding, 3 paused, 4 failed, 0 ended; ms into the clip.
+// A test with no shell speaks for it
+BLISS_EXPORT void bliss_audio_shot_note(int handle, int state, int ms) {
+    for (AudioShot& s : g_audio_shots) {
+        if (handle <= 0 || s.handle != handle) continue;
+        if (state <= 0) { s = AudioShot{}; return; }
+        s.state = state > 4 ? 4 : state;
+        s.ms = ms < 0 ? 0 : ms;
+    }
+}
 BLISS_EXPORT void bliss_audio_set_volume(int entity, int vol, int ramp_ms) { game::world_audio_set_volume(entity, vol, ramp_ms); }
 BLISS_EXPORT void bliss_audio_duck_bus(int bus, int gain_milli, int ramp_ms) { game::world_audio_duck_bus(bus, float(gain_milli) / 1000.f, ramp_ms); }
 BLISS_EXPORT int bliss_audio_play_group(const int* entities, int n, int fade_ms) { return game::world_audio_play_group(entities, n, fade_ms); }
@@ -7232,6 +7284,9 @@ BLISS_EXPORT float* bliss_render_instances() {
         const float* a = g_world_prev[i];
         const float* b = g_world_curr[i];
         float pos[3], quat[4];
+        const bool framed = frame_moved(i, e);
+        float raw[7];
+        if (framed) { pose_floats(g_entities.world(e), raw); a = b = raw; }
         for (int k = 0; k < 3; ++k) pos[k] = a[k] + (b[k] - a[k]) * alpha;
         float dot = a[3]*b[3] + a[4]*b[4] + a[5]*b[5] + a[6]*b[6];
         float sign = dot < 0 ? -1.f : 1.f;
@@ -7279,6 +7334,7 @@ BLISS_EXPORT float* bliss_render_instances() {
     return g_instances;
 }
 BLISS_EXPORT int* bliss_render_draw_list() { return g_draw_list; }
+BLISS_EXPORT float* bliss_render_instance_data() { return g_instances; }   // the last list's records, not built again
 // floats per instance record in bliss_render_instances (16; it was 12 before the per-axis scale)
 BLISS_EXPORT int bliss_render_instance_floats() { return int(INSTANCE_FLOATS); }
 // Per draw command, the material's DataTable index (0 = the mesh's own), parallel to the
@@ -7395,6 +7451,7 @@ BLISS_EXPORT void bliss_ui_set_player_scale(float s) { g_uisys.set_player_scale(
 BLISS_EXPORT float bliss_ui_player_scale() { return g_uisys.player_scale(); }
 BLISS_EXPORT void bliss_ui_set_font(const char* s, int n) { g_uisys.set_font(n, s); }
 BLISS_EXPORT const char* bliss_ui_font(int n) { return g_uisys.font_of(n); }
+BLISS_EXPORT float bliss_ui_text_width(int n) { return g_uisys.text_width(n); }   // reference px, as drawn
 // Bumped whenever any live label changes. A shell that caches decoded strings
 // must drop its cache when this moves — see UiSystem::text_rev.
 BLISS_EXPORT int bliss_ui_text_rev() { return int(g_uisys.text_rev()); }
@@ -7404,11 +7461,11 @@ BLISS_EXPORT int bliss_ui_text_rev() { return int(g_uisys.text_rev()); }
 // re-layout) and the page:
 //   plain   the text without markup (bytes; fragments index it)
 //   styles  stride bliss_ui_rich_style_stride(): family index, size (reference px), weight,
-//           italic, underline, r, g, b, a; bliss_ui_rich_family(n, i) names the family
+//           italic, underline, r, g, b, a, letter spacing (em); bliss_ui_rich_family(n, i) names the family
 //   frags   stride bliss_ui_rich_frag_stride(): x, y (BASELINE), w (reference px from the
 //           node's rect, times bliss_ui_rich_scale(n)), style, start, len, flags (1 drop cap,
 //           2 draw a hyphen after), line
-enum { RICH_STYLE_STRIDE = 9, RICH_FRAG_STRIDE = 8 };
+enum { RICH_STYLE_STRIDE = 10, RICH_FRAG_STRIDE = 8 };
 static std::vector<float> g_rich_out;
 BLISS_EXPORT int bliss_ui_rich_style_stride() { return RICH_STYLE_STRIDE; }
 BLISS_EXPORT int bliss_ui_rich_frag_stride() { return RICH_FRAG_STRIDE; }
@@ -7430,7 +7487,7 @@ BLISS_EXPORT const float* bliss_ui_rich_styles(int n) {
     if (const RichLayout* L = g_uisys.rich_layout_of(n))
         for (const RichStyle& st : L->styles)
             g_rich_out.insert(g_rich_out.end(), { float(st.family), st.size, float(st.weight), st.italic ? 1.f : 0.f,
-                                                   st.underline ? 1.f : 0.f, st.r, st.g, st.b, st.a });
+                                                   st.underline ? 1.f : 0.f, st.r, st.g, st.b, st.a, st.spacing });
     return g_rich_out.data();
 }
 BLISS_EXPORT const char* bliss_ui_rich_family(int n, int i) {
@@ -7946,6 +8003,57 @@ void world_audio_stop_clip(int handle, int fade_ms) {
     o[9] = fade_ms > 0 ? float(fade_ms) / 1000.f : 0.f;
     ++g_audio_event_count;
 }
+// ONE LONG SOUND, HELD BY ITS HANDLE (world_audio_shot_2d): filed by the shell under -1 - handle like a looping clip,
+// but played once, paused and resumed in place, and answered for: the shell says each frame how it stands
+static AudioShot* audio_shot_find(int handle) {
+    if (handle <= 0) return nullptr;
+    for (AudioShot& s : g_audio_shots) if (s.handle == handle) return &s;
+    return nullptr;
+}
+static float* audio_shot_event(int handle, float op, int fade_ms) {
+    float* o = audio_slot();
+    if (!o) return nullptr;
+    o[0] = audio_clip_key(handle);
+    o[8] = op;
+    o[9] = fade_ms > 0 ? float(fade_ms) / 1000.f : 0.f;
+    ++g_audio_event_count;
+    return o;
+}
+int world_audio_shot_2d(const char* clip, int bus, int vol, int fade_ms) {
+    if (!clip || !clip[0] || std::strlen(clip) >= AUDIO_NAME_MAX || audio_replaying()) return 0;
+    AudioShot* s = nullptr;
+    for (AudioShot& x : g_audio_shots) if (!x.handle) { s = &x; break; }
+    if (!s || g_audio_event_count >= AUDIO_EVENT_CAP) return 0;
+    if (++g_audio_clip_next >= (1 << 22)) g_audio_clip_next = 1;
+    float* o = audio_shot_event(g_audio_clip_next, AUDIO_OP_SHOT, fade_ms);
+    std::memcpy(g_audio_event_names[g_audio_event_count - 1], clip, std::strlen(clip) + 1);
+    o[2] = float(vol < 0 ? 0 : vol > 1000 ? 1000 : vol) / 1000.f;
+    o[3] = 1.f;
+    o[4] = float(bus < 0 ? 0 : bus > 4 ? 4 : bus);
+    s->handle = g_audio_clip_next;
+    s->state = SHOT_WAITING;
+    return s->handle;
+}
+void world_audio_shot_pause(int handle, bool on, int fade_ms, int from_ms) {
+    AudioShot* s = audio_shot_find(handle);
+    if (!s || s->state == SHOT_FAILED || s->paused == on) return;
+    float* o = audio_shot_event(handle, on ? AUDIO_OP_PAUSE : AUDIO_OP_RESUME, fade_ms);
+    if (!o) return;                                       // (a flooded queue: not paused, and asked again next frame)
+    o[11] = !on && from_ms >= 0 ? float(from_ms) / 1000.f : -1.f;
+    if (!on && from_ms >= 0) s->ms = from_ms;
+    s->paused = on;
+}
+void world_audio_shot_stop(int handle, int fade_ms) {
+    AudioShot* s = audio_shot_find(handle);
+    if (!s) return;
+    *s = AudioShot{};
+    audio_shot_event(handle, AUDIO_OP_STOP, fade_ms);
+}
+int world_audio_shot_state(int handle) {
+    const AudioShot* s = audio_shot_find(handle);
+    return !s ? SHOT_DEAD : s->state == SHOT_FAILED ? SHOT_FAILED : s->paused ? SHOT_PAUSED : s->state == SHOT_PAUSED ? SHOT_WAITING : s->state;
+}
+int world_audio_shot_ms(int handle) { const AudioShot* s = audio_shot_find(handle); return s ? s->ms : 0; }
 void world_audio_move_clip(int handle, int xm, int ym, int zm) {
     AudioClipLoop* L = audio_clip_loop_find(handle);
     if (!L || L->rec[14] < 0.5f) return;                  // an unplaced loop has nowhere to move
@@ -8014,8 +8122,12 @@ int world_ui_poll_event(char* out, int cap) {
 void world_ui_set_text(int e, const char* s) { g_uisys.set_text(e, s); }
 void world_ui_set_font(int e, const char* family) { g_uisys.set_font(e, family); }
 const char* world_ui_font(int e) { return g_uisys.font_of(e); }
+float world_ui_text_width(int e) { return g_uisys.text_width(e); }
 void world_ui_set_image(int e, const char* name) { g_uisys.set_image(e, name); }
 void world_ui_set(int e, int field, float v) { g_uisys.set(e, field, v); }
+float world_ui_get(int e, int field) { return g_uisys.get(e, field); }
+void world_ui_set_placeholder(int e, const char* hint) { g_uisys.set_placeholder(e, hint); }
+void world_ui_set_event(int e, const char* name, int which) { g_uisys.set_event_of(e, which, name); }
 const char* world_ui_text(int e) { return g_uisys.text_of(e); }
 int world_ui_text_copy(int e, char* out, int cap) {
     const char* s = g_uisys.text_of(e);
@@ -8168,6 +8280,8 @@ static bool mesh_render_pose(int entity, float* pos3, float* quat4) {
         const u32 i = u32(idx);
         const float* a = g_world_prev[i];
         const float* b = g_world_curr[i];
+        float raw[7];
+        if (frame_moved(i, entity)) { pose_floats(g_entities.world(entity), raw); a = b = raw; }
         for (int k = 0; k < 3; ++k) pos3[k] = a[k] + (b[k] - a[k]) * alpha;
         const float dot = a[3]*b[3] + a[4]*b[4] + a[5]*b[5] + a[6]*b[6];
         const float sign = dot < 0 ? -1.f : 1.f;
@@ -8788,6 +8902,16 @@ void world_set_world_pos_milli(int e, int xm, int ym, int zm) {
                  fp::from_ratio(zm, 1000) };
     g_entities.local(e).pos = world_to_parent_local(g_entities.parent(e), w);
 }
+// (to a micrometre and a millionth: at the eye a millimetre is two or three pixels, and a thousandth of a quaternion as many)
+void world_set_world_pose_frame(int e, const float* pos3, const float* quat4) {
+    if (!g_entities.is_object(e) || !pos3 || !quat4) return;
+    const auto fine = [](float v) { return fp::from_ratio(i64(std::llround(double(v) * 1e6)), 1000000); };
+    const i32 p = g_entities.parent(e);
+    Transform& t = g_entities.local(e);
+    t.pos = world_to_parent_local(p, Vec3fp{ fine(pos3[0]), fine(pos3[1]), fine(pos3[2]) });
+    const Quatfp q{ fine(quat4[0]), fine(quat4[1]), fine(quat4[2]), fine(quat4[3]) };
+    t.rot = p > EntityPool::ROOT ? q_mul(q_conjugate(g_entities.world(p).rot), q) : q;
+}
 bool world_reparent_keep_world(int e, int new_parent) {
     return reparent_keep_world(e, new_parent);
 }
@@ -9202,8 +9326,8 @@ int world_phys_overlap_box(const Vec3fp& c, const Quatfp& rot, const Vec3fp& hal
 #if !defined(__EMSCRIPTEN__) || defined(BLISS_TEST_FIXTURES)
 #include "scale_world.inc"
 #endif
-// THE READING VIEW (both builds): a page background with the text laid into it
-#include "reading.inc"
+// THE DOCUMENT VIEW (both builds): a page background with the text laid into it
+#include "docview.inc"
 
 #if !defined(__EMSCRIPTEN__) && !defined(BLISS_NO_SMOKE_MAIN)
 // ---- native smoke ------------------------------------------------------------
@@ -9841,10 +9965,12 @@ static const char* g_argv0 = "bliss_smoke";   // the lanes that run themselves a
 #include "accessibility_test.inc" // bliss_smoke --accessibility
 #include "ui_text_area_test.inc"  // bliss_smoke --ui-text-area
 #include "scale_test.inc"         // bliss_smoke --scale
-#include "reading_test.inc"       // bliss_smoke --reading
+#include "docview_test.inc"       // bliss_smoke --docview
 #include "material_prefetch_test.inc"   // bliss_smoke --material-prefetch
+#include "view_ready_test.inc"          // bliss_smoke --view-ready
 #include "outline_test.inc"             // bliss_smoke --outline
 #include "leap_test.inc"                // bliss_smoke --leap
+#include "frame_moved_test.inc"         // bliss_smoke --frame-moved
 
 int main(int argc, char** argv) {
     using namespace game;
@@ -9867,10 +9993,12 @@ int main(int argc, char** argv) {
     if (argc > 1 && !std::strcmp(argv[1], "--accessibility")) return accessibility_test();
     if (argc > 1 && !std::strcmp(argv[1], "--ui-text-area")) return ui_text_area_test();
     if (argc > 1 && !std::strcmp(argv[1], "--scale")) return scale_test();
-    if (argc > 1 && !std::strcmp(argv[1], "--reading")) return reading_test();
+    if (argc > 1 && !std::strcmp(argv[1], "--docview")) return docview_test();
     if (argc > 1 && !std::strcmp(argv[1], "--material-prefetch")) return material_prefetch_test();
+    if (argc > 1 && !std::strcmp(argv[1], "--view-ready")) return view_ready_test();
     if (argc > 1 && !std::strcmp(argv[1], "--outline")) return outline_test();
     if (argc > 1 && !std::strcmp(argv[1], "--leap")) return leap_test();
+    if (argc > 1 && !std::strcmp(argv[1], "--frame-moved")) return frame_moved_test();
     if (argc > 1 && !std::strcmp(argv[1], "--scene-capacity")) {
         const int rc = scene_capacity();
         if (rc) std::fprintf(stderr, "scene capacity: FAILED\n");
@@ -10954,6 +11082,7 @@ int main(int argc, char** argv) {
             g_uisys.set_text(a, "Chapter One");
             g_uisys.set_text(b, "plain");
             bliss_ui_set_font("Test Serif", a);
+            bliss_ui_set(a, UIF_LETTER_SPACING, 0.08f);
             world_scene_finish();
             const int w1 = bliss_bsb_write();
             static u8 ui_first[1 << 16];
@@ -10965,15 +11094,17 @@ int main(int argc, char** argv) {
             for (u32 i = 0; i < g_comps.instance_count(TT); ++i) {
                 const i32 e = g_comps.instance_entity(TT, i);
                 const char* fam = bliss_ui_font(e);
-                if (!std::strcmp(fam, "Test Serif") && !std::strcmp(bliss_ui_text(e), "Chapter One")) ++with;
-                else if (!std::strcmp(fam, "") && !std::strcmp(bliss_ui_text(e), "plain")) ++without;
+                if (!std::strcmp(fam, "Test Serif") && !std::strcmp(bliss_ui_text(e), "Chapter One") &&
+                    std::fabs(g_uisys.get(e, UIF_LETTER_SPACING) - 0.08f) < 1e-6f) ++with;
+                else if (!std::strcmp(fam, "") && !std::strcmp(bliss_ui_text(e), "plain") &&
+                         g_uisys.get(e, UIF_LETTER_SPACING) == 0.f) ++without;
             }
-            if (with != 1 || without != 1) { std::fprintf(stderr, "ui font: after the round trip %d labels kept their family, %d stayed \"\"\n", with, without); return 1; }
+            if (with != 1 || without != 1) { std::fprintf(stderr, "ui font: after the round trip %d labels kept their family and spacing, %d stayed \"\"\n", with, without); return 1; }
             const int w2 = bliss_bsb_write();
             if (w2 != w1 || std::memcmp(ui_first, g_bsb, size_t(w1)) != 0) { std::fprintf(stderr, "ui font: write -> load -> write moved\n"); return 1; }
             world_scene_new("ui_font_done");
             world_scene_finish();
-            std::printf("ui font OK: a UiText's font family round-trips through a .bsb, an unset one stays \"\", byte-stable\n");
+            std::printf("ui font OK: a UiText's font family and letter spacing round-trip through a .bsb, an unset one stays \"\", byte-stable\n");
         }
         // THE PRESENTATION BAND THROUGH A REBUILD: a loader that rebuilds a scene object by object
         // (the .bscene XML loaders: scene_compiler.js, the editor) makes a ui="1" object with
@@ -14614,6 +14745,46 @@ int main(int argc, char** argv) {
             std::printf("audio loop clips OK: started, carried, re-asked and stopped by handle (filed under -1 - handle), "
                         "looped from inside every tick of the noisy run with the hash unmoved, capped at %u, "
                         "forgotten with the world\n", AUDIO_CLIP_LOOP_CAP);
+        }
+        // ONE LONG SOUND BY ITS HANDLE: asked, told how it stands by the shell, held, taken up again from a point,
+        // stopped, ended; refused past 8; forgotten with the world
+        {
+            using namespace game;
+            auto key = [](int h) { return float(-1 - h); };
+            const int a = world_audio_shot_2d("smoke_step", 3, 800, 100), b = world_audio_shot_2d("smoke_blip", 1);
+            const bool ok_start = a > 0 && b > a && g_audio_event_count == 2 && ev(0, 8) == AUDIO_OP_SHOT && ev(0, 0) == key(a) &&
+                ev(0, 4) == 3.f && ev(0, 2) == 0.8f && ev(0, 9) == 0.1f && !std::strcmp(bliss_audio_event_name(0), "smoke_step") &&
+                !std::strcmp(bliss_audio_event_name(1), "smoke_blip") && world_audio_shot_state(a) == SHOT_WAITING;
+            bliss_audio_events_clear();
+            bliss_audio_shot_note(a, SHOT_SOUNDING, 2500);
+            const bool ok_note = world_audio_shot_state(a) == SHOT_SOUNDING && world_audio_shot_ms(a) == 2500 && world_audio_shot_state(b) == SHOT_WAITING;
+            world_audio_shot_pause(a, true, 200);
+            world_audio_shot_pause(a, true, 200);                // held already: no record
+            const bool ok_pause = g_audio_event_count == 1 && ev(0, 8) == AUDIO_OP_PAUSE && ev(0, 0) == key(a) && world_audio_shot_state(a) == SHOT_PAUSED;
+            bliss_audio_events_clear();
+            world_audio_shot_pause(a, false, 0, 1500);
+            const bool ok_resume = g_audio_event_count == 1 && ev(0, 8) == AUDIO_OP_RESUME && ev(0, 11) == 1.5f && world_audio_shot_ms(a) == 1500;
+            bliss_audio_events_clear();
+            world_audio_shot_stop(a, 300);
+            world_audio_shot_stop(a, 300);                       // dead: nothing
+            const bool ok_stop = g_audio_event_count == 1 && ev(0, 8) == AUDIO_OP_STOP && ev(0, 9) == 0.3f && world_audio_shot_state(a) == SHOT_DEAD;
+            bliss_audio_shot_note(b, SHOT_FAILED, 0);
+            const bool ok_fail = world_audio_shot_state(b) == SHOT_FAILED;
+            bliss_audio_shot_note(b, 0, 0);
+            bool ok_cap = world_audio_shot_state(b) == SHOT_DEAD && world_audio_shot_2d("", 3) == 0;
+            int held = 0, last = 0;
+            while (const int h = world_audio_shot_2d("smoke_blip", 3)) { last = h; ++held; }
+            ok_cap = ok_cap && held == int(AUDIO_SHOT_CAP);
+            smoke_scene();
+            g_engine.reset_sim();
+            const bool ok_reset = world_audio_shot_state(last) == SHOT_DEAD;
+            bliss_audio_events_clear();
+            if (!ok_start || !ok_note || !ok_pause || !ok_resume || !ok_stop || !ok_fail || !ok_cap || !ok_reset) {
+                std::fprintf(stderr, "audio shots: start %d note %d pause %d resume %d stop %d fail %d cap %d reset %d\n",
+                             ok_start, ok_note, ok_pause, ok_resume, ok_stop, ok_fail, ok_cap, ok_reset); return 1;
+            }
+            std::printf("audio shots OK: one long sound by its handle, held and taken up again from a point, stopped, ended, "
+                        "refused past %u, forgotten with the world\n", AUDIO_SHOT_CAP);
         }
         // the player's mix and the game's duck are different things: a ramped set is saved
         // into the mix, a duck never is

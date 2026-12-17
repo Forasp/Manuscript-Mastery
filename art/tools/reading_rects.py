@@ -1,4 +1,4 @@
-"""Find a reading-UI background's text-safe rectangles and write its `<name>.reading.json` sidecar (the format in
+"""Find a reading-UI background's text-safe rectangles and write its `<name>.docview.json` sidecar (the format in
 art/concepts/reading-ui/PROMPTS.md, read by the engine's reading view and by reading_mock.py).
 
     python art/tools/reading_rects.py <image> --kind spread|page|scroll|tablet [--margin 0.1] [--show out.jpg]
@@ -88,7 +88,7 @@ def main():
             pitches.append(round(pitch / H, 5))
             firsts.append(round((Y0 + peaks[0]) / H, 5) if peaks else round(Y0 / H, 5))
         side['rule_pitch'], side['rule_first'] = pitches, firsts
-    out = os.path.splitext(a.image)[0] + '.reading.json'
+    out = os.path.splitext(a.image)[0] + '.docview.json'
     with open(out, 'w', encoding='utf-8', newline='\n') as f:
         json.dump(side, f, indent=1)
         f.write('\n')
