@@ -2372,6 +2372,26 @@ function renderBlissUI() {
 // bliss_captions_y() of the height: project.json "captions"), centred, oldest line first, each on
 // an ink plate, cream text at the player's size (20 px x the UI scale, never under the minimum),
 // with where the sound came from: "‹ " left, " ›" right, "(behind) ".
+// (A caption's rows and their widths are measured once, not every frame it is up: a word-by-word wrap is twenty or so
+//  measureText a frame. Kept for the captions on screen, by text, size and width)
+let captionRows = new Map();
+function captionWrap(ctx, t, size, room) {
+  const key = size + '|' + room + '|' + t;
+  let c = captionRows.get(key);
+  if (c) return c;
+  if (captionRows.size > 16) captionRows.clear();
+  const rows = [];
+  let cur = '';
+  for (const wd of t.split(' ')) {
+    const tryS = cur ? cur + ' ' + wd : wd;
+    if (cur && ctx.measureText(tryS).width > room) { rows.push(cur); cur = wd; } else cur = tryS;
+  }
+  if (cur) rows.push(cur);
+  c = { rows, w: Math.max(...rows.map(q => ctx.measureText(q).width)) };
+  captionRows.set(key, c);
+  captionWrap.made = (captionWrap.made || 0) + 1;                // (for tests: how many were measured)
+  return c;
+}
 function drawCaptions(ctx) {
   if (!Module._bliss_captions_count) return;
   const n = Module._bliss_captions_count();
@@ -2389,19 +2409,15 @@ function drawCaptions(ctx) {
     let t = UTF8ToString(Module._bliss_caption_text(i));
     const dir = Module._bliss_caption_dir(i);
     if (dir === -1) t = '\u2039 ' + t; else if (dir === 1) t = t + ' \u203a'; else if (dir === 2) t = '(behind) ' + t;
-    // a long caption wraps at 70% of the width
-    const words = t.split(' '), wrapped = [];
-    let cur = '';
-    for (const wd of words) { const tryS = cur ? cur + ' ' + wd : wd; if (cur && ctx.measureText(tryS).width > maxW - 2 * pad) { wrapped.push(cur); cur = wd; } else cur = tryS; }
-    if (cur) wrapped.push(cur);
-    lines.push({ rows: wrapped, a: Module._bliss_caption_alpha(i) });
+    const c = captionWrap(ctx, t, size, maxW - 2 * pad);   // a long caption wraps at 70% of the width
+    lines.push({ rows: c.rows, w: c.w, a: Module._bliss_caption_alpha(i) });
   }
   const lineH = size * 1.25;
   let total = 0;
   for (const l of lines) total += l.rows.length * lineH + 2 * pad * 0.6 + gap;
   let yy = H * Module._bliss_captions_y() - total;
   for (const l of lines) {
-    const bw = Math.min(maxW, Math.max(...l.rows.map(r => ctx.measureText(r).width)) + 2 * pad), bh = l.rows.length * lineH + 2 * pad * 0.6;
+    const bw = Math.min(maxW, l.w + 2 * pad), bh = l.rows.length * lineH + 2 * pad * 0.6;
     ctx.globalAlpha = l.a;
     ctx.fillStyle = 'rgba(10,10,14,0.82)';
     ctx.beginPath(); ctx.roundRect(W / 2 - bw / 2, yy, bw, bh, 0.3 * size); ctx.fill();

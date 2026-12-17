@@ -432,10 +432,9 @@ void Narration::tick(const NarrationFrame& f, const NarrationWorld& w, Narration
     int c = cue_;
     while (c + 1 < int(l.cues.size()) && l.cues[size_t(c + 1)].ms <= at) ++c;
     if (c != cue_ && c >= 0) {
-        if (caption_) out.caption_end(caption_);
         cue_ = c;
         const int until = c + 1 < int(l.cues.size()) ? l.cues[size_t(c + 1)].ms : l.ms + 600;
-        caption_ = out.caption(l.cues[size_t(c)].text.c_str(), std::max(400, until - at + 150));
+        caption_ = out.caption(caption_, l.cues[size_t(c)].text.c_str(), std::max(400, until - at + 150));
     }
 }
 

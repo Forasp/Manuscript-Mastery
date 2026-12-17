@@ -1392,6 +1392,9 @@ void  world_ui_set_scale(float s);
 enum : int { CAPTION_KEY = 0, CAPTION_DETAIL = 1 };
 int  world_caption(const char* text, int kind, int ms, int source);
 void world_caption_end(int id);
+// The next words of one speaker: caption `id` says `text` now, where it stood, for `ms` -- no second line over a fading first.
+// A caption that has gone is asked for afresh. Returns its id, 0 when the player's mode does not show it.
+int  world_caption_next(int id, const char* text, int ms);
 void world_captions_clear();
 // the band's lower edge for now, a fraction of the height (a full-screen menu moves it off what it shows); 0: the project's
 void world_captions_band(float y);

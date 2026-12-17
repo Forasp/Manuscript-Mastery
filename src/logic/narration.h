@@ -108,7 +108,7 @@ struct NarrationOut {
     virtual void stop(int h, int fade_ms) = 0;
     virtual int  state(int h) = 0;
     virtual int  ms(int h) = 0;
-    virtual int  caption(const char* text, int ms) = 0;
+    virtual int  caption(int id, const char* text, int ms) = 0;   // the next words: in the place of caption `id`, 0 none is up
     virtual void caption_end(int id) = 0;
     virtual void mark_heard(uint32_t line, int version) = 0;   // version 0: the line has no second one
     virtual void speaking(bool on) = 0;                // the music under it
