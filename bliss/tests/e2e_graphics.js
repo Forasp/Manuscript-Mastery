@@ -23,7 +23,11 @@
 //   7. a slow machine's first run: CPU-bound frames (a busy wait) keep the detected preset when the GPU
 //      is under budget; with the GPU over budget too, the benchmark steps down (with no timestamps, the
 //      slow frames alone step it down, as before);
-//   8. no WebGPU validation error, no page error.
+//   8. the GPU in use (2026-12-17): blissGraphics.adapter names it from the WebGL2 renderer string, a laptop's
+//      built-in Radeon is told from a discrete card by its model name (the auto-detect's rule, on a list of names),
+//      the details report has a Graphics line (the GPU, the tier and why, the benchmark), and ?details=1 shows
+//      the report over the running game, Keep playing closing it;
+//   9. no WebGPU validation error, no page error.
 'use strict';
 const fs = require('fs');
 const path = require('path');
@@ -285,6 +289,43 @@ const count = (pg, ms) => pg.evaluate(([src, ms]) => (new Function('return ' + s
           (gpu.stamps && gpu.bench.steps[0].bound !== 'gpu'))
         bad('a GPU-bound first run: ' + JSON.stringify(gpu));
       else ok(`a GPU-bound first run (the GPU over budget) steps down from ${gpu.detect.preset} to ${gpu.bench.to}: ${steps(gpu)}`);
+    }
+
+    // ---- 8. the GPU in use, the details report ----
+    {
+      const a = await g.evaluate(() => ({ adapter: blissGraphics.adapter, info: BlissWebGPU.adapterInfo, details: BlissDiag.details(),
+        names: [['amd', 'ANGLE (AMD, AMD Radeon(TM) 610M (0x0000164E) Direct3D11 vs_5_0 ps_5_0, D3D11)', true],
+                ['amd', 'ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001681) Direct3D11 vs_5_0 ps_5_0, D3D11)', true],
+                ['amd', 'ANGLE (AMD, AMD Radeon 780M Graphics Direct3D11 vs_5_0 ps_5_0, D3D11)', true],
+                ['amd', 'ANGLE (AMD, Radeon Vega 8 Graphics Direct3D11 vs_5_0 ps_5_0, D3D11)', true],
+                ['amd', 'ANGLE (AMD, AMD Radeon RX 6800 XT (0x000073BF) Direct3D11 vs_5_0 ps_5_0, D3D11)', false],
+                ['amd', 'ANGLE (AMD, AMD Radeon RX 7600M XT Direct3D11 vs_5_0 ps_5_0, D3D11)', false],
+                ['amd', 'ANGLE (AMD, AMD Radeon Pro W6800 Direct3D11 vs_5_0 ps_5_0, D3D11)', false],
+                ['amd', '', false],
+                ['nvidia', 'ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Ti Laptop GPU (0x00002F58) Direct3D11 vs_5_0 ps_5_0, D3D11)', false]]
+          .map(([v, n, want]) => ({ n, want, got: gfxBuiltInRadeon(v, n) })) }));
+      const wrong = a.names.filter(x => x.got !== x.want);
+      if (wrong.length) bad('built-in Radeon told wrongly: ' + JSON.stringify(wrong));
+      else ok(`a built-in Radeon is told from a discrete card by its name (${a.names.length} names)`);
+      if (a.info.renderer && !a.adapter.name) bad('the adapter has a renderer string but no name: ' + JSON.stringify(a));
+      else ok(`the GPU in use: ${a.adapter.name || '(no name: ' + (a.info.vendor || '?') + ')'}${a.adapter.builtIn ? ', built-in' : ''}`);
+      const line = (/^Graphics: .*$/m.exec(a.details) || [''])[0];
+      if (!/^Graphics: .+; (Low|Medium|High|Ultra|custom).*; scale \d/.test(line)) bad('the details report has no Graphics line: ' + JSON.stringify(line));
+      else ok('the details report: ' + line.slice(0, 160));
+      const d = await ctx.newPage();
+      d.on('pageerror', e => errors.push('pageerror (details): ' + e.message));
+      await d.goto(BASE + '/game.html?details=1&gfxbench=0');
+      const shown = await d.waitForSelector('#bliss-diag[data-kind="details"]', { timeout: 60000 }).then(() => true, () => false);
+      if (!shown) bad('?details=1 showed no details report');
+      else {
+        const text = await d.evaluate(() => document.getElementById('bliss-diag').innerText);
+        await d.click('#bliss-diag button[data-action="keep"]');
+        const gone = await d.waitForFunction(() => !document.getElementById('bliss-diag'), null, { timeout: 5000 }).then(() => true, () => false);
+        const ticking = await d.evaluate(async () => { const t = Module._bliss_current_tick(); await new Promise(r => setTimeout(r, 500)); return Module._bliss_current_tick() > t; });
+        if (!gone || !ticking || !/Copy details/.test(text)) bad('the details report over the game: ' + JSON.stringify({ gone, ticking, text: text.slice(0, 200) }));
+        else ok('?details=1 shows the report over the running game; Keep playing closes it');
+      }
+      await d.close();
     }
 
     if (gpuErr.length) bad('WebGPU errors: ' + gpuErr.slice(0, 3).join(' | '));
