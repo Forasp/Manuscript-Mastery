@@ -1005,21 +1005,23 @@ static bool door_would_open(const DoorDef& dd, int far_room) {
     return rd.unlock >= 0 && world_cond(rd.unlock) && ledger_can_afford(purse, rd.unlock_cost);
 }
 
-// THE ROOMS BEHIND THIS ROOM'S DOORS, FETCHED BEFORE THE KEEPER GETS THERE (logic/next_rooms.h): the engine is told which, twice a
-// second. Until 2026-12-17 nobody told it, and a room began to load when the keeper was in it. epoch: which world this is (a
+// THE ROOMS BEHIND THIS ROOM'S DOORS, FETCHED BEFORE THE KEEPER GETS THERE (logic/next_rooms.h): the engine is told which, at once
+// when the keeper comes into another room and twice a second while there. Until 2026-12-17 nobody told it, and a room began to load when the keeper was in it. epoch: which world this is (a
 // load's entities are others, and the engine has forgotten the rooms it was told). on: off under the title, where the first
 // load is still coming. Presentation only, for this screen's own player
 void next_rooms_frame(int pe, double now_ms, int epoch, bool on) {
 #if MM_HAVE_REGIONS
     static NextRooms named;
-    static int told[NextRooms::CAP] = {}, told_n = 0, told_epoch = -1;
+    static int told[NextRooms::CAP] = {}, told_n = 0, told_epoch = -1, told_in = -1;
     static double next_ms = 0.0;
-    if (epoch != told_epoch) { told_epoch = epoch; told_n = 0; named = NextRooms{}; next_ms = 0.0; }
-    if (!on || pe < 0 || T.door < 0 || now_ms < next_ms) return;
-    next_ms = now_ms + 500.0;
+    if (epoch != told_epoch) { told_epoch = epoch; told_n = 0; told_in = -1; named = NextRooms{}; next_ms = 0.0; }
+    if (!on || pe < 0 || T.door < 0) return;
     const Vec3fp at = world_pos(pe);
     const RoomState* here = state_of<RoomState>(T.room, room_at(at));
     if (!here || here->room_idx < 0) return;                  // (between rooms: as it was)
+    if (here->room_idx == told_in && now_ms < next_ms) return;
+    told_in = here->room_idx;
+    next_ms = now_ms + 500.0;
     const Catalog& cat = catalog();
     auto& comps = game::W_comps();
     DoorAhead d[64];
