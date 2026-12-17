@@ -8105,6 +8105,9 @@ const char* world_ui_font(int e) { return g_uisys.font_of(e); }
 float world_ui_text_width(int e) { return g_uisys.text_width(e); }
 void world_ui_set_image(int e, const char* name) { g_uisys.set_image(e, name); }
 void world_ui_set(int e, int field, float v) { g_uisys.set(e, field, v); }
+float world_ui_get(int e, int field) { return g_uisys.get(e, field); }
+void world_ui_set_placeholder(int e, const char* hint) { g_uisys.set_placeholder(e, hint); }
+void world_ui_set_event(int e, const char* name, int which) { g_uisys.set_event_of(e, which, name); }
 const char* world_ui_text(int e) { return g_uisys.text_of(e); }
 int world_ui_text_copy(int e, char* out, int cap) {
     const char* s = g_uisys.text_of(e);

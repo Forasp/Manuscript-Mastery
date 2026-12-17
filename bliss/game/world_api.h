@@ -183,6 +183,15 @@ void world_ui_set_image(int entity, const char* name);
 // fills, a panel that hides, or a colour that answers a number needs; the
 // authored value is untouched exactly as with set_text.
 void world_ui_set(int entity, int field, float v);
+// ...and read one, in the same units: where a list or a text area is scrolled to (UIF_SCROLL_Y,
+// UIF_TA_SCROLL_Y), so what is drawn behind it can move with it. 0 when the node has no such field.
+float world_ui_get(int entity, int field);
+// THE STRINGS OF A FIELD OR A BUTTON MADE WITH world_ui_add. The hint a text field shows while it is empty (63 bytes;
+// it may change at any time: "Write here", or why one cannot). And the event it pushes through world_ui_poll_event
+// (23 bytes): a button's click; a one-line field's Enter; of a text area, `which` 0 its commit (it lost the focus), 1 its
+// change, 2 its submit (Ctrl+Enter).
+void world_ui_set_placeholder(int entity, const char* hint);
+void world_ui_set_event(int entity, const char* name, int which = 0);
 
 // READ a UiText node's live label. The other half of world_ui_set_text, and the
 // reason it now exists: a UiInput's VALUE is its UiText live buffer, so this is
@@ -216,7 +225,8 @@ void world_ui_text_style(const char* name, const char* attrs);
 // set with world_ui_set: UIF_MAX_LEN (characters, default 4000, at most 16384), UIF_READONLY,
 // UIF_TA_WRAP, UIF_TA_LINE_HEIGHT (x the size), UIF_TA_SCROLL_Y — all of them at run time too (a
 // journal locks its field with UIF_READONLY); its placeholder and its three event names
-// (`change`, `submit`, `commit`: string fields 1, 2 and 8) are authored string fields.
+// (`change`, `submit`, `commit`: string fields 1, 2 and 8) are authored string fields, or set at
+// run time with world_ui_set_placeholder and world_ui_set_event. UIF_SEL_R, _G, _B: its selection's colour.
 //   * THE VALUE is world_ui_set_text / world_ui_text, UNBOUNDED here (up to max_len); a new line is
 //     a '\n' byte. A game's set_text sends no event and puts the caret at the end, the view at the top.
 //   * A PLAYER's edit (typing, a paste, a cut, a deletion, an IME commit) pushes its `change`
@@ -1392,6 +1402,9 @@ void  world_ui_set_scale(float s);
 enum : int { CAPTION_KEY = 0, CAPTION_DETAIL = 1 };
 int  world_caption(const char* text, int kind, int ms, int source);
 void world_caption_end(int id);
+// The next words of one speaker: caption `id` says `text` now, where it stood, for `ms` -- no second line over a fading first.
+// A caption that has gone is asked for afresh. Returns its id, 0 when the player's mode does not show it.
+int  world_caption_next(int id, const char* text, int ms);
 void world_captions_clear();
 // the band's lower edge for now, a fraction of the height (a full-screen menu moves it off what it shows); 0: the project's
 void world_captions_band(float y);

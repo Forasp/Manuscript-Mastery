@@ -27,6 +27,7 @@
 #include "../bliss/engine/core/prof.h"   // (the census's tick split: the engine profiler's zones)
 
 #include <cmath>
+#include <fstream>
 #include <cstdio>
 #include <cstdlib>
 #include <filesystem>
