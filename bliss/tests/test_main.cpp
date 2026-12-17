@@ -1720,7 +1720,7 @@ static void test_input_touch_zones() {
     // a third finger elsewhere is FREE: listed for gestures, and the shell may make it the pointer
     CHECK(in.feed_touch(9, TOUCH_DOWN, 500, 100) == -1 && in.touch_count() == 1);
     in.feed_touch_pointer(TOUCH_DOWN, 500, 100); in.swap_frame();
-    CHECK(in.held(point) && in.cursor_x() == 500);
+    CHECK(in.held(point) && in.cursor_x() == 500 && in.pointer_pressed() && !in.button_pressed(0));   // (the world's press, whichever pointer)
     in.feed_touch(9, TOUCH_UP, 500, 100); in.feed_touch_pointer(TOUCH_UP, 500, 100);
     in.feed_touch(8, TOUCH_UP, 720, 520); in.feed_touch(7, TOUCH_UP, 600, 400); in.swap_frame();
     CHECK(!in.held(point) && !in.held(use) && !in.held(right) && in.touch_count() == 0);
@@ -3917,6 +3917,13 @@ static void test_ui_scroll_container() {
     f.update();
     f.ui.solve(1000, 600);
     CHECK(!f.ui.wheel(50, 350, 0, 1));
+    // A FINGER DRAGS IT, pixel for pixel: up shows what is below. Asked with no motion, it only answers
+    CHECK(!f.ui.pan(50, 350, 0, 0));                        // all of it shows: nothing to drag
+    CHECK(f.ui.pan(50, 50, 0, 0));
+    CHECK(f.ui.pan(50, 50, 0, 30)); f.ui.solve(1000, 600);
+    CHECK(f.ui.get(view, UIF_SCROLL_Y) == 110.f);
+    CHECK(f.ui.pan(50, 50, 0, -90)); f.ui.solve(1000, 600);
+    CHECK(f.ui.get(view, UIF_SCROLL_Y) == 140.f);           // (no farther than its end)
 
     // the draw list carries what a scrollbar needs, and zero for everything
     // that is not a viewport

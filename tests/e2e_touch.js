@@ -59,6 +59,9 @@ const W = 844, H_ = 390;
     await tapOn('Title Row 1');
     if (await until(() => shown('Title Card'), 60)) r.ok('a tap on New Game opens its card'); else r.fail('a tap on New Game did nothing');
     await shot('02_card');
+    await tap(12, H_ - 12);
+    if (await until(async () => !(await shown('Title Card')), 60)) r.ok('a tap beside the card puts it away'); else r.fail('a tap beside the card did nothing');
+    await tapOn('Title Row 1'); await until(() => shown('Title Card'), 60);
     await tapOn('Title Card Option 1');
     if (await until(async () => !(await shown('Title')), 600)) r.ok('a tap on its middle line begins the game'); else r.fail('a tap on the card did not begin the game');
     await H.waitForTimeout(2500); await game.frames(H, 30);
@@ -195,12 +198,23 @@ const W = 844, H_ = 390;
     const lies = await game.where(H, book), gap = Math.hypot(lies[0] - s[0], lies[1] - s[1], lies[2] - s[2]);
     if (await held() !== book && gap < 0.15) r.ok('a tap on its place puts it there'); else r.fail(`a tap on its place: held ${await held()}, the book ${gap.toFixed(2)} m from it`);
 
+    // ---- the pause card: opened by its button, left by a tap beside it ----
+    {
+      const more = await game.ids(H, ['HUD Medallion Pause', 'HUD Pause Card']), med = more['HUD Medallion Pause'], card = more['HUD Pause Card'];
+      const [x, y, w, h] = await H.evaluate(e => [0, 1, 2, 3].map(k => Module._bliss_ui_rect(e, k)), med);
+      await tap(x + w / 2, y + h / 2);
+      if (await until(() => game.shown(H, card), 60)) r.ok(`a tap on the pause button opens the card (the button is ${w.toFixed(0)} px wide)`); else r.fail('a tap on the pause button did nothing');
+      await shot('09_pause');
+      await tap(12, H_ - 12);
+      if (await until(async () => !(await game.shown(H, card)), 60)) r.ok('a tap beside the card plays on'); else r.fail('a tap beside the pause card did nothing');
+    }
+
     // ---- held upright: it asks to be turned, and takes the touches ----
     {
       const up_ = () => H.evaluate(() => getComputedStyle(document.getElementById('turnnote')).display !== 'none');
       const before = await up_();
       await H.setViewportSize({ width: H_, height: W }); await game.frames(H, 10);
-      await shot('09_upright');
+      await shot('10_upright');
       const on = await up_();
       await H.setViewportSize({ width: W, height: H_ }); await game.frames(H, 10);
       if (!before && on && !(await up_())) r.ok('held upright the page asks to be turned, on its side it does not'); else r.fail(`the turn notice: ${before}, upright ${on}, after ${await up_()}`);

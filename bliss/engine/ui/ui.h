@@ -593,6 +593,9 @@ public:
     // topmost scroll node under the pointer, which is what makes a nested list
     // inside a scrolling panel behave.
     bool wheel(float x, float y, float dx, float dy);
+    // A finger dragging what it lies on: the scroll viewport (or text area) at the point moves by
+    // dx, dy SCREEN px. True: there is one there with more than it shows; with 0, 0 only asks.
+    bool pan(float x, float y, float dx, float dy);
     // Content size measured last solve, in reference px. 0 = not a viewport.
     float content_size(int node, int axis) const;
 
@@ -701,6 +704,7 @@ private:
     struct TaStore* ta_ = nullptr;        // per-node text-area values and layouts (ui.cpp)
     UiTextAreaState* ta_state(int e) const;
     struct TaEntry* ta_entry(int e);      // its value and layout (null when not a text area)
+    bool scroll_at(float x, float y, float dx, float dy, bool pixels);   // wheel and pan
     void ta_ensure(int e, bool events);   // re-lay out if anything changed; clamp/follow the scroll
     void ta_layout_all();
     RichFont ta_font(int e, std::string& family) const;
