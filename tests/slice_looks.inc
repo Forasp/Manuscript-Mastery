@@ -29,6 +29,7 @@ static void looks_check() {
         const PuzzleDef& pz = cat.puzzles[i];
         const int at = pz.prompt_object >= 0 ? find_object(cat.names.at(pz.prompt_object)) : -1;
         if (at < 0 || !*examine_text(at)) continue;
+        if (state_of<DoorState>(T.door, at) && door_shut(at) == DOOR_LOCKED) continue;      // (a door says why it is shut, while it is: slice_doors.inc)
         ++seen;
         std::memset(bits, 0, sizeof(lib->solved_bits));
         const std::string before = examine_text(at);

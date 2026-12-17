@@ -148,6 +148,10 @@ int room_idx_at(const Vec3fp& p);
 // ---- the library's view (mm_library.cpp) ----------------------------------------------------
 LibraryState* library();                             // nullptr when the scene has none
 bool room_unlocked_idx(int room_idx);
+// a door as the keeper finds it now: open; locked; or it opens for a price (*price: what it takes), paid on the press
+enum DoorShut : int { DOOR_OPEN = 0, DOOR_LOCKED, DOOR_PRICED };
+DoorShut door_shut(int door, const Amounts** price = nullptr);
+const char* door_reason(int door, char* out, size_t cap);   // why it is locked
 // the room's unlock rule tried now (and its cost paid): true when it is, or now is, unlocked -- every door into it asks
 bool room_try_unlock(int room_idx);
 // a ledger key's balance
