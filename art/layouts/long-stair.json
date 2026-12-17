@@ -2016,6 +2016,156 @@
    ],
    "yaw": 90,
    "note": "dressing (auto)"
+  },
+  {
+   "mesh": "SM_Railing_2p3m",
+   "pos": [
+    1.95,
+    2.78,
+    3
+   ],
+   "yaw": 90,
+   "note": "a flight's head: its open side"
+  },
+  {
+   "mesh": "SM_Railing_2p3m",
+   "pos": [
+    -1.95,
+    2.78,
+    3
+   ],
+   "yaw": 90,
+   "note": "a flight's head: its open side"
+  },
+  {
+   "mesh": "SM_Railing_1p15m",
+   "pos": [
+    -1.425,
+    1.65,
+    3
+   ],
+   "yaw": 0,
+   "note": "a flight's head: beside the stair"
+  },
+  {
+   "mesh": "SM_Railing_2p3m",
+   "pos": [
+    1.95,
+    -2.78,
+    6
+   ],
+   "yaw": 90,
+   "note": "a flight's head: its open side"
+  },
+  {
+   "mesh": "SM_Railing_2p3m",
+   "pos": [
+    -1.95,
+    -2.78,
+    6
+   ],
+   "yaw": 90,
+   "note": "a flight's head: its open side"
+  },
+  {
+   "mesh": "SM_Railing_1p15m",
+   "pos": [
+    -1.425,
+    -1.65,
+    6
+   ],
+   "yaw": 0,
+   "note": "a flight's head: beside the stair"
+  },
+  {
+   "mesh": "SM_Railing_2p3m",
+   "pos": [
+    1.95,
+    2.78,
+    9
+   ],
+   "yaw": 90,
+   "note": "a flight's head: its open side"
+  },
+  {
+   "mesh": "SM_Railing_2p3m",
+   "pos": [
+    -1.95,
+    2.78,
+    9
+   ],
+   "yaw": 90,
+   "note": "a flight's head: its open side"
+  },
+  {
+   "mesh": "SM_Railing_1p15m",
+   "pos": [
+    -1.425,
+    1.65,
+    9
+   ],
+   "yaw": 0,
+   "note": "a flight's head: beside the stair"
+  },
+  {
+   "mesh": "SM_Railing_2p3m",
+   "pos": [
+    1.95,
+    -2.78,
+    12
+   ],
+   "yaw": 90,
+   "note": "a flight's head: its open side"
+  },
+  {
+   "mesh": "SM_Railing_2p3m",
+   "pos": [
+    -1.95,
+    -2.78,
+    12
+   ],
+   "yaw": 90,
+   "note": "a flight's head: its open side"
+  },
+  {
+   "mesh": "SM_Railing_1p15m",
+   "pos": [
+    -1.425,
+    -1.65,
+    12
+   ],
+   "yaw": 0,
+   "note": "a flight's head: beside the stair"
+  },
+  {
+   "mesh": "SM_Railing_4m",
+   "pos": [
+    6,
+    -3.96,
+    9
+   ],
+   "yaw": 0,
+   "note": "door landing: its end"
+  },
+  {
+   "mesh": "SM_Railing_4m",
+   "pos": [
+    -6,
+    3.96,
+    12
+   ],
+   "yaw": 0,
+   "note": "door landing: its end"
+  },
+  {
+   "mesh": "SM_Railing_4m",
+   "pos": [
+    3.96,
+    6,
+    12
+   ],
+   "yaw": 90,
+   "note": "door landing rail, open over the well"
   }
  ],
  "portals": [
