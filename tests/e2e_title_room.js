@@ -9,7 +9,10 @@
 //   elsewhere  a save made in another room (tests/fixtures/saves, brought in by the title's import, then saved again)
 //   stalled    New Game, and from that press on the host answers no new request: the title still goes, once nothing new has come
 //              for 8 s and before 32 s; then the host answers again, and all of it comes
-// For each:
+//   door       (asked for by name; needs an export of a build that is not MM_PUBLIC_BUILD, for the command that puts a keeper at
+//              a door) the save in another room gone on from, then through a door into a room never visited: the screen stays
+//              black until that room is in, 4 s at the most; then back through it, where a room that is in hardly waits
+// For each of the first three:
 //   * the row pressed says "Loading", with a percentage that only climbs;
 //   * ON THE FIRST FRAME WITHOUT THE TITLE nothing the drawn rooms want lacks its mesh or its base texture. The page's own
 //     loader is asked (what it wants now, at the first priority), with no look at where the camera points;
@@ -19,7 +22,7 @@
 //   * how long the title held, what it took off the network (bytes, whole packs), and when the last base texture and the last
 //     finer map came are printed.
 //
-//   node tests/e2e_title_room.js --bundle <an exported bundle> [--ways new,continue,elsewhere,stalled] [--mbps 0,50,25] [--shots <dir>]
+//   node tests/e2e_title_room.js --bundle <an exported bundle> [--ways new,continue,elsewhere,stalled,door] [--mbps 0,50,25] [--shots <dir>]
 //     --mbps: megabits a second, with 40 ms of latency; 0 is as fast as it goes. (stalled runs once, at the last speed given)
 'use strict';
 const fs = require('fs');
@@ -206,6 +209,58 @@ const WATCH = () => {
         for (const q of back) q.continue().catch(() => {});
         await H.waitForFunction(() => { const m = window.__room.missing(); return !m.mesh.length && !m.base.length; }, null, { timeout: 120000, polling: 250 })
           .then(() => r.ok(`${tag}: the host answers again, and all of it comes`), async () => r.fail(`${tag}: the host answers again, still missing: ` + await H.evaluate(() => { const m = window.__room.missing(); return m.mesh.concat(m.base).slice(0, 6).join(', '); })));
+        return;
+      }
+
+      // ---- through a door ----
+      if (way === 'door') {
+        const ids = await game.ids(H, ['Librarian', 'Bindery Back Door', 'Chandlery Door']), body = ids.Librarian;
+        if (body === undefined || ids['Bindery Back Door'] === undefined || ids['Chandlery Door'] === undefined) throw new Error('no keeper, or no such door, in the scene');
+        // the black: the HUD's one full-screen panel that is black
+        const found = await H.evaluate(() => {
+          for (let i = 0, e; (e = Module._bliss_ui_at(i)) >= 0; i++) {
+            const g = k => Module._bliss_ui_get(e, k);
+            if (UTF8ToString(Module._bliss_object_name(e)) === 'Panel' && g(2) === 0 && g(3) === 0 && g(4) === 1 && g(5) === 1 && !g(12) && !g(13) && !g(14)) { window.__black = e; return true; }
+          }
+          return false;
+        });
+        if (!found) throw new Error("no full-screen black panel: the HUD's fade has another shape now");
+        await H.waitForFunction(() => { const m = window.__room.missing(); return !m.mesh.length && !m.base.length; }, null, { timeout: 90000, polling: 250 });
+        const through = async (door, name, middle) => {                  // middle: the x of the room stood in
+          const at = await game.where(H, ids[door]);
+          await game.standBy(H, body, ids[door], [middle, 0, at[2]]);
+          const near = await game.where(H, body);
+          if (Math.hypot(near[0] - at[0], near[2] - at[2]) > 1.4) throw new Error(`the keeper is not at the ${door}: a public build refuses the command, so this proves nothing`);
+          await H.evaluate(() => {
+            const D = window.__door = { from: 0, up: 0, missing: null };
+            const f = () => {
+              const now = performance.now(), a = Module._bliss_ui_get(window.__black, 15);
+              if (!D.from && a >= 1) D.from = now;
+              if (D.from && !D.up && a < 1) { D.up = now; D.missing = window.__room.missing(); }
+              if (!D.up) requestAnimationFrame(f);
+            };
+            requestAnimationFrame(f);
+          });
+          await game.cmd(H, L.OP.GRAB, body, ids[door]);
+          await H.waitForFunction(() => window.__door.up > 0, null, { timeout: 30000, polling: 'raf' })
+            .catch(() => { throw new Error(`through the ${door}: the screen never went black, or never came up`); });
+          await H.screenshot({ path: path.join(SHOTS, `${file}_${name}_as_it_lifts.png`) });
+          const to = await game.where(H, body);
+          if (Math.hypot(to[0] - at[0], to[2] - at[2]) < 50) throw new Error(`the keeper did not go through the ${door}`);
+          return H.evaluate(() => { const D = window.__door; return { black: D.up - D.from, ...D.missing }; });
+        };
+        const went = await through('Bindery Back Door', 'first_visit', 1250), left = went.mesh.length + went.base.length;
+        const what = `through a door into a room not visited before: black ${Math.round(went.black)} ms, ${left} of ${went.wanted} things missing as it lifts`;
+        if (went.black > 4600) r.fail(`${tag}: ${what}; 4 s is the most`);
+        else if (left && went.black < 3900) r.fail(`${tag}: ${what}: it lifted too soon (${went.mesh.concat(went.base).slice(0, 6).join(', ')})`);
+        else if (left && !mbps) r.fail(`${tag}: ${what}, at full speed`);
+        else r.ok(`${tag}: ${what}${left ? ' (the wait was given up: this line is too slow for it)' : ''}`);
+        await H.waitForFunction(() => { const m = window.__room.missing(); return !m.mesh.length && !m.base.length; }, null, { timeout: 90000, polling: 250 });
+        await H.waitForTimeout(2000);
+        await H.screenshot({ path: path.join(SHOTS, `${file}_first_visit_settled.png`) });
+        const back = await through('Chandlery Door', 'back', 500);
+        if (back.black < 400 && !back.mesh.length && !back.base.length) r.ok(`${tag}: back into the room just left: black ${Math.round(back.black)} ms`);
+        else r.fail(`${tag}: back into the room just left: black ${Math.round(back.black)} ms, ${back.mesh.length + back.base.length} things missing`);
         return;
       }
 

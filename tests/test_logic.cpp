@@ -19,6 +19,7 @@
 #include "logic/slot_rules.h"
 #include "logic/spine_art.h"
 #include "logic/title_hold.h"
+#include "logic/passage_fade.h"
 
 #include <cstdio>
 #include <cstdlib>
@@ -1599,6 +1600,36 @@ static void test_title_hold() {
     CHECK(crawl > 8000.0 && crawl < 16000.0);
 }
 
+// through a door: black until the room is in, 4 s at the most, and hardly at all when it is in already (2026-12-17)
+static void test_passage_fade() {
+    PassageFade p;
+    CHECK(!p.waiting && p.step(0.0, 16.f, false, 450.f) == 0.f);
+    const auto black = [&](double step, double in_at) {           // ms of full black when the room is in from `in_at` on
+        p.begin(0.0);
+        double now = 0.0;
+        while (now < 20000.0) { now += step; if (p.step(now, float(step), p.asks() && now >= in_at, 450.f) < 1.f) break; }
+        return now;
+    };
+    CHECK(black(16.0, 0.0) <= 2 * 16.0);                           // in already: asked in the second frame, and gone
+    CHECK(black(16.0, 1000.0) >= 1000.0 && black(16.0, 1000.0) < 1032.0);
+    CHECK(black(16.0, 1e9) > 4000.0 && black(16.0, 1e9) < 4050.0);
+    CHECK(black(500.0, 1e9) > 4000.0 && black(500.0, 1e9) <= 4500.0);          // two frames a second: 4 s all the same
+    CHECK(black(1500.0, 1e9) <= 7500.0);                             // slower than one a second: still not for ever
+    p.begin(0.0);
+    CHECK(p.waiting && !p.asks());                                 // not asked in the first frame
+    p.step(16.0, 16.f, true, 450.f);
+    CHECK(p.waiting && p.asks());                                  // ...and an answer nobody asked for is not taken
+    CHECK(p.step(60000.0, 16.f, false, 450.f) == 1.f);             // a minute in a hidden tab
+    p.step(60016.0, 16.f, true, 450.f);
+    CHECK(!p.waiting);
+    int up = 0;
+    for (; up < 100 && p.fade > 0.f; ++up) p.step(60032.0 + 16.0 * up, 16.f, false, 450.f);
+    CHECK(up * 16 > 400 && up * 16 < 480);                         // then up from black as ever, not asked again
+    p.begin(0.0); p.step(16.0, 16.f, false, 450.f);
+    p.begin(32.0);                                                 // another door before it was done
+    CHECK(p.waiting && !p.asks() && p.waited == 0.0);
+}
+
 int main() {
 #ifdef NDEBUG
     // ASSERTS ARE PART OF THE TEST (design ruling, 2026-12-10: the gate builds optimised, RelWithDebInfo with -DNDEBUG stripped in
@@ -1608,6 +1639,7 @@ int main() {
 #endif
     test_save_version();
     test_title_hold();
+    test_passage_fade();
     test_spells_and_calendar();
     test_markup();
     test_ranges();

@@ -19,6 +19,7 @@
 #include "mm_teach.h"
 #include "logic/spine_art.h"
 #include "logic/title_hold.h"
+#include "logic/passage_fade.h"
 
 #include "../bliss/game/game_actions.h"
 #include "../bliss/game/game_registry.h"
@@ -189,6 +190,7 @@ void panel_tab(int step) {                       // 0 bag, 1 crafting, 2 upgrade
 }
 char g_up_text[4096];
 float g_frame_fade = 0.f;      // a portal journey's fade (presentation)
+PassageFade g_passage;         // ...and what it waits for: the room arrived in
 int g_sel_spell = -1, g_sel_verb = -1, g_sel_object = -1;     // presentation: what the keys compose / cast
 int g_spell_pick_serial = 0;                                   // presentation: N pressed (the HUD's spell line flashes)
 bool pressed(const bliss::InputSystem& in, unsigned short a);
@@ -2201,14 +2203,29 @@ bool mm_frame(double now_ms, float dt) {
         coop_pause_frame(in, g_pause_open && !sound_panel_open() && !g_controls_open);   // its host line (M / Y: open the house)
         if (imported) { set_pause(false); quick_load(); }             // an import finished: it is played at once
     }
+    // ---- a portal journey: face into the room arrived in, and fade up from black once that room is in (presentation;
+    //      logic/passage_fade.h). While it waits the look, the walk and every action key are held, as under a menu (`typing`, below),
+    //      and Esc still brings the pause card, over the black (mm_hud.cpp)
+    {
+        static int seen_travels = -1;
+        if (seen_travels >= 0 && p->travels != seen_travels) {
+            L.yaw = float(double(u32(p->yaw)) / 4294967296.0 * 6.283185307179586);
+            L.pitch = 0;
+            L.last_yaw = u32(p->yaw);
+            g_passage.begin(now_ms);
+        }
+        seen_travels = p->travels;
+        const bool in_now = g_passage.asks() && game::world_regions_ready(nullptr, nullptr);
+        g_frame_fade = g_passage.step(now_ms, dt_ms, in_now, text_quick() ? 150.f : 450.f);   // 0.45 s up from black (0.15 quick)
+    }
     const bool settings_keys = sound_panel_frame(in, dt_ms);   // (Pause > Settings: it has the keys while it is open)
     // THE LEARNED CARD (mm_settings.cpp): an ability this keeper has just come to know, once, over the game; it waits for any
     // menu, the title and the reader to close, and holds the keys while it is up
     const bool learned_keys = learned_popup_frame(in, pe, settings_keys || g_title == 1 || g_title_card || g_pause_open ||
                                                   g_controls_open || coop_join_open() || g_bag_open || g_craft_open || g_upgrade_open ||
-                                                  g_run_panel || g_journal || p->reading >= 0 || game::world_ui_focus() >= 0 ||
+                                                  g_passage.waiting || g_run_panel || g_journal || p->reading >= 0 || game::world_ui_focus() >= 0 ||
                                                   (library() && library()->turning));   // (not over the Turning: the next turn shows it)
-    const bool typing = settings_keys || learned_keys || g_pause_open || g_title == 1 || game::world_ui_focus() >= 0;
+    const bool typing = settings_keys || learned_keys || g_pause_open || g_title == 1 || g_passage.waiting || game::world_ui_focus() >= 0;
     {   // the nav layer while a menu holds the screen (above); off in play, so the pad's buttons are the game's actions
         const bool want_nav = g_title == 1 || g_pause_open || settings_keys || g_bag_open || g_craft_open || g_upgrade_open || g_run_panel;
         if (want_nav != game::world_nav_active()) game::world_nav_set_active(want_nav);
@@ -2251,21 +2268,6 @@ bool mm_frame(double now_ms, float dt) {
         L.last_yaw = yb;
         L.last_pitch = pb;
         L.last_send_ms = now_ms;
-    }
-
-    // ---- a portal journey: face into the room arrived in, and fade up from black (presentation) ----
-    {
-        static int seen_travels = -1;
-        static float fade = 0.f;
-        if (seen_travels >= 0 && p->travels != seen_travels) {
-            L.yaw = float(double(u32(p->yaw)) / 4294967296.0 * 6.283185307179586);
-            L.pitch = 0;
-            L.last_yaw = u32(p->yaw);
-            fade = 1.f;
-        }
-        seen_travels = p->travels;
-        fade = fade > 0.f ? fade - dt_ms / (text_quick() ? 150.f : 450.f) : 0.f;   // 0.45 s up from black (0.15 quick)
-        g_frame_fade = fade > 0.f ? fade : 0.f;
     }
 
     // ---- camera: the body's drawn position, the sim's eye height, the local look ----

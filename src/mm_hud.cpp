@@ -602,7 +602,9 @@ void hud_frame(int, HudState* h, float dt_ms) {
     g_hud_body = v.player;
     if (h->fade >= 0) {                        // a portal journey: up from black (src/mm_player.cpp)
         static float shown = -1.f;
-        if (v.fade != shown) { game::world_ui_set(h->fade, bliss::UIF_BG_A, v.fade); shown = v.fade; }
+        // (the black stands over the pause card and Settings: with one of them up it goes, and their shade is the black, below)
+        const float black = pause_card_open() || sound_panel_open() ? 0.f : v.fade;
+        if (black != shown) { game::world_ui_set(h->fade, bliss::UIF_BG_A, black); shown = black; }
     }
     audio_frame(v.player, dt_ms);              // cues the sim named, the room's music and tone, footsteps
     pet_audio_frame();                         // Novel's paws
@@ -1418,8 +1420,11 @@ void hud_frame(int, HudState* h, float dt_ms) {
             // SETTINGS HAS THE PAUSE'S DIM BEHIND IT, from the title as from the pause card: the pause's full-screen shade
             // stays up over the HUD and the world, and only its card stands aside
             const bool settings = sound_panel_open();
-            ui(N(N_PAUSE), bliss::UIF_VISIBLE, settings || (pause_card_open() && !controls_open()) ? 1.f : 0.f);
-            ui(g_pause_card_id, bliss::UIF_VISIBLE, settings ? 0.f : 1.f);
+            // (and behind Controls while a door's black waits for its room: that card has no shade of its own)
+            const bool under_controls = controls_open() && v.fade > 0.f;
+            ui(N(N_PAUSE), bliss::UIF_VISIBLE, settings || (pause_card_open() && (!controls_open() || under_controls)) ? 1.f : 0.f);
+            ui(g_pause_card_id, bliss::UIF_VISIBLE, settings || under_controls ? 0.f : 1.f);
+            ui(N(N_PAUSE), bliss::UIF_BG_A, v.fade > 0.62f ? v.fade : 0.62f);      // (0.62: as tools/hud_ops.py has it)
             {   // ...AND FROM THE TITLE, THE TITLE'S PICTURE: the title screen stands aside for Settings, and it is what covers
                 // the house while that still loads (a bare wall, an unfinished room, the HUD of a game not begun). Its picture
                 // stands here instead, darkened, over the shade and the HUD and under the Settings card
