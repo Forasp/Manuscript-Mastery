@@ -3423,6 +3423,27 @@ self.onmessage = async ev => {
       } finally { image.close(); }
     } finally { dec.close(); }
   }
+  // THE WORKER'S DECODE AGAINST THE PAGE'S, per file (tests): the same bytes decoded both ways, the results compared
+  // byte for byte. { url, kind, same, bytes } or { url, err }; kind is what the worker made (rgba, yuv, bitmap: not compared)
+  async function decodeWorkerCompare(urls) {
+    const out = [];
+    for (const url of urls) {
+      try {
+        const r = await fetch(url), type = imageType(r), bytes = await r.arrayBuffer();
+        const held = b => b;
+        const w = await wkDecode(bytes.slice(0), type, held);
+        if (!w) { out.push({ url, err: 'the worker is off: ' + (WK.broken || 'not on') }); continue; }
+        const on = WK.on; WK.on = false;
+        let p; try { p = await decodeImageBytes(bytes, type); } finally { WK.on = on; }
+        const a = w.yuv ? w.yuv.data : w.data, b = p.yuv ? p.yuv.data : p.data;
+        let same = null;
+        if (a && b) { same = a.byteLength === b.byteLength; for (let i = 0; same && i < a.length; i++) if (a[i] !== b[i]) same = false; }
+        out.push({ url, kind: w.yuv ? 'yuv' : w.data ? 'rgba' : 'bitmap', same, bytes: a ? a.byteLength : 0 });
+        w.close(); p.close();
+      } catch (e) { out.push({ url, err: String(e && e.message || e) }); }
+    }
+    return out;
+  }
   // THE PIXEL PATH AGAINST THE BITMAP PATH, per file (tools/diag/pixpath_probe.js): each url decoded once, uploaded both
   // ways and compared on the GPU (BlissWebGPU.compareUpload). [{ url, type, format, ...diff }] or { url, err }
   async function imagePathCompare(urls) {
@@ -4025,7 +4046,7 @@ self.onmessage = async ev => {
   }
 
   return { init, prewarm, render, configure, invalidate, PASS_NAMES, setModel, frameInputs, loadMaterial, probeClusters, setDebug, shadowDiag, probeOcclusion, probeAO,
-           glowWaits, stream, streamStats, imagePathCompare, fetchAsset, hurryAsset, assetStats, arrivals: () => ARRIVALS.slice(), readSkin, noteSkin, sendSockets,
+           glowWaits, stream, streamStats, imagePathCompare, decodeWorkerCompare, fetchAsset, hurryAsset, assetStats, arrivals: () => ARRIVALS.slice(), readSkin, noteSkin, sendSockets,
            // mip residency at run time (tests, the screenshot comparisons): { near (m; 0 off), budgetMB }
            // without configure()'s other keys returning to their defaults
            setMipResidency(o) { if (o && o.near !== undefined) ST.mipNear = Math.max(0, +o.near || 0);

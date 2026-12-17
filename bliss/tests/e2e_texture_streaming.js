@@ -207,6 +207,16 @@ function scene() {
     if (failed.length || statusBad.length || warns.length)
       bad(`${failed.length} failed requests, ${statusBad.length} HTTP errors, ${warns.length} "failed to load" warnings`);
     else ok(`0 failed requests, 0 HTTP errors, 0 "failed to load" warnings (${pngRequests} images fetched, at most ${maxInFlight} in flight)`);
+    {   // (2026-12-17) the maps were decoded in the worker, and it decodes what the page does, byte for byte
+      const wk = boot.stream && boot.stream.imagePath && boot.stream.imagePath.worker;
+      if (!wk || !wk.on || !wk.up || !(wk.done > 0) || wk.failed) bad('the decode worker: ' + JSON.stringify(wk));
+      else ok(`the decode worker did ${wk.done} maps (${wk.ms} ms of its own time), none failed`);
+      const urls = await page.evaluate(() => performance.getEntriesByType('resource').map(e => e.name).filter(n => /\.(png|jpe?g|webp)(\?|$)/i.test(n)).slice(0, 3));
+      const cmp = await page.evaluate(u => BlissLighting.decodeWorkerCompare(u), urls);
+      const off = cmp.filter(c => c.err || c.same === false);
+      if (!cmp.length || off.length) bad('the worker\'s decode against the page\'s: ' + JSON.stringify(off.length ? off : cmp));
+      else ok(`the worker's decode is the page's, byte for byte (${cmp.map(c => c.kind + ' ' + c.bytes + ' B' + (c.same === null ? ', not compared' : '')).join('; ')})`);
+    }
     if (boot.resident.join() !== '0,1') bad(`resident at boot: rooms ${boot.resident}, want 0 (awake) and 1 (one portal away)`);
     else ok('resident at boot: room 0 (awake) and room 1 (one portal away, prefetched) — rooms 2..9 never fetched');
     if (pngRequests > 2 * VARIANTS * 3 + 10) bad(`${pngRequests} images requested at boot, want ~${2 * VARIANTS * 3}`);
