@@ -16,6 +16,7 @@
 #include "mm_look.h"
 #include "mm_physics.h"
 #include "mm_play_text.h"
+#include "mm_touch.h"
 #include "mm_view.h"
 #include "mm_menu_frame.h"
 #include "mm_teach.h"
@@ -192,7 +193,7 @@ bool pressed(const bliss::InputSystem& in, unsigned short a);
 bool g_page_is_held = false;                       // the held thing is being read, and not drawn in the hands (mm_debug_page_is_held)
 char g_hands_dbg[192] = "";                       // (the hands' own state, for e2e_hands: mm_debug_hands_text)
 bool g_hands_cast = false;                        // set by Q: the keeper's hands' cast plays once (hands_frame)
-int nearest_item(const float* eye, const float* fwd, float reach_m, float static_dist, int held);   // the forgiving pick (below)
+int nearest_item(const float* eye, const float* fwd, float reach_m, float static_dist, int held, float finger = 0.f);   // the forgiving pick (below)
 void spell_keys(const bliss::InputSystem& in, int pe, PlayerState* p, int target, const float* eye, const float* fwd) {
     const SpellBook& b = catalog().spellbook;
     SpellView sv = spell_view(p);
@@ -308,6 +309,7 @@ float bam_to_rad(u32 b) { return float(double(i32(b)) / BAM_PER_RAD); }
 int g_aim_slot = -1;
 int g_aim_pending = -1, g_aim_pending_n = 0;
 constexpr int AIM_DWELL_FRAMES = 3;
+void aim_reset() { g_aim_slot = g_aim_pending = -1; g_aim_pending_n = 0; }      // the aim jumped (a finger came down, or lifted)
 int nearest_slot(const float* eye, const float* fwd, float reach_m, float static_dist, int held) {
     auto& comps = game::W_comps();
     if (T.slot < 0) return -1;
@@ -352,7 +354,9 @@ int nearest_slot(const float* eye, const float* fwd, float reach_m, float static
 // item's own box, the hands take the one whose box is NEAREST THE LINE OF SIGHT, inside reach, not behind a wall: a loose
 // one within 8 cm of it, a small thing in a place of its own (a tag on its hook) too, a shelved book within 4 (its
 // neighbours stand close). Holding a book, only a loose BOOK to stack, within 5 (a click on the floor beside one sets down)
-int nearest_item(const float* eye, const float* fwd, float reach_m, float static_dist, int held) {
+// `finger`: what a fingertip covers a metre away, in metres (touch_finger; 0: none). It covers more the farther off a thing is, so
+// it takes the larger of the two, at most 15 cm, a book to stack 8, a shelved one 6
+int nearest_item(const float* eye, const float* fwd, float reach_m, float static_dist, int held, float finger) {
     auto& comps = game::W_comps();
     auto& ents = game::W_entities();
     if (T.item < 0) return -1;
@@ -368,13 +372,15 @@ int nearest_item(const float* eye, const float* fwd, float reach_m, float static
         if (along < -BOUND || along > reach_m + BOUND || ox * ox + oy * oy + oz * oz - along * along > BOUND * BOUND) continue;
         const bool book = it->cat >= 0 && catalog().items[it->cat].is_book;
         if (held >= 0 && !book) continue;
-        const float limit = held >= 0 ? 0.05f : it->mode == IM_SLOTTED && book ? 0.04f : 0.08f;
         ItemBox b;
         if (!item_box(e, &b)) continue;
         const float* c = game::world_render_pos(b.body);
         const float h[3] = { b.half.x.to_float_presentation_only(), b.half.y.to_float_presentation_only(), b.half.z.to_float_presentation_only() };
         const float cx = c[0] - eye[0], cy = c[1] - eye[1], cz = c[2] - eye[2];
         float t = cx * fwd[0] + cy * fwd[1] + cz * fwd[2];
+        const bool shelved = held < 0 && it->mode == IM_SLOTTED && book;
+        const float most = held >= 0 ? 0.08f : shelved ? 0.06f : 0.15f;
+        const float limit = std::fmax(held >= 0 ? 0.05f : shelved ? 0.04f : 0.08f, std::fmin(finger * t, most));
         const float room = std::sqrt(h[0] * h[0] + h[1] * h[1] + h[2] * h[2]) + limit;
         if (cx * cx + cy * cy + cz * cz - t * t > room * room) continue;
         // the nearest the line of sight comes to the box: back and forth between the two, three times (both are convex)
@@ -2258,6 +2264,8 @@ bool mm_frame(double now_ms, float dt) {
         if (want_nav != game::world_nav_active()) game::world_nav_set_active(want_nav);
     }
 
+    touch_frame(*game::player_input(), !blind && !menu_open_now());      // (the halves of the screen a finger walks and looks on)
+
     // ---- look ----
     if (p->fit && !p->gentle) {                 // possessed: the eyes go where the body is turned
         L.yaw = bam_to_rad(u32(p->yaw));
@@ -2282,7 +2290,7 @@ bool mm_frame(double now_ms, float dt) {
         f = (in.held(A.fwd) ? 1 : 0) - (in.held(A.back) ? 1 : 0);
         s = (in.held(A.right) ? 1 : 0) - (in.held(A.left) ? 1 : 0);
         crouch = in.held(A.crouch);
-        sprint = in.held(A.sprint) && !crouch;
+        sprint = (in.held(A.sprint) || touch_running()) && !crouch;
     }
     const int packed = pack_intent(f, s, crouch, sprint);
     const u32 yb = rad_to_bam(L.yaw), pb = rad_to_bam(L.pitch);
@@ -2344,7 +2352,12 @@ bool mm_frame(double now_ms, float dt) {
     v.player = pe;
     v.holding = p->held;
     v.reading = p->reading;
-    const bool any_hit = physics().raycast(eye, fwd, p->reach / 1000.f, mask, p->held, &hit);
+    // BY TOUCH the hands aim, for the frame of a tap, where the finger was (mm_touch.h); else through the middle as ever
+    const TouchAim finger = touch_aim(in);
+    if (finger.fresh) aim_reset();
+    const float* const aim = finger.tap ? finger.dir : fwd;
+    const float tip = finger.tap ? touch_finger() : 0.f;
+    const bool any_hit = physics().raycast(eye, aim, p->reach / 1000.f, mask, p->held, &hit);
     if (any_hit) v.looked_at = hit.what == Q_STATIC ? whole_of(hit.entity) : hit.entity;
     if (any_hit && hit.what != Q_STATIC) {
         v.target = hit.entity;
@@ -2370,7 +2383,7 @@ bool mm_frame(double now_ms, float dt) {
     // the ray met first gives way to a lamp (or a thing to use) whose pick sphere lies just past it
     if (!holding && any_hit && hit.what == Q_STATIC) {
         RayHit lh;
-        if (physics().raycast(eye, fwd, p->reach / 1000.f, Q_LAMPS | Q_USE, p->held, &lh) && lh.dist <= hit.dist + 0.45f) {
+        if (physics().raycast(eye, aim, p->reach / 1000.f, Q_LAMPS | Q_USE, p->held, &lh) && lh.dist <= hit.dist + 0.45f) {
             v.target = lh.entity;
             v.what = lh.what;
         }
@@ -2381,16 +2394,16 @@ bool mm_frame(double now_ms, float dt) {
     // ...and OPEN, what lies in it is taken by pointing at the hopper (and what lies in the Glass Case, once that is open): it is deep, and a book on its floor shows only to a
     // keeper leaning right over it. The thing in it nearest the line of sight
     else if (const int box = any_hit && hit.what == Q_STATIC && v.what != Q_ITEMS ? open_container(hit.entity) : -1; box >= 0) {
-        const int in_it = container_item(box, eye, fwd, p->held);
+        const int in_it = container_item(box, eye, aim, p->held);
         if (in_it >= 0) { v.target = in_it; v.what = Q_ITEMS; }
     }
     if (!holding && v.what != Q_ITEMS && v.what != Q_LAMPS && v.what != Q_USE &&
         !(any_hit && (hit.what == Q_USE || hit.what == Q_LAMPS))) {   // a forgiving pick
-        const int it = nearest_item(eye, fwd, p->reach / 1000.f, any_hit && hit.what == Q_STATIC ? hit.dist : 0.f, -1);
+        const int it = nearest_item(eye, aim, p->reach / 1000.f, any_hit && hit.what == Q_STATIC ? hit.dist : 0.f, -1, tip);
         if (it >= 0) { v.target = it; v.what = Q_ITEMS; }
     }
     if (holding && v.what != Q_SLOTS && v.what != Q_ITEMS && v.what != Q_USE) {   // SHELVING, SHOWN: the free slot nearest the crosshair
-        const int s = nearest_slot(eye, fwd, p->reach / 1000.f, any_hit && hit.what == Q_STATIC ? hit.dist : 0.f, p->held);
+        const int s = nearest_slot(eye, aim, p->reach / 1000.f, any_hit && hit.what == Q_STATIC ? hit.dist : 0.f, p->held);
         if (s >= 0) { v.target = s; v.what = Q_SLOTS; }
         // A SHELVED BOOK ONTO THE STACK (the director's FP playtest, FP-9; his rule 2026-12-13, "only when no slot nearby"): while a
         // book is held, the shelved book under the crosshair is the target only when no free slot is near the line of
@@ -2400,7 +2413,7 @@ bool mm_frame(double now_ms, float dt) {
         else if (!any_hit || hit.what != Q_ITEMS) {
             const ItemState* hi = state_of<ItemState>(T.item, p->held);
             const int b = hi && hi->cat >= 0 && (catalog().items[hi->cat].is_book || catalog().items[hi->cat].text >= 0)
-                        ? nearest_item(eye, fwd, p->reach / 1000.f, any_hit && hit.what == Q_STATIC ? hit.dist : 0.f, p->held) : -1;
+                        ? nearest_item(eye, aim, p->reach / 1000.f, any_hit && hit.what == Q_STATIC ? hit.dist : 0.f, p->held, tip) : -1;
             if (b >= 0) { v.target = b; v.what = Q_ITEMS; }
         }
     }
@@ -2432,7 +2445,7 @@ bool mm_frame(double now_ms, float dt) {
         }
     }
     if (v.target < 0 && (v.looked_at < 0 || !is_prompt_object(v.looked_at)))
-        if (const int q = place_looked_at(eye, fwd, p->reach / 1000.f, any_hit ? hit.dist : 0.f); q >= 0) v.looked_at = q;
+        if (const int q = place_looked_at(eye, aim, p->reach / 1000.f, any_hit ? hit.dist : 0.f); q >= 0) v.looked_at = q;
     v.look_mode = look_mode();
     v.spell = g_sel_spell;
     v.verb = g_sel_verb;
@@ -2506,9 +2519,10 @@ bool mm_frame(double now_ms, float dt) {
     }
     if (!typing && full_menu_open()) full_menu_keys(in);   // (its own keys, and the other menus'; nothing of the world's)
     else if (!typing && !click_spent) {
-        if (pressed(in, A.grab) && !ui_spent) {
+        if ((pressed(in, A.grab) && !ui_spent) || finger.tap) {
             if (!holding && v.target >= 0) game::world_cmd_game(OP_GRAB, pe, v.target, 0, 0, 0);
             else if (holding && (v.what == Q_ITEMS || v.what == Q_USE) && v.target >= 0) game::world_cmd_game(OP_GRAB, pe, v.target, 0, 0, 0);   // stack it (or the Book Drop's lid)
+            else if (holding && v.what != Q_SLOTS && finger.tap) game::world_cmd_game(OP_PLACE, pe, -1, 0, finger.yaw, finger.pitch);   // set down where it tapped
             else if (holding) game::world_cmd_game(OP_PLACE, pe, v.what == Q_SLOTS ? v.target : -1, 0, 0, 0);
         }
         // DROP; while a book has you, HOLD it for a second: that always lets go (b = 1)
@@ -3195,6 +3209,8 @@ double pred_stat(int k) {
 #include <emscripten.h>
 #if !defined(MM_PUBLIC_BUILD)   // (the test hooks: never on the public site, docs/hosting.md)
 extern "C" EMSCRIPTEN_KEEPALIVE void mm_debug_look(int yaw_milli, int pitch_milli) { mm::look_set(yaw_milli, pitch_milli); }
+extern "C" EMSCRIPTEN_KEEPALIVE int mm_debug_look_yaw() { return int(std::lround(mm::L.yaw * 1000.f)); }       // (e2e_touch: which way a drag turned it)
+extern "C" EMSCRIPTEN_KEEPALIVE int mm_debug_look_pitch() { return int(std::lround(mm::L.pitch * 1000.f)); }
 // THE AIM, AS THE HANDS HAVE IT (e2e_shelving): the slot a press of LMB would place into this frame (-1 none), and the
 // held book's home slot (-1 none or nothing held)
 extern "C" EMSCRIPTEN_KEEPALIVE int mm_debug_aim_slot() { return mm::g_view.what == mm::Q_SLOTS ? mm::g_view.target : -1; }
