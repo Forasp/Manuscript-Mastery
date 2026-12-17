@@ -237,8 +237,8 @@ const char* mark_offer(const FrameView& v, const PlayerState* p, int slot) {
     const SlotRule* r = s ? slot_rule(s->rule_idx) : nullptr;
     if (!r || r->kind != RULE_SHELF) return "";
     switch (mark_next(p, slot)) {                              // (what the next cast here does)
-    case MARK_CASE: return "   [RMB] mark the whole bookcase";
-    case MARK_OFF: return p->mark_what == MARK_CASE ? "   [RMB] unmark this bookcase" : "   [RMB] unmark this shelf";
+    case MARK_CASE: return "   [RMB] mark its bookcase";
+    case MARK_OFF: return p->mark_what == MARK_CASE ? "   [RMB] unmark it" : "   [RMB] unmark this shelf";
     default: return "   [RMB] mark this shelf";
     }
 }
@@ -819,6 +819,24 @@ void hud_frame(int, HudState* h, float dt_ms) {
             const float dpx = (y - 0.33f) * 900.f;           // the canvas is 900 tall
             game::world_ui_set(h->target, bliss::UIF_OFFSET_T, -18.f + dpx);
             game::world_ui_set(h->target, bliss::UIF_OFFSET_B, -18.f - dpx);   // (measured inward: negated)
+        }
+        // LEVEL WITH THE COUNTERS it stands as much to the left as keeps its end clear of them (it ran under the first of them)
+        static int first = -1, first_of = -1;
+        static float shown_x = 0.f;
+        if (first_of != g_hands_scene_gen) { first_of = g_hands_scene_gen; first = find_object("HUD Resource 0"); shown_x = 0.f; }   // (a load: as authored)
+        const int all = int(game::W_entities().parent(h->target));      // (the prompt's box lies across the middle of it)
+        float x = 0.f, q[4], c[4], s[4];
+        if (y < 0.25f && first >= 0 && all >= 0 && game::world_ui_rect(all, s) && game::world_ui_rect(h->target, q) && game::world_ui_rect(first, c) && q[3] > 0.f && c[2] > 0.f) {
+            const float k = q[3] / 36.f;                     // (its box is 36 high: screen pixels to a canvas unit)
+            const float end = (s[0] + s[2] / 2.f) / k + game::world_ui_text_width(h->target) / 2.f, over = end - (c[0] / k - 14.f);
+            x = over > 0.f ? -std::ceil(std::fmin(over, 180.f) / 4.f) * 4.f : 0.f;
+        }
+        if (x != shown_x) {
+            static float left = 0.f, right = 0.f;
+            if (shown_x == 0.f) { left = game::world_ui_get(h->target, bliss::UIF_OFFSET_L); right = game::world_ui_get(h->target, bliss::UIF_OFFSET_R); }
+            shown_x = x;
+            game::world_ui_set(h->target, bliss::UIF_OFFSET_L, left + x);
+            game::world_ui_set(h->target, bliss::UIF_OFFSET_R, right - x);
         }
     }
 

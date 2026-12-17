@@ -208,7 +208,7 @@ const r = L.reporter();
       };
       const marked = () => H.evaluate(() => Module._mm_debug_mark_case(0));
       const CAST = 14;                                        // (D-pad Left)
-      for (const [now, next, name] of [[2, /unmark this bookcase/, 'the whole bookcase'], [0, /mark this shelf/, 'nothing'], [1, /mark the whole bookcase/, 'the shelf'], [2, /unmark this bookcase/, 'the whole bookcase']]) {
+      for (const [now, next, name] of [[2, /unmark it/, 'the whole bookcase'], [0, /mark this shelf/, 'nothing'], [1, /mark its bookcase/, 'the shelf'], [2, /unmark it/, 'the whole bookcase']]) {
         await padPress(CAST);
         const at = await marked();
         if (at === now && await waitHud(next, 30)) r.ok(`D-pad Left at the shelf: ${name} is marked, and the line offers the next step`);

@@ -1,9 +1,9 @@
 {
   "bmat": 1,
   "base_color": [
-    1.0,
-    1.0,
-    1.0
+    0.674,
+    0.659,
+    0.62
   ],
   "base_map": "",
   "normal_map": "",
@@ -13,9 +13,9 @@
   "metallic": 0.0,
   "occlusion_strength": 1.0,
   "emissive": [
-    0.5879,
-    0.5579,
-    0.4835
+    0.244,
+    0.239,
+    0.223
   ],
   "emissive_strength": 1.0,
   "emissive_map": "",
@@ -25,5 +25,6 @@
   ],
   "wrap": "repeat",
   "source": "model.glb : MM_book_marker",
-  "cast_shadows": true
+  "cast_shadows": false,
+  "opacity": 0.62
 }
