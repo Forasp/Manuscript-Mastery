@@ -1636,6 +1636,11 @@ const BlissLighting = (() => {
   // ---- materials ------------------------------------------------------------------
   // A material is the record rhi_webgpu.js keeps (setMaterial): its parsed .bmat and the
   // GPU textures of its maps. The bind group is made here, once per version of it.
+  // A GLOW WAITS FOR ITS MAP (2026-12-16): the map says WHERE a material glows, so without it the whole surface did, a solid
+  // white wall until the map landed. One that names a glow map which is not in (or never will be) does not glow; one that
+  // names none glows all over, as it says.
+  const glowWaits = (def, tex) => !(tex && tex.emissive) &&
+    !!(def.emissive_map || (Array.isArray(def.emissive_maps) && def.emissive_maps.some(Boolean)));
   function materialBindGroup(mat) {
     const d = (mat && mat.def) || {};
     const t = (mat && mat.tex) || {};
@@ -1651,12 +1656,13 @@ const BlissLighting = (() => {
     const R = regionMats(mat);
     const rve = R.map(r => r && Array.isArray(r.def.emissive_variants) ? r.def.emissive_variants.slice(0, 4096) : []);
     const veF = new Float32Array(Math.max(1, ve.length + rve[0].length + rve[1].length) * 4);
-    const veInto = (list, strength, at) => list.forEach((v, k) => {
-      const c = c3(v, [0, 0, 0]).map(x => Math.pow(Math.max(0, x), 2.2));
+    const veInto = (list, strength, at, waits) => list.forEach((v, k) => {
+      const c = waits ? [0, 0, 0] : c3(v, [0, 0, 0]).map(x => Math.pow(Math.max(0, x), 2.2));
       veF.set([c[0], c[1], c[2], num(Array.isArray(v) ? v[3] : undefined, strength)], (at + k) * 4);
     });
-    veInto(ve, num(d.emissive_strength, 1), 0);
-    R.forEach((r, j) => { if (r) veInto(rve[j], num(r.def.emissive_strength, 1), ve.length + (j ? rve[0].length : 0)); });
+    const waits = glowWaits(d, t);
+    veInto(ve, num(d.emissive_strength, 1), 0, waits);
+    R.forEach((r, j) => { if (r) veInto(rve[j], num(r.def.emissive_strength, 1), ve.length + (j ? rve[0].length : 0), glowWaits(r.def, r.tex)); });
     const regionU = (r, j) => {
       if (!r) return new Array(24).fill(0);
       const rd = r.def, rt = r.tex || {}, rl = r.layers || {};
@@ -1669,12 +1675,12 @@ const BlissLighting = (() => {
               rl.base || 1, rl.orm || 1, rl.emissive || 1, rve[j].length,
               num(rd.roughness, 0.85), num(rd.metallic, 0), num(rd.occlusion_strength, 1), ve.length + (j ? rve[0].length : 0),
               rb[0], rb[1], rb[2], typeof rd.sheen === 'number' && isFinite(rd.sheen) ? Math.max(0, Math.min(1, rd.sheen)) : -1,
-              re[0], re[1], re[2], num(rd.emissive_strength, 1),
+              re[0], re[1], re[2], glowWaits(rd, rt) ? 0 : num(rd.emissive_strength, 1),
               rt.base ? 1 : 0, rt.orm ? 1 : 0, rt.emissive ? 1 : 0, Math.max(0, Math.min(1, num(rd.sheen_tint, 1)))];
     };
     const u = new Float32Array([
       base[0], base[1], base[2], 1,
-      em[0], em[1], em[2], num(d.emissive_strength, 1),
+      em[0], em[1], em[2], waits ? 0 : num(d.emissive_strength, 1),
       num(d.roughness, 0.85), num(d.metallic, 0), num(d.normal_scale, 1), num(d.occlusion_strength, 1),
       num(uvs[0], 1), num(uvs[1], 1), L.base || 1, 0,
       t.base ? 1 : 0, t.normal ? 1 : 0, t.orm ? 1 : 0, t.emissive ? 1 : 0,
@@ -3861,7 +3867,7 @@ const BlissLighting = (() => {
   }
 
   return { init, prewarm, render, configure, invalidate, PASS_NAMES, setModel, frameInputs, loadMaterial, probeClusters, setDebug, shadowDiag, probeOcclusion, probeAO,
-           stream, streamStats, imagePathCompare, fetchAsset, assetStats, readSkin, noteSkin, sendSockets,
+           glowWaits, stream, streamStats, imagePathCompare, fetchAsset, assetStats, readSkin, noteSkin, sendSockets,
            // mip residency at run time (tests, the screenshot comparisons): { near (m; 0 off), budgetMB }
            // without configure()'s other keys returning to their defaults
            setMipResidency(o) { if (o && o.near !== undefined) ST.mipNear = Math.max(0, +o.near || 0);

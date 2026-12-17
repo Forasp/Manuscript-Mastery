@@ -408,7 +408,7 @@ A JSON file in the project's `assets/` beside the meshes and images it names:
 | `orm_map` | `""` | glTF packing: **R occlusion, G roughness, B metal** |
 | `roughness`, `metallic` | `0.85`, `0` | 0..1, multiplied by the map's G / B |
 | `occlusion_strength` | `1` | 0..1: how much the map's R darkens ambient (0 for a map with no occlusion in R) |
-| `emissive`, `emissive_strength`, `emissive_map` | `[0,0,0]`, `1`, `""` | added after lighting, before fog; above white it blooms |
+| `emissive`, `emissive_strength`, `emissive_map` | `[0,0,0]`, `1`, `""` | added after lighting, before fog; above white it blooms. A material that names a glow map does not glow until that map is in |
 | `emissive_sky` | `0` | 0..1: how much the glow follows **the sky's colour now** (an Atmosphere's hour, or the Environment's sky), multiplied in linear light. `1` for a translucent window pane lit by the sky: pale at noon, warm at dusk, a faint cool note at midnight. The sky's linear value at a pale noon is about 0.8, at midnight about 0.01, so author `emissive_strength` for noon. `0` (every material until now) glows the same at every hour |
 | `sheen` | unset | 0..1: cloth and leather's soft grazing glow, a lobe per light (Charlie) and the ambient rim. **Unset** keeps the old look: only the simple model's ambient rim, and none on a metal |
 | `sheen_tint` | `1` | 0..1: the sheen's colour, white (0) to the base colour (1) |
