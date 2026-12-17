@@ -25,6 +25,7 @@ This page is the reference: what a project sets, what each component carries, wh
 | `lighting.cull_pixels` | `1` | an object smaller than this on screen (px, 0..16) is not drawn; 0 never culls for size |
 | `lighting.room_fit` | `true` | the sun's last cascade covers the drawn room when the room is the smaller (Big rooms) |
 | `lighting.texture_fetches` | `6` | material images fetched at once (1..32) — Texture streaming |
+| `lighting.asset_fetches` | `8` | meshes and materials fetched at once (1..32); `?assetfetches=N` for one run — Room-by-room streaming |
 | `lighting.texture_decodes` | `6` | material images decoded at once (1..32); a fetch slot is freed once the body is in — Texture streaming |
 | `lighting.mip_near` | `6` | metres: a material whose nearest drawn use is past 1.5× this keeps only its lower mips (0 = off, every material whole) — Mip residency |
 | `lighting.texture_budget_mb` | `1024` | MB of every texture resident at once, materials' and meshes' own; over it unused ones go first and the farthest step down (0 = no budget) — Mip residency |
