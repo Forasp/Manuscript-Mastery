@@ -26,6 +26,7 @@ This page is the reference: what a project sets, what each component carries, wh
 | `lighting.room_fit` | `true` | the sun's last cascade covers the drawn room when the room is the smaller (Big rooms) |
 | `lighting.texture_fetches` | `6` | material images fetched at once (1..32) — Texture streaming |
 | `lighting.texture_decodes` | `6` | material images decoded at once (1..32); a fetch slot is freed once the body is in — Texture streaming |
+| `lighting.near_rooms` | `whole` | what a room near but not drawn gets: `whole`, or `first_sight` (meshes, materials and base maps) — Rooms ahead |
 | `lighting.mip_near` | `6` | metres: a material whose nearest drawn use is past 1.5× this keeps only its lower mips (0 = off, every material whole) — Mip residency |
 | `lighting.texture_budget_mb` | `1024` | MB of every texture resident at once, materials' and meshes' own; over it unused ones go first and the farthest step down (0 = no budget) — Mip residency |
 | `lighting.texture_release_s` | `30` | seconds: a material no drawn room (or room one portal away) has used for this long is let go (the editor's settings take 0..3600) |
@@ -1369,6 +1370,22 @@ Adjacency comes from Portal doors. A game whose doors are its own components, wh
 player with `world_teleport`, has no Portals for the engine to read. It should name the rooms
 behind the player's doors with `world_render_prefetch_region(room, true)` and release them on
 leaving. Otherwise a room's assets start loading when the player walks into it.
+
+#### Rooms ahead
+
+`world_render_prefetch_region` names rooms, the likeliest first: the first named is fetched at priority 1,
+the next at 2, and so on, all behind what the drawn rooms want. A new scene forgets them.
+
+With `lighting.near_rooms: "first_sight"` (2026-12-17) a room near but not drawn gets only what it is
+first seen with: meshes, materials and base maps. Its finer maps and sounds are asked for when it is
+drawn, and a static bundle does not fetch its whole block. On one project that is 7 MB of a 33 MB room,
+so several rooms can be ready at once.
+- The base maps are kept small (the far tier, Mip residency) and sharpen on arrival from the same files.
+- A room left keeps its finer maps for `texture_release_s`, then only its base maps while it is near.
+- Over 85 % of the texture budget nothing new is started for a room ahead; over the budget its maps go
+  before anything drawn is made coarser, the last named first.
+- A mesh that comes for a room ahead does not redraw the lamps' shadows; they are drawn again once,
+  when the room is.
 
 **Eviction.**
 - Material images are released after `texture_release_s` (30 s) unused, as before.

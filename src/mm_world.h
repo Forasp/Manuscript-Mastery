@@ -184,6 +184,7 @@ void apply_effect_list(const Effect* list, int count);
 void sleep_to_dawn();
 void sleep_hours(int hours);                        // the keeper's bed: the clock `hours` on
 bool world_cond(int root);
+RoomState* room_state_idx(int room_idx);               // a catalogue room's MMRoom in this scene, or null
 // THE OBJECTIVES (mm_library.cpp; project/data/objectives.json): the current one (a catalogue index, -1 all done), its
 // count now (books found or shelved, for "3 / 10"), and a step over them (quiet: no HUD note -- a save caught up on load).
 // objective_serial counts completions; objective_last is the last one done (an index, -1 none)
@@ -224,6 +225,8 @@ bool use_object(PlayerState* p, int pe, int target);
 void wheel_pose(int e, const UseState* u);           // a word wheel's turn from its face
 // PORTAL DOORS (mm_hands.cpp): through a door to its other end. True when target was a door.
 bool use_door(PlayerState* p, int pe, int target);
+// the rooms behind this room's doors, fetched before the keeper gets there (mm_hands.cpp): presentation, each frame
+void next_rooms_frame(int pe, double now_ms, int epoch, bool on);
 // an item belongs to the room its holder is in (a dormant room's subtree takes it out of the world)
 void item_to_room_of(int item, int body);
 // PHYSICS RESIDENCY (docs/game-core.md): an item goes into its room BEFORE it is moved or shown there, never after

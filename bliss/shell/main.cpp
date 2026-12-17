@@ -1494,6 +1494,7 @@ static void cache_world_row(u32 i, bool init_prev) {
 // above them. See render_lists_clear for what went wrong without it.
 static void render_lists_clear();
 static void audio_dormant_clear();   // render_stream.inc: the dormant AudioSources (world_audio_set_dormant)
+static void prefetch_rooms_clear();  // ...and the rooms a game named (world_render_prefetch_region)
 
 // ---- WHICH SCENES ARE LOADED ------------------------------------------------
 // THE REGISTRY THAT MAKES ADDITIVE LOADING POSSIBLE. Until now the world WAS a
@@ -1569,6 +1570,7 @@ static void scene_new(const char* name) {
     render_lists_clear();
     outline_reset();                    // a new world has nothing outlined
     audio_dormant_clear();
+    prefetch_rooms_clear();
     g_entities.reset();
     g_comps.clear();
     parked_clear();                     // a new world: residency parks again from its records

@@ -118,6 +118,7 @@ bool add_hash(i32* arr, int cap, u32 h) {
     return false;
 }
 
+} // namespace
 RoomState* room_state_idx(int room_idx) {
     if (room_idx < 0 || T.room < 0) return nullptr;
     auto& comps = game::W_comps();
@@ -127,6 +128,7 @@ RoomState* room_state_idx(int room_idx) {
     }
     return nullptr;
 }
+namespace {
 
 struct WorldFacts final : Facts {
     int body = -1;                 // >= 0: "knows" asks this body only (a margin note shows to its reader)

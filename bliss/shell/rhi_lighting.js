@@ -1612,6 +1612,7 @@ const BlissLighting = (() => {
                    prepassAuto: cfg.prepass_instances > 0 ? Math.min(1e6, Math.max(1, cfg.prepass_instances | 0)) : 1000 };
     // texture streaming: images in flight at once, and how long an unused material stays resident
     TQ.max = cfg.texture_fetches > 0 ? Math.min(32, Math.max(1, cfg.texture_fetches | 0)) : 6;
+    ST.firstSight = cfg.near_rooms === 'first_sight';                    // (▸ Rooms ahead)
     DQ.max = cfg.texture_decodes > 0 ? Math.min(32, Math.max(1, cfg.texture_decodes | 0)) : 6;
     ST.releaseMs = (cfg.texture_release_s >= 0 && cfg.texture_release_s !== undefined ? +cfg.texture_release_s : 30) * 1000;
     const changed = want.cascadeSize !== CFG.cascadeSize || want.cubeSize !== CFG.cubeSize || want.cubes !== CFG.cubes;
@@ -3441,7 +3442,8 @@ const BlissLighting = (() => {
       // view and start room came later (2.7 -> 3.3 s, 3.5 -> 5.7 s). An on-screen map (prio -1) and every asset stay
       // High; the rest of the maps are Low, so the browser hands a free connection to what the screen needs first.
       // 2026-12-16 (mapPrio): the drawn rooms' base maps (prio <= 0) are High, every detail map Low.
-      fetch(it.url, Q === TQ && it.prio > 0 ? { priority: 'low' } : undefined).then(r => {
+      // ...and so is whatever a room ahead wants, of either queue (2026-12-17).
+      fetch(it.url, it.prio > 0 ? { priority: 'low' } : undefined).then(r => {
         it.tGot = performance.now();                                   // the response's headers
         if (!r.ok) { const e = new Error('HTTP ' + r.status); e.status = r.status; throw e; }
         if (it.kind !== 'bitmap') return decode(it.kind, r);
@@ -3562,7 +3564,7 @@ const BlissLighting = (() => {
     const prev = MS.get(name);
     if (prev) for (const it of prev.items) it.cancel();
     const e = { name, def: def || {}, urlFor, state: 'cold', items: [], prio: Infinity, lastWanted: -1e12,
-                pinned: !!(opts && opts.eager) };
+                pinned: !!(opts && opts.eager), firstSight: false, now: Infinity, lastDrawn: -1e12 };
     MS.set(name, e);
     const mat = BlissWebGPU.setMaterial(name, def, null);              // its colours at once, no maps yet
     // fetched straight away: pinned ones, one that was resident or loading before (an edit), and
@@ -3575,6 +3577,9 @@ const BlissLighting = (() => {
     const def = e.def;
     if (keep && !onlyDetail) for (const it of e.items) it.cancel();
     const cold = e.state === 'cold', t0 = performance.now(), boot = !ST.bootDone;
+    // ROOMS AHEAD (2026-12-17, lighting.near_rooms "first_sight"): for a room nobody is in yet, the base maps alone; the rest
+    // when the room is drawn (stream ▸ one)
+    e.firstSight = ST.firstSight && ST.streaming && prio >= 1 && !e.pinned;
     e.state = 'loading'; e.prio = prio; e.tier = tier | 0;
     e.dtier = Math.max(e.tier, dtier === undefined ? e.tier : dtier | 0);
     const items = onlyDetail ? e.items : (e.items = []);       // a detail-only reload adds to what is in flight
@@ -3594,7 +3599,7 @@ const BlissLighting = (() => {
     const sharper = !!keep && BlissWebGPU.materialBaseIn(e.name);
     const map = (listKey, oneKey, detail) => Array.isArray(def[listKey]) && def[listKey].length
       ? Promise.all(def[listKey].map(f => one(f, detail))) : (def[oneKey] ? one(def[oneKey], detail) : null);
-    const images = onlyDetail
+    const images = e.firstSight ? { base: map('base_maps', 'base_map', false) } : onlyDetail
       ? { normal: map('normal_maps', 'normal_map', true), orm: map('orm_maps', 'orm_map', true) }
       : { base: map('base_maps', 'base_map', sharper), normal: map('normal_maps', 'normal_map', true),
           orm: map('orm_maps', 'orm_map', true), emissive: map('emissive_maps', 'emissive_map', true) };
@@ -3624,7 +3629,7 @@ const BlissLighting = (() => {
   }
   function msRelease(e) {
     for (const it of e.items) it.cancel();
-    e.items = []; e.state = 'cold'; e.prio = Infinity; e.warmT0 = 0; e.tier = 0; e.coarseSince = 0; e.dtier = 0; e.dCoarseSince = 0;
+    e.items = []; e.state = 'cold'; e.prio = Infinity; e.warmT0 = 0; e.firstSight = false; e.tier = 0; e.coarseSince = 0; e.dtier = 0; e.dCoarseSince = 0;
     BlissWebGPU.setMaterial(e.name, e.def, null);                       // the old textures are destroyed once the GPU is done
   }
   // Called by the shells once a frame (both, WebGPU only). Every `scanEvery` frames: ask the C++
@@ -3639,8 +3644,19 @@ const BlissLighting = (() => {
     // drops what the old one was still waiting for, so a base map in flight was lost and the material drew without it
     // until its next whole reload. Still loading: reload it whole (the files come from the HTTP cache).
     const mapsIn = e => e.state === 'resident' && BlissWebGPU.materialReady(e.name);
+    // a room ahead starts nothing new while the textures stand near the budget: what is drawn may need the room
+    const tight = ST.firstSight && ST.budget > 0 && BlissWebGPU.texBytes() + meshTexBytes() > ST.budget * 0.85;
     const one = (e, prio, d) => {
-      e.lastWanted = now; e.scan = ST.frame;
+      e.lastWanted = now; e.scan = ST.frame; e.now = prio;
+      if (ST.firstSight && prio >= 1 && !e.pinned) {
+        e.dist = d;
+        if (e.state === 'cold') { if (tight) ST.aheadHeld = (ST.aheadHeld || 0) + 1; else msLoad(e, prio, tierFor(e, d, now), false, 2); }
+        // a room left: its finer maps go as an unused material's do; its base maps come back small at the next look
+        else if (!e.firstSight) { if (now - e.lastDrawn > ST.releaseMs) msRelease(e); }
+        else if (prio !== e.prio) { e.prio = prio; for (const it of e.items) tqSetPrio(it, mapPrio(prio, it.detail), d); }
+        return;
+      }
+      e.lastDrawn = now;
       const tier = tierFor(e, d, now);
       const dtier = detailTierFor(e, d, tier, now);
       e.dist = d;
@@ -3650,6 +3666,7 @@ const BlissLighting = (() => {
         if (e.state === 'resident') popWarm(0); else if (!e.warmT0) e.warmT0 = now;
       }
       if (e.state === 'cold') msLoad(e, prio, tier, false, dtier);
+      else if (e.firstSight) msLoad(e, prio, tier, true, dtier);           // a room ahead, now drawn: all of it, what is in kept meanwhile
       else if (tier !== (e.tier | 0)) { ST.tierChanges++; msLoad(e, Math.min(prio, e.prio), tier, true, dtier); }
       else if (dtier !== (e.dtier | 0)) { ST.detailChanges = (ST.detailChanges || 0) + 1; msLoad(e, Math.min(prio, e.prio), tier, true, dtier, mapsIn(e)); }
       else {                                                                // waiting: a better priority, and the use's distance now
@@ -3666,7 +3683,7 @@ const BlissLighting = (() => {
       one(e, prio, d);
       // the materials its regions draw with come with it (docs/lighting.md ▸ Material regions)
       if (Array.isArray(e.def.regions)) for (const rn of e.def.regions.slice(0, 2))
-        if (typeof rn === 'string' && rn !== name) { const r = MS.get(rn); if (r && r.scan !== ST.frame) one(r, prio, d); }
+        if (typeof rn === 'string' && rn !== name) { const r = MS.get(rn); if (r && (r.scan !== ST.frame || prio < r.now)) one(r, prio, d); }
     };
     // boot ends when the queue first runs dry with streaming under way (pop-in's boot / play line)
     if (!ST.bootDone && ST.frame > ST.scanEvery * 2 && TQ.stats.requested > 0 && TQ.active === 0 && !TQ.queue.some(x => !x.cancelled)) ST.bootDone = now;
@@ -3693,6 +3710,11 @@ const BlissLighting = (() => {
     if (over <= 0) return;
     const live = [...MS.values()].filter(e => e.state !== 'cold' && !e.pinned);
     for (const e of live.filter(e => e.scan !== ST.frame).sort((a, b) => a.lastWanted - b.lastWanted)) {
+      if (over <= 0) return;
+      over -= BlissWebGPU.materialBytes(e.name); ST.evicted++; msRelease(e);
+    }
+    // then the rooms ahead, the last named first (they start again once there is room: stream ▸ tight)
+    if (ST.firstSight) for (const e of live.filter(e => e.state !== 'cold' && e.scan === ST.frame && e.now >= 1).sort((a, b) => b.now - a.now)) {
       if (over <= 0) return;
       over -= BlissWebGPU.materialBytes(e.name); ST.evicted++; msRelease(e);
     }

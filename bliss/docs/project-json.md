@@ -234,6 +234,7 @@ reads none of them. Reference: `docs/lighting.md`, `docs/atmosphere.md`.
 | `room_fit` | true | | the sun's last cascade covers the drawn room when the room is the smaller |
 | `texture_fetches` | 6 | 1..32 | material images in flight at once (`docs/lighting.md` ▸ Texture streaming) |
 | `texture_decodes` | 6 | 1..32 | material images decoding at once; the fetch slot is freed when the body is in |
+| `near_rooms` | `"whole"` | `"whole"`, `"first_sight"` | what a room near but not drawn gets: everything, or its meshes, materials and base maps (`docs/lighting.md` ▸ Rooms ahead) |
 | `texture_release_s` | 30 | 0 and up (the server caps 3600) | seconds an unused material stays resident |
 
 A size that is not a power of two is rounded to the nearest one. The Project Settings dialog

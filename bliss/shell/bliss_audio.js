@@ -1055,7 +1055,7 @@ function audioPrewarmScene() {
     // or when first played. An engine without the room list: drawn first, then everything.
     const pr = Module._bliss_render_room_wanted ? Module._bliss_render_room_wanted(e)
       : (Module._bliss_render_predicted_drawn && Module._bliss_render_predicted_drawn(e) !== 1 ? 1 : 0);
-    if (pr < 0) continue;
+    if (pr < 0 || (pr >= 1 && typeof nearFirstSight === 'function' && nearFirstSight())) continue;
     const starts = def[1].play_on_start !== undefined && Module._bliss_comp_get(t, e, def[1].play_on_start) > 500;
     audioLoad(name, pr === 0 ? (starts ? 0 : 1) : 2);
   }

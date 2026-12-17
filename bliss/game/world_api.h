@@ -679,8 +679,8 @@ bool world_region_resident(int region);
 // TEXTURE STREAMING HINT (presentation only: never hashed, per peer). The renderer fetches the
 // materials of awake rooms, and of rooms one engine `Portal` away. A game whose doors are its
 // own components names the rooms worth having ready instead (the room behind the door the
-// player is near): `on` keeps the region's materials streamed in at low priority. Docs:
-// docs/lighting.md > Texture streaming.
+// player is near): `on` keeps the region's materials streamed in at low priority, the first named
+// before the second. A new scene forgets them all. Docs: docs/lighting.md > Rooms ahead.
 void world_render_prefetch_region(int region, bool on);
 // SKELETAL ANIMATION (docs/animation.md). An object whose MeshRenderer names a skinned mesh plays
 // the mesh's clips by name through an Animator (attached by world_anim_play if it has none).

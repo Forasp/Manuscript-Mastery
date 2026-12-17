@@ -9,11 +9,13 @@
 #include "mm_world.h"
 #include "mm_physics.h"
 #include "logic/keepers_order.h"
+#include "logic/next_rooms.h"
 
 #include "../bliss/game/world_api.h"
 
 #include <algorithm>
 #include <chrono>
+#include <cmath>
 #include <cstdio>
 #include <cstring>
 #include <string>
@@ -983,6 +985,73 @@ bool use_door(PlayerState* p, int pe, int target) {
     std::snprintf(ev, sizeof(ev), "portal.%s.close", door_class(od));
     sfx_event(ev, other, 900);
     return true;
+}
+
+// Would this door let the keeper through if it were tried now? As use_door decides it, changing nothing
+static bool door_would_open(const DoorDef& dd, int far_room) {
+    const Catalog& cat = catalog();
+    const LibraryState* lib = library();
+    if (!lib) return false;
+    const Ledger& purse = *reinterpret_cast<const Ledger*>(lib->ledger);
+    if (!world_cond(dd.lock)) {
+        char id[48];
+        std::snprintf(id, sizeof(id), "open:%s", dd.id);
+        const int ai = dd.kind == DK_SEALED ? -1 : cat.find_action_hash(fact_hash(id));
+        if (ai < 0 || !needs_hold(cat.actions[ai]) || !ledger_can_afford(purse, cat.actions[ai].cost)) return false;
+    }
+    const RoomState* r = room_state_idx(far_room);
+    if (!r || r->unlocked) return true;
+    const RoomDef& rd = cat.rooms[far_room];
+    return rd.unlock >= 0 && world_cond(rd.unlock) && ledger_can_afford(purse, rd.unlock_cost);
+}
+
+// THE ROOMS BEHIND THIS ROOM'S DOORS, FETCHED BEFORE THE KEEPER GETS THERE (logic/next_rooms.h): the engine is told which, twice a
+// second. Until 2026-12-17 nobody told it, and a room began to load when the keeper was in it. epoch: which world this is (a
+// load's entities are others, and the engine has forgotten the rooms it was told). on: off under the title, where the first
+// load is still coming. Presentation only, for this screen's own player
+void next_rooms_frame(int pe, double now_ms, int epoch, bool on) {
+#if MM_HAVE_REGIONS
+    static NextRooms named;
+    static int told[NextRooms::CAP] = {}, told_n = 0, told_epoch = -1;
+    static double next_ms = 0.0;
+    if (epoch != told_epoch) { told_epoch = epoch; told_n = 0; named = NextRooms{}; next_ms = 0.0; }
+    if (!on || pe < 0 || T.door < 0 || now_ms < next_ms) return;
+    next_ms = now_ms + 500.0;
+    const Vec3fp at = world_pos(pe);
+    const RoomState* here = state_of<RoomState>(T.room, room_at(at));
+    if (!here || here->room_idx < 0) return;                  // (between rooms: as it was)
+    const Catalog& cat = catalog();
+    auto& comps = game::W_comps();
+    DoorAhead d[64];
+    int n = 0;
+    for (u32 i = 0, m = comps.instance_count(u32(T.door)); i < m && n < 64; ++i) {
+        const auto* o = static_cast<const DoorState*>(comps.instance_state(u32(T.door), i));
+        if (o->def < 0) continue;
+        const DoorDef& dd = cat.doors[o->def];
+        const int end = o->end > 500 ? 1 : 0, far_room = dd.room[1 - end];
+        if (dd.room[end] != here->room_idx || far_room < 0 || far_room == here->room_idx) continue;
+        if (dd.kind == DK_ONE_WAY && end == 1) continue;      // (opens from the other side only)
+        if (dd.kind == DK_SEALED && !world_cond(dd.lock)) continue;
+        const Vec3fp to = world_pos(comps.instance_entity(u32(T.door), i)) - at;
+        const float x = to.x.to_float_presentation_only(), z = to.z.to_float_presentation_only();
+        d[n].room = far_room;
+        d[n].opens = door_would_open(dd, far_room);
+        d[n++].dist = std::sqrt(x * x + z * z) / float(UNITS_PER_METRE);
+    }
+    const NextRooms want = next_rooms(d, n, named);
+    if (want.same(named)) return;
+    named = want;
+    for (int k = 0; k < told_n; ++k) game::world_render_prefetch_region(told[k], false);
+    told_n = 0;
+    for (int k = 0; k < want.n; ++k) {
+        const RoomState* r = room_state_idx(want.room[k]);
+        if (!r || r->root < 0) continue;
+        game::world_render_prefetch_region(r->root, true);
+        told[told_n++] = r->root;
+    }
+#else
+    (void)pe; (void)now_ms; (void)epoch; (void)on;
+#endif
 }
 
 const char* door_class(const DoorState* d) {
