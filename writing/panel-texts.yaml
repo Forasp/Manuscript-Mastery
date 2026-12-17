@@ -115,7 +115,7 @@ upgrades:
   hoist.reach: { effect: "Lasts 3 min", card: "time | 3 min | 2 min | 3 min" }
   hoist.ease: { effect: "Costs 1 teja", card: "ease | 1 to cast | 2 teja | 1 teja" }
   hoist.breadth: { effect: "Five books at once", card: "count | 5 at once | 3 at once | 5 at once" }
-  hoist.major: { effect: "Eight books at once, for 10 min", card: "star | Eight, all day" }
+  hoist.major: { effect: "Eight books at once, for 10 min", card: "star | Eight at once" }
   settle.reach: { effect: "Reach 25 ft", card: "reach | 25 ft | 15 ft | 25 ft" }
   settle.ease: { effect: "No salt needed (3 teja)", card: "ease | No salt | 3 teja + 1 salt | 3 teja" }
   settle.breadth: { effect: "Lasts 90 s", card: "time | 90 s | 60 s | 90 s" }
@@ -159,7 +159,7 @@ upgrades:
   mark.five: { effect: "Outlines the marked shelf’s books within 7.5 ft", card: "reach | 7.5 ft | 4.5 ft | 7.5 ft" }
   mark.ten: { effect: "Outlines the marked shelf’s books within 15 ft", card: "reach | 15 ft | 7.5 ft | 15 ft" }
   mark.room: { effect: "Outlines the marked shelf’s books anywhere in the room", card: "room | Whole room | 15 ft | Whole room" }
-  mark.case: { effect: "Marks the whole bookcase, not only the one shelf", card: "star | The whole bookcase | One shelf | Whole case" }
+  mark.case: { effect: "Mark the same shelf twice, and its whole bookcase is marked", card: "star | The whole bookcase | One shelf | Whole case" }
 
 # THE UPGRADES MENU (U): the skill tree. {n}, {of}, {name}, {cur} are filled by the game
 upgrade_tree:

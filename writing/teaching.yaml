@@ -8,20 +8,13 @@ prompts:
     - "A book out of its place. {key:Grab} to pick it up."
 
   first_hold:
-    - "Every book has a home. The outlined row is where it lives."
+    - "Every book has a home. The glowing shelf is where it lives."
 
   first_look_row:
-    - "{key:Grab} on any slot along the outlined row to put it in."
+    - "{key:Grab} on a slot along the glowing shelf to put it in.{colours}"
 
-  right_row_wrong_slot:
-    - "The right row. Not yet the right slot: the shelf only sighs."
-    - "Close. Try along the row."
-
-  first_shelved:
-    - "Home. That is the sound of a book where it belongs."
-
-  wrong_row:
-    - "Not this row. Look for the outline."
+  slot_colours:
+    - " Green is its own place, yellow the right shelf but not the place, red another shelf."
 
   first_volume:
     - "One of a set: this is {numeral}. A set stands in order, the lowest first."

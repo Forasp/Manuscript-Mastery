@@ -541,6 +541,7 @@ struct Catalog {
     Amounts start;                             // the ledger a new game starts with
     // refining (GDD §4.5): `rate` of `from` (teja) make one `to` (pamor)
     int32_t refine_from = -1, refine_to = -1, refine_rate = 0;
+    bool slot_colours[3] = { true, true, false };   // easy, normal, hard: the aimed slot says what shelving there would come to
     int32_t hand_stack = 4;      // books the hands carry at once, the held one too (economy.json hand_stack; design ruling: "fixed at 4")
     ClockRules clock;                          // days and seasons (data "calendar")
     SpellBook spellbook;                       // spell parts and spells (data "spell_parts", "spells")

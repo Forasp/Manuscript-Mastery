@@ -428,7 +428,9 @@ SaveLoadReport save_after_load(int file_version) {
     }
     r.correct_after = count_put_right(false);
     if (lib) lib->layout_hash = now;
+    hud_gains_forget();
     bring_out_strays();
+    marks_after_load();
     lay_boards();
     reseat_wheels();
     if (const int t = mark_thrown()) std::printf("[saves] a floor laid by the old shuffle: %d things to look at as their rooms wake\n", t);

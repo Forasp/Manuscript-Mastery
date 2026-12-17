@@ -131,6 +131,11 @@ Vec3fp forward_of(u32 yaw_bam, u32 pitch_bam);      // unit, matches the engine 
 // A SHELF ROW (Mark Shelf, mm_hands.cpp): two slots on one shelf (the same case, the same height within 3 cm); the slot
 // nearest a ray (within 35 cm of it, out to `range`), -1 none
 bool same_shelf_row(int slot_a, int slot_b);
+bool use_spent(const UseState* u);                             // a thing used as often as it gives: a drawer open, a jar empty
+bool same_bookcase(int slot_a, int slot_b);
+bool knows_mark_case(const PlayerState* p);                    // Mark Shelf's last upgrade
+int  mark_next(const PlayerState* p, int slot);                // what Mark Shelf cast at this slot would do: a MarkWhat
+void marks_after_load();                                       // an older save's mark: the shelf, or with the upgrade the case, as it was
 int slot_on_aim(const Vec3fp& eye, const Vec3fp& fwd, fp range);
 Vec3fp right_of(u32 yaw_bam);
 u32 name_hash(const char* s);                        // FNV-1a, never 0
@@ -149,6 +154,9 @@ bool room_try_unlock(int room_idx);
 i32 ledger_balance(int key);
 bool ledger_try_spend(const Amounts& a);
 void ledger_grant(const Amounts& a);
+int  resource_counter(int key);                      // which of the screen's five counters shows a ledger key, -1 none
+void hud_gains_forget();                             // a world loaded: what it holds is no gain
+const char* hud_gain_text(int counter);              // what stands beside a counter just now ("+3"), "" nothing
 void library_set_flag(const char* name);
 bool library_flag(const char* name);                // a flag set (the sim's own)
 
@@ -235,6 +243,7 @@ void notes_refresh(int item, int body);    // which margin notes show to this bo
 int musings_found_count();
 int runs_overflowed();                     // slots the last tick's run table could not take (0: every run judged)
 int library_pct_now();                     // the house so far: every room's places put right, in percent
+bool upgrade_panel_set_open(bool on);      // tests: as U leaves it
 bool upgrade_panel_open();                 // the upgrade panel (U) is open on this screen (presentation)
 bool pause_card_open();                    // the pause card (Esc): presentation
 bool any_menu_open();                      // anything that takes the keys or the pointer: the title, a card, a panel, the journal, a text field
@@ -349,6 +358,10 @@ void possession_end(PlayerState* p, bool say);       // the fit lets go (the pos
 bool possessed_by(const PlayerState* p, int item);
 void hands_take(int pe, int item);
 void pet_wake_carried(int species);                  // NG+: Novel awake from the start, its kind (OP_CARRY 10)                  // into a body's empty hands, wherever it lies (the sim's own)
+PlaceOutcome place_outcome(const PlayerState* p, int item, int slot_e, bool* returns = nullptr);   // what shelving it there would come to
+int slot_colour(const PlayerState* p, int item, int slot_e);   // the colour the aimed slot takes: a PlaceOutcome, -1 none
+int slot_colour_shown();                                       // and the one drawn now
+const char* slot_colours_taught();                             // the teaching's sentence on the colours, "" while none is drawn (Hard)
 int shelf_home_slot(int item);                       // a book's own slot (its run, its rank in the Keeper's Order), -1
 int shelf_home_slot_one(int item);                   // the same, asked for this one book alone (the slice's cross-check)
 void shelf_home_slots_all(std::vector<int>& out, int only_room = -1);   // every item instance's shelf_home_slot, one pass

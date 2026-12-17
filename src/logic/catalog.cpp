@@ -90,6 +90,10 @@ bool load_economy(Catalog& cat, const JDoc& d, const JVal* e, char* err) {
         cat.hand_stack = int32_t(d.num(e, "hand_stack", 4));
         if (cat.hand_stack < 1 || cat.hand_stack > 9) { std::snprintf(err, 256, "economy.hand_stack: 1 to 9 books"); return false; }
     }
+    if (const JVal* sc = d.get(e, "slot_colours")) {
+        static const char* const DIFF[3] = { "easy", "normal", "hard" };
+        for (int k = 0; k < 3; ++k) cat.slot_colours[k] = d.flag(sc, DIFF[k], cat.slot_colours[k]);
+    }
     if (const JVal* st = d.get(e, "start")) {
         cat.start = Amounts{};
         if (!amounts(cat, d, st, &cat.start, err, "economy.start")) return false;
@@ -1214,6 +1218,8 @@ void Catalog::clear() {
     refine_from = refine_to = -1;
     refine_rate = 0;
     hand_stack = 4;
+    slot_colours[0] = slot_colours[1] = true;
+    slot_colours[2] = false;
     clock = ClockRules{};
     spellbook.part_count = spellbook.spell_count = spellbook.dud_count = 0;
     note_count = ending_count = hand_count = musings_total = 0;
