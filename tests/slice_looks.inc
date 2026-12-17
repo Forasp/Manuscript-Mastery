@@ -5,6 +5,7 @@ static void looks_check() {
     static const char* const TRUE_AFTER[] = {
         "chandlery.good-spares",          // the mould is empty once the spares are out of it
         "returns.register-lock",          // "no longer sealed"
+        "long-stair.toppled-case",        // the toppled case is gone, an upright one stands there
         "cellar-archive.chest-117",       // the shut chest is gone, an open one stands there
     };
     static const char* const STALE[] = { "locked", "shut", "sealed", "empty", "missing", "cold" };
