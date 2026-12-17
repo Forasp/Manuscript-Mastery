@@ -417,11 +417,10 @@ int marker_form_of(int item) {
     return 0;                                                // an octavo, a duodecimo, a volume of either
 }
 // THE AIMED SLOT SAYS WHAT SHELVING THERE WOULD COME TO, before the book is put down: green, its own place; yellow, the right
-// shelf but not the place; red, another shelf. Never by colour alone: the line round it breathes for yellow and is steady
-// for green and red, and the three differ in brightness (red dark, green between, yellow bright). Books only, and not on
+// shelf but not the place; red, another shelf. The same see-through marker for all three, only its hue changed. Books only, and not on
 // a puzzle's own places (a slot with room "-"); which difficulties show it: economy.json slot_colours
 int g_slot_colour = -1;
-bool g_marker_glows = true;                                 // (false: its colour's own material is still on its way)
+bool g_marker_dressed = true;                               // (false: its colour's own material is still on its way)
 } // namespace
 int slot_colour(const PlayerState* p, int item, int slot_e) {
     const ItemState* it = state_of<ItemState>(T.item, item);
@@ -436,26 +435,25 @@ namespace {
 void colour_marker(int e, int colour) {
     auto& comps = game::W_comps();
     if (e < 0 || T.mesh < 0 || !comps.has(u32(T.mesh), e)) return;
-    static const struct { int tint[3]; float line[3], width; int flags; const char* glow; } LOOK[3] = {
-        { { 700, 90, 70 }, { 0.72f, 0.10f, 0.08f }, 5.0f, 0, "shelf_marker_wrong" },                           // PLACE_WRONG
-        { { 1900, 1650, 300 }, { 1.00f, 0.93f, 0.25f }, 3.0f, game::OUTLINE_PULSE, "shelf_marker_row" },     // PLACE_ROW
-        { { 250, 1350, 500 }, { 0.10f, 0.78f, 0.32f }, 5.0f, 0, "shelf_marker_home" } };                      // PLACE_HOME
+    // A GHOST OF A BOOK: see-through, matt and without an outline (its materials, opacity under 1). A colour is the mesh's tint, which is
+    // all the plain renderer draws, with a material of its own, made for that tint, whose faint light of its own has the colour too
+    static const struct { int tint[3]; const char* material; } LOOK[3] = {
+        { { 700, 90, 70 }, "shelf_marker_wrong" },           // PLACE_WRONG
+        { { 1900, 1650, 300 }, "shelf_marker_row" },         // PLACE_ROW
+        { { 250, 1350, 500 }, "shelf_marker_home" } };       // PLACE_HOME
     const int b[3] = { comps.get_field(u32(T.mesh), e, 1), comps.get_field(u32(T.mesh), e, 2), comps.get_field(u32(T.mesh), e, 3) };
+    g_marker_dressed = true;
     if (colour < 0 || colour > 2) {
         game::world_mesh_tint(e, b[0], b[1], b[2]);
         game::world_mesh_material(e, "");
-        g_marker_glows = true;
-        game::world_outline_clear(e);
         return;
     }
     const auto& k = LOOK[colour];
-    game::world_mesh_tint(e, b[0] * k.tint[0] / 1000, b[1] * k.tint[1] / 1000, b[2] * k.tint[2] / 1000);
-    // THE MARKER'S OWN GLOW IS CREAM, and a tint does not colour a glow: bright enough to wash green, yellow and red out alike. So each
-    // colour has a material whose glow is that colour, put on once it has streamed (all three are asked for, so the next is at hand)
-    for (const auto& l : LOOK) game::world_material_prefetch(l.glow);
-    g_marker_glows = game::world_material_ready(k.glow);
-    game::world_mesh_material(e, g_marker_glows ? k.glow : "");      // (never the last colour's)
-    game::world_outline_set(e, k.line[0], k.line[1], k.line[2], 1.f, k.width, k.flags);
+    for (const auto& l : LOOK) game::world_material_prefetch(l.material);      // (all three, so the next is at hand)
+    g_marker_dressed = game::world_material_ready(k.material);
+    const int* t = g_marker_dressed ? k.tint : b;             // (until it has streamed: the plain ghost)
+    game::world_mesh_tint(e, b[0] * t[0] / 1000, b[1] * t[1] / 1000, b[2] * t[2] / 1000);
+    game::world_mesh_material(e, g_marker_dressed ? k.material : "");
 }
 float g_marker_h = 0.30f;                                   // the shown marker's height, metres (the prompt clears it)
 void show_marker(int slot, int held = -1, int colour = -1) {
@@ -471,9 +469,10 @@ void show_marker(int slot, int held = -1, int colour = -1) {
     }
     int form = slot >= 0 ? marker_form_of(held) : -1;
     if (form >= 0 && g_markers[form] < 0) form = 0;
-    static int g_marker_held = -2;
+    static int g_marker_held = -2, g_marker_gen = -1;
     if (slot == g_marker_at && form == g_marker_form && held == g_marker_held && colour == g_slot_colour &&
-        (colour < 0 || form < 0 || (g_marker_glows && game::world_outlined(g_markers[form])))) return;      // (a load takes the line with it)
+        (colour < 0 || form < 0 || (g_marker_dressed && g_marker_gen == g_hands_scene_gen))) return;      // (a load takes its colour with it)
+    g_marker_gen = g_hands_scene_gen;
     if (form != g_marker_form && g_marker_form >= 0 && g_slot_colour >= 0) colour_marker(g_markers[g_marker_form], -1);   // (the one it leaves)
     g_marker_held = held;
     g_slot_colour = form >= 0 ? colour : -1;
