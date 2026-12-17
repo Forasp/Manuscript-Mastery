@@ -104,7 +104,7 @@ static bool lock_allowed() {
 
 bool look_click_takes_lock(bool clicked) {
 #if MM_HAVE_POINTER_LOCK
-    if (clicked && !game::world_pointer_locked() && lock_allowed()) { game::world_pointer_lock(true); return true; }
+    if (clicked && !game::world_pointer_locked() && !touch_mode() && lock_allowed()) { game::world_pointer_lock(true); return true; }
 #endif
     (void)clicked;
     return false;

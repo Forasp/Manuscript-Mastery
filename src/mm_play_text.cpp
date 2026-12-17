@@ -9,6 +9,7 @@
 
 #include "../bliss/game/world_api.h"
 #include "mm_menu_frame.h"
+#include "mm_touch.h"
 #include "mm_view.h"
 
 namespace mm {
@@ -362,6 +363,7 @@ void frame(float dt_ms, bool page, bool menu) {
         if (!g_prompt.empty()) draw_prompt(extra);
         if (!g_examine.body.empty()) draw_centre(g_examine);
         else if (g_story.left_ms > 0.f) draw_centre(g_story);
+        touch_draw(extra);
     }
     draw_cards(page, menu, extra);
     play_end();

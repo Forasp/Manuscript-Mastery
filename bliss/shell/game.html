@@ -25,6 +25,12 @@
   #safeprobe { position: fixed; left: 0; top: 0; width: 0; height: 0; visibility: hidden; pointer-events: none;
                padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
   .hidden { display: none !important; }
+  /* A GAME PLAYED ON ITS SIDE (project.json "web": { "turn_notice": the words }): over everything while a phone is held
+     upright, and taking its touches. A phone: a finger for a pointer, and a narrow side under 600 px */
+  #turnnote { display: none; position: fixed; inset: 0; z-index: 70; background: #100e0f; color: #f3ecda; touch-action: none;
+              flex-direction: column; align-items: center; justify-content: center; gap: 28px; padding: 32px; text-align: center; font-size: 20px; }
+  #turnnote i { display: block; width: 84px; height: 46px; border: 3px solid currentColor; border-radius: 9px; }
+  @media (orientation: portrait) and (pointer: coarse) and (max-width: 599px) { #turnnote.on { display: flex; } }
   #toast { position: fixed; top: 76px; left: 50%; transform: translateX(-50%); z-index: 50;
            pointer-events: none; text-align: center; }
   #toast div { display: inline-block; background: #101c31ee; border: 1px solid #3b5d94;
@@ -42,6 +48,7 @@
 <div id="selrect" style="position:fixed;border:1px solid #34d399;background:#34d39918;display:none;pointer-events:none;z-index:12"></div>
 <div id="toast"></div>
 <div id="safeprobe"></div>
+<div id="turnnote"><i></i><span></span></div>
 <div id="loadnote">LOADING…</div>
 <script>
 // A SHIPPED GAME NAMES THE GAME, NOT THE ENGINE. tools/build_game.py writes BLISS_SHIPPED and
@@ -55,6 +62,13 @@
   // the project's look for the shell's messages (project.json "web": { "theme" }), when the page
   // carries it; a dev-server page applies it once the published index is read
   if (typeof BlissDiag !== 'undefined' && window.BLISS_WEB) BlissDiag.theme(window.BLISS_WEB.theme);
+  // the turn notice: in a shipped page from the first moment, on a dev server once the index is read (bootSprites)
+  window.turnNotice = web => {
+    const words = web && typeof web.turn_notice === 'string' ? web.turn_notice : '', n = document.getElementById('turnnote');
+    n.querySelector('span').textContent = words;
+    n.classList.toggle('on', !!words);
+  };
+  turnNotice(window.BLISS_WEB);
 })();
 </script>
 
@@ -4350,6 +4364,7 @@ function bootCoverFrame() {
 // engine's init, so what the first screen shows (a title's key art) is here when it is first drawn, not asked for then
 function bootSprites() {
   const web = (window.BLISS_PROJECT && BLISS_PROJECT.web) || (INDEX_BOOT && INDEX_BOOT.web) || {};
+  turnNotice(web);
   const names = (Array.isArray(web.boot_sprites) ? web.boot_sprites : []).filter(n => typeof n === 'string' && n);
   if (!names.length) return;
   bootMark('boot_sprites');
