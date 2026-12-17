@@ -359,6 +359,12 @@ bool world_material_published(const char* name);
 // after a few seconds: a file that failed is not waited for, a slow one is. It answers under a full-screen UI too.
 // A shell that loads everything first (native, the editor) and the WebGL2 fallback: true. Presentation only.
 bool world_view_ready();
+// IS THE ROOM IN? (2026-12-16; docs/lighting.md > Is the room in?) The same, for ALL of the rooms that are drawn, whichever way the
+// camera looks: every mesh in them, and every material's base map. For a player about to be let into a place, who will turn
+// round. Asked the same way: every frame while waiting, false at first and while a load waits, and give up after a while.
+// done and total (either may be null): how many of the meshes and materials wanted are in, for a progress line; 0 and 0 until
+// they have been counted, and the total can change as rooms wake. A shell that does not judge: true, 0 and 0.
+bool world_room_ready(int* done, int* total);
 // Which lighting model this project renders with: 0 simple (one sun), 1 advanced
 // (project.json "lighting_model"; docs/decisions.md ▸ Lighting models). Presentation: a game
 // may choose what to spawn by it, but nothing it decides from it may reach the simulation.

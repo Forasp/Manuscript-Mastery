@@ -1547,7 +1547,7 @@ void hud_frame(int, HudState* h, float dt_ms) {
                 if (e < 0) return;
                 game::world_ui_set(e, f, c[0]); game::world_ui_set(e, f + 1, c[1]); game::world_ui_set(e, f + 2, c[2]); game::world_ui_set(e, f + 3, a);
             };
-            static int said_loading = 0;                   // Continue's note is "Loading" while its save is on its way
+            static int said_loading = 0, said_row = 0;     // the note of the row pressed is "Loading" while its save, or its room, is on its way
             static char continue_note[160] = "";
             if (!texts) {                                  // the words, once
                 texts = true;
@@ -1625,16 +1625,26 @@ void hud_frame(int, HudState* h, float dt_ms) {
             }
             const bool loading = title_loading();
             const char* failed = loading || quick_save_version_now() > MM_SAVE_VERSION ? nullptr : title_load_failed();
-            const int says = loading ? 1 : failed ? 2 + failed[0] + int(std::strlen(failed)) : 0;
-            if (says != said_loading) {
+            const int lrow = loading ? title_loading_row() : 0, pct = loading ? title_loading_percent() : -1;
+            const int says = loading ? -2 - pct : failed ? 2 + failed[0] + int(std::strlen(failed)) : 0;
+            if (says != said_loading || lrow != said_row) {
                 char b[160];
-                if (loading) { set_text(row_n[0], text_of(b, sizeof(b), "title_menu.rows.continue_loading", "Loading\xE2\x80\xA6")); }
+                if (said_loading < 0 && said_row > 0 && lrow != said_row) set_text(row_n[said_row], "");
+                if (loading) {
+                    char p[40] = "";
+                    const char* word = text_of(b, sizeof(b), "title_menu.rows.continue_loading", "Loading\xE2\x80\xA6");
+                    if (pct >= 0) std::snprintf(p, sizeof(p), " %d%%", pct);
+                    char line[208];
+                    std::snprintf(line, sizeof(line), "%s%s", word, p);
+                    set_text(row_n[lrow], line);
+                }
                 else set_text(row_n[0], failed ? failed : continue_note);   // (the message says it in full, for a few seconds; the row keeps it)
                 said_loading = says;
+                said_row = lrow;
             }
             const int sel = title_sel(), cs = title_card();
             for (int k = 0; k < 7; ++k) {
-                const bool en = title_row_enabled(k) && (!loading || k == 0);
+                const bool en = title_row_enabled(k) && (!loading || k == lrow);
                 // (Quit: desktop builds; Join co-op: where co-op is offered, coop_offered)
                 if (rows[k] >= 0) game::world_ui_set(rows[k], bliss::UIF_VISIBLE, k == 6 || (k == 3 && !coop_offered()) ? 0.f : 1.f);
                 const bool on = en && k == sel && cs < 0 && !title_credits();

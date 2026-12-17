@@ -10,7 +10,9 @@
 //   5. the scene loaded again with the sim held: a room that will sleep is drawn until the first tick, and a mesh in it that
 //      nobody asks for is not waited for (the game's title held on one for good);
 //   6. nobody asks: the page judges nothing;
-//   7. no page error; on WebGL2 the answer is always yes.
+//   7. no page error; on WebGL2 the answer is always yes;
+//   8. IS THE ROOM IN? (world_room_ready), asked beside it: no while the BACK card's map is held, though the view is in, with its
+//      counts; yes once it lands; the far room, which sleeps, is never counted; judged only while asked.
 //   BLISS_PORT=8312 node tests/e2e_view_ready.js
 'use strict';
 const fs = require('fs');
@@ -96,7 +98,7 @@ ${card('vback', 40)}
     await g.waitForFunction(() => BlissLighting.ready && meshIds.vfront !== undefined && meshIds.vback !== undefined, null, { timeout: 30000 });
     const look = yaw => g.evaluate(y => { Module._bliss_set_camera_clip(0.05, 200); Module._bliss_camera_look_at(0, 0, y ? 40 : 0, y ? 0 : Math.PI, 0, 6); }, yaw);
     // the game's asking: once a frame
-    await g.evaluate(() => { window.__ask = true; window.__ready = []; const f = () => { if (window.__ask) window.__ready.push(Module._bliss_view_ready()); requestAnimationFrame(f); }; f(); });
+    await g.evaluate(() => { window.__ask = true; window.__ready = []; const f = () => { if (window.__ask) { window.__ready.push(Module._bliss_view_ready()); window.__room = Module._bliss_room_ready(); } requestAnimationFrame(f); }; f(); });
     // the answer, once the page has had time to change its mind
     const settled = async ms => { await g.waitForTimeout(ms || 700);
       return g.evaluate(() => ({ ready: window.__ready.slice(-10).every(Boolean), any: window.__ready.slice(-10).some(Boolean), why: BLISS_VIEW.why })); };
@@ -114,6 +116,10 @@ ${card('vback', 40)}
       const back = await g.evaluate(() => !!BlissWebGPU.material('vback_mat').tex.base);
       if (!s.ready || back) bad(`the front map landed: ${JSON.stringify(s)}, the back one ${back ? 'in too (the test held nothing)' : 'held'}`);
       else ok('it landed: ready, with the map behind the camera still held');
+      // 8
+      const r = await g.evaluate(() => ({ room: window.__room, why: BLISS_ROOM.why, done: BLISS_ROOM.done, total: BLISS_ROOM.total }));
+      if (r.room || r.why !== 'material vback_mat' || r.done !== 3 || r.total !== 4) bad('the room with the back map held: ' + JSON.stringify(r) + ', want not ready, 3 of 4, missing vback_mat');
+      else ok('...and the room is not in: 3 of 4, missing ' + r.why);
     }
     // 2
     await g.evaluate(() => { window.__ready = []; });
@@ -121,6 +127,9 @@ ${card('vback', 40)}
     await notYet('turned to the back card', 'material vback_mat');
     letGo('vback_base.png');
     if (await becomes('the back map landed')) ok('it landed: ready');
+    await settled();
+    { const r = await g.evaluate(() => ({ room: window.__room, why: BLISS_ROOM.why, done: BLISS_ROOM.done, total: BLISS_ROOM.total }));
+      if (!r.room || r.done !== 4 || r.total !== 4) bad('the room with both maps in: ' + JSON.stringify(r) + ', want ready, 4 of 4'); else ok('...and the room is in: 4 of 4, the sleeping one not counted'); }
     // 3: the mesh taken away, and asked for again by the stream
     await look(0);
     await becomes('back at the front card');
@@ -153,13 +162,15 @@ ${card('vback', 40)}
     await g.waitForTimeout(500);
     const idle = await g.evaluate(() => new Promise(r => { let n = 0; const was = viewMissing; viewMissing = () => { n++; return was(); };
       setTimeout(() => { viewMissing = was; r(n); }, 500); }));
+    const counted = await g.evaluate(() => new Promise(r => { let n = 0; const was = roomCount; roomCount = () => { n++; was(); }; setTimeout(() => { roomCount = was; r(n); }, 500); }));
+    if (counted) bad(`nobody asks, and the room was counted ${counted} times`);
     if (idle) bad(`nobody asks, and ${idle} frames were judged`); else ok('nobody asks: no frame is judged');
     // 7
     if (errors.length) bad('page errors: ' + errors.slice(0, 3).join(' | ')); else ok('no page error');
     const w = await ctx.newPage();
     await booted(w, '&gpu=webgl2');
-    const w2 = await w.evaluate(() => [GL.backend, Module._bliss_view_ready()]);
-    if (w2[0] !== 'webgl2' || w2[1] !== 1) bad('WebGL2: ' + JSON.stringify(w2)); else ok('WebGL2: always yes');
+    const w2 = await w.evaluate(() => [GL.backend, Module._bliss_view_ready(), Module._bliss_room_ready()]);
+    if (w2[0] !== 'webgl2' || w2[1] !== 1 || w2[2] !== 1) bad('WebGL2: ' + JSON.stringify(w2)); else ok('WebGL2: always yes');
   } catch (e) { bad('exception: ' + e.stack); }
   console.log(failures ? `e2e_view_ready: ${failures} FAILED` : 'e2e_view_ready: all passed');
   done(failures ? 1 : 0);

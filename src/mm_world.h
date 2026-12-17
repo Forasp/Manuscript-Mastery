@@ -262,7 +262,9 @@ bool dev_mode();                           // the debug keys answer (native buil
 int title_sel();                           // its chosen row (0 Continue .. 6 Quit)
 int title_card();                          // the difficulty card's chosen option (0 Easy .. 2 Hard), -1 shut
 const char* title_load_failed();           // the last save asked from it did not load: why, in a word or two (nullptr: it did)
-bool title_loading();                      // a save asked from it is on its way: its Continue row says so
+bool title_loading();                      // a save asked from it is on its way, or the room of a new game: the row pressed says so
+int title_loading_row();                   // that row; -1 when it is not loading
+int title_loading_percent();               // how much of the room is in, 0 to 99; -1 not known yet
 bool title_credits();                      // the credits are open over it
 bool title_row_enabled(int row);           // a row that can be chosen now
 // THE BOOK DROP'S HOPPER (the drop room): its lid is shut over what has come in, and opens at a press, for good

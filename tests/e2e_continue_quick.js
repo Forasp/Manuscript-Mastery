@@ -105,25 +105,10 @@ const r = L.reporter();
         return [c.left + Module._bliss_ui_rect(e, 0) + Module._bliss_ui_rect(e, 2) / 2, c.top + Module._bliss_ui_rect(e, 1) + Module._bliss_ui_rect(e, 3) / 2]; }, ids['Title Row 1']);
       await H.mouse.move(...at); await H.mouse.down(); await game.frames(H, 1); await H.mouse.up();
       let note = '', bare = [], gone = -1, back = false, pressed = false, first = null;
-      const from = Date.now(), looks = [];
+      const from = Date.now();
       for (let f = 0; f < 900; f++) {
         await game.frames(H, 1);
         const up = await shown('Title');
-        // A MESH DRAWN THAT NOTHING ASKED FOR, while the title holds: where it stands (metres; room n is at x = 250 (n - 1)) and the
-        // tick, twice, half a second apart: rooms nobody is in, drawn behind the title?
-        if (up && looks.length < 2 && (!looks.length || Date.now() - looks[0].ms >= 500)) {
-          const l = await H.evaluate(() => {
-            if (typeof BLISS_VIEW === 'undefined' || !BLISS_VIEW.unasked || typeof tableStr === 'undefined') return null;
-            const H = Module.HEAP32, F = Module.HEAPF32, out = [], dl = Module._bliss_render_draw_list() >> 2, at = Module._bliss_render_instance_data() >> 2;
-            for (let c = 0; c < H[dl]; c++) {
-              if (tableStr(H[dl + 1 + c * 3]) !== BLISS_VIEW.unasked) continue;
-              const first = H[dl + 2 + c * 3], n = H[dl + 3 + c * 3];
-              for (let k = first; k < first + n; k++) out.push([0, 1, 2].map(i => +F[at + k * 16 + i].toFixed(2)));
-            }
-            return { mesh: BLISS_VIEW.unasked, count: out.length, at: out.slice(0, 4), tick: Module._bliss_current_tick() };
-          });
-          if (l) { looks.push({ ms: Date.now(), ...l }); console.log(`  (${tag}: ${Date.now() - from} ms in, drawn but never asked for: ${JSON.stringify(l)})`); }
-        }
         if (up && gone >= 0) back = true;
         if (up) {
           const n = await H.evaluate(e => { const p = Module._bliss_ui_text(e); return p ? UTF8ToString(p) : ''; }, ids['Title Row 0 Note']);
@@ -136,9 +121,9 @@ const r = L.reporter();
         if (t < t0 - 1) bare.push(t);
         if (Date.now() - from > gone + 1500) break;
       }
-      // (what the engine still wanted, and any mesh drawn that nothing asked for: for every try)
-      console.log(`  (${tag}: the title held ${gone} ms; ${await H.evaluate(() => typeof BLISS_VIEW === 'undefined' ? 'no BLISS_VIEW' : `wanted: ${BLISS_VIEW.why || 'nothing'}; drawn but never asked for: ${JSON.stringify(BLISS_VIEW.unasked || null)}`)})`);
-      if (gone > 6000) r.fail(`${tag}: the title held ${gone} ms, longer than 6 s (8 is where it gives up)`);
+      // (what the engine still wanted, for every try)
+      console.log(`  (${tag}: the title held ${gone} ms; ${await H.evaluate(() => typeof BLISS_ROOM === 'undefined' ? 'no BLISS_ROOM' : `${BLISS_ROOM.done} of ${BLISS_ROOM.total} in, wanted: ${BLISS_ROOM.why || 'nothing'}`)})`);
+      if (gone > 6000) r.fail(`${tag}: the title held ${gone} ms, longer than 6 s`);
       if (note) r.ok(`${tag}: the Continue row says "${note}"`); else r.fail(`${tag}: the press is not answered on the Continue row`);
       if (gone < 0) { r.fail(`${tag}: the title never went`); continue; }
       // THE PICTURE ITSELF: the first one without the title beside the same view six seconds on, when all of it is in. The eye

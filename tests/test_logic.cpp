@@ -18,6 +18,7 @@
 #include "logic/save_version.h"
 #include "logic/slot_rules.h"
 #include "logic/spine_art.h"
+#include "logic/title_hold.h"
 
 #include <cstdio>
 #include <cstdlib>
@@ -1564,6 +1565,40 @@ static void test_save_version() {
     }
 }
 
+// the title waits for the room behind it, and not for ever (2026-12-16)
+static void test_title_hold() {
+    TitleHold h;
+    h.begin(1000.0);
+    CHECK_EQ(h.percent(), -1);
+    CHECK(!h.over(1016.0, false, 0, 0));                         // not counted yet
+    CHECK_EQ(h.percent(), -1);
+    CHECK(!h.over(1032.0, false, 30, 100));
+    CHECK_EQ(h.percent(), 30);
+    CHECK(!h.over(1048.0, false, 40, 400));                      // rooms wake, the total grows: the number does not go back
+    CHECK_EQ(h.percent(), 30);
+    CHECK(!h.over(1064.0, false, 400, 400));
+    CHECK_EQ(h.percent(), 99);                                   // (the engine has not said yes yet)
+    CHECK(h.over(1080.0, true, 400, 400));
+    // nothing new: 8 s from the last thing that came, not from the start
+    const auto run = [](double step, double every, double most) {   // one more thing in every `every` ms; when it goes
+        TitleHold t; t.begin(0.0);
+        for (double now = step; now <= most; now += step) if (t.over(now, false, every > 0.0 ? int(now / every) : 0, 1000)) return now;
+        return -1.0;
+    };
+    const double stalled = run(16.0, 0.0, 60000.0);
+    CHECK(stalled > 8000.0 && stalled < 8100.0);
+    const double slow = run(16.0, 5000.0, 60000.0);                 // always something, slowly: 30 s in all
+    CHECK(slow > 30000.0 && slow < 30100.0);
+    // a hidden tab draws nothing for a minute: that is not waiting
+    h.begin(0.0);
+    CHECK(!h.over(500.0, false, 1, 10));
+    CHECK(!h.over(60500.0, false, 1, 10));
+    CHECK(!h.over(61000.0, false, 2, 10));
+    CHECK(!h.over(61400.0, false, 2, 10));
+    const double crawl = run(1500.0, 0.0, 60000.0);              // a frame every 1.5 s: it still goes
+    CHECK(crawl > 8000.0 && crawl < 16000.0);
+}
+
 int main() {
 #ifdef NDEBUG
     // ASSERTS ARE PART OF THE TEST (design ruling, 2026-12-10: the gate builds optimised, RelWithDebInfo with -DNDEBUG stripped in
@@ -1572,6 +1607,7 @@ int main() {
     return 2;
 #endif
     test_save_version();
+    test_title_hold();
     test_spells_and_calendar();
     test_markup();
     test_ranges();

@@ -7,7 +7,10 @@
 //   new        New Game, Normal
 //   continue   a game played a little and saved in the first room
 //   elsewhere  a save made in another room (tests/fixtures/saves, brought in by the title's import, then saved again)
+//   stalled    New Game, and from that press on the host answers no new request: the title still goes, once nothing new has come
+//              for 8 s and before 32 s; then the host answers again, and all of it comes
 // For each:
+//   * the row pressed says "Loading", with a percentage that only climbs;
 //   * ON THE FIRST FRAME WITHOUT THE TITLE nothing the drawn rooms want lacks its mesh or its base texture. The page's own
 //     loader is asked (what it wants now, at the first priority), with no look at where the camera points;
 //   * the player turns all the way round at once, eight pictures, and again when everything has had time to come: the two
@@ -16,8 +19,8 @@
 //   * how long the title held, what it took off the network (bytes, whole packs), and when the last base texture and the last
 //     finer map came are printed.
 //
-//   node tests/e2e_title_room.js --bundle <an exported bundle> [--ways new,continue,elsewhere] [--mbps 0,50,25] [--shots <dir>]
-//     --mbps: megabits a second, with 40 ms of latency; 0 is as fast as it goes
+//   node tests/e2e_title_room.js --bundle <an exported bundle> [--ways new,continue,elsewhere,stalled] [--mbps 0,50,25] [--shots <dir>]
+//     --mbps: megabits a second, with 40 ms of latency; 0 is as fast as it goes. (stalled runs once, at the last speed given)
 'use strict';
 const fs = require('fs');
 const path = require('path');
@@ -28,7 +31,7 @@ const { game } = L;
 
 const BUNDLE = path.resolve(L.arg('bundle', path.join(L.ROOT, 'build', 'web-export', 'bundle')));
 const SHOTS = path.resolve(L.arg('shots', path.join(L.ROOT, 'build', 'review-shots', 'title_room')));
-const WAYS = L.arg('ways', 'new,continue,elsewhere').split(',').filter(Boolean);
+const WAYS = L.arg('ways', 'new,continue,elsewhere,stalled').split(',').filter(Boolean);
 const SPEEDS = L.arg('mbps', '0,50,25').split(',').map(Number);
 const SAVE = path.join(L.ROOT, 'tests', 'fixtures', 'saves', 'c30031db-40-chandlery.sav'), SAVE_VERSION = 2;
 const EDGE = L.edge();
@@ -92,7 +95,8 @@ const WATCH = () => {
     }
     return { wanted, mesh, base, fine, advanced };
   };
-  const W = window.__room = { gone: 0, lost: 0, first: null, line: [], back: false, missing };
+  const W = window.__room = { gone: 0, lost: 0, first: null, line: [], says: [], back: false, missing };
+  const row = window.__row;
   let last = 0;
   const f = () => {
     // (a frame with no node of that name, in the middle of a load, says nothing of the title)
@@ -100,6 +104,10 @@ const WATCH = () => {
     if (!there) W.lost++;
     if (up && W.gone) W.back = true;
     if (there && !up && !W.gone) { W.gone = now; W.first = missing(); W.packs = window.BLISS_STATIC_STATS ? BLISS_STATIC_STATS.wholePacks : -1; }
+    if (up && !W.gone) {
+      const e = window.__node(row + ' Note'), p = e < 0 ? 0 : Module._bliss_ui_text(e), t = p ? UTF8ToString(p) : '';
+      if (/Loading/.test(t) && W.says[W.says.length - 1] !== t) W.says.push(t);
+    }
     if (now - last > 200 && W.line.length < 600) { last = now; const m = missing(); W.line.push([Math.round(now), m.mesh.length, m.base.length, m.fine]); }
     requestAnimationFrame(f);
   };
@@ -150,7 +158,8 @@ const WATCH = () => {
       const url = `${srv.url}${entry}?nolock=1`;
 
       // ---- a save to go on from, made at full speed ----
-      if (way !== 'new') {
+      const fresh = way === 'new' || way === 'stalled';
+      if (!fresh) {
         await H.goto(url); await titleUp(); await game.frames(H, 60);
         if (way === 'continue') await begin();
         else {
@@ -172,16 +181,33 @@ const WATCH = () => {
       await cdp.send('Network.clearBrowserCache');
       if (mbps) await cdp.send('Network.emulateNetworkConditions', { offline: false, latency: 40, downloadThroughput: mbps * 125000, uploadThroughput: mbps * 125000 });
       const bytes0 = came;
+      let holds = null;                                               // the host stalled: the requests it has not answered
+      if (way === 'stalled') await H.route('**/data/*.pack', q => { if (holds) holds.push(q); else q.continue(); });
       await H.goto(url); await titleUp();
       const backend = await H.evaluate(() => GL.backend);
       if (backend !== 'webgpu') throw new Error(`the renderer is ${backend}: its textures do not stream, so this proves nothing`);
+      await H.evaluate(n => { window.__row = n; }, fresh ? 'Title Row 1' : 'Title Row 0');
       await H.evaluate(WATCH);
       const titleAt = await H.evaluate(() => performance.now());
-      if (way === 'new') await begin(); else await press('Title Row 0');
+      if (fresh) { if (way === 'stalled') holds = []; await begin(); } else await press('Title Row 0');
       const pressedAt = await H.evaluate(() => performance.now());
       await H.waitForFunction(() => window.__room.gone > 0, null, { timeout: 90000, polling: 'raf' }).catch(async () => {
         throw new Error(`the title never went (${await H.evaluate(() => window.__room.lost)} frames had no node of that name)`); });
       const bytes1 = came;
+      if (way === 'stalled') {
+        const s = await H.evaluate(() => { const W = window.__room, l = W.line.filter(x => x[0] <= W.gone); let at = l.length ? l[0][0] : 0;
+          for (let k = 1; k < l.length; k++) if (l[k][1] !== l[k - 1][1] || l[k][2] !== l[k - 1][2]) at = l[k][0];
+          return { left: W.first.mesh.length + W.first.base.length, quiet: W.gone - at, says: W.says }; });
+        const held = await H.evaluate(p => window.__room.gone - p, pressedAt);
+        if (!s.left) r.fail(`${tag}: everything had come before the host stalled, so this proves nothing`);
+        else if (held > 32000 || s.quiet < 7000) r.fail(`${tag}: the title went ${Math.round(held)} ms after the press, ${Math.round(s.quiet)} ms after the last thing came, want 8 s of nothing new, 32 s at most`);
+        else r.ok(`${tag}: with ${s.left} things still missing the title went ${Math.round(held)} ms after the press, ${Math.round(s.quiet)} ms after the last of them came`);
+        const back = holds; holds = null;
+        for (const q of back) q.continue().catch(() => {});
+        await H.waitForFunction(() => { const m = window.__room.missing(); return !m.mesh.length && !m.base.length; }, null, { timeout: 120000, polling: 250 })
+          .then(() => r.ok(`${tag}: the host answers again, and all of it comes`), async () => r.fail(`${tag}: the host answers again, still missing: ` + await H.evaluate(() => { const m = window.__room.missing(); return m.mesh.concat(m.base).slice(0, 6).join(', '); })));
+        return;
+      }
 
       // ---- all the way round, at once; then the same again when all has come ----
       const heading = () => H.evaluate(() => { const b = Module._bliss_camera_basis() >> 2, F = Module.HEAPF32; return Math.atan2(F[b + 6], F[b + 8]); });
@@ -227,7 +253,7 @@ const WATCH = () => {
       else r.fail(`${tag}: the view did not turn as asked (${Math.max(a.off, b.off).toFixed(2)} rad off): the pictures do not show the room all round`);
 
       // ---- what was there ----
-      const w = await H.evaluate(() => { const W = window.__room; return { gone: W.gone, packs: W.packs, first: W.first, line: W.line, back: W.back, now: W.missing() }; });
+      const w = await H.evaluate(() => { const W = window.__room; return { gone: W.gone, packs: W.packs, first: W.first, line: W.line, says: W.says, back: W.back, now: W.missing() }; });
       const m = w.first, late = w.line.filter(x => x[1] || x[2]).pop(), fine = w.line.filter(x => x[3]).pop();
       const list = v => v.slice(0, 6).join(', ') + (v.length > 6 ? ', ...' : '');
       console.log(`  (${tag}: the title up at ${Math.round(titleAt)} ms, held ${Math.round(w.gone - pressedAt)} ms after the press; ${MB(bytes1 - bytes0)} received by then, ${w.packs} whole packs asked for;` +
@@ -237,6 +263,10 @@ const WATCH = () => {
       if (m.wanted < 50) r.fail(`${tag}: the rooms want only ${m.wanted} things: the list was not ready, so this proves nothing`);
       else if (!m.mesh.length && !m.base.length) r.ok(`${tag}: all ${m.wanted} things the room wants are there as the title goes`);
       else r.fail(`${tag}: as the title goes, of ${m.wanted} things the room wants ${m.base.length} have no base texture (${list(m.base)}) and ${m.mesh.length} no mesh (${list(m.mesh)})`);
+      const pct = w.says.map(t => /(\d+)%/.exec(t)).filter(Boolean).map(x => +x[1]);
+      console.log(`  (${tag}: the row said ${w.says.slice(0, 3).concat(w.says.length > 3 ? ['...', w.says[w.says.length - 1]] : []).map(t => `"${t}"`).join(' ') || 'nothing'})`);
+      if (pct.some((p, i) => i && p < pct[i - 1])) r.fail(`${tag}: the percentage went back: ${pct.join(' ')}`);
+      if (w.gone - pressedAt > 1000 && !pct.length) r.fail(`${tag}: the title held over a second and the row gave no percentage`);
       if (w.back) r.fail(`${tag}: the title came back`);
       if (w.now.mesh.length || w.now.base.length) r.fail(`${tag}: still missing at the end: ${list(w.now.mesh.concat(w.now.base))}`);
       // (the eye adapts to the light meanwhile: each point against its neighbours in proportion, as in e2e_continue_quick.js)
@@ -259,7 +289,7 @@ const WATCH = () => {
     } finally { await ctx.close(); }
   };
 
-  try { for (const way of WAYS) for (const s of SPEEDS) await run(way, s); }
+  try { for (const way of WAYS) for (const s of way === 'stalled' ? SPEEDS.slice(-1) : SPEEDS) await run(way, s); }
   finally { await browser.close(); await srv.close(); }
   console.log(r.failures.length ? `FAILED: ${r.failures.length}` : 'PASS');
   process.exit(r.failures.length ? 1 : 0);
