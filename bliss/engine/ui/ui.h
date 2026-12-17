@@ -131,6 +131,10 @@ enum UiField : int {
     // APPENDED (2026-12-16): the border's dash length, px (UiImage.border_dash, 0 = solid), and a button
     // without the shell's own hover and press look (UiButton.plain)
     UIF_BORDER_DASH, UIF_BUTTON_PLAIN,
+    // APPENDED (2026-12-16): a scroll viewport's bar colour (white by default)
+    UIF_BAR_R, UIF_BAR_G, UIF_BAR_B,
+    // APPENDED (2026-12-16): a text area's selection colour
+    UIF_SEL_R, UIF_SEL_G, UIF_SEL_B,
     UIF_COUNT,
 };
 
@@ -350,6 +354,7 @@ struct UiTextAreaState {
     i32 line_height = 1300;    // milli x the text size
     i32 scroll_y = 0;          // milli REFERENCE px: the view's top, clamped by solve()
     i32 commit_idx = 0;        // FIELD_STRING: the event pushed when the field LOSES FOCUS (any way)
+    i32 sel_r = 290, sel_g = 565, sel_b = 886;   // milli: the selection's colour (APPENDED 2026-12-16)
     // ---- runtime ----
     char placeholder[64] = {};
     char change[24] = {};
@@ -376,6 +381,8 @@ struct UiScrollState {
     // How far one wheel notch moves it. A field and not a constant because
     // "one notch" is a different distance in a chat log and in a map of tiles.
     i32 wheel_step = 60000;
+    // THE BAR'S COLOUR, milli (a text area's bar takes its text's colour). APPENDED 2026-12-16.
+    i32 bar_r = 1000, bar_g = 1000, bar_b = 1000;
     // ---- runtime: MEASURED from the children, in reference px ----
     float content_w = 0, content_h = 0;
 };
@@ -435,9 +442,11 @@ struct UiTextStyleState {
 //      a shell can draw a scrollbar from the same numbers the layout used,
 //      instead of calling back per node per frame to ask.
 // [41..46] the node's transform (rotation), layout to screen
+// (a scroll viewport has no text: its fg, [9..11], is its scroll bar's colour)
 // [47] letter spacing, em of the text size
 // [48] border dash length (0 = solid)
-inline constexpr int UI_DRAW_FLOATS = 49;
+// [49..51] a text area's selection colour rgb (0 for any other node)
+inline constexpr int UI_DRAW_FLOATS = 52;
 
 struct RichStore;
 
@@ -629,6 +638,10 @@ public:
     void set_caret(int node, int byte_index, bool extend);
     int  caret_of(int node) const;         // -1 if not an input
     const char* placeholder_of(int node) const;
+    // THE STRINGS OF A FIELD MADE AT RUN TIME: its hint (63 bytes), and the event it pushes (23 bytes): a
+    // button's click, a text field's submit, a text area's commit (0), change (1) or submit (2).
+    void set_placeholder(int node, const char* s);
+    void set_event_of(int node, int which, const char* name);
 
     // ---- the text area (UiTextArea; see the state struct above) -----------------
     // Its layout, as of the last solve (lines are byte ranges of text_of); null if not one.
