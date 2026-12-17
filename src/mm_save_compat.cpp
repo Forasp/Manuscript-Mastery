@@ -281,7 +281,7 @@ int follow_moved_furniture() {
     int went = 0;
     for (u32 i = 0, n = T.item >= 0 ? comps.instance_count(u32(T.item)) : 0; i < n; ++i) {
         const auto* it = static_cast<const ItemState*>(comps.instance_state(u32(T.item), i));
-        if (it->mode != IM_LOOSE) continue;
+        if (it->mode != IM_LOOSE && it->mode != IM_FALLING) continue;           // (one still settling when saved is falling)
         const int e = comps.instance_entity(u32(T.item), i);
         const Vec3fp at = in_world(e) ? world_pos(e) : game::W_entities().local(e).pos;
         for (const Moved& m : MOVED) {

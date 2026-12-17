@@ -2287,9 +2287,9 @@ int main() {
         std::printf("mm_slice: %d checks, %d failed\n", g_checks, g_fail);
         return g_fail;
     }
-    if (const char* wk = std::getenv("MM_SLICE_WALK_ONLY"); wk && *wk == '1') {   // (the house on foot, and the table moved since)
+    if (const char* wk = std::getenv("MM_SLICE_WALK_ONLY"); wk && (*wk == '1' || *wk == '2')) {   // (the house on foot, and the table moved since; 2: the table alone)
         moved_table_check();
-        house_walk();
+        if (*wk == '1') house_walk();
         std::printf("mm_slice: %d checks, %d failed\n", g_checks, g_fail);
         return g_fail;
     }
