@@ -96,6 +96,13 @@ const bad = m => { console.error('  FAIL — ' + m); failures++; };
         rec.skipped.length < 6 ? ok('not found on the page: ' + (rec.skipped.join(', ') || 'nothing')) : bad('not found on the page: ' + rec.skipped.join(', '));
       }
     }
+    {   // under the page's frame cap only the frames drawn are frames
+      await g.evaluate(() => { GFX.cap = 30; GFX.due = 0; });
+      const rec = await run(null), q = FS.split(rec);
+      await g.evaluate(() => { GFX.cap = 0; GFX.due = 0; });
+      q.cap === 30 && rec.frames.length > 70 && rec.frames.length < 140 && q.ordinary > 28 ? ok(`capped at 30: ${rec.frames.length} frames in 4 s, the ordinary one ${q.ordinary.toFixed(1)} ms`)
+        : bad(`capped at 30: ${rec.frames.length} frames in 4 s, the ordinary one ${q.ordinary.toFixed(1)} ms, cap read as ${q.cap}`);
+    }
     await g.evaluate(() => { GFX.gpuT.length = 0; });
     await g.waitForTimeout(1500);
     const theirs = await g.evaluate(() => GFX.gpuT.length);
