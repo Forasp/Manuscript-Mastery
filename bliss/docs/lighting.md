@@ -1345,7 +1345,8 @@ rooms are predicted by the region boundary's own rule.
   - one that has just come one portal near, behind them;
   - clips go to the audio clip queue (`bliss_audio.js`). The scene prewarm also decodes only
     drawn and near rooms' clips; a clip further off loads when it is first played.
-- **Missing assets.** A mesh not loaded yet draws as nothing (`glMeshFor` gives -1). A material
+- **Missing assets.** A mesh not loaded yet draws as nothing and casts no shadow (`glMeshFor` gives
+  -1). The editor draws the placeholder cube for it instead, so an author sees what is missing. A material
   draws with its colours and no maps until its images stream in. A late mesh is drawn from the
   frame it arrives (the mesh cache, LODs and cube shadows are refreshed).
 - **`window.BLISS_STREAM`** has the counts (`stats`: requested, loaded, failed, late) and

@@ -1899,8 +1899,18 @@ const BlissLighting = (() => {
     const st = A.stats; st.lodInstances = [0, 0, 0, 0, 0, 0];
     for (let c = 0; c < cmds; c++) {
       const tIdx = drawList[1 + c * 3];
-      const base = meshes[meshFor(tIdx)] || meshes[0];
+      const base = meshes[meshFor(tIdx)] || null;
       const chain = [base];
+      if (!base) {
+        // NOT HERE (2026-12-17): not drawn, and no shadow, and no part of the room's box (it was the placeholder cube)
+        chains[c] = chain;
+        for (let k = drawList[2 + c * 3], e = k + drawList[3 + c * 3]; k < e; k++) {
+          const o = k * INST_FLOATS;
+          sph[k * 4] = inst[o]; sph[k * 4 + 1] = inst[o + 1]; sph[k * 4 + 2] = inst[o + 2]; sph[k * 4 + 3] = 0;
+          A.cmdOf[k] = c; A.castOf[k] = 0; A.inView[k] = 0; A.lodOf[k] = 0;
+        }
+        continue;
+      }
       const more = X.lods ? X.lods(tIdx) : null;
       if (more) for (const slot of more) {
         const lm = meshes[slot];
@@ -3005,7 +3015,7 @@ const BlissLighting = (() => {
     const baseOf = A.baseOf || (A.baseOf = []);
     baseOf.length = cmds;
     for (let c = 0; c < cmds; c++) {
-      baseOf[c] = meshes[meshFor(drawList[1 + c * 3])] || meshes[0];
+      baseOf[c] = meshes[meshFor(drawList[1 + c * 3])] || null;
       const first = drawList[2 + c * 3], count = drawList[3 + c * 3];
       for (let k = first; k < first + count; k++) A.cmdOf[k] = c;
     }
