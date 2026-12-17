@@ -157,6 +157,7 @@ bool load_voice_rules(Catalog& cat, const JDoc& d, const JVal* v, char* err) {
                 if (g.room < 0) { std::snprintf(err, 256, "voice: %s: no room \"%s\"", g.id.c_str(), r); return false; }
             }
             strings(d, d.get(p, "near"), g.near_);
+            g.entrance = d.flag(p, "entrance", false);
             g.radius_mm = int32_t(d.num(p, "radius_mm", g.radius_mm));
             g.height_mm = int32_t(d.num(p, "height_mm", g.height_mm));
             g.from_above_mm = int32_t(d.num(p, "from_above_mm", 0));
@@ -177,8 +178,8 @@ bool load_voice_rules(Catalog& cat, const JDoc& d, const JVal* v, char* err) {
                 g.set_down = cat.find_item(it);
                 if (g.set_down < 0) { std::snprintf(err, 256, "voice: %s: no item \"%s\"", g.id.c_str(), it); return false; }
             }
-            if (k ? (g.when < 0 && g.use_of.empty() && g.set_down < 0) : (g.room < 0 || g.near_.empty())) {
-                std::snprintf(err, 256, "voice: %s: %s", g.id.c_str(), k ? "an event becomes, is a use_of or a set_down" : "a place has a room and something near");
+            if (k ? (g.when < 0 && g.use_of.empty() && g.set_down < 0) : (g.room < 0 || g.near_.empty() != g.entrance)) {
+                std::snprintf(err, 256, "voice: %s: %s", g.id.c_str(), k ? "an event becomes, is a use_of or a set_down" : "a place has a room, and something near or is its entrance");
                 return false;
             }
             for (const JVal* u = d.first(d.get(p, "lines")); u; u = d.next(u)) {
@@ -296,7 +297,12 @@ void Narration::place(int group, bool near_now, int above_mm, float dt, const Na
     if (!s.seen) {
         s.seen = true;
         s.true_ms = holds ? 1e9f : 0.f;                // (held before we looked: settled long since)
-        if (near_now) { s.here = s.used = true; s.visits = 1; }          // (a world begun here: that is not coming to it)
+        if (near_now) {                                // a world begun here: that is not coming to it ...
+            s.here = s.used = true;
+            s.visits = 1;
+            if (g.entrance)                            // ... but a ROOM whose speech the keeper has not heard yet still says it
+                s.used = std::any_of(g.uses.begin(), g.uses.end(), [&](const VoiceUse& u) { return was_heard(d_.lines[size_t(u.line)], w); });
+        }
     }
     else s.true_ms = holds ? s.true_ms + dt : 0.f;
     s.above_ms = g.from_above_mm > 0 && above_mm >= g.from_above_mm ? 0.f : s.above_ms + dt;

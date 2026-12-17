@@ -19,6 +19,7 @@ Flett's narration: 258 recorded lines, 178 minutes, spoken at moments in the hou
 - **A book:** a volume of one of 87 works is closed after at least 3 s of reading. It brings the work's next line.
 - **Shelving:** after ten minutes without a line, putting one of those volumes in its place brings its next line too, read or not.
 - **A place:** the keeper stands by it for a couple of seconds, once an arrival. An arrival is new after a minute away, and a game begun beside a place has not come to it yet. Second lines need a later visit.
+- **Entering a room** (a place with `"entrance": true` and no `near`): by any door, wherever the keeper walks next. It comes 2 to 4 s after the journey's fade and the message that came with the room. A game continued in the room brings it too, if none of its lines has been heard; so does the next time in, if the keeper left before its turn.
 - **An event:** the letter of appointment is set down, a night is slept in the keeper's bed, an ending is tried, or New Game Plus finishes its first room.
 
 A triggered line plays at once, unless something holds it back. **Never** while the keeper is reading, in a menu, at a puzzle (and 12 s after), or under a curse.

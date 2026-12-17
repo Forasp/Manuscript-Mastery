@@ -4,7 +4,7 @@
 // Data: voice_lines.json (generated: the lines, their timed captions, the works that bring them) and voice_rules.json (by
 // hand: the timing, the places, the events, the gates). Three things OFFER a line:
 //   * a WORK: one of its volumes is closed after reading -- or, after a long quiet, shelved
-//   * a PLACE: the keeper comes to stand there, once an arrival
+//   * a PLACE: the keeper comes to stand there, once an arrival; or a whole room, its ENTRANCE: the keeper comes into it
 //   * an EVENT: a condition comes to hold, a thing is used, a thing is set down
 // An offered line QUEUES, in the order of the triggers, and speaks as soon as it may: never while the keeper is busy (reading, a
 // menu, a puzzle, a curse), and never over another line, sounding or held -- it follows that one `follow_ms` after its end.
@@ -53,6 +53,7 @@ struct VoiceGroup {
     // a place
     std::vector<std::string> near_;    // objects by name: near any of them
     int32_t radius_mm = 2500, height_mm = 2500;   // level, and up or down from it
+    bool entrance = false;             // the room itself, by whichever door; a game taken up in it counts, until its first line is heard
     int32_t from_above_mm = 0;         // only just come down from at least this far above it
     int32_t dwell_ms = 0, settle_ms = 0;          // stood there this long; `when` has held this long
     int32_t when = -1;                 // a place's condition; an event's: it comes to hold
