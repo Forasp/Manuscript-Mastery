@@ -1735,6 +1735,61 @@ static void test_input_touch_zones() {
     CHECK(in.device() == DEV_KBM);
 }
 
+// A DRAG ZONE under the UI turns a view; a finger that stays where it landed is a tap, on either side
+static void test_input_touch_taps() {
+    TEST("input: a drag zone's motion, a tap against a drag, zones under the UI, two fingers at once");
+    InputSystem in;
+    const u16 fwd = in.register_action("Fwd"), point = in.register_action("Point");
+    in.bind(input_hash("PadLStickUp"), fwd); in.bind(input_hash("TouchPoint"), point);
+    TouchZone st; st.kind = ZONE_STICK; st.rect[2] = 400; st.rect[3] = 400; st.travel = 60; st.under_ui = st.taps = true;
+    st.codes[0] = input_hash("PadLStickUp"); st.codes[1] = input_hash("PadLStickDown");
+    st.codes[2] = input_hash("PadLStickLeft"); st.codes[3] = input_hash("PadLStickRight");
+    in.touch_zone_set(0, st);
+    TouchZone dr; dr.kind = ZONE_DRAG; dr.rect[0] = 400; dr.rect[2] = 400; dr.rect[3] = 400; dr.under_ui = dr.taps = true;
+    in.touch_zone_set(1, dr); in.touch_zone_set(2, dr);
+    in.swap_frame(0.0);
+    // the UI is asked first: the contact is free until it has declined
+    CHECK(in.feed_touch(1, TOUCH_DOWN, 600, 200) == -1 && in.touch_count() == 1);
+    CHECK(in.feed_touch_under(1, 600, 200) == 1 && in.touch_count() == 0);
+    // a finger's tremor is neither a drag nor the end of a tap; it rests, for as long as it does
+    in.feed_touch(1, TOUCH_MOVE, 605, 203); in.swap_frame(100.0);
+    TouchTap t;
+    CHECK(in.touch_drag_x() == 0.f && in.touch_resting(&t) && t.x == 600.f && t.ms == 100.f);
+    in.feed_touch(1, TOUCH_UP, 605, 203); in.swap_frame(116.0);
+    CHECK(in.touch_tap_count() == 1 && in.touch_tap(0).x == 600.f && in.touch_tap(0).y == 200.f && in.touch_tap(0).ms == 100.f);
+    CHECK(!in.touch_resting(nullptr) && !in.held(point));
+    in.swap_frame(132.0);
+    CHECK(in.touch_tap_count() == 0);                       // for one frame
+    // a drag: no jump by the slop, then pixel for pixel, off the zone too; and it ends in no tap
+    in.feed_touch(2, TOUCH_DOWN, 600, 200); in.feed_touch_under(2, 600, 200);
+    in.feed_touch(2, TOUCH_MOVE, 612, 200); in.swap_frame(148.0);
+    CHECK(in.touch_drag_x() == 0.f && !in.touch_resting(nullptr));
+    in.feed_touch(2, TOUCH_MOVE, 632, 195); in.feed_touch(2, TOUCH_MOVE, 300, 190); in.swap_frame(164.0);
+    CHECK(in.touch_drag_x() == -312.f && in.touch_drag_y() == -10.f);
+    // while it looks, the other thumb walks, and a third finger taps
+    in.feed_touch(3, TOUCH_DOWN, 100, 300); CHECK(in.feed_touch_under(3, 100, 300) == 0);
+    in.feed_touch(3, TOUCH_MOVE, 100, 293); in.swap_frame(180.0);
+    CHECK(!in.held(fwd) && in.touch_drag_x() == 0.f);
+    in.feed_touch(3, TOUCH_MOVE, 100, 250); in.swap_frame(196.0);
+    CHECK(in.held(fwd));
+    in.feed_touch(4, TOUCH_DOWN, 700, 100); CHECK(in.feed_touch_under(4, 700, 100) == 2);
+    in.feed_touch(4, TOUCH_UP, 700, 100); in.feed_touch(2, TOUCH_UP, 300, 190); in.feed_touch(3, TOUCH_UP, 100, 250); in.swap_frame(212.0);
+    CHECK(in.touch_tap_count() == 1 && in.touch_tap(0).x == 700.f && !in.held(fwd));
+    // a thumb that only touched the stick's side is a tap there
+    in.feed_touch(5, TOUCH_DOWN, 50, 60); in.feed_touch_under(5, 50, 60);
+    in.feed_touch(5, TOUCH_UP, 52, 61); in.swap_frame(228.0);
+    CHECK(in.touch_tap_count() == 1 && in.touch_tap(0).x == 50.f);
+    // one the OS took, a zone cleared under it, the focus lost: no tap
+    in.feed_touch(6, TOUCH_DOWN, 600, 60); in.feed_touch_under(6, 600, 60); in.feed_touch(6, TOUCH_CANCEL, 600, 60);
+    in.feed_touch(7, TOUCH_DOWN, 600, 60); in.feed_touch_under(7, 600, 60); in.touch_zone_clear(1); in.feed_touch(7, TOUCH_UP, 600, 60);
+    in.feed_touch(8, TOUCH_DOWN, 600, 60); in.feed_touch_under(8, 600, 60); in.release_all(); in.feed_touch(8, TOUCH_UP, 600, 60);
+    in.swap_frame(244.0);
+    CHECK(in.touch_tap_count() == 0 && !in.touch_resting(nullptr));
+    // nowhere to go: it stays free, the shell makes it the pointer
+    in.touch_zones_clear();
+    CHECK(in.feed_touch(9, TOUCH_DOWN, 600, 60) == -1 && in.feed_touch_under(9, 600, 60) == -1 && in.touch_count() == 1);
+}
+
 // THE PLAYER'S PAD TUNING (input.h): the defaults are the old deadzone exactly; deadzone, outer
 // and curve shape the stick (its codes, stick(), its axes); a stick's sensitivity and invert reach
 // its AXIS output only; the triggers' deadzone and press point; bumpers and triggers as actions
@@ -4452,6 +4507,7 @@ int main() {
     test_input_contexts();
     test_input_pads();
     test_input_touch_zones();
+    test_input_touch_taps();
     test_input_nav_layer();
     test_input_pad_tuning();
     test_input_axes();
