@@ -82,9 +82,9 @@ static void house_walk() {
         }
         // every place walked to from there; the room's own ladders and flights, once walked to, are taken
         std::set<int> taken, far_doors(doors.begin(), doors.end());
-        const auto walk_all = [&](std::vector<Vec3fp>& places, std::set<int>& left) {
+        const auto walk_all = [&](std::vector<Vec3fp>& places, std::set<int>& left, const Vec3fp& from) {
             std::unordered_map<i64, int> have;
-            std::vector<Vec3fp> starts{ visit.in };
+            std::vector<Vec3fp> starts{ from };
             taken.clear();
             for (size_t s = 0; s < starts.size(); ++s) {
                 if (!have.count(walked_key(starts[s]))) for (const Vec3fp& p : walk_stairs_too(starts[s])) if (have.emplace(walked_key(p), 1).second) places.push_back(p);
@@ -103,7 +103,7 @@ static void house_walk() {
             }
         };
         std::vector<Vec3fp> places;
-        walk_all(places, far_doors);
+        walk_all(places, far_doors, visit.in);
         // ---- on through the doors reached ----
         for (int de : doors) {
             if (far_doors.count(de)) continue;
@@ -169,20 +169,77 @@ static void house_walk() {
             }
             if (!ok) fault("the thing to use,", e);
         }
-        // ---- and at 0.8 m: what a narrow gap alone lets through (said, not failed) ----
-        std::vector<Vec3fp> wide;
-        std::set<int> wide_left(doors.begin(), doors.end());
-        P(g_pl)->radius = 400;
-        walk_all(wide, wide_left);
-        P(g_pl)->radius = radius;
-        for (int de : wide_left) if (!far_doors.count(de)) std::printf("  TIGHT: %s | %s only by a gap under 0.8 m\n", room, object_name(de));
-        if (float(wide.size()) < 0.8f * float(places.size())) std::printf("  TIGHT: %s | %d places at 0.6 m, %d at 0.8 m\n", room, int(places.size()), int(wide.size()));
+        // ---- HOW WIDE THE WAYS ARE: what lies behind a gap under 0.8 m fails; under 1.2 m it is named with its width (MM_SLICE_WALK_WIDTHS=1 measures it
+        //      by 0.1 m; without, at 0.8 m alone). The wider a body walks, the more it is kept out of; what it loses lies behind the gap ----
+        bool narrow = false;
+        {
+            std::vector<char> lost(places.size(), 0);
+            static const bool widths = std::getenv("MM_SLICE_WALK_WIDTHS") != nullptr;
+            for (const i32 wide : { 800, 900, 1000, 1100, 1200 }) {
+                if (wide > 800 && !widths) break;
+                P(g_pl)->radius = wide / 2;
+                // (from where that body fits nearest the way in: the arrival itself may be close to its door)
+                Vec3fp from = visit.in;
+                float nearest = 1e9f;
+                for (const Vec3fp& q : places) {
+                    const float d = std::hypot(stuck_f(q.x - visit.in.x), stuck_f(q.z - visit.in.z)) + std::fabs(stuck_f(q.y - visit.in.y)) * 4.f;
+                    if (d < nearest && d < 3.f && physics().body_fits(q, milli_fp(wide / 2))) { nearest = d; from = q; }
+                }
+                std::vector<Vec3fp> reached;
+                std::set<int> left(doors.begin(), doors.end());
+                walk_all(reached, left, from);
+                P(g_pl)->radius = radius;
+                // a place is lost when no place of the wide walk is within a wide body's own reach of it
+                std::unordered_map<i64, std::vector<int>> by;
+                const auto at_ = [](const Vec3fp& q, int a, int b) { return (i64(std::floor(stuck_f(q.x))) + a) * 1000003 + i64(std::floor(stuck_f(q.z))) + b; };
+                for (int k = 0; k < int(reached.size()); ++k) by[at_(reached[k], 0, 0)].push_back(k);
+                std::vector<int> gone;
+                for (int k = 0; k < int(places.size()); ++k) {
+                    if (lost[k]) continue;
+                    bool near_ = false;
+                    for (int a = -1; a <= 1 && !near_; ++a) for (int b = -1; b <= 1 && !near_; ++b)
+                        if (const auto g = by.find(at_(places[k], a, b)); g != by.end())
+                            for (int q : g->second)
+                                if (std::hypot(stuck_f(reached[q].x - places[k].x), stuck_f(reached[q].z - places[k].z)) < 0.95f && std::fabs(stuck_f(reached[q].y - places[k].y)) < 0.8f) { near_ = true; break; }
+                    if (!near_) { lost[k] = 1; gone.push_back(k); }
+                }
+                // ...in patches, the larger ones said: the first of a patch is the nearest to the way in, so about where the gap is
+                std::vector<char> done(gone.size(), 0);
+                for (size_t g = 0; g < gone.size(); ++g) {
+                    if (done[g]) continue;
+                    std::vector<size_t> patch{ g };
+                    done[g] = 1;
+                    float x0 = 1e9f, x1 = -1e9f, z0 = 1e9f, z1 = -1e9f;
+                    for (size_t h = 0; h < patch.size(); ++h) {
+                        const Vec3fp& q = places[gone[patch[h]]];
+                        x0 = std::min(x0, stuck_f(q.x)); x1 = std::max(x1, stuck_f(q.x)); z0 = std::min(z0, stuck_f(q.z)); z1 = std::max(z1, stuck_f(q.z));
+                        for (size_t o = 0; o < gone.size(); ++o)
+                            if (!done[o] && std::hypot(stuck_f(places[gone[o]].x - q.x), stuck_f(places[gone[o]].z - q.z)) < 0.65f && std::fabs(stuck_f(places[gone[o]].y - q.y)) < 0.6f) { done[o] = 1; patch.push_back(o); }
+                    }
+                    if (patch.size() < 20) continue;             // (under about 2 m2: a nook, not a way)
+                    const Vec3fp& q = places[gone[g]];
+                    // what stands round the gap: the nearest solid things about its middle
+                    std::set<std::string> round;
+                    for (int k = 0; k < 16; ++k) {
+                        const float o[3] = { stuck_f(q.x), stuck_f(q.y) + 0.7f, stuck_f(q.z) }, d[3] = { std::sin(float(k) * 0.3927f), 0.f, std::cos(float(k) * 0.3927f) };
+                        RayHit hit;
+                        if (physics().raycast(o, d, 1.3f, Q_STATIC, -1, &hit)) round.insert(object_name(ents.parent(hit.entity) >= 0 ? ents.parent(hit.entity) : hit.entity));
+                    }
+                    std::string by_;
+                    for (const std::string& n : round) if (by_.size() < 150) by_ += (by_.empty() ? "" : ", ") + n;
+                    std::printf("  %s: %s | under %.1f m wide near %.1f %.1f %.1f, between %s; behind it %d places, x %.1f to %.1f, z %.1f to %.1f\n", wide == 800 ? "NARROW" : "TIGHT", room,
+                                float(wide) / 1000.f, stuck_f(q.x), stuck_f(q.y), stuck_f(q.z), by_.c_str(), int(patch.size()), x0, x1, z0, z1);
+                    narrow |= wide == 800;
+                }
+            }
+        }
         int most = 0;
         const char* why = "";
         for (const auto& k : KNOWN) if (!std::strcmp(k.room, room)) { most = k.most; why = k.why; }
         std::printf("walk: %s, in by %s: %d places, %d doors, %d things cut off%s%s\n", room, visit.by.c_str(), int(places.size()), int(doors.size()), cut, cut && most ? " -- known: " : "", cut && most ? why : "");
         std::fflush(stdout);
         CHECK(!door_cut);
+        CHECK(!narrow || most);                                 // (a room already known not to be whole is said, not failed twice)
         CHECK(cut <= most);
         faults += cut;
     }
