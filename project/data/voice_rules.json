@@ -30,7 +30,7 @@
   "places": [
    { "id": "outer-doors", "room": "vestibule", "near": ["Outer Doors"], "radius_mm": 3000, "dwell_ms": 2000,
      "lines": ["vo_flett_vestibule_1", { "line": "vo_flett_vestibule_2", "later": true }] },
-   { "id": "off-the-gallery", "room": "reading-room", "near": ["Reading Room Stair_Grand_3m 1"], "radius_mm": 2500, "from_above_mm": 2000,
+   { "id": "enter-reading-room", "room": "reading-room", "entrance": true, "dwell_ms": 1000,
      "lines": ["vo_flett_reading_room_3", { "line": "vo_flett_reading_room_4", "later": true }] },
    { "id": "knife-lines", "room": "bindery", "near": ["Bindery Workbench"], "radius_mm": 2500, "dwell_ms": 2000,
      "lines": ["vo_flett_bindery_2", { "line": "vo_flett_bindery_3", "later": true }] },

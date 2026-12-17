@@ -125,7 +125,7 @@ void test_scene(const Catalog& cat) {
         want.insert(g.near_.begin(), g.near_.end());
         if (!g.use_of.empty()) want.insert(g.use_of);
     }
-    NCHECK(want.size() >= 26);
+    NCHECK(want.size() >= 25);
     const size_t named = want.size();
     FILE* f = std::fopen((std::string(MM_DATA_DIR) + "/../scenes/slice.bscene").c_str(), "rb");
     NCHECK(f != nullptr);
@@ -516,14 +516,82 @@ void test_places(const Catalog& cat) {
     NCHECK(c.out.started == 0);
     c.stand("clocks", 5);
     NCHECK(c.said("automaton_workshop_1"));
-    // coming down: only after having been up
-    House r(cat);
-    r.stand("off-the-gallery", 30);
+    // coming down: only after having been up (no place of the house asks it now: the globe, asked so)
+    Catalog& up = *new Catalog(cat);
+    const int globe = up.voice.find_group("great-globe");
+    up.voice.groups[size_t(globe)].from_above_mm = 2000;
+    up.voice.groups[size_t(globe)].dwell_ms = 0;
+    House r(up);
+    r.stand("great-globe", 30);
     NCHECK(r.out.started == 0);
-    r.f.room = r.group("off-the-gallery").room;
-    for (int i = 0; i < 100; ++i) r.n.place(cat.voice.find_group("off-the-gallery"), false, 3000, 100.f, r.w);
-    r.stand("off-the-gallery", 3);
-    NCHECK(r.said("reading_room_3"));
+    for (int i = 0; i < 100; ++i) r.n.place(globe, false, 3000, 100.f, r.w);
+    r.stand("great-globe", 3);
+    NCHECK(r.said("map_gallery_2"));
+    delete &up;
+}
+
+// A ROOM'S ENTRANCE: wherever the keeper walks in it; a game taken up in the room; a speech the keeper left before
+void test_entrances(const Catalog& cat) {
+    int entrances = 0;
+    for (const VoiceGroup& G : cat.voice.groups) {
+        if (!G.entrance) continue;
+        ++entrances;
+        NCHECK(G.kind == VOICE_PLACE && G.room >= 0 && G.near_.empty() && G.dwell_ms >= 500 && G.dwell_ms + cat.voice.t.calm_ms <= 4000);
+        NCHECK(std::find(cat.voice.quiet_rooms.begin(), cat.voice.quiet_rooms.end(), G.room) == cat.voice.quiet_rooms.end());
+        for (const VoiceGroup& O : cat.voice.groups) NCHECK(&O == &G || !O.entrance || O.room != G.room);      // one a room
+    }
+    NCHECK(entrances >= 1);
+    const char* id = "enter-reading-room";
+    const int g = cat.voice.find_group(id);
+    NCHECK(g >= 0);
+    if (g < 0) return;
+    House h(cat);                                                        // walked into: 2 to 4 s, then its line; once
+    h.stand(id, 1.9f);
+    NCHECK(h.out.started == 0);
+    h.stand(id, 2.1f);
+    NCHECK(h.said("reading_room_3"));
+    h.finish();
+    h.stand(id, 300);
+    NCHECK(h.out.started == 1);
+    h.leave(id, 70);
+    h.stand(id, 5);
+    NCHECK(h.said("reading_room_4"));                                    // a later visit's
+    const auto here_from_the_start = [&](House& c, float seconds) {
+        c.f.room = cat.voice.groups[size_t(g)].room;
+        for (float t = 0.f; t < seconds * 1000.f; t += 100.f) { c.n.place(g, true, 0, 100.f, c.w); c.out.run(100.f); c.n.tick(c.f, c.w, c.out); }
+    };
+    House c(cat);                                                        // CONTINUED in the room, its line not heard: it comes
+    here_from_the_start(c, 5);
+    NCHECK(c.said("reading_room_3"));
+    House k(cat);                                                        // ...and heard before: no second one for loading the game
+    k.w.heard_.insert(cat.voice.lines[size_t(cat.voice.find_line("vo_flett_reading_room_3"))].hash);
+    here_from_the_start(k, 60);
+    NCHECK(k.out.started == 0);
+    k.leave(id, 70);
+    k.stand(id, 5);
+    NCHECK(k.said("reading_room_4"));
+    House b(cat);                                                        // it waits behind the one speaking; the keeper goes; back in
+    b.n.book_closed(b.item("the-widows-wake.v1"), 8000, b.w);
+    b.run(3);
+    b.stand(id, 5);
+    NCHECK(b.out.started == 1 && b.n.queued() == 1);
+    b.f.room = cat.find_room("vestibule");
+    b.leave(id, 5);
+    NCHECK(b.n.queued() == 0);
+    b.finish();
+    b.run(9);
+    b.stand(id, 5);
+    NCHECK(b.said("reading_room_3"));
+    House m(cat);                                                        // never over a book, a menu or a puzzle: after them
+    m.f.busy = true;
+    m.stand(id, 30);
+    m.f.busy = false;
+    m.f.puzzle = true;
+    m.stand(id, 10);
+    NCHECK(m.out.started == 0);
+    m.f.puzzle = false;
+    m.stand(id, 15);
+    NCHECK(m.said("reading_room_3"));
 }
 
 void test_versions(const Catalog& cat) {
@@ -684,6 +752,7 @@ int test_narration(int* checks, const mm::Catalog& cat) {
     test_quiet(cat);
     test_gates(cat);
     test_places(cat);
+    test_entrances(cat);
     test_versions(cat);
     test_player(cat);
     test_endings(cat);
