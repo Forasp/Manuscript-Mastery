@@ -10,6 +10,8 @@ namespace mm {
 void touch_frame(bliss::InputSystem& in, bool play);
 bool touch_mode();                       // a finger was the last thing used (a key, the mouse or a pad ends it)
 bool touch_running();                    // the walking thumb is at the stick's edge
+bool touch_crouched();                   // the Crouch button is on: it stays so until pressed again
+void touch_draw(const float extra[3]);   // the stick under the thumb and the round buttons, on the play text's layer (menu::play_begin's extra)
 void touch_look(const bliss::InputSystem& in, float* yaw, float* pitch);      // radians the drag turns this frame, right and down
 
 // WHERE A FINGER POINTS THE HANDS: through the place it tapped, as the crosshair does through the middle

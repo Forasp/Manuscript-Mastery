@@ -2289,7 +2289,7 @@ bool mm_frame(double now_ms, float dt) {
     if (!blind) {
         f = (in.held(A.fwd) ? 1 : 0) - (in.held(A.back) ? 1 : 0);
         s = (in.held(A.right) ? 1 : 0) - (in.held(A.left) ? 1 : 0);
-        crouch = in.held(A.crouch);
+        crouch = in.held(A.crouch) || touch_crouched();
         sprint = (in.held(A.sprint) || touch_running()) && !crouch;
     }
     const int packed = pack_intent(f, s, crouch, sprint);

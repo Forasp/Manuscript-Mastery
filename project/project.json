@@ -175,7 +175,8 @@
     "physics_solver_colliders": 4096
   },
   "web": {
-    "boot_sprites": ["title_keyart", "title_lockup"]
+    "boot_sprites": ["title_keyart", "title_lockup"],
+    "turn_notice": "Turn your phone on its side to play."
   },
   "heaps": {
     "persistent": 8,

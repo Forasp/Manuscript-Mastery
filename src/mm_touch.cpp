@@ -5,13 +5,16 @@
 #include <cstring>
 
 #include "../bliss/engine/input/input.h"
+#include "../bliss/game/game_actions.h"
 #include "../bliss/game/player.h"
 #include "../bliss/game/world_api.h"
+#include "mm_menu_frame.h"
+#include "mm_view.h"
 
 namespace mm {
 namespace {
 
-enum Slot { WALK = 0, LOOK = 1, LOOK_2 = 2, LOOK_LEFT = 3, SLOTS = 4 };   // the engine's touch zones this game lays out
+enum Slot { WALK = 0, LOOK = 1, LOOK_2 = 2, LOOK_LEFT = 3, CROUCH = 4, TURN_IT = 5, CAST = 6, SLOTS = 7 };   // the engine's touch zones this game lays out
 constexpr float STICK_TRAVEL = 70.f;     // CSS px from where the thumb landed to the stick's edge
 constexpr float RUN_AT = 0.92f;          // of the travel
 constexpr float TAP_MS = 300.f;          // longer is a rest, and a rest does nothing
@@ -19,6 +22,25 @@ constexpr float TURN = 0.0049f;          // radians per CSS px: a swipe over a p
 constexpr float FINGER_PX = 20.f;        // CSS px from a fingertip's middle to its edge
 bool g_laid = false;
 bool g_tapped = false;
+
+// THE ROUND BUTTONS by the right thumb, CSS px from the corner of the screen's safe part: Crouch always, Turn while something is
+// held, Cast once a spell is chosen. Turn and Cast press their actions; Crouch is held by its key, so here it goes on and off
+constexpr float BUTTON = 56.f;
+struct Round { int slot; const char* word; const char* action; float right, bottom; };
+constexpr Round ROUND[] = { { CROUCH, "Crouch", nullptr, 14.f, 14.f }, { TURN_IT, "Turn", "Rotate", 84.f, 14.f }, { CAST, "Cast", "Cast", 14.f, 84.f } };
+bool g_crouched = false, g_crouch_down = false;
+bool wanted(const Round& b) {
+    const FrameView& v = frame_view();
+    if (!touch_mode() || v.reading >= 0) return false;
+    return b.slot == CROUCH || (b.slot == TURN_IT && v.holding >= 0) || (b.slot == CAST && v.spell >= 0);
+}
+void place(const Round& b, float out[2]) {                 // its upper left corner
+    float safe[4];
+    game::world_safe_area(safe);
+    const float* v = game::player_viewport_css();
+    out[0] = v[0] - safe[2] - b.right - BUTTON;
+    out[1] = v[1] - safe[3] - b.bottom - BUTTON;
+}
 
 bool look_y_inverted() {                 // (the player's own setting for looking up and down)
     for (int i = 0, n = game::world_input_action_count(); i < n; ++i)
@@ -35,7 +57,7 @@ bool touch_mode() { return game::world_input_device() == game::INPUT_TOUCH; }
 void touch_frame(bliss::InputSystem& in, bool play) {
     if (!play) {
         if (g_laid) for (int s = 0; s < SLOTS; ++s) in.touch_zone_clear(s);
-        g_laid = false;
+        g_laid = g_crouch_down = false;
         return;
     }
     const float* v = game::player_viewport_css();
@@ -56,7 +78,53 @@ void touch_frame(bliss::InputSystem& in, bool play) {
     r.rect[0] = half; r.rect[1] = 0.f; r.rect[2] = v[0] - half; r.rect[3] = v[1];
     in.touch_zone_set(LOOK, r);
     in.touch_zone_set(LOOK_2, r);
+    for (const Round& b : ROUND) {
+        if (!wanted(b)) { in.touch_zone_clear(b.slot); continue; }
+        bliss::TouchZone z2;
+        z2.kind = bliss::ZONE_BUTTON;
+        float at[2];
+        place(b, at);
+        z2.rect[0] = at[0]; z2.rect[1] = at[1]; z2.rect[2] = z2.rect[3] = BUTTON;
+        if (b.action) z2.action = game::game_action_id(b.action);
+        in.touch_zone_set(b.slot, z2);
+    }
+    bool down = false;
+    if (!in.touch_zone_state(CROUCH, nullptr, nullptr, nullptr, nullptr, &down)) down = false;
+    if (down && !g_crouch_down) g_crouched = !g_crouched;
+    g_crouch_down = down;
     g_laid = true;
+}
+
+bool touch_crouched() { return g_laid && touch_mode() && g_crouched; }
+
+void touch_draw(const float extra[3]) {
+    using namespace menu;
+    if (!g_laid || !touch_mode()) return;
+    const float k = extra[2] > 0.f ? extra[2] : 1.f;         // CSS px to one of the layer's; its left and top edge lie at -extra
+    const auto X = [&](float x) { return x / k - extra[0]; };
+    const auto Y = [&](float y) { return y / k - extra[1]; };
+    const auto disc = [&](float cx, float cy, float r, Rgb bg, float bg_a, float line_a) {
+        Box b;
+        b.bg = bg; b.bg_a = bg_a;
+        b.border = accent(); b.border_a = line_a; b.border_w = 1.5f / k;
+        b.radius = r / k;
+        panel(X(cx - r), Y(cy - r), 2.f * r / k, 2.f * r / k, b);
+    };
+    const bliss::InputSystem* in = game::player_input();
+    float cx = 0.f, cy = 0.f, kx = 0.f, ky = 0.f;
+    bool down = false;
+    if (in && in->touch_zone_state(WALK, &cx, &cy, &kx, &ky, &down) && down && (kx != 0.f || ky != 0.f)) {
+        disc(cx, cy, STICK_TRAVEL, PANEL, 0.3f, touch_running() ? 0.9f : 0.4f);
+        disc(cx + kx * STICK_TRAVEL, cy + ky * STICK_TRAVEL, 26.f, TEXT_HI, 0.5f, 0.f);
+    }
+    for (const Round& b : ROUND) {
+        if (!wanted(b)) continue;
+        float at[2];
+        place(b, at);
+        const bool on = b.slot == CROUCH && g_crouched;
+        disc(at[0] + BUTTON / 2.f, at[1] + BUTTON / 2.f, BUTTON / 2.f, on ? accent() : PANEL, on ? 0.9f : 0.7f, 0.5f);
+        label(X(at[0]), Y(at[1]), BUTTON / k, BUTTON / k, b.word, 13.f / k, on ? INK : TEXT_HI, CENTER, BODY, 1.f, 600);
+    }
 }
 
 bool touch_running() {

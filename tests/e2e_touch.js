@@ -5,6 +5,7 @@
 //   * a drag takes nothing; a finger held still takes nothing;
 //   * a tap on a book OFF the middle of the view takes it; one on the floor sets it down there; one on its place shelves it;
 //   * a tap beside the middle never asks for the pointer; the picture and the touches are the same size;
+//   * the round buttons: Turn, and Crouch on and off; held upright, the page asks to be turned;
 //   * a key ends touch mode, the next finger begins it again.
 // A screenshot at each step goes to --shots (default build/review-shots/touch). Fails on any console or page error, failed
 // request or HTTP error (tests/lib/e2e_game.js watchedPage).
@@ -141,6 +142,24 @@ const W = 844, H_ = 390;
     r.ok(`a tap on a book ${Math.round(at[0] - W / 2)} px beside the middle takes it`);
     await shot('06_taken');
 
+    // ---- the round buttons: Turn while a thing is held, Crouch on and off ----
+    {
+      const rot = () => H.evaluate(e => { const b = Module._bliss_entity_view() / 4 + e * 10; const F = typeof HEAPF32 !== 'undefined' ? HEAPF32 : Module.HEAPF32; return Array.from(F.subarray(b + 3, b + 7)); }, book);
+      const a0 = await rot();
+      await tap(W - 84 - 28, H_ - 14 - 28); await game.frames(H, 40);
+      const a1 = await rot(), same = Math.abs(a0.reduce((t, v, i) => t + v * a1[i], 0));
+      if (same < 0.999 && await held() === book) r.ok('the Turn button turns what is held'); else r.fail(`the Turn button: held ${await held()}, turned ${same}`);
+      const eye = () => H.evaluate(() => EYE[1]);
+      const e0 = await eye();
+      await tap(W - 14 - 28, H_ - 14 - 28); await game.frames(H, 60);
+      const e1 = await eye();
+      await shot('06_crouched');
+      await tap(W - 14 - 28, H_ - 14 - 28); await game.frames(H, 60);
+      const e2 = await eye();
+      if (e1 < e0 - 0.2 && Math.abs(e2 - e0) < 0.05) r.ok(`the Crouch button crouches until it is pressed again (the eye at ${e0.toFixed(2)}, ${e1.toFixed(2)}, ${e2.toFixed(2)} m)`);
+      else r.fail(`the Crouch button: the eye at ${e0}, ${e1}, ${e2}`);
+    }
+
     // ---- a tap on the floor sets it down there, not before the keeper ----
     {
       await game.cmd(H, OP.GOTO, pl, Math.round(centre[0] * 1000), 0, Math.round(centre[2] * 1000)); await game.frames(H, 30);
@@ -175,6 +194,17 @@ const W = 844, H_ = 390;
     await shot('08_shelved');
     const lies = await game.where(H, book), gap = Math.hypot(lies[0] - s[0], lies[1] - s[1], lies[2] - s[2]);
     if (await held() !== book && gap < 0.15) r.ok('a tap on its place puts it there'); else r.fail(`a tap on its place: held ${await held()}, the book ${gap.toFixed(2)} m from it`);
+
+    // ---- held upright: it asks to be turned, and takes the touches ----
+    {
+      const up_ = () => H.evaluate(() => getComputedStyle(document.getElementById('turnnote')).display !== 'none');
+      const before = await up_();
+      await H.setViewportSize({ width: H_, height: W }); await game.frames(H, 10);
+      await shot('09_upright');
+      const on = await up_();
+      await H.setViewportSize({ width: W, height: H_ }); await game.frames(H, 10);
+      if (!before && on && !(await up_())) r.ok('held upright the page asks to be turned, on its side it does not'); else r.fail(`the turn notice: ${before}, upright ${on}, after ${await up_()}`);
+    }
 
     // ---- the device ----
     const asked = await H.evaluate(() => PLOCK.refused + PLOCK.requests);
