@@ -31,6 +31,7 @@ void split(const char* s, Line* out) {
         const char* close = std::strchr(p, ']');
         const std::string cap(p + 1, close);
         std::snprintf(k.cap, sizeof(k.cap), "%s", cap == "LMB" ? "Click" : cap == "RMB" ? "Right click" : cap.c_str());
+        std::snprintf(k.key, sizeof(k.key), "%s", cap.c_str());
         const char* a = close + 1;
         while (*a == ' ') ++a;
         const char* e = a;
@@ -50,6 +51,8 @@ constexpr float MIDDLE = 960.f;
 constexpr Rgb CAP = hex(0x121114);
 std::string g_prompt, g_held, g_tip, g_said;
 float g_marker_top = -1.f;
+std::vector<Cap> g_caps;                          // (caps)
+float g_screen[3] = { 0.f, 0.f, 1.f };            // the design's left and top edge on the screen, and its scale, this frame
 float g_plate[4] = {};                            // the prompt's plate, as last drawn (tests)
 
 Box plate(float radius) {
@@ -70,6 +73,9 @@ void key(const Key& k, float x, float cy, float size) {
     panel(x, cy - CAP_H / 2.f, w, CAP_H, b);
     label(x, cy - CAP_H / 2.f, w, CAP_H, k.cap, CAP_SIZE, accent(), CENTER, DISPLAY);
     if (k.act[0]) label(x + w + CAP_GAP, cy - CAP_H / 2.f, width_of(k.act, size) + 8.f, CAP_H, k.act, size, TEXT_MID);
+    Cap c{ (x + g_screen[0]) * g_screen[2], (cy - CAP_H / 2.f + g_screen[1]) * g_screen[2], key_width(k, size) * g_screen[2], CAP_H * g_screen[2], {} };
+    std::snprintf(c.key, sizeof(c.key), "%s", k.key);
+    g_caps.push_back(c);
 }
 // a title in at most `most` lines of `max` wide. What does not fit ends in an ellipsis, and a set's volume keeps its number after it: it is told
 // by its name's end ("..., III.19")
@@ -224,7 +230,7 @@ void draw_chips(const float extra[2]) {
         if (!g_spell_icon.empty()) icon(g_spell_icon.c_str(), x + 27.f, y + 26.f, 26.f, accent());
         label(x + lead, y, nw + 8.f, 52.f, g_spell.c_str(), 20.f, TEXT_HI);
         if (cw > 0.f) label(x + lead + nw + 12.f, y, cw + 8.f, 52.f, g_spell_cost.c_str(), 18.f, SECOND);
-        if (kw > 0.f) { Key k{}; std::snprintf(k.cap, sizeof(k.cap), "%s", g_spell_key.c_str()); key(k, x + lead + nw + cw + 12.f, y + 26.f, 20.f); }
+        if (kw > 0.f) { Key k{}; std::snprintf(k.cap, sizeof(k.cap), "%s", g_spell_key.c_str()); std::snprintf(k.key, sizeof(k.key), "%s", k.cap); key(k, x + lead + nw + cw + 12.f, y + 26.f, 20.f); }
         say("Spell: " + g_spell + (g_spell_cost.empty() ? "" : "  (" + g_spell_cost + ")"));
     }
 }
@@ -332,6 +338,7 @@ bool tip_waits() { return messages_up() || !g_examine.body.empty() || voice_spea
 
 void frame(float dt_ms, bool page, bool menu) {
     g_said.clear();
+    g_caps.clear();
     static int gen = -1;                                  // (another world: what was said in the last one goes with it, but for an answer to a menu)
     if (gen != g_hands_scene_gen) {
         gen = g_hands_scene_gen;
@@ -356,6 +363,7 @@ void frame(float dt_ms, bool page, bool menu) {
     }
     float extra[3];
     if (!play_begin(extra)) return;
+    for (int k = 0; k < 3; ++k) g_screen[k] = extra[k];
     if (!page) {
         draw_chips(extra);
         if (!g_held.empty()) draw_held();
@@ -368,6 +376,7 @@ void frame(float dt_ms, bool page, bool menu) {
 }
 const char* debug_text() { return g_said.c_str(); }
 const float* debug_plate() { return g_plate; }
+int caps(const Cap** out) { *out = g_caps.data(); return int(g_caps.size()); }
 
 } // namespace play
 } // namespace mm
