@@ -2842,8 +2842,9 @@ def build(books_by_room, spec):
                 sockets = hf.read()
                 if b'SOCKET_Letter' in sockets:
                     obj('Keeper Hands Contract', (0, -100, 0))
-                if b'SOCKET_Small' in sockets:         # (the one-handed hold: hold_small, walk_small, sprint_small)
-                    obj('Keeper Hands Small', (0, -100, 0))
+                for hold in ('Thin', 'Small', 'Fist', 'Wide'):     # (the holds for things that are no books: src/logic/hold.h)
+                    if b'SOCKET_' + hold.encode() in sockets:
+                        obj(f'Keeper Hands {hold}', (0, -100, 0))
         except OSError:
             pass
         for k in range(1, 4):

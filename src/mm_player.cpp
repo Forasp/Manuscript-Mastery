@@ -20,6 +20,7 @@
 #include "mm_menu_frame.h"
 #include "mm_teach.h"
 #include "logic/hold.h"
+#include "logic/hold_art.h"
 #include "logic/spine_art.h"
 
 #include "../bliss/game/game_actions.h"
@@ -591,6 +592,15 @@ template <class F> void each_drawn_part(int e, F f) {
 // EVERY HELD FORM GRIPPED (FP-14, the playtest 2026-12-13: a scroll stood on end between open palms; art fb51cb3c): the
 // hold a thing takes, by its mesh -- 'd' duodecimo, 's' octavo, 'q' quarto (and a case), 'f' folio, 't' tablet, 'r' a
 // scroll; 0 a sheet or nothing. The stack's bottom book picks the hold (docs/hands-spec.md)
+// A THING THAT IS NO BOOK: art's row for its mesh, else its own word or its size (hold_kind); 0 a book, or while the hands lack that hold (it
+// keeps the book's hold it always had, never left hanging in the air)
+uint32_t g_holds = 0;                                        // the holds the hands have, a bit a HoldKind
+HoldKind thing_hold(int e, const char* mesh) {
+    const int own = hold_kind(e);
+    const HoldRow* row = hold_row(mesh);
+    const int k = row && (row->kind || row->form) ? int(row->kind) : own;
+    return k && (g_holds >> k & 1u) ? HoldKind(k) : HOLD_AUTO;
+}
 char hold_form(int e) {
     auto& comps = game::W_comps();
     static int f_mesh = -2;
@@ -599,8 +609,10 @@ char hold_form(int e) {
         const bliss::ComponentTypeDef& td = comps.type(u32(T.mesh));
         for (u32 i = 0; i < td.field_count; ++i) if (td.fields[i].name && !std::strcmp(td.fields[i].name, "mesh")) f_mesh = int(i);
     }
-    if (T.mesh < 0 || f_mesh < 0 || e < 0 || !comps.has(u32(T.mesh), e) || hold_kind(e)) return 0;     // (no book: thing_of, below)
+    if (T.mesh < 0 || f_mesh < 0 || e < 0 || !comps.has(u32(T.mesh), e)) return 0;
     const char* m = game::W_table().get_str(u32(comps.get_field(u32(T.mesh), e, u32(f_mesh))));
+    if (m) if (const HoldRow* row = hold_row(m); row && row->form) return row->form;
+    if (thing_hold(e, m)) return 0;                          // (no book, and the hands have its hold)
     if (!m || !std::strncmp(m, "SM_Doc_", 7)) return 0;
     if (std::strstr(m, "Scroll")) return 'r';
     if (std::strstr(m, "Duodecimo")) return 'd';
@@ -638,12 +650,14 @@ Held held_of(int e) {
     if (T.mesh < 0 || f_mesh < 0 || e < 0 || !comps.has(u32(T.mesh), e)) return r;
     const char* m = game::W_table().get_str(u32(comps.get_field(u32(T.mesh), e, u32(f_mesh))));
     if (!m) return r;
-    r.kind = HoldKind(hold_kind(e));
-    if (!std::strncmp(m, "SM_Doc_", 7)) { r.doc = true; r.kind = r.kind ? HOLD_FLAT : HOLD_AUTO; return r; }       // (its origin is its own middle)
+    const HoldRow* row = hold_row(m);
+    if (!std::strncmp(m, "SM_Doc_", 7) && !(row && row->form)) { r.doc = true; return r; }       // (its origin is its own middle)
+    r.kind = thing_hold(e, m);
     if (r.kind) {
         r.doc = r.kind == HOLD_FLAT;
         ItemBox b;
-        if (item_box(e, &b)) r.seat = hold_seat(r.kind, 2.f * b.half.x.to_float_presentation_only(), 2.f * b.half.y.to_float_presentation_only(), 2.f * b.half.z.to_float_presentation_only());
+        if (row && row->kind == r.kind) r.seat = row->seat;
+        else if (item_box(e, &b)) r.seat = hold_seat(r.kind, 2.f * b.half.x.to_float_presentation_only(), 2.f * b.half.y.to_float_presentation_only(), 2.f * b.half.z.to_float_presentation_only());
         return r;
     }
     // WHICH TURN READS UPRIGHT: logic/spine_art.h's table, by the mesh and the AUTHORED material (MeshRenderer field 6: a
@@ -823,6 +837,9 @@ void seat_on_stack(int e, float under, const Held& hd, const float* off = nullpt
     else game::world_attach_offset(e, under + hd.t / 2 + u, hd.h / 2 + l, t, 180, 0, 0);
 }
 
+const char* const HOLD_MARKS[HOLD_KINDS] = { "", "Keeper Hands Thin", "Keeper Hands Small", "Keeper Hands Fist", "", "Keeper Hands Wide" };
+const char* const HOLD_SOCKETS[HOLD_KINDS] = { "", "SOCKET_Thin", "SOCKET_Small", "SOCKET_Fist", "SOCKET_Letter", "SOCKET_Wide" };
+const char* const HOLD_CLIPS[HOLD_KINDS] = { "", "hold_thin", "hold_small", "hold_fist", "hold_letter", "hold_wide" };
 char g_held_material[256] = "";                  // (e2e: "<the held material wanted>|<the one set>", mm_debug_held_material)
 
 constexpr float TALL_SWING_M = 0.030f;           // taller than one case box by this: no reach that swings it (four thin books still reach)
@@ -831,14 +848,14 @@ constexpr float STACK_TOP_M = 0.100f;            // the tallest the hands hold a
 float g_hands_drop = 0.f;                        // (tests: how far down they are, m)
 void hands_frame(int pe, const PlayerState* p, const float* eye, float yaw, float pitch, float dt_ms) {
     static int hands = -2, stack_books[3] = { -1, -1, -1 }, stamp = -1;
-    static bool small = false;                    // the hands have the one-handed hold: SOCKET_Small, hold_small and its walk and sprint
     static bool contract = false;                 // art's held-item contract: zero rotation, each socket a book in place
     const int st = int(game::W_comps().instance_count(u32(T.player)));
     if (hands == -2 || st != stamp) {
         stamp = st;
         hands = find_object("Keeper Hands");
         contract = find_object("Keeper Hands Contract") >= 0;   // (authored only when the hands' mesh has SOCKET_Letter)
-        small = contract && find_object("Keeper Hands Small") >= 0;
+        g_holds = contract ? 1u << HOLD_FLAT : 0u;         // (the sheet's; the others where the scene build found their sockets)
+        if (contract) for (int k : { HOLD_THIN, HOLD_SMALL, HOLD_FIST, HOLD_WIDE }) if (find_object(HOLD_MARKS[k]) >= 0) g_holds |= 1u << k;
         for (int k = 0; k < 3; ++k) {
             char nm[32];
             std::snprintf(nm, sizeof(nm), "Hand Stack Book %d", k + 1);
@@ -944,7 +961,22 @@ void hands_frame(int pe, const PlayerState* p, const float* eye, float yaw, floa
     g_hands_drop = drop;
     const float up[3] = { std::sin(b) * std::sin(a), std::cos(b), std::sin(b) * std::cos(a) };
     // (finer than a millimetre: this near the eye one is two or three pixels, and the hands shivered as the view turned)
-    const float hands_at[3] = { eye[0] - up[0] * drop, eye[1] - up[1] * drop, eye[2] - up[2] * drop };
+    // THE STEP, WITH SOMETHING IN HAND (art's numbers: what the walk and sprint clips did to the wrists, whatever is held): a dip at each step
+    // and a sway over two, faded in and out with the pace; none with reduced motion. Empty hands have clips of their own
+    static float pace = 0.f, step_ms = 0.f, step_in = 0.f;
+    float dip = drop, sway = 0.f;
+    {
+        const bool run = pace > 2.6f;
+        const bool on = contract && p->held >= 0 && p->reading < 0 && pace > 0.3f && !game::world_reduced_motion();
+        step_in += ((on ? 1.f : 0.f) - step_in) * (dt_ms >= 200.f ? 1.f : dt_ms / 200.f);
+        step_ms = step_in > 0.01f ? std::fmod(step_ms + dt_ms / (run ? 333.f : 500.f), 4.f) : 0.f;      // (in steps)
+        static float big = 0.f;
+        big += ((run ? 1.f : 0.f) - big) * (dt_ms >= 200.f ? 1.f : dt_ms / 200.f);
+        dip += step_in * (0.008f + 0.008f * big) * std::fabs(std::sin(3.14159265f * step_ms));
+        sway = step_in * (0.004f + 0.002f * big) * std::sin(3.14159265f * step_ms / 2.f);
+    }
+    const float side[2] = { std::cos(a), -std::sin(a) };
+    const float hands_at[3] = { eye[0] - up[0] * dip + side[0] * sway, eye[1] - up[1] * dip, eye[2] - up[2] * dip + side[1] * sway };
     const float hands_rot[4] = { wy * xx, yy * wx, -yy * xx, wy * wx };
     game::world_set_world_pose_frame(hands, hands_at, hands_rot);
     // what is held: the held book on SOCKET_Stack, on top of the stack's stand-ins
@@ -1087,7 +1119,11 @@ void hands_frame(int pe, const PlayerState* p, const float* eye, float yaw, floa
     const float fwd[3] = { -std::cos(b) * std::sin(a), std::sin(b), -std::cos(b) * std::cos(a) }, right[3] = { std::cos(a), 0.f, -std::sin(a) };
     float top_at[3];                                       // about where the top of the stack is drawn
     for (int k = 0; k < 3; ++k) top_at[k] = eye[k] + fwd[k] * 0.45f - up[k] * 0.16f;
-    if (once && (drop_to > TALL_SWING_M || drop > TALL_SWING_M)) {
+    // (nor is a thing that is no book taken up with a book's moves: it goes straight to the hand, and from it)
+    static bool thing_was = false;
+    const bool things = (p->held >= 0 ? held_of(p->held).kind : HOLD_AUTO) != HOLD_AUTO || (p->held < 0 && thing_was);
+    thing_was = p->held >= 0 && held_of(p->held).kind != HOLD_AUTO;
+    if (once && (drop_to > TALL_SWING_M || drop > TALL_SWING_M || things)) {
         const bool from_bag = !std::strcmp(once, "bag_out"), taken = from_bag || !std::strncmp(once, "pickup_", 7), shelved = !std::strcmp(once, "reach_shelve");
         if (taken && p->held >= 0) {
             const ItemState* it = state_of<ItemState>(T.item, p->held);
@@ -1164,14 +1200,11 @@ void hands_frame(int pe, const PlayerState* p, const float* eye, float yaw, floa
     static int in_hand = -1;
     static bool in_grip = false;
     static Held in_hand_dims{ 0.028f, 0.23f, false };
-    // A THING THE HANDS HAVE NO HOLD FOR (a chair, a pillow; a key, until the hands have the one-handed hold) is never put on a book's
-    // socket: it stays where the sim carries it, before the keeper, and the hands are the empty ones
     const Held thing = held_of(p->held);
-    const bool afar = contract && p->held >= 0 && (thing.kind == HOLD_WIDE || (thing.kind == HOLD_SMALL && !small));
-    const bool one_hand = contract && p->held >= 0 && thing.kind == HOLD_SMALL && small;
-    const int want = p->held >= 0 && !afar ? p->held : -1;
+    const bool as_thing = p->held >= 0 && thing.kind != HOLD_AUTO;
+    const int want = p->held >= 0 ? p->held : -1;
     static const char* in_sock = nullptr;
-    const char* sock = grip ? "SOCKET_Grip_R" : one_hand ? "SOCKET_Small" : contract && thing.doc ? "SOCKET_Letter" : stack_socket;
+    const char* sock = as_thing ? HOLD_SOCKETS[thing.kind] : grip ? "SOCKET_Grip_R" : contract && thing.doc ? "SOCKET_Letter" : stack_socket;
     // (or let go of by a load, the same thing held before it and after: an attachment goes with the world it was made in)
     if (in_hand != want || reseat || in_grip != grip || (want >= 0 && in_sock != sock) || (want >= 0 && game::world_attached_to(want) != hands)) {
         if (in_hand >= 0 && game::world_attached_to(in_hand) == hands) each_drawn_part(in_hand, [](int x) { game::world_detach(x); });
@@ -1188,8 +1221,11 @@ void hands_frame(int pe, const PlayerState* p, const float* eye, float yaw, floa
             //  art's rig assumed the spine there, as on the stack sockets -- so it is turned 180 degrees about its height, +Y)
             // (fp-tests on 1fb973529, hands_1b: under the half turn the front cover faced the eye at a slant; the quarter
             //  turn the other way brings the spine round to where the cover was)
-            else if (in_hand_dims.kind && !grip) { const Seat& s = in_hand_dims.seat; game::world_attach_offset(x, s.x, s.y, s.z, s.rx, s.ry, s.rz); }
-            else if (in_hand_dims.kind == HOLD_SMALL) game::world_attach_offset(x, 0, in_hand_dims.seat.y, 0);     // (on its way up, as it stood)
+            else if (in_hand_dims.kind) {                  // (on its way there: `fly` is up, left and toward the eye)
+                const Seat& s = in_hand_dims.seat;
+                const bool on_way = fly_item >= 0 && in_hand_dims.kind != HOLD_FLAT;
+                game::world_attach_offset(x, s.x - (on_way ? fly[1] : 0.f), s.y + (on_way ? fly[0] : 0.f), s.z + (on_way ? fly[2] : 0.f), s.rx, s.ry, s.rz);
+            }
             else if (grip && !in_hand_dims.doc) game::world_attach_offset(x, 0, 0, 0, 0, -90, 0);
             else if (grip || in_hand_dims.doc || lone_scroll) game::world_attach_offset(x, 0, 0, 0);   // (the roll's own frame)
             // THE SPINES TOWARD THE PLAYER (design ruling, 2026-12-13: "they're held with the spine facing away from you, so you can't
@@ -1217,19 +1253,17 @@ void hands_frame(int pe, const PlayerState* p, const float* eye, float yaw, floa
                   one_shot ? one_shot : "-", loop_now[0] ? loop_now : "-");
     // (the pace eased EVERY frame, a one-shot playing or not -- fp-tests on 604bcdc9f: frozen during a pickup, it came back
     //  from the value it had as the pickup began, a teleport's, and the first hold after it read as a sprint)
-    static float pace = 0.f;                       // the speed eased over ~0.2 s, so a frame's jitter does not flick the loop
+    // the speed eased over ~0.2 s, so a frame's jitter does not flick the loop
     pace += (my_speed - pace) * (dt_ms >= 200.f ? 1.f : dt_ms / 200.f);
     if (once || one_shot) return;
     char loop[32];
-    const int total = (want >= 0 ? 1 : 0) + nstack;
+    const int total = (p->held >= 0 ? 1 : 0) + nstack;
     const int gait = pace > 2.6f ? 2 : pace > 0.3f ? 1 : 0;              // (the bodies' own thresholds, above)
     if (p->reading >= 0) std::snprintf(loop, sizeof(loop), "%s", read_hold_clip(reading_layout_of(p->reading)));
     else if (contract && in_hand_dims.doc && !nstack && total) std::snprintf(loop, sizeof(loop), "hold_letter");
-    else if (one_hand) std::snprintf(loop, sizeof(loop), "%s_small", gait == 2 ? "sprint" : gait ? "walk" : "hold");
-    else if (contract && gait) {
-        const char fs[2] = { form, 0 };
-        std::snprintf(loop, sizeof(loop), "%s_%s", gait == 2 ? "sprint" : "walk", !total ? "empty" : lone_scroll ? "scroll" : fs);
-    }
+    else if (as_thing) std::snprintf(loop, sizeof(loop), "%s", HOLD_CLIPS[thing.kind]);
+    // (something held: its hold goes on while walking, so the grip never changes with the pace; the hands are moved for the step, above)
+    else if (contract && gait && !total) std::snprintf(loop, sizeof(loop), "%s_empty", gait == 2 ? "sprint" : "walk");
     else if (!total) std::snprintf(loop, sizeof(loop), "idle_empty");
     else if (lone_scroll) std::snprintf(loop, sizeof(loop), "hold_scroll");
     else if (contract) std::snprintf(loop, sizeof(loop), "hold_%c%d", form, total < 4 ? total : 4);
@@ -2845,6 +2879,7 @@ bool title_open() { return g_title == 1; }
 bool title_loading() { return g_title == 1 && g_title_loading > 0; }
 const char* title_load_failed() { return g_title_failed; }
 int hud_stamp() { return g_scene_epoch * 4 + int(game::W_comps().instance_count(u32(T.hud))); }
+bool hold_ready(int kind) { return kind > 0 && kind < 32 && (g_holds >> kind & 1u); }
 void held_size(int item, float* thick_m, float* tall_m) { const Held h = held_of(item); *thick_m = h.t; *tall_m = h.h; }   // tests
 bool menu_holds_screen() {
     return pause_card_open() || controls_open() || sound_panel_open() || upgrade_panel_open() || bag_panel_open() ||

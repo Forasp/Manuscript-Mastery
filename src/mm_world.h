@@ -262,6 +262,7 @@ bool voice_at_place(const char* group);     // tests: the keeper is at this plac
 int voice_places_found(const char** missing);   // tests: the rules' places with something to stand by in this scene
 bool menu_holds_screen();                  // a menu or a panel holds the screen (not a page, the journal or a prompt)
 int hold_kind(int item);       // how a thing that is no book is held (logic/hold.h HoldKind); 0 a book
+bool hold_ready(int kind);      // the hands have that hold (its socket, its clip); without it a thing keeps a book's
 bool stacks_in_hands(int item);   // a book or a sheet: another book goes on top of it
 void held_size(int item, float* thick_m, float* tall_m);   // the size a book is drawn at in the hands (tests)
 bool title_open();                         // the title and main menu is up (presentation; once a page load)
