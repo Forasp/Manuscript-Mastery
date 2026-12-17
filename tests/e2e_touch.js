@@ -2,8 +2,8 @@
 // with real touch events (the browser's own, over the debugging protocol):
 //   * from the title: New Game and its card by taps alone;
 //   * a drag on the right turns the view, right is right; one on the left walks, pushed to the edge it runs; both at once;
-//   * a drag takes nothing; a finger that rests takes nothing;
-//   * a tap on a book OFF the middle of the view takes it; a tap on its place on the shelf puts it there;
+//   * a drag takes nothing; a finger held still takes nothing;
+//   * a tap on a book OFF the middle of the view takes it; one on the floor sets it down there; one on its place shelves it;
 //   * a tap beside the middle never asks for the pointer; the picture and the touches are the same size;
 //   * a key ends touch mode, the next finger begins it again.
 // A screenshot at each step goes to --shots (default build/review-shots/touch). Fails on any console or page error, failed
@@ -114,7 +114,8 @@ const W = 844, H_ = 390;
     if (await held() === hands0) r.ok('none of the drags took anything'); else r.fail('a drag took something: ' + await held());
 
     // ---- a tap takes the book under the finger ----
-    let book = -1, at = null;
+    // (what would be under a finger: the place is off the middle, on the screen, and nothing hides it)
+    let book = -1, at = null, book_rested = false;
     for (let k = 0; k < 20 && book < 0; k++) {
       const c = await H.evaluate(k => Module._mm_debug_plain_book_near(k), k);
       if (c < 0) break;
@@ -124,20 +125,44 @@ const W = 844, H_ = 390;
         await lookAt(q, off);
         at = await onScreen([q[0], q[1] + 0.01, q[2]]);
         if (!at || Math.abs(at[0] - W / 2) < 60 || at[0] < 10 || at[0] > W - 10 || at[1] < 10 || at[1] > H_ - 10) continue;
-        await down(6, at[0], at[1]); await H.waitForTimeout(500); await game.frames(H, 4);
-        const under = await H.evaluate(() => Module._mm_debug_target());
-        if (under === c) await shot('05_rest');
+        await down(6, at[0], at[1]); await H.waitForTimeout(600); await game.frames(H, 4);
+        const middle = await H.evaluate(() => Module._mm_debug_target());
+        if (!book_rested) { book_rested = true; await shot('05_rest'); }
         await up(6); await game.frames(H, 10);
-        if (under === c) { book = c; break; }
+        if (await held() >= 0) throw new Error('a finger held still took ' + await held());
+        if (middle === c) continue;                           // (in the middle too: it would prove nothing)
+        await tap(at[0], at[1]); await game.frames(H, 30);
+        if (await held() === c) { book = c; break; }
+        if (await held() >= 0) { await game.cmd(H, OP.PLACE, pl, -1); await game.frames(H, 30); }   // (its neighbour in the pile)
       }
     }
-    if (book < 0) throw new Error('no book could be pointed at off the middle of the view');
-    r.ok(`a finger resting on a book ${Math.round(at[0] - W / 2)} px beside the middle points at it`);
-    if (await held() < 0) r.ok('...and lifted after half a second it takes nothing'); else r.fail('a rest took ' + await held());
-    if (await H.evaluate(() => Module._mm_debug_target()) !== book) r.ok('...the middle of the view is on something else'); else r.fail('the book is in the middle: the test proves nothing');
-    await tap(at[0], at[1]); await game.frames(H, 30);
+    if (book < 0) throw new Error('no tap beside the middle of the view took the book it was on');
+    r.ok('a finger held still for 0.6 s takes nothing');
+    r.ok(`a tap on a book ${Math.round(at[0] - W / 2)} px beside the middle takes it`);
     await shot('06_taken');
-    if (await held() === book) r.ok('a tap takes it'); else r.fail(`a tap took ${await held()}, not ${book}`);
+
+    // ---- a tap on the floor sets it down there, not before the keeper ----
+    {
+      await game.cmd(H, OP.GOTO, pl, Math.round(centre[0] * 1000), 0, Math.round(centre[2] * 1000)); await game.frames(H, 30);
+      const e = await game.where(H, pl);
+      const open = [0, 1, 2, 3].map(k => [e[0] + 1.1 * Math.sin(k * 1.5708), e[1], e[2] + 1.1 * Math.cos(k * 1.5708)]);
+      let best = 9;
+      for (const q of open) {
+        if (await held() !== book) { await game.cmd(H, OP.GRAB, pl, book); await game.frames(H, 30); }
+        await lookAt(q, 0.35);
+        const on = await onScreen(q);
+        if (!on || on[0] < 10 || on[0] > W - 10 || on[1] < 10 || on[1] > H_ - 10) continue;
+        await tap(on[0], on[1]); await game.frames(H, 60);
+        const at = await game.where(H, book), off = Math.hypot(at[0] - q[0], at[2] - q[2]);
+        if (await held() !== book) best = Math.min(best, off);
+        await shot('06_floor');
+        if (best < 0.4) break;
+      }
+      if (best < 0.4) r.ok(`a tap on the floor sets the book down there (${best.toFixed(2)} m off)`); else r.fail(`a tap on the floor: the book lies ${best.toFixed(2)} m off at best`);
+      await game.standBy(H, pl, book, centre);
+      await game.cmd(H, OP.GRAB, pl, book); await game.frames(H, 30);
+      if (await held() !== book) throw new Error('the book was not taken up again');
+    }
 
     // ---- a tap shelves it ----
     const home = await H.evaluate(() => Module._mm_debug_home_slot());
@@ -146,13 +171,10 @@ const W = 844, H_ = 390;
     await lookAt(s, 0.2);
     at = await onScreen(s);
     if (!at) throw new Error('the shelf is behind the keeper');
-    await down(7, at[0], at[1]); await H.waitForTimeout(250); await game.frames(H, 4); await shot('07_slot'); await move(7, at[0] + 1, at[1]);
-    const aimed = await H.evaluate(() => Module._mm_debug_aim_slot());
-    await H.waitForTimeout(200); await up(7); await game.frames(H, 6);
-    if (aimed === home) r.ok('a finger on its place shows the pale book there'); else r.fail(`the finger is on place ${aimed}, the home is ${home}`);
     await tap(at[0], at[1]); await game.frames(H, 40);
     await shot('08_shelved');
-    if (await held() !== book) r.ok('a tap puts it there'); else r.fail('the book is still in the hands');
+    const lies = await game.where(H, book), gap = Math.hypot(lies[0] - s[0], lies[1] - s[1], lies[2] - s[2]);
+    if (await held() !== book && gap < 0.15) r.ok('a tap on its place puts it there'); else r.fail(`a tap on its place: held ${await held()}, the book ${gap.toFixed(2)} m from it`);
 
     // ---- the device ----
     const asked = await H.evaluate(() => PLOCK.refused + PLOCK.requests);

@@ -10,15 +10,17 @@ moment. Keyboard, mouse and pad are not changed by it.
 | Drag, right half | turns the view |
 | Drag, left half | walks: a stick appears where the thumb lands; pushed to its edge, runs |
 | Tap anywhere | a click on the thing **under the finger**: take the book, shelve into that gap, open the door, light the lamp |
-| Finger resting on a thing | shows what it is, and the slot's colour, before anything is done. Lifting takes nothing |
+| Tap an empty place, a book in hand | puts the book down there, when it is in reach |
+| Finger held still | nothing |
 | Tap a key in the prompt or the held thing's pill | does what that key does (read, examine, drop, mark) |
 | Round buttons, bottom right | crouch (on / off), cast; while something is held, turn it |
 | The menu buttons, top left | as now, large enough for a finger |
 
-- A finger that moves less than 10 px is a tap or a rest, never a drag; up to 300 ms is a tap. This works on both halves, also
+- A finger that moves less than 10 px and lifts within 300 ms is a tap; held longer it does nothing. This works on both halves, also
   while the other thumb walks or looks.
 - There is no crosshair dot. With no finger down the middle of the view still says what it is on, so the prompt for a door walked
-  up to is there to be tapped.
+  up to is there to be tapped, and the pale book in the gap has its colour.
+- The game is played with the phone on its side. Held upright, it asks to be turned.
 - A tap has the crosshair's reach and line of sight and sends the same commands a click does. Saves, co-op and replays see no
   difference.
 

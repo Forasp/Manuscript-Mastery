@@ -12,13 +12,14 @@ bool touch_mode();                       // a finger was the last thing used (a 
 bool touch_running();                    // the walking thumb is at the stick's edge
 void touch_look(const bliss::InputSystem& in, float* yaw, float* pitch);      // radians the drag turns this frame, right and down
 
-// WHERE A FINGER POINTS THE HANDS: through the place it touches, as the crosshair does through the middle
+// WHERE A FINGER POINTS THE HANDS: through the place it tapped, as the crosshair does through the middle
 struct TouchAim {
-    bool on = false;                     // a finger rests on the world, or has just tapped it
-    bool tap = false;                    // ...it tapped: take, shelve, open
-    bool fresh = false;                  // it is another finger than last frame's: what was aimed at before does not hold
+    bool tap = false;                    // a finger has just tapped the world: take, shelve, open, set down
+    bool fresh = false;                  // it has, or had last frame: what was aimed at before does not hold
     float dir[3] = {};
+    int yaw = 0, pitch = 0;              // ...the same as a body's look (BAM), for a thing set down there; never both 0
 };
 TouchAim touch_aim(const bliss::InputSystem& in);           // once a frame, after the camera is placed
+float touch_finger();                    // how far round the middle of a fingertip it covers a metre from the eye, in metres
 
 } // namespace mm
