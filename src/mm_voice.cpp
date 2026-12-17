@@ -77,7 +77,7 @@ struct Out final : NarrationOut {
     void stop(int h, int fade) override { game::world_audio_shot_stop(h, fade); }
     int state(int h) override { return game::world_audio_shot_state(h); }
     int ms(int h) override { return game::world_audio_shot_ms(h); }
-    int caption(const char* t, int ms) override { return game::world_caption(t, game::CAPTION_KEY, ms, -1); }
+    int caption(int id, const char* t, int ms) override { return game::world_caption_next(id, t, ms); }
     void caption_end(int id) override { game::world_caption_end(id); }
     void mark_heard(uint32_t h, int version) override {
         const PlayerState* p = body();
