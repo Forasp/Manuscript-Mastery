@@ -169,6 +169,23 @@ static void play_check() {
             }
         std::printf("play: the prompt's plate in %d places, %d beside the counters, %d touching something\n", looked, moved, touched);
         CHECK(looked > 100 && moved > 0);
+        // ---- the keys drawn, as a finger finds them: on the plate, in screen pixels, named as they were written ----
+        play::prompt("Shelf      [LMB] shelve it here   [RMB] unmark it", -1.f);
+        play::frame(16.f, false, false);
+        const play::Cap* caps = nullptr;
+        const int n = play::caps(&caps);
+        const float* plate = play::debug_plate();
+        int lmb = -1, rmb = -1;
+        for (int c = 0; c < n; ++c) { if (!std::strcmp(caps[c].key, "LMB")) lmb = c; if (!std::strcmp(caps[c].key, "RMB")) rmb = c; }
+        CHECK(lmb >= 0 && rmb >= 0);
+        if (lmb >= 0 && rmb >= 0) {
+            for (int c : { lmb, rmb })
+                CHECK(caps[c].w > 10.f && caps[c].h > 10.f && caps[c].x >= plate[0] * k - 1.f && caps[c].x + caps[c].w <= (plate[0] + plate[2]) * k + 1.f &&
+                      caps[c].y >= plate[1] * k - 1.f && caps[c].y + caps[c].h <= (plate[1] + plate[3]) * k + 1.f);
+            CHECK(caps[lmb].x + caps[lmb].w <= caps[rmb].x);
+        }
+        play::frame(16.f, true, false);                         // (a page has the floor)
+        CHECK_EQ(play::caps(&caps), 0);
         CHECK_EQ(touched, 0);
         play::prompt("", -1.f);
     }
