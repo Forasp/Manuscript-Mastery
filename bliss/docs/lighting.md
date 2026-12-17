@@ -422,7 +422,7 @@ A JSON file in the project's `assets/` beside the meshes and images it names:
 | `emissive_variants` | `[]` | `[[r, g, b, strength], …]` by variant: that variant's emissive colour and strength, replacing `emissive` / `emissive_strength` (with an emissive map, it tints the map's glow; without one, the whole surface glows). Up to 4096 entries |
 | `atlas` | none | `[cols, rows]` (each 1..64): every layer of every map is a grid of tiles, one variant per tile — see **Atlases**. `[1, 1]` is none |
 | `atlas_pad` | `0` | texels of edge-extended padding around each tile; caps the mip level so tiles never bleed |
-| `cast_shadows` | `true` | `false`: never drawn into a shadow map (glass, a flame). On top of `MeshRenderer.cast_shadows` per object. The importer writes `false` for transparent and emissive-dominant glTF materials |
+| `cast_shadows` | `true` | `false`: never drawn into a shadow map (glass, a flame). On top of `MeshRenderer.cast_shadows` per object. A mesh casts until its `.bmat` is in; when the `.bmat` says otherwise the lamps' maps are drawn again (`bliss/tests/late_glass_shadow_test.js`). The importer writes `false` for transparent and emissive-dominant glTF materials |
 
 Images: PNG / JPEG / WebP in the project's `assets/` (base and emissive are read as sRGB,
 normal and ORM as data). Unknown keys are kept and ignored (the importer writes `source`).
