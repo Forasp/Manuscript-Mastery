@@ -26,6 +26,7 @@ This page is the reference: what a project sets, what each component carries, wh
 | `lighting.room_fit` | `true` | the sun's last cascade covers the drawn room when the room is the smaller (Big rooms) |
 | `lighting.texture_fetches` | `6` | material images fetched at once (1..32) — Texture streaming |
 | `lighting.texture_decodes` | `6` | material images decoded at once (1..32); a fetch slot is freed once the body is in — Texture streaming |
+| `lighting.decode_worker` | `true` | material images decoded in a worker, off the page's thread (`false`: on the page, as before; `?decodeworker=0` for one run) — Texture streaming |
 | `lighting.near_rooms` | `whole` | what a room near but not drawn gets: `whole`, or `first_sight` (meshes, materials and base maps) — Rooms ahead |
 | `lighting.mip_near` | `6` | metres: a material whose nearest drawn use is past 1.5× this keeps only its lower mips (0 = off, every material whole) — Mip residency |
 | `lighting.texture_budget_mb` | `1024` | MB of every texture resident at once, materials' and meshes' own; over it unused ones go first and the farthest step down (0 = no budget) — Mip residency |
@@ -1187,6 +1188,16 @@ requests drained. Both shells now stream:
   or overloaded request (no status, 408, 429, 5xx) is retried with backoff, up to five times.
   A 404 is not retried. A layer that still fails keeps its place, filled from the first good
   image so later variants do not slide, and the warning names the file.
+- **Decoded in a worker** (2026-12-17, `decode_worker`). Entering a room, most of a slow frame's
+  extra time was the page's own tasks between frames while 20-37 MB of maps a frame landed: the
+  decoder's frames copied out as bytes, and the promise work around them. One worker now does the
+  decode and the copy (RGBA bytes, the YUV planes of a JPEG or lossy WebP, or an ImageBitmap where
+  the browser gives no bytes) and sends the result back by transfer; the page gets the same images
+  as before. What is decoded next is still the page's choice: the worker is handed one map per free
+  decode slot (`texture_decodes`), so a priority changed while bytes wait still counts. A closed
+  image's bytes go back to the worker's pool. A browser with no `ImageDecoder` in a worker, or a
+  worker that fails, leaves the page to decode as before. `BlissLighting.streamStats().imagePath.worker`
+  counts the maps done, failed and in flight.
 - **Only what a drawn room uses.** `bliss_render_material_wants` (C++, `shell/render_stream.inc`)
   lists the materials of every MeshRenderer (its `material`, else its mesh's own `.bmat`) and
   Decal:

@@ -1567,6 +1567,8 @@ const BlissLighting = (() => {
     if (cfg.image_yuv !== undefined) PIX.yuvOn = !!cfg.image_yuv;
     // a JPEG's path: 'yuv' (its planes, made RGB on the GPU; the default), 'rgba' (copyTo's bytes), 'bitmap' (an ImageBitmap)
     if (typeof cfg.image_jpeg === 'string') { PIX.jpeg = cfg.image_jpeg; PIX.yuvOn = cfg.image_jpeg === 'yuv'; }
+    // THE DECODE WORKER (▸ wkDecode): lighting.decode_worker (true; false = maps decoded on the page, as before)
+    if (cfg.decode_worker !== undefined && !cfg.decode_worker) WK.on = false;
     // THE UPLOAD THROTTLE (rhi_webgpu ▸ the upload throttle): lighting.upload_held_mb (96) decoded maps waiting for
     // their copy before the fetch queue pauses, lighting.upload_transient_mb (64) full-size copies in flight
     // THE IN-FLIGHT UPLOAD BUDGET, ONE SWITCH (the lead, 2026-12-13: the GPU peak follows a room change's upload burst):
@@ -3272,9 +3274,108 @@ const BlissLighting = (() => {
     if (!l) BUFPOOL.bySize.set(n, l = []);
     l.push(a); BUFPOOL.bytes += n; BUFPOOL.given++;
   };
-  const pixelImage = (data, w, h) => ({ width: w, height: h, data, close() { const d = this.data; this.data = null; if (d) bufGive(d); } });
-  const yuvImage = (data, layout, w, h, limited) => ({ width: w, height: h, yuv: { data, layout, cw: (w + 1) >> 1, ch: (h + 1) >> 1, limited },
-                                                       close() { const y = this.yuv; this.yuv = null; if (y && y.data) bufGive(y.data); } });
+  // give: where a closed image's bytes go back to (BUFPOOL here, or the decode worker's pool for the bytes it made)
+  const pixelImage = (data, w, h, give) => ({ width: w, height: h, data, close() { const d = this.data; this.data = null; if (d) (give || bufGive)(d); } });
+  const yuvImage = (data, layout, w, h, limited, give) => ({ width: w, height: h, yuv: { data, layout, cw: (w + 1) >> 1, ch: (h + 1) >> 1, limited },
+                                                       close() { const y = this.yuv; this.yuv = null; if (y && y.data) (give || bufGive)(y.data); } });
+  // THE DECODE WORKER (2026-12-17, the slow-frame probe: entering a room, 67-79 % of the slow frames' extra time was the
+  // page's tasks between frames while 20-37 MB of maps a frame landed: the decoder's frames copied out (copyTo) and the
+  // promise work around them, on the page's thread). The same decode, in one worker: ImageDecoder, then copyTo as RGBA
+  // bytes or as YUV planes, or an ImageBitmap (the bitmap path, or copyTo's own failure), each as on the page, sent back
+  // by transfer. The page gets the same images (pixelImage, yuvImage, an ImageBitmap) and so does everything after.
+  // WHAT IS DECODED NEXT stays the page's (DQ, decPump: the most urgent waiting first): the worker is handed one job per
+  // free DQ slot, so it never holds more than DQ.max, and a priority changed while bytes wait (tqSetPrio, a room ahead
+  // drawn) still counts. The bytes a closed image held go back to the worker's own pool (BUFPOOL's sizes and caps).
+  // Off: lighting.decode_worker false, or ?decodeworker=0 for one run; a worker that cannot decode (no ImageDecoder
+  // there) or fails is let go of, and the page decodes as before. Counted in stats.imagePath.worker.
+  const WK = { on: true, w: null, ready: null, broken: '', next: 1, jobs: new Map(), done: 0, failed: 0, given: 0, ms: 0 };
+  try { if (/[?&]decodeworker=0(&|$)/.test(location.search || '')) WK.on = false; } catch (e) {}
+  const WK_SRC = `'use strict';
+const OPTS = { colorSpaceConversion: 'none', premultiplyAlpha: 'none' };
+const POOL = { bySize: new Map(), bytes: 0, max: 64 * 1048576, perSize: 8 };
+const take = n => { const l = POOL.bySize.get(n); if (l && l.length) { POOL.bytes -= n; return new Uint8Array(l.pop()); } return new Uint8Array(n); };
+const give = b => { const n = b.byteLength; let l = POOL.bySize.get(n);
+  if (POOL.bytes + n > POOL.max || (l && l.length >= POOL.perSize)) return; if (!l) POOL.bySize.set(n, l = []); l.push(b); POOL.bytes += n; };
+const yuvOk = image => { if (image.format !== 'I420') return [false, '']; const cs = image.colorSpace || {};
+  const ok = !cs.matrix || cs.matrix === 'bt470bg' || cs.matrix === 'smpte170m'; return [ok, ok ? '' : cs.matrix + ' fullRange ' + cs.fullRange]; };
+self.onmessage = async ev => {
+  const m = ev.data;
+  if (m.give) { give(m.give); return; }
+  if (m.hello) { self.postMessage({ hello: true, decoder: typeof ImageDecoder !== 'undefined' && typeof VideoFrame !== 'undefined' }); return; }
+  const t0 = performance.now(), out = { id: m.id };
+  let dec = null, image = null;
+  try {
+    dec = new ImageDecoder({ data: m.bytes, type: m.type, colorSpaceConversion: 'none', premultiplyAlpha: 'none' });
+    image = (await dec.decode()).image;
+    const w = image.visibleRect ? image.visibleRect.width : image.displayWidth, h = image.visibleRect ? image.visibleRect.height : image.displayHeight;
+    out.w = w; out.h = h;
+    if (m.mode !== 'bitmap' && typeof image.copyTo === 'function') {
+      try {
+        const [yuv, other] = m.yuv ? yuvOk(image) : [false, ''];
+        if (other) out.yuvOther = other;
+        if (yuv) {
+          const data = take(image.allocationSize()), layout = await image.copyTo(data);
+          out.kind = 'yuv'; out.data = data; out.layout = layout; out.limited = !!(image.colorSpace && image.colorSpace.fullRange === false);
+        } else {
+          const data = take(w * h * 4); await image.copyTo(data, { format: 'RGBA' });
+          out.kind = 'rgba'; out.data = data;
+        }
+      } catch (e) { out.copyFailed = image.format + ': ' + (e && e.message || e); }
+    }
+    if (!out.kind) { out.kind = 'bitmap'; out.bmp = await createImageBitmap(image, OPTS); }
+  } catch (e) { out.kind = ''; out.err = String(e && e.message || e); }
+  finally { try { if (image) image.close(); } catch (e) {} try { if (dec) dec.close(); } catch (e) {} }
+  out.ms = performance.now() - t0;
+  self.postMessage(out, out.data ? [out.data.buffer] : out.bmp ? [out.bmp] : []);
+};`;
+  function wkStart() {
+    if (WK.ready || !WK.on) return WK.ready;
+    WK.ready = new Promise(res => {
+      try {
+        const url = URL.createObjectURL(new Blob([WK_SRC], { type: 'text/javascript' }));
+        WK.w = new Worker(url); URL.revokeObjectURL(url);
+        const dead = why => {
+          if (WK.broken) return;
+          WK.broken = why; WK.on = false;
+          console.info('[bliss] the decode worker is off (' + why + '): maps are decoded on the page');
+          for (const j of WK.jobs.values()) j.rej(new Error('decode worker: ' + why));
+          WK.jobs.clear(); try { WK.w.terminate(); } catch (e) {} res(false);
+        };
+        WK.w.onerror = e => dead((e && e.message) || 'error');
+        WK.w.onmessage = ev => {
+          const m = ev.data;
+          if (m.hello) { WK.answered = true; if (m.decoder) res(true); else dead('no ImageDecoder in a worker'); return; }
+          const j = WK.jobs.get(m.id); if (!j) return;
+          WK.jobs.delete(m.id); WK.ms += m.ms || 0;
+          if (m.err) { WK.failed++; j.rej(new Error(m.err)); } else { WK.done++; j.res(m); }
+        };
+        WK.w.postMessage({ hello: true });
+        setTimeout(() => { if (!WK.answered) dead('no answer in 10 s'); }, 10000);
+      } catch (e) { WK.broken = String(e && e.message || e); WK.on = false; res(false); }
+    });
+    return WK.ready;
+  }
+  // a buffer the worker made, back to its pool once its image is closed (its bytes already written to the GPU)
+  const wkGive = a => { if (WK.w && !WK.broken && a && a.buffer && a.byteOffset === 0 && a.byteLength === a.buffer.byteLength) {
+                          WK.given++; try { WK.w.postMessage({ give: a.buffer }, [a.buffer]); } catch (e) {} } };
+  // the worker's decode of one map's bytes (they are handed over: the page no longer has them), as decodeImageBytes'
+  // image; null when the worker is off or not up (the page decodes)
+  async function wkDecode(bytes, type, held) {
+    if (!WK.on || !(await wkStart())) return null;
+    const mode = (!PIX.on || (PIX.jpeg === 'bitmap' && type === 'image/jpeg') || typeof BlissWebGPU === 'undefined' || !BlissWebGPU.putImage) ? 'bitmap' : 'pixels';
+    const yuv = mode === 'pixels' && PIX.yuvOn && !!BlissWebGPU.yuvStats;
+    const id = WK.next++;
+    const m = await new Promise((res, rej) => { WK.jobs.set(id, { res, rej }); WK.w.postMessage({ id, bytes, type, mode, yuv }, [bytes]); });
+    if (m.yuvOther && !PIX.yuvOther) PIX.yuvOther = m.yuvOther;
+    if (m.copyFailed && !PIX.fallback++) console.info(`[bliss] maps as ImageBitmaps: VideoFrame.copyTo gave no RGBA (${m.copyFailed})`);
+    if (m.kind === 'yuv') {
+      PIX.yuv++; if (m.limited) PIX.yuvLimited = (PIX.yuvLimited || 0) + 1;
+      const y = yuvImage(m.data, m.layout, m.w, m.h, m.limited, wkGive);
+      return BlissWebGPU.trackImage ? BlissWebGPU.trackImage(y, m.data.byteLength) : y;
+    }
+    if (m.kind === 'rgba') { PIX.pixels++; return held(pixelImage(m.data, m.w, m.h, wkGive)); }
+    PIX.bitmaps++; return held(m.bmp);
+  }
   // a BT.601 4:2:0 frame: a JPEG's (full range) or a lossy WebP's (limited range: GH3f, 776 of the maps; the probe had
   // sampled only lossless ones, so these still took copyTo's nearest chroma)
   const yuvFrame = image => {
@@ -3293,6 +3394,7 @@ const BlissLighting = (() => {
   async function decodeImageBytes(bytes, type) {
     const held = b => (typeof BlissWebGPU !== 'undefined' && BlissWebGPU.trackImage) ? BlissWebGPU.trackImage(b, b.width * b.height * 4) : b;
     if (!(await canDecode(type))) { PIX.bitmaps++; return held(await createImageBitmap(new Blob([bytes], { type }), BMP_OPTS)); }
+    if (WK.on && bytes instanceof ArrayBuffer) { const img = await wkDecode(bytes, type, held); if (img) return img; }
     const dec = new ImageDecoder({ data: bytes, type, ...BMP_OPTS });
     try {
       const { image } = await dec.decode();
@@ -3838,6 +3940,7 @@ const BlissLighting = (() => {
     return { ...TQ.stats, inFlight: TQ.active, queued: TQ.queue.filter(x => !x.cancelled).length, view: viewStats(),
              resident: by.resident.sort(), loading: by.loading.sort(), cold: by.cold.length, fetches: TQ.max,
              releaseMs: ST.releaseMs, popIn: popStats(), imagePath: { jpeg: PIX.jpeg, pixels: PIX.pixels, yuv: PIX.yuv, yuvLimited: PIX.yuvLimited || 0, bitmaps: PIX.bitmaps, fallback: PIX.fallback, on: PIX.on, yuvOn: PIX.yuvOn,
+                          worker: { on: WK.on, up: !!(WK.w && !WK.broken), broken: WK.broken, done: WK.done, failed: WK.failed, inFlight: WK.jobs.size, given: WK.given, ms: Math.round(WK.ms) },
                           ...(PIX.yuvOther ? { yuvOther: PIX.yuvOther } : {}) },
              uploadBudgetMB: ST.uploadBudget, uploads: (() => { try { const u = BlissWebGPU.uploads; return u ? { transientMaxMB: u.transientMaxMB, heldMaxMB: u.heldMaxMB, heldPeakMB: u.heldPeakMB, transientWaits: u.transientWaits } : null; } catch (e) { return null; } })(),
              bufPool: { mb: +(BUFPOOL.bytes / 1048576).toFixed(1), sizes: BUFPOOL.bySize.size, hits: BUFPOOL.hits, misses: BUFPOOL.misses, given: BUFPOOL.given, dropped: BUFPOOL.dropped },
