@@ -68,7 +68,7 @@ file, so no host re-encodes it.
   rooms' own reads are done.
 - Fetched spans are kept under a budget (`export.cache_mb`, default 96 MB), least recently read
   dropped first.
-- A host without Range is read in whole packs, as before.
+- A host without Range is read in whole packs (▸ Whole packs, in turn).
 
 **Measured.** A real game's 30-room level (262 MB bundle), in Edge from
 `tools/static_server.js` throttled to 25 Mbps and 40 ms RTT (`tests/stream_measure.js`, CDP
@@ -275,12 +275,32 @@ one small file downloads its whole pack, so what a first load costs depends on w
 
 The export lays packs out in sections, and a pack never holds two:
 1. **the boot files:** the wasm, the data pack, the index, the start scene, the fonts;
-2. **the first load:** the files listed in project.json `export.first_load`, in the order a real boot read them, then
-   the sounds the export adds to them (below);
-3. **each room:** the files of one room not in the first two, nearest the start first;
+2. **the first load:** the files listed in project.json `export.first_load` and the sounds the export adds to them
+   (below), in this order: `export.first_load_early` (a title's music); meshes and materials; base maps;
+   `export.first_load_also`. Then, starting a new pack, the other maps and the other sounds. Within each kind, the order
+   a real boot read them;
+3. **each room:** the files of one room not in the first two, nearest the start first: its meshes, materials and base
+   maps, then, starting a new pack, its other maps and its sounds;
 4. **the rest:** what no scene names.
 
 The directory says how many packs the first two take (`first_packs`).
+
+**Why base maps go first (2026-12-16):** without its base map a thing draws as a plain pale shape; without its normal or
+roughness map it only looks flatter. So a room can be shown once the packs up to its base maps are in.
+
+### Whole packs, in turn
+
+On a host without Range, `static_fetch.js` fetches at most 3 packs at a time (2 more for a pack outside the first load
+that the page is reading a file of). Asked for all at once, they shared the line, and the first came no sooner than the
+last. The next one is, in this order:
+1. a pack outside the first load that the page is reading a file of;
+2. the first load's packs, in the order they are laid out, whoever asks;
+3. a pack read only for files fetched with `{ priority: 'low' }` (detail maps);
+4. a drawn room's other packs, then a next room's;
+5. what is left of the first load, once a room that is not a start room is drawn.
+
+`BLISS_STATIC_STATS.packsAtOnce` is the most there were at a time. `node tests/static_packs_test.js` checks the order
+(no browser, no build).
 
 **The list is recorded, never edited.** Export the project, then:
 
@@ -406,6 +426,7 @@ node bliss/tools/export_static.js --project <name> --engine-dir build/web-ship/b
 | `pack_mb` | the pack size, as `--pack-mb` (which wins over it) |
 | `pack_salt` | any text; empty by default. Changes every pack's name and bytes (▸ A page open across a release) |
 | `first_load` | a project file listing what a first load reads (▸ Packs and the first load) |
+| `first_load_early` | sounds that go before the first load's meshes, such as a title's music: `["audio/title.ogg"]`. Stems that start together must all be here. Needs `first_load` |
 | `first_load_also` | files to pack with the first load that a recorded boot does not read, such as footsteps: `["audio/step_01.ogg"]`. One take of a sound brings its whole numbered set. Needs `first_load` |
 | `cache_mb` | how many MB of fetched room blocks the page keeps (default 96) |
 
