@@ -104,7 +104,7 @@ void test_data(const Catalog& cat) {
         for (const VoiceCue& c : l.cues) if (int(c.text.size()) > longest) longest = int(c.text.size());
     }
     NCHECK(longest <= 160);                                              // the engine's caption
-    NCHECK(works == 87 && places == 25 && events == 7 && seconds == 11);
+    NCHECK(works == 87 && places == 45 && events == 7 && seconds == 11);
     std::vector<int> volumes(d.groups.size(), 0);
     for (int i = 0; i < cat.item_count; ++i) if (d.group_of_item(i) >= 0) ++volumes[size_t(d.group_of_item(i))];
     for (size_t g = 0; g < d.groups.size(); ++g)
@@ -125,7 +125,7 @@ void test_scene(const Catalog& cat) {
         want.insert(g.near_.begin(), g.near_.end());
         if (!g.use_of.empty()) want.insert(g.use_of);
     }
-    NCHECK(want.size() >= 25);
+    NCHECK(want.size() >= 18);
     const size_t named = want.size();
     FILE* f = std::fopen((std::string(MM_DATA_DIR) + "/../scenes/slice.bscene").c_str(), "rb");
     NCHECK(f != nullptr);
@@ -391,7 +391,7 @@ void test_gates(const Catalog& cat) {
             ++gated;
             NCHECK(g.kind == VOICE_WORK);
         }
-    NCHECK(gated == 36);
+    NCHECK(gated == 33);
     House h(cat);
     const int ash = h.item("my-mothers-dishes.v1");
     h.n.book_closed(ash, 8000, h.w);
@@ -405,12 +405,11 @@ void test_gates(const Catalog& cat) {
     h.n.book_closed(ash, 8000, h.w);
     h.run(5);
     NCHECK(h.out.started == 1 && h.out.said[0].find("ash_stack") != std::string::npos);
-    // one volume's own line: the fifth sheet of the coast; not on another sheet
+    // one volume's own line: the fifth sheet of the coast; another sheet has none (the work's other line is the room's own now)
     House s(cat);
     const int g = cat.voice.find_group("selvar-coast");
     NCHECK(cat.voice.lines[size_t(s.n.pick(g, s.item("selvar-coast-5"), 0, s.w))].id == "vo_flett_map_gallery_9");
-    const int other = s.n.pick(g, s.item("selvar-coast-1"), 0, s.w);
-    NCHECK(other >= 0 && cat.voice.lines[size_t(other)].id != "vo_flett_map_gallery_9");
+    NCHECK(s.n.pick(g, s.item("selvar-coast-1"), 0, s.w) < 0);
     // the spectacles: only while nobody has taken them up
     const int tull = cat.voice.find_group("tulls-stair-notes");
     const VoiceUse* spec = nullptr;
@@ -492,7 +491,7 @@ void test_places(const Catalog& cat) {
     House g(cat);
     g.n.book_closed(g.item("the-widows-wake.v1"), 8000, g.w);
     g.run(3);
-    g.stand("great-scale", 4);
+    g.stand("enter-counting-house", 4);
     g.n.book_closed(g.item("the-saltmarsh-romance.v1"), 8000, g.w);
     NCHECK(g.n.queued() == 2 && g.out.started == 1);
     g.f.room = cat.find_room("vestibule");
@@ -504,7 +503,7 @@ void test_places(const Catalog& cat) {
     g.finish();
     g.run(60);
     NCHECK(g.out.started == 2);
-    g.stand("great-scale", 5);
+    g.stand("enter-counting-house", 5);
     NCHECK(g.said("counting_house_1"));
     // a place whose moment is a thing done: not before, not at once, and at once again after a load
     House c(cat);
@@ -515,7 +514,7 @@ void test_places(const Catalog& cat) {
     c.stand("clocks", 3);
     NCHECK(c.out.started == 0);
     c.stand("clocks", 5);
-    NCHECK(c.said("automaton_workshop_1"));
+    NCHECK(c.said("automaton_workshop_2"));
     // coming down: only after having been up (no place of the house asks it now: the globe, asked so)
     Catalog& up = *new Catalog(cat);
     const int globe = up.voice.find_group("great-globe");
@@ -540,7 +539,17 @@ void test_entrances(const Catalog& cat) {
         NCHECK(std::find(cat.voice.quiet_rooms.begin(), cat.voice.quiet_rooms.end(), G.room) == cat.voice.quiet_rooms.end());
         for (const VoiceGroup& O : cat.voice.groups) NCHECK(&O == &G || !O.entrance || O.room != G.room);      // one a room
     }
-    NCHECK(entrances >= 1);
+    NCHECK(entrances == 28);
+    // EVERY ROOM SPEAKS AS THE KEEPER COMES IN. Not: the Vestibule, where the game begins and the letter's line is that speech;
+    // the keeper's own wing, silent on purpose; and two rooms that have no line for it yet
+    for (int r = 0; r < cat.room_count; ++r) {
+        if (cat.rooms[r].test) continue;
+        const std::string id = cat.rooms[r].id;
+        const bool silent = id == "vestibule" || id == "own-timeline-wing" || id == "loop-stack" || id == "returns";
+        const bool speaks = std::any_of(cat.voice.groups.begin(), cat.voice.groups.end(), [&](const VoiceGroup& G) { return G.entrance && G.room == r; });
+        if (speaks == silent) std::printf("  narration: %s %s\n", id.c_str(), silent ? "speaks, and is listed as silent" : "has no speech for coming in (voice_rules.json: a place with \"entrance\")");
+        NCHECK(speaks != silent);
+    }
     const char* id = "enter-reading-room";
     const int g = cat.voice.find_group(id);
     NCHECK(g >= 0);
@@ -592,6 +601,35 @@ void test_entrances(const Catalog& cat) {
     m.f.puzzle = false;
     m.stand(id, 15);
     NCHECK(m.said("reading_room_3"));
+    // A SPOT IN THE ROOM waits three minutes after the room's own speech, and then for the next arrival; it never queues behind it
+    const int door = cat.voice.find_group("enter-map-gallery"), globe = cat.voice.find_group("great-globe");
+    const auto walk = [&](House& s, float seconds, bool at_globe) {
+        s.f.room = cat.voice.groups[size_t(door)].room;
+        for (float u = 0.f; u < seconds * 1000.f; u += 100.f) { s.n.place(door, true, 0, 100.f, s.w); s.n.place(globe, at_globe, 0, 100.f, s.w); s.out.run(100.f); s.n.tick(s.f, s.w, s.out); }
+    };
+    House s(cat);
+    s.n.place(door, false, 0, 0.f, s.w);
+    s.n.place(globe, false, 0, 0.f, s.w);
+    walk(s, 1, false);
+    walk(s, 10, true);                                                   // straight to the globe
+    NCHECK(s.said("map_gallery_10") && s.n.queued() == 0);
+    while (s.n.speaking()) walk(s, 1, true);
+    walk(s, 240, true);                                                  // still standing there: not an arrival
+    NCHECK(s.out.started == 1);
+    walk(s, 2, false);
+    walk(s, 5, true);
+    NCHECK(s.out.started == 2 && s.said("map_gallery_2"));
+    House early(cat);
+    early.n.place(door, false, 0, 0.f, early.w);
+    early.n.place(globe, false, 0, 0.f, early.w);
+    walk(early, 5, false);
+    while (early.n.speaking()) walk(early, 1, false);
+    walk(early, 170, false);
+    walk(early, 8, true);                                                // too soon, and gone again
+    walk(early, 10, false);
+    NCHECK(early.out.started == 1);
+    walk(early, 5, true);
+    NCHECK(early.said("map_gallery_2"));
 }
 
 void test_versions(const Catalog& cat) {
