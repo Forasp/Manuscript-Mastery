@@ -968,6 +968,10 @@ int  world_get_world_pos_milli(int entity, int axis);
 int  world_get_pos_milli(int entity, int axis);                  // local
 void world_set_pos_milli(int entity, int xm, int ym, int zm);    // local (+sync)
 void world_set_world_pos_milli(int entity, int xm, int ym, int zm);
+// PRESENTATION, from a frame hook: where an object of this player's own view stands THIS frame (what hangs at the eye),
+// world position in metres and rotation x y z w, to a micrometre. It is drawn there in the same frame, not blended
+// between ticks (docs/agent-api.md). Never for an object the sim reads or hashes: the floats are this machine's.
+void world_set_world_pose_frame(int entity, const float* pos3, const float* quat4);
 
 // ---- runtime instantiate/destroy (the prefab primitives) --------------------
 int  world_instantiate(int src_entity, int parent);   // deep copy, -1 on fail

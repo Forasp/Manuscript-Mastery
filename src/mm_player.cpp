@@ -886,10 +886,10 @@ void hands_frame(int pe, const PlayerState* p, const float* eye, float yaw, floa
     if (std::fabs(drop_to - drop) < 0.0005f) drop = drop_to;
     g_hands_drop = drop;
     const float up[3] = { std::sin(b) * std::sin(a), std::cos(b), std::sin(b) * std::cos(a) };
-    game::world_set_world_pos_milli(hands, int(std::lround((eye[0] - up[0] * drop) * 1000.f)), int(std::lround((eye[1] - up[1] * drop) * 1000.f)),
-                                    int(std::lround((eye[2] - up[2] * drop) * 1000.f)));
-    game::world_set_local_rot(hands, bliss::Quatfp{ milli_fp(int(wy * xx * 1000.f)), milli_fp(int(yy * wx * 1000.f)),
-                                                    milli_fp(int(-yy * xx * 1000.f)), milli_fp(int(wy * wx * 1000.f)) });
+    // (finer than a millimetre: this near the eye one is two or three pixels, and the hands shivered as the view turned)
+    const float hands_at[3] = { eye[0] - up[0] * drop, eye[1] - up[1] * drop, eye[2] - up[2] * drop };
+    const float hands_rot[4] = { wy * xx, yy * wx, -yy * xx, wy * wx };
+    game::world_set_world_pose_frame(hands, hands_at, hands_rot);
     // what is held: the held book on SOCKET_Stack, on top of the stack's stand-ins
     int nstack = 0;
     int bottom = -1;
