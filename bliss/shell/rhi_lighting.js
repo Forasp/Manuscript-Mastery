@@ -3487,6 +3487,11 @@ const BlissLighting = (() => {
   // The player shell's boot assets (.bmesh as bytes, .bmat as JSON) through AQ: resolves to the
   // value, or null once it has failed for good (and been named in a warning).
   function fetchAsset(url, prio, label, kind) { return tqRequest(url, prio, label, kind, AQ).promise; }
+  // asked for again with a better priority (a room that was ahead is drawn now): one still waiting moves up; one under way goes on
+  function hurryAsset(url, prio) {
+    const it = AQ.queue.find(x => x.url === url && !x.cancelled);
+    if (it && prio < it.prio) { it.prio = prio; AQ.sorted = false; }
+  }
   function assetStats() { return { ...AQ.stats, inFlight: AQ.active, queued: AQ.queue.length, fetches: AQ.max }; }
   // EVERY DRAWN MATERIAL'S BASE MAP BEFORE ANY DETAIL MAP (2026-12-16: a room whose base maps wait is plain pale shapes; what
   // the player faced got its normal and orm maps before the walls behind had any colour). prio is the material's: -1 on
@@ -3889,7 +3894,7 @@ const BlissLighting = (() => {
   }
 
   return { init, prewarm, render, configure, invalidate, PASS_NAMES, setModel, frameInputs, loadMaterial, probeClusters, setDebug, shadowDiag, probeOcclusion, probeAO,
-           glowWaits, stream, streamStats, imagePathCompare, fetchAsset, assetStats, readSkin, noteSkin, sendSockets,
+           glowWaits, stream, streamStats, imagePathCompare, fetchAsset, hurryAsset, assetStats, readSkin, noteSkin, sendSockets,
            // mip residency at run time (tests, the screenshot comparisons): { near (m; 0 off), budgetMB }
            // without configure()'s other keys returning to their defaults
            setMipResidency(o) { if (o && o.near !== undefined) ST.mipNear = Math.max(0, +o.near || 0);

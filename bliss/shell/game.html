@@ -4032,15 +4032,24 @@ const fetchQ = (url, prio, label, kind) => typeof BlissLighting !== 'undefined' 
 function streamRequest(name, kind, prio) {
   const key = kind + ':' + name, was = STREAM.state.get(key);
   const gone = window.BLISS_STATIC_API && BLISS_STATIC_API.gone;       // (this page's build: asking again cannot help)
-  if (was && (gone || !was.retryAt || performance.now() < was.retryAt)) return was.promise;
+  if (was && (gone || !was.retryAt || performance.now() < was.retryAt)) {
+    if (prio < was.prio) {                               // sooner than it was: what of it still waits moves up, its materials' regions too
+      was.prio = prio;
+      if (typeof BlissLighting !== 'undefined' && BlissLighting.hurryAsset) for (const u of was.urls) BlissLighting.hurryAsset(u, prio);
+      const def = kind === 0 && STREAM.defs.get(name);
+      if (def && Array.isArray(def.regions)) for (const r of def.regions.slice(0, 2)) if (typeof r === 'string' && r !== name) streamRequest(r, 0, prio);
+    }
+    return was.promise;
+  }
   const tries = was ? was.tries + 1 : 0;
+  const st = { promise: null, tries, retryAt: 0, prio, urls: [] };       // urls: the files it asked for
   let promise = Promise.resolve(false);
   if (kind === 1) {
     const names = [name, ...(STREAM.lods.get(name) || [])].filter(n => STREAM.known.has(n) || !STREAM.idx);
     promise = Promise.all(names.map(n => {
       if (meshIds[n] !== undefined) return null;
       const url = STREAM.owned.has(n) ? PUB_BASE + 'assets/' + n + '.bmesh' : '/api/assets/' + n + '.bmesh';
-      STREAM.stats.requested++;
+      STREAM.stats.requested++; st.urls.push(url);
       return fetchQ(url, prio, n + '.bmesh', 'buffer').then(buf => {
         if (!buf) { STREAM.stats.failed++; return true; }
         try {
@@ -4061,7 +4070,8 @@ function streamRequest(name, kind, prio) {
     STREAM.stats.requested++;
     // MATERIALS (.bmat and their maps) are staged beside the project's meshes by the publish; their
     // images stream on their own queue (texture streaming) once a drawn room wants them
-    promise = fetchQ(PUB_BASE + 'assets/' + name + '.bmat', prio, name + '.bmat', 'json').then(def => {
+    st.urls.push(PUB_BASE + 'assets/' + name + '.bmat');
+    promise = fetchQ(st.urls[0], prio, name + '.bmat', 'json').then(def => {
       if (!def) { STREAM.stats.failed++; return true; }
       STREAM.stats.loaded++; STREAM.defs.set(name, def);
       BlissLighting.loadMaterial(name, def, f => PUB_BASE + 'assets/' + encodeURIComponent(f), { lazy: true });
@@ -4069,10 +4079,10 @@ function streamRequest(name, kind, prio) {
       // they come with it, at its priority (at most two, as rhi_lighting.js reads them; theirs not followed).
       // No room wants them by name: without this a streamed page never had them (e2e_regions).
       const rs = Array.isArray(def.regions) ? def.regions.slice(0, 2).filter(r => typeof r === 'string' && r !== name) : [];
-      return Promise.all(rs.map(r => streamRequest(r, 0, prio))).then(r => r.includes(true));
+      return Promise.all(rs.map(r => streamRequest(r, 0, st.prio))).then(r => r.includes(true));
     });
   }
-  const st = { promise, tries, retryAt: 0 };
+  st.promise = promise;
   STREAM.state.set(key, st);
   promise.then(failed => { st.failed = !!failed; if (failed && tries < 5) st.retryAt = performance.now() + STREAM.retryMs * (1 << tries); });
   return promise;
