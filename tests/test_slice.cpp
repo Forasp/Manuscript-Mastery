@@ -1853,6 +1853,7 @@ static void idle_fall_check() {
 #include "slice_labels.inc"
 #include "slice_lid.inc"
 #include "slice_reach.inc"
+#include "slice_walk.inc"
 #include "slice_names.inc"
 #include "slice_prompts.inc"
 // WHAT THE CROSSHAIR IS ON IS WHAT IS PICKED, and a book is in the hands at its own size (the v0.1.2 playtest: a red book
@@ -2283,6 +2284,12 @@ int main() {
     }
     if (const char* vo = std::getenv("MM_SLICE_VOICE_ONLY"); vo && *vo == '1') {   // (the narration: a minute)
         voice_check();
+        std::printf("mm_slice: %d checks, %d failed\n", g_checks, g_fail);
+        return g_fail;
+    }
+    if (const char* wk = std::getenv("MM_SLICE_WALK_ONLY"); wk && *wk == '1') {   // (the house on foot, and the table moved since)
+        moved_table_check();
+        house_walk();
         std::printf("mm_slice: %d checks, %d failed\n", g_checks, g_fail);
         return g_fail;
     }
