@@ -779,7 +779,7 @@ void hud_frame(int, HudState* h, float dt_ms) {
     if (!line[0] && p->held >= 0 && v.target < 0)          // (a thing under the crosshair that full hands cannot take: why)
         if (const ItemState* it = state_of<ItemState>(T.item, v.looked_at); it && it->cat >= 0 && it->mode == IM_LOOSE) {
             char why[96];
-            std::snprintf(line, sizeof(line), "%s: %s", item_title(catalog().items[it->cat]), text_of(why, sizeof(why), "hands_full", "your hands are full"));
+            std::snprintf(line, sizeof(line), "%s: %s", item_title(catalog().items[it->cat]), text_of(why, sizeof(why), "thing_hands_full", "your hands are full"));
         }
     if (const PuzzleDef* pz = prompt_for(v.target >= 0 ? v.target : v.looked_at)) {
         size_t len = std::strlen(line);
