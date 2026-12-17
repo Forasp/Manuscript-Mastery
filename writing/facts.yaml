@@ -1619,7 +1619,7 @@ puzzles:
       - line: "Read Of Empty Tombs: the Cenotaph in the Ancient World at the rite Flett marked."
         needs: []
         done: "read:rites-for-the-not-found"
-      - line: "Set Flett’s bookmark, the scorched length of lamp-wick, on the empty cenotaph plinth in the south chapel."
+      - line: "Set Flett’s bookmark, the strip of card cut from a chart, on the empty cenotaph plinth in the south chapel."
         needs: [chapel-of-rites:rite-for-the-missing]
         books: [rites-for-the-not-found.v4]
         done: "slot Cenotaph Plinth correct: flag:rite-for-the-missing"
