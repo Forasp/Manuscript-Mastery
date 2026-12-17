@@ -12,6 +12,7 @@
 //   node tests/probe_slow_frames.js --web build/web/bliss [--no-publish] [--secs 20; 3 for a quick check] [--out dir]
 // BLISS_HIGH_PERF_GPU=1 asks for the discrete GPU; without it the browser chooses, as for a player.
 //   cap 60, 55, 82.5, none   the same walk in the Vestibule at each frame cap (--caps)
+// --bench: a fresh player's start, the first-run benchmark with it (else it is skipped, and the preset is the detected one).
 // Works on any build from v0.1.7 on: --web <build> --no-publish.
 // Each leg also says how EVENLY things moved, which a frame's length does not tell: the view's speed from frame to frame,
 // how long each picture stayed up, and how far the hands were drawn from the eye they hang at.
@@ -47,13 +48,18 @@ const busy = (a, b) => 100 * (1 - (b[0] - a[0]) / Math.max(1, b[1] - a[1]));
     await ctx.addInitScript(FS.install);
     const p = await ctx.newPage();
     p.on('pageerror', e => r.fail('page error: ' + e.message.slice(0, 200)));
-    await p.goto(srv.base + '/game.html?nolock=1&gfxbench=0');
+    await p.goto(srv.base + '/game.html?nolock=1' + (L.flag('bench') ? '' : '&gfxbench=0'));
     await p.waitForFunction(() => typeof inGame !== 'undefined' && inGame && Module._bliss_current_tick() > 60, null, { timeout: 240000 });
     await p.waitForTimeout(6000);
+    if (L.flag('bench')) {                                                 // the first run's benchmark, to its end: up to three rounds
+      await p.waitForFunction(() => blissGraphics.bench && blissGraphics.bench.to !== undefined, null, { timeout: 60000 });
+      await p.waitForTimeout(2000);
+    }
     const pl = (await game.ids(p, ['Librarian'])).Librarian;
     const gpu = await p.evaluate(async () => { const a = await navigator.gpu.requestAdapter(), i = a.info || {}; return [i.vendor, i.architecture].join(' ') + (BlissWebGPU.hasTimestamps ? '' : ', NO GPU TIMESTAMPS'); });
     const gfx = await p.evaluate(() => JSON.stringify(blissGraphics.get()));
-    console.log(`GPU ${gpu}; graphics ${gfx}`);
+    const pick = await p.evaluate(() => JSON.stringify({ detected: blissGraphics.detect && blissGraphics.detect.preset, bench: blissGraphics.bench }));
+    console.log(`GPU ${gpu}; graphics ${gfx}; picked ${pick}`);
     await game.cmd(p, OP.PLACE, pl, -1); await p.waitForTimeout(800);      // the letter in hand at the start, set down
 
     const lock = v => p.evaluate(v => { window.__lk = v; document.dispatchEvent(new Event('pointerlockchange')); }, v);
