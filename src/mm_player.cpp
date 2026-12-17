@@ -3115,6 +3115,29 @@ bool find_clear_place(int e, const PlayerState* p, Vec3fp* out) {
     return false;
 }
 
+bool step_clear(int body) {
+    const PlayerState* p = state_of<PlayerState>(T.player, body);
+    if (!p) return false;
+    const Vec3fp here = world_pos(body);
+    const fp radius = milli_fp(p->radius);
+    if (physics().body_fits(here, radius)) return false;
+    const int room = room_idx_at(here);
+    for (int r = 1; r <= 20; ++r)
+        for (u32 k = 0; k < 16; ++k) {
+            const u32 y = k * 268435456u;
+            const Vec3fp q = here + Vec3fp{ bliss::fp_sin(y), fp::from_int(0), bliss::fp_cos(y) } * milli_fp(UM(150) * r);
+            Vec3fp at;
+            if (room_idx_at(q) != room || !can_stand(q, radius, &at)) continue;
+#if MM_HAVE_REGIONS
+            game::world_teleport(body, -1, at, game::W_entities().world(body).rot, false);
+#else
+            game::W_entities().local(body).pos = at;
+#endif
+            return true;
+        }
+    return false;
+}
+
 void player_motion(u64) {
     const LibraryState* lib = library();
     auto& comps = game::W_comps();
