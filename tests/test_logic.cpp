@@ -57,7 +57,7 @@ static void test_hold() {
     CHECK(cup.y == 0 && cup.rx == 0);
     CHECK(quill.z < -0.14f && quill.ry == 0);
     CHECK(candle.y < -0.14f && candle.y > -0.15f);
-    CHECK(card.rx == -90 && card.z > 0.037f);
+    CHECK(card.rx == 90 && card.z < -0.037f);                             // (its face to the eye, its top up)
 }
 static void test_gain_note() {
     GainNote g;

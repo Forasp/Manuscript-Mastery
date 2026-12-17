@@ -1036,6 +1036,10 @@ int hold_kind(int item) {
     const auto mm = [](fp v) { return int(fp_milli(v)) * 2; };
     return hold_of_size(mm(b.half.x), mm(b.half.y), mm(b.half.z), d.bulky);
 }
+int hold_stated(int item) {
+    const ItemState* it = state_of<ItemState>(T.item, item);
+    return it && it->cat >= 0 && !catalog().items[it->cat].is_book ? int(catalog().items[it->cat].hold) : 0;
+}
 // (a book, or a document: the letter you start with goes under the first book you take up. A teapot has words to read too, and does not)
 bool stacks_in_hands(int item) {
     const ItemState* it = state_of<ItemState>(T.item, item);

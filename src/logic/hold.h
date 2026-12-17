@@ -28,7 +28,7 @@ inline bool hold_parse(const char* s, uint8_t* out) {
 
 // WHERE IT SITS ON ITS SOCKET: an offset in metres and a turn in degrees, for a thing w x h x d whose origin is the middle of its foot.
 // The one-handed sockets: +Y up, -Z away from the eye. Thin: its near end in the fingers, the rest of it running away; small: its foot in
-// the palm; fist: the bar or the neck through the hand along +Y. The sheet's socket has the sheet's middle, its face along +Y
+// the palm; fist: the bar or the neck through the hand along +Y. The sheet's socket has the sheet's middle, its face toward the eye along +Y, its top up the view along +Z
 struct Seat { float x = 0, y = 0, z = 0, rx = 0, ry = 0, rz = 0; };
 inline Seat hold_seat(HoldKind kind, float w, float h, float d) {
     Seat s;
@@ -36,8 +36,8 @@ inline Seat hold_seat(HoldKind kind, float w, float h, float d) {
     switch (kind) {
     case HOLD_FLAT:
         if (h <= w && h <= d) s.y = -h / 2;                                     // lying
-        else if (d <= w) { s.rx = -90; s.z = h / 2; }                           // standing, its face along its depth
-        else { s.rx = -90; s.ry = 90; s.z = h / 2; }                            // standing edge on
+        else if (d <= w) { s.rx = 90; s.z = -h / 2; }                           // standing, its face along its depth
+        else { s.rx = 90; s.rz = 90; s.z = -h / 2; }                            // standing edge on
         break;
     case HOLD_THIN:
         if (h > along) { s.rx = -90; s.z = 0; }                                 // standing: laid over, its foot in the fingers

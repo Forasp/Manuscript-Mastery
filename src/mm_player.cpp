@@ -596,9 +596,8 @@ template <class F> void each_drawn_part(int e, F f) {
 // keeps the book's hold it always had, never left hanging in the air)
 uint32_t g_holds = 0;                                        // the holds the hands have, a bit a HoldKind
 HoldKind thing_hold(int e, const char* mesh) {
-    const int own = hold_kind(e);
-    const HoldRow* row = hold_row(mesh);
-    const int k = row && (row->kind || row->form) ? int(row->kind) : own;
+    const HoldRow* row = hold_stated(e) ? nullptr : hold_row(mesh);
+    const int k = row && (row->kind || row->form) ? int(row->kind) : hold_kind(e);
     return k && (g_holds >> k & 1u) ? HoldKind(k) : HOLD_AUTO;
 }
 char hold_form(int e) {
@@ -611,7 +610,7 @@ char hold_form(int e) {
     }
     if (T.mesh < 0 || f_mesh < 0 || e < 0 || !comps.has(u32(T.mesh), e)) return 0;
     const char* m = game::W_table().get_str(u32(comps.get_field(u32(T.mesh), e, u32(f_mesh))));
-    if (m) if (const HoldRow* row = hold_row(m); row && row->form) return row->form;
+    if (m) if (const HoldRow* row = hold_stated(e) ? nullptr : hold_row(m); row && row->form) return row->form;
     if (thing_hold(e, m)) return 0;                          // (no book, and the hands have its hold)
     if (!m || !std::strncmp(m, "SM_Doc_", 7)) return 0;
     if (std::strstr(m, "Scroll")) return 'r';
