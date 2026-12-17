@@ -231,16 +231,25 @@ void draw_prompt() {
     Line l;
     split(g_prompt.c_str(), &l);
     say(g_prompt);
-    constexpr float SIZE = 28.f, LINE = 33.6f, KEYS = 21.f, GAP = 26.f, PAD = 28.f, MOST = 820.f;
+    constexpr float SIZE = 28.f, LINE = 33.6f, KEYS = 21.f, GAP = 26.f, PAD = 28.f;
+    // level with the counters on the right (190 to 224) it is kept clear of them: they begin 392 from the middle
+    constexpr float MOST = 820.f, BESIDE = 752.f, COUNTERS = 232.f;
     std::string t[2];
-    const int n = in_lines(l.title, SIZE, MOST - 2 * PAD, 2, t);
-    float tw = 0.f, kw = 0.f;
-    for (int i = 0; i < n; ++i) tw = std::fmax(tw, width_of(t[i].c_str(), SIZE));
+    int n = 0;
+    float kw = 0.f, w = 0.f, h = 0.f, y = 0.f;
     for (int i = 0; i < l.key_count; ++i) kw += (i ? GAP : 0.f) + key_width(l.keys[i], KEYS);
-    const float w = std::fmin(MOST, std::fmax(tw, kw) + 2 * PAD), th = float(n) * LINE, h = 16.f + th + (l.key_count ? (n ? 12.f : 0.f) + CAP_H : 0.f) + 18.f;
-    float y = 344.f;
-    if (g_marker_top >= 0.f) y = std::fmin(y, g_marker_top * 1080.f - 24.f - h);         // clear of the pale book in the gap
-    if (y < 104.f) y = 104.f;                                                           // (and of the pill)
+    for (const float most : { MOST, BESIDE }) {
+        t[0].clear(); t[1].clear();
+        n = in_lines(l.title, SIZE, most - 2 * PAD, 2, t);
+        float tw = 0.f;
+        for (int i = 0; i < n; ++i) tw = std::fmax(tw, width_of(t[i].c_str(), SIZE));
+        w = std::fmin(most, std::fmax(tw, kw) + 2 * PAD);
+        h = 16.f + float(n) * LINE + (l.key_count ? (n ? 12.f : 0.f) + CAP_H : 0.f) + 18.f;
+        y = 344.f;
+        if (g_marker_top >= 0.f) y = std::fmin(y, g_marker_top * 1080.f - 24.f - h);     // clear of the pale book in the gap
+        if (y < 104.f) y = 104.f;                                                       // (and of the pill)
+        if (w <= BESIDE || y >= COUNTERS) break;
+    }
     const float x = MIDDLE - w / 2.f;
     panel(x, y, w, h, plate(16.f));
     for (int i = 0; i < n; ++i) label(x, y + 16.f + float(i) * LINE, w, LINE, t[i].c_str(), SIZE, TEXT_HI, CENTER, BODY, 1.f, 600);
