@@ -1871,6 +1871,45 @@ static int container_item(int hopper, const float* eye, const float* fwd, int he
     return best;
 }
 
+// A PUZZLE'S OBJECT THAT IS ONLY A PLACE (a bare sill, an empty peg, a stage's middle): nothing of it meets the hands' ray, and a
+// place for a thing is aimed at only with a thing in hand, so its words were never seen. The one whose place the line of
+// sight passes within its reach of (`prompt_within`, else a hand's breadth), no farther than what the ray met, -1 none
+static int place_looked_at(const float* eye, const float* fwd, float reach_m, float met_m) {
+    struct Place { int e; float r; };
+    static std::vector<Place> places;
+    static int of = -1;
+    auto& comps = game::W_comps();
+    auto& ents = game::W_entities();
+    if (of != g_scene_epoch) {
+        of = g_scene_epoch;
+        places.clear();
+        const Catalog& cat = catalog();
+        for (int i = 0; i < cat.puzzle_count; ++i) {
+            const PuzzleDef& z = cat.puzzles[i];
+            if (z.tier == TIER_SILENT || z.prompt_object < 0 || !z.prompt[0]) continue;
+            const int e = find_object(cat.names.at(z.prompt_object));
+            if (e < 0 || state_of<UseState>(T.use, e) || state_of<DoorState>(T.door, e) || state_of<LampState>(T.lamp, e) || state_of<ItemState>(T.item, e)) continue;
+            bool solid = T.collider >= 0 && comps.has(u32(T.collider), e);
+            for (int c = ents.first_child(e); c >= 0 && ents.is_object(c) && !solid; c = ents.next_sibling(c)) solid = T.collider >= 0 && comps.has(u32(T.collider), c);
+            if (!solid) places.push_back({ e, z.prompt_within > 0 ? float(UM(z.prompt_within)) / 1000.f : 0.35f * float(UNITS_PER_METRE) });
+        }
+    }
+    const float far_ = met_m > 0.f && met_m < reach_m ? met_m : reach_m;
+    int best = -1;
+    float best_d = 1e9f;
+    for (const Place& q : places) {
+        if (!in_world(q.e)) continue;
+        const float* o = game::world_render_pos(q.e);
+        const float d[3] = { o[0] - eye[0], o[1] - eye[1], o[2] - eye[2] };
+        float t = d[0] * fwd[0] + d[1] * fwd[1] + d[2] * fwd[2];
+        if (t < 0.f) continue;
+        if (t > far_) t = far_;                               // (the end of the look: what it met, or an arm's length)
+        const float off = std::sqrt((d[0] - fwd[0] * t) * (d[0] - fwd[0] * t) + (d[1] - fwd[1] * t) * (d[1] - fwd[1] * t) + (d[2] - fwd[2] * t) * (d[2] - fwd[2] * t));
+        if (off <= q.r && off < best_d) { best_d = off; best = q.e; }
+    }
+    return best;
+}
+
 // The engine's player frame hook (bliss/game/player.h PlayerFrameHook): dt is in SECONDS. The look
 // takes seconds; the fade and the hold-to-drop count milliseconds (dt_ms).
 bool mm_frame(double now_ms, float dt) {
@@ -2349,6 +2388,8 @@ bool mm_frame(double now_ms, float dt) {
                 g_ever_shelved = (static_cast<const ItemState*>(ic.instance_state(u32(T.item), i))->flags & IF_SHELVE_CLAIMED) != 0;
         }
     }
+    if (v.target < 0 && (v.looked_at < 0 || !is_prompt_object(v.looked_at)))
+        if (const int q = place_looked_at(eye, fwd, p->reach / 1000.f, any_hit ? hit.dist : 0.f); q >= 0) v.looked_at = q;
     v.look_mode = look_mode();
     v.spell = g_sel_spell;
     v.verb = g_sel_verb;
