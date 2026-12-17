@@ -234,6 +234,11 @@ static void colours_check() {
         for (int s : of) if (s >= 0 && aim(s)) {
             const int at = frame_view().target, want = place_outcome(P(g_pl), b, at);
             CHECK_EQ(slot_colour_shown(), want);
+            // (each colour's own glow is there to be drawn: the marker's is cream, and a tint leaves it so)
+            for (const char* n : { "wrong", "row", "home" }) {
+                std::ifstream f(std::string(MM_PROJECT_DIR) + "/assets/shelf_marker_" + n + ".bmat");
+                CHECK(f.good());
+            }
             CHECK(std::strstr(slot_colours_taught(), "Green") != nullptr);
             CHECK_EQ(markers_outlined(), 1);
             ++seen[want];
