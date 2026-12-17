@@ -12,6 +12,10 @@
 //   node tests/probe_slow_frames.js --web build/web/bliss [--no-publish] [--secs 20; 3 for a quick check] [--out dir]
 // BLISS_HIGH_PERF_GPU=1 asks for the discrete GPU; without it the browser chooses, as for a player.
 //   cap 60, 55, 82.5, none   the same walk in the Vestibule at each frame cap (--caps)
+//   after a book  a book taken, read 2 s and closed, then 10 s standing, timed from the closing (the lead, 12-17: from
+//                 about 6 s after a closing, slow frames come with nothing on the page's side). Twice: the pointer
+//                 let go, as a player reading does, and held. The split is given for the whole leg and for 5.5 s on.
+//                 Pictures at 1, 4, 7 and 9 s after the closing (book-*.png) show what is on the screen then.
 // --bench: a fresh player's start, the first-run benchmark with it (else it is skipped, and the preset is the detected one).
 // --preset 1: Medium, set by hand (0 Low, 1 Medium, 2 High, 3 Ultra). Only Low and Medium change their resolution as they go.
 // Works on any build from v0.1.7 on: --web <build> --no-publish.
@@ -97,12 +101,17 @@ const busy = (a, b) => 100 * (1 - (b[0] - a[0]) / Math.max(1, b[1] - a[1]));
     };
     const rows = [], home = await game.where(p, pl);
     const run = async (name, secs, o) => {
-      await lock(!!o.turn); await p.mouse.move(x, 360); await p.waitForTimeout(o.cold ? 0 : 500);
+      if (o.pre) await o.pre();
+      await lock(o.lock !== undefined ? !!o.lock : !!o.turn); await p.mouse.move(x, 360); await p.waitForTimeout(o.cold || o.pre ? 0 : 500);
       const c0 = cpuNow(), w0 = await game.where(p, pl);
       if (!o.untimed) { await FS.traceStart(b, p); await FS.start(p, hands > 0 ? [hands] : []); }
       else await p.evaluate(() => { const g = window.__g = []; let last = 0; const f = t => { if (last) g.push(t - last); last = t; if (window.__g) requestAnimationFrame(f); }; requestAnimationFrame(f); });
       if (o.before) await o.before();
-      await play(secs, o.walk, o.mouse || o.turn);
+      if (o.shots) {      // pictures at those seconds from the start of the timing, while it runs
+        const t0 = Date.now();
+        for (const s of o.shots) { await p.waitForTimeout(Math.max(0, t0 + s * 1000 - Date.now())); fs.writeFileSync(path.join(OUT, `${o.shotName}-${s}s.png`), await p.screenshot()); }
+        await p.waitForTimeout(Math.max(0, t0 + secs * 1000 - Date.now()));
+      } else await play(secs, o.walk, o.mouse || o.turn);
       const cpu = busy(c0, cpuNow());
       if (o.untimed) {
         const g = (await p.evaluate(() => { const g = window.__g; window.__g = null; return g; })).sort((a, b) => a - b);
@@ -118,6 +127,20 @@ const busy = (a, b) => 100 * (1 - (b[0] - a[0]) / Math.max(1, b[1] - a[1]));
         const on = s.slow.filter(q => near.has(q.i - 1)).length, all = [...near].filter(i => i < F.length - 1).length;
         say += `\n  the resolution: ${F[0][11].toFixed(2)} -> ${F[F.length - 1][11].toFixed(2)}, ${steps} steps; ${on} of ${s.slowCount} slow frames are on one or within the 3 frames after it (${(100 * all / Math.max(1, s.frames)).toFixed(1)} % of all frames are)`;
       }
+      if (o.late) {       // the split from o.late seconds on, and the slow frames second by second
+        const F = rec.frames, k = F.findIndex(f => f[0] - F[0][0] >= o.late * 1000);
+        if (k > 0) say += '\n' + FS.text(FS.split(rec, { range: [k, F.length], over: s.limit }), `${name}, from ${o.late} s on`);
+        const per = []; for (const q of s.slow) { const sec = Math.floor((q.t - F[0][0]) / 1000); per[sec] = (per[sec] || 0) + 1; }
+        say += `\n  slow frames by second from the start: ${Array.from({ length: Math.ceil(secs) }, (_, i) => per[i] || 0).join(' ')}`;
+      }
+      {   // the display's rhythm, second by second: the share of gaps on one step of the display (or the cap's). A second
+          // well under the rest is the machine's (another window drawing, the display), not the page's: flagged
+        const F = rec.frames, step = Math.max(rec.refresh, rec.cap ? 1000 / rec.cap : 0), sec = [];
+        for (let i = 1; i < F.length; i++) { const k = Math.floor((F[i][0] - F[0][0]) / 1000); (sec[k] = sec[k] || [0, 0])[1]++; if (Math.abs(F[i][1] - Math.round(F[i][1] / rec.refresh) * rec.refresh) < 1.5 && F[i][1] < step * 1.6) sec[k][0]++; }
+        const share = sec.filter(Boolean).map(v => v[0] / v[1]), med = share.slice().sort((a, b) => a - b)[share.length >> 1] || 0;
+        const off = share.map((v, i) => [i, v]).filter(([, v]) => v < med * 0.6);
+        if (off.length) say += `\n  RHYTHM BROKEN in ${off.length} second(s) (${off.map(([i, v]) => i + ': ' + (100 * v).toFixed(0) + ' %').join(', ')} on one step, against ${(100 * med).toFixed(0)} % in the middle second): the machine, not the page?`;
+      }
       const over = [15, 20, 33.5].map(v => (100 * gaps.filter(q => q > v).length / gaps.length).toFixed(1) + ' %').join(' / ');
       const file = name.replace(/[^a-z0-9]+/gi, '-').toLowerCase();
       fs.writeFileSync(path.join(OUT, file + '.txt'), say + `\n  displayed gaps over 15 / 20 / 33 ms: ${over}\n`); fs.writeFileSync(path.join(OUT, file + '.json'), JSON.stringify(rec));
@@ -126,7 +149,8 @@ const busy = (a, b) => 100 * (1 - (b[0] - a[0]) / Math.max(1, b[1] - a[1]));
       // the leg did what its name says (frame_split's columns: the eye at 12..14, where it looks at 15)
       let walked = 0, turned = 0;
       for (let i = 1; i < rec.frames.length; i++) { const u = rec.frames[i - 1], v = rec.frames[i], d = Math.abs(v[15] - u[15]); const m = Math.hypot(v[12] - u[12], v[14] - u[14]); if (m < 1) walked += m; turned += Math.min(d, Math.abs(d - 2 * Math.PI)); }
-      (walked > 0.3 * secs) === !!o.walk && (turned > 0.05 * secs) === !!o.turn ? r.ok(`${name}: walked ${walked.toFixed(1)} m, turned ${turned.toFixed(1)} rad`) : r.fail(`${name}: walked ${walked.toFixed(1)} m, turned ${turned.toFixed(1)} rad: not this leg's play`);
+      // (a moved mouse may turn the view: the "mouse, still" leg's turning is not judged)
+      (walked > 0.3 * secs) === !!o.walk && (o.mouse || (turned > 0.05 * secs) === !!o.turn) ? r.ok(`${name}: walked ${walked.toFixed(1)} m, turned ${turned.toFixed(1)} rad`) : r.fail(`${name}: walked ${walked.toFixed(1)} m, turned ${turned.toFixed(1)} rad: not this leg's play`);
       rec.frames.length > 100 ? r.ok(`${name}: ${rec.frames.length} frames timed`) : r.fail(`${name}: only ${rec.frames.length} frames timed`);
     };
     const short = Math.min(10, SECS);
@@ -144,6 +168,20 @@ const busy = (a, b) => 100 * (1 - (b[0] - a[0]) / Math.max(1, b[1] - a[1]));
       const at = await game.where(p, c);
       await run(`${ROOM} lap 1`, SECS, { walk: true, turn: true, cold: true, before: () => game.cmd(p, OP.GOTO, pl, Math.round(at[0] * 1000), Math.round((at[1] > 2 ? at[1] : 0) * 1000) + 50, Math.round(at[2] * 1000)) });
       await run(`${ROOM} lap 2`, SECS, { walk: true, turn: true });
+    }
+    // after a book: taken, read 2 s, closed; timed from the closing, 10 s standing (the pointer let go, then held)
+    if (!L.flag('no-book')) {
+      const reg = await game.byField0(p, 'MMItem', 'register-of-keepers-second');
+      if (!(reg > 0)) r.fail('no register-of-keepers-second to read');
+      else for (const held of [false, true]) {
+        const tag = held ? 'held' : 'let-go';
+        await game.cmd(p, OP.GOTO, pl, ...home.map((v, k) => Math.round(v * 1000) + (k === 1 ? 50 : 0)));
+        await p.waitForTimeout(1500);
+        await run(`after a book, pointer ${held ? 'held' : 'let go'}`, 10, { lock: held, late: 5.5, shots: [1, 4, 7, 9], shotName: 'book-' + tag, pre: async () => {
+          await lock(false); await game.standBy(p, pl, reg, [0, 0, 0]); await game.cmd(p, OP.GRAB, pl, reg); await p.waitForTimeout(1200);
+          await p.keyboard.press('KeyF'); await p.waitForTimeout(2000); await p.keyboard.press('KeyF'); } });
+        await game.cmd(p, OP.PLACE, pl, -1); await p.waitForTimeout(800);
+      }
     }
     // the frame cap: how even the same walk is at each (the page's own cap again afterwards)
     const own = await p.evaluate(() => GFX.cap);
