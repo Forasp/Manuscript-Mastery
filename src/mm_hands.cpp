@@ -986,7 +986,7 @@ const char* door_reason(int target, char* out, size_t cap) {
         char nb[8], more[160];
         std::snprintf(nb, sizeof(nb), "%d", missing);
         text_of(more, sizeof(more), missing == 1 ? "door_volume_missing" : "door_volumes_missing",
-                missing == 1 ? "1 volume of A Short Key is still missing." : "{n} volumes of A Short Key are still missing.", { "{n}", nb });
+                missing == 1 ? "1 volume of A Short Key is not home yet." : "{n} volumes of A Short Key are not home yet.", { "{n}", nb });
         const size_t len = std::strlen(out);
         std::snprintf(out + len, cap - len, " %s", more);
         return out;

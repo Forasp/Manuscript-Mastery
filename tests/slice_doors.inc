@@ -44,11 +44,11 @@ static void doors_check() {
     CHECK(vols.size() == 8);
     const int diff = library()->difficulty;
     library()->difficulty = DIFF_EASY;
-    CHECK(why_now().find("8 volumes of A Short Key are still missing") != std::string::npos);
+    CHECK(why_now().find("8 volumes of A Short Key are not home yet") != std::string::npos);
     for (size_t k = 0; k + 1 < vols.size(); ++k) { place_in_slot_now(g_pl, vols[k], shelf_home_slot(vols[k])); ticks(1); }
-    CHECK(why_now().find("1 volume of A Short Key is still missing") != std::string::npos);
+    CHECK(why_now().find("1 volume of A Short Key is not home yet") != std::string::npos);
     library()->difficulty = DIFF_HARD;
-    CHECK(why_now().find("still missing") == std::string::npos);
+    CHECK(why_now().find("not home yet") == std::string::npos);
     library()->difficulty = diff;
     // ---- one shelved, then taken out again, still counts, for the lock and for the line; and through a save ----
     game::world_cmd_game(OP_GRAB, g_pl, vols[0], 0, 0, 0);
@@ -57,14 +57,14 @@ static void doors_check() {
     if (P(g_pl)->held != vols[0]) { go_to(vols[0]); game::world_cmd_game(OP_GRAB, g_pl, vols[0], 0, 0, 0); }
     ticks(2);
     CHECK(I(vols[0])->mode != IM_SLOTTED);
-    CHECK(why_now().find("still missing") == std::string::npos);
+    CHECK(why_now().find("not home yet") == std::string::npos);
     const int n = bliss_serialize();
     const std::vector<unsigned char> save(bliss_serialized(), bliss_serialized() + (n > 0 ? n : 0));
     CHECK(load_scene() && bliss_deserialize_now(save.data(), int(save.size())) != 0);
     g_pl = E("Librarian");
     ticks(3);
     char after[480];
-    CHECK(std::strstr(door_reason(E("Reading Room Doors"), after, sizeof(after)), "still missing") == nullptr);
+    CHECK(std::strstr(door_reason(E("Reading Room Doors"), after, sizeof(after)), "not home yet") == nullptr);
     // ---- the hall a quarter right: the doors open, though that volume is not on its shelf ----
     const int hall = catalog().find_room("vestibule");
     std::vector<int> books;
