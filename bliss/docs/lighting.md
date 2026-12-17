@@ -1463,6 +1463,21 @@ driver shader cache, which is where moving pipeline creation to the boot counts.
 `tests/e2e_hitches.js` counts frame intervals; on a machine loaded by other work it can see long
 frames that are not the page's, so rerun it alone before believing a failure.
 
+### Where a slow frame's time goes
+
+`tests/lib/frame_split.js` is a measuring tool for a game's own walk. A test injects it into the player page
+(nothing of it ships), and it times every frame: each stage of the page's loop, the profiler's C++ zones, the
+GPU's passes, what was made and uploaded, and, from a browser trace, garbage collection, the main thread's other
+tasks and the browser's GPU process. `split()` gives the extra time of the slow frames (over the ordinary frames'
+median) to those parts, and reports what none of them explains as "unaccounted".
+
+- A part's share can be negative: the slow frames spent less than usual on it (usually waiting).
+- Work given to the graphics shows up as a wait for the GPU process, up to three frames later. Read it with the
+  "here or up to 3 frames before" lines.
+- A slow frame is measured from one callback's start to the next, so counts differ a little from displayed gaps.
+
+`tests/e2e_frame_split.js` plants stalls of four kinds and checks that each is named.
+
 ## Moments: the grade and the lamp wave
 Two presentation pieces for a game's set pieces: an ending, a pause, a reveal.
 `shell/render_moment.inc` holds both. They run on the presentation clock: neither is sim state,
