@@ -3393,8 +3393,12 @@ const BlissLighting = (() => {
       BOOT.deadline = now + STAGE_MS[1];
       if (typeof BlissWebGPU !== 'undefined' && BlissWebGPU.setBootFocus) BlissWebGPU.setBootFocus(true);
     }
-    // the sets are taken at the first scan that sees the screen's materials (the view is known a frame after the first)
-    if (!BOOT.view && onScreen.size) { BOOT.view = [...onScreen]; BOOT.room = [...drawn]; }
+    // ONCE THE BOOT'S OWN FILES ARE IN (2026-12-17): frames run under a game's cover while its meshes still come, and one not
+    // here is not drawn, so a set taken then would be the few things that came first and its stage over at once. A page that
+    // loads room by room says when (STREAM.bootDone, game.html)
+    if (!BOOT.filesAt && !(typeof STREAM !== 'undefined' && !STREAM.bootDone && !window.BLISS_EMBEDDED_ASSETS)) BOOT.filesAt = ST.frame;
+    // the sets are taken at the next scan that sees the screen's materials (the view is the frame before's)
+    if (!BOOT.view && onScreen.size && BOOT.filesAt && ST.frame > BOOT.filesAt) { BOOT.view = [...onScreen]; BOOT.room = [...drawn]; }
     const done = names => names.every(n => { const e = MS.get(n); return !e || e.state === 'resident'; });
     if (BOOT.view && !BOOT.viewAt && done(BOOT.view)) BOOT.viewAt = now;
     if (BOOT.room && !BOOT.roomAt && done(BOOT.room)) BOOT.roomAt = now;
