@@ -1324,15 +1324,16 @@ void auto_sort_around(int item, int count) {
 }
 
 // (audio 47d1f9a3: a scroll's own open and close; the "reading" duck comes and goes with either pair by itself)
-static bool is_scroll(int item) {
+static char form_of(int item) {
     const ItemState* it = item_of(item);
     const ItemDef* d = it ? def_of(it) : nullptr;
-    return d && d->has_call && d->call.form == FORM_SCROLL;
+    return d && d->has_call ? d->call.form : char(FORM_OCTAVO);
 }
+static bool is_scroll(int item) { return form_of(item) == FORM_SCROLL; }
 void read(PlayerState* p, int pe, int a) {
     if (p->reading >= 0 && (a < 0 || a == p->reading)) {                                                   // close
         if (is_scroll(p->reading)) sfx_event("read.scroll.close");
-        else sfx(SFX_CLOSE);
+        else sfx_book(false, form_of(p->reading));
         p->reading = -1;
         return;
     }
@@ -1342,7 +1343,7 @@ void read(PlayerState* p, int pe, int a) {
     if (item != p->held && !item_in_reach(p, pe, item, it)) return;
     p->reading = item;
     if (is_scroll(item)) sfx_event("read.scroll.open");
-    else sfx(SFX_OPEN);
+    else sfx_book(true, form_of(item));
     const ItemDef* d = def_of(it);
     if (!d) return;
     if (hushed(item)) {                                      // a whispering grammar nearby: nothing holds still
