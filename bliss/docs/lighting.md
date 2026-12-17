@@ -102,9 +102,17 @@ A change takes effect on the next drawn frame and is saved at once.
 | `cascade_size` | -1, 256..4096 | the sun's cascades, px (`lighting.cascade_size`) |
 | `shafts` | -1, 0..32 | the shaft and beam march steps (`lighting.shaft_steps`); 0 is no shafts or beams |
 | `particles` | 0..2000 (milli) | particle density: every emitter's rate and every burst (a burst of one stays one; 0 is none) |
-| `frame_cap` | 0, 15..240 | frames a second; 0 is the display's own rate (the browser's vsync) |
+| `frame_cap` | 0, 15..240 | frames a second, as near as the display can keep evenly (below); 0 is the display's own rate (the browser's vsync) |
 | `shading` | 0 / 1 | 1 full: metals reflect the room, sheen, clearcoat (▸ The ambient's reflection, sheen and clearcoat). 0 simple: the ambient as it was before them, no sheen lobe, no clearcoat. The advanced model only |
 | `ssao` | 0 / 1 | screen-space ambient occlusion (▸ Ambient occlusion): creases and a prop's foot darken the ambient. The advanced model only |
+
+**A cap is kept in whole refreshes** (2026-12-16, `capPacer` in `shell/game.html`). Every picture stays up for the same
+number of the display's refreshes: the fewest whose rate is at most 1.26 times the cap. A cap of 60 is 55 a second at
+165 Hz (3 refreshes), 72 at 144, 60 at 120 and 240, 75 at 75; a cap of 90 is 82.5 at 165. Kept by the clock instead,
+60 at 165 Hz left a quarter of the pictures up for 12 ms and the rest for 18, which shows as a shake in every turn, and
+a 60.1 Hz display dropped a frame every ten seconds or so. The refresh is learnt from the callbacks, so a window moved to
+another display follows; with no rhythm to learn, the cap is a rate. `blissGraphics.pace` says what is in force.
+`tests/e2e_frame_pace.js` checks it on 20 simulated displays and on the real one.
 
 ### The presets
 
