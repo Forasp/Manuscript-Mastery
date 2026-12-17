@@ -14,12 +14,11 @@ namespace {
 enum Slot { WALK = 0, LOOK = 1, LOOK_2 = 2, LOOK_LEFT = 3, SLOTS = 4 };   // the engine's touch zones this game lays out
 constexpr float STICK_TRAVEL = 70.f;     // CSS px from where the thumb landed to the stick's edge
 constexpr float RUN_AT = 0.92f;          // of the travel
-constexpr float TAP_MS = 300.f;          // longer is a rest: it only looks
-constexpr float REST_MS = 120.f;         // before this a finger may still be about to drag: nothing lights up under it
+constexpr float TAP_MS = 300.f;          // longer is a rest, and a rest does nothing
 constexpr float TURN = 0.0049f;          // radians per CSS px: a swipe over a phone's right half turns about a third of the way round
+constexpr float FINGER_PX = 20.f;        // CSS px from a fingertip's middle to its edge
 bool g_laid = false;
-bool g_resting = false;
-float g_at[2] = {};
+bool g_tapped = false;
 
 bool look_y_inverted() {                 // (the player's own setting for looking up and down)
     for (int i = 0, n = game::world_input_action_count(); i < n; ++i)
@@ -73,22 +72,28 @@ void touch_look(const bliss::InputSystem& in, float* yaw, float* pitch) {
     if (*pitch != 0.f && look_y_inverted()) *pitch = -*pitch;
 }
 
+float touch_finger() {
+    const float h = game::player_viewport_css()[1];
+    return h > 1.f ? FINGER_PX * 2.f * std::tan(game::player_camera_fov_y() * 0.5f) / h : 0.f;
+}
+
 TouchAim touch_aim(const bliss::InputSystem& in) {
     TouchAim a;
-    bliss::TouchTap t;
-    if (g_laid) {
-        // (the newest of this frame's taps: two in one frame are a slip of the hand)
-        for (bliss::u32 i = in.touch_tap_count(); i-- > 0 && !a.tap;) if (in.touch_tap(i).ms <= TAP_MS) { t = in.touch_tap(i); a.tap = true; }
-        a.on = a.tap || (in.touch_resting(&t) && t.ms >= REST_MS);
-        if (!a.on) t = {};
+    // (the newest of this frame's taps: two in one frame are a slip of the hand)
+    if (g_laid)
+        for (bliss::u32 i = in.touch_tap_count(); i-- > 0 && !a.tap;) {
+            const bliss::TouchTap& t = in.touch_tap(i);
+            float from[3];
+            a.tap = t.ms <= TAP_MS && game::world_screen_ray(t.x, t.y, from, a.dir);
+        }
+    a.fresh = a.tap || g_tapped;
+    g_tapped = a.tap;
+    if (a.tap) {
+        constexpr double BAM = 4294967296.0 / 6.283185307179586;
+        const auto bam = [](double r) { return int(bliss::u32(bliss::i64(std::llround(r * BAM)))); };
+        a.yaw = bam(std::atan2(a.dir[0], a.dir[2]));
+        a.pitch = bam(std::atan2(-a.dir[1], std::hypot(a.dir[0], a.dir[2]))) | 1;
     }
-    if (a.on) {
-        float from[3];
-        if (!game::world_screen_ray(t.x, t.y, from, a.dir)) a.on = a.tap = false;
-    }
-    a.fresh = a.on != g_resting || (a.on && (t.x != g_at[0] || t.y != g_at[1]));
-    g_resting = a.on;
-    g_at[0] = t.x; g_at[1] = t.y;
     return a;
 }
 
