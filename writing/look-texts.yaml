@@ -117,6 +117,7 @@ puzzles:
   lens-room.grind:
     name: "Grinding Bench"
     examine: "A grinding post with its lap, spare laps beside it, a pot of pitch, emery and a water dish. The dish is dry."
+    examine_done: "A grinding post with its lap, spare laps beside it, a pot of pitch, emery and a water dish."
   lens-room.quists-shelf:
     name: "Ribboned Shelf"
     examine: "Quist’s grey-blue ribbon, pinned with brass across the front of one shelf, its two tails hanging."
@@ -180,7 +181,7 @@ puzzles:
   ash-stack.bank:
     name: "Ember Trench"
     examine: "The trench lips glow red. The salt bin lies overturned by the door."
-    examine_done: "Salt lies along the trench lips, and the glow has sunk behind it. The salt bin lies overturned by the door."
+    examine_done: "Salt lies along both rows of trench lips. The salt bin lies overturned by the door."
   ash-stack.the-cool-letter:
     name: "Clean Patch"
     examine: "A clean patch of unscorched floor inside the door, the shape of a folded sheet."
@@ -822,6 +823,7 @@ messages:
   state_flees: "It edges away from your hand, as if it would rather be somewhere else."
   state_severed: "Severed. It is not of this house, and it resists the shelf."
   immovable_refuse: "It will not lift. Not until you know Levitate."
+  mark_not_a_shelf: "Each place here is kept for one thing. Mark Shelf works on the library’s shelves."
   bag_refuses_flees: "{book} won't go in the bag. It slips the mouth of it every time."
   bag_refuses_recursive: "{book} won't go in the bag. Let it go, and it is back where you lifted it."
   door_refuses_ash: "The first iron door is warm to the palm. It opens to one who can Douse what is behind it."
