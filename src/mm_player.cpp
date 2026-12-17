@@ -3112,6 +3112,9 @@ double pred_stat(int k) {
 #include <emscripten.h>
 #if !defined(MM_PUBLIC_BUILD)   // (the test hooks: never on the public site, docs/hosting.md)
 extern "C" EMSCRIPTEN_KEEPALIVE void mm_debug_look(int yaw_milli, int pitch_milli) { mm::look_set(yaw_milli, pitch_milli); }
+// (the slow-frame probe: a message card shown with nothing else happening, and how many have been shown)
+extern "C" EMSCRIPTEN_KEEPALIVE void mm_debug_message(const char* text) { mm::message(mm::MSG_INFO, "%s", text ? text : ""); }
+extern "C" EMSCRIPTEN_KEEPALIVE int mm_debug_message_serial() { return mm::message_serial(); }
 // THE AIM, AS THE HANDS HAVE IT (e2e_shelving): the slot a press of LMB would place into this frame (-1 none), and the
 // held book's home slot (-1 none or nothing held)
 extern "C" EMSCRIPTEN_KEEPALIVE int mm_debug_aim_slot() { return mm::g_view.what == mm::Q_SLOTS ? mm::g_view.target : -1; }
