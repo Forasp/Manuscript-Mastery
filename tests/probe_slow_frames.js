@@ -11,6 +11,8 @@
 // The last leg, "untimed", is lap 2 again with the tool switched off: its frame times say what the timing itself costs.
 //   node tests/probe_slow_frames.js --web build/web/bliss [--no-publish] [--secs 20; 3 for a quick check] [--out dir]
 // BLISS_HIGH_PERF_GPU=1 asks for the discrete GPU; without it the browser chooses, as for a player.
+// Each leg also says how EVENLY things moved, which a frame's length does not tell: the view's speed from frame to frame,
+// how long each picture stayed up, and how far the hands were drawn from the eye they hang at.
 // Writes dir/<leg>.txt (the split) and dir/<leg>.json (every frame, every part); prints the splits.
 'use strict';
 const fs = require('fs');
@@ -64,11 +66,29 @@ const busy = (a, b) => 100 * (1 - (b[0] - a[0]) / Math.max(1, b[1] - a[1]));
         if (k) await p.keyboard.up(k);
       }
     };
+    const hands = (await game.ids(p, ['Keeper Hands']))['Keeper Hands'];
+    if (!(hands > 0)) r.fail('no Keeper Hands');
+    // frame_split's columns: 0 the frame's time, 1 the gap, 12..14 the eye, 15 where it looks; watched: the hands' x y z, rotation
+    const even = rec => {
+      const F = rec.frames, sp = [], off = [], ang = [], up = {}, mean = a => a.reduce((s, v) => s + v, 0) / (a.length || 1), sd = a => { const m = mean(a); return Math.sqrt(mean(a.map(v => (v - m) * (v - m)))); };
+      for (let i = 1; i < F.length; i++) {
+        const a = F[i - 1], b = F[i], k = Math.round(b[1] / rec.refresh);
+        up[k] = (up[k] || 0) + 1;
+        if (b[1] > 0) sp.push(Math.hypot(b[12] - a[12], b[14] - a[14]) / b[1] * 1000);
+        const h = rec.watched[i];
+        if (h && Number.isFinite(h[0]) && h.some(v => v)) { off.push(1000 * Math.hypot(h[0] - b[12], h[1] - b[13], h[2] - b[14])); let q = 2 * Math.atan2(h[4], h[6]) - b[15]; q = Math.atan2(Math.sin(q), Math.cos(q)); ang.push(q); }
+      }
+      // (the angle between the hands and the look is a constant of the model: its spread is what shows)
+      const a0 = ang.length ? Math.atan2(mean(ang.map(Math.sin)), mean(ang.map(Math.cos))) : 0, da = ang.map(q => Math.abs(Math.atan2(Math.sin(q - a0), Math.cos(q - a0))) * 57.29578).sort((x, y) => x - y);
+      const at = sp.filter(v => v > 0.5), m = mean(at), so = off.slice().sort((x, y) => x - y);
+      return `  evenness: the view's speed ${m.toFixed(2)} m/s, spread ${at.length > 20 ? (sd(at) / m).toFixed(2) : '-'}; a picture stays up ${Object.keys(up).map(Number).sort((x, y) => x - y).slice(0, 6).map(k => `${(k * rec.refresh).toFixed(0)} ms ${(100 * up[k] / (F.length - 1)).toFixed(0)} %`).join(', ')}\n` +
+        (so.length ? `  the hands from the eye: ${mean(off).toFixed(1)} mm (spread ${sd(off).toFixed(1)}, 95 % under ${so[Math.floor(so.length * 0.95)].toFixed(1)}); turned from the look by 95 % under ${da[Math.floor(da.length * 0.95)].toFixed(2)} degrees` : '  the hands: not drawn');
+    };
     const rows = [];
     const run = async (name, secs, o) => {
       await lock(!!o.turn); await p.mouse.move(x, 360); await p.waitForTimeout(o.cold ? 0 : 500);
       const c0 = cpuNow(), w0 = await game.where(p, pl);
-      if (!o.untimed) { await FS.traceStart(b, p); await FS.start(p); }
+      if (!o.untimed) { await FS.traceStart(b, p); await FS.start(p, hands > 0 ? [hands] : []); }
       else await p.evaluate(() => { const g = window.__g = []; let last = 0; const f = t => { if (last) g.push(t - last); last = t; if (window.__g) requestAnimationFrame(f); }; requestAnimationFrame(f); });
       if (o.before) await o.before();
       await play(secs, o.walk, o.mouse || o.turn);
@@ -79,7 +99,7 @@ const busy = (a, b) => 100 * (1 - (b[0] - a[0]) / Math.max(1, b[1] - a[1]));
         return;
       }
       const rec = await FS.stop(p); await FS.traceStop(b, rec);
-      const w1 = await game.where(p, pl), s = FS.split(rec), say = FS.text(s, name) + `\n  machine ${cpu.toFixed(0)} % busy; the keeper ${w0.map(v => v.toFixed(1)).join(' ')} -> ${w1.map(v => v.toFixed(1)).join(' ')}; ${rec.events.length} one-off events`;
+      const w1 = await game.where(p, pl), s = FS.split(rec), say = FS.text(s, name) + '\n' + even(rec) + `\n  machine ${cpu.toFixed(0)} % busy; the keeper ${w0.map(v => v.toFixed(1)).join(' ')} -> ${w1.map(v => v.toFixed(1)).join(' ')}; ${rec.events.length} one-off events`;
       const gaps = rec.frames.slice(1).map(f => f[1]);
       const over = [15, 20, 33.5].map(v => (100 * gaps.filter(q => q > v).length / gaps.length).toFixed(1) + ' %').join(' / ');
       const file = name.replace(/[^a-z0-9]+/gi, '-').toLowerCase();
