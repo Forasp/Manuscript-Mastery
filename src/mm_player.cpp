@@ -1442,7 +1442,7 @@ bool g_ngplus_after_load = false;
 // THE TITLE STAYS UP UNTIL THE SAVE IS THERE (Continue pressed within half a second of a fresh page's title: the title went at
 // once, and for a second or so the player saw a bare wall and the clock of a house not begun). 0 no load asked from the
 // title; 1 asked: the title holds, the row pressed saying so, and takes no press; 2 landed (New Game: begun, with nothing to
-// load): it holds until all of the room is there to draw, whichever way the keeper turns (world_room_ready: its meshes and
+// load): it holds until all of the room is there to draw, whichever way the keeper turns (world_regions_ready: its meshes and
 // their first textures), or until the wait is given up (logic/title_hold.h). A load that fails leaves the title up, with the
 // reason
 int g_title_loading = 0;
@@ -2069,7 +2069,7 @@ bool mm_frame(double now_ms, float dt) {
         if (g_title_loading) {
             if (g_title_loading > 1) {
                 int done = 0, total = 0;
-                const bool in = game::world_room_ready(&done, &total);
+                const bool in = game::world_regions_ready(&done, &total);
                 if (g_run.active) g_title_hold.begin(now_ms);             // (a New Game Plus run being begun: not the room's time)
                 else if (g_title_hold.over(now_ms, in, done, total)) close_title();
             }

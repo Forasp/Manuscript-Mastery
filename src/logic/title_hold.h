@@ -1,4 +1,4 @@
-// HOW LONG THE TITLE STAYS UP FOR THE ROOM BEHIND IT (2026-12-16; docs/lighting.md > Is the room in?). The title goes when all of the room is in:
+// HOW LONG THE TITLE STAYS UP FOR THE ROOM BEHIND IT (2026-12-16; docs/lighting.md > Are the regions in?). The title goes when all of the room is in:
 // a player let in sooner turned round and saw plain shapes with no textures. It does not wait for ever: it goes when nothing
 // new has come for STALL_MS, or after MOST_MS, and what is still missing comes in as the player looks.
 // Presentation only; time is the frame's own clock. A hidden tab draws no frames, so a long gap between two asks counts

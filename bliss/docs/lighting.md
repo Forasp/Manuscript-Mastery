@@ -1217,12 +1217,12 @@ requests drained. Both shells now stream:
   - Decals, sprites and particles are not counted.
   - Native shells, the editor and the WebGL2 fallback answer true.
   - `BLISS_VIEW.why` in the page names the first thing the last judging missed.
-- **Is the room in?** `world_room_ready(&done, &total)` asks the same of everything the drawn rooms
+- **Are the regions in?** `world_regions_ready(&done, &total)` asks the same of everything the drawn regions
   want, whichever way the camera looks: a player let in will turn round. It counts meshes and
   materials (a material is in with its base map, and those of its regions), so a game can show
   progress. The counts are 0 until the first judging after a load. A file that failed, or that no
   index names, is not waited for. Ask every frame, and give up after a while.
-  `BLISS_ROOM` in the page has `why`, `done` and `total`.
+  `BLISS_REGIONS` in the page has `why`, `done` and `total`.
 - **Presentation only.** It reads the regions' awake flags and writes nothing back, and each peer
   loads what its own camera needs.
 

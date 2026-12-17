@@ -122,7 +122,7 @@ const r = L.reporter();
         if (Date.now() - from > gone + 1500) break;
       }
       // (what the engine still wanted, for every try)
-      console.log(`  (${tag}: the title held ${gone} ms; ${await H.evaluate(() => typeof BLISS_ROOM === 'undefined' ? 'no BLISS_ROOM' : `${BLISS_ROOM.done} of ${BLISS_ROOM.total} in, wanted: ${BLISS_ROOM.why || 'nothing'}`)})`);
+      console.log(`  (${tag}: the title held ${gone} ms; ${await H.evaluate(() => typeof BLISS_REGIONS === 'undefined' ? 'no BLISS_REGIONS' : `${BLISS_REGIONS.done} of ${BLISS_REGIONS.total} in, wanted: ${BLISS_REGIONS.why || 'nothing'}`)})`);
       if (gone > 6000) r.fail(`${tag}: the title held ${gone} ms, longer than 6 s`);
       if (note) r.ok(`${tag}: the Continue row says "${note}"`); else r.fail(`${tag}: the press is not answered on the Continue row`);
       if (gone < 0) { r.fail(`${tag}: the title never went`); continue; }
