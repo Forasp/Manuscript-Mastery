@@ -3502,6 +3502,9 @@ extern "C" EMSCRIPTEN_KEEPALIVE int mm_debug_cap(int i, int what) {
     return int(what == 0 ? c[i].x + c[i].w * 0.5f : c[i].y + c[i].h * 0.5f);
 }
 extern "C" EMSCRIPTEN_KEEPALIVE const char* mm_debug_cap_key(int i) { const mm::play::Cap* c; return i >= 0 && i < mm::play::caps(&c) ? c[i].key : ""; }
+// (the slow-frame probe: a message card shown with nothing else happening, and how many have been shown)
+extern "C" EMSCRIPTEN_KEEPALIVE void mm_debug_message(const char* text) { mm::message(mm::MSG_INFO, "%s", text ? text : ""); }
+extern "C" EMSCRIPTEN_KEEPALIVE int mm_debug_message_serial() { return mm::message_serial(); }
 // THE AIM, AS THE HANDS HAVE IT (e2e_shelving): the slot a press of LMB would place into this frame (-1 none), and the
 // held book's home slot (-1 none or nothing held)
 extern "C" EMSCRIPTEN_KEEPALIVE int mm_debug_aim_slot() { return mm::g_view.what == mm::Q_SLOTS ? mm::g_view.target : -1; }
