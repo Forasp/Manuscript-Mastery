@@ -49,7 +49,7 @@ struct Speakers final : NarrationOut {                  // a line sounds as long
     void stop(int, int) override { l = nullptr; ++stops; since_end = fails || silent ? 1e9f : 0.f; }
     int state(int) override { return !l ? VS_GONE : fails ? VS_FAILED : silent ? VS_WAITING : paused ? VS_PAUSED : VS_SOUNDING; }
     int ms(int) override { return int(at); }
-    int caption(const char* t, int) override { text = t; captions.push_back(t); return int(captions.size()); }
+    int caption(int, const char* t, int) override { text = t; captions.push_back(t); return int(captions.size()); }
     void caption_end(int) override { text.clear(); }
     void mark_heard(uint32_t h, int v) override { w.heard_.insert(h); if (v && !w.version_) { w.version_ = v; w.next_ = 3 - v; } }
     void speaking(bool on) override { under = on; }
