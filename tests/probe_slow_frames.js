@@ -13,6 +13,7 @@
 // BLISS_HIGH_PERF_GPU=1 asks for the discrete GPU; without it the browser chooses, as for a player.
 //   cap 60, 55, 82.5, none   the same walk in the Vestibule at each frame cap (--caps)
 // --bench: a fresh player's start, the first-run benchmark with it (else it is skipped, and the preset is the detected one).
+// --preset 1: Medium, set by hand (0 Low, 1 Medium, 2 High, 3 Ultra). Only Low and Medium change their resolution as they go.
 // Works on any build from v0.1.7 on: --web <build> --no-publish.
 // Each leg also says how EVENLY things moved, which a frame's length does not tell: the view's speed from frame to frame,
 // how long each picture stayed up, and how far the hands were drawn from the eye they hang at.
@@ -55,6 +56,8 @@ const busy = (a, b) => 100 * (1 - (b[0] - a[0]) / Math.max(1, b[1] - a[1]));
       await p.waitForFunction(() => blissGraphics.bench && blissGraphics.bench.to !== undefined, null, { timeout: 60000 });
       await p.waitForTimeout(2000);
     }
+    const preset = L.arg('preset', null);                                   // 0 Low, 1 Medium, 2 High, 3 Ultra: by hand, whatever was picked
+    if (preset !== null) { await p.evaluate(n => Module._bliss_graphics_preset(n), +preset); await p.waitForTimeout(4000); }
     const pl = (await game.ids(p, ['Librarian'])).Librarian;
     const gpu = await p.evaluate(async () => { const a = await navigator.gpu.requestAdapter(), i = a.info || {}; return [i.vendor, i.architecture].join(' ') + (BlissWebGPU.hasTimestamps ? '' : ', NO GPU TIMESTAMPS'); });
     const gfx = await p.evaluate(() => JSON.stringify(blissGraphics.get()));
@@ -107,8 +110,14 @@ const busy = (a, b) => 100 * (1 - (b[0] - a[0]) / Math.max(1, b[1] - a[1]));
         return;
       }
       const rec = await FS.stop(p); await FS.traceStop(b, rec);
-      const w1 = await game.where(p, pl), s = FS.split(rec), say = FS.text(s, name) + '\n' + even(rec) + `\n  machine ${cpu.toFixed(0)} % busy; the keeper ${w0.map(v => v.toFixed(1)).join(' ')} -> ${w1.map(v => v.toFixed(1)).join(' ')}; ${rec.events.length} one-off events`;
+      const w1 = await game.where(p, pl), s = FS.split(rec); let say = FS.text(s, name) + '\n' + even(rec) + `\n  machine ${cpu.toFixed(0)} % busy; the keeper ${w0.map(v => v.toFixed(1)).join(' ')} -> ${w1.map(v => v.toFixed(1)).join(' ')}; ${rec.events.length} one-off events`;
       const gaps = rec.frames.slice(1).map(f => f[1]);
+      {   // the resolution's steps: the step is taken at the end of a frame, the new render targets are made in the next
+        const F = rec.frames, near = new Set(); let steps = 0;
+        for (let i = 1; i < F.length; i++) if (F[i][11] !== F[i - 1][11]) { steps++; for (let k = 0; k <= 3; k++) near.add(i + k); }
+        const on = s.slow.filter(q => near.has(q.i - 1)).length, all = [...near].filter(i => i < F.length - 1).length;
+        say += `\n  the resolution: ${F[0][11].toFixed(2)} -> ${F[F.length - 1][11].toFixed(2)}, ${steps} steps; ${on} of ${s.slowCount} slow frames are on one or within the 3 frames after it (${(100 * all / Math.max(1, s.frames)).toFixed(1)} % of all frames are)`;
+      }
       const over = [15, 20, 33.5].map(v => (100 * gaps.filter(q => q > v).length / gaps.length).toFixed(1) + ' %').join(' / ');
       const file = name.replace(/[^a-z0-9]+/gi, '-').toLowerCase();
       fs.writeFileSync(path.join(OUT, file + '.txt'), say + `\n  displayed gaps over 15 / 20 / 33 ms: ${over}\n`); fs.writeFileSync(path.join(OUT, file + '.json'), JSON.stringify(rec));
