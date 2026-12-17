@@ -88,6 +88,18 @@ const ID = Float32Array.from({ length: 16 }, (_, i) => i % 5 ? 0 : 1);
   check(frame() === solid, 'made solid: drawn again with it');
   BlissLighting.loadMaterial('Other', { base_color: [1, 1, 1] }, url, { lazy: true });
   check(frame() === null, 'a material that casts, as was taken for granted: not drawn again');
+  // the cost: one redraw for all that land between two frames, one each when they land a frame apart, none for what casts
+  const glass = n => BlissLighting.loadMaterial(n, { base_color: [1, 1, 1], cast_shadows: false }, url, { lazy: true });
+  const redraws = n => { let k = 0; for (let i = 0; i < n; i++) if (frame() !== null) k++; return k; };
+  for (let i = 0; i < 10; i++) glass('Together ' + i);
+  const together = redraws(5);
+  check(together === 1, `ten land between two frames: drawn again ${together} time(s), want 1`);
+  let apart = 0;
+  for (let i = 0; i < 10; i++) { glass('Apart ' + i); apart += redraws(1); }
+  check(apart === 10 && redraws(5) === 0, `ten land a frame apart: drawn again ${apart} times, want 10 and then none`);
+  let casting = 0;
+  for (let i = 0; i < 100; i++) { BlissLighting.loadMaterial('Casts ' + i, { base_color: [1, 1, 1] }, url, { lazy: true }); casting += redraws(1); }
+  check(casting === 0, `a hundred that cast, a frame apart: drawn again ${casting} times, want 0`);
   console.log(bad ? `LATE GLASS: ${bad} FAILED` : 'LATE GLASS: PASS');
   process.exit(bad ? 1 : 0);
 })().catch(e => { console.error('LATE GLASS: the test did not run: ' + e.stack); process.exit(2); });
