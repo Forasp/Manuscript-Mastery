@@ -88,6 +88,21 @@ static void mark_check() {
         CHECK_EQ(int(P(g_pl)->mark_what), with ? int(MARK_CASE) : int(MARK_SHELF));
         CHECK_EQ(mark_next(P(g_pl), P(g_pl)->mark_slot), int(MARK_OFF));
     }
+    // ---- what keeps the prompt clear of the counters when it stands level with them (mm_hud.cpp) holds: its box is 36 of the canvas's 900
+    //      high and centred in its parent, and its width is known ----
+    {
+        bliss_set_viewport(1280.f, 720.f, 1.f);
+        go_to(a); ticks(6);
+        const auto* H = state_of<HudState>(T.hud, comps.instance_entity(u32(T.hud), 0));
+        float q[4], s[4], r[4];
+        CHECK(game::world_ui_rect(H->target, q) && game::world_ui_rect(int(game::W_entities().parent(H->target)), s) && game::world_ui_rect(E("HUD Resource 0"), r));
+        game::world_ui_set_text(H->target, "Shelf      [LMB] shelve it here   [RMB] mark its bookcase");
+        const float w = game::world_ui_text_width(H->target) * q[3] / 36.f;
+        std::printf("mark shelf: the prompt's box %.0f high about %.0f (its parent %.0f), the line %.0f wide, the counters from %.0f\n", q[3], q[0] + q[2] / 2.f, s[0] + s[2] / 2.f, w, r[0]);
+        CHECK(std::fabs(q[3] - 28.8f) < 0.5f);
+        CHECK(std::fabs(q[0] + q[2] / 2.f - (s[0] + s[2] / 2.f)) < 1.f);
+        CHECK(w > 200.f && w < 560.f && r[0] > 700.f);
+    }
     std::printf("mark shelf: shelf, case and off, with the upgrade and without; older saves keep what was marked\n");
 }
 
