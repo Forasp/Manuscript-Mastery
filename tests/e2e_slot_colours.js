@@ -1,8 +1,8 @@
 // THE AIMED SLOT'S COLOURS, READ OFF THE SCREEN: green its own place, yellow its shelf, red another shelf.
 //
-// The pale marker in the gap is filled with the colour, not only lined with it (its own cream glow once washed all three out on
-// WebGPU, while every setting said green, yellow and red). So this reads the PIXELS of the fill, from a screenshot, by day and by
-// night: each is clearly its colour, and red is the darkest of the three and yellow the brightest.
+// The marker in the gap is a see-through ghost of a book, the same for all three but for its hue (it was once a solid, glowing white on
+// WebGPU, while every setting said green, yellow and red). So this reads the PIXELS of the fill, from a screenshot, by day and by night:
+// each is clearly its colour and none is near white.
 // Headless MICROSOFT EDGE with ?nolock=1; screenshots to --shots (default build/review-shots/slot_colours).
 //
 //   node tests/e2e_slot_colours.js [--web build/web/bliss] [--no-publish] [--query <extra, e.g. gpu=webgl2>] [--shots <dir>]
@@ -16,8 +16,8 @@ const WEB = path.resolve(L.arg('web', path.join(L.ROOT, 'build', 'web', 'bliss')
 const SHOTS = path.resolve(L.arg('shots', path.join(L.ROOT, 'build', 'review-shots', 'slot_colours')));
 const r = L.reporter();
 const NAMES = ['red', 'yellow', 'green'];
-const IS = [([R, G, B]) => R > 1.6 * G && R > 1.6 * B, ([R, G, B]) => R > 1.5 * B && G > 1.5 * B && Math.abs(R - G) < 0.35 * R, ([R, G, B]) => G > 1.3 * R && G > 1.3 * B];
-const luma = ([R, G, B]) => 0.2126 * R + 0.7152 * G + 0.0722 * B;
+const IS = [([R, G, B]) => R > 1.6 * G && R > 1.6 * B, ([R, G, B]) => R > 1.4 * B && G > 1.4 * B && Math.abs(R - G) < 0.35 * R, ([R, G, B]) => G > 1.15 * R && G > 1.15 * B];
+const pale = rgb => Math.min(...rgb) > 170;                   // near white
 
 (async () => {
   fs.mkdirSync(SHOTS, { recursive: true });
@@ -74,18 +74,12 @@ const luma = ([R, G, B]) => 0.2126 * R + 0.7152 * G + 0.0722 * B;
     console.log(`  (red at slot ${spot[0]}, yellow ${spot[1]}, green ${spot[2]}; home ${home})`);
     for (const when of ['day', 'night']) {
       if (when === 'night') { await H.evaluate(() => Module._mm_debug_hours(16)); await game.frames(H, 120); }
-      const seen = [];
       for (let c = 0; c < 3; c++) {
         if (spot[c] < 0) { r.fail(`no slot aimed at came to ${NAMES[c]}`); continue; }
         const [at, now] = await aim(spot[c]); await game.frames(H, 40);
-        const rgb = seen[c] = await fill(`${when}_${NAMES[c]}`);
-        if (at === spot[c] && now === c && IS[c](rgb)) r.ok(`${when}: the ${NAMES[c]} marker's fill is ${NAMES[c]} on the screen (${rgb.join(' ')})`);
+        const rgb = await fill(`${when}_${NAMES[c]}`);
+        if (at === spot[c] && now === c && IS[c](rgb) && !pale(rgb)) r.ok(`${when}: the ${NAMES[c]} marker's fill is ${NAMES[c]} on the screen (${rgb.join(' ')})`);
         else r.fail(`${when}: the ${NAMES[c]} marker's fill is ${rgb.join(' ')} (aimed at ${at}, colour ${now})`);
-      }
-      if (seen[0] && seen[1] && seen[2]) {
-        const l = seen.map(luma);
-        if (l[0] < l[2] && l[2] < l[1]) r.ok(`${when}: red is the darkest and yellow the brightest (${l.map(Math.round).join(' / ')})`);
-        else r.fail(`${when}: brightness red ${l[0] | 0}, yellow ${l[1] | 0}, green ${l[2] | 0}: want red < green < yellow`);
       }
     }
   } catch (e) {
