@@ -659,6 +659,10 @@ const char* place_name(int slot, char* out, size_t cap) {
 // prompt object) its puzzle's prompt words; a thing that is not a book: its look line
 bool is_prompt_object(int e) { return prompt_for(e) != nullptr; }
 const char* examine_text(int e) {
+    if (state_of<DoorState>(T.door, e) && door_shut(e) == DOOR_LOCKED) {       // (a locked door: why)
+        static char why[480];
+        return door_reason(e, why, sizeof(why));
+    }
     if (const Catalog::Look* L = look_for(e); L && L->examine[0]) return L->examine;
     if (const PuzzleDef* pz = prompt_for(e)) return pz->prompt;
     if (const ItemState* it = state_of<ItemState>(T.item, e); it && it->cat >= 0 && !catalog().items[it->cat].is_book)
@@ -764,7 +768,18 @@ void hud_frame(int, HudState* h, float dt_ms) {
             if (use_spent(u)) std::snprintf(line, sizeof(line), "%s%s", nm, ex ? "      [F] examine" : "");   // (open, or empty: only looked at)
             else std::snprintf(line, sizeof(line), "%s      [LMB] %s%s", nm, act, ex ? "   [F] examine" : "");
         } else if (state_of<DoorState>(T.door, v.target)) {
-            std::snprintf(line, sizeof(line), "%s      [LMB] go through", display_name(v.target));
+            // (a locked one is not offered as a way through: it says so, and F or a press says why)
+            const Amounts* price = nullptr;
+            const DoorShut shut = door_shut(v.target, &price);
+            if (shut == DOOR_LOCKED) std::snprintf(line, sizeof(line), "%s (locked)      [F] examine", display_name(v.target));
+            else if (shut == DOOR_PRICED && price && price->n) {
+                char cost[64] = "";
+                for (int k = 0; k < price->n; ++k) {
+                    const size_t len = std::strlen(cost);
+                    std::snprintf(cost + len, sizeof(cost) - len, "%s%d %s", k ? " and " : "", int(price->amount[k]), catalog().ledger.name[price->key[k]]);
+                }
+                std::snprintf(line, sizeof(line), "%s (locked)      [LMB] open it for %s", display_name(v.target), cost);
+            } else std::snprintf(line, sizeof(line), "%s      [LMB] go through", display_name(v.target));
         } else if (drop_lid_shut(v.target)) {
             char act[64];
             std::snprintf(line, sizeof(line), "%s      [LMB] %s   [F] examine", display_name(v.target), text_of(act, sizeof(act), "drop.open_lid", "open the lid"));
