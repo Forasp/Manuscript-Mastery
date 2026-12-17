@@ -224,6 +224,15 @@ static void colours_check() {
         ticks(6);
         return frame_view().what == Q_SLOTS && frame_view().target >= 0;
     };
+    // ---- the marker is a ghost in every form and colour: see-through, and with next to no light of its own ----
+    for (const char* n : { "SM_BookMarker_Codex", "SM_BookMarker_Folio", "SM_BookMarker_Scroll", "SM_BookMarker_Tablet", "SM_BookMarker_CaseBox", "SM_BookMarker_CaseRound",
+                           "shelf_marker_wrong", "shelf_marker_row", "shelf_marker_home" }) {
+        std::ifstream f(std::string(MM_PROJECT_DIR) + "/assets/" + n + ".bmat");
+        const std::string def((std::istreambuf_iterator<char>(f)), std::istreambuf_iterator<char>());
+        const auto after = [&](const char* key) { const size_t at = def.find(key); return at == std::string::npos ? 9.f : float(std::atof(def.c_str() + def.find_first_of("0123456789", at + std::strlen(key)))); };
+        CHECK(after("\"opacity\":") < 0.8f);
+        CHECK(after("\"emissive\":") < 0.35f);
+    }
     while (P(g_pl)->held >= 0) {
         const int b = P(g_pl)->held, home = shelf_home_slot(b);
         int of[3] = { -1, -1, home };
@@ -235,7 +244,7 @@ static void colours_check() {
             const int at = frame_view().target, want = place_outcome(P(g_pl), b, at);
             CHECK_EQ(slot_colour_shown(), want);
             CHECK(std::strstr(slot_colours_taught(), "Green") != nullptr);
-            CHECK_EQ(markers_outlined(), 1);
+            CHECK_EQ(markers_outlined(), 0);                    // (its colour alone: no line round it)
             ++seen[want];
         }
         // ---- on Hard every slot looks the same before the book is put down, right or wrong ----
