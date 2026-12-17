@@ -27,31 +27,25 @@ import build_bigrooms as bb      # noqa: E402
 import mm_common as mm           # noqa: E402
 
 IRON, WOOD = bb.IRON, bb.WOOD
-LINK, PITCH, WIDE, WIRE = 0.062, 0.050, 0.013, 0.0032       # a link: its length, the next one's step, half its width, its wire's radius
+RINGS = 13                       # rings to a metre: SM_HangingLamp's own chain is 3 cm rings of 6 mm iron every 7.5 cm (build_rooms2.py);
+PITCH = 1.0 / RINGS              # 13 to the metre is 7.7 cm, near enough, and an odd count keeps the turns alternating across pieces
+FIRST = 0.060                    # the lamp's top ring sits 1.5 cm under its origin, so the next one up is 7.5 cm above that
 
 
 def link(bm, z, turn):
-    """One long link, its middle at height z: four bars of three-sided wire. 24 triangles: there are 77 lamps, metres over one's head."""
-    h = LINK / 2 - WIRE
-    ring = [Vector((0, 0, -h)), Vector((WIDE, 0, 0)), Vector((0, 0, h)), Vector((-WIDE, 0, 0))]
-    rot = Matrix.Rotation(turn, 3, 'Z')
-    loops = []
-    for p in ring:
-        out = p.normalized()
-        side = Vector((0, 1, 0))
-        loops.append([bm.verts.new(rot @ (p + (out * math.cos(a) + side * math.sin(a)) * WIRE) + Vector((0, 0, z)))
-                      for a in (0, 2 * math.pi / 3, 4 * math.pi / 3)])
-    for k in range(4):
-        a, b = loops[k], loops[(k + 1) % 4]
-        for j in range(3):
-            bm.faces.new((a[j], a[(j + 1) % 3], b[(j + 1) % 3], b[j])).material_index = IRON
+    """One round link, its middle at height z, made as the lamp's own (8 sides, 32 triangles), standing in the XZ plane turned by `turn`."""
+    before = set(bm.verts)
+    mm.add_lathe(bm, [(0.012, -0.003), (0.015, 0), (0.012, 0.003)], 8, IRON, cap_top=False, cap_bottom=False)
+    bmesh.ops.transform(bm, matrix=Matrix.Translation((0, 0, z)) @ Matrix.Rotation(turn, 4, 'Z') @ Matrix.Rotation(math.radians(90), 4, 'X'),
+                        verts=[v for v in bm.verts if v not in before])
 
 
 def lamp_chain(coll, length=1.0):
+    """The lamp's chain carried on up: its foot at the lamp's origin, first ring a quarter turn from the lamp's top one. Stack the next
+    metre a quarter turn on and the rings keep alternating."""
     bm = bmesh.new()
-    n = round(length / PITCH)
-    for i in range(n):
-        link(bm, (i + 0.5) * PITCH, math.pi / 2 * (i % 2) + 0.35)
+    for i in range(RINGS):
+        link(bm, FIRST + i * PITCH, math.pi / 2 * ((i + 1) % 2))
     return bb.finish('SM_Lamp_Chain_1m', bm, coll, smooth_angle=60)
 
 
