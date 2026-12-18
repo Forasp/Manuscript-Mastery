@@ -601,6 +601,47 @@ void test_entrances(const Catalog& cat) {
     m.f.puzzle = false;
     m.stand(id, 15);
     NCHECK(m.said("reading_room_3"));
+    // A ROOM'S LINE STAYS IN ITS ROOM: held over a book and the keeper gone on, it stops and is not taken up in the next room,
+    // whose own speech comes; so does one whose clip was still coming. One sounding aloud is heard out on the way.
+    const char* bindery = "enter-bindery";
+    {
+        House r(cat);
+        r.stand(id, 4.5f);
+        NCHECK(r.said("reading_room_3") && r.n.speaking());
+        r.f.busy = true;                                                 // a book opened as the line began
+        r.run(5);
+        NCHECK(r.out.paused);
+        r.stand(bindery, 1);                                             // read, then on into the Bindery
+        r.f.busy = false;
+        NCHECK(!r.n.speaking() && r.out.stops == 1);
+        r.stand(bindery, 12);
+        NCHECK(r.said("bindery_2") && r.out.started == 2);
+        r.finish();
+        NCHECK(!r.w.heard(cat.voice.lines[size_t(cat.voice.find_line("vo_flett_reading_room_3"))].hash));
+        r.leave(id, 70);                                                 // (gone from the Reading Room all this while)
+        r.stand(id, 5);                                                  // and it is the Reading Room's again, next time in
+        NCHECK(r.said("reading_room_3"));
+    }
+    {
+        House r(cat);
+        r.out.silent = true;                                             // its clip slow to come ...
+        r.stand(id, 4.5f);
+        NCHECK(r.out.started == 1);
+        r.stand(bindery, 0.5f);                                          // ... and the keeper already elsewhere
+        r.out.silent = false;
+        NCHECK(!r.n.speaking() && r.out.stops == 1);
+        r.stand(bindery, 12);
+        NCHECK(r.said("bindery_2"));
+    }
+    {
+        House r(cat);
+        r.stand(id, 4.5f);
+        r.stand(bindery, 2);                                             // walking on as it speaks: it goes on
+        NCHECK(r.n.speaking() && r.said("reading_room_3") && r.out.stops == 0);
+        r.finish();
+        r.stand(bindery, 12);
+        NCHECK(r.said("bindery_2"));
+    }
     // A SPOT IN THE ROOM waits three minutes after the room's own speech, and then for the next arrival; it never queues behind it
     const int door = cat.voice.find_group("enter-map-gallery"), globe = cat.voice.find_group("great-globe");
     const auto walk = [&](House& s, float seconds, bool at_globe) {

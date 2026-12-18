@@ -393,6 +393,19 @@ void Narration::tick(const NarrationFrame& f, const NarrationWorld& w, Narration
         const VoiceGroup& g = d_.groups[size_t(queue_[k].group)];
         if ((g.kind == VOICE_PLACE && f.room >= 0 && f.room != g.room) || (turning_ && !g.ending)) let_go(k);
     }
+    // A PLACE'S LINE begun but not sounding -- held over a book or a menu, or its clip still coming -- is the room's: the keeper
+    // gone to another, it stops there (heard if most of it was), and is not taken up again in the wrong room. One sounding
+    // aloud goes on to its end as the keeper walks on.
+    if (line_ >= 0 && group_ >= 0 && f.room >= 0) {
+        const VoiceGroup& g = d_.groups[size_t(group_)];
+        if (g.kind == VOICE_PLACE && !g.ending && f.room != g.room && (paused_ || out.state(handle_) != VS_SOUNDING)) {
+            const bool held = paused_;
+            out.stop(handle_, d_.t.fade_ms);
+            const float s = since_, q = quiet_;
+            end(out, marked_);
+            if (!held) { since_ = s; quiet_ = q; }                 // (never heard: nothing to follow; one held was, and is followed as ended)
+        }
+    }
     const int speaks = line_ >= 0 ? group_ : waiting();
     const bool ending = speaks >= 0 && d_.groups[size_t(speaks)].ending;   // an ending is said at the puzzle that made it
     const bool busy = f.busy || !f.running || quiet_room || hush_ > 0.f || (puzzle_ > 0.f && !ending);
