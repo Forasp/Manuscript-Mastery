@@ -2309,8 +2309,11 @@ class BlissHandler(http.server.SimpleHTTPRequestHandler):
                                       ("ae_strength", 0.0, 1.0)):
                         if k in req["lighting"]:
                             lt[k] = max(lo, min(hi, float(req["lighting"][k])))
-                    if "room_fit" in req["lighting"]:
-                        lt["room_fit"] = bool(req["lighting"]["room_fit"])
+                    for k in ("region_fit", "room_fit"):          # (room_fit: its old name)
+                        if k in req["lighting"]:
+                            lt["region_fit"] = bool(req["lighting"][k])
+                            lt.pop("room_fit", None)
+                            break
                     if "specular_aa" in req["lighting"]:
                         lt["specular_aa"] = bool(req["lighting"]["specular_aa"])
                     # the depth prepass (docs/lighting.md ▸ Depth prepass): true, false or "auto"

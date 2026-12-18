@@ -98,6 +98,8 @@ const KIND_MILLI = 0, KIND_STRING = 1, KIND_ENTITY = 2;
 function buildScene(M, scene) {
   const comps = JSON.parse(M.UTF8ToString(M._bliss_components_json())).components;
   const byName = Object.fromEntries(comps.map(c => [c.name, c]));
+  // a component's old names (the schema's "was"): a scene written before a rename compiles as it did
+  for (const c of comps) for (const old of (c.was || '').split(/[ ,]+/)) if (old && !byName[old]) byName[old] = c;
   const strIdx = s => M.ccall('bliss_table_add_str', 'number', ['string'], [s]);
 
   M.ccall('bliss_scene_new', null, ['string'], [scene.attrs.name || 'Untitled']);

@@ -231,13 +231,13 @@ reads none of them. Reference: `docs/lighting.md`, `docs/atmosphere.md`.
 | `shaft_steps` | 16 | 0..32 | the light-shaft march (0: no shafts, for a slow GPU) |
 | `lod_bias` | 1 | 0.125..8 | above 1 keeps detailed levels of detail further out; below 1 drops them sooner |
 | `cull_pixels` | 1 | 0..16 | an object smaller than this on screen is not drawn (0: never culled for size) |
-| `room_fit` | true | | the sun's last cascade covers the drawn room when the room is the smaller |
+| `region_fit` | true | | the sun's last cascade covers the drawn region when the region is the smaller (`room_fit`, its old name, is still read) |
 | `texture_fetches` | 6 | 1..32 | material images in flight at once (`docs/lighting.md` ▸ Texture streaming) |
 | `texture_decodes` | 6 | 1..32 | material images decoding at once; the fetch slot is freed when the body is in |
 | `texture_release_s` | 30 | 0 and up (the server caps 3600) | seconds an unused material stays resident |
 
 A size that is not a power of two is rounded to the nearest one. The Project Settings dialog
-edits every key but `shaft_steps` and `room_fit`.
+edits every key but `shaft_steps` and `region_fit`.
 
 ## Materials: the `.bmat` asset
 

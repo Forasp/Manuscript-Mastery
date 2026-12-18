@@ -1084,7 +1084,7 @@ ruined / restored tones.
 **Big rooms** (engine): per-instance culling, LODs, a shadow budget and
 room-fitted cascades are the renderer's; the game's part is `project.json` `lighting`
 (`shadow_lights` 8 at `cube_size` 256, `shadow_updates` 4, `cull_pixels` 2, `lod_bias` 1,
-`room_fit`) and only ever having one room awake (a dormant region is not emitted). **Frame cost
+`region_fit`) and only ever having one room awake (a dormant region is not emitted). **Frame cost
 with each room awake** (`docs/perf-rooms.json`, `tools/slice_tour.js --perf`: headless Edge,
 WebGPU, 1280 × 720, 60 frames simulated and rendered back to back then the GPU drained, best of
 three; RTX 5070 Ti laptop):

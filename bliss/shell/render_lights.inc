@@ -579,8 +579,8 @@ BLISS_EXPORT float* bliss_render_env() {
         }
         o[9] = A.v[A_FOGD]; o[11] = A.v[A_EXPO]; o[19] = A.v[A_SHAFT]; o[20] = 1.f;
     }
-    o[21] = o[22] = o[23] = 0.f;       // 21-23: the mood's floor (render_mood.inc), for the ambient occlusion
-    mood_apply(o);                     // the eye's room grades it (render_mood.inc)
+    o[21] = o[22] = o[23] = 0.f;       // 21-23: the grade's floor (render_region_grade.inc), for the ambient occlusion
+    region_grade_apply(o);                     // the eye's room grades it (render_region_grade.inc)
     return g_env_params;
 }
 
