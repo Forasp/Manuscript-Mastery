@@ -19,7 +19,8 @@ Flett's narration: 258 recorded lines, 178 minutes, spoken at moments in the hou
 - **A book:** a volume of one of 87 works is closed after at least 3 s of reading. It brings the work's next line.
 - **Shelving:** after ten minutes without a line, putting one of those volumes in its place brings its next line too, read or not.
 - **A place:** the keeper stands by it for a couple of seconds, once an arrival. An arrival is new after a minute away, and a game begun beside a place has not come to it yet. Second lines need a later visit.
-- **Entering a room** (a place with `"entrance": true` and no `near`): by any door, wherever the keeper walks next. It comes 2 to 4 s after the journey's fade and the message that came with the room. A game continued in the room brings it too, if none of its lines has been heard; so does the next time in, if the keeper left before its turn.
+- **Entering a room** (a place with `"entrance": true` and no `near`): by any door, wherever the keeper walks next. It comes 2 to 4 s after the journey's fade and the message that came with the room. A game continued in the room brings it too, if none of its lines has been heard; so does the next time in, if the keeper left before its turn. Every room has one but the Vestibule, where the letter's line is that speech, the keeper's own wing, and the Loop Stack and the Returns, which have no line for it yet.
+- **A place in a room that has spoken** waits `timing.spot_gap_ms` (three minutes) after the room's speech, and then for the next arrival there. It never queues behind it.
 - **An event:** the letter of appointment is set down, a night is slept in the keeper's bed, an ending is tried, or New Game Plus finishes its first room.
 
 A triggered line plays at once, unless something holds it back. **Never** while the keeper is reading, in a menu, at a puzzle (and 12 s after), or under a curse.
@@ -36,7 +37,7 @@ Volumes of one set closed quickly bring their lines one after another: three tak
 
 **Act IV's works** say nothing until their own Stack has been entered, wherever their volumes turn up.
 
-**A line the keeper interrupts** (a book opened, a menu) is held, and goes on from the phrase it was in. Held for over two minutes, it is let go: it counts as heard if more than half of it was, and else may come again.
+**A line the keeper interrupts** (a book opened, a menu) is held, and goes on from the phrase it was in. Held for over two minutes, it is let go: it counts as heard if more than half of it was, and else may come again. A place's line held, or whose clip is still coming, when the keeper is already in another room stops there, on the same terms, and is not taken up in the wrong room. A place's line sounding aloud plays to its end as the keeper walks on.
 
 **Second versions:** a run plays the first version of every pair, or the second of every pair. The browser remembers which the last run played, because a new game has no save to ask.
 
