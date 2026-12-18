@@ -189,14 +189,18 @@ const WATCH = () => {
       await cdp.send('Network.clearBrowserCache');
       if (mbps) await cdp.send('Network.emulateNetworkConditions', { offline: false, latency: 40, downloadThroughput: mbps * 125000, uploadThroughput: mbps * 125000 });
       const bytes0 = came;
-      let holds = null;                                               // the host stalled: the requests it has not answered
-      if (way === 'stalled') await H.route('**/data/*.pack', q => { if (holds) holds.push(q); else q.continue(); });
-      await H.goto(url);
-      if (way === 'stalled') {                                        // (the room loads behind the title now, so the host stalls
-        await H.waitForFunction(() => typeof inGame !== 'undefined' && inGame, null, { timeout: 240000, polling: 50 });   // as soon as the game runs)
-        holds = [];
+      let holds = way === 'stalled' ? [] : null;                       // the host stalled: the requests it has not answered
+      // (stalled: from the page's first request the host answers only the packs that hold the boot's own files: the engine, the
+      //  game's data, the index, the start scene, the fonts. The start room is read at boot now (196), so a later stall found it whole)
+      const bootPacks = new Set();
+      if (way === 'stalled') {
+        const dirf = fs.readdirSync(path.join(BUNDLE, 'data')).find(f => /^dir-.*\.json$/.test(f));
+        const dir = JSON.parse(fs.readFileSync(path.join(BUNDLE, 'data', dirf), 'utf8'));
+        const boot = f => f === 'bliss.wasm' || f === 'game_data.bdp' || f === 'published/index.json' || /^published\/[^/]*\.bsb$/.test(f) || f.startsWith('published/fonts/');
+        for (const [f, m] of Object.entries(dir.files)) if (boot(f)) bootPacks.add(dir.packs[m[0]].split('/').pop());
+        await H.route('**/data/*.pack', q => { if (holds && !bootPacks.has(q.url().split('/').pop().split('?')[0])) holds.push(q); else q.continue(); });
       }
-      await titleUp();
+      await H.goto(url); await titleUp();
       const backend = await H.evaluate(() => GL.backend);
       if (backend !== 'webgpu') throw new Error(`the renderer is ${backend}: its textures do not stream, so this proves nothing`);
       await H.evaluate(n => { window.__row = n; }, fresh ? 'Title Row 1' : 'Title Row 0');
