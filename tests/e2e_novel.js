@@ -114,8 +114,11 @@ const hash = s => {                                          // fact_hash (src/l
       await goto(pl, [ls[0] + 0.8, 3.0, ls[2]]); await game.frames(page, 10);
       await game.cmd(page, OP.PLACE, pl, -1); await game.frames(page, 4);   // (the letter you start with, set down: design ruling 2026-11-28)
       await game.cmd(page, OP.GRAB, pl, collar); await game.frames(page, 6);
-      // writing's look name (look-texts.yaml) is "Collar"
-      if (await said(/Holding (The )?Collar/, 4)) r.ok('the keeper holds the collar');
+      // (in hand by the hands' own word: the held thing's pill shows its name, not "Holding ...")
+      const held = () => page.evaluate(() => { const m = /held (-?\d+)/.exec(UTF8ToString(Module._mm_debug_hands_text())); return m ? +m[1] : -9; });
+      let got = false;
+      for (let i = 0; i < 16 && !got; i++) { got = (await held()) === collar; if (!got) await page.waitForTimeout(250); }
+      if (got && await said(/\bCollar\b/, 4)) r.ok('the keeper holds the collar, and its name is on the screen');
       else r.fail('the keeper did not take the collar');
       if (await active(ids['Novel (stuffed)']) && !(await active(ids['Novel Form 0']))) r.ok('the stuffed calico is on the bed, asleep');
       else r.fail('the stuffed calico is not showing as a toy');
