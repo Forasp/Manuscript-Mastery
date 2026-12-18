@@ -349,7 +349,10 @@ int voice_places_found(const char** missing) {         // how many places have s
 #else
 #define EMSCRIPTEN_KEEPALIVE
 #endif
-// (e2e: what the narration is doing; its clocks moved on, so a test need not wait out a pause; a line offered by its group)
+// (e2e: what the narration is doing; its clocks moved on, so a test need not wait out a pause; a line offered by its group. The test
+//  build's alone: never on the public site, docs/hosting.md, tests/test_no_test_hooks.py)
+#if !defined(MM_PUBLIC_BUILD)
 extern "C" EMSCRIPTEN_KEEPALIVE const char* mm_debug_voice() { return mm::voice_state_text(); }
 extern "C" EMSCRIPTEN_KEEPALIVE void mm_debug_voice_clock(int since_ms, int quiet_ms) { mm::voice_debug_clock(float(since_ms), float(quiet_ms)); }
 extern "C" EMSCRIPTEN_KEEPALIVE int mm_debug_voice_offer(const char* group, int item) { return mm::voice_debug_offer(group, item) ? 1 : 0; }
+#endif
