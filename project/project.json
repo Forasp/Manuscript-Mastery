@@ -7,6 +7,10 @@
     "entry": "index.html",
     "pack_mb": 5,
     "first_load": "export/first_load.json",
+    "first_load_early": [
+      "audio/mus_vestibule_l0_drone.ogg", "audio/mus_vestibule_l1_motif.ogg", "audio/mus_vestibule_l2_strings.ogg",
+      "audio/mus_vestibule_l3_melody.ogg", "audio/amb_vestibule_ruined_autumn.ogg", "audio/ir_tall_hall.ogg"
+    ],
     "first_load_also": [
       "audio/sfx_step_stone_01.ogg", "audio/sfx_carry_rustle_01.ogg", "audio/sfx_book_pickup_01.ogg", "audio/sfx_place_correct_01.ogg",
       "audio/sfx_place_wrong_01.ogg", "audio/sfx_shelve_slide_01.ogg", "audio/sfx_shelve_row_01.ogg", "audio/sfx_teja_gain_01.ogg",
@@ -573,8 +577,12 @@
   "audio_boot": [
     "sfx_book_close_01",
     "sfx_book_close_02",
+    "sfx_book_close_03",
+    "sfx_book_close_04",
     "sfx_book_open_01",
     "sfx_book_open_02",
+    "sfx_book_open_03",
+    "sfx_book_open_04",
     "sfx_book_pickup_01",
     "sfx_book_pickup_02",
     "sfx_book_pickup_03",
