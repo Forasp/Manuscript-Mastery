@@ -10,6 +10,7 @@ float bliss_ui_get(int e, int f);
 float bliss_ui_rect(int e, int k);
 void bliss_pointer_lock_feed(int locked);
 void bliss_set_viewport(float w, float h, float dpr);
+void bliss_ui_set_player_scale(float s);
 int bliss_ui_pointer_move(float x, float y);
 int bliss_ui_pointer_button(int down, float x, float y);
 }
