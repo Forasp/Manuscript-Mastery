@@ -200,6 +200,7 @@ float draw_card(const Card& c, float x, float y) {
 void draw_cards(bool page, bool menu, const float extra[2]) {
     const float x = 1450.f + extra[0];
     float y = 272.f - extra[1];
+    if (g_pill_foot >= 0.f) y = std::fmax(y, g_pill_foot + 12.f);
     bool any = false;
     for (const Card& c : g_cards) if (!menu || c.over_menu) { y += draw_card(c, x, y) + 12.f; any = true; }
     if (any || page || g_tip.empty() || tip_waits()) return;
@@ -223,6 +224,7 @@ void draw_centre(const Centre& c) {
 void draw_chips(const float extra[2]) {
     const float x = 46.f - extra[0];
     float y = 276.f - extra[1];
+    if (g_pill_foot >= 0.f) y = std::fmax(y, g_pill_foot + 12.f);   // (a narrow screen: under the pill that stands under the band)
     if (!g_goal.empty()) {
         constexpr float SIZE = 21.f, LINE = 25.6f, MOST = 430.f;
         const float cw = g_goal_count.empty() ? 0.f : 14.f + width_of(g_goal_count.c_str(), 20.f);
@@ -398,8 +400,8 @@ void frame(float dt_ms, bool page, bool menu) {
     for (int k = 0; k < 3; ++k) g_screen[k] = extra[k];
     g_pill_foot = -1.f;
     if (!page) {
+        if (!g_held.empty()) draw_held(extra);             // (first: on a narrow screen the chips and the cards stand under it)
         draw_chips(extra);
-        if (!g_held.empty()) draw_held(extra);
         if (!g_prompt.empty()) draw_prompt(extra);
         if (!g_examine.body.empty()) draw_centre(g_examine);
         else if (g_story.left_ms > 0.f) draw_centre(g_story);
@@ -409,6 +411,7 @@ void frame(float dt_ms, bool page, bool menu) {
 }
 const char* debug_text() { return g_said.c_str(); }
 const float* debug_plate() { return g_plate; }
+bool narrow_now() { return narrow(g_screen); }
 float debug_pill_foot() { return g_pill_foot; }
 int caps(const Cap** out) { *out = g_caps.data(); return int(g_caps.size()); }
 
