@@ -25,6 +25,8 @@ static void play_check() {
     CHECK(P(g_pl)->held >= 0 && says("[G] drop") && !says("Holding"));
     while (P(g_pl)->held >= 0) { game::world_cmd_game(OP_PLACE, g_pl, -1, 0, 0, 0); ticks(3); }
     CHECK(!says("[G] drop"));
+    for (int k = 0; k < 120 && play::quieted(); ++k) ticks(1);     // (the room's first-entry moment holds the middle of the screen: the prompt waits it out)
+    CHECK(!play::quieted());
     auto& comps = game::W_comps();
     int looked = 0, last = -1;
     for (u32 i = 0, n = comps.instance_count(u32(T.item)); i < n && looked < 5; i += 37) {

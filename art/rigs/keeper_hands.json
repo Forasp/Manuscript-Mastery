@@ -286,6 +286,27 @@
    "events": {},
    "use": "NEW (FP-14): a scroll lying across both hands on SOCKET_Scroll"
   },
+  "hold_thin": {
+   "frames": 72,
+   "seconds": 3.0,
+   "loop": true,
+   "events": {},
+   "use": "NEW: a thin thing pinched by its end (a key, a quill) on SOCKET_Thin"
+  },
+  "hold_small": {
+   "frames": 72,
+   "seconds": 3.0,
+   "loop": true,
+   "events": {},
+   "use": "NEW: a small thing on the cupped palm (a cup, an inkwell) on SOCKET_Small"
+  },
+  "hold_fist": {
+   "frames": 72,
+   "seconds": 3.0,
+   "loop": true,
+   "events": {},
+   "use": "NEW: a bar, neck or handle in the fist (a candlestick, a bottle) on SOCKET_Fist"
+  },
   "hold_letter": {
    "frames": 72,
    "seconds": 3.0,

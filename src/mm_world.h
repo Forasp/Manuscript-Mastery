@@ -266,6 +266,10 @@ bool voice_debug_offer(const char* group, int item);
 bool voice_at_place(const char* group);     // tests: the keeper is at this place now, as the narration reads it
 int voice_places_found(const char** missing);   // tests: the rules' places with something to stand by in this scene
 bool menu_holds_screen();                  // a menu or a panel holds the screen (not a page, the journal or a prompt)
+int hold_kind(int item);       // how a thing that is no book is held (logic/hold.h HoldKind); 0 a book
+int hold_stated(int item);     // the hold the item's own data gives it, 0 none
+bool hold_ready(int kind);      // the hands have that hold (its socket, its clip); without it a thing keeps a book's
+bool stacks_in_hands(int item);   // a book or a sheet: another book goes on top of it
 void held_size(int item, float* thick_m, float* tall_m);   // the size a book is drawn at in the hands (tests)
 bool title_open();                         // the title and main menu is up (presentation; once a page load)
 // WHICH HUD THIS IS: changes when a scene is loaded (a save, a new run), whose HUD is the authored one again: what was set
@@ -332,9 +336,10 @@ void simulacrum_leave(int slot);
 void object_shown_set(int e, bool on);               // a puzzle's activate / deactivate effect on an object (tests drive it)                     // its curses merge back into the host, the body goes
 int body_for_slot(int slot);
 void copies_restore();                         // after a load, at its first tick: each saved copy's peer and is_host from copy_slot
-void quick_save_now();
+void quick_save_now();                          // the host's quick save to mm/quick.sav (+ mm/quick.scene)
 void quick_save_key();                            // the 5 key, anywhere: saves, or says why it cannot
-void quick_load_key();                            // the 9 key, anywhere: the developer's load; a player is told where it is                          // the host's quick save to mm/quick.sav (+ mm/quick.scene)
+void quick_load_key();                            // the 9 key, anywhere: the developer's load; a player is told where it is
+const char* hands_debug_line();                   // the hands' own state line (the browser's mm_debug_hands_text)
 int quick_save_version_now();                     // mm/quick.ver as a version (logic/save_version.h; 0 none)
 const char* quick_load_refused();                 // why quick_load would refuse the save (nullptr: it loads)
 int quick_save_bytes(const unsigned char** data); // mm/quick.sav read whole (sized to it), as quick_load reads it: its bytes, 0 none
