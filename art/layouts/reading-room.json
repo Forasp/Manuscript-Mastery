@@ -1451,18 +1451,18 @@
    "yaw": 0
   },
   {
-   "mesh": "SM_Railing_4m",
+   "mesh": "SM_Railing_1p85m",
    "pos": [
-    -9.2,
+    -10.275,
     5.89,
     3
    ],
    "yaw": 0
   },
   {
-   "mesh": "SM_Railing_4m",
+   "mesh": "SM_Railing_2m",
    "pos": [
-    -5.2,
+    -4.2,
     5.89,
     3
    ],
@@ -1634,7 +1634,7 @@
    "mesh": "SM_Stair_Straight",
    "pos": [
     -9.24,
-    6.85,
+    5.15,
     3
    ],
    "yaw": 90
@@ -1642,11 +1642,11 @@
   {
    "mesh": "SM_RollingLadder_Broken",
    "pos": [
-    16.4,
-    -3.0,
+    7.75,
+    -7.43,
     0
    ],
-   "yaw": -90
+   "yaw": 90
   },
   {
    "mesh": "SM_Bookcase_Standard",
@@ -2203,7 +2203,7 @@
    "mesh": "SM_LibraryTable_4m",
    "pos": [
     13,
-    -0.4,
+    -2.8,
     0
    ],
    "yaw": 0.0
@@ -2212,7 +2212,7 @@
    "mesh": "SM_OilLamp_Desk",
    "pos": [
     12,
-    -0.4,
+    -2.8,
     0.76
    ],
    "yaw": 0.0
@@ -2221,7 +2221,7 @@
    "mesh": "SM_OilLamp_Desk",
    "pos": [
     14,
-    -0.4,
+    -2.8,
     0.76
    ],
    "yaw": 0.0
@@ -2687,7 +2687,7 @@
    "mesh": "SM_Chair",
    "pos": [
     12.1,
-    0.55,
+    -1.85,
     0
    ],
    "yaw": 8,
@@ -2697,7 +2697,7 @@
    "mesh": "SM_Chair",
    "pos": [
     14.2,
-    -1.35,
+    -3.75,
     0
    ],
    "yaw": 185,
@@ -2737,7 +2737,7 @@
    "mesh": "SM_Cup",
    "pos": [
     12.0,
-    -0.15,
+    -2.55,
     0.76
    ],
    "yaw": 0,
@@ -2747,7 +2747,7 @@
    "mesh": "SM_BookBundle_Tied_B",
    "pos": [
     13.3,
-    -0.72,
+    -3.12,
     0.76
    ],
    "yaw": 30,
@@ -2852,6 +2852,87 @@
    ],
    "yaw": 60,
    "note": "dressing"
+  },
+  {
+   "mesh": "SM_Gallery_4m_NB",
+   "pos": [
+    -7.24,
+    5.81,
+    3
+   ],
+   "yaw": 0
+  },
+  {
+   "mesh": "SM_Post_3m",
+   "pos": [
+    -8.9,
+    4.43,
+    0
+   ],
+   "yaw": 0
+  },
+  {
+   "mesh": "SM_Post_3m",
+   "pos": [
+    -5.6,
+    4.43,
+    0
+   ],
+   "yaw": 0
+  },
+  {
+   "mesh": "SM_Railing_4m",
+   "pos": [
+    -7.24,
+    4.31,
+    3
+   ],
+   "yaw": 0
+  },
+  {
+   "mesh": "SM_Railing_1p45m",
+   "pos": [
+    -5.28,
+    5.04,
+    3
+   ],
+   "yaw": 90
+  },
+  {
+   "mesh": "SM_Stair_Straight_Rail",
+   "pos": [
+    -9.24,
+    4.51,
+    3
+   ],
+   "yaw": 90
+  },
+  {
+   "mesh": "SM_Stair_Straight_Rail",
+   "pos": [
+    -9.24,
+    5.79,
+    3
+   ],
+   "yaw": 90
+  },
+  {
+   "mesh": "SM_Railing_2m",
+   "pos": [
+    -13.96,
+    6.83,
+    6
+   ],
+   "yaw": 90
+  },
+  {
+   "mesh": "SM_Railing_0p45m",
+   "pos": [
+    -13.96,
+    4.25,
+    6
+   ],
+   "yaw": 90
   }
  ],
  "portals": [

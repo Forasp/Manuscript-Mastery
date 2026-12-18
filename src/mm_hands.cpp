@@ -22,6 +22,7 @@
 #include <unordered_map>
 #include <utility>
 #include <vector>
+#include "logic/hold.h"
 
 namespace mm {
 
@@ -1191,6 +1192,27 @@ void bring_held_along(PlayerState* p, int pe) {
 #endif
 }
 
+int hold_kind(int item) {
+    const ItemState* it = state_of<ItemState>(T.item, item);
+    if (!it || it->cat < 0 || catalog().items[it->cat].is_book) return HOLD_AUTO;
+    const ItemDef& d = catalog().items[it->cat];
+    if (d.hold) return d.hold;
+    ItemBox b;
+    if (!item_box(item, &b)) return d.bulky ? HOLD_WIDE : HOLD_SMALL;
+    const auto mm = [](fp v) { return int(fp_milli(v)) * 2; };
+    return hold_of_size(mm(b.half.x), mm(b.half.y), mm(b.half.z), d.bulky);
+}
+int hold_stated(int item) {
+    const ItemState* it = state_of<ItemState>(T.item, item);
+    return it && it->cat >= 0 && !catalog().items[it->cat].is_book ? int(catalog().items[it->cat].hold) : 0;
+}
+// (a book, or a document: the letter you start with goes under the first book you take up. A teapot has words to read too, and does not)
+bool stacks_in_hands(int item) {
+    const ItemState* it = state_of<ItemState>(T.item, item);
+    if (!it || it->cat < 0) return false;
+    const ItemDef& d = catalog().items[it->cat];
+    return d.is_book ? !d.bulky : d.text >= 0 && hold_kind(item) == HOLD_FLAT;
+}
 namespace {
 
 // CARRY A STACK (design ruling, playtest 2026-11-27d #6: "I cannot hold a stack of books in my hand... they should stack into my
@@ -1207,8 +1229,7 @@ bool stack_push_held(PlayerState* p, int pe) {
     const int item = p->held;
     ItemState* it = item_of(item);
     const ItemDef* d = def_of(it);
-    // (a book, or a document: the letter you start with goes under the first book you take up)
-    if (!it || !d || !(d->is_book || d->text >= 0) || d->bulky) return false;
+    if (!it || !d || !stacks_in_hands(item)) return false;
     const int cap = catalog().hand_stack < MM_STACK_CAP + 1 ? catalog().hand_stack : MM_STACK_CAP + 1;
     if (stack_count(p) + 1 >= cap) { char nb[8]; std::snprintf(nb, sizeof(nb), "%d", cap); say(MSG_WARN, "hands_stack_full", "You can carry {n} books at once.", "{n}", nb); return false; }
     int k = 0;

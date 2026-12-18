@@ -426,7 +426,9 @@ class Room:
             mesh = relayout_apply.mesh_of(p)              # (a re-laid case: its themed design)
             arch = mesh.startswith(('SM_Wall', 'SM_Floor', 'SM_Ceiling', 'SM_Gallery', 'SM_Mezzanine', 'SM_Railing', 'SM_Stair',
                                     'SM_Portal', 'SM_Alcove', 'SM_Post', 'SM_Column', 'SM_Arch'))
-            colliders = not mesh.startswith(('SM_Ceiling', 'SM_Window', 'SM_Portal_Veil', 'SM_HangingLamp', 'SM_LampBracket',
+            # (a window's pane stops a body: without it a window beside a loft or a gallery was a hole to the outside. Its curtains stay
+            #  open to the walk)
+            colliders = not mesh.startswith(('SM_Ceiling', 'SM_WindowCurtains', 'SM_Portal_Veil', 'SM_HangingLamp', 'SM_LampBracket',
                                              'SM_OilLamp_Desk', 'SM_BookDrop_Plate'))
             if colliders and mesh.startswith('SM_Bookcase'):
                 colliders = 'box'                  # free capacity: its carcass, not its boards
@@ -481,7 +483,11 @@ class Room:
                 self.__dict__.setdefault('floor_squares', []).append((pos[0] - h, pos[2] - h, pos[0] + h, pos[2] + h))
             if mesh.startswith(('SM_DisplayCase', 'SM_GreatLectern', 'SM_Lectern')) and pos[1] < 0.5:
                 CLEAR_SPOTS.append((float(pos[0]), 1.5, float(pos[2])))
-            if mesh.startswith(('SM_Stair', 'SM_Alcove')) and pos[1] < 0.5:
+            if mesh.startswith('SM_Stair_Tier') and pos[1] < 0.5:
+                # a short flight up to a stage: only its own footprint (1.2 m wide, 2.4 m along its +Z), and a step before it
+                cs = [at(pos, p['yaw'], (sx * 0.8, 0, sz)) for sx in (-1, 1) for sz in (-0.4, 2.6)]
+                self.avoid.append((min(c[0] for c in cs), min(c[2] for c in cs), max(c[0] for c in cs), max(c[2] for c in cs)))
+            elif mesh.startswith(('SM_Stair', 'SM_Alcove')) and pos[1] < 0.5:
                 # a stair's solid ramp runs well past 3 m from its origin (physics, 2026-11-28: a Vestibule book 12 cm
                 # inside COL_Stair_Grand_Ramp at 3.3 m): the whole flight and its landing kept clear
                 r = 4.6 if mesh.startswith('SM_Stair_Grand') else 4.2   # a spiral's flight reaches past 3 m (art's review: 29 at the Long Stair's)
@@ -2777,7 +2783,8 @@ def build(books_by_room, spec):
     rooms_bedroom.place_extras(sys.modules[__name__], rooms, rng, floors)
 
     # ---- the slice's things that are not books ----
-    rigid_item(V, 'The Bindery Key', 'vestibule.bindery-key', 'gb_key', {'mesh': 'gb_key', 'tint_r': 0.9, 'tint_g': 0.72, 'tint_b': 0.35},
+    # (art's own key since PR 222: a worn iron key on a loop of string, laid out as the Lamp-Room key; the item, its box and its place as before)
+    rigid_item(V, 'The Bindery Key', 'vestibule.bindery-key', 'SM_Key_Bindery', {'mesh': KIT['SM_Key_Bindery']['parts'][0]},
                at(desk, dy, (0.42, DESK_TOP + 0.016, -0.95)), 0, (0.05, 0.015, 0.02), 0.2, radius=0.1)
     rigid_item(V, "A Porter's Coat", 'vestibule.porters-coat', 'SM_LeatherOffcut',
                # (round 41: dropped at the stand's foot its 0.66 m length reached 60 mm into the Vestibule's arch wall, 0.45 m off)
@@ -2839,8 +2846,12 @@ def build(books_by_room, spec):
         # book lying in place (src/mm_player.cpp hands_frame); the older hands keep the turned attach
         try:
             with open(os.path.join(ROOT, 'project', 'assets', 'SK_KeeperHands.bmesh'), 'rb') as hf:
-                if b'SOCKET_Letter' in hf.read():
+                sockets = hf.read()
+                if b'SOCKET_Letter' in sockets:
                     obj('Keeper Hands Contract', (0, -100, 0))
+                for hold in ('Thin', 'Small', 'Fist', 'Wide'):     # (the holds for things that are no books: src/logic/hold.h)
+                    if b'SOCKET_' + hold.encode() in sockets:
+                        obj(f'Keeper Hands {hold}', (0, -100, 0))
         except OSError:
             pass
         for k in range(1, 4):

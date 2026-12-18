@@ -851,7 +851,7 @@
   {
    "mesh": "SM_Screen_Lattice_2m",
    "pos": [
-    -8.0,
+    -7.5,
     -2.9,
     0
    ],
@@ -986,7 +986,7 @@
     -3.0,
     0
    ],
-   "yaw": 90
+   "yaw": -90
   },
   {
    "mesh": "SM_Screen_Lattice_2m",
@@ -1240,7 +1240,7 @@
   {
    "mesh": "SM_ReadingChair",
    "pos": [
-    8.425,
+    7.925,
     -0.875,
     0.0
    ],
@@ -1376,6 +1376,16 @@
    ],
    "yaw": 270,
    "note": "dressing (auto)"
+  },
+  {
+   "mesh": "SM_Ladder_Head",
+   "pos": [
+    5.4,
+    -3.0,
+    0
+   ],
+   "yaw": -90,
+   "note": "the ladder's grab posts and bar"
   }
  ],
  "portals": [

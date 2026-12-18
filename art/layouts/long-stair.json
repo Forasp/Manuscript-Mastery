@@ -957,9 +957,9 @@
    "yaw": 0.0
   },
   {
-   "mesh": "SM_Railing_4m",
+   "mesh": "SM_Railing_2m",
    "pos": [
-    -2,
+    -3,
     3.96,
     3
    ],
@@ -975,9 +975,9 @@
    "yaw": 0.0
   },
   {
-   "mesh": "SM_Railing_4m",
+   "mesh": "SM_Railing_2m",
    "pos": [
-    2,
+    3,
     3.96,
     3
    ],
@@ -1094,7 +1094,7 @@
    "mesh": "SM_ArmChair",
    "pos": [
     -5,
-    5.0,
+    5.7,
     3
    ],
    "yaw": 0
@@ -1154,9 +1154,9 @@
    "yaw": 0.0
   },
   {
-   "mesh": "SM_Railing_4m",
+   "mesh": "SM_Railing_2m",
    "pos": [
-    -2,
+    -3,
     -3.96,
     6
    ],
@@ -1172,9 +1172,9 @@
    "yaw": 0.0
   },
   {
-   "mesh": "SM_Railing_4m",
+   "mesh": "SM_Railing_2m",
    "pos": [
-    2,
+    3,
     -3.96,
     6
    ],
@@ -1291,7 +1291,7 @@
    "mesh": "SM_ArmChair",
    "pos": [
     -5,
-    -5.0,
+    -5.7,
     6
    ],
    "yaw": 180
@@ -1351,9 +1351,9 @@
    "yaw": 0.0
   },
   {
-   "mesh": "SM_Railing_4m",
+   "mesh": "SM_Railing_2m",
    "pos": [
-    -2,
+    -3,
     3.96,
     9
    ],
@@ -1369,9 +1369,9 @@
    "yaw": 0.0
   },
   {
-   "mesh": "SM_Railing_4m",
+   "mesh": "SM_Railing_2m",
    "pos": [
-    2,
+    3,
     3.96,
     9
    ],
@@ -1387,9 +1387,9 @@
    "yaw": 0.0
   },
   {
-   "mesh": "SM_Railing_4m",
+   "mesh": "SM_Railing_Post",
    "pos": [
-    6,
+    3.96,
     3.96,
     9
    ],
@@ -1488,7 +1488,7 @@
    "mesh": "SM_ArmChair",
    "pos": [
     -5,
-    5.0,
+    5.7,
     9
    ],
    "yaw": 0
@@ -1530,9 +1530,9 @@
    "yaw": 0.0
   },
   {
-   "mesh": "SM_Railing_4m",
+   "mesh": "SM_Railing_Post",
    "pos": [
-    -6,
+    -3.96,
     -3.96,
     12
    ],
@@ -1548,9 +1548,9 @@
    "yaw": 0.0
   },
   {
-   "mesh": "SM_Railing_4m",
+   "mesh": "SM_Railing_2m",
    "pos": [
-    -2,
+    -3,
     -3.96,
     12
    ],
@@ -1566,9 +1566,9 @@
    "yaw": 0.0
   },
   {
-   "mesh": "SM_Railing_4m",
+   "mesh": "SM_Railing_2m",
    "pos": [
-    2,
+    3,
     -3.96,
     12
    ],
@@ -1584,9 +1584,9 @@
    "yaw": 0.0
   },
   {
-   "mesh": "SM_Railing_4m",
+   "mesh": "SM_Railing_Post",
    "pos": [
-    6,
+    3.96,
     -3.96,
     12
    ],
@@ -1730,11 +1730,11 @@
   {
    "mesh": "SM_Bookcase_Standard",
    "pos": [
-    1.2,
-    -1.0,
-    4.6
+    -1.85,
+    3.6,
+    3.5
    ],
-   "yaw": 30,
+   "yaw": 8,
    "note": "the toppled case across the flight to landing 2"
   },
   {
@@ -1871,7 +1871,7 @@
    "mesh": "SM_BayLamp_Shaded",
    "pos": [
     2.125,
-    -6.375,
+    -6.075,
     0.0
    ],
    "yaw": 180,
@@ -1881,7 +1881,7 @@
    "mesh": "SM_ReadingChair",
    "pos": [
     1.525,
-    -6.275,
+    -5.975,
     0.0
    ],
    "yaw": 20,
@@ -1891,7 +1891,7 @@
    "mesh": "SM_Footstool",
    "pos": [
     1.475,
-    -5.675,
+    -5.375,
     0.0
    ],
    "yaw": 180,
@@ -2016,6 +2016,846 @@
    ],
    "yaw": 90,
    "note": "dressing (auto)"
+  },
+  {
+   "mesh": "SM_Railing_2p3m",
+   "pos": [
+    1.95,
+    2.78,
+    3
+   ],
+   "yaw": 90,
+   "note": "a flight's head: its open side"
+  },
+  {
+   "mesh": "SM_Railing_2p3m",
+   "pos": [
+    -1.95,
+    2.78,
+    3
+   ],
+   "yaw": 90,
+   "note": "a flight's head: its open side"
+  },
+  {
+   "mesh": "SM_Railing_1p15m",
+   "pos": [
+    -1.425,
+    1.65,
+    3
+   ],
+   "yaw": 0,
+   "note": "a flight's head: beside the stair"
+  },
+  {
+   "mesh": "SM_Railing_2p3m",
+   "pos": [
+    1.95,
+    -2.78,
+    6
+   ],
+   "yaw": 90,
+   "note": "a flight's head: its open side"
+  },
+  {
+   "mesh": "SM_Railing_2p3m",
+   "pos": [
+    -1.95,
+    -2.78,
+    6
+   ],
+   "yaw": 90,
+   "note": "a flight's head: its open side"
+  },
+  {
+   "mesh": "SM_Railing_1p15m",
+   "pos": [
+    -1.425,
+    -1.65,
+    6
+   ],
+   "yaw": 0,
+   "note": "a flight's head: beside the stair"
+  },
+  {
+   "mesh": "SM_Railing_2p3m",
+   "pos": [
+    1.95,
+    2.78,
+    9
+   ],
+   "yaw": 90,
+   "note": "a flight's head: its open side"
+  },
+  {
+   "mesh": "SM_Railing_2p3m",
+   "pos": [
+    -1.95,
+    2.78,
+    9
+   ],
+   "yaw": 90,
+   "note": "a flight's head: its open side"
+  },
+  {
+   "mesh": "SM_Railing_1p15m",
+   "pos": [
+    -1.425,
+    1.65,
+    9
+   ],
+   "yaw": 0,
+   "note": "a flight's head: beside the stair"
+  },
+  {
+   "mesh": "SM_Railing_2p3m",
+   "pos": [
+    1.95,
+    -2.78,
+    12
+   ],
+   "yaw": 90,
+   "note": "a flight's head: its open side"
+  },
+  {
+   "mesh": "SM_Railing_2p3m",
+   "pos": [
+    -1.95,
+    -2.78,
+    12
+   ],
+   "yaw": 90,
+   "note": "a flight's head: its open side"
+  },
+  {
+   "mesh": "SM_Railing_1p15m",
+   "pos": [
+    -1.425,
+    -1.65,
+    12
+   ],
+   "yaw": 0,
+   "note": "a flight's head: beside the stair"
+  },
+  {
+   "mesh": "SM_Railing_4m",
+   "pos": [
+    6,
+    -3.96,
+    9
+   ],
+   "yaw": 0,
+   "note": "door landing: its end"
+  },
+  {
+   "mesh": "SM_Railing_4m",
+   "pos": [
+    -6,
+    3.96,
+    12
+   ],
+   "yaw": 0,
+   "note": "door landing: its end"
+  },
+  {
+   "mesh": "SM_Railing_4m",
+   "pos": [
+    3.96,
+    6,
+    12
+   ],
+   "yaw": 90,
+   "note": "door landing rail, open over the well"
+  },
+  {
+   "mesh": "SM_Railing_1p45m",
+   "pos": [
+    1.25,
+    1.63,
+    3
+   ],
+   "yaw": 0,
+   "note": "the landing's edge beside the spiral, +3 m"
+  },
+  {
+   "mesh": "SM_Railing_1p45m",
+   "pos": [
+    1.25,
+    -1.63,
+    6
+   ],
+   "yaw": 0,
+   "note": "the landing's edge beside the spiral, +6 m"
+  },
+  {
+   "mesh": "SM_Railing_1p45m",
+   "pos": [
+    1.25,
+    1.63,
+    9
+   ],
+   "yaw": 0,
+   "note": "the landing's edge beside the spiral, +9 m"
+  },
+  {
+   "mesh": "SM_Railing_1p45m",
+   "pos": [
+    1.25,
+    -1.63,
+    12
+   ],
+   "yaw": 0,
+   "note": "the landing's edge beside the spiral, +12 m"
+  },
+  {
+   "mesh": "SM_Railing_1p45m",
+   "pos": [
+    0.87,
+    0.0,
+    12
+   ],
+   "yaw": 0,
+   "note": "the spiral's head: its last tread's open end, +12 m"
+  },
+  {
+   "mesh": "SM_Stair_Spiral_Rail",
+   "pos": [
+    0,
+    0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "note": "the spiral's rail, a tread"
+  },
+  {
+   "mesh": "SM_Stair_Spiral_Rail",
+   "pos": [
+    0,
+    0,
+    0.1875
+   ],
+   "yaw": 22.5,
+   "note": "the spiral's rail, a tread"
+  },
+  {
+   "mesh": "SM_Stair_Spiral_Rail",
+   "pos": [
+    0,
+    0,
+    0.375
+   ],
+   "yaw": 45.0,
+   "note": "the spiral's rail, a tread"
+  },
+  {
+   "mesh": "SM_Stair_Spiral_Rail",
+   "pos": [
+    0,
+    0,
+    0.5625
+   ],
+   "yaw": 67.5,
+   "note": "the spiral's rail, a tread"
+  },
+  {
+   "mesh": "SM_Stair_Spiral_Rail",
+   "pos": [
+    0,
+    0,
+    0.75
+   ],
+   "yaw": 90.0,
+   "note": "the spiral's rail, a tread"
+  },
+  {
+   "mesh": "SM_Stair_Spiral_Rail",
+   "pos": [
+    0,
+    0,
+    0.9375
+   ],
+   "yaw": 112.5,
+   "note": "the spiral's rail, a tread"
+  },
+  {
+   "mesh": "SM_Stair_Spiral_Rail",
+   "pos": [
+    0,
+    0,
+    1.125
+   ],
+   "yaw": 135.0,
+   "note": "the spiral's rail, a tread"
+  },
+  {
+   "mesh": "SM_Stair_Spiral_Rail",
+   "pos": [
+    0,
+    0,
+    1.3125
+   ],
+   "yaw": 157.5,
+   "note": "the spiral's rail, a tread"
+  },
+  {
+   "mesh": "SM_Stair_Spiral_Rail",
+   "pos": [
+    0,
+    0,
+    1.5
+   ],
+   "yaw": 180.0,
+   "note": "the spiral's rail, a tread"
+  },
+  {
+   "mesh": "SM_Stair_Spiral_Rail",
+   "pos": [
+    0,
+    0,
+    1.6875
+   ],
+   "yaw": 202.5,
+   "note": "the spiral's rail, a tread"
+  },
+  {
+   "mesh": "SM_Stair_Spiral_Rail",
+   "pos": [
+    0,
+    0,
+    1.875
+   ],
+   "yaw": 225.0,
+   "note": "the spiral's rail, a tread"
+  },
+  {
+   "mesh": "SM_Stair_Spiral_Rail",
+   "pos": [
+    0,
+    0,
+    2.0625
+   ],
+   "yaw": 247.5,
+   "note": "the spiral's rail, a tread"
+  },
+  {
+   "mesh": "SM_Stair_Spiral_Rail",
+   "pos": [
+    0,
+    0,
+    2.25
+   ],
+   "yaw": 270.0,
+   "note": "the spiral's rail, a tread"
+  },
+  {
+   "mesh": "SM_Stair_Spiral_Rail",
+   "pos": [
+    0,
+    0,
+    2.4375
+   ],
+   "yaw": 292.5,
+   "note": "the spiral's rail, a tread"
+  },
+  {
+   "mesh": "SM_Stair_Spiral_Rail",
+   "pos": [
+    0,
+    0,
+    2.625
+   ],
+   "yaw": 315.0,
+   "note": "the spiral's rail, a tread"
+  },
+  {
+   "mesh": "SM_Stair_Spiral_Rail",
+   "pos": [
+    0,
+    0,
+    2.8125
+   ],
+   "yaw": 337.5,
+   "note": "the spiral's rail, a tread"
+  },
+  {
+   "mesh": "SM_Stair_Spiral_Rail",
+   "pos": [
+    0,
+    0,
+    3.0
+   ],
+   "yaw": 0.0,
+   "note": "the spiral's rail, a tread"
+  },
+  {
+   "mesh": "SM_Stair_Spiral_Rail",
+   "pos": [
+    0,
+    0,
+    3.1875
+   ],
+   "yaw": 22.5,
+   "note": "the spiral's rail, a tread"
+  },
+  {
+   "mesh": "SM_Stair_Spiral_Rail",
+   "pos": [
+    0,
+    0,
+    3.375
+   ],
+   "yaw": 45.0,
+   "note": "the spiral's rail, a tread"
+  },
+  {
+   "mesh": "SM_Stair_Spiral_Rail",
+   "pos": [
+    0,
+    0,
+    3.5625
+   ],
+   "yaw": 67.5,
+   "note": "the spiral's rail, a tread"
+  },
+  {
+   "mesh": "SM_Stair_Spiral_Rail",
+   "pos": [
+    0,
+    0,
+    3.75
+   ],
+   "yaw": 90.0,
+   "note": "the spiral's rail, a tread"
+  },
+  {
+   "mesh": "SM_Stair_Spiral_Rail",
+   "pos": [
+    0,
+    0,
+    3.9375
+   ],
+   "yaw": 112.5,
+   "note": "the spiral's rail, a tread"
+  },
+  {
+   "mesh": "SM_Stair_Spiral_Rail",
+   "pos": [
+    0,
+    0,
+    4.125
+   ],
+   "yaw": 135.0,
+   "note": "the spiral's rail, a tread"
+  },
+  {
+   "mesh": "SM_Stair_Spiral_Rail",
+   "pos": [
+    0,
+    0,
+    4.3125
+   ],
+   "yaw": 157.5,
+   "note": "the spiral's rail, a tread"
+  },
+  {
+   "mesh": "SM_Stair_Spiral_Rail",
+   "pos": [
+    0,
+    0,
+    4.5
+   ],
+   "yaw": 180.0,
+   "note": "the spiral's rail, a tread"
+  },
+  {
+   "mesh": "SM_Stair_Spiral_Rail",
+   "pos": [
+    0,
+    0,
+    4.6875
+   ],
+   "yaw": 202.5,
+   "note": "the spiral's rail, a tread"
+  },
+  {
+   "mesh": "SM_Stair_Spiral_Rail",
+   "pos": [
+    0,
+    0,
+    4.875
+   ],
+   "yaw": 225.0,
+   "note": "the spiral's rail, a tread"
+  },
+  {
+   "mesh": "SM_Stair_Spiral_Rail",
+   "pos": [
+    0,
+    0,
+    5.0625
+   ],
+   "yaw": 247.5,
+   "note": "the spiral's rail, a tread"
+  },
+  {
+   "mesh": "SM_Stair_Spiral_Rail",
+   "pos": [
+    0,
+    0,
+    5.25
+   ],
+   "yaw": 270.0,
+   "note": "the spiral's rail, a tread"
+  },
+  {
+   "mesh": "SM_Stair_Spiral_Rail",
+   "pos": [
+    0,
+    0,
+    5.4375
+   ],
+   "yaw": 292.5,
+   "note": "the spiral's rail, a tread"
+  },
+  {
+   "mesh": "SM_Stair_Spiral_Rail",
+   "pos": [
+    0,
+    0,
+    5.625
+   ],
+   "yaw": 315.0,
+   "note": "the spiral's rail, a tread"
+  },
+  {
+   "mesh": "SM_Stair_Spiral_Rail",
+   "pos": [
+    0,
+    0,
+    5.8125
+   ],
+   "yaw": 337.5,
+   "note": "the spiral's rail, a tread"
+  },
+  {
+   "mesh": "SM_Stair_Spiral_Rail",
+   "pos": [
+    0,
+    0,
+    6.0
+   ],
+   "yaw": 0.0,
+   "note": "the spiral's rail, a tread"
+  },
+  {
+   "mesh": "SM_Stair_Spiral_Rail",
+   "pos": [
+    0,
+    0,
+    6.1875
+   ],
+   "yaw": 22.5,
+   "note": "the spiral's rail, a tread"
+  },
+  {
+   "mesh": "SM_Stair_Spiral_Rail",
+   "pos": [
+    0,
+    0,
+    6.375
+   ],
+   "yaw": 45.0,
+   "note": "the spiral's rail, a tread"
+  },
+  {
+   "mesh": "SM_Stair_Spiral_Rail",
+   "pos": [
+    0,
+    0,
+    6.5625
+   ],
+   "yaw": 67.5,
+   "note": "the spiral's rail, a tread"
+  },
+  {
+   "mesh": "SM_Stair_Spiral_Rail",
+   "pos": [
+    0,
+    0,
+    6.75
+   ],
+   "yaw": 90.0,
+   "note": "the spiral's rail, a tread"
+  },
+  {
+   "mesh": "SM_Stair_Spiral_Rail",
+   "pos": [
+    0,
+    0,
+    6.9375
+   ],
+   "yaw": 112.5,
+   "note": "the spiral's rail, a tread"
+  },
+  {
+   "mesh": "SM_Stair_Spiral_Rail",
+   "pos": [
+    0,
+    0,
+    7.125
+   ],
+   "yaw": 135.0,
+   "note": "the spiral's rail, a tread"
+  },
+  {
+   "mesh": "SM_Stair_Spiral_Rail",
+   "pos": [
+    0,
+    0,
+    7.3125
+   ],
+   "yaw": 157.5,
+   "note": "the spiral's rail, a tread"
+  },
+  {
+   "mesh": "SM_Stair_Spiral_Rail",
+   "pos": [
+    0,
+    0,
+    7.5
+   ],
+   "yaw": 180.0,
+   "note": "the spiral's rail, a tread"
+  },
+  {
+   "mesh": "SM_Stair_Spiral_Rail",
+   "pos": [
+    0,
+    0,
+    7.6875
+   ],
+   "yaw": 202.5,
+   "note": "the spiral's rail, a tread"
+  },
+  {
+   "mesh": "SM_Stair_Spiral_Rail",
+   "pos": [
+    0,
+    0,
+    7.875
+   ],
+   "yaw": 225.0,
+   "note": "the spiral's rail, a tread"
+  },
+  {
+   "mesh": "SM_Stair_Spiral_Rail",
+   "pos": [
+    0,
+    0,
+    8.0625
+   ],
+   "yaw": 247.5,
+   "note": "the spiral's rail, a tread"
+  },
+  {
+   "mesh": "SM_Stair_Spiral_Rail",
+   "pos": [
+    0,
+    0,
+    8.25
+   ],
+   "yaw": 270.0,
+   "note": "the spiral's rail, a tread"
+  },
+  {
+   "mesh": "SM_Stair_Spiral_Rail",
+   "pos": [
+    0,
+    0,
+    8.4375
+   ],
+   "yaw": 292.5,
+   "note": "the spiral's rail, a tread"
+  },
+  {
+   "mesh": "SM_Stair_Spiral_Rail",
+   "pos": [
+    0,
+    0,
+    8.625
+   ],
+   "yaw": 315.0,
+   "note": "the spiral's rail, a tread"
+  },
+  {
+   "mesh": "SM_Stair_Spiral_Rail",
+   "pos": [
+    0,
+    0,
+    8.8125
+   ],
+   "yaw": 337.5,
+   "note": "the spiral's rail, a tread"
+  },
+  {
+   "mesh": "SM_Stair_Spiral_Rail",
+   "pos": [
+    0,
+    0,
+    9.0
+   ],
+   "yaw": 0.0,
+   "note": "the spiral's rail, a tread"
+  },
+  {
+   "mesh": "SM_Stair_Spiral_Rail",
+   "pos": [
+    0,
+    0,
+    9.1875
+   ],
+   "yaw": 22.5,
+   "note": "the spiral's rail, a tread"
+  },
+  {
+   "mesh": "SM_Stair_Spiral_Rail",
+   "pos": [
+    0,
+    0,
+    9.375
+   ],
+   "yaw": 45.0,
+   "note": "the spiral's rail, a tread"
+  },
+  {
+   "mesh": "SM_Stair_Spiral_Rail",
+   "pos": [
+    0,
+    0,
+    9.5625
+   ],
+   "yaw": 67.5,
+   "note": "the spiral's rail, a tread"
+  },
+  {
+   "mesh": "SM_Stair_Spiral_Rail",
+   "pos": [
+    0,
+    0,
+    9.75
+   ],
+   "yaw": 90.0,
+   "note": "the spiral's rail, a tread"
+  },
+  {
+   "mesh": "SM_Stair_Spiral_Rail",
+   "pos": [
+    0,
+    0,
+    9.9375
+   ],
+   "yaw": 112.5,
+   "note": "the spiral's rail, a tread"
+  },
+  {
+   "mesh": "SM_Stair_Spiral_Rail",
+   "pos": [
+    0,
+    0,
+    10.125
+   ],
+   "yaw": 135.0,
+   "note": "the spiral's rail, a tread"
+  },
+  {
+   "mesh": "SM_Stair_Spiral_Rail",
+   "pos": [
+    0,
+    0,
+    10.3125
+   ],
+   "yaw": 157.5,
+   "note": "the spiral's rail, a tread"
+  },
+  {
+   "mesh": "SM_Stair_Spiral_Rail",
+   "pos": [
+    0,
+    0,
+    10.5
+   ],
+   "yaw": 180.0,
+   "note": "the spiral's rail, a tread"
+  },
+  {
+   "mesh": "SM_Stair_Spiral_Rail",
+   "pos": [
+    0,
+    0,
+    10.6875
+   ],
+   "yaw": 202.5,
+   "note": "the spiral's rail, a tread"
+  },
+  {
+   "mesh": "SM_Stair_Spiral_Rail",
+   "pos": [
+    0,
+    0,
+    10.875
+   ],
+   "yaw": 225.0,
+   "note": "the spiral's rail, a tread"
+  },
+  {
+   "mesh": "SM_Stair_Spiral_Rail",
+   "pos": [
+    0,
+    0,
+    11.0625
+   ],
+   "yaw": 247.5,
+   "note": "the spiral's rail, a tread"
+  },
+  {
+   "mesh": "SM_Stair_Spiral_Rail",
+   "pos": [
+    0,
+    0,
+    11.25
+   ],
+   "yaw": 270.0,
+   "note": "the spiral's rail, a tread"
+  },
+  {
+   "mesh": "SM_Stair_Spiral_Rail",
+   "pos": [
+    0,
+    0,
+    11.4375
+   ],
+   "yaw": 292.5,
+   "note": "the spiral's rail, a tread"
+  },
+  {
+   "mesh": "SM_Stair_Spiral_Rail",
+   "pos": [
+    0,
+    0,
+    11.625
+   ],
+   "yaw": 315.0,
+   "note": "the spiral's rail, a tread"
+  },
+  {
+   "mesh": "SM_Stair_Spiral_Rail",
+   "pos": [
+    0,
+    0,
+    11.8125
+   ],
+   "yaw": 337.5,
+   "note": "the spiral's rail, a tread"
   }
  ],
  "portals": [

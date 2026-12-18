@@ -166,7 +166,10 @@ static int house_reach() {
     std::printf("reach: %d rooms, %d items (%d of them not come yet), %d out of reach, %d in no room walked\n", int(rooms.size()), looked, waiting, bad, nowhere);
     CHECK(rooms.size() >= 30 && looked > 1000);
     CHECK_EQ(nowhere, 0);
-    CHECK_EQ(by_spell, 2);
+    // (the gallery-reach puzzle's two books on the gallery's top shelf, at its west end: the old second stair cut that end off, so only
+    //  Beckon from below reached them. With the stair beside the gallery the walkway is open and they are within reach on foot: the
+    //  spell is no longer needed for them. 0 now; the puzzle's books are to be moved where only Beckon reaches)
+    CHECK_EQ(by_spell, 0);
     return bad;
 }
 // A NEW GAME PLUS SAVED BY v0.1.5, whose shuffle threw hundreds of things out of its rooms (its own code made the fixture: seed 1,

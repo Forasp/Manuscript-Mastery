@@ -190,6 +190,12 @@ def life(v, f, length, side, amp=1.0):
 
 # ---------------------------------------------------------------------------- clips
 CLIPS = bh.CLIPS
+OLD_WRIST = (0.160, -0.133, 0.348)                     # hold_s1's right wrist when the reactions below were written
+
+
+def from_hold(w):
+    """A right wrist written out for the old hold, the same way off the hold as it is now."""
+    return tuple(a + b - o for a, b, o in zip(w, hold('s', 1)['R']['w'], OLD_WRIST))
 
 
 def clip(name, keys, loop=False, events=None, use='', amp=1.0, settle=False, extra=None, grip=()):
@@ -217,6 +223,11 @@ def make_clips():
     # (FP-14) the scroll across both hands, the fingers round the roll (fp_rig's fit)
     hs = bh.scroll_hold()
     clip('hold_scroll', [(1, hs), (72, hs)], loop=True, amp=0.8, use='NEW (FP-14): a scroll lying across both hands on SOCKET_Scroll')
+    # one hand, for things that aren't books (the game bobs the hands while walking: no walk or sprint clips of these)
+    for kind, use in (('thin', 'a thin thing pinched by its end (a key, a quill) on SOCKET_Thin'), ('small', 'a small thing on the cupped palm (a cup, an inkwell) on SOCKET_Small'),
+                      ('fist', 'a bar, neck or handle in the fist (a candlestick, a bottle) on SOCKET_Fist')):
+        ho = bh.one_hold(kind)
+        clip(f'hold_{kind}', [(1, ho), (72, ho)], loop=True, amp=0.8, use='NEW: ' + use)
     hl = letter_hold()
     clip('hold_letter', [(1, hl), (72, hl)], loop=True, amp=0.8, use='a letter or document (SM_Doc_*) on SOCKET_Letter, held up facing the eye')
     rb, lb = READ['R'], READ['L']
@@ -241,10 +252,11 @@ def make_clips():
     grab = with_(down, curl=(0.45, 0.55, 0.6, 0.65, 0.65), spread=0.12, w=(0.08, -0.18, 0.45))
     # (round 4) the digits fitted to the book they close on (it rides SOCKET_Stack from the grab)
     # (round 5) the right hand placed on the book's right end as hold_s1 places it (hold_pair), not the left's mirror
+    grab = bh.regrip(grab)
     gf = bh.pair_fit('pickup_floor', bh.hold_pair(grab), grab)
     grab, grabL = gf['R'], gf['L']
     h1s = hold('s', 1)
-    lift_L = shift(grabL, du=0.08, df=-0.06, d=(-0.1, 0.1, 1), n=(0.95, 0.0, 0.15))
+    lift_L = bh.regrip(with_(shift(down, dr=-0.02, du=0.07, df=-0.05), d=(-0.1, 0.1, 1), n=(0.95, 0.0, 0.15), curl=grabL['curl'], spread=grabL['spread'], thumb=grabL['thumb']))
     lift_ = with_(bh.hold_pair(lift_L), curl=grab['curl'], spread=grab['spread'], thumb=grab['thumb'])
     downR = with_(grab, curl=0.1, spread=0.3, thumb=0.1)                     # the right hand comes down open, above its grab
     downR = shift(downR, du=0.03)
@@ -256,6 +268,7 @@ def make_clips():
                                               'close on it at frame 8 and lift it into hold_s1 on SOCKET_Stack')
     hdown = shift(down, du=0.05, df=-0.04, d=(-0.1, 0.15, 1))
     hgrab = with_(hdown, curl=(0.45, 0.55, 0.6, 0.65, 0.65), spread=0.12)
+    hgrab = bh.regrip(hgrab)
     hf = bh.pair_fit('pickup_heap', bh.hold_pair(hgrab), hgrab)
     hpre = with_(shift(hdown, du=-0.008), curl=0.28, spread=0.2)
     hdownR = shift(with_(hf['R'], curl=0.1, spread=0.3, thumb=0.1), du=0.03)
@@ -380,24 +393,25 @@ def make_clips():
                         (13, P(shake, h1['L'])), (16, P(jerk, h1['L'])), (24, h1)],
          events={'drop': 4}, use='hot (the Ash Stack): the hand snaps back off the stack, drops it, and shakes')
     sag = hold('s', 1)
-    sagR = with_(sag['R'], w=(0.17, -0.25, 0.32), curl=(0.4, 0.5, 0.55, 0.6, 0.65)); sagL = with_(sag['L'], w=(-0.06, -0.21, 0.32), curl=(0.4, 0.5, 0.55, 0.6, 0.65))
+    sagR = with_(sag['R'], w=from_hold((0.17, -0.25, 0.32)), curl=(0.45, 0.22, 0.25, 0.3, 0.38))
+    sagL = shift(sag['L'], dr=0.01, du=-0.11, df=-0.03, curl=(0.45, 0.22, 0.25, 0.3, 0.38))      # (was written 18 cm over on the right)
     strain = lambda k: P(shift(sagR, du=0.03 * k, dr=0.003 * (-1) ** int(k * 10)), shift(sagL, du=0.03 * k))
     clip('recoil_heavy', [(1, sag), (5, P(sagR, sagL)), (9, P(shift(sagR, du=-0.01), shift(sagL, du=-0.01))), (14, strain(1.0)),
                           (18, strain(0.7)), (22, P(sagR, sagL)), (32, sag)],
          use='heavy (the Lead Stack): the arms drop under the weight, strain it back up, tremble, give a little')
-    pushR = with_(h1['R'], w=(0.27, -0.15, 0.24), n=(0.5, -1, -0.3)); pushL = with_(h1['L'], w=(-0.20, -0.12, 0.24))
+    pushR = with_(h1['R'], w=from_hold((0.27, -0.15, 0.24)), n=(0.5, -1, -0.3)); pushL = shift(h1['L'], dr=0.09, du=0.0, df=-0.10)      # (outward: was 32 cm over on the right)
     clip('recoil_repel', [(1, h1), (5, P(pushR, pushL)), (8, P(shift(pushR, dr=0.01), shift(pushL, dr=-0.01))), (14, P(pushR, pushL)), (24, h1)],
          use='repels: the hands are pushed apart and back')
-    drift = with_(h1['R'], w=(0.04, -0.09, 0.42), d=(-0.6, 0.2, 0.8), curl=(0.2, 0.05, 0.5, 0.2, 0.6))
+    drift = with_(h1['R'], w=from_hold((0.04, -0.09, 0.42)), d=(-0.6, 0.2, 0.8), curl=(0.2, 0.05, 0.5, 0.2, 0.6))
     twitch = with_(drift, curl=(0.4, 0.5, 0.1, 0.6, 0.2))
     clip('recoil_possess', [(1, h1), (12, P(drift, h1['L'])), (18, P(twitch, h1['L'])), (24, P(drift, h1['L'])), (30, P(twitch, h1['L'])), (44, h1)],
          use='possession (the Lodestone Stack): the right hand moves on its own')
-    nod = with_(h1['R'], w=(0.16, -0.10, 0.36))
+    nod = with_(h1['R'], w=from_hold((0.16, -0.10, 0.36)))
     clip('recoil_loop', [(1, h1), (6, P(nod, h1['L'])), (12, h1), (18, P(nod, h1['L'])), (24, h1), (30, P(nod, h1['L'])), (36, h1)],
          use='recursive (the Loop Stack): the same small lift, again and again, exactly')
     # the book pulls away from the hands: they lurch after it, clutch, and haul it back
     tug = both(h1, df=0.06, du=-0.01)
-    clutch = P(with_(shift(h1['R'], df=0.07), curl=(0.5, 0.7, 0.75, 0.8, 0.85)), with_(shift(h1['L'], df=0.07), curl=(0.5, 0.7, 0.75, 0.8, 0.85)))
+    clutch = P(with_(shift(h1['R'], df=0.07), curl=(0.5, 0.32, 0.35, 0.4, 0.46)), with_(shift(h1['L'], df=0.07), curl=(0.5, 0.32, 0.35, 0.4, 0.46)))
     haul = both(h1, df=-0.03, du=0.01)
     clip('recoil_flee', [(1, h1), (4, tug), (8, clutch), (12, both(clutch, df=0.02)), (18, haul), (26, both(h1, df=-0.01)), (36, h1)],
          events={'flee': 4}, settle=True, use='NEW: flees (a stack that tries to get away): the hands lurch after it at 4, clutch it and haul it back')
