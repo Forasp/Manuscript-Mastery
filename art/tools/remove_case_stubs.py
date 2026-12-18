@@ -6,11 +6,13 @@ SM_Bookcase_ReadingRoom_3's design had a pull-out reading shelf across its middl
 (art/blender/scripts/fit_whole_bookcase.py) cut it through and left both its ends: a short board on each side, joined to the
 inner frame and standing 40 cm out into the room. The design's source model isn't needed to mend it: each end is one beam
 on the frame, so its faces go and the gap they leave in the frame's front edge is closed, with the wood of that same edge.
+SM_Bookcase_Scriptorium_1 is the same with a writing desk: the two ends of its lid stand 27 cm out of the frame. They share
+long faces with the frame, so their points are pressed back into the frame's front instead.
 
-Only the visual meshes change (LOD0 and LOD1). The textures, the collision boxes, the sockets (the shelf rows) and every other
-face are kept as they are, byte for byte.
+The visual meshes change (LOD0 and LOD1), and a side collision box that reached out with a stub comes back to the frame's front.
+The textures, the other collision boxes, the sockets (the shelf rows) and every other face are kept as they are, byte for byte.
 
-    python art/tools/remove_case_stubs.py            # mends the case with its _Gallery and _Oversize versions, in place
+    python art/tools/remove_case_stubs.py            # mends every case in CASES, in place
     python art/tools/remove_case_stubs.py --check    # exit 1 if a stub is still there
 """
 import json
@@ -22,10 +24,14 @@ import numpy as np
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 MODELS = os.path.join(ROOT, 'project', 'assets', 'models')
-# the piece: (the stubs' box in glTF metres: |x| range, height range), the frame edge's depth there
-CASES = {'SM_Bookcase_ReadingRoom_3': ((0.395, 0.48), (0.62, 0.85), 0.388),
-         'SM_Bookcase_ReadingRoom_3_Gallery': ((0.395, 0.48), (0.62, 0.85), 0.388),
-         'SM_Bookcase_ReadingRoom_3_Oversize': ((0.395, 0.48), (0.62, 0.85), 0.388)}
+# the piece: (the stubs' box in glTF metres: |x| range, height range), the frame edge's depth there, and where the caps' wood
+# comes from: a face of the frame's front edge between |x| a and b, about that depth, nearest that height
+OWL = ((0.395, 0.48), (0.62, 0.85), 0.388, (0.40, 0.45, 0.388, 0.74))
+# Scriptorium_1: the ends of its writing desk's lid share long faces with the frame, so instead of coming off they are pressed
+# back flat into the frame's front ('flat'), as the far model's spikes are
+DESK = ((0.40, 0.62), (0.5, 1.05), 0.72, None, 'flat')
+CASES = {'SM_Bookcase_ReadingRoom_3': OWL, 'SM_Bookcase_ReadingRoom_3_Gallery': OWL, 'SM_Bookcase_ReadingRoom_3_Oversize': OWL,
+         'SM_Bookcase_Scriptorium_1': DESK, 'SM_Bookcase_Scriptorium_1_Oversize': DESK}
 TYPE = {5126: ('<f4', 4), 5123: ('<u2', 2), 5125: ('<u4', 4)}
 COUNT = {'SCALAR': 1, 'VEC2': 2, 'VEC3': 3, 'VEC4': 4}
 
@@ -120,10 +126,31 @@ def ears(pts):
     return out + [tuple(idx)]
 
 
+def fit_side_boxes(g, blob, new, P0, past):
+    """Bring each side collision box that reaches out past `past` back to the front of what the near model (points P0) still has
+    in front of it, so it covers the frame and no more. The boxes changed go into `new`; returns how many."""
+    n = 0
+    for m in g['meshes']:
+        if not (m['name'].startswith('COL_') and m['name'].endswith(('_SideL', '_SideR'))):
+            continue
+        i = m['primitives'][0]['attributes']['POSITION']
+        B = read(g, blob, i)
+        lo, hi = B.min(0), B.max(0)
+        sel = (P0[:, 0] >= lo[0] - 1e-4) & (P0[:, 0] <= hi[0] + 1e-4) & (P0[:, 1] >= lo[1]) & (P0[:, 1] <= hi[1])
+        front = float(P0[sel, 2].max())
+        if hi[2] > past and hi[2] > front + 0.005:
+            B[B[:, 2] > hi[2] - 1e-4, 2] = front
+            new[i] = B
+            n += 1
+            print(f'  {m["name"]}: front {hi[2]:.3f} -> {front:.3f}')
+    return n
+
+
 def mend(name, write):
     path = os.path.join(MODELS, name + '.glb')
     g, blob = load(path)
-    box, edge = CASES[name][:2], CASES[name][2]
+    box, edge, src = CASES[name][:2], CASES[name][2], CASES[name][3]
+    flat = len(CASES[name]) > 4 and CASES[name][4] == 'flat'
     new, found = {}, 0
     for m in g['meshes']:
         if m['name'].startswith('COL_'):
@@ -132,10 +159,10 @@ def mend(name, write):
         ai = [p['attributes'][k] for k in ('POSITION', 'NORMAL', 'TEXCOORD_0')]
         P, N, U = (read(g, blob, i) for i in ai)
         tri = read(g, blob, p['indices']).reshape(-1, 3).astype(int)
-        if m['name'].endswith('_LOD1'):
+        if m['name'].endswith('_LOD1') or flat:
             # the far model draws each board as one spike: its tip goes back to the frame
             tip = (np.abs(P[:, 0]) > box[0][0]) & (np.abs(P[:, 0]) < box[0][1]) & (P[:, 1] > box[1][0]) & (P[:, 1] < box[1][1]) & \
-                  (P[:, 2] > max(edge + 0.02, 0.5 if not name.endswith('_Gallery') else 0))
+                  (P[:, 2] > (edge + 0.02 if flat else max(edge + 0.02, 0.5 if not name.endswith('_Gallery') else 0)))
             found += int(tip.sum())
             P[tip, 2] = edge
             new[ai[0]] = P
@@ -156,8 +183,9 @@ def mend(name, write):
             c = v.mean(1)
             n = np.cross(v[:, 1] - v[:, 0], v[:, 2] - v[:, 0])
             ln = np.linalg.norm(n, axis=1)
-            front = ~f & (n[:, 2] > 0.9 * ln) & (ln > 1e-4) & (c[:, 0] * side > 0.40) & (c[:, 0] * side < 0.45) & (np.abs(c[:, 2] - edge) < 0.03)
-            s = np.where(front)[0][np.argmin(np.abs(c[front, 1] - 0.74))]
+            sa, sb, sz, sh = src
+            front = ~f & (n[:, 2] > 0.9 * ln) & (ln > 1e-4) & (c[:, 0] * side > sa) & (c[:, 0] * side < sb) & (np.abs(c[:, 2] - sz) < 0.03)
+            s = np.where(front)[0][np.argmin(np.abs(c[front, 1] - sh))]
             q, uv = P[tri[s]], U[tri[s]]
             M = np.linalg.lstsq(np.c_[q[:, :2], np.ones(3)], uv, rcond=None)[0]
             for loop in loops_of(weld, tri[f]):
@@ -188,6 +216,8 @@ def mend(name, write):
         for i, arr in zip(ai, (P, N, U)):
             new[i] = arr[used]
         new[p['indices']] = back[tri].reshape(-1, 1)
+    lod0 = next(m for m in g['meshes'] if m['name'] == name)['primitives'][0]['attributes']['POSITION']
+    found += fit_side_boxes(g, blob, new, new[lod0] if lod0 in new else read(g, blob, lod0), edge)
     print(f'{name}: {found} stub faces and points' + (' taken off' if found and write else ''))
     if found and write:
         save(path, g, blob, new)
