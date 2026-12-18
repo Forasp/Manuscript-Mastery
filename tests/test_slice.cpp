@@ -2058,7 +2058,11 @@ static void ending_try(const char* who, const char* id) {
 
 #include "slice_voice.inc"
 #include "slice_gains.inc"
+#include "slice_play.inc"
 #include "slice_mark.inc"
+#include "slice_looks.inc"
+#include "slice_moving.inc"
+#include "slice_doors.inc"
 // ======================================================================================================== THE SECTION RUNNER
 // (design ruling, 2026-12-10: most changes need a few sections, not 3 hours.) Each top-level section of main is a SECTION_BLOCK(N, label),
 // N counted from 1 in file order. A FULL run writes a checkpoint at each section's start -- the world as a SAVE
@@ -2290,6 +2294,26 @@ int main() {
     if (const char* wk = std::getenv("MM_SLICE_WALK_ONLY"); wk && (*wk == '1' || *wk == '2')) {   // (the house on foot, and the table moved since; 2: the table alone)
         moved_table_check();
         if (*wk == '1') house_walk();
+        std::printf("mm_slice: %d checks, %d failed\n", g_checks, g_fail);
+        return g_fail;
+    }
+    if (const char* py = std::getenv("MM_SLICE_PLAY_ONLY"); py && *py == '1') {   // (the text in play: seconds)
+        play_check();
+        std::printf("mm_slice: %d checks, %d failed\n", g_checks, g_fail);
+        return g_fail;
+    }
+    if (const char* lk = std::getenv("MM_SLICE_LOOKS_ONLY"); lk && *lk == '1') {   // (what a puzzle's thing says, before and after)
+        looks_check();
+        std::printf("mm_slice: %d checks, %d failed\n", g_checks, g_fail);
+        return g_fail;
+    }
+    if (const char* mv = std::getenv("MM_SLICE_MOVING_ONLY"); mv && *mv == '1') {   // (a disturbed pile's books, taken with one in hand)
+        moving_check();
+        std::printf("mm_slice: %d checks, %d failed\n", g_checks, g_fail);
+        return g_fail;
+    }
+    if (const char* dr = std::getenv("MM_SLICE_DOORS_ONLY"); dr && *dr == '1') {   // (what a locked door offers and says)
+        doors_check();
         std::printf("mm_slice: %d checks, %d failed\n", g_checks, g_fail);
         return g_fail;
     }

@@ -812,7 +812,6 @@ bool use_object(PlayerState* p, int pe, int target) {
             std::snprintf(ev, sizeof(ev), "bell.ring.%d", int(u->answer / 1000));
             sfx_event(catalog().audio.event(fact_hash(ev)) ? ev : "bell.ring", target);
         }
-        message(MSG_INFO, "%s sounds.", object_name(target));
         return true;
     }
     if (u->kind == UK_CHOICE) {                                 // the quilt, the curtains: the next option
@@ -820,14 +819,12 @@ bool use_object(PlayerState* p, int pe, int target) {
         u->face = (u->face + 1) % faces;
         choice_show(target, u);
         sfx_event("use.choice", target);                    // cloth and leather (the quilt, the curtains)
-        char opt[48];
-        message(MSG_INFO, "%s: %s.", object_name(target), choice_option(target, u, opt, sizeof(opt)));
         return true;
     }
     if (u->kind == UK_USE) {                                    // the cot, a drawer, the glue-pot
         if (u->act < 0) return true;
         const ActionDef& a = cat.actions[u->act];
-        if (use_spent(u)) { message(MSG_INFO, "There is nothing more here."); return true; }
+        if (use_spent(u)) return true;                 // (the prompt no longer offers it)
         if (!needs_hold(a)) { if (a.refuse[0]) message(MSG_WARN, "%s", a.refuse); return true; }
         if (!ledger_try_spend(a.cost)) { message(MSG_WARN, "You do not have what that takes."); return true; }
         ++u->count;
@@ -903,17 +900,110 @@ static int door_partner(int e, DoorState* d) {
     return d->partner;
 }
 
+// IS THIS DOOR SHUT TO THE KEEPER, and how: what the hover offers and what a press says both ask this. Nothing is spent or opened here
+DoorShut door_shut(int target, const Amounts** price) {
+    if (price) *price = nullptr;
+    DoorState* d = state_of<DoorState>(T.door, target);
+    if (!d || d->def < 0) return DOOR_OPEN;
+    const Catalog& cat = catalog();
+    const DoorDef& dd = cat.doors[d->def];
+    if (dd.kind == DK_SEALED && (dd.lock < 0 || !world_cond(dd.lock))) return DOOR_LOCKED;
+    if (dd.kind == DK_ONE_WAY && d->end > 500) return DOOR_LOCKED;
+    if (!world_cond(dd.lock)) {
+        char id[48];
+        std::snprintf(id, sizeof(id), "open:%s", dd.id);
+        const int ai = cat.find_action_hash(fact_hash(id));
+        if (ai < 0 || !needs_hold(cat.actions[ai])) return DOOR_LOCKED;
+        if (price) *price = &cat.actions[ai].cost;
+        return DOOR_PRICED;
+    }
+    const int other = door_partner(target, d);
+    const DoorState* od = other >= 0 ? state_of<DoorState>(T.door, other) : nullptr;
+    const int far_room = od ? dd.room[od->end > 500 ? 1 : 0] : -1;
+    if (far_room >= 0 && T.room >= 0 && !room_unlocked_idx(far_room)) {
+        const RoomDef& rd = cat.rooms[far_room];
+        if (rd.unlock < 0 || !world_cond(rd.unlock)) return DOOR_LOCKED;
+    }
+    return DOOR_OPEN;
+}
+// the book a condition wants shelved (every volume of it), -1 none
+static int wants_shelved(int root) {
+    const CondPool& pool = catalog().conds;
+    if (root < 0 || root >= pool.node_count) return -1;
+    const CondNode& n = pool.nodes[root];
+    if (n.op == C_SHELVED) return n.a;
+    if (n.op != C_ALL) return -1;
+    for (int k = 0; k < n.kid_count; ++k) if (const int a = wants_shelved(pool.kids[n.first_kid + k]); a >= 0) return a;
+    return -1;
+}
+// WHY IT IS SHUT ("Locked." told nobody anything), the first of: writing's own line for the door (messages `door.<id>`); what opening it
+// wants (the action's refusal); the puzzle whose place the door itself is -- with, off Hard, how many volumes of the book it waits for are
+// still missing. "Locked." only where nothing is written
+const char* door_reason(int target, char* out, size_t cap) {
+    out[0] = 0;
+    DoorState* d = state_of<DoorState>(T.door, target);
+    if (!d || d->def < 0) return out;
+    const Catalog& cat = catalog();
+    const DoorDef& dd = cat.doors[d->def];
+    if (dd.kind == DK_SEALED) { std::snprintf(out, cap, "The doors are barred, and will not open."); return out; }
+    if (dd.kind == DK_ONE_WAY && d->end > 500) { std::snprintf(out, cap, "It opens only from the other side."); return out; }
+    char id[64];
+    std::snprintf(id, sizeof(id), "door.%s", dd.id);
+    if (const char* own = cat.message_text(id, ""); *own) { std::snprintf(out, cap, "%s", own); return out; }
+    std::snprintf(id, sizeof(id), "open:%s", dd.id);
+    const int ai = cat.find_action_hash(fact_hash(id));
+    if (ai >= 0 && cat.actions[ai].refuse[0] && !needs_hold(cat.actions[ai])) { std::snprintf(out, cap, "%s", cat.actions[ai].refuse); return out; }
+    const LibraryState* lib = library();
+    for (int i = 0; i < cat.puzzle_count; ++i) {
+        const PuzzleDef& pz = cat.puzzles[i];
+        if (pz.prompt_object < 0 || std::strcmp(cat.names.at(pz.prompt_object), object_name(target))) continue;
+        if (lib && (u32(lib->solved_bits[i >> 5]) >> (i & 31) & 1u)) continue;
+        const Catalog::Look* L = cat.look_of(0, i);
+        std::snprintf(out, cap, "%s", L && L->examine[0] ? L->examine : pz.prompt);
+        const int book = wants_shelved(pz.when);
+        if (book < 0) return out;
+        int volumes = 0, home = 0;
+        const u32 h = fact_hash(cat.names.at(book));
+        auto& comps = game::W_comps();
+        for (u32 k = 0, n = comps.instance_count(u32(T.item)); k < n; ++k) {
+            const auto* it = static_cast<const ItemState*>(comps.instance_state(u32(T.item), k));
+            if (it->cat < 0 || cat.items[it->cat].book_hash != h) continue;
+            ++volumes;
+            home += (it->flags & IF_SHELVE_CLAIMED) != 0;     // (put right once counts, wherever it is now: the lock's own rule)
+        }
+        if (!volumes) return out;
+        const int missing = volumes - home;
+        if (!missing) {                                       // the book is all there: the room is what it waits for
+            if (const char* t = cat.message_text("teach.primer_waiting", ""); *t) std::snprintf(out, cap, "%s", t);
+            return out;
+        }
+        const RoomState* rs = state_of<RoomState>(T.room, room_at(world_pos(target)));
+        if (const char* t = cat.message_text("teach.key_waiting", ""); rs && rs->restoration >= 25 && *t) std::snprintf(out, cap, "%s", t);
+        if (difficulty_now() == DIFF_HARD) return out;
+        char nb[8], more[160];
+        std::snprintf(nb, sizeof(nb), "%d", missing);
+        text_of(more, sizeof(more), missing == 1 ? "door_volume_missing" : "door_volumes_missing",
+                missing == 1 ? "1 volume of A Short Key is not home yet." : "{n} volumes of A Short Key are not home yet.", { "{n}", nb });
+        const size_t len = std::strlen(out);
+        std::snprintf(out + len, cap - len, " %s", more);
+        return out;
+    }
+    std::snprintf(out, cap, "Locked.");
+    return out;
+}
+
 // A LOCKED DOOR'S OPENING (writing/rooms.md: "each flag:*-open is set when its unlock condition is met
 // and paid"): the data's use "open:<door id>" says what it needs and what it costs; taking the door
 // pays it and runs its effects (which set the door's flag). True when the door is now open.
-static bool open_door(const DoorDef& dd) {
+static bool open_door(const DoorDef& dd, int target) {
+    char why[480];
     char id[48];
     std::snprintf(id, sizeof(id), "open:%s", dd.id);
     const Catalog& cat = catalog();
     const int ai = cat.find_action_hash(fact_hash(id));
-    if (ai < 0) { message(MSG_WARN, "Locked."); return false; }
+    if (ai < 0) { message(MSG_WARN, "%s", door_reason(target, why, sizeof(why))); return false; }
     const ActionDef& a = cat.actions[ai];
-    if (!needs_hold(a)) { message(MSG_WARN, "%s", a.refuse[0] ? a.refuse : "Locked."); return false; }
+    if (!needs_hold(a)) { message(MSG_WARN, "%s", door_reason(target, why, sizeof(why))); return false; }
     if (!ledger_try_spend(a.cost)) {
         char line[96];
         int len = 0;
@@ -925,7 +1015,7 @@ static bool open_door(const DoorDef& dd) {
     }
     action_done(a);
     sfx(SFX_UNLOCK, -1);
-    if (!world_cond(dd.lock)) { message(MSG_WARN, "Locked."); return false; }
+    if (!world_cond(dd.lock)) { message(MSG_WARN, "%s", door_reason(target, why, sizeof(why))); return false; }
     return true;
 }
 
@@ -939,14 +1029,16 @@ bool use_door(PlayerState* p, int pe, int target) {
     if (dd.kind == DK_ONE_WAY && d->end > 500) { message(MSG_INFO, "It opens only from the other side."); return true; }
     const int other = door_partner(target, d);
     if (other < 0) { message(MSG_INFO, "The door opens onto somewhere the house has not finished yet."); return true; }
-    if (!world_cond(dd.lock) && !open_door(dd)) { sfx_event("door.locked", target); return true; }   // the handle rattles and will not give
+    if (!world_cond(dd.lock) && !open_door(dd, target)) { sfx_event("door.locked", target); return true; }   // the handle rattles and will not give
     // THE ROOM BEYOND KEEPS ITS OWN RULE (the lead, 2026-12-03: the Undercroft's lock was flag:bag, the Cellar Archive's
     // rule the bag AND the house at 45 %; the bot walked in at 28 %): no door lets a keeper into a room still locked
     {
         const DoorState* od0 = state_of<DoorState>(T.door, other);
         const int far_room = (od0 && od0->end > 500) ? dd.room[1] : (od0 ? dd.room[0] : -1);
         if (far_room >= 0 && !room_try_unlock(far_room)) {
-            message(MSG_WARN, "It will not open yet: %s is still shut.", catalog().rooms[far_room].name);
+            char why[480];                                 // (writing's line for the door, else whose room it is)
+            if (std::strcmp(door_reason(target, why, sizeof(why)), "Locked.")) message(MSG_WARN, "%s", why);
+            else message(MSG_WARN, "It will not open yet: %s is still shut.", catalog().rooms[far_room].name);
             sfx_event("door.locked", target);
             return true;
         }
@@ -1105,7 +1197,7 @@ void grab(PlayerState* p, int pe, int target) {
         if (!in_reach(p, pe, target, l->radius)) return;
         char lamp[96];
         lamp_name(target, lamp, sizeof(lamp));
-        if (l->lit) { l->lit = 0; sfx(SFX_SNUFF, target); message(MSG_INFO, "You snuff %s.", lamp); return; }
+        if (l->lit) { l->lit = 0; sfx(SFX_SNUFF, target); return; }
         const char* fuel = game::W_table().get_str(u32(l->fuel));
         if (!std::strcmp(fuel, "kindle")) {                   // a hearth, a brazier under a vat: only the spell lights it
             message(MSG_INFO, "%s%s will not take from a match. It wants Kindle.", lamp[0] == 't' ? "T" : "", lamp[0] == 't' ? lamp + 1 : lamp);
@@ -1159,7 +1251,6 @@ void grab_item(PlayerState* p, int pe, int target, bool ignore_reach) {
         possession_end(hp, true);
         item_release_from(target, it->holder);
         it->mode = IM_LOOSE;
-        say(MSG_INFO, "copy_takes_from_fit", "You take the book out of your other hands, and the fit lets go.");
     }
     if (it->mode == IM_HELD || it->mode == IM_BAGGED) return;
     if (!ignore_reach && !item_in_reach(p, pe, target, it)) return;
@@ -1225,8 +1316,6 @@ void grab_item(PlayerState* p, int pe, int target, bool ignore_reach) {
     if (d && d->forbidden == FB_HOT && !forbidden_unlocked(d, nullptr, p, item_of(target))) { message(MSG_CURSE, "%s is hot to the touch.", d->name); sfx_event("closed.ash.too_hot", target); }
     if (d && d->forbidden == FB_HOT && !(it->flags & IF_DISPELLED)) sfx_event("closed.ash.held", target);   // the heat, carried with it until shelved
     if (d && d->curse >= 0 && catalog().curses[d->curse].kind == CK_HEAVY) sfx_event("curse.heavy", target);   // carried: the strain
-    else if (d && d->forbidden == FB_HOT && d->home_room >= 0 && catalog().rooms[d->home_room].has_ward)
-        message(MSG_INFO, "You take %s up in the tongs.", d->name);   // (no sound: writing cut the ash-tongs, 2026-11-28)
 }
 
 // A WHISPERS curse at work near this book: another item IN A HAND (design ruling: curses act only while held), whose
@@ -1320,19 +1409,19 @@ void auto_sort_around(int item, int count) {
         const bliss::Transform& w = game::W_entities().world(held_slots[j]);
         physics().place(books[j], w.pos, w.rot);
     }
-    if (moved) message(MSG_BOON, "The books beside it shuffle themselves into order.");
 }
 
 // (audio 47d1f9a3: a scroll's own open and close; the "reading" duck comes and goes with either pair by itself)
-static bool is_scroll(int item) {
+static char form_of(int item) {
     const ItemState* it = item_of(item);
     const ItemDef* d = it ? def_of(it) : nullptr;
-    return d && d->has_call && d->call.form == FORM_SCROLL;
+    return d && d->has_call ? d->call.form : char(FORM_OCTAVO);
 }
+static bool is_scroll(int item) { return form_of(item) == FORM_SCROLL; }
 void read(PlayerState* p, int pe, int a) {
     if (p->reading >= 0 && (a < 0 || a == p->reading)) {                                                   // close
         if (is_scroll(p->reading)) sfx_event("read.scroll.close");
-        else sfx(SFX_CLOSE);
+        else sfx_book(false, form_of(p->reading));
         p->reading = -1;
         return;
     }
@@ -1342,7 +1431,7 @@ void read(PlayerState* p, int pe, int a) {
     if (item != p->held && !item_in_reach(p, pe, item, it)) return;
     p->reading = item;
     if (is_scroll(item)) sfx_event("read.scroll.open");
-    else sfx(SFX_OPEN);
+    else sfx_book(true, form_of(item));
     const ItemDef* d = def_of(it);
     if (!d) return;
     if (hushed(item)) {                                      // a whispering grammar nearby: nothing holds still
@@ -1357,7 +1446,7 @@ void read(PlayerState* p, int pe, int a) {
     KnowledgeView kv = knowledge_view(pe);                  // this body's own knowledge (co-op: nothing shared)
     if (kv.known && nf) {
         const int fresh = knowledge_read(kv, facts, nf, difficulty_now());
-        if (fresh && difficulty_now() != DIFF_HARD) message(MSG_INFO, "Noted in the Commonplace Book.");
+        if (fresh && difficulty_now() != DIFF_HARD) message(MSG_INFO, "Noted in your journal.");
     }
     notes_refresh(item, pe);                                 // the margins that show to this reader; musings, clues
     if (d->mystery[0]) {                                     // a book's own clue (writing's clues: C-26 opens Flett's shelves,
@@ -1390,7 +1479,7 @@ void pin(PlayerState* p, int pe, int a, int which) {
     if (!kv.journal || !nf) return;
     int k = which;
     if (k < 0) { k = 0; while (k < nf && knowledge_in_journal(kv, facts[k])) ++k; }
-    if (k >= nf) { message(MSG_INFO, "Everything in it is already in your Commonplace Book."); return; }
+    if (k >= nf) { message(MSG_INFO, "Everything in it is already in your journal."); return; }
     if (knowledge_pin(kv, facts[k])) {
         sfx_event("book.pin", pe);
         const int fi = catalog().find_fact_hash(facts[k]);
@@ -1578,7 +1667,7 @@ void hands_cmd(int op, int pe, int a, int b, int, int) {
         }
         SlotState* s = state_of<SlotState>(T.slot, a);
         if (!s || !in_world(a)) return;
-        if (!in_reach(p, pe, a, s->radius)) { say(MSG_WARN, "hands_out_of_reach", "That is out of reach."); return; }
+        if (!in_reach(p, pe, a, s->radius)) return;
         if (s->occupant >= 0 && s->occupant != item) { say(MSG_WARN, "hands_place_taken", "That place is taken."); return; }
         // TOO BIG FOR IT (FP-11): never offered by the aim; a command for it anyway (a peer's, an old build's) is refused
         if (!slot_fits(a, item)) { say(MSG_WARN, "hands_place_too_big", "It will not fit there."); return; }

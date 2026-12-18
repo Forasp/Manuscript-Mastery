@@ -4,10 +4,14 @@
 #include "logic/audio_rules.h"
 #include "logic/catalog.h"
 #include "logic/calendar.h"
+#include "logic/json.h"
 
+#include <cmath>
 #include <cstdio>
+#include <cstdlib>
 #include <cstring>
 #include <string>
+#include <vector>
 
 using namespace mm;
 
@@ -272,6 +276,88 @@ void test_shipped_cues() {
     ACHECK_EQ(stems_leave_fade_ms(a, rr, nullptr), 3000);
 }
 
+// HOW LOUD AN EFFECT MAY BE (audio/tools/levels.json): every event, follow-up clip and puzzle's stinger is in a group, and at
+// the player's ears no louder than the group allows. The limits stand here too, so that raising one is meant. The clips are not
+// read (this runs where they are not): the builder wrote down what it measured, and a clip changed since has another size
+void test_levels() {
+    struct Limit { const char* group; int db; };
+    static const Limit LIMITS[] = { { "carrying", -32 }, { "book", -30 }, { "steps", -27 }, { "hands", -26 }, { "far", -26 },
+                                    { "often", -22 }, { "now_and_then", -19 }, { "moment", -17 } };
+    const auto limit_of = [&](const char* g) { for (const Limit& l : LIMITS) if (!std::strcmp(l.group, g)) return l.db; return 0; };
+    const auto slurp = [](const std::string& path) {
+        std::string t;
+        if (FILE* f = std::fopen(path.c_str(), "rb")) {
+            char buf[4096];
+            for (size_t n; (n = std::fread(buf, 1, sizeof(buf), f)) > 0;) t.append(buf, n);
+            std::fclose(f);
+        }
+        return t;
+    };
+    struct Json {
+        std::vector<JVal> vals;
+        std::vector<char> strs;
+        JDoc d;
+        bool read(const std::string& t) {
+            int32_t v = 0, s = 0;
+            json_measure(t.c_str(), int32_t(t.size()), &v, &s);
+            vals.resize(size_t(v) + 1);
+            strs.resize(size_t(s) + 1);
+            d.vals = vals.data(); d.cap = int32_t(vals.size());
+            d.strs = strs.data(); d.str_cap = int32_t(strs.size());
+            return !t.empty() && json_parse(d, t.c_str(), int32_t(t.size()));
+        }
+    };
+    const std::string data = MM_DATA_DIR;
+    Json cues, loud;
+    ACHECK(cues.read(slurp(data + "/audio_cues.json")));
+    ACHECK(loud.read(slurp(data + "/../../audio/tools/loudness.json")));
+    const JDoc &c = cues.d, &l = loud.d;
+    const JVal *root = c.at(c.root), *measured = l.at(l.root);
+    for (const Limit& x : LIMITS) ACHECK_EQ(c.num(c.get(root, "levels"), x.group, 0), x.db);
+    int n = 0, at_limit = 0;
+    const auto check = [&](const char* id, const JVal* e, const JVal* variants) {
+        ++n;
+        const char* g = c.str(e, "group");
+        const int limit = limit_of(g);
+        if (!limit) std::printf("  audio: %s is in no group: levels.json says how loud it may be\n", id);
+        ACHECK(limit != 0);
+        const double vol = double(c.num(e, "volume", 1000)), there = double(c.milli(e, "full_loud", 0)) / 1000.0 + 20.0 * std::log10(vol / 1000.0);
+        if (there > limit + 0.1) std::printf("  audio: %s sounds at %.1f LUFS; \"%s\" may reach %d (audio/tools/levels.json)\n", id, there, g, limit);
+        ACHECK(there <= limit + 0.1);
+        at_limit += there > limit - 0.3;
+        double sum = 0;
+        int k = 0;
+        for (const JVal* v = c.first(variants); v; v = c.next(v)) {          // what was measured is what ships
+            const JVal* m = l.get(measured, v->s);
+            ACHECK(m != nullptr);
+            sum += double(l.milli(m, "loud", 0)) / 1000.0;
+            ++k;
+            const std::string clip = slurp(data + "/../assets/audio/" + v->s + ".ogg");
+            const size_t at = clip.rfind("version https://git-lfs", 0) == 0 ? clip.find("\nsize ") : std::string::npos;
+            const long long bytes = at == std::string::npos ? (long long)clip.size() : std::atoll(clip.c_str() + at + 6);
+            if (bytes != l.num(m, "bytes", 0)) std::printf("  audio: %s has changed since it was measured (audio/tools/loudness.py, then build_audio_cues.py)\n", v->s);
+            ACHECK(bytes == l.num(m, "bytes", 0));
+        }
+        ACHECK(k > 0 && std::fabs(sum / k - double(c.milli(e, "clip_loud", 0)) / 1000.0) < 0.11);
+    };
+    const JVal* clips = c.get(root, "clips");
+    for (const JVal* e = c.first(c.get(root, "events")); e; e = c.next(e)) {
+        if (!*c.str(e, "clip")) continue;                                    // (a stop)
+        check(e->key, e, c.get(e, "variants"));
+        for (const JVal* t = c.first(c.get(e, "then")); t; t = c.next(t))
+            if (*c.str(t, "clip")) check(e->key, t, c.get(c.get(clips, c.str(t, "clip")), "variants"));
+    }
+    for (const JVal* r = c.first(c.get(root, "rooms")); r; r = c.next(r))
+        for (const JVal* p = c.first(c.get(r, "puzzles")); p; p = c.next(p))
+            if (*c.str(p, "stinger")) check(p->key, p, c.get(p, "variants"));
+    std::printf("  audio: %d sounds held to their groups' limits, %d of them at it\n", n, at_limit);
+    ACHECK(n >= 190);
+    // and the game plays them so: a follow-up has its own volume
+    const AudioEventDef* purr = ev("pet.purr");
+    ACHECK(purr && purr->then_clip >= 0 && purr->then_volume > 0 && purr->then_volume < 1000);
+    ACHECK(ev("book.open") && ev("book.open")->nvar == 4 && ev("book.close") && ev("book.close")->nvar == 4);
+}
+
 void test_cooldowns() {
     AudioCooldowns c;
     const uint32_t m = fact_hash("pet.meow"), d = fact_hash("door.locked");
@@ -394,6 +480,7 @@ int test_audio_rules(int* checks) {
     ACHECK(ok);
     if (ok) {
         test_shipped_cues();
+        test_levels();
         test_mix();
     }
     test_cooldowns();

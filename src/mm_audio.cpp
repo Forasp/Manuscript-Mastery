@@ -46,7 +46,7 @@ const char* const EVENT_ID[SFX_COUNT] = {
     "pet.purr", "pet.meow", "pet.wake", "pet.chirp",
 };
 
-struct Pending { int id; int entity; float delay_ms; const char* clip; uint32_t event = 0; char name[48] = {}; };
+struct Pending { int id; int entity; float delay_ms; const char* clip; uint32_t event = 0; char name[48] = {}; int vol = 1000, pitch = 1000; };   // (thousandths of the event's own; a follow-up clip's volume itself)
 Pending g_q[64];
 int g_qn = 0;
 unsigned g_rng = 0x9e3779b9u;
@@ -152,7 +152,7 @@ const char* variant_of(const char* base) {
 }
 
 void play(const Pending& q) {
-    if (q.clip) { game::world_audio_play_clip_2d(variant_of(q.clip), 0, 1000, 1000); return; }   // a follow-up
+    if (q.clip) { game::world_audio_play_clip_2d(variant_of(q.clip), 0, q.vol, 1000); return; }   // a follow-up
     const int id = q.id;
     uint32_t eh = q.event;
     if (!eh) {
@@ -207,9 +207,13 @@ void play(const Pending& q) {
         return;
     }
     const int pitch = ev->tuned ? ev->pitch : ev->pitch + int(rnd() % 60) - 30;   // a bell stays on its note
-    play_clip_at(clip, ev->bus, ev->where, q.entity, ev->volume, pitch, ev->ref_mm, ev->max_mm, ev->rolloff);
+    play_clip_at(clip, ev->bus, ev->where, q.entity, ev->volume * q.vol / 1000, pitch * q.pitch / 1000, ev->ref_mm, ev->max_mm, ev->rolloff);
     for (int k = 0; k < ev->nduck; ++k) duck(ev->duck[k]);
-    if (ev->then_clip >= 0 && g_qn < 64) g_q[g_qn++] = { -1, -1, float(ev->then_delay_ms), cues.str(ev->then_clip) };
+    if (ev->then_clip >= 0 && g_qn < 64) {
+        Pending& t = g_q[g_qn++];
+        t = { -1, -1, float(ev->then_delay_ms), cues.str(ev->then_clip) };
+        t.vol = ev->then_volume;
+    }
 }
 
 // the looping clips on a thing follow it (the engine queues nothing for one that has not moved)
@@ -577,6 +581,13 @@ void carry_rustle(int listener, float dt_ms) {
 void sfx(int id, int entity, int delay_ms) {
     if (g_qn >= 64) return;
     g_q[g_qn++] = { id, entity, float(delay_ms), nullptr };
+}
+
+void sfx_book(bool open, char form) {
+    if (g_qn >= 64) return;
+    Pending& q = g_q[g_qn++];
+    q = { open ? SFX_OPEN : SFX_CLOSE, -1, 0.f, nullptr };
+    if (form == FORM_FOLIO) q.pitch = 860;             // big boards: lower, and slower
 }
 
 void sfx_event(const char* event_id, int entity, int delay_ms) {

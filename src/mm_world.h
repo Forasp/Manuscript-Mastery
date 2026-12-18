@@ -148,6 +148,10 @@ int room_idx_at(const Vec3fp& p);
 // ---- the library's view (mm_library.cpp) ----------------------------------------------------
 LibraryState* library();                             // nullptr when the scene has none
 bool room_unlocked_idx(int room_idx);
+// a door as the keeper finds it now: open; locked; or it opens for a price (*price: what it takes), paid on the press
+enum DoorShut : int { DOOR_OPEN = 0, DOOR_LOCKED, DOOR_PRICED };
+DoorShut door_shut(int door, const Amounts** price = nullptr);
+const char* door_reason(int door, char* out, size_t cap);   // why it is locked
 // the room's unlock rule tried now (and its cost paid): true when it is, or now is, unlocked -- every door into it asks
 bool room_try_unlock(int room_idx);
 // a ledger key's balance
@@ -205,6 +209,7 @@ enum SfxId : int {
     SFX_COUNT
 };
 void sfx(int id, int entity = -1, int delay_ms = 0);
+void sfx_book(bool open, char form);               // a book opened or closed: a folio's is lower (logic/keepers_order.h FORM_*)
 void sfx_event(const char* event_id, int entity = -1, int delay_ms = 0);   // audio's event by its id (a door class's)
 // A loop event (audio_cues.json "loop": curse.active, possession.loop, ...) runs from its sfx_event until the event
 // whose "stop" names it plays, or until audio_stop(its id, the same entity; -1 any).
@@ -250,6 +255,7 @@ bool any_menu_open();                      // anything that takes the keys or th
 // THE NARRATION (mm_voice.cpp; docs/narration.md): presentation, but for OP_HEARD
 void voice_frame(float dt_ms, bool message_up);
 void voice_scene_reset();
+bool voice_speaking();                     // a line of the narration is being said
 bool voice_on();                           // the player's switch (Settings; kept in the browser)
 void voice_set_on(bool on);
 bool voice_holds_turning();                // an ending's line is still to be said: the Turning holds its dark
@@ -326,7 +332,9 @@ void simulacrum_leave(int slot);
 void object_shown_set(int e, bool on);               // a puzzle's activate / deactivate effect on an object (tests drive it)                     // its curses merge back into the host, the body goes
 int body_for_slot(int slot);
 void copies_restore();                         // after a load, at its first tick: each saved copy's peer and is_host from copy_slot
-void quick_save_now();                          // the host's quick save to mm/quick.sav (+ mm/quick.scene)
+void quick_save_now();
+void quick_save_key();                            // the 5 key, anywhere: saves, or says why it cannot
+void quick_load_key();                            // the 9 key, anywhere: the developer's load; a player is told where it is                          // the host's quick save to mm/quick.sav (+ mm/quick.scene)
 int quick_save_version_now();                     // mm/quick.ver as a version (logic/save_version.h; 0 none)
 const char* quick_load_refused();                 // why quick_load would refuse the save (nullptr: it loads)
 int quick_save_bytes(const unsigned char** data); // mm/quick.sav read whole (sized to it), as quick_load reads it: its bytes, 0 none
@@ -439,8 +447,12 @@ void choice_show(int e, const UseState* u);
 const char* choice_option(int e, const UseState* u, char* out, int cap);   // "Indigo"
 
 // ---- messages: what the sim tells the HUD (presentation; never read back by the sim) ------------
-enum MsgKind : int { MSG_INFO = 0, MSG_CURSE, MSG_BOON, MSG_PUZZLE, MSG_WARN, MSG_GAIN };
+enum MsgKind : int { MSG_INFO = 0, MSG_CURSE, MSG_BOON, MSG_PUZZLE, MSG_WARN, MSG_GAIN,
+                     MSG_IN_MENU = 64 /* with a kind: what a full-screen menu shows by itself (a pair composed, an upgrade, refining, the bag). With one up it is not said */ };
+// the KIND of a message says its look (mm_play_text.cpp): MSG_GAIN found, MSG_INFO noted, MSG_PUZZLE story, MSG_WARN and MSG_CURSE a warning,
+// MSG_BOON a boon found. Its text may open with "\x01<icon id>\x02", and a second line follows a line end
 void message(int kind, const char* fmt, ...);
+void data_fault(const char* fmt, ...);              // wrong data: the console, never the screen
 // writing's line by key (catalog messages), else the fallback; its one {token} (e.g. "{n}", "{book}") filled with value
 void say(int kind, const char* key, const char* fallback, const char* token = nullptr, const char* value = nullptr);
 const char* text_of(char* out, size_t n, const char* key, const char* fallback, std::initializer_list<const char*> kv = {});

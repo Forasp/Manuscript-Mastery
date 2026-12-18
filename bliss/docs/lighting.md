@@ -416,7 +416,7 @@ A JSON file in the project's `assets/` beside the meshes and images it names:
 | `orm_map` | `""` | glTF packing: **R occlusion, G roughness, B metal** |
 | `roughness`, `metallic` | `0.85`, `0` | 0..1, multiplied by the map's G / B |
 | `occlusion_strength` | `1` | 0..1: how much the map's R darkens ambient (0 for a map with no occlusion in R) |
-| `emissive`, `emissive_strength`, `emissive_map` | `[0,0,0]`, `1`, `""` | added after lighting, before fog; above white it blooms |
+| `emissive`, `emissive_strength`, `emissive_map` | `[0,0,0]`, `1`, `""` | added after lighting, before fog; above white it blooms. A material that names a glow map does not glow until that map is in |
 | `emissive_sky` | `0` | 0..1: how much the glow follows **the sky's colour now** (an Atmosphere's hour, or the Environment's sky), multiplied in linear light. `1` for a translucent window pane lit by the sky: pale at noon, warm at dusk, a faint cool note at midnight. The sky's linear value at a pale noon is about 0.8, at midnight about 0.01, so author `emissive_strength` for noon. `0` (every material until now) glows the same at every hour |
 | `sheen` | unset | 0..1: cloth and leather's soft grazing glow, a lobe per light (Charlie) and the ambient rim. **Unset** keeps the old look: only the simple model's ambient rim, and none on a metal |
 | `sheen_tint` | `1` | 0..1: the sheen's colour, white (0) to the base colour (1) |
@@ -1179,8 +1179,10 @@ and most objects drew without their images. It was intermittent, depending on ho
 requests drained. Both shells now stream:
 
 - **One queue for every image** (`rhi_lighting.js`). At most `texture_fetches` (6) are in flight
-  at a time. The rest wait their turn by priority: what is on screen this frame, then the awake
-  rooms, then the rooms one portal away; base maps go before the other maps. A refused, dropped
+  at a time. The rest wait their turn by priority: the base maps of what is on screen this frame,
+  then of everything else in the awake rooms; then those rooms' other maps, on screen first; then
+  the rooms one portal away, base maps first. So a drawn room has its colours all round before
+  anything in it gets its detail (2026-12-16). A refused, dropped
   or overloaded request (no status, 408, 429, 5xx) is retried with backoff, up to five times.
   A 404 is not retried. A layer that still fails keeps its place, filled from the first good
   image so later variants do not slide, and the warning names the file.
@@ -1353,7 +1355,8 @@ rooms are predicted by the region boundary's own rule.
   - one that has just come one portal near, behind them;
   - clips go to the audio clip queue (`bliss_audio.js`). The scene prewarm also decodes only
     drawn and near rooms' clips; a clip further off loads when it is first played.
-- **Missing assets.** A mesh not loaded yet draws as nothing (`glMeshFor` gives -1). A material
+- **Missing assets.** A mesh not loaded yet draws as nothing and casts no shadow (`glMeshFor` gives
+  -1). The editor draws the placeholder cube for it instead, so an author sees what is missing. A material
   draws with its colours and no maps until its images stream in. A late mesh is drawn from the
   frame it arrives (the mesh cache, LODs and cube shadows are refreshed).
 - **`window.BLISS_STREAM`** has the counts (`stats`: requested, loaded, failed, late) and

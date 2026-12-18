@@ -991,6 +991,7 @@ bool load_audio_cues(Catalog& cat, const JDoc& d, const JVal* root, char* err) {
         if (const JVal* th = d.first(d.get(e, "then"))) {
             ev.then_clip = audio_put(a, d.str(th, "clip"));
             ev.then_delay_ms = int32_t(d.num(th, "delay_ms", 0));
+            ev.then_volume = int32_t(d.num(th, "volume", 1000));
         }
         for (const JVal* du = d.first(d.get(e, "duck")); du && ev.nduck < 2; du = d.next(du)) {
             AudioDuck& k = ev.duck[ev.nduck++];
@@ -1392,6 +1393,7 @@ static bool load_looks(Catalog& cat, const JDoc& d, const JVal* v, char* err) {
             L.index = idx;
             copy(L.name, sizeof(L.name), d.str(e, "name"));
             copy(L.examine, sizeof(L.examine), d.str(e, "examine"));
+            copy(L.done, sizeof(L.done), d.str(e, "examine_done"));
         }
     }
     auto prop = [&](const JVal* e, int kind, const char* key) {      // writing's dressing looks (props, props_by_room)
