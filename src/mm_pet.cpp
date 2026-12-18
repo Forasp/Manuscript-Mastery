@@ -511,7 +511,7 @@ void pet_step(int e, PetState* s, u64 tick) {
             const SpellDef* call = ability(SE_NOVEL);
             for (u32 i = 0, n = comps.instance_count(u32(T.player)); i < n && call; ++i)
                 body_learn(static_cast<PlayerState*>(comps.instance_state(u32(T.player), i)), call->hash, "");
-            say(PL_WAKE, 0, MSG_BOON);
+            say(PL_WAKE, 0, MSG_PUZZLE);
             library_set_flag("novel-awake");                   // (keepers-bedroom.wake-novel, writing's puzzle: solved by it)
             sfx(SFX_PET_WAKE, e);
             fx_burst(e, 24);
@@ -530,7 +530,6 @@ void pet_step(int e, PetState* s, u64 tick) {
             set_mode(s, PM_SLEEP);
             s->decide_t = T10(300);
             library_set_flag("cat-on-pillow");
-            say(PL_NAP, 0, MSG_INFO);                     // (an asleep line: by s->pets it could be the waking one)
         }
     }
     // ITS LEADER (design ruling, 2026-11-28: in co-op "novel will randomly follow the host or any of the simulacra"): a body, kept a
@@ -548,8 +547,6 @@ void pet_step(int e, PetState* s, u64 tick) {
         if (s->leader != was) {
             s->trail_n = 0;                                // a new body's trail
             if (nb > 1 && was >= 0) {                      // (in company: who it goes after now)
-                if (s->leader == exemplar()) say(PL_FOLLOW, s->pets, MSG_INFO);
-                else say(PL_FOLLOW_OTHER, s->pets, MSG_INFO, object_name(s->leader));
             }
         }
     }
@@ -608,7 +605,7 @@ void pet_step(int e, PetState* s, u64 tick) {
             fetch_log("back at the keeper %d, %.2f m off, carrying %d %s; the line names %s", to_body,
                       fp_milli(dist(at_of(s), to)) / 1000.0, s->carrying, item_id_of(s->carrying), d ? d->id : "\"it\"");
             set_down(s, to_body);
-            say(PL_FETCH, s->pets, MSG_INFO, d ? d->name : "it");
+            say(PL_FETCH, s->pets, MSG_PUZZLE, d ? d->name : "it");
             SpellParams pr;
             s->cool_fetch = knows(to_body, SE_FETCH, &pr) ? T10(pr.duration > 0 ? pr.duration : 900) : T10(900);
             back_to_following(s);
@@ -644,7 +641,7 @@ void pet_step(int e, PetState* s, u64 tick) {
                 s->mode_t > T10(60)) {
                 if (s->mode_t > T10(60) && dist(at_of(s), to) >= milli_fp(MOUTH_MILLI)) jump_to(s, to);   // round the shelves
                 const ItemDef* d = def_of(it);
-                say(PL_MOUSE, s->pets, MSG_BOON, d ? d->name : "it");
+                say(PL_MOUSE, s->pets, MSG_PUZZLE, d ? d->name : "it");
                 sfx_event("pet.pounce", e);                        // the spring onto the stray, then the chirp
                 sfx(SFX_PET_CHIRP, e, 250);
                 fx_burst(s->target, 12);
@@ -673,7 +670,6 @@ void pet_step(int e, PetState* s, u64 tick) {
     }
     case PM_SLEEP: case PM_GROOM:                                 // until it has slept or groomed enough, or the leader goes
         if (s->mode_t > s->decide_t || dist(cur, o) > milli_fp(UM(4000))) {
-            if (s->mode == PM_SLEEP) say(PL_NAP, NAP_WAKE_LINE, MSG_INFO);   // it was asleep: it wakes
             back_to_following(s); s->decide_t = T10(60) + roll(s, T10(120));
         }
         break;
@@ -701,7 +697,7 @@ void pet_step(int e, PetState* s, u64 tick) {
                         // twice, Novel settling at its place again after each drift): each line said once, a library flag
                         char said[40];
                         std::snprintf(said, sizeof(said), "novel-doorway-said:%d", line);
-                        if (line >= 0 && !library_flag(said)) { library_set_flag(said); say(line, s->pets, MSG_INFO); }
+                        if (line >= 0 && !library_flag(said)) { library_set_flag(said); say(line, s->pets, MSG_PUZZLE); }
                     }
                     if (lie) s->mode_t = T10(200) + 1;           // it lies down at once (the loaf)
                 }
@@ -739,7 +735,7 @@ void pet_step(int e, PetState* s, u64 tick) {
                 const int k = (s->trail_head + roll(s, s->trail_n)) % MM_TRAIL;
                 s->goal_x = s->trail_x[k]; s->goal_y = s->trail_y[k]; s->goal_z = s->trail_z[k];
                 set_mode(s, PM_WANDER);
-                if (roll(s, 3) == 0) say(PL_WANDER, s->pets, MSG_INFO);   // (now and then a word of it, not every time)
+                (void)roll(s, 3);                          // (a word of it was said now and then: the cat's dice fall as they did)
                 break;
             } else if (r < 35) {
                 set_mode(s, PM_GROOM); s->decide_t = T10(60) + roll(s, T10(80));
@@ -747,7 +743,7 @@ void pet_step(int e, PetState* s, u64 tick) {
                 break;
             } else if (r < 50) {
                 set_mode(s, PM_SLEEP); s->decide_t = T10(250) + roll(s, T10(350));
-                if (roll(s, 2) == 0) say(PL_NAP, int(s->decide_t % NAP_ASLEEP_LINES), MSG_INFO);   // only as it lies down
+                (void)roll(s, 2);
                 break;
             }
         }
@@ -821,13 +817,13 @@ void pet_step(int e, PetState* s, u64 tick) {
             if (sec >= 0) {
                 s->target = sec;
                 set_mode(s, PM_NOSE);
-                say(PL_NOSE, s->pets, MSG_INFO);
+                say(PL_NOSE, s->pets, MSG_PUZZLE);
                 sfx(SFX_PET_MEOW, e);
             } else if (pr.major) {                                 // the major: it knows which room
                 const int far = nearest_secret(at_of(s), milli_fp(UM(1000000)), true);
                 const int ri = far >= 0 ? room_idx_at(world_pos(far)) : -1;
                 if (ri >= 0 && ri != room_idx_at(o)) {
-                    say(PL_NOSE_FAR, s->pets, MSG_INFO, catalog().rooms[ri].name);
+                    say(PL_NOSE_FAR, s->pets, MSG_PUZZLE, catalog().rooms[ri].name);
                     s->cool_nose = T10(pr.duration > 0 ? pr.duration : 1200);
                 }
             }
@@ -941,7 +937,7 @@ bool pet_touch(PlayerState* p, int pe, int target) {
             apply_look(target, s, true);
             return true;
         }
-        say(PL_STUFFED, s->pets++, MSG_INFO);
+        say(PL_STUFFED, s->pets++, MSG_PUZZLE);
         return true;
     }
     if (s->mode == PM_FETCH || s->mode == PM_RETURN || s->mode == PM_POUNCE) return true;   // busy: it twists away
@@ -950,7 +946,7 @@ bool pet_touch(PlayerState* p, int pe, int target) {
     set_mode(s, PM_PETTED);
     face_toward(s, world_pos(pe));
     sfx(SFX_PET_PURR, target);
-    say(PL_PET, s->pets - 1, MSG_INFO);
+    say(PL_PET, s->pets - 1, MSG_PUZZLE);
     (void)p;                                                  // (no Lap cat: cut, design ruling 2026-11-28)
     return true;
 }
@@ -978,7 +974,7 @@ bool pet_cast(PlayerState* p, int pe, const SpellDef& spell, const SpellParams& 
         if (n < 2) { message(MSG_INFO, "Novel is Novel, and stays so."); return false; }
         if (!pay()) return false;
         s->species = (s->species + 1) % n;
-        say(PL_CHANGE, s->pets, MSG_BOON, catalog().pet_species[s->species].name);
+        say(PL_CHANGE, s->pets, MSG_PUZZLE, catalog().pet_species[s->species].name);
         fx_burst(e, 32);
         sfx(SFX_PET_WAKE, e);
         apply_look(e, s, true);
@@ -1038,7 +1034,6 @@ void pet_wake_carried(int species) {
 
 void pet_on_sleep() {
     PetState* s = pet_of(pet_entity());
-    if (awake(s)) say(PL_SLEEP, s->pets, MSG_INFO);
     // A WOKEN ONE SLEEPS AT THE FOOT OF THE BED (writing: of-the-wakeful-collar, "a woken one eats nothing, sleeps at the
     // foot of the bed, and follows"; art's four-poster SOCKET_CatFoot, use novel_sleeps; the lead, 2026-12-07): the keeper
     // sleeps, and Novel, awake in the bed's room, curls up there (the scene's "Novel Sleeps: Foot of the Bed", at the socket)
@@ -1058,9 +1053,9 @@ void pet_on_sleep() {
 void pet_on_waking() {
     const PetState* s = pet_of(pet_entity());
     const ClockNow now = clock_now_world();
-    if (awake(s) && catalog().pet_line_count[PL_WAKING_NOVEL]) { say(PL_WAKING_NOVEL, int(now.day), MSG_INFO); return; }
+    if (awake(s) && catalog().pet_line_count[PL_WAKING_NOVEL]) { say(PL_WAKING_NOVEL, int(now.day), MSG_PUZZLE); return; }
     const int k = now.season == WINTER ? 1 : now.hour < 6 ? 2 : now.hour >= 17 ? 3 : now.season == AUTUMN ? 0 : 4;
-    say(PL_WAKING, k, MSG_INFO);
+    say(PL_WAKING, k, MSG_PUZZLE);
 }
 
 const char* pet_fetch_log() { return g_fetch_log; }    // (the fetch trace: e2e_novel, mm_slice)

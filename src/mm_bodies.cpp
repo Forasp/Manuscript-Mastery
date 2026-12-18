@@ -55,8 +55,8 @@ void bag_put_held(PlayerState* p, int pe) {
     if (!it) return;
     const ItemDef* d = it->cat >= 0 ? &catalog().items[it->cat] : nullptr;
     BagView bv = bag_view(p);
-    if (p->bag_slots <= 0) { say(MSG_WARN, "bag_panel.no_bag", "You have no bag yet."); return; }
-    if (d && d->bulky) { say(MSG_WARN, "bag_panel.too_big", "{thing} will not go in a bag.", "{thing}", d->name); return; }
+    if (p->bag_slots <= 0) { say(MSG_WARN | MSG_IN_MENU, "bag_panel.no_bag", "You have no bag yet."); return; }
+    if (d && d->bulky) { say(MSG_WARN | MSG_IN_MENU, "bag_panel.too_big", "{thing} will not go in a bag.", "{thing}", d->name); return; }
     if (!item_can_bag(item, pe)) {
         // writing's lines (look-texts.yaml messages; "{book}": the held volume's short title, its numeral dropped)
         const bool flees = d && d->curse >= 0 && catalog().curses[d->curse].kind == CK_FLEE;
@@ -69,13 +69,13 @@ void bag_put_held(PlayerState* p, int pe) {
         const char* at = std::strstr(line, "{book}");
         if (at) std::snprintf(out, sizeof(out), "%.*s%s%s", int(at - line), line, title, at + 6);
         else std::snprintf(out, sizeof(out), "%s", line);
-        message(MSG_WARN, "%s", out);
+        message(MSG_WARN | MSG_IN_MENU, "%s", out);
         return;
     }
     if (!bag_has_room(bv)) {
         char sl[12];
         std::snprintf(sl, sizeof(sl), "%d", int(p->bag_slots));
-        say(MSG_WARN, "bag_panel.full", "The bag is full ({slots}).", "{slots}", sl);
+        say(MSG_WARN | MSG_IN_MENU, "bag_panel.full", "The bag is full ({slots}).", "{slots}", sl);
         return;
     }
     item_release_from(item, pe, true);                    // the bag counts as held: its curses go on
@@ -84,17 +84,10 @@ void bag_put_held(PlayerState* p, int pe) {
     it->mode = IM_BAGGED;
     it->holder = pe;
     it->vel_x = it->vel_y = it->vel_z = 0;
-    {
-        char a1[12], a2[12];
-        std::snprintf(a1, sizeof(a1), "%d", bag_count(bv));
-        std::snprintf(a2, sizeof(a2), "%d", int(p->bag_slots));
-        say_kv(MSG_INFO, "bag_panel.put", "Into the bag: {thing} ({n} of {slots}).",
-               { "{thing}", d ? d->name : object_name(item), "{n}", a1, "{slots}", a2 });
-    }
 }
 
 void bag_take_into_hands(PlayerState* p, int pe, int index) {
-    if (p->held >= 0) { say(MSG_WARN, "hands_full", "Your hands are full."); return; }
+    if (p->held >= 0) { say(MSG_WARN | MSG_IN_MENU, "hands_full", "Your hands are full."); return; }
     BagView bv = bag_view(p);
     if (index < 0) {                                       // the last one put in
         index = -1;
@@ -224,14 +217,14 @@ void cast_effect(PlayerState* p, int pe, const SpellDef* s, int target) {
             message(MSG_WARN, "Beckon finds nothing to draw."); return;
         }
         if (!spend_cast(pr.cost)) { message(MSG_WARN, "Beckon needs more %s.", catalog().ledger.name[pr.cost.key[0]]); return; }
-        if (hands_take(p, pe, target, true)) message(MSG_INFO, "It comes to your hand.");
+        hands_take(p, pe, target, true);
         return;
     }
     case SE_LEVITATE: {                                    // heavy things weigh nothing for a while
         if (!spend_cast(pr.cost)) { message(MSG_WARN, "Levitate needs more."); return; }
         if (p->levitate <= 0) sfx_event("spell.levitate.loop");   // the hum under it, until spell.levitate.end
         p->levitate = T10(pr.duration > 0 ? pr.duration : 300);
-        message(MSG_BOON, "What you carry weighs nothing (%ds).", int(p->levitate / 10));
+        message(MSG_INFO, "What you carry weighs nothing (%ds).", int(p->levitate / 10));
         return;
     }
     case SE_RECALL: {                                      // an identified book to its home slot
@@ -265,7 +258,6 @@ void cast_effect(PlayerState* p, int pe, const SpellDef* s, int target) {
         if (home < 0) { message(MSG_WARN, "It has no empty place to go home to."); return; }
         if (!spend_cast(pr.cost)) { message(MSG_WARN, "Recall needs more %s.", pr.cost.n ? catalog().ledger.name[pr.cost.key[0]] : ""); return; }
         hands_shelve(pe, target, home);
-        message(MSG_INFO, "%s goes home.", d ? d->name : "It");
         return;
     }
     case SE_KINDLE: {                                      // light (or snuff) a lamp; the major: every lamp in reach
@@ -282,7 +274,6 @@ void cast_effect(PlayerState* p, int pe, const SpellDef* s, int target) {
         if (!pay(s, pr)) return;
         const bool light = !state_of<LampState>(T.lamp, lamps[0])->lit || n > 1;
         for (int k = 0; k < n; ++k) state_of<LampState>(T.lamp, lamps[k])->lit = light ? 1 : 0;
-        message(MSG_INFO, n > 1 ? "Every lamp in reach catches." : light ? "The lamp catches without a coal." : "The flame folds itself away.");
         return;
     }
     case SE_MEND: {                                        // the book in the hand (or the one you look at) is whole
@@ -292,7 +283,6 @@ void cast_effect(PlayerState* p, int pe, const SpellDef* s, int target) {
         if (!pay(s, pr)) return;
         item_mended(item);
         item_quiet(item, 0);
-        message(MSG_BOON, "%s knits itself whole.", def_of_item(it) ? def_of_item(it)->name : "It");
         return;
     }
     case SE_FASTEN: case SE_WARD: case SE_DOUSE: {         // one thing (the major: every thing in reach)
@@ -301,7 +291,6 @@ void cast_effect(PlayerState* p, int pe, const SpellDef* s, int target) {
         if (s->effect == SE_DOUSE && state_of<LampState>(T.lamp, target) && within(target)) {
             if (!pay(s, pr)) return;
             state_of<LampState>(T.lamp, target)->lit = 0;
-            message(MSG_INFO, "The flame goes out.");
             return;
         }
         // DOUSE COOLS A HOT STRAY'S WORK FOR GOOD (the lead, 2026-11-28; writing d3525626: once per work, like Quell
@@ -332,7 +321,7 @@ void cast_effect(PlayerState* p, int pe, const SpellDef* s, int target) {
                     char work[160];
                     std::snprintf(work, sizeof(work), "%s", d->name);
                     if (d->book_hash) if (char* cut = std::strrchr(work, ',')) *cut = 0;
-                    message(MSG_BOON, "%s cools, for good.", work);
+                    message(MSG_INFO, "%s cools, for good.", work);
                 }
                 return;
             }
@@ -373,10 +362,10 @@ void cast_effect(PlayerState* p, int pe, const SpellDef* s, int target) {
                 char work[160];                            // the work's title ("<title>, II" -> "<title>")
                 std::snprintf(work, sizeof(work), "%s", d->name);
                 if (d->book_hash) if (char* cut = std::strrchr(work, ',')) *cut = 0;
-                message(MSG_BOON, "%s is quiet for good.", work);
+                message(MSG_INFO, "%s is quiet for good.", work);
             }
         }
-        message(MSG_BOON, s->effect == SE_FASTEN ? "It is fastened where it lies (%ds)." : s->effect == SE_WARD ? "The curse sleeps under your ward (%ds)." : "It cools (%ds).",
+        message(MSG_INFO, s->effect == SE_FASTEN ? "It is fastened where it lies (%ds)." : s->effect == SE_WARD ? "The curse sleeps under your ward (%ds)." : "It cools (%ds).",
                 ticks / game::world_sim_hz());
         return;
     }
@@ -386,7 +375,7 @@ void cast_effect(PlayerState* p, int pe, const SpellDef* s, int target) {
         if (!pay(s, pr)) return;
         const int ticks = T10(pr.duration > 0 ? pr.duration : 600);
         for (int k = 0; k < n; ++k) item_quiet(hit[k], ticks);
-        message(MSG_BOON, "The room settles (%ds).", ticks / game::world_sim_hz());
+        message(MSG_INFO, "The room settles (%ds).", ticks / game::world_sim_hz());
         return;
     }
     case SE_GLEAM: {                                       // a faint glow, to find it again
@@ -394,7 +383,6 @@ void cast_effect(PlayerState* p, int pe, const SpellDef* s, int target) {
         if (!it || !within(target)) { message(MSG_WARN, "Gleam finds nothing."); return; }
         if (!pay(s, pr)) return;
         it->flags ^= IF_GLEAM;
-        message(MSG_INFO, (it->flags & IF_GLEAM) ? "It glows faintly." : "The glow fades.");
         return;
     }
     case SE_UNVEIL: {                                      // hidden or faded writing shows
@@ -407,7 +395,7 @@ void cast_effect(PlayerState* p, int pe, const SpellDef* s, int target) {
             std::snprintf(f, sizeof(f), "unveiled:%s", d->id);
             library_set_flag(f);
         }
-        message(MSG_BOON, "Faded writing rises to the surface.");
+        message(MSG_INFO, "Faded writing rises to the surface.");
         return;
     }
     case SE_SIFT: {                                        // what is out of place shimmers
@@ -434,7 +422,6 @@ void cast_effect(PlayerState* p, int pe, const SpellDef* s, int target) {
         if (!n) { message(MSG_WARN, "Gather finds nothing loose."); return; }
         if (!pay(s, pr)) return;
         for (int k = 0; k < n; ++k) drop_at_feet(p, pe, hit[k], k);
-        message(MSG_INFO, "%d thing%s gather%s at your feet.", n, n == 1 ? "" : "s", n == 1 ? "s" : "");
         return;
     }
     case SE_MARK: {                                        // MARK SHELF (design ruling, 2026-12-13): one shelf at a time; again on it, unmarked
@@ -446,7 +433,6 @@ void cast_effect(PlayerState* p, int pe, const SpellDef* s, int target) {
         if (slot < 0 || !in_world(slot) || !within(slot)) { message(MSG_WARN, "Mark Shelf finds no shelf."); return; }
         const int next = mark_next(p, slot);
         if (next == MARK_OFF) {
-            message(MSG_INFO, p->mark_what == MARK_CASE ? "The mark fades from the bookcase." : "The mark fades from the shelf.");
             p->mark_slot = -1;
             p->mark_what = MARK_OLD;
             g_cast_paid = true;                            // (the hands cast it; taking a mark off is free)
@@ -455,7 +441,6 @@ void cast_effect(PlayerState* p, int pe, const SpellDef* s, int target) {
         if (next == MARK_CASE) {                           // (the shelf's own mark, widened: nothing more to pay)
             p->mark_what = MARK_CASE;
             g_cast_paid = true;
-            message(MSG_INFO, "The whole bookcase is marked.");
             return;
         }
         if (!pay(s, pr)) return;
@@ -463,21 +448,20 @@ void cast_effect(PlayerState* p, int pe, const SpellDef* s, int target) {
         p->mark_slot = slot;
         p->mark_what = MARK_SHELF;
         library_set_flag("marked-a-shelf");                // (the tutorial's "Mark a shelf.": objectives.json)
-        message(MSG_INFO, "The shelf is marked. Its books stand outlined as you near them.");
         return;
     }
     case SE_NOVEL: case SE_FETCH: case SE_NOSE: case SE_MOUSE: case SE_CHANGE:   // Novel's tricks (mm_pet.cpp)
         if (pet_cast(p, pe, *s, pr, target)) g_cast_paid = true;
         return;
     case SE_HOIST: {                                       // books float at the shoulder: carry more (with the bag)
-        if (p->hoist > 0) { message(MSG_INFO, "Your books already float."); return; }
+        if (p->hoist > 0) return;
         if (!pay(s, pr)) return;
         int extra = count_of(pr);
         if (p->bag_slots + extra > MM_BAG_CAP) extra = MM_BAG_CAP - p->bag_slots;
         p->hoist_slots = extra;
         p->bag_slots += extra;
         p->hoist = T10(pr.duration > 0 ? pr.duration : 1200);
-        message(MSG_BOON, "Room for %d more, floating at your shoulder (%ds).", extra, int(p->hoist / game::world_sim_hz()));
+        message(MSG_INFO, "Room for %d more, floating at your shoulder (%ds).", extra, int(p->hoist / game::world_sim_hz()));
         return;
     }
     default: return;
@@ -550,11 +534,11 @@ void possess_act(PlayerState* p, int pe, const CurseDef& c) {
     case POSSESS_GRAB:
         if (p->held < 0) {
             const int e = nearest_item(p, pe, reach, IM_LOOSE, false);
-            if (e >= 0 && hands_take(p, pe, e, true)) message(MSG_CURSE, "Your hand closes on a book you did not choose.");
+            if (e >= 0) hands_take(p, pe, e, true);
         }
         break;
     case POSSESS_DROP:
-        if (p->held >= 0) { item_release_from(p->held, pe); message(MSG_CURSE, "Your fingers open by themselves."); }
+        if (p->held >= 0) { item_release_from(p->held, pe); }
         break;
     case POSSESS_UNSHELVE: {
         const int e = nearest_item(p, pe, reach, IM_SLOTTED, true);
@@ -581,12 +565,10 @@ void possess_act(PlayerState* p, int pe, const CurseDef& c) {
             physics().place(e, w.pos, w.rot);
             it->slot = best;
             state_of<SlotState>(T.slot, best)->occupant = e;
-            message(MSG_CURSE, "Your hands move a shelved book to another shelf, neatly, and wrongly.");
         } else {
             it->mode = IM_FALLING;
             physics().unplace(e);
             physics().impulse(e, fwd * -milli_fp(UM(1500)) + Vec3fp{ fp::from_int(0), milli_fp(UM(1000)), fp::from_int(0) });
-            message(MSG_CURSE, "You pull a shelved book down without meaning to.");
         }
         break;
     }
@@ -601,7 +583,6 @@ void possess_act(PlayerState* p, int pe, const CurseDef& c) {
         it->mode = IM_FALLING;
         physics().throw_body(e, fwd * speed + Vec3fp{ fp::from_int(0), speed / fp::from_int(3), fp::from_int(0) });   // capped: MM_THROW_MAX_MMS
         fx_burst(e, 16);
-        message(MSG_CURSE, "Your arm throws it across the room.");
         break;
     }
     default: break;
@@ -628,7 +609,7 @@ bool possessed_by(const PlayerState* p, int item) {
 }
 
 void possession_end(PlayerState* p, bool say) {
-    if (p->fit && say) { message(MSG_INFO, "You are yourself again."); sfx(SFX_RELEASE); }   // (its "stop" ends possession.loop)
+    if (p->fit && say) { sfx(SFX_RELEASE); }   // (its "stop" ends possession.loop)
     else if (p->fit) audio_stop("possession.loop");
     p->fit = 0; p->drive_f = p->drive_s = p->drive_turn = p->drive_act = 0;
 }
@@ -758,12 +739,12 @@ void body_learn(PlayerState* p, uint32_t h, const char* why) {
     const SpellBook& b = catalog().spellbook;
     const int si = b.find_spell_hash(h);
     if (si >= 0) {
-        if (set_add(sv.spells, sv.spells_cap, h)) message(MSG_BOON, "%sYou know %s.", why, b.spells[si].name);
+        if (set_add(sv.spells, sv.spells_cap, h)) message(MSG_GAIN, "%sYou know %s.", why, b.spells[si].name);
         return;
     }
     const int pi = b.find_part_hash(h);
     if (spells_learn_part(sv, h))
-        message(MSG_BOON, "%sYou learn a %s: %s.", why, pi >= 0 && b.parts[pi].kind == PART_OBJECT ? "matter" : "verb",
+        message(MSG_GAIN, "%sYou learn a %s: %s.", why, pi >= 0 && b.parts[pi].kind == PART_OBJECT ? "matter" : "verb",
                 pi >= 0 ? b.parts[pi].name : "an ability");
 }
 
@@ -823,23 +804,22 @@ void body_cmd(int op, int pe, int a, int b) {
         const int si = spells_compose(book, sv, u32(a), u32(b), &fresh);
         if (si < 0) {
             const int dud = spells_knows_part(sv, u32(a)) && spells_knows_part(sv, u32(b)) ? book.find_dud(u32(a), u32(b)) : -1;
-            message(MSG_INFO, "%s", dud >= 0 ? book.duds[dud].text : "The house does not answer.");
+            message((dud >= 0 ? MSG_PUZZLE : MSG_INFO) | MSG_IN_MENU, "%s", dud >= 0 ? book.duds[dud].text : "The house does not answer.");
         } else if (fresh) {
             const SpellDef& s = book.spells[si];
-            message(MSG_BOON, s.found ? "A working no book taught you: %s." : "A working: %s.", s.name);
+            message(MSG_GAIN | MSG_IN_MENU, s.found ? "A working no book taught you: %s." : "A working: %s.", s.name);
     sfx(SFX_DISCOVER);
             KnowledgeView kv = knowledge_view(pe);          // its fact "spell:<id>": the Commonplace Book notes it
             if (kv.known) knowledge_read(kv, &s.fact, 1, difficulty_now());
             if (s.reward.n) ledger_grant(s.reward);
             clock_progress();                              // a discovery is work
-        } else message(MSG_INFO, "You already know %s.", book.spells[si].name);
+        }
         break;
     }
     case OP_CAST: cast(p, pe, u32(a), b); break;
     case OP_SETTING:
         if (a == 0) {
             p->gentle = b ? 1 : 0;
-            message(MSG_INFO, p->gentle ? "Gentle possession: a book tugs, but never takes your eyes or your feet." : "Possession as written: a book may take you over for a moment.");
         } else if (a == 1) p->menu = b ? 1 : 0;           // the client: a menu or the journal is open (safe ground)
         break;
     case OP_TAUGHT:                                    // a teaching prompt shown once more (two bits a prompt, at most 3)
@@ -866,13 +846,12 @@ void body_cmd(int op, int pe, int a, int b) {
         SpellView sv = spell_view(p);
         const UpgradeVerdict v = spells_can_upgrade(*s, sv, b);
         if (v != UP_OK) {
-            message(MSG_WARN, v == UP_NEEDS ? "That needs an earlier step of the tree." : v == UP_OWNED ? "Already yours." : "Not possible.");
+            message(MSG_WARN | MSG_IN_MENU, v == UP_NEEDS ? "That needs an earlier step of the tree." : v == UP_OWNED ? "Already yours." : "Not possible.");
             return;
         }
         const SpellUpgrade& u = s->upgrades[b];
-        if (!ledger_try_spend(u.cost)) { message(MSG_WARN, "%s costs more than you have.", u.name); return; }
+        if (!ledger_try_spend(u.cost)) { message(MSG_WARN | MSG_IN_MENU, "%s costs more than you have.", u.name); return; }
         spells_record_upgrade(sv, u);
-        message(MSG_GAIN, "%s: %s.", s->name, u.name);
         if (s->effect == SE_SATCHEL) {                // the satchel's own tree: each step one more slot (9-12)
             BagView bv = bag_view(p);
             bag_grow(bv, p->bag_slots + 1);

@@ -32,8 +32,12 @@ const r = L.reporter();
       await game.frames(H, 20);
     };
     // the prompt's lines: the shown labels that hold a bracketed key or the long title, with the width the page draws them in
+    // (the prompt stands on a plate in the text in play: its title in one or two lines of its own size, its keys on caps; the words
+    //  as the game said them come whole from mm_debug_play_text)
+    const said = () => H.evaluate(() => UTF8ToString(Module._mm_debug_play_text()));
     const lines = () => H.evaluate(() => { const M = Module, o = [], c = document.querySelector('canvas').getBoundingClientRect(), g = document.createElement('canvas').getContext('2d');
-      for (let i = 0, e; (e = M._bliss_ui_at(i)) >= 0 && i < 100000; i++) { const p = M._bliss_ui_text(e), s = p ? UTF8ToString(p) : ''; if (!/Statistical Account|Answers of the|\[LMB\] (take|stack)/.test(s)) continue;
+      const play = M._mm_debug_play_canvas(), under = e => { for (let k = e, up = 0; k >= 0 && k !== 0xFFFFFFFF && up < 4; k = M._bliss_ui_parent(k), up++) if (k === play) return true; return false; };
+      for (let i = 0, e; (e = M._bliss_ui_at(i)) >= 0 && i < 100000; i++) { const p = M._bliss_ui_text(e), s = p ? UTF8ToString(p) : ''; if (!s || !under(e) || Math.abs(M._bliss_ui_get(e, 26) - 28) > 0.5) continue;
         let v = true; for (let k = e; k > 0 && k !== 0xFFFFFFFF && v; k = M._bliss_ui_parent(k)) if (M._bliss_ui_get(k, 0) < 0.5) v = false; if (!v) continue;
         const y = M._bliss_ui_rect(e, 1), scale = c.height / 900; if (y < c.height * 0.1) continue;                 // (not the held book's own line)
         g.font = `500 ${M._bliss_ui_get(e, 26) * scale}px Cormorant, serif`; o.push({ s, w: g.measureText(s).width, y: Math.round(y), screen: c.width }); }
@@ -43,7 +47,8 @@ const r = L.reporter();
       const l = await lines(); console.log('  ' + JSON.stringify(l));
       check(l.length === 2, `${what}: the prompt stands in two lines`, String(l.length));
       check(l.length && l.every(x => x.w < x.screen - 40), `${what}: each inside the screen`, l.map(x => Math.round(x.w)).join(', '));
-      check(l.some(x => x.s.includes(keys)) && l.some(x => /III\.\d+/.test(x.s)), `${what}: its keys and its volume's number are there`);
+      const whole = await said();
+      check(whole.includes(keys) && /III\.\d+/.test(whole), `${what}: its keys and its volume's number are there`, whole.slice(0, 200));
     };
     const book = await game.byField0(H, 'MMItem', 'the-statistical-account-of-kilcolm-3.v19'), q = await game.where(H, book);
     await game.cmd(H, OP.GOTO, pl, Math.round(q[0] * 1000), 0, Math.round(q[2] * 1000)); await H.waitForTimeout(4000);

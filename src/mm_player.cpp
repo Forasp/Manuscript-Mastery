@@ -15,6 +15,7 @@
 #endif
 #include "mm_look.h"
 #include "mm_physics.h"
+#include "mm_play_text.h"
 #include "mm_view.h"
 #include "mm_menu_frame.h"
 #include "mm_teach.h"
@@ -1488,7 +1489,7 @@ const char* quick_save() {
         game::world_persist_set("mm.save_note", note);
     }
     game::world_persist_flush();
-    message(MSG_INFO, "Saved (%d bytes).", n);
+    message(MSG_INFO, "Saved.");
     return nullptr;
 }
 int quick_save_read(const unsigned char** data) {
@@ -2234,7 +2235,7 @@ bool mm_frame(double now_ms, float dt) {
                         game::world_cmd_game(OP_PAUSE, pe, 1, 0, 0, 0);
                         g_title_sel = title_row_enabled(0) ? 0 : 1;
                         message(MSG_INFO, "Saved.");
-                    } else if (kept) message(MSG_INFO, "Saved. Close the tab to leave; Esc to play on.");
+                    } else if (kept) message(MSG_INFO, "Saved.");
                 }
             }
             if (pressed(in, A.export_save)) save_export(true);
@@ -2480,7 +2481,6 @@ bool mm_frame(double now_ms, float dt) {
     teach_frame(v, dt_ms);                             // the first hour's prompts (writing/teaching.yaml)
 
     // ---- verbs ----
-    if (look_lock_lost()) message(MSG_INFO, "Click to look around.");
     // (the click that resumed from the pause card asks for the pointer and is spent: it takes nothing in the world)
     // A CLICK WITH A MENU UP IS THE MENU'S (design ruling, 2026-12-10): it never asks for the lock and never takes the world (E, the
     // key, still takes: only the mouse's button is spent); the lock comes back as the last menu closes (below)
@@ -2528,7 +2528,7 @@ bool mm_frame(double now_ms, float dt) {
             if (what >= 0 && p->reading < 0) {
                 const ItemState* it = state_of<ItemState>(T.item, what);
                 if (it && it->cat >= 0 && !catalog().items[it->cat].is_book)
-                    if (const Catalog::Look* L = catalog().look_of(1, it->cat); L && L->examine[0]) { message(MSG_INFO, "%s", L->examine); what = -2; }
+                    if (const Catalog::Look* L = catalog().look_of(1, it->cat); L && L->examine[0]) { play::examine(display_name(what), L->examine, what); what = -2; }
             }
             // THE THING POINTED AT WINS F (the director's FP playtest, bug 6: with books in hand and "[F] examine" up for a pile on the
             // floor, F read the held book). The hover offers [F] examine for a thing with a look of its own (not an item,
@@ -2536,14 +2536,14 @@ bool mm_frame(double now_ms, float dt) {
             // when nothing pointed at offers F
             if (holding && p->reading < 0 && v.what != Q_ITEMS && v.what != Q_SLOTS && v.what != Q_LAMPS) {
                 if (const char* ex = examine_text(v.target >= 0 ? v.target : v.looked_at); ex && *ex) {
-                    message(MSG_INFO, "%s", ex);
+                    play::examine(display_name(v.target >= 0 ? v.target : v.looked_at), ex, v.target >= 0 ? v.target : v.looked_at);
                     what = -2;
                 }
             }
             if (what == -2) {}
             else if (holding || what >= 0 || p->reading >= 0) game::world_cmd_game(OP_READ, pe, what, 0, 0, 0);
             else if (const char* ex = examine_text(v.target >= 0 ? v.target : v.looked_at); ex && *ex)
-                message(MSG_INFO, "%s", ex);                  // EXAMINE: the thing's own line, on F
+                play::examine(display_name(v.target >= 0 ? v.target : v.looked_at), ex, v.target >= 0 ? v.target : v.looked_at);   // EXAMINE: the thing's own line, on F
         }
         const float wh = wheel_of(in, A.hold_wheel);
         if (wh != 0 && holding) game::world_cmd_game(OP_HOLD_DIST, pe, wh > 0 ? -UM(100) : UM(100), 0, 0, 0);
@@ -2687,6 +2687,10 @@ bool mm_frame(double now_ms, float dt) {
     {   // THE FULL-SCREEN MENUS draw themselves, and say when their close button was pressed
         bool close = false;
         if (!full_menu_open()) menu::frame(menu::NONE, 0);
+        // (a full-screen card that is not one of those menus -- the pause card, the New Game card, Settings and Controls, from the title
+        //  too -- has the captions along the bottom under it as the menus do, or a voice's lines stand over its middle rows)
+        if (!full_menu_open() && (g_pause_open || g_title_card || g_title_credits || g_controls_open || sound_panel_open()))
+            game::world_captions_band(0.985f);
         menu_upgrades(in, pe, p, g_upgrade_open, &close);
         if (close) full_menu_close();
     }
@@ -2933,7 +2937,6 @@ void player_cmd(int op, int e, int a, int b, int c) {
 #endif
         p->vy = 0;
         bring_held_along(p, e);
-        if (e == local_player()) say(MSG_INFO, "stuck.freed", "You are back on clear floor.");
         return;
     }
     if (op == OP_GOTO) {                        // the debug door: a body put at a point (milli METRES), in the tick
@@ -3263,6 +3266,9 @@ extern "C" EMSCRIPTEN_KEEPALIVE int mm_debug_mark_home(int item, int whole_room)
     if (whole_room) for (i32 id : ids) for (i32& u : p->upgrades) if (!u) { u = id; break; }
     return home;
 }
+// (every e2e that reads the HUD: the words of the text in play, as given, a line each -- its nodes hold them in pieces)
+extern "C" EMSCRIPTEN_KEEPALIVE const char* mm_debug_play_text() { return mm::play::debug_text(); }
+extern "C" EMSCRIPTEN_KEEPALIVE int mm_debug_play_canvas() { return mm::menu::play_canvas(); }
 // (e2e_mark_shelf: Mark Shelf's last upgrade, given; and how much is marked, a MarkWhat, 0 nothing)
 extern "C" EMSCRIPTEN_KEEPALIVE int mm_debug_mark_case(int give) {
     using namespace mm;
