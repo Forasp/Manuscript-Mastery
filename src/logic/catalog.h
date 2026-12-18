@@ -267,7 +267,7 @@ struct AudioEventDef {
     int32_t ref_mm = 1000, max_mm = 50000, rolloff = 1000;    // the preset, milli-METRES
     int32_t var[16] = {};              // variant clip names (offsets into AudioCues::text)
     int nvar = 0;
-    int32_t then_clip = -1, then_delay_ms = 0;               // a follow-up (the teja after a correct place)
+    int32_t then_clip = -1, then_delay_ms = 0, then_volume = 1000;   // a follow-up (the teja after a correct place)
     AudioDuck duck[2];
     int nduck = 0;
     int32_t cooldown_ms = 0;           // it does not play again within this (per event: Novel's meows, a locked door)
