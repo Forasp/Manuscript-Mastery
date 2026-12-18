@@ -3515,7 +3515,7 @@ const BlissLighting = (() => {
 
   // name -> { def, urlFor, state: 'cold' | 'loading' | 'resident', items, prio, lastWanted, pinned }
   const MS = new Map();
-  const ST = { frame: 0, lastScan: -1e9, releaseMs: 30000, scanEvery: 8, streaming: false, view: new Set(),
+  const ST = { frame: 0, lastScan: -1e9, scanAt: -1e9, releaseMs: 30000, scanEvery: 8, scanMs: 150, streaming: false, view: new Set(),
               mipNear: 6, detailNear: 2.5, detailMid: 0, budget: 1024 * 1048576, lastBudget: -1e9, evicted: 0, tierChanges: 0, meshEvict: null, meshEvicted: 0 };
   // MIP RESIDENCY (2026-12-06, docs/lighting.md ▸ Mip residency). A material whose nearest drawn use
   // (bliss_render_material_dist: metres from the eye to the nearest instance's bounds) is far keeps
@@ -3646,14 +3646,15 @@ const BlissLighting = (() => {
     e.items = []; e.state = 'cold'; e.prio = Infinity; e.warmT0 = 0; e.tier = 0; e.coarseSince = 0; e.dtier = 0; e.dCoarseSince = 0;
     BlissWebGPU.setMaterial(e.name, e.def, null);                       // the old textures are destroyed once the GPU is done
   }
-  // Called by the shells once a frame (both, WebGPU only). Every `scanEvery` frames: ask the C++
+  // Called by the shells once a frame (both, WebGPU only). Every `scanEvery` frames, or every `scanMs` when frames are
+  // slow (2026-12-16: by frames alone, 8 frames a second meant one look a second, and the maps began late): ask the C++
   // side which materials the drawn rooms and their portal neighbours use, fetch what is cold,
   // hurry what is on screen, release what has gone unused for `releaseMs`.
   function stream(Module, tableStr) {
     ST.streaming = true;
-    if (++ST.frame - ST.lastScan < ST.scanEvery) return;
-    ST.lastScan = ST.frame;
     const now = performance.now();
+    if (++ST.frame - ST.lastScan < ST.scanEvery && now - ST.scanAt < ST.scanMs) return;
+    ST.lastScan = ST.frame; ST.scanAt = now;
     // A DETAIL-ONLY RELOAD needs every other map already in: it gives the material a new record on the GPU side, which
     // drops what the old one was still waiting for, so a base map in flight was lost and the material drew without it
     // until its next whole reload. Still loading: reload it whole (the files come from the HTTP cache).
