@@ -375,6 +375,12 @@ bool world_material_published(const char* name);
 // after a few seconds: a file that failed is not waited for, a slow one is. It answers under a full-screen UI too.
 // A shell that loads everything first (native, the editor) and the WebGL2 fallback: true. Presentation only.
 bool world_view_ready();
+// ARE THE REGIONS IN? (2026-12-16; docs/lighting.md > Are the regions in?) The same, for ALL of the regions that are drawn, whichever way the
+// camera looks: every mesh in them, and every material's base map. For a player about to be let into a place, who will turn
+// round. Asked the same way: every frame while waiting, false at first and while a load waits, and give up after a while.
+// done and total (either may be null): how many of the meshes and materials wanted are in, for a progress line; 0 and 0 until
+// they have been counted, and the total can change as regions wake. A shell that does not judge: true, 0 and 0.
+bool world_regions_ready(int* done, int* total);
 // NOTHING OF THE WORLD SHOWS (2026-12-16): a full-screen, opaque UI covers it. Call it EVERY FRAME while that is so,
 // from the game's frame hook; the page then leaves out drawing the 3D view for that frame. The UI is drawn, ticks run and
 // textures go on arriving. The first frame without the call draws the world again, so a menu that is fading out must

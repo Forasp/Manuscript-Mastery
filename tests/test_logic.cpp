@@ -19,6 +19,8 @@
 #include "logic/save_version.h"
 #include "logic/slot_rules.h"
 #include "logic/spine_art.h"
+#include "logic/title_hold.h"
+#include "logic/passage_fade.h"
 
 #include <cstdio>
 #include <cstdlib>
@@ -1588,6 +1590,70 @@ static void test_save_version() {
     }
 }
 
+// the title waits for the room behind it, and not for ever (2026-12-16)
+static void test_title_hold() {
+    TitleHold h;
+    h.begin(1000.0);
+    CHECK_EQ(h.percent(), -1);
+    CHECK(!h.over(1016.0, false, 0, 0));                         // not counted yet
+    CHECK_EQ(h.percent(), -1);
+    CHECK(!h.over(1032.0, false, 30, 100));
+    CHECK_EQ(h.percent(), 30);
+    CHECK(!h.over(1048.0, false, 40, 400));                      // rooms wake, the total grows: the number does not go back
+    CHECK_EQ(h.percent(), 30);
+    CHECK(!h.over(1064.0, false, 400, 400));
+    CHECK_EQ(h.percent(), 99);                                   // (the engine has not said yes yet)
+    CHECK(h.over(1080.0, true, 400, 400));
+    // nothing new: 8 s from the last thing that came, not from the start
+    const auto run = [](double step, double every, double most) {   // one more thing in every `every` ms; when it goes
+        TitleHold t; t.begin(0.0);
+        for (double now = step; now <= most; now += step) if (t.over(now, false, every > 0.0 ? int(now / every) : 0, 1000)) return now;
+        return -1.0;
+    };
+    const double stalled = run(16.0, 0.0, 60000.0);
+    CHECK(stalled > 8000.0 && stalled < 8100.0);
+    const double slow = run(16.0, 5000.0, 60000.0);                 // always something, slowly: 30 s in all
+    CHECK(slow > 30000.0 && slow < 30100.0);
+    // a hidden tab draws nothing for a minute: that is not waiting
+    h.begin(0.0);
+    CHECK(!h.over(500.0, false, 1, 10));
+    CHECK(!h.over(60500.0, false, 1, 10));
+    CHECK(!h.over(61000.0, false, 2, 10));
+    CHECK(!h.over(61400.0, false, 2, 10));
+    const double crawl = run(1500.0, 0.0, 60000.0);              // a frame every 1.5 s: it still goes
+    CHECK(crawl > 8000.0 && crawl < 16000.0);
+}
+
+// through a door: black until the room is in, 4 s at the most, and hardly at all when it is in already (2026-12-17)
+static void test_passage_fade() {
+    PassageFade p;
+    CHECK(!p.waiting && p.step(0.0, 16.f, false, 450.f) == 0.f);
+    const auto black = [&](double step, double in_at) {           // ms of full black when the room is in from `in_at` on
+        p.begin(0.0);
+        double now = 0.0;
+        while (now < 20000.0) { now += step; if (p.step(now, float(step), p.asks() && now >= in_at, 450.f) < 1.f) break; }
+        return now;
+    };
+    CHECK(black(16.0, 0.0) <= 2 * 16.0);                           // in already: asked in the second frame, and gone
+    CHECK(black(16.0, 1000.0) >= 1000.0 && black(16.0, 1000.0) < 1032.0);
+    CHECK(black(16.0, 1e9) > 4000.0 && black(16.0, 1e9) < 4050.0);
+    CHECK(black(500.0, 1e9) > 4000.0 && black(500.0, 1e9) <= 4500.0);          // two frames a second: 4 s all the same
+    CHECK(black(1500.0, 1e9) <= 7500.0);                             // slower than one a second: still not for ever
+    p.begin(0.0);
+    CHECK(p.waiting && !p.asks());                                 // not asked in the first frame
+    p.step(16.0, 16.f, true, 450.f);
+    CHECK(p.waiting && p.asks());                                  // ...and an answer nobody asked for is not taken
+    CHECK(p.step(60000.0, 16.f, false, 450.f) == 1.f);             // a minute in a hidden tab
+    p.step(60016.0, 16.f, true, 450.f);
+    CHECK(!p.waiting);
+    int up = 0;
+    for (; up < 100 && p.fade > 0.f; ++up) p.step(60032.0 + 16.0 * up, 16.f, false, 450.f);
+    CHECK(up * 16 > 400 && up * 16 < 480);                         // then up from black as ever, not asked again
+    p.begin(0.0); p.step(16.0, 16.f, false, 450.f);
+    p.begin(32.0);                                                 // another door before it was done
+    CHECK(p.waiting && !p.asks() && p.waited == 0.0);
+}
+
 // ONE KEY, ONE ACTION (project.json "actions"): the engine keeps one action a code and the later one takes it, so a key given to
 // a second action is lost to the first, everywhere (a menu's own E took Grab's: nothing could be picked up with it). A pair may
 // share a code only by standing here, with the reason it is safe. None does today
@@ -1635,6 +1701,8 @@ int main() {
     return 2;
 #endif
     test_save_version();
+    test_title_hold();
+    test_passage_fade();
     test_gain_note();
     test_spells_and_calendar();
     test_markup();
