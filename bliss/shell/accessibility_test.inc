@@ -218,6 +218,28 @@ static int accessibility_test() {
         r = rec(dim);
         if (std::fabs(r[19] - 19.5f) > 0.01f) return fail("the minimum did not grow with the UI scale");
         g_uisys.set_player_scale(1.f);
+        // the game's presentation floor: drawn under it never, the player's own minimum untouched and not saved
+        g_uisys.solve(1280, 720);
+        {
+            const int req0 = g_req_count;
+            world_ui_set_min_text_floor(15.f);
+            if (g_req_count != req0) return fail("the presentation floor asked the shell to save it");
+            r = rec(dim);
+            if (std::fabs(r[19] - 15.f) > 0.01f || world_ui_min_text_px() != 13.f || bliss_a11y_get(3) != 130)
+                return fail("the presentation floor: not drawn at 15 px, or it changed the player's minimum");
+            g_uisys.set_player_scale(1.5f);
+            g_uisys.solve(1280, 720);
+            r = rec(dim);
+            if (std::fabs(r[19] - 19.5f) > 0.01f) return fail("the player's grown minimum is not the larger floor");
+            g_uisys.set_player_scale(0.5f);
+            g_uisys.solve(1280, 720);
+            r = rec(dim);
+            if (std::fabs(r[19] - 15.f) > 0.01f) return fail("the presentation floor shrank with the UI scale");
+            g_uisys.set_player_scale(1.f);
+            g_uisys.solve(1280, 720);
+            world_ui_set_min_text_floor(0.f);
+            if (bliss_ui_text_floor() != 0.f) return fail("the presentation floor not cleared");
+        }
         world_ui_set_min_text_px(0.f);
         std::printf("accessibility: minimum text — a 9 px label drawn at 13 px, 19.5 px at UI scale 1.5\n");
     }

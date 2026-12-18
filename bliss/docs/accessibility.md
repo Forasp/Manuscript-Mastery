@@ -41,25 +41,33 @@ Every key is optional, and a kind with none of them is drawn exactly as above.
 ```json
 "captions": {
   "y": 0.72,
-  "speech": { "font": "Georgia, serif", "italic": true, "size": 32, "color": "#F2EAD8",
-              "plate": "#0A0A0E", "plate_opacity": 0.85, "bottom": 176 },
-  "sound":  { "size": 22, "bottom": 120 }
+  "speech": { "font": "Georgia, serif", "italic": true, "size": 32, "line_height": 1.28, "color": "#F2EAD8",
+              "plate": "rgba(10,10,14,0.78)", "radius": 14, "padding": [14, 34, 16, 34], "max_w": 980,
+              "border": "#D4B26A", "border_width": 1, "border_opacity": 0.38, "bottom": 176 },
+  "sound":  { "size": 21, "weight": 400, "padding": [5, 16, 6, 16], "gap": 8, "bottom": 120 }
 }
 ```
 
 | key | what | default |
 |---|---|---|
-| `plate`, `plate_opacity` | the plate's colour (any CSS colour) and opacity | #0A0A0E, 0.82 |
-| `border`, `border_width`, `border_opacity` | a line round the plate; width in px at 1080p | none |
+| `plate`, `plate_opacity` | the plate's colour (any CSS colour; its own alpha counts) and an opacity over it | #0A0A0E at 0.82; 1 |
+| `radius` | the plate's corners | 0.3 x size |
+| `padding` | inside the plate: a number, or `[top, right, bottom, left]` | 0.27 x size above and below, 0.45 x size at the sides |
+| `border`, `border_width`, `border_opacity` | a line round the plate | none |
 | `font`, `weight`, `italic` | the family (a CSS font list), weight, italic or upright | "Segoe UI", 500, upright |
-| `size` | text px at 1080p | 20 screen px |
+| `size` | text px | 20 screen px x the UI scale |
+| `line_height` | a line's height, x size | 1.25 |
+| `max_w` | a plate's widest; the text wraps inside it | 70% of the width |
+| `gap` | between two plates of the kind | 0.3 x size |
 | `min_px` | the smallest the text may be, in screen px | none |
 | `color` | the text | #F2EAD8 |
-| `bottom` | the lower edge of the kind's last plate, px above the bottom at 1080p | the band, `y` |
+| `bottom` | the lower edge of the kind's last plate, above the bottom of the screen | the band, `y` |
 
-- Sizes in px at 1080p scale with the canvas height and grow with the player's UI scale. The text is
-  never under `min_px`, the player's minimum text size or 12 px.
-- A kind with a `bottom` stacks on its own, oldest on top. Kinds without one share the band.
+- Every length (size, radius, padding, border width, max_w, gap, bottom) is px at 1080p: it scales
+  with the canvas height and grows with the player's UI scale. The text is never under `min_px`,
+  the player's minimum text size, the game's presentation floor (below) or 12 px.
+- A kind with a `bottom` stacks on its own, oldest on top, newest at the bottom. Kinds without one
+  share the band.
 - The engine keeps the rest: the mode, repeats, fading, the direction marks and the player's minimum.
   While a full-screen menu holds the band (`world_captions_band`), every kind stacks there as before.
 - A font named here must already be loaded by the page; the shell loads none.
@@ -83,6 +91,7 @@ screen-edge pulses, flashing, a camera that lurches on a hit.**
 
 ```cpp
 float world_ui_min_text_px();   void world_ui_set_min_text_px(float px);   // 0..48, 0 = none
+float world_ui_min_text_floor(); void world_ui_set_min_text_floor(float px); // the game's, not saved; 0..48
 int   world_ui_text_contrast(); void world_ui_set_text_contrast(int mode); // 0 authored, 1 4.5:1, 2 7:1
 ```
 
@@ -90,6 +99,10 @@ int   world_ui_text_contrast(); void world_ui_set_text_contrast(int mode); // 0 
   CSS px, grown by the player's UI scale (`world_ui_set_scale`). A 9 px label with a 13 px minimum
   draws at 13 px, and at 19.5 px with the UI scale at 1.5. A project sets the starting minimum
   with `"accessibility": { "min_text_px": 13 }`.
+- **The game's floor.** `world_ui_set_min_text_floor(px)` (and `world_ui_min_text_floor()`) is a
+  presentation floor the game sets, e.g. 15 px while the screen is under 900 px tall. It is in CSS px
+  on screen, not grown by the UI scale. It is never saved, never shown as a setting, and never
+  changes the player's minimum. Text is drawn at the larger of the two floors; captions keep to it too.
 - **Contrast.**
   - At 1 (enhanced) every label reaches WCAG AA (4.5:1) against what it is drawn on; at 2 (high)
     it reaches AAA (7:1).

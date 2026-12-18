@@ -106,23 +106,28 @@ fs.writeFileSync(pjPath, JSON.stringify(pj, null, 2) + '\n');
 
   // ---- 1b. the captions' look per kind (project.json "captions": { "speech", "sound" }) ----
   const today = { size: 20, font: '500 20px "Segoe UI", system-ui, sans-serif', plate: 'rgba(10,10,14,0.82)', plateA: 1, color: 'rgb(242,234,216)', borderW: 0, bottom: null };
-  const looks = await page.evaluate(() => [blissCaptions.look(0), blissCaptions.look(1), blissCaptions.look(2), Module._bliss_ui_player_scale ? Module._bliss_ui_player_scale() : 1]);
+  const looks = await page.evaluate(() => [blissCaptions.look(0), blissCaptions.look(1), blissCaptions.look(2), Module._bliss_ui_player_scale ? Module._bliss_ui_player_scale() : 1,
+    document.getElementById('overlay').width]);
   for (const [k, L] of looks.slice(0, 3).entries()) {
-    const want = { ...today, size: 20 * looks[3], font: `500 ${20 * looks[3]}px "Segoe UI", system-ui, sans-serif` };
+    const sz = 20 * looks[3], pad = 0.45 * sz;
+    const want = { ...today, size: sz, font: `500 ${sz}px "Segoe UI", system-ui, sans-serif`, lineH: sz * 1.25,
+                   pad: [pad * 0.6, pad, pad * 0.6, pad], radius: 0.3 * sz, gap: 0.3 * sz, maxW: looks[4] * 0.7 };
     if (JSON.stringify(L) !== JSON.stringify(want)) await fail(`with no style, kind ${k} is not drawn as before: ${JSON.stringify(L)}`);
   }
   await until(() => Module._bliss_captions_count() === 0, null, 'the first captions gone');
   await page.evaluate(() => blissCaptions.style({
-    speech: { plate: 'rgb(40,90,160)', plate_opacity: 1, font: 'Georgia, serif', italic: true, size: 32, color: 'rgb(255,255,255)', bottom: 176,
-              border: 'rgb(200,160,60)', border_width: 3, border_opacity: 1 },
-    sound: { size: 16, bottom: 40 } }));
+    speech: { plate: 'rgb(40,90,160)', font: 'Georgia, serif', italic: true, size: 32, line_height: 1.28, color: 'rgb(255,255,255)', bottom: 176,
+              radius: 14, padding: [14, 34, 16, 34], max_w: 980, border: 'rgb(200,160,60)', border_width: 3, border_opacity: 1 },
+    sound: { size: 16, bottom: 40, radius: 16, padding: [5, 16, 6, 16], gap: 8 } }));
   await frames(2);
   await page.evaluate(() => { const c = document.getElementById('overlay'); window.__before = c.getContext('2d').getImageData(0, 0, c.width, c.height).data; });
   await page.evaluate(() => { const c = (t, k) => Module.ccall('bliss_caption', 'number', ['string', 'number', 'number', 'number'], [t, k, 8000, -1]);
     c('words a speaker says', 2); c('[a bell, low]', 0); });
   const styled = await page.evaluate(() => [blissCaptions.look(2), blissCaptions.look(0), document.getElementById('overlay').height]);
   const [sp, so, H] = styled;
-  if (!/^italic 500 /.test(sp.font) || !/Georgia/.test(sp.font) || Math.abs(sp.bottom - (H - 176 * H / 1080 * looks[3])) > 0.01) await fail('the speech look: ' + JSON.stringify(sp));
+  if (!/^italic 500 /.test(sp.font) || !/Georgia/.test(sp.font) || Math.abs(sp.bottom - (H - 176 * H / 1080 * looks[3])) > 0.01 ||
+      Math.abs(sp.pad[0] - 14 * H / 1080 * looks[3]) > 0.01 || Math.abs(sp.pad[1] - 34 * H / 1080 * looks[3]) > 0.01 ||
+      Math.abs(sp.radius - 14 * H / 1080 * looks[3]) > 0.01 || Math.abs(sp.lineH - 1.28 * sp.size) > 0.01 || sp.plateA !== 1) await fail('the speech look: ' + JSON.stringify(sp));
   // (the pixels: the speech plate's blue and the sound plate's ink, each stack's lower edge where its "bottom" says;
   //  only what changed since the frame before they came)
   await until(([spB, soB]) => {

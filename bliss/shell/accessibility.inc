@@ -111,6 +111,8 @@ int  world_ui_text_contrast() { return g_uisys.text_contrast(); }
 void world_ui_set_text_contrast(int mode) { g_uisys.set_text_contrast(mode); shell_req(REQ_A11Y, 0, nullptr); }
 float world_ui_min_text_px() { return g_uisys.min_text_px(); }
 void world_ui_set_min_text_px(float px) { g_uisys.set_min_text_px(px); shell_req(REQ_A11Y, 0, nullptr); }
+float world_ui_min_text_floor() { return g_uisys.text_floor_px(); }
+void world_ui_set_min_text_floor(float px) { g_uisys.set_text_floor_px(px); }      // (not saved: no REQ_A11Y)
 } // namespace game
 
 // ---- the shell's side: drawing the captions, keeping and restoring the settings ----
@@ -128,6 +130,8 @@ BLISS_EXPORT int bliss_caption_dir(int i) { return (i >= 0 && i < int(g_captions
 BLISS_EXPORT int bliss_caption_kind(int i) { return (i >= 0 && i < int(g_captions.size())) ? g_captions[usize(i)].kind : 0; }
 BLISS_EXPORT float bliss_captions_y() { return g_captions_band > 0.f ? g_captions_band : g_captions_y; }
 // 1 while the game holds the band somewhere for now (world_captions_band): every kind's own place gives way to it
+// the game's presentation floor on text, CSS px (world_ui_set_min_text_floor): the shell's captions keep to it too
+BLISS_EXPORT float bliss_ui_text_floor() { return g_uisys.text_floor_px(); }
 BLISS_EXPORT int bliss_captions_band_held() { return g_captions_band > 0.f ? 1 : 0; }
 BLISS_EXPORT double bliss_captions_stat(int which) { return double(which == 0 ? g_captions_shown : g_captions_filtered); }
 // the project's caption band (project.json "captions": { "y", "max_lines" })
