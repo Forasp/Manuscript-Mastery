@@ -3268,6 +3268,48 @@ extern "C" EMSCRIPTEN_KEEPALIVE int mm_debug_mark_home(int item, int whole_room)
 }
 // (every e2e that reads the HUD: the words of the text in play, as given, a line each -- its nodes hold them in pieces)
 extern "C" EMSCRIPTEN_KEEPALIVE const char* mm_debug_play_text() { return mm::play::debug_text(); }
+// (the probes that walk the house through its real doors, as a keeper who earned each would: a flag set, an ability known by every
+//  body, or a door's whole lock made to hold -- its flags set and its abilities known, the doors it names opened the same way.
+//  Returns how many of the lock's terms it could not make true (a puzzle, a room's restoration, ...): 0 the door now opens; -1 no such door)
+namespace {
+void debug_know(uint32_t h) {
+    using namespace mm;
+    auto& comps = game::W_comps();
+    for (u32 i = 0, n = comps.instance_count(u32(T.player)); i < n; ++i) {
+        auto* p = static_cast<PlayerState*>(comps.instance_state(u32(T.player), i));
+        bool has = false;
+        for (i32 x : p->spells) has = has || x == i32(h);
+        if (!has) for (i32& x : p->spells) if (!x) { x = i32(h); break; }
+    }
+}
+int debug_hold(int node, int depth) {
+    using namespace mm;
+    const Catalog& cat = catalog();
+    if (node < 0 || depth > 8) return 0;
+    const CondNode& c = cat.conds.nodes[node];
+    int left = 0;
+    switch (c.op) {
+    case C_TRUE: return 0;
+    case C_ALL: case C_ANY: case C_COUNT:
+        for (int k = 0; k < c.kid_count; ++k) left += debug_hold(cat.conds.kids[c.first_kid + k], depth + 1);
+        return left;
+    case C_FLAG: library_set_flag(cat.names.at(c.a)); return 0;
+    case C_KNOWS: debug_know(uint32_t(c.a)); return 0;
+    case C_DOOR_OPEN: {
+        const int d = cat.find_door_hash(fact_hash(cat.names.at(c.a)));
+        return d >= 0 ? debug_hold(cat.doors[d].lock, depth + 1) : 1;
+    }
+    default: return 1;
+    }
+}
+}  // namespace
+extern "C" EMSCRIPTEN_KEEPALIVE void mm_debug_flag(const char* name) { if (name && *name) mm::library_set_flag(name); }
+extern "C" EMSCRIPTEN_KEEPALIVE void mm_debug_ability(const char* id) { if (id && *id) debug_know(mm::fact_hash(id)); }
+extern "C" EMSCRIPTEN_KEEPALIVE int mm_debug_door_unlock(const char* door_id) {
+    using namespace mm;
+    const int d = door_id ? catalog().find_door_hash(fact_hash(door_id)) : -1;
+    return d < 0 ? -1 : debug_hold(catalog().doors[d].lock, 0);
+}
 extern "C" EMSCRIPTEN_KEEPALIVE int mm_debug_play_canvas() { return mm::menu::play_canvas(); }
 // (e2e_mark_shelf: Mark Shelf's last upgrade, given; and how much is marked, a MarkWhat, 0 nothing)
 extern "C" EMSCRIPTEN_KEEPALIVE int mm_debug_mark_case(int give) {
