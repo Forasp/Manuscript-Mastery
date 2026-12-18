@@ -1,0 +1,29 @@
+{
+  "colliders": 1,
+  "source": "model.glb",
+  "origin": "authored",
+  "scale": 1.0,
+  "list": [
+    {
+      "name": "COL_Landing_Iron",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.45,
+        0.015,
+        0.2
+      ],
+      "pos": [
+        0.0,
+        -0.125,
+        0.2
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  ]
+}

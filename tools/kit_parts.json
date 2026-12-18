@@ -3462,6 +3462,12 @@
   ],
   "colliders": true
  },
+ "SM_Key_Bindery": {
+  "parts": [
+   "SM_Key_Bindery"
+  ],
+  "colliders": true
+ },
  "SM_Key_LampRoom": {
   "parts": [
    "SM_Key_LampRoom",
@@ -3503,10 +3509,52 @@
   ],
   "colliders": false
  },
+ "SM_Lamp_Chain_1m": {
+  "parts": [
+   "SM_Lamp_Chain_1m"
+  ],
+  "colliders": false
+ },
+ "SM_Lamp_Chain_R1": {
+  "parts": [
+   "SM_Lamp_Chain_R1"
+  ],
+  "colliders": false
+ },
+ "SM_Lamp_Chain_R2": {
+  "parts": [
+   "SM_Lamp_Chain_R2"
+  ],
+  "colliders": false
+ },
+ "SM_Lamp_Chain_R4": {
+  "parts": [
+   "SM_Lamp_Chain_R4"
+  ],
+  "colliders": false
+ },
+ "SM_Lamp_Chain_R8": {
+  "parts": [
+   "SM_Lamp_Chain_R8"
+  ],
+  "colliders": false
+ },
  "SM_Lamp_PaperShade": {
   "parts": [
    "SM_Lamp_PaperShade",
    "SM_Lamp_PaperShade-1"
+  ],
+  "colliders": true
+ },
+ "SM_Lamp_Rose": {
+  "parts": [
+   "SM_Lamp_Rose"
+  ],
+  "colliders": false
+ },
+ "SM_Landing_Iron": {
+  "parts": [
+   "SM_Landing_Iron"
   ],
   "colliders": true
  },
@@ -4714,6 +4762,12 @@
   "parts": [
    "SM_Stair_Straight",
    "SM_Stair_Straight-1"
+  ],
+  "colliders": true
+ },
+ "SM_Stair_Straight_Rail": {
+  "parts": [
+   "SM_Stair_Straight_Rail"
   ],
   "colliders": true
  },
