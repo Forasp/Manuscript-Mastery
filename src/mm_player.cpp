@@ -2734,7 +2734,7 @@ bool mm_frame(double now_ms, float dt) {
         //  too -- has the captions along the bottom under it as the menus do, or a voice's lines stand over its middle rows)
         // (and on a narrow screen in play: the prompt stands under the crosshair, where the captions would)
         if (!full_menu_open() && (g_pause_open || g_title_card || g_title_credits || g_controls_open || sound_panel_open() || play::narrow_now()))
-            game::world_captions_band(0.985f);
+            game::world_captions_band(0.995f);             // (lower than a menu's: a stack of two lines and a sound stays under the card)
         menu_upgrades(in, pe, p, g_upgrade_open, &close);
         if (close) full_menu_close();
     }
