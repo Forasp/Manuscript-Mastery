@@ -48,6 +48,21 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
   check(line.some(l => l.url === 'ahead.bmesh') && line.some(l => l.url === 'wall_normal.png'), 'then the rest goes on by itself');
   check(win.events.includes('bliss:extras-free'), "...and the packs and sounds are told ('bliss:extras-free')");
 
+  // ...in ordinary play nothing is held (the rooms ahead keep coming while the player walks); a wait the game asks for is
+  await sleep(400);
+  const n0 = line.length;
+  Q.fetchAsset('shelf.bmesh', 0, 'shelf', 'buffer'); Q.fetchAsset('ahead2.bmesh', 2, 'ahead2', 'buffer');
+  await tick();
+  check(line.length === n0 + 2, 'in play, with no wait asked: a room ahead goes beside the room\'s own files');
+  globalThis.Module = { _bliss_regions_asked: () => 1 };             // the title's hold, or a door's black, asks
+  Q.fetchAsset('lamp.bmesh', 0, 'lamp', 'buffer'); Q.fetchAsset('ahead3.bmesh', 2, 'ahead3', 'buffer');
+  await tick();
+  check(line.some(l => l.url === 'lamp.bmesh') && !line.some(l => l.url === 'ahead3.bmesh'), 'a wait asked: the room ahead waits again');
+  globalThis.Module = { _bliss_regions_asked: () => 0 };             // the wait is over
+  await sleep(400); await tick();
+  check(line.some(l => l.url === 'ahead3.bmesh'), '...and goes once the wait is over, whatever is still on its way');
+  delete globalThis.Module;
+
   // 2. THE LINE (static_fetch, a host without Range): only the packs a waited-for file is read from
   const MB = 1048576, sizes = [2 * MB, 3 * MB, 14 * MB, 9 * MB];          // 0, 1: the room's first sight; 2, 3: its detail maps
   const files = { 'assets/wall.bmesh': [0, 0, 1000, 0, ''], 'assets/wall_base.png': [1, 0, 2000, 0, ''],

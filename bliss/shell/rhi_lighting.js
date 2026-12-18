@@ -3494,27 +3494,36 @@ const BlissLighting = (() => {
         }).finally(free);
     }
   }
-  // ONLY WHAT THE WAIT IS FOR (2026-12-18; docs/lighting.md > Only what the wait is for): while anything the drawn rooms need
-  // is queued or on its way (priority 0 or less: their meshes, materials and base maps), nothing else starts: not their detail
-  // maps, not the rooms ahead, not a room one door away, not a pack nobody reads from (static_fetch.js), not the sounds of a
-  // room not drawn (bliss_audio.js). The title and a door's black wait for exactly that set, and before this the line carried
-  // the rest beside it (12 to 20 s of "Loading" at 25 Mbit/s for 3.7 to 12 MB). HOLD_GRACE_MS after the last of it lands the
-  // rest goes on: time for the next look (textures every 8 frames, the asset list every 250 ms) to ask for what it names.
-  // Boot asks for the drawn rooms' files in the same breath as the rest, so the hold is on from the first. HOLD_MAX_MS of
-  // holding in a row at most, then HOLD_GRACE_MS of letting the rest go (a priority-0 file that never ends holds nothing for good).
+  // ONLY WHAT THE WAIT IS FOR (2026-12-18; docs/lighting.md > Only what the wait is for): while a wait is on, and anything the
+  // drawn rooms need is queued or on its way (priority 0 or less: their meshes, materials and base maps), nothing else starts:
+  // not their detail maps, not the rooms ahead, not a room one door away, not a pack nobody reads from (static_fetch.js), not
+  // the sounds of a room not drawn (bliss_audio.js). A WAIT: the game asking whether the regions or the view are in (the title's
+  // hold, a door's black: bliss_regions_asked, bliss_view_asked), and the boot until its first such set is in. In ordinary play
+  // nothing is held, so the rooms ahead keep coming while the player walks. Before this the line carried the rest beside the
+  // wait (12 to 20 s of "Loading" at 25 Mbit/s for 3.7 to 12 MB). HOLD_GRACE_MS after the last of it lands the rest goes on:
+  // time for the next look (textures every 8 frames, the asset list every 250 ms) to ask for what it names. A wait held
+  // HOLD_MAX_MS lets the rest go until the next wait begins (a priority-0 file that keeps failing holds nothing for good).
   const HOLD_GRACE_MS = 300, HOLD_MAX_MS = 15000;
-  const URG = { active: 0, lastDone: 0, ever: false, since: 0, freeUntil: 0, timer: 0, held: 0 };
+  const URG = { active: 0, lastDone: 0, ever: false, booted: false, since: 0, capped: false, timer: 0, held: 0 };
   function urgentQueued() {
     for (const Q of [AQ, TQ]) for (const x of Q.queue) if (!x.cancelled && x.prio <= 0) return true;
     return false;
   }
+  function waitAsked() {
+    try {
+      const M = typeof Module !== 'undefined' ? Module : null;
+      return !!(M && ((M._bliss_regions_asked && M._bliss_regions_asked()) || (M._bliss_view_asked && M._bliss_view_asked())));
+    } catch (e) { return false; }
+  }
   function holdExtras() {
     const now = performance.now();
-    if (now < URG.freeUntil) return false;
-    const on = URG.active > 0 || urgentQueued() || (URG.ever && now - URG.lastDone < HOLD_GRACE_MS);
-    if (!on) { URG.since = 0; return false; }
+    const busy = URG.active > 0 || urgentQueued() || (URG.ever && now - URG.lastDone < HOLD_GRACE_MS);
+    if (!busy && URG.ever) URG.booted = true;                 // the boot's first set is in
+    const waiting = !URG.booted || waitAsked();
+    if (!waiting) { URG.since = 0; URG.capped = false; return false; }   // (a new wait starts afresh)
+    if (!busy || URG.capped) return false;
     if (!URG.since) URG.since = now;
-    if (now - URG.since > HOLD_MAX_MS) { URG.since = 0; URG.freeUntil = now + HOLD_GRACE_MS; return false; }
+    if (now - URG.since > HOLD_MAX_MS) { URG.capped = true; return false; }
     URG.held++;
     armRelease();
     return true;
@@ -3962,7 +3971,7 @@ const BlissLighting = (() => {
 
   return { init, prewarm, render, configure, invalidate, PASS_NAMES, setModel, frameInputs, loadMaterial, probeClusters, setDebug, shadowDiag, probeOcclusion, probeAO,
            glowWaits, stream, streamStats, imagePathCompare, fetchAsset, hurryAsset, assetStats, arrivals: () => ARRIVALS.slice(),
-           holdStats: () => ({ holding: holdExtras(), urgentActive: URG.active, held: URG.held }), readSkin, noteSkin, sendSockets,
+           holdStats: () => ({ holding: holdExtras(), urgentActive: URG.active, held: URG.held, booted: URG.booted, capped: URG.capped }), readSkin, noteSkin, sendSockets,
            // mip residency at run time (tests, the screenshot comparisons): { near (m; 0 off), budgetMB }
            // without configure()'s other keys returning to their defaults
            setMipResidency(o) { if (o && o.near !== undefined) ST.mipNear = Math.max(0, +o.near || 0);
