@@ -18,7 +18,12 @@
 //                 held, a message card with nothing else (a toast leaves 6-8 s after it came: mm_debug_message, in
 //                 builds that have it), and the pointer let go with nothing else. Each says how many messages came
 //                 with the book and in the timed 10 s. The split is given for the whole leg and for 5.5 s on;
-//                 pictures at 1, 4, 7 and 9 s (book-*.png) show what is on the screen then.
+//                 pictures at 1, 4, 7 and 9 s (book-*.png) show what is on the screen then. Each case also says, in code
+//                 and not by frame times, what the main thread did: per frame, the ms of each part (the engine, the
+//                 layout read back, the pointer lock asked for and let go, handlers, timers, uploads, garbage, the
+//                 browser's other tasks) and the counts (messages, lock asks, layout reads, uploads), for 0-1 s,
+//                 1-5.5 s and 5.5-10 s after the closing, beside the still leg's.
+// --only book: the still leg (the comparison) and the book's cases, nothing else.
 // --bench: a fresh player's start, the first-run benchmark with it (else it is skipped, and the preset is the detected one).
 // --preset 1: Medium, set by hand (0 Low, 1 Medium, 2 High, 3 Ultra). Only Low and Medium change their resolution as they go.
 // Works on any build from v0.1.7 on: --web <build> --no-publish.
@@ -37,7 +42,7 @@ const { game, OP } = L;
   c._channel = new Proxy(ch, { get(t, k) { const v = Reflect.get(t, k); return k === 'launch' ? (q, ...rest) => v.call(t, Object.assign({}, q, { args: [...((q && q.args) || []), ...EXTRA] }), ...rest) : v; } });
 }
 const WEB = path.resolve(L.arg('web', path.join(L.ROOT, 'build', 'web', 'bliss')));
-const SECS = +L.arg('secs', '20'), OUT = path.resolve(L.arg('out', path.join(L.ROOT, 'build', 'slow-frames'))), ROOM = L.arg('room', 'Reading Room');
+const ONLY = L.arg('only', ''), SECS = +L.arg('secs', '20'), OUT = path.resolve(L.arg('out', path.join(L.ROOT, 'build', 'slow-frames'))), ROOM = L.arg('room', 'Reading Room');
 const r = L.reporter();
 
 // how busy the whole machine was over a stretch: another program's work is a cause too
@@ -103,11 +108,15 @@ const busy = (a, b) => 100 * (1 - (b[0] - a[0]) / Math.max(1, b[1] - a[1]));
         (so.length ? `  the hands from the eye: ${mean(off).toFixed(1)} mm (spread ${sd(off).toFixed(1)}, 95 % under ${so[Math.floor(so.length * 0.95)].toFixed(1)}); turned from the look by 95 % under ${da[Math.floor(da.length * 0.95)].toFixed(2)} degrees` : '  the hands: not drawn');
     };
     const rows = [], home = await game.where(p, pl);
+    // counted once a frame in every leg (frame_split's own counters): the game's messages, the page's pointer-lock asks
+    const COUNTERS = [['messages', 'Module._mm_debug_message_serial ? Module._mm_debug_message_serial() : 0'],
+                      ['pointer-lock asks', "typeof PLOCK !== 'undefined' ? PLOCK.requests + PLOCK.refused : 0"]];
+    let stillRec = null;
     const run = async (name, secs, o) => {
       if (o.pre) await o.pre();
       await lock(o.lock !== undefined ? !!o.lock : !!o.turn); await p.mouse.move(x, 360); await p.waitForTimeout(o.cold || o.pre ? 0 : 500);
       const c0 = cpuNow(), w0 = await game.where(p, pl);
-      if (!o.untimed) { await FS.traceStart(b, p); await FS.start(p, hands > 0 ? [hands] : []); }
+      if (!o.untimed) { await FS.traceStart(b, p); await FS.start(p, hands > 0 ? [hands] : [], COUNTERS); }
       else await p.evaluate(() => { const g = window.__g = []; let last = 0; const f = t => { if (last) g.push(t - last); last = t; if (window.__g) requestAnimationFrame(f); }; requestAnimationFrame(f); });
       if (o.before) await o.before();
       if (o.shots) {      // pictures at those seconds from the start of the timing, while it runs
@@ -145,6 +154,12 @@ const busy = (a, b) => 100 * (1 - (b[0] - a[0]) / Math.max(1, b[1] - a[1]));
         if (off.length) say += `\n  RHYTHM BROKEN in ${off.length} second(s) (${off.map(([i, v]) => i + ': ' + (100 * v).toFixed(0) + ' %').join(', ')} on one step, against ${(100 * med).toFixed(0)} % in the middle second): the machine, not the page?`;
       }
       if (o.after) say += '\n' + await o.after();
+      if (name === 'still') stillRec = rec;
+      if (o.windows) {    // what the main thread did, counted and attributed, beside the still leg
+        const st = stillRec ? [['still leg', 1, stillRec.frames.length, stillRec]] : [];
+        const w = o.windows.map(([u, v]) => { const [a, z] = FS.after(rec, 0, u, v); return [`${u}-${v} s`, a, z]; });
+        say += '\n' + FS.attributeText(FS.attribute(rec, [...st, ...w]), `  ${name}: the main thread, from the timing's start`);
+      }
       const over = [15, 20, 33.5].map(v => (100 * gaps.filter(q => q > v).length / gaps.length).toFixed(1) + ' %').join(' / ');
       const file = name.replace(/[^a-z0-9]+/gi, '-').toLowerCase();
       fs.writeFileSync(path.join(OUT, file + '.txt'), say + `\n  displayed gaps over 15 / 20 / 33 ms: ${over}\n`); fs.writeFileSync(path.join(OUT, file + '.json'), JSON.stringify(rec));
@@ -159,15 +174,18 @@ const busy = (a, b) => 100 * (1 - (b[0] - a[0]) / Math.max(1, b[1] - a[1]));
     };
     const short = Math.min(10, SECS);
     await run('still', short, {});
+    if (ONLY !== 'book') {
     await run('mouse, still', short, { mouse: true });
     await run('turning', short, { turn: true });
     await run('walking', short, { walk: true });
     await run('Vestibule lap 1', SECS, { walk: true, turn: true });
     await run('Vestibule lap 2', SECS, { walk: true, turn: true });
     await run('Vestibule lap 2 untimed', SECS, { walk: true, turn: true, untimed: true });
+    }
     // the second room, cold: the timing runs from before the keeper is there
-    const c = (await game.ids(p, ['Room: ' + ROOM]))['Room: ' + ROOM];
-    if (!(c > 0)) r.fail(`no room "${ROOM}"`);
+    const c = ONLY === 'book' ? -1 : (await game.ids(p, ['Room: ' + ROOM]))['Room: ' + ROOM];
+    if (ONLY === 'book') {}
+    else if (!(c > 0)) r.fail(`no room "${ROOM}"`);
     else {
       const at = await game.where(p, c);
       await run(`${ROOM} lap 1`, SECS, { walk: true, turn: true, cold: true, before: () => game.cmd(p, OP.GOTO, pl, Math.round(at[0] * 1000), Math.round((at[1] > 2 ? at[1] : 0) * 1000) + 50, Math.round(at[2] * 1000)) });
@@ -195,7 +213,7 @@ const busy = (a, b) => 100 * (1 - (b[0] - a[0]) / Math.max(1, b[1] - a[1]));
         await game.cmd(p, OP.GOTO, pl, ...home.map((v, k) => Math.round(v * 1000) + (k === 1 ? 50 : 0)));
         await lock(true); await p.waitForTimeout(9000);      // past any message of the last case
         const n = [await serial(), 0, 0];
-        await run(c.name, 10, { lock: c.lock, late: 5.5, shots: [1, 4, 7, 9], shotName: c.tag,
+        await run(c.name, 10, { lock: c.lock, late: 5.5, shots: [1, 4, 7, 9], shotName: c.tag, windows: [[0, 1], [1, 5.5], [5.5, 10]],
           pre: async () => { if (c.book) await read(); n[1] = await serial(); },
           before: async () => { if (c.say) await p.evaluate(() => { Module.ccall('mm_debug_message', null, ['string'], ['A message for the probe, as long as a usual one.']); }); },
           after: async () => { n[2] = await serial(); return n[0] < 0 ? '  messages: not counted in this build' : `  messages: ${n[1] - n[0]} with the book, ${n[2] - n[1]} in the timed 10 s`; } });
@@ -206,7 +224,7 @@ const busy = (a, b) => 100 * (1 - (b[0] - a[0]) / Math.max(1, b[1] - a[1]));
     const own = await p.evaluate(() => GFX.cap);
     await game.cmd(p, OP.GOTO, pl, ...home.map((v, k) => Math.round(v * 1000) + (k === 1 ? 50 : 0)));
     await p.waitForTimeout(1500);
-    for (const cap of L.arg('caps', '60,55,82.5,0').split(',').filter(Boolean).map(Number)) {
+    for (const cap of (ONLY === 'book' ? '' : L.arg('caps', '60,55,82.5,0')).split(',').filter(Boolean).map(Number)) {
       await p.evaluate(c => { GFX.cap = c; GFX.due = 0; }, cap);
       await p.waitForTimeout(700);
       await run(`Vestibule cap ${cap || 'none'}`, short, { walk: true, turn: true });
