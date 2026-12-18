@@ -4196,7 +4196,7 @@ async function loadAssets() {
   streamPrefetchRooms();                        // a static bundle: the start rooms' blocks, one request each
   const boot = streamWants();
   STREAM.bootWanted = boot.length;
-  const firsts = boot.filter(w => w.prio === 0 && w.kind !== 2).map(w => streamRequest(w.name, w.kind, 0));
+  const firsts = boot.filter(w => w.prio === 0 && w.kind !== 2).map(w => streamRequest(w.name, w.kind, 0, w.d));
   // a game whose first screen covers the world plays from here (the fonts in): the rest loads behind it
   if (BOOT_FONTS) BOOT_FONTS.then(bootCover); else bootCover();
   await Promise.all(firsts);
@@ -4205,7 +4205,7 @@ async function loadAssets() {
   // the lamps' shadows drawn under the cover were drawn without what had not come
   if (typeof BlissLighting !== 'undefined' && BlissLighting.invalidate) BlissLighting.invalidate();
   // the rest of the near rooms, behind whatever the first frame wants
-  for (const w of boot) if (w.prio === 1 && w.kind !== 2) streamRequest(w.name, w.kind, 2);
+  for (const w of boot) if (w.prio >= 1 && w.kind !== 2) streamRequest(w.name, w.kind, 1 + w.prio, w.d);
 }
 // ---- ROOM-BY-ROOM ASSET STREAMING (2026-11-28; docs/lighting.md ▸ Room-by-room streaming) -----
 // The engine lists what the rooms that are DRAWN (prio 0) and those one PORTAL away (prio 1) use:
@@ -4219,6 +4219,7 @@ const STREAM = { idx: null, owned: new Set(), mats: new Set(), lods: new Map(), 
                  defs: new Map(),             // a material's name -> its .bmat (which maps it names)
                  rooms: new Map(),            // a room's name -> the prio it was last prefetched at
                  now: null,                   // the meshes the drawn rooms want, at the last look
+                 ahead: new Set(),            // the meshes that came for a room not drawn yet
                  bootWanted: 0, bootDone: 0, lastTick: 0, every: 250, retryMs: 30000,
                  stats: { requested: 0, loaded: 0, failed: 0, late: 0 } };
 window.BLISS_STREAM = STREAM;
@@ -4230,31 +4231,60 @@ function streamWants() {
     return all;
   }
   const p = Module._bliss_render_asset_wants() >> 2, H = Module.HEAP32, n = H[p];
+  // a mesh's nearest use in its own units (an engine without the list: none), over its radius (the index's mesh_info)
+  const dp = Module._bliss_render_asset_dist ? Module._bliss_render_asset_dist() >> 2 : 0, F = Module.HEAPF32;
   const out = [];
-  for (let k = 0; k < n; k++) out.push({ name: tableStr(H[p + 1 + 3 * k]), prio: H[p + 2 + 3 * k], kind: H[p + 3 + 3 * k] });
+  for (let k = 0; k < n; k++) {
+    const w = { name: tableStr(H[p + 1 + 3 * k]), prio: H[p + 2 + 3 * k], kind: H[p + 3 + 3 * k] };
+    if (dp && w.kind === 1) w.d = meshOrder(w.name, F[dp + k]);
+    out.push(w);
+  }
   return out;
 }
-const fetchQ = (url, prio, label, kind) => typeof BlissLighting !== 'undefined' && BlissLighting.fetchAsset
-  ? BlissLighting.fetchAsset(url, prio, label, kind)
+// THE BIGGEST ON SCREEN FIRST (2026-12-18): within a priority, the asset queue takes meshes by this, the lowest first: how
+// many of its own radii away its nearest use is (about how small it looks). A wall before the books on its shelves.
+// A mesh the index does not size (an older publish) counts as 1 m; a reach under 5 cm as 5 cm.
+function meshOrder(name, units) {
+  const info = STREAM.idx && STREAM.idx.mesh_info && STREAM.idx.mesh_info[name];
+  const r = info ? Math.max(0.05, info[1]) : 1;
+  return Math.round(units / r * 100) / 100;
+}
+const fetchQ = (url, prio, label, kind, d) => typeof BlissLighting !== 'undefined' && BlissLighting.fetchAsset
+  ? BlissLighting.fetchAsset(url, prio, label, kind, d)
   : fetch(url).then(r => r.ok ? (kind === 'json' ? r.json() : r.arrayBuffer()) : null)
       .catch(() => { console.warn('asset fetch failed', label); return null; });
 // One asset, once: kind 1 a mesh (and its levels of detail), kind 0 a material (its .bmat; its
 // images stream in rhi_lighting.js). Resolves when it is in, or has failed: to true then. A FAILURE IS NOT FOR GOOD
 // (2026-12-15: a host that served a pack empty for a while left its meshes out until a reload): while a room still
 // wants it, it is asked for again after STREAM.retryMs (30 s), then twice as long, five times.
-function streamRequest(name, kind, prio) {
+function streamRequest(name, kind, prio, d) {
   const key = kind + ':' + name, was = STREAM.state.get(key);
   const gone = window.BLISS_STATIC_API && BLISS_STATIC_API.gone;       // (this page's build: asking again cannot help)
-  if (was && (gone || !was.retryAt || performance.now() < was.retryAt)) return was.promise;
+  if (was && (gone || !was.retryAt || performance.now() < was.retryAt)) {
+    // a waiting mesh the player has come much nearer to (or gone from) takes its new place in the queue
+    if (d !== undefined && prio >= was.prio && Math.abs(d - (was.d || 0)) > 0.25 * (was.d || 0) + 0.5) {
+      was.d = d;
+      if (typeof BlissLighting !== 'undefined' && BlissLighting.hurryAsset) for (const u of was.urls) BlissLighting.hurryAsset(u, was.prio, d);
+    }
+    if (prio < was.prio) {                               // sooner than it was: what of it still waits moves up, its materials' regions too
+      was.prio = prio;
+      if (d !== undefined) was.d = d;
+      if (typeof BlissLighting !== 'undefined' && BlissLighting.hurryAsset) for (const u of was.urls) BlissLighting.hurryAsset(u, prio, d);
+      const def = kind === 0 && STREAM.defs.get(name);
+      if (def && Array.isArray(def.regions)) for (const r of def.regions.slice(0, 2)) if (typeof r === 'string' && r !== name) streamRequest(r, 0, prio);
+    }
+    return was.promise;
+  }
   const tries = was ? was.tries + 1 : 0;
+  const st = { promise: null, tries, retryAt: 0, prio, d, urls: [] };    // urls: the files it asked for
   let promise = Promise.resolve(false);
   if (kind === 1) {
     const names = [name, ...(STREAM.lods.get(name) || [])].filter(n => STREAM.known.has(n) || !STREAM.idx);
     promise = Promise.all(names.map(n => {
       if (meshIds[n] !== undefined) return null;
       const url = STREAM.owned.has(n) ? PUB_BASE + 'assets/' + n + '.bmesh' : '/api/assets/' + n + '.bmesh';
-      STREAM.stats.requested++;
-      return fetchQ(url, prio, n + '.bmesh', 'buffer').then(buf => {
+      STREAM.stats.requested++; st.urls.push(url);
+      return fetchQ(url, prio, n + '.bmesh', 'buffer', d).then(buf => {
         if (!buf) { STREAM.stats.failed++; return true; }
         try {
           meshIds[n] = loadBmesh(buf); STREAM.stats.loaded++;
@@ -4263,7 +4293,9 @@ function streamRequest(name, kind, prio) {
           if (STREAM.bootDone) {                        // after the first frame: draw it from now on
             STREAM.stats.late++;
             tableMeshCache = {};
-            if (typeof BlissLighting !== 'undefined' && BlissLighting.invalidate) BlissLighting.invalidate();
+            // (one for a room ahead lights nothing yet: the lamps' shadows are drawn again when that room is, not for each)
+            if (STREAM.now && !STREAM.now.has(name)) STREAM.ahead.add(name);
+            else if (typeof BlissLighting !== 'undefined' && BlissLighting.invalidate) BlissLighting.invalidate();
           }
         } catch (e) { STREAM.stats.failed++; console.warn('asset failed', n, e); }      // (it came, and is not a mesh: not asked for again)
       });
@@ -4272,7 +4304,8 @@ function streamRequest(name, kind, prio) {
     STREAM.stats.requested++;
     // MATERIALS (.bmat and their maps) are staged beside the project's meshes by the publish; their
     // images stream on their own queue (texture streaming) once a drawn room wants them
-    promise = fetchQ(PUB_BASE + 'assets/' + name + '.bmat', prio, name + '.bmat', 'json').then(def => {
+    st.urls.push(PUB_BASE + 'assets/' + name + '.bmat');
+    promise = fetchQ(st.urls[0], prio, name + '.bmat', 'json').then(def => {
       if (!def) { STREAM.stats.failed++; return true; }
       STREAM.stats.loaded++; STREAM.defs.set(name, def);
       BlissLighting.loadMaterial(name, def, f => PUB_BASE + 'assets/' + encodeURIComponent(f), { lazy: true });
@@ -4280,10 +4313,10 @@ function streamRequest(name, kind, prio) {
       // they come with it, at its priority (at most two, as rhi_lighting.js reads them; theirs not followed).
       // No room wants them by name: without this a streamed page never had them (e2e_regions).
       const rs = Array.isArray(def.regions) ? def.regions.slice(0, 2).filter(r => typeof r === 'string' && r !== name) : [];
-      return Promise.all(rs.map(r => streamRequest(r, 0, prio))).then(r => r.includes(true));
+      return Promise.all(rs.map(r => streamRequest(r, 0, st.prio))).then(r => r.includes(true));
     });
   }
-  const st = { promise, tries, retryAt: 0 };
+  st.promise = promise;
   STREAM.state.set(key, st);
   promise.then(failed => { st.failed = !!failed; if (failed && tries < 5) st.retryAt = performance.now() + STREAM.retryMs * (1 << tries); });
   return promise;
@@ -4463,11 +4496,18 @@ function streamTick(now) {
   if (Module._bliss_render_focus_local) Module._bliss_render_focus_local(Module._bliss_net_active && Module._bliss_net_active() ? 1 : 0);
   const wants = streamWants();
   STREAM.now = new Set(wants.filter(w => w.prio === 0 && w.kind === 1).map(w => w.name));       // the meshes of the rooms drawn (viewMissing)
+  if (STREAM.ahead.size) {                        // a room that was ahead is drawn now: its shadows, with all that came
+    let drawn = false;
+    for (const n of STREAM.now) if (STREAM.ahead.delete(n)) drawn = true;
+    if (drawn && typeof BlissLighting !== 'undefined' && BlissLighting.invalidate) BlissLighting.invalidate();
+  }
   streamPrefetchRooms();
+  const firstSight = nearFirstSight();
   meshTexSweep(now);
   for (const w of wants) {
     if (w.kind === 1) meshTexUse(w.name, now, w.prio === 0 ? 0 : 2);
-    if (w.kind !== 2) streamRequest(w.name, w.kind, w.prio === 0 ? 0 : 2);
+    if (w.kind !== 2) streamRequest(w.name, w.kind, w.prio === 0 ? 0 : 1 + w.prio, w.d);
+    else if (firstSight && w.prio >= 1) continue;                                            // (a room ahead: no sound yet)
     else if (typeof audioLoad === 'function') audioLoad(w.name, w.prio === 0 ? 1 : 2);   // decoded before it is played
   }
 }
@@ -4556,16 +4596,19 @@ function meshTexSweep(now) {
   for (const [name, id, last] of meshTexLive()) if (now - last >= MESHTEX.idle) meshTexRelease(name, id);
 }
 // the bundle's packs: one request per room block, nearest first (a no-op off a static bundle)
+// ROOMS AHEAD (docs/lighting.md): lighting.near_rooms "first_sight": a room near but not drawn gets what it is first seen with
+// (meshes, materials, base maps), not its finer maps and sounds
+const nearFirstSight = () => { const l = projectCfg('lighting'); return !!l && l.near_rooms === 'first_sight'; };
 function streamPrefetchRooms() {
   const api = window.BLISS_STATIC_API;
   if (!api || !api.prefetch || !engineReady || !Module._bliss_render_region_wanted) return;
   const T = COMPID.Region && COMPID.Region[0];
   if (T === undefined || T < 0) return;
-  const n = Module._bliss_comp_count(T);
+  const n = Module._bliss_comp_count(T), firstSight = nearFirstSight();
   for (let i = 0; i < n; i++) {
     const r = Module._bliss_comp_instance_entity(T, i);
     const pr = Module._bliss_render_region_wanted(r);
-    if (pr < 0) continue;
+    if (pr < 0 || (pr >= 1 && firstSight)) continue;        // (a room ahead: its files one by one, not its whole block)
     const name = UTF8ToString(Module._bliss_object_name(r));
     const had = STREAM.rooms.get(name);
     if (had !== undefined && had <= pr) continue;

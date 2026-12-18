@@ -13,6 +13,7 @@
 #include "logic/json.h"
 #include "logic/keepers_order.h"
 #include "logic/ledger.h"
+#include "logic/next_rooms.h"
 #include "logic/markup.h"
 #include "logic/spells.h"
 #include "logic/calendar.h"
@@ -43,6 +44,27 @@ int test_narration(int* checks, const mm::Catalog& cat);   // tests/test_narrati
 static Catalog g_cat;   // big: static
 
 // ---- JSON ---------------------------------------------------------------------------------
+static void test_next_rooms() {
+    NextRooms was;
+    DoorAhead d[4] = { { 1, false, 2.f }, { 2, true, 20.f }, { 3, true, 4.f }, { 4, false, 7.f } };
+    NextRooms r = next_rooms(d, 4, was);
+    CHECK_EQ(r.n, 3);
+    CHECK(r.room[0] == 3 && r.room[1] == 2 && r.room[2] == 1);   // those that open, the nearer first; then the shut one close by
+    DoorAhead shut[1] = { { 4, false, 7.f } };
+    was = NextRooms{}; was.room[was.n++] = 4;
+    CHECK_EQ(next_rooms(shut, 1, was).n, 1);                      // (kept a little further out than it was taken)
+    shut[0].dist = 8.5f;
+    CHECK_EQ(next_rooms(shut, 1, was).n, 0);
+    DoorAhead two[3] = { { 5, false, 1.f }, { 5, true, 9.f }, { -1, true, 0.f } };
+    r = next_rooms(two, 3, NextRooms{});
+    CHECK(r.n == 1 && r.room[0] == 5);                            // two doors to one room: once; a door to nowhere: not
+    DoorAhead many[12];
+    for (int k = 0; k < 12; ++k) many[k] = { k, true, float(12 - k) };
+    r = next_rooms(many, 12, NextRooms{});
+    CHECK(r.n == NextRooms::CAP && r.room[0] == 11);
+    CHECK(r.same(r) && !r.same(was));
+}
+
 static void test_gain_note() {
     GainNote g;
     g.step(40, 16.f);
@@ -1704,6 +1726,7 @@ int main() {
     test_title_hold();
     test_passage_fade();
     test_gain_note();
+    test_next_rooms();
     test_spells_and_calendar();
     test_markup();
     test_ranges();

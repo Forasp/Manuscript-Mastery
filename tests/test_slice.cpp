@@ -72,6 +72,7 @@ int bliss_snapshot_write();
 unsigned char* bliss_snapshot_buffer();
 int bliss_snapshot_restore(int byte_len);
 unsigned bliss_current_tick();
+int bliss_render_region_wanted(int e);
 }
 
 using namespace mm;
@@ -374,6 +375,11 @@ static void place(int slot) {
     ticks(1);
 }
 static void through(const char* door) { use(E(door)); ticks(2); }
+// how soon the page fetches a room: 0 it is drawn, 1 and up it is ahead (1 the likeliest), -1 not at all
+static int wanted(const char* room) {
+    const RoomState* r = room_state_idx(catalog().find_room(room));
+    return r ? bliss_render_region_wanted(r->root) : -2;
+}
 // every item in the scene by catalogue id
 static int item_named(const char* id) {
     // a book cut into VOLUMES: its id names its primary volume (catalogue find_item)
@@ -3948,6 +3954,19 @@ int main() {
         CHECK(room_of(g_pl) == E("Room: Vestibule"));
         CHECK(!dormant("vestibule") && dormant("reading-room"));
         CHECK(game::world_rb_frozen(key));                    // still in its slot after the sleep
+        // THE ROOMS BEHIND THE DOORS ARE FETCHED AHEAD (next_rooms_frame), twice a second: those this room's doors open on
+        ticks(30);
+        CHECK_EQ(wanted("vestibule"), 0);
+        CHECK_EQ(wanted("reading-room"), 1);                  // (open, and the keeper stands at its door)
+        CHECK(wanted("keepers-bedroom") > 1);                 // (open too, further off)
+        CHECK_EQ(wanted("bindery"), -1);                      // (two doors away)
+        through("Reading Room Doors");
+        ticks(30);
+        CHECK_EQ(wanted("reading-room"), 0);
+        CHECK_EQ(wanted("vestibule"), 1);                     // (the way back)
+        CHECK_EQ(wanted("keepers-bedroom"), -1);              // (let go of: not behind a door of this room)
+        through("Vestibule Doors");
+        CHECK(room_of(g_pl) == E("Room: Vestibule"));
     }
     }   // (SECTION_BLOCK)
     SECTION_BLOCK(16, "PHYSICS RESIDENCY: a book carried through a door goes with the keep...") {

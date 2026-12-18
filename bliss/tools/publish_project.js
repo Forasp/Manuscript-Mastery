@@ -92,6 +92,27 @@ async function publish({ project, out = null, engine = null,
   }
   const shared = bmeshIds(path.join(REPO, 'assets'))
     .filter(id => !projectAssets.includes(id));
+  // EACH MESH'S SIZE AND REACH (2026-12-18, docs/lighting.md > Room-by-room streaming): [KB, radius in metres from its
+  // origin], so the page fetches what looks biggest first (the nearest in radii), before a byte of it is in, and the
+  // export puts a room's big things in its first pack. A file that is not a .bmesh (a pointer, where large files are
+  // fetched apart) is left out: the page then takes it as a mesh of 1 m.
+  const meshReach = file => {
+    try {
+      const buf = fs.readFileSync(file);
+      if (buf.length < 20 || buf.readUInt32LE(0) !== 0x48534D42) return null;
+      const vc = buf.readUInt32LE(8);
+      if (20 + vc * 32 > buf.length) return null;
+      let r2 = 0;
+      for (let i = 0; i < vc; i++) {
+        const o = 20 + i * 32, x = buf.readFloatLE(o), y = buf.readFloatLE(o + 4), z = buf.readFloatLE(o + 8);
+        const d = x * x + y * y + z * z; if (d > r2) r2 = d;
+      }
+      return [Math.max(1, Math.round(buf.length / 1024)), Math.round(Math.sqrt(r2) * 100) / 100];
+    } catch (e) { return null; }
+  };
+  const meshInfo = {};
+  for (const [dir, ids] of [[path.join(REPO, 'assets'), shared], [path.join(base, 'assets'), projectAssets]])
+    for (const id of ids) { const m = meshReach(path.join(dir, id + '.bmesh')); if (m) meshInfo[id] = m; }
   // MATERIALS (docs/decisions.md ▸ Materials): each .bmat and the image maps it names,
   // staged beside the meshes so a published page resolves them by the same file names.
   const assetDir = path.join(base, 'assets');
@@ -225,6 +246,7 @@ async function publish({ project, out = null, engine = null,
     scenes: published.map(p => p.id),
     assets: [...shared, ...projectAssets],
     project_assets: projectAssets,          // served from <out>/assets/
+    mesh_info: meshInfo,                    // name -> [KB, radius (m)], for the order meshes are fetched in
     materials,                              // <out>/assets/<name>.bmat (+ their maps)
     sim_hz: Math.min(240, Math.max(1, +pj.sim_hz || 10)),   // project setting
     net_input_delay_ticks: Math.min(6, Math.max(1, +pj.net_input_delay_ticks || 2)),   // project setting

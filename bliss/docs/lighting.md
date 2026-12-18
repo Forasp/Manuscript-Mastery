@@ -25,7 +25,10 @@ This page is the reference: what a project sets, what each component carries, wh
 | `lighting.cull_pixels` | `1` | an object smaller than this on screen (px, 0..16) is not drawn; 0 never culls for size |
 | `lighting.region_fit` | `true` | the sun's last cascade covers the drawn region when the region is the smaller (Big rooms). `room_fit`, its old name, is still read |
 | `lighting.texture_fetches` | `6` | material images fetched at once (1..32) — Texture streaming |
+| `lighting.asset_fetches` | `8` | meshes and materials fetched at once (1..32); `?assetfetches=N` for one run — Room-by-room streaming |
 | `lighting.texture_decodes` | `6` | material images decoded at once (1..32); a fetch slot is freed once the body is in — Texture streaming |
+| `lighting.decode_worker` | `true` | material images decoded in a worker, off the page's thread (`false`: on the page, as before; `?decodeworker=0` for one run) — Texture streaming |
+| `lighting.near_rooms` | `whole` | what a room near but not drawn gets: `whole`, or `first_sight` (meshes, materials and base maps) — Rooms ahead |
 | `lighting.mip_near` | `6` | metres: a material whose nearest drawn use is past 1.5× this keeps only its lower mips (0 = off, every material whole) — Mip residency |
 | `lighting.texture_budget_mb` | `1024` | MB of every texture resident at once, materials' and meshes' own; over it unused ones go first and the farthest step down (0 = no budget) — Mip residency |
 | `lighting.texture_release_s` | `30` | seconds: a material no drawn room (or room one portal away) has used for this long is let go (the editor's settings take 0..3600) |
@@ -1204,6 +1207,19 @@ requests drained. Both shells now stream:
   or overloaded request (no status, 408, 429, 5xx) is retried with backoff, up to five times.
   A 404 is not retried. A layer that still fails keeps its place, filled from the first good
   image so later variants do not slide, and the warning names the file.
+- **Decoded in a worker** (2026-12-17, `decode_worker`). Entering a room, most of a slow frame's
+  extra time was the page's own tasks between frames while 20-37 MB of maps a frame landed: the
+  decoder's frames copied out as bytes, and the promise work around them. One worker now does the
+  decode and the copy (RGBA bytes, the YUV planes of a JPEG or lossy WebP, or an ImageBitmap where
+  the browser gives no bytes) and sends the result back by transfer; the page gets the same images
+  as before. What is decoded next is still the page's choice: the worker is handed one map per free
+  decode slot (`texture_decodes`), so a priority changed while bytes wait still counts. A closed
+  image's bytes go back to the worker's pool. A browser with no `ImageDecoder` in a worker, or a
+  worker that fails, leaves the page to decode as before. `BlissLighting.streamStats().imagePath.worker`
+  counts the maps done, failed and in flight.
+  The worker's memory is the app's: `BlissDiag.appMemory()` counts it among the caches
+  (`lighting.decodeWorker`). That is its buffer pool, up to 64 MB, as of its last reply plus what was given back since,
+  and the files sent to it and not yet answered. The page's own pool is `lighting.bufPool`.
 - **Only what a drawn room uses.** `bliss_render_material_wants` (C++, `shell/render_stream.inc`)
   lists the materials of every MeshRenderer (its `material`, else its mesh's own `.bmat`) and
   Decal:
@@ -1379,6 +1395,13 @@ rooms are predicted by the region boundary's own rule.
   - one that has just come one portal near, behind them;
   - clips go to the audio clip queue (`bliss_audio.js`). The scene prewarm also decodes only
     drawn and near rooms' clips; a clip further off loads when it is first played.
+- **Within a priority, the biggest on screen first** (2026-12-18). `bliss_render_asset_dist` gives
+  each listed mesh its nearest use, in the mesh's own units (distance over scale). The page divides
+  that by the mesh's reach from the index's `mesh_info`, and the asset queue takes the meshes fewest
+  radii away first: a room's walls and bookcases before the books on them. Materials keep their
+  place ahead of the meshes. A mesh waiting in the queue moves when the player comes much nearer.
+  The export orders each room's meshes by reach too, the largest first, so a room's first pack
+  holds what fills the view.
 - **Missing assets.** A mesh not loaded yet draws as nothing and casts no shadow (`glMeshFor` gives
   -1). The editor draws the placeholder cube for it instead, so an author sees what is missing. A material
   draws with its colours and no maps until its images stream in. A late mesh is drawn from the
@@ -1403,6 +1426,22 @@ player with `world_teleport`, has no Portals for the engine to read. It should n
 behind the player's doors with `world_render_prefetch_region(room, true)` and release them on
 leaving. Otherwise a room's assets start loading when the player walks into it.
 
+#### Rooms ahead
+
+`world_render_prefetch_region` names rooms, the likeliest first: the first named is fetched at priority 1,
+the next at 2, and so on, all behind what the drawn rooms want. A new scene forgets them.
+
+With `lighting.near_rooms: "first_sight"` (2026-12-17) a room near but not drawn gets only what it is
+first seen with: meshes, materials and base maps. Its finer maps and sounds are asked for when it is
+drawn, and a static bundle does not fetch its whole block. On one project that is 7 MB of a 33 MB room,
+so several rooms can be ready at once.
+- The base maps are kept small (the far tier, Mip residency) and sharpen on arrival from the same files.
+- A room left keeps its finer maps for `texture_release_s`, then only its base maps while it is near.
+- Over 85 % of the texture budget nothing new is started for a room ahead; over the budget its maps go
+  before anything drawn is made coarser, the last named first.
+- A mesh that comes for a room ahead does not redraw the lamps' shadows; they are drawn again once,
+  when the room is.
+
 **Eviction.**
 - Material images are released after `texture_release_s` (30 s) unused, as before.
 - Meshes stay loaded once fetched. They are small next to the images: 24 MB for a 30-room
@@ -1411,6 +1450,47 @@ leaving. Otherwise a room's assets start loading when the player walks into it.
   room).
 
 **Measured:** `docs/shipping.md` ▸ Room by room.
+
+#### Only what the wait is for
+
+The title and a door's black wait for the drawn rooms' meshes, materials and base maps (`world_regions_ready`). While
+such a wait is on, and any of those is queued or on its way (priority 0 or less), nothing else starts (`rhi_lighting.js` ▸
+`holdExtras`, 2026-12-18). A wait is the game asking whether the regions or the view are in (`bliss_regions_asked`,
+`bliss_view_asked`), or the boot until its first such set is in. In ordinary play nothing is held, so the rooms ahead keep
+coming while the player walks. While it holds:
+- not their detail maps, not the rooms ahead, not a room one door away (both queues: priority above 0 waits);
+- not a pack nobody reads from (`static_fetch.js`): on a host without Range, only a pack a waited-for file is read
+  from goes out; the room blocks, the first load's other packs and the detail-map packs wait their turn;
+- not a sound for a room not drawn (`bliss_audio.js`: clips of priority 1 and up).
+
+300 ms after the last of them lands the rest goes on (`bliss:extras-free`), which leaves time for the next look to ask
+for what it names. A wait held 15 s lets the rest go until the next wait begins, so a file that keeps failing holds
+nothing for good. Before this, the line carried the room's detail maps, the rooms ahead and the room blocks beside
+what the wait was for: 12 to 20 s of "Loading" at 25 Mbit/s for 3.7 to 12 MB of it.
+
+**What arrived, in order:** `BlissLighting.arrivals()` (each mesh, `.bmat` and map as it landed: ms, queue, name,
+bytes, priority, ms asked) and `BLISS_STATIC_API.lineLog()` (each pack or span the line carried: ms asked, ms in,
+pack, bytes, how), both on the page clock. `tests/wait_only_test.js` counts the bytes before a wait ends.
+
+#### The app's memory
+
+The memory a game is held to is its own: what this app's code made and holds, counted by that code. The
+browser's own figures are not the measure: not its process totals, and not the JS heap size
+(`performance.memory`), which holds the browser's own parts too. `BlissDiag.appMemory(capMb)` gives it:
+- **Categories, MB:** `wasm` (the memory reserved; it never shrinks), `gpu_textures` and `gpu_buffers`
+  (what the page created), `audio` (decoded clips and those decoding), `packs` (a static bundle's whole
+  packs and kept spans, `BLISS_STATIC_API.heldBytes()`), `caches` (the ArrayBuffers, pixels and images the
+  page's and the engine's caches hold). A cache whose memory the page cannot reach, such as a worker's, gives its
+  getter `{ offHeapBytes }` as its owner counts it.
+- **`total_mb` against `cap_mb`** (the argument, else `window.BLISS_APP_MEM_CAP_MB`), with `over_cap`. With
+  no cap there is no verdict. Each category's own budget (`texture_budget_mb`, the clip cache, the kept
+  spans) is listed under `budgets_mb`.
+- **Complete only with the hooks** (`?memdiag=1`): they count every GPU texture and buffer the page makes.
+  Without them, `gpu_textures` is the materials' and meshes' textures alone, `gpu_buffers` is 0,
+  `complete` is false, and `uncounted` says what is missing. A check of memory runs with the hooks.
+
+`BlissDiag.mem()` and `tools/diag/mem_walk.js` set this beside the browser's process figures, to find what
+the app does not account for. That is a diagnosis, not the measure.
 
 ### Mesh texture residency
 A streamed mesh's own texture (the one in its `.bmesh`, which the simple model draws and the advanced model
