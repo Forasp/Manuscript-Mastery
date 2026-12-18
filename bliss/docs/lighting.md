@@ -1478,6 +1478,26 @@ median) to those parts, and reports what none of them explains as "unaccounted".
 
 `tests/e2e_frame_split.js` plants stalls of four kinds and checks that each is named.
 
+**Counted and attributed, without calling any frame slow.**
+
+`attribute(rec, ranges)` takes stretches of a record, such as the seconds after a mark or a whole load, and reports per frame:
+
+- **The main thread's busy ms.** This is the loop's callback, what ran between it and the next, garbage collection, and the trace's other tasks on the thread. It is split into parts.
+- **The counts:** uploads and their KB, layout reads, pointer-lock asks, handlers, worker replies, decodes and timers. Up to four counters of the test's own (`start(page, watch, counters)`) are read once a frame.
+- **The engine zones** that differ most between the stretches.
+
+Waiting for the display, the cap or the GPU process is given separately; it is not busy time. `attributeText()` prints the stretches side by side.
+
+Before the page's own scripts run, the tool times and counts these:
+
+- every event handler, grouped as input, pointer lock, window, worker replies and other;
+- timers and other animation-frame callbacks;
+- layout read back from the page;
+- pointer-lock requests and exits;
+- image decode calls on the page.
+
+Promise callbacks can't be attributed from outside: the trace counts them among the main thread's other tasks.
+
 ## Moments: the grade and the lamp wave
 Two presentation pieces for a game's set pieces: an ending, a pause, a reveal.
 `shell/render_moment.inc` holds both. They run on the presentation clock: neither is sim state,
