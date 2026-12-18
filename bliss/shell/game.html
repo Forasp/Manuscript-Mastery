@@ -3984,14 +3984,14 @@ async function loadAssets() {
   streamPrefetchRooms();                        // a static bundle: the start rooms' blocks, one request each
   const boot = streamWants();
   STREAM.bootWanted = boot.length;
-  const firsts = boot.filter(w => w.prio === 0 && w.kind !== 2).map(w => streamRequest(w.name, w.kind, 0));
+  const firsts = boot.filter(w => w.prio === 0 && w.kind !== 2).map(w => streamRequest(w.name, w.kind, 0, w.d));
   // a game whose first screen covers the world plays from here (the fonts in): the rest loads behind it
   if (BOOT_FONTS) BOOT_FONTS.then(bootCover); else bootCover();
   await Promise.all(firsts);
   STREAM.bootDone = performance.now();
   tableMeshCache = {};                          // the loaded scene's mesh names resolve again
   // the rest of the near rooms, behind whatever the first frame wants
-  for (const w of boot) if (w.prio >= 1 && w.kind !== 2) streamRequest(w.name, w.kind, 1 + w.prio);
+  for (const w of boot) if (w.prio >= 1 && w.kind !== 2) streamRequest(w.name, w.kind, 1 + w.prio, w.d);
 }
 // ---- ROOM-BY-ROOM ASSET STREAMING (2026-11-28; docs/lighting.md ▸ Room-by-room streaming) -----
 // The engine lists what the rooms that are DRAWN (prio 0) and those one PORTAL away (prio 1) use:
@@ -4017,32 +4017,52 @@ function streamWants() {
     return all;
   }
   const p = Module._bliss_render_asset_wants() >> 2, H = Module.HEAP32, n = H[p];
+  // a mesh's nearest use in its own units (an engine without the list: none), over its radius (the index's mesh_info)
+  const dp = Module._bliss_render_asset_dist ? Module._bliss_render_asset_dist() >> 2 : 0, F = Module.HEAPF32;
   const out = [];
-  for (let k = 0; k < n; k++) out.push({ name: tableStr(H[p + 1 + 3 * k]), prio: H[p + 2 + 3 * k], kind: H[p + 3 + 3 * k] });
+  for (let k = 0; k < n; k++) {
+    const w = { name: tableStr(H[p + 1 + 3 * k]), prio: H[p + 2 + 3 * k], kind: H[p + 3 + 3 * k] };
+    if (dp && w.kind === 1) w.d = meshOrder(w.name, F[dp + k]);
+    out.push(w);
+  }
   return out;
 }
-const fetchQ = (url, prio, label, kind) => typeof BlissLighting !== 'undefined' && BlissLighting.fetchAsset
-  ? BlissLighting.fetchAsset(url, prio, label, kind)
+// THE BIGGEST ON SCREEN FIRST (2026-12-18): within a priority, the asset queue takes meshes by this, the lowest first: how
+// many of its own radii away its nearest use is (about how small it looks). A wall before the books on its shelves.
+// A mesh the index does not size (an older publish) counts as 1 m; a reach under 5 cm as 5 cm.
+function meshOrder(name, units) {
+  const info = STREAM.idx && STREAM.idx.mesh_info && STREAM.idx.mesh_info[name];
+  const r = info ? Math.max(0.05, info[1]) : 1;
+  return Math.round(units / r * 100) / 100;
+}
+const fetchQ = (url, prio, label, kind, d) => typeof BlissLighting !== 'undefined' && BlissLighting.fetchAsset
+  ? BlissLighting.fetchAsset(url, prio, label, kind, d)
   : fetch(url).then(r => r.ok ? (kind === 'json' ? r.json() : r.arrayBuffer()) : null)
       .catch(() => { console.warn('asset fetch failed', label); return null; });
 // One asset, once: kind 1 a mesh (and its levels of detail), kind 0 a material (its .bmat; its
 // images stream in rhi_lighting.js). Resolves when it is in, or has failed: to true then. A FAILURE IS NOT FOR GOOD
 // (2026-12-15: a host that served a pack empty for a while left its meshes out until a reload): while a room still
 // wants it, it is asked for again after STREAM.retryMs (30 s), then twice as long, five times.
-function streamRequest(name, kind, prio) {
+function streamRequest(name, kind, prio, d) {
   const key = kind + ':' + name, was = STREAM.state.get(key);
   const gone = window.BLISS_STATIC_API && BLISS_STATIC_API.gone;       // (this page's build: asking again cannot help)
   if (was && (gone || !was.retryAt || performance.now() < was.retryAt)) {
+    // a waiting mesh the player has come much nearer to (or gone from) takes its new place in the queue
+    if (d !== undefined && prio >= was.prio && Math.abs(d - (was.d || 0)) > 0.25 * (was.d || 0) + 0.5) {
+      was.d = d;
+      if (typeof BlissLighting !== 'undefined' && BlissLighting.hurryAsset) for (const u of was.urls) BlissLighting.hurryAsset(u, was.prio, d);
+    }
     if (prio < was.prio) {                               // sooner than it was: what of it still waits moves up, its materials' regions too
       was.prio = prio;
-      if (typeof BlissLighting !== 'undefined' && BlissLighting.hurryAsset) for (const u of was.urls) BlissLighting.hurryAsset(u, prio);
+      if (d !== undefined) was.d = d;
+      if (typeof BlissLighting !== 'undefined' && BlissLighting.hurryAsset) for (const u of was.urls) BlissLighting.hurryAsset(u, prio, d);
       const def = kind === 0 && STREAM.defs.get(name);
       if (def && Array.isArray(def.regions)) for (const r of def.regions.slice(0, 2)) if (typeof r === 'string' && r !== name) streamRequest(r, 0, prio);
     }
     return was.promise;
   }
   const tries = was ? was.tries + 1 : 0;
-  const st = { promise: null, tries, retryAt: 0, prio, urls: [] };       // urls: the files it asked for
+  const st = { promise: null, tries, retryAt: 0, prio, d, urls: [] };    // urls: the files it asked for
   let promise = Promise.resolve(false);
   if (kind === 1) {
     const names = [name, ...(STREAM.lods.get(name) || [])].filter(n => STREAM.known.has(n) || !STREAM.idx);
@@ -4050,7 +4070,7 @@ function streamRequest(name, kind, prio) {
       if (meshIds[n] !== undefined) return null;
       const url = STREAM.owned.has(n) ? PUB_BASE + 'assets/' + n + '.bmesh' : '/api/assets/' + n + '.bmesh';
       STREAM.stats.requested++; st.urls.push(url);
-      return fetchQ(url, prio, n + '.bmesh', 'buffer').then(buf => {
+      return fetchQ(url, prio, n + '.bmesh', 'buffer', d).then(buf => {
         if (!buf) { STREAM.stats.failed++; return true; }
         try {
           meshIds[n] = loadBmesh(buf); STREAM.stats.loaded++;
@@ -4229,7 +4249,7 @@ function streamTick(now) {
   meshTexSweep(now);
   for (const w of wants) {
     if (w.kind === 1) meshTexUse(w.name, now, w.prio === 0 ? 0 : 2);
-    if (w.kind !== 2) streamRequest(w.name, w.kind, w.prio === 0 ? 0 : 1 + w.prio);
+    if (w.kind !== 2) streamRequest(w.name, w.kind, w.prio === 0 ? 0 : 1 + w.prio, w.d);
     else if (firstSight && w.prio >= 1) continue;                                            // (a room ahead: no sound yet)
     else if (typeof audioLoad === 'function') audioLoad(w.name, w.prio === 0 ? 1 : 2);   // decoded before it is played
   }

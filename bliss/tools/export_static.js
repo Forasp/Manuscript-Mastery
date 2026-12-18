@@ -398,8 +398,15 @@ async function exportStatic({ project, engineDir, out, zip = null, packMb = null
       if (list.length && gone.length > list.length * 0.1)
         log(`warning: ${Math.round(gone.length / list.length * 100)} % of the first-load list no longer exists: record it again (docs/shipping.md > Packs and the first load)`);
     }
+    // A ROOM'S BIG THINGS FIRST (2026-12-18): within a room, its meshes by reach (the index's mesh_info), the largest first,
+    // after its scenes and materials, so its first pack holds what fills the view and the loose books come last
+    const meshInfo = idx.mesh_info || {};
+    const within = r => {
+      const m = /^published\/assets\/(.+)\.bmesh$/.exec(r), info = m && meshInfo[m[1]];
+      return info ? '1' + String(9999999 - Math.min(9999999, Math.round(info[1] * 1000))).padStart(7, '0') + r : '0' + r;
+    };
     const key = r => bootFile(r) ? [0, 0, 0, '', 0, r] : firstAt.has(r) ? [1, firstTier(r), firstAt.get(r), '', 0, r]
-      : home.has(r) ? [2, home.get(r).order, home.get(r).space, home.get(r).room, typeTier(r), r]
+      : home.has(r) ? [2, home.get(r).order, home.get(r).space, home.get(r).room, typeTier(r), within(r)]
       : [3, typeTier(r), 0, '', 0, r];
     // what a pack may hold: the boot files, the first load, one room's files, or the rest
     const section = r => { const k = key(r); return k[0] === 2 ? (late(r) ? '2 late ' : '2 ') + k[3] : k[0] === 1 ? (k[1] > 3 ? '1 late' : '1') : String(k[0]); };

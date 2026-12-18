@@ -20,8 +20,8 @@ const make = new Function('fetch', `
   let tableMeshCache = {}, made = 0; const loadBmesh = () => made++;
   const STREAM = { idx: {}, owned: new Set(), mats: new Set(), lods: new Map(), known: new Set(), state: new Map(), defs: new Map(), ahead: new Set(),
                    now: new Set(), bootDone: 1, retryMs: 30000, stats: { requested: 0, loaded: 0, failed: 0, late: 0 } };
-  const fetchQ = (url, prio, label, kind) => BlissLighting.fetchAsset(url, prio, label, kind);
-  ${cut(page, 'function streamRequest(name, kind, prio) {', '\n}\n')}\n}
+  const fetchQ = (url, prio, label, kind, d) => BlissLighting.fetchAsset(url, prio, label, kind, d);
+  ${cut(page, 'function streamRequest(name, kind, prio', '\n}\n')}\n}
   return { STREAM, streamRequest };`);
 const tick = () => new Promise(r => setImmediate(r));
 let bad = 0;

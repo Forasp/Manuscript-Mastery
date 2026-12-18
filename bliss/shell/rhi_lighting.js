@@ -3486,11 +3486,13 @@ const BlissLighting = (() => {
   }
   // The player shell's boot assets (.bmesh as bytes, .bmat as JSON) through AQ: resolves to the
   // value, or null once it has failed for good (and been named in a warning).
-  function fetchAsset(url, prio, label, kind) { return tqRequest(url, prio, label, kind, AQ).promise; }
+  // d (a mesh's: game.html ▸ meshOrder): within a priority, the lowest first; none: 0, in the order asked
+  function fetchAsset(url, prio, label, kind, d) { return tqRequest(url, prio, label, kind, AQ, d).promise; }
   // asked for again with a better priority (a room that was ahead is drawn now): one still waiting moves up; one under way goes on
-  function hurryAsset(url, prio) {
+  function hurryAsset(url, prio, d) {
     const it = AQ.queue.find(x => x.url === url && !x.cancelled);
     if (it && prio < it.prio) { it.prio = prio; AQ.sorted = false; }
+    if (it && d !== undefined && d !== it.d) { it.d = d; AQ.sorted = false; }   // (its place within the priority)
   }
   function assetStats() { return { ...AQ.stats, inFlight: AQ.active, queued: AQ.queue.length, fetches: AQ.max }; }
   // EVERY DRAWN MATERIAL'S BASE MAP BEFORE ANY DETAIL MAP (2026-12-16: a room whose base maps wait is plain pale shapes; what

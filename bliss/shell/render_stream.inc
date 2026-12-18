@@ -381,6 +381,7 @@ BLISS_EXPORT float* bliss_render_material_dist() { return g_mdist; }
 // mesh's own .bmat; Decal.material), 1 a mesh (MeshRenderer.mesh), 2 an audio clip
 // (AudioSource.clip); prio 0 drawn, 1 one portal away. Rooms further off are not listed.
 static i32* g_awant = nullptr;
+static float* g_adist = nullptr;   // per entry: a mesh's nearest use in its own units (distance / scale); 0 for the rest
 static u32 g_awant_cap = 0;
 BLISS_EXPORT int* bliss_render_asset_wants() {
     // a loaded scene's poses before its first tick (as boot_wants); after it the sim keeps them
@@ -389,7 +390,8 @@ BLISS_EXPORT int* bliss_render_asset_wants() {
     static i32 hkey[8192], hpos[8192];                           // (name, kind) -> slot
     std::memset(hkey, 0xff, sizeof(hkey));
     u32 count = 0;
-    auto put = [&](i32 name, i32 prio, i32 kind) {
+    const float* eye = game::player_eye();
+    auto put = [&](i32 name, i32 prio, i32 kind, float dist = 0.f) {
         if (name <= 0) return;
         const i32 key = name * 4 + kind;
         u32 h = (u32(key) * 2654435761u) & 8191u;
@@ -398,6 +400,7 @@ BLISS_EXPORT int* bliss_render_asset_wants() {
             if (hkey[h] == key) {
                 i32& pr = g_awant[2 + 3 * hpos[h]];
                 if (prio < pr) pr = prio;
+                if (dist < g_adist[hpos[h]]) g_adist[hpos[h]] = dist;
                 return;
             }
             if (hkey[h] < 0) break;
@@ -405,11 +408,13 @@ BLISS_EXPORT int* bliss_render_asset_wants() {
         if (count + 1 >= g_awant_cap) {
             const u32 cap = g_awant_cap ? g_awant_cap * 2 : 1024;
             i32* nb = static_cast<i32*>(std::malloc(sizeof(i32) * (1 + 3 * cap)));
+            float* nd = static_cast<float*>(std::malloc(sizeof(float) * cap));
             if (g_awant) { std::memcpy(nb, g_awant, sizeof(i32) * (1 + 3 * count)); std::free(g_awant); }
-            g_awant = nb; g_awant_cap = cap;
+            if (g_adist) { std::memcpy(nd, g_adist, sizeof(float) * count); std::free(g_adist); }
+            g_awant = nb; g_adist = nd; g_awant_cap = cap;
         }
         if (probe < 8192) { hkey[h] = key; hpos[h] = i32(count); }   // a full table only loses dedup
-        g_awant[1 + 3 * count] = name; g_awant[2 + 3 * count] = prio; g_awant[3 + 3 * count] = kind;
+        g_awant[1 + 3 * count] = name; g_awant[2 + 3 * count] = prio; g_awant[3 + 3 * count] = kind; g_adist[count] = dist;
         ++count;
     };
     {
@@ -419,7 +424,14 @@ BLISS_EXPORT int* bliss_render_asset_wants() {
             const i32 pr = wants_prio(e);
             if (pr < 0) continue;
             const auto* mr = static_cast<const MeshRendererState*>(g_comps.instance_state(T, i));
-            put(mr->mesh_idx, pr, 1);
+            // how far, in the mesh's own units: the page divides by its radius (the index's), so the nearest in radii,
+            // the biggest on screen, is fetched first (2026-12-18)
+            const Transform& w = g_entities.world(e);
+            const float dx = w.pos.x.to_float_presentation_only() - eye[0], dy = w.pos.y.to_float_presentation_only() - eye[1],
+                        dz = w.pos.z.to_float_presentation_only() - eye[2];
+            const float sx = float(mr->scale_x) / 1000.f, sy = float(mr->scale_y) / 1000.f, sz = float(mr->scale_z) / 1000.f;
+            const float sc = w.scale.to_float_presentation_only() * std::fmax(std::fabs(sx), std::fmax(std::fabs(sy), std::fabs(sz)));
+            put(mr->mesh_idx, pr, 1, std::sqrt(dx * dx + dy * dy + dz * dz) / (sc > 1e-3f ? sc : 1e-3f));
             put(str_named(mr->rt_material) ? mr->rt_material : mr->mesh_idx, pr, 0);
         }
     }
@@ -444,10 +456,12 @@ BLISS_EXPORT int* bliss_render_asset_wants() {
         }
     }
     mat_prefetch_each([&](i32 n) { put(n, 0, 0); });            // asked for ahead (world_material_prefetch): its .bmat
-    if (!g_awant) { g_awant = static_cast<i32*>(std::malloc(sizeof(i32) * 4)); g_awant_cap = 1; }
+    if (!g_awant) { g_awant = static_cast<i32*>(std::malloc(sizeof(i32) * 4)); g_adist = static_cast<float*>(std::malloc(sizeof(float))); g_awant_cap = 1; }
     g_awant[0] = i32(count);
     return g_awant;
 }
+// The last asset list's distances, one per entry, in its order (see above): a mesh's nearest use in its own units.
+BLISS_EXPORT float* bliss_render_asset_dist() { return g_adist; }
 // One object: 0 drawn, 1 one portal away, -1 neither (the audio shell's clip prewarm asks this).
 BLISS_EXPORT int bliss_render_room_wanted(int e) {
     if (!g_entities.is_object(e)) return -1;

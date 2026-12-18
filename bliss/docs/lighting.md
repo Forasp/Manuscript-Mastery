@@ -1348,6 +1348,13 @@ rooms are predicted by the region boundary's own rule.
   - one that has just come one portal near, behind them;
   - clips go to the audio clip queue (`bliss_audio.js`). The scene prewarm also decodes only
     drawn and near rooms' clips; a clip further off loads when it is first played.
+- **Within a priority, the biggest on screen first** (2026-12-18). `bliss_render_asset_dist` gives
+  each listed mesh its nearest use, in the mesh's own units (distance over scale). The page divides
+  that by the mesh's reach from the index's `mesh_info`, and the asset queue takes the meshes fewest
+  radii away first: a room's walls and bookcases before the books on them. Materials keep their
+  place ahead of the meshes. A mesh waiting in the queue moves when the player comes much nearer.
+  The export orders each room's meshes by reach too, the largest first, so a room's first pack
+  holds what fills the view.
 - **Missing assets.** A mesh not loaded yet draws as nothing (`glMeshFor` gives -1). A material
   draws with its colours and no maps until its images stream in. A late mesh is drawn from the
   frame it arrives (the mesh cache, LODs and cube shadows are refreshed).

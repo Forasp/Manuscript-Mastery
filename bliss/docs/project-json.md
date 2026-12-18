@@ -446,7 +446,8 @@ These look like project keys but are not:
 
 - **The published index** (`index.json`, written by `publish_project.js`) adds `start`,
   `scenes` (the compiled ids), `assets`, `project_assets`, `materials` (the project's `.bmat`
-  names) and `audio` (which file each clip name is). They are derived from the project's
+  names), `mesh_info` (each mesh's `[KB, reach in metres]`, for the order meshes are fetched in)
+  and `audio` (which file each clip name is). They are derived from the project's
   folders, never authored.
 - **`--audio-base <url>`** is a `build_game.py` flag, not a key: a URL the built page tries first
   for the clips left out of `audio_boot`. The dev server passes `/api/project_audio/<project>/`.
