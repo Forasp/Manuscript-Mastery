@@ -152,20 +152,24 @@
    "kind": "oneshot",
    "lufs": -22,
    "src": [
-    "sfx/sfx_book_open__take1.mp3",
-    "sfx/sfx_book_open__take2.mp3"
-   ]
+    "sfx/sfx_book_open__comp1.wav",
+    "sfx/sfx_book_open__comp2.wav",
+    "sfx/sfx_book_open__comp3.wav",
+    "sfx/sfx_book_open__comp4.wav"
+   ],
+   "_why": "audio/tools/make_book_foley.py (the playtest, 2026-12-16: too loud, and mechanical): the generated takes were a ratchet of sharp clicks"
   },
   {
    "out": "sfx_book_close",
    "kind": "oneshot",
    "lufs": -22,
    "src": [
-    "sfx/sfx_book_close__take1.mp3",
-    "sfx/sfx_book_close__take2.mp3"
+    "sfx/sfx_book_close__comp1.wav",
+    "sfx/sfx_book_close__comp2.wav",
+    "sfx/sfx_book_close__comp3.wav",
+    "sfx/sfx_book_close__comp4.wav"
    ],
-   "pre_af": "acompressor=threshold=0.03:ratio=20:attack=0.2:release=150:knee=2:makeup=1,alimiter=limit=0.5:attack=1:release=50",
-   "_why": "pre_af: a fast compressor (fp-audio loudness pass, 2026-12-08): a sharp transient left it 4-7 dB under target"
+   "_why": "audio/tools/make_book_foley.py (the playtest, 2026-12-16: too loud, and mechanical): the generated takes were one hard snap"
   },
   {
    "out": "sfx_shelf_slide",
