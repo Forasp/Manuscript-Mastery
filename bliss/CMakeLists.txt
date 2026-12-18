@@ -438,4 +438,6 @@ else()
     add_test(NAME outline COMMAND bliss_smoke --outline)
     # a leap is a speed, the same at any tick rate (drawn poses between ticks)
     add_test(NAME leap COMMAND bliss_smoke --leap)
+    # what a frame hook moves is drawn where the hook put it, not at its last ticks' places
+    add_test(NAME frame_moved COMMAND bliss_smoke --frame-moved)
 endif()

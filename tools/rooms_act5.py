@@ -43,7 +43,7 @@ def returns(S, R, bays, slots, books, special):
     slot(S, R, slots, 'returns.slot-plate', S.at(ppos, pyaw, (0, 0.35, -0.05)), pyaw, 'id:the-slot-plate', radius=0.12)
     special['the-slot-plate'] = ('returns', 'slot', 'returns.slot-plate')
     slot(S, R, slots, 'returns.slot-ledge', S.at(ppos, pyaw, (0.55, -0.1, -0.12)), pyaw, 'id:the-last-green-card', radius=0.12)
-    card(S, R, 'Oh. There you are. (pencil)', S.at(ppos, pyaw, (0.75, -0.05, -0.1)), pyaw, False, tint=(0.75, 0.75, 0.72))
+    card(S, R, 'Oh. There you are. (pencil)', S.at(ppos, pyaw, (0.75, -0.05, -0.02)), pyaw, False, tint=(0.75, 0.75, 0.72))
     # the ledger stand by the slot: the ledger's place, and where the endings that are pages are laid
     stand = S.at(ppos, pyaw, (-1.1, -1.0, -0.6))
     stand_mesh = 'SM_LedgerStand' if 'SM_LedgerStand' in S.KIT else 'SM_Lectern'
@@ -54,10 +54,10 @@ def returns(S, R, bays, slots, books, special):
           {'MMUse': {'use': 'returns.lay-last-page', 'kind': 0, 'radius': 0.12}}, parent=R.root)
     S.obj('The Ledger: Your Whole Book', S.at(stand, pyaw + 180, (0.2, 1.2, 0.05)),
           {'MMUse': {'use': 'returns.lay-whole-book', 'kind': 0, 'radius': 0.12}, 'MMReveal': {'shown_at_start': 0}}, parent=R.root)
-    card(S, R, 'It came. (pencil, beside your page)', S.at(stand, pyaw + 180, (0, 1.22, 0.2)), pyaw + 180, False, tint=(0.75, 0.75, 0.72))
+    card(S, R, 'It came. (pencil, beside your page)', S.at(stand, pyaw + 180, (0, 1.198, 0.2)), pyaw + 180, False, tint=(0.75, 0.75, 0.72), flat=True)
     # Turn together's beat (writing's endings check G14: "So this is where you're from.", in Flett's pencil): hidden
     # here; at the Turning it stands at the last shelf filled (src/mm_library.cpp FX_TURNING), as Write back's does
-    card(S, R, 'turn-together.beat', S.at(stand, pyaw + 180, (0.3, 1.22, 0.2)), pyaw + 180, False, tint=(0.75, 0.75, 0.72))
+    card(S, R, 'turn-together.beat', S.at(stand, pyaw + 180, (0.3, 1.198, 0.2)), pyaw + 180, False, tint=(0.75, 0.75, 0.72), flat=True)
     # the chair facing the slot, a little to one side; the tray beside it
     ci, cpos, cyaw = R.find('SM_Chair')
     R.used.add(ci)
@@ -75,7 +75,7 @@ def returns(S, R, bays, slots, books, special):
     else:
         for k, (what, iid, _, _) in enumerate(TRAY):
             slot(S, R, slots, f'Tray: {what}', (tray[0], 0.02, tray[2] - 0.2 + 0.2 * k), 0, f'id:returns.{iid}', radius=0.1)
-    card(S, R, 'The Clean Cup, Poured', (tray[0] + 0.15, 0.06, tray[2] + 0.2), 0, False, tint=(0.6, 0.4, 0.25))
+    card(S, R, 'The Clean Cup, Poured', (tray[0] + 0.1, 0.006, tray[2] + 0.1), 0, False, tint=(0.6, 0.4, 0.25), flat=True)
     R.tray = tray
     # the ruled lines hanging in the air the length of the room (art 289d5ce: an 8 m sheet, no collider), either side of it
     if 'SM_RuledLines_8m' in S.KIT:
@@ -97,13 +97,13 @@ def lodestone_stack(S, R, bays, slots, books, special):
     R.used.add(li)
     R.piece('SM_ReadingDesk', "The Commissioner's Desk", lpos, lyaw)
     dpos, dyaw = marker(R, 'lodestone-stack.desk')
-    slot(S, R, slots, 'lodestone-stack.desk', (dpos[0], 0.82, dpos[2]), dyaw, 'id:the-commissioners-minority-report', radius=0.15)
+    slot(S, R, slots, 'lodestone-stack.desk', (dpos[0], 0.764, dpos[2]), dyaw, 'id:the-commissioners-minority-report', radius=0.15)
     # the compass floor: the north point's reading stand
     fi, fpos, fyaw = R.find('SM_CompassFloor_8m')
     north = S.at(fpos, fyaw, sock('SM_CompassFloor_8m', 'SOCKET_North'))
     if 'SM_LodestoneNeedle' in S.KIT:                 # the iron needle on its pivot, north and south (art 289d5ce; floor-thin)
         R.piece('SM_LodestoneNeedle', 'The Needle', fpos, fyaw, colliders=False)
-    special['the-last-directive'] = ('lodestone-stack', 'at', (north[0], 0.05, north[2] - 0.4), 0)
+    special['the-last-directive'] = ('lodestone-stack', 'at', (north[0], 0.006, north[2] - 0.4), 0)
     R.lights({})
     R.portals({'lodestone-stack.filings-door': 'The Filings Door (stack)'})
     # Novel's place (writing/novel.md, design ruling 2026-11-28: ears flat at the filings): just inside the filings door, facing in
@@ -116,6 +116,7 @@ def lodestone_stack(S, R, bays, slots, books, special):
 
 # ============================================================================ 30. FLETT'S SHELVES
 def flett_shelves(S, R, bays, slots, books, special):
+    R.round = 8.9                                     # inside its round wall: nothing strewn in the floor's corners beyond it
     li, lpos, lyaw = by_note(R, 'SM_Lectern', 'the logbook lectern')
     R.used.add(li)
     R.piece('SM_Lectern', 'The Logbook Lectern', lpos, lyaw)
@@ -223,5 +224,5 @@ def place_extras(S, rooms, rng, floors):
             mesh = ART_TRAY[iid]
             mr = {'mesh': K[mesh]['parts'][0]}
         S.rigid_item(RT, f'The {what}', f'returns.{iid}', mesh, mr,
-                     (tx - 1.5 + rng.uniform(-0.5, 0.5), 0.02, tz + 1.2 + rng.uniform(-0.5, 0.5)), rng.uniform(0, 360), (0.06, 0.07, 0.06), 0.3,
+                     (tx - 1.5 + rng.uniform(-0.5, 0.5), S.FLOOR_LIFT, tz + 1.2 + rng.uniform(-0.5, 0.5)), rng.uniform(0, 360), (0.06, 0.07, 0.06), 0.3,
                      radius=0.12)

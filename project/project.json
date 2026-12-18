@@ -51,7 +51,10 @@
     },
     {
       "family": "Cormorant",
-      "src": "assets/fonts/cormorant/Cormorant[wght].ttf"
+      "src": "assets/fonts/cormorant/Cormorant[wght].ttf",
+      "features": [
+        "lnum"
+      ]
     },
     {
       "family": "EB Garamond",
@@ -145,6 +148,7 @@
     "ao_radius": 0.6
   },
   "caps": {
+    "ui_nodes": 1024,
     "colliders": 16384,
     "collider_pairs": 32768,
     "scene_roots": 4096,
@@ -572,8 +576,12 @@
   "audio_boot": [
     "sfx_book_close_01",
     "sfx_book_close_02",
+    "sfx_book_close_03",
+    "sfx_book_close_04",
     "sfx_book_open_01",
     "sfx_book_open_02",
+    "sfx_book_open_03",
+    "sfx_book_open_04",
     "sfx_book_pickup_01",
     "sfx_book_pickup_02",
     "sfx_book_pickup_03",

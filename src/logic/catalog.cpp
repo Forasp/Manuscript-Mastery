@@ -90,6 +90,10 @@ bool load_economy(Catalog& cat, const JDoc& d, const JVal* e, char* err) {
         cat.hand_stack = int32_t(d.num(e, "hand_stack", 4));
         if (cat.hand_stack < 1 || cat.hand_stack > 9) { std::snprintf(err, 256, "economy.hand_stack: 1 to 9 books"); return false; }
     }
+    if (const JVal* sc = d.get(e, "slot_colours")) {
+        static const char* const DIFF[3] = { "easy", "normal", "hard" };
+        for (int k = 0; k < 3; ++k) cat.slot_colours[k] = d.flag(sc, DIFF[k], cat.slot_colours[k]);
+    }
     if (const JVal* st = d.get(e, "start")) {
         cat.start = Amounts{};
         if (!amounts(cat, d, st, &cat.start, err, "economy.start")) return false;
@@ -763,6 +767,7 @@ bool load_puzzles(Catalog& cat, const JDoc& d, const JVal* arr, char* err) {
         if (!d.get(c, "when")) { std::snprintf(err, 256, "puzzle %s: needs a \"when\" condition", p.id); return false; }
         const char* po = d.str(c, "prompt_object", "");
         p.prompt_object = *po ? cat.names.intern(po) : -1;
+        p.prompt_within = int32_t(d.milli(c, "prompt_within", 0));
         copy(p.prompt, sizeof(p.prompt), d.str(c, "prompt"));
         copy(p.solved_text, sizeof(p.solved_text), d.str(c, "solved_text"));
         if (p.tier == TIER_SILENT && (p.prompt[0] || p.solved_text[0])) {
@@ -986,6 +991,7 @@ bool load_audio_cues(Catalog& cat, const JDoc& d, const JVal* root, char* err) {
         if (const JVal* th = d.first(d.get(e, "then"))) {
             ev.then_clip = audio_put(a, d.str(th, "clip"));
             ev.then_delay_ms = int32_t(d.num(th, "delay_ms", 0));
+            ev.then_volume = int32_t(d.num(th, "volume", 1000));
         }
         for (const JVal* du = d.first(d.get(e, "duck")); du && ev.nduck < 2; du = d.next(du)) {
             AudioDuck& k = ev.duck[ev.nduck++];
@@ -1213,6 +1219,8 @@ void Catalog::clear() {
     refine_from = refine_to = -1;
     refine_rate = 0;
     hand_stack = 4;
+    slot_colours[0] = slot_colours[1] = true;
+    slot_colours[2] = false;
     clock = ClockRules{};
     spellbook.part_count = spellbook.spell_count = spellbook.dud_count = 0;
     note_count = ending_count = hand_count = musings_total = 0;

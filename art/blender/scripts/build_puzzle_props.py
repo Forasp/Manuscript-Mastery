@@ -138,44 +138,55 @@ def build_display_case(coll, W=0.9, D=0.6):
         mm.add_box(bm, (-W / 2 + 0.05, sy * (D / 2 - 0.05) - 0.015, 0.12), (W / 2 - 0.05, sy * (D / 2 - 0.05) + 0.015, 0.16), OAK)
     mm.add_box(bm, (-W / 2, -D / 2, 0.72), (W / 2, D / 2, 0.86), OAK)                          # the tray
     mm.add_box(bm, (-W / 2 + 0.03, -D / 2 + 0.03, 0.86), (W / 2 - 0.03, D / 2 - 0.03, 0.865), WOOD)   # its baize floor
-    # the lid: a brass frame and lattice, closed, hinged at the back
-    lz0, lz1 = 0.865, 1.06
-    for (x0, y0, x1, y1) in ((-W / 2, -D / 2, W / 2, -D / 2 + 0.02), (-W / 2, D / 2 - 0.02, W / 2, D / 2),
-                             (-W / 2, -D / 2, -W / 2 + 0.02, D / 2), (W / 2 - 0.02, -D / 2, W / 2, D / 2)):
-        mm.add_box(bm, (x0, y0, lz0), (x1, y1, lz0 + 0.02), BRASS)
-        mm.add_box(bm, (x0, y0, lz1 - 0.02), (x1, y1, lz1), BRASS)
-    for x in (-W / 2, W / 2 - 0.02):
-        for y in (-D / 2, D / 2 - 0.02):
-            mm.add_box(bm, (x, y, lz0), (x + 0.02, y + 0.02, lz1), BRASS)
-    for k in range(1, 9):                                                                        # the lattice over the top
-        x = -W / 2 + W * k / 9
-        mm.add_box(bm, (x - 0.004, -D / 2, lz1 - 0.012), (x + 0.004, D / 2, lz1 - 0.004), BRASS)
-    for k in range(1, 6):
-        y = -D / 2 + D * k / 6
-        mm.add_box(bm, (-W / 2, y - 0.004, lz1 - 0.012), (W / 2, y + 0.004, lz1 - 0.004), BRASS)
-    for k in range(1, 9):                                                                        # and down the front
-        x = -W / 2 + W * k / 9
-        mm.add_box(bm, (x - 0.004, -D / 2 - 0.002, lz0 + 0.02), (x + 0.004, -D / 2 + 0.006, lz1 - 0.02), BRASS)
     # the lock plate on the tray's front, its keyhole dark
     mm.add_box(bm, (-0.06, -D / 2 - 0.012, 0.75), (0.06, -D / 2, 0.84), BRASS)
     mm.add_box(bm, (-0.006, -D / 2 - 0.014, 0.785), (0.006, -D / 2 - 0.011, 0.815), IRON)
     ob = finish('SM_DisplayCase', bm, coll)
-    for cn, lo, hi in container_colliders.display_case(W, D, 0.865, lz1 - 0.02, lz1):   # hollow (a prop rests inside; the lid its own box)
-        mm.collider_box(cn, lo, hi, coll)
+    mm.collider_box('COL_DisplayCase', (-W / 2, -D / 2, 0), (W / 2, D / 2, 0.865), coll)      # solid up to the baize; the lid has its own
     mm.socket('SOCKET_Book', (0, 0, 0.865), coll, holds='the one book, lying open or closed on the baize')
     mm.socket('SOCKET_Lock', (0, -D / 2 - 0.012, 0.8), coll, puzzle='dream-gallery.sleeping-lock')
-    mm.socket('SOCKET_LidHinge', (0, D / 2, lz0), coll, note='the lid opens -100 deg about X at this hinge (open state)')
+    mm.socket('SOCKET_LidHinge', (0, D / 2, 0.865), coll, holds='SM_DisplayCase_Lid', axis='x', swing_deg=100)
+    return ob
+
+
+def build_display_case_lid(coll, W=0.9, D=0.6):
+    """The display case's lid, its own piece so it can swing open: origin on the hinge (the case's SOCKET_LidHinge), the frame
+    standing forward of it (-Y). It opens -100 degrees about X."""
+    bm = bmesh.new()
+    lz0, lz1 = 0.0, 0.195
+    y0_, y1_ = -D, 0.0                                                                           # front, and the hinge
+    for (x0, y0, x1, y1) in ((-W / 2, y0_, W / 2, y0_ + 0.02), (-W / 2, y1_ - 0.02, W / 2, y1_),
+                             (-W / 2, y0_, -W / 2 + 0.02, y1_), (W / 2 - 0.02, y0_, W / 2, y1_)):
+        mm.add_box(bm, (x0, y0, lz0), (x1, y1, lz0 + 0.02), BRASS)
+        mm.add_box(bm, (x0, y0, lz1 - 0.02), (x1, y1, lz1), BRASS)
+    for x in (-W / 2, W / 2 - 0.02):
+        for y in (y0_, y1_ - 0.02):
+            mm.add_box(bm, (x, y, lz0), (x + 0.02, y + 0.02, lz1), BRASS)
+    for k in range(1, 9):                                                                        # the lattice over the top
+        x = -W / 2 + W * k / 9
+        mm.add_box(bm, (x - 0.004, y0_, lz1 - 0.012), (x + 0.004, y1_, lz1 - 0.004), BRASS)
+    for k in range(1, 6):
+        y = y0_ + D * k / 6
+        mm.add_box(bm, (-W / 2, y - 0.004, lz1 - 0.012), (W / 2, y + 0.004, lz1 - 0.004), BRASS)
+    for k in range(1, 9):                                                                        # and down the front
+        x = -W / 2 + W * k / 9
+        mm.add_box(bm, (x - 0.004, y0_ - 0.002, lz0 + 0.02), (x + 0.004, y0_ + 0.006, lz1 - 0.02), BRASS)
+    ob = finish('SM_DisplayCase_Lid', bm, coll)
+    for cn, lo, hi in container_colliders.display_case_lid(W, D):                                 # hollow: the book lies under it
+        mm.collider_box(cn, lo, hi, coll)
     return ob
 
 
 def build_satchel(coll, W=0.36, T=0.11, Hb=0.28, drop=0.3):
     """Wen's Satchel (bindery.satchel, "a satchel on a peg, split along one seam. Thread, paste, leather"): a leather
-    satchel hung by its strap. Origin at the hang point (the peg's top), the body below it, its front toward -Y. The
+    satchel. Origin at the bag's base, like any loose thing's (it lies on the floor, then on the press), its strap
+    standing over it up to the hang point (SOCKET_Hang), its front toward -Y. The
     right-hand side seam is split open from the bottom: a dark gap, and out of it a skein of green thread hanging
     loose, a leather offcut and the paste pot's rim."""
     bm = bmesh.new()
-    z1 = -drop
-    z0 = z1 - Hb
+    z0 = 0.0
+    z1 = Hb
+    top = Hb + drop            # the hang point: the strap's top
     mm.add_box(bm, (-W / 2, -T / 2, z0 + 0.02), (W / 2 - 0.05, T / 2, z1), LEATHER)                 # the body, left part
     # the split: the right 5 cm of the body is a torn-open corner, its front panel peeled forward and down
     mm.add_box(bm, (W / 2 - 0.05, -T / 2 + 0.01, z0 + 0.1), (W / 2, T / 2, z1), LEATHER)
@@ -191,12 +202,12 @@ def build_satchel(coll, W=0.36, T=0.11, Hb=0.28, drop=0.3):
     mm.add_box(bm, (-0.02, -T / 2 - 0.016, z1 - 0.185), (0.02, -T / 2 - 0.011, z1 - 0.155), BRASS)       # buckle
     # the strap: from each top corner up to the peg, over it
     for sx in (-1, 1):
-        mm.add_cylinder_between(bm, (sx * (W / 2 - 0.02), 0, z1 + 0.004), (sx * 0.02, 0, -0.012), 0.012, 6, LEATHER)
-    mm.add_cylinder_between(bm, (-0.025, 0.0, -0.012), (0.025, 0.0, -0.012), 0.014, 8, LEATHER)
-    # the spill from the split: thread hanging in loops, the offcut, the paste pot's rim inside
+        mm.add_cylinder_between(bm, (sx * (W / 2 - 0.02), 0, z1 + 0.004), (sx * 0.02, 0, top - 0.012), 0.012, 6, LEATHER)
+    mm.add_cylinder_between(bm, (-0.025, 0.0, top - 0.012), (0.025, 0.0, top - 0.012), 0.014, 8, LEATHER)
+    # the spill from the split: thread trailing on the ground, the offcut, the paste pot's rim inside
     tx, ty = W / 2 - 0.02, -T / 2 - 0.02
-    pts = [(tx, ty + 0.02, z0 + 0.06), (tx + 0.02, ty, z0 + 0.0), (tx + 0.005, ty - 0.01, z0 - 0.07),
-           (tx + 0.03, ty - 0.005, z0 - 0.12), (tx + 0.015, ty - 0.015, z0 - 0.19)]
+    pts = [(tx, ty + 0.02, z0 + 0.06), (tx + 0.02, ty, z0 + 0.008), (tx + 0.005, ty - 0.07, z0 + 0.007),
+           (tx + 0.04, ty - 0.11, z0 + 0.007), (tx + 0.015, ty - 0.17, z0 + 0.007)]
     for a, b in zip(pts, pts[1:]):
         mm.add_cylinder_between(bm, a, b, 0.007, 6, THREAD)
     mm.add_cylinder_between(bm, (tx - 0.01, ty + 0.025, z0 + 0.04), (tx + 0.035, ty + 0.025, z0 + 0.04), 0.024, 10, THREAD)  # the skein
@@ -204,7 +215,7 @@ def build_satchel(coll, W=0.36, T=0.11, Hb=0.28, drop=0.3):
     mm.add_cylinder_between(bm, (W / 2 - 0.03, 0.0, z0 + 0.025), (W / 2 - 0.03, 0.0, z0 + 0.075), 0.03, 10, PASTE)
     ob = finish('SM_Satchel_Wen', bm, coll)
     mm.collider_box('COL_Satchel_Wen', (-W / 2, -T / 2 - 0.02, z0), (W / 2 + 0.03, T / 2, z1 + 0.01), coll)
-    mm.socket('SOCKET_Hang', (0, 0, 0), coll, note='the hang point: put it on the peg rail\'s peg')
+    mm.socket('SOCKET_Hang', (0, 0, top), coll, note='the hang point: put it on the peg rail\'s peg')
     mm.socket('SOCKET_Split', (W / 2 - 0.01, -T / 2 - 0.03, z0 + 0.06), coll, puzzle='bindery.satchel',
               note='the split seam, where thread, paste and leather show; a mended state can hide the spill')
     return ob
@@ -336,6 +347,7 @@ def build_sea_chest(coll, W0=0.92, D0=0.48, W1=0.86, D1=0.44, H=0.42, LH=0.07):
 
 
 MODULES = [('SM_Coffer', build_coffer), ('SM_LockDial', build_lock_dial), ('SM_DisplayCase', build_display_case),
+           ('SM_DisplayCase_Lid', build_display_case_lid),
            ('SM_Satchel_Wen', build_satchel), ('SM_GrindingKit', build_grinding_kit), ('SM_ShelfRibbon', build_shelf_ribbon),
            ('SM_SeaChest', build_sea_chest)]
 

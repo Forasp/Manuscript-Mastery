@@ -3,7 +3,7 @@
 // Boots the game (title skipped) in headless MICROSOFT EDGE with ?nolock=1 (the pointer free, the pointer-lock stub in
 // tests/lib), then, for the medallions (src/mm_hud.cpp, src/mm_player.cpp g_med_click):
 //   * hovers each one: its tooltip's name and line are drawn, and gone again off it;
-//   * clicks Crafting, Bag, Upgrades and Journal: each opens its menu (and a second click closes it), and the click
+//   * clicks Crafting, Bag, Run Info, Upgrades and Journal: each opens its menu (and a second click closes it), and the click
 //     never takes the world (no book grabbed);
 //   * the crafting panel's lines carry their icons (project/sprites/icon_<id>.png requested and loaded, no 404);
 //   * the journal's lines carry theirs (icon_journal_*, engine round 19's inline icons).
@@ -79,7 +79,7 @@ const TIPS = ['Settings, save and quit', 'Everything you are carrying', "This ru
     await game.frames(page, 8);
     // ---- click: each menu opens and closes; nothing in the world taken ----
     const panelShown = async () => ids['Run Panel'] !== undefined && game.shown(page, ids['Run Panel']);
-    for (const [k, re] of [[5, /Crafting/], [1, /The Satchel|bag/i], [4, /Upgrades/], [2, /The Run/]]) {
+    for (const [k, re] of [[5, /Crafting/], [1, /The Satchel|bag/i], [2, /The Run/]]) {
       const [x, y] = await centre(ids['HUD Medallion ' + MENUS[k]]);
       await page.mouse.move(x, y);
       await game.frames(page, 4);
@@ -101,6 +101,21 @@ const TIPS = ['Settings, save and quit', 'Everything you are carrying', "This ru
       await game.frames(page, 10);
       if (!await panelShown()) r.ok(`click ${MENUS[k]} again: it closes`);
       else r.fail(`click ${MENUS[k]} again: still open`);
+    }
+    // the upgrades: a menu over the whole screen (tests/e2e_menu_upgrades.js has the rest of it); the HUD stands aside
+    {
+      const [x, y] = await centre(ids['HUD Medallion Upgrades']);
+      await page.mouse.move(x, y); await game.frames(page, 4);
+      await page.mouse.down(); await game.frames(page, 2); await page.mouse.up(); await game.frames(page, 14);
+      await page.mouse.move(640, 500); await game.frames(page, 6);
+      await shot('02_open_4_upgrades');
+      const up = (await game.hud(page)).some(s => /change branch/.test(s)), aside = !(await game.shown(page, ids['HUD Medallion Upgrades']));
+      if (up && aside) r.ok('click Upgrades: its menu opens over the whole screen, the HUD aside');
+      else r.fail(`click Upgrades: ${up ? 'the HUD still shown' : 'no menu'}`);
+      await game.drawn(page, r, 'Upgrades');
+      await page.keyboard.press('Escape'); await game.frames(page, 14);
+      if (await game.shown(page, ids['HUD Medallion Upgrades'])) r.ok('Esc: it closes, and the HUD is back');
+      else r.fail('Esc: the HUD is not back');
     }
     // the journal (its own panel, the Commonplace Book)
     {

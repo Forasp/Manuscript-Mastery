@@ -130,6 +130,10 @@ The rules every sim system must obey — worth printing and taping to the monito
    - **Anything else** `world_render_pos` / `world_render_quat` is asked about is now blended too: an entity that
      draws nothing, like a first-person body whose mesh is hidden, is tracked from the first time it is asked
      for (up to 64, dropped after 4 s unasked).
+   - **What a frame hook moves** (what hangs at a first-person eye) is drawn where the hook put it, in the same frame.
+     Until 2026-12-16 a mesh was not: it was drawn between its places at the last two ticks, ~95 mm behind at a walk
+     and by an amount that changed with every frame's length. Place such a thing with `world_set_world_pose_frame`
+     (a micrometre, not a millimetre: near the eye a millimetre is two or three pixels). `bliss_smoke --frame-moved`.
    - **Shared rules:** a pose changed since the tick draws raw; a teleport, or a move faster than anything
      travels (90 m/s for a tracked entity, 400 m/s for sprites, lights, emitters and decals, at any tick rate),
      starts its blend where it landed.

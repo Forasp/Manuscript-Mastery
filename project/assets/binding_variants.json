@@ -1194,7 +1194,7 @@
    "works": 46,
    "pages": 6,
    "gpu_mib": 1.86,
-   "volumes": 1063
+   "volumes": 1064
   },
   "map-gallery": {
    "material": "bind_map-gallery",
@@ -1229,7 +1229,7 @@
    "works": 60,
    "pages": 8,
    "gpu_mib": 2.48,
-   "volumes": 1046
+   "volumes": 1044
   },
   "reading-room": {
    "material": "bind_reading-room",
@@ -1250,7 +1250,7 @@
    "works": 54,
    "pages": 7,
    "gpu_mib": 2.17,
-   "volumes": 1070
+   "volumes": 1071
   },
   "tablet-vault": {
    "material": "bind_tablet-vault",
@@ -196812,6 +196812,14 @@
      "numeral_mesh": "SM_VolNumeral_45",
      "band_mesh": "SM_VolBand_45",
      "numeral_variant": 1
+    },
+    {
+     "id": "the-unwritten-december.v3",
+     "index": 3,
+     "mesh": "SM_Vol_Octavo_45",
+     "numeral_mesh": "SM_VolNumeral_45",
+     "band_mesh": "SM_VolBand_45",
+     "numeral_variant": 38
     }
    ]
   },
@@ -239887,14 +239895,6 @@
      "numeral_mesh": "SM_VolNumeral_36",
      "band_mesh": "SM_VolBand_36",
      "numeral_variant": 45
-    },
-    {
-     "id": "geographical-historie-of-africa.v14",
-     "index": 14,
-     "mesh": "SM_Vol_Octavo_36",
-     "numeral_mesh": "SM_VolNumeral_36",
-     "band_mesh": "SM_VolBand_36",
-     "numeral_variant": 46
     }
    ]
   },
@@ -240723,14 +240723,6 @@
      "numeral_mesh": "SM_VolNumeral_20",
      "band_mesh": "SM_VolBand_20",
      "numeral_variant": 330
-    },
-    {
-     "id": "hikayat-abdullah.v15",
-     "index": 15,
-     "mesh": "SM_Vol_Octavo_20",
-     "numeral_mesh": "SM_VolNumeral_20",
-     "band_mesh": "SM_VolBand_20",
-     "numeral_variant": 331
     }
    ]
   },
@@ -277071,6 +277063,14 @@
      "numeral_mesh": "SM_VolNumeral_28",
      "band_mesh": "SM_VolBand_28",
      "numeral_variant": 16
+    },
+    {
+     "id": "yusufs-simples.v4",
+     "index": 4,
+     "mesh": "SM_Vol_Octavo_28",
+     "numeral_mesh": "SM_VolNumeral_28",
+     "band_mesh": "SM_VolBand_28",
+     "numeral_variant": 17
     }
    ]
   },

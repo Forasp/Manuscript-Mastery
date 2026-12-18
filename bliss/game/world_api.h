@@ -163,6 +163,12 @@ void world_ui_set_text(int entity, const char* s);
 // (docs/project-json.md ▸ Fonts), or any the browser has. Its weight is the node's text_weight.
 void world_ui_set_font(int entity, const char* family);
 const char* world_ui_font(int entity);
+// HOW WIDE A LABEL'S TEXT IS, in its canvas's reference px (the unit of its offsets): for a plate
+// that fits its words. A UiText or a button; its font, weight, size and letter spacing as drawn, the
+// player's minimum text size included. 0 for anything else. It is the text alone: a left- or
+// right-aligned label is drawn 8 CSS px in from its box's edge, so leave room for that. A font that
+// is still loading is measured as its fallback: ask again while the label shows (the answer is cached).
+float world_ui_text_width(int entity);
 
 // Swap a UiImage node's TEXTURE, by the same name a SpriteRenderer would use.
 // Unlike a label this has no runtime buffer of its own: the name is interned
@@ -177,6 +183,15 @@ void world_ui_set_image(int entity, const char* name);
 // fills, a panel that hides, or a colour that answers a number needs; the
 // authored value is untouched exactly as with set_text.
 void world_ui_set(int entity, int field, float v);
+// ...and read one, in the same units: where a list or a text area is scrolled to (UIF_SCROLL_Y,
+// UIF_TA_SCROLL_Y), so what is drawn behind it can move with it. 0 when the node has no such field.
+float world_ui_get(int entity, int field);
+// THE STRINGS OF A FIELD OR A BUTTON MADE WITH world_ui_add. The hint a text field shows while it is empty (63 bytes;
+// it may change at any time: "Write here", or why one cannot). And the event it pushes through world_ui_poll_event
+// (23 bytes): a button's click; a one-line field's Enter; of a text area, `which` 0 its commit (it lost the focus), 1 its
+// change, 2 its submit (Ctrl+Enter).
+void world_ui_set_placeholder(int entity, const char* hint);
+void world_ui_set_event(int entity, const char* name, int which = 0);
 
 // READ a UiText node's live label. The other half of world_ui_set_text, and the
 // reason it now exists: a UiInput's VALUE is its UiText live buffer, so this is
@@ -210,7 +225,8 @@ void world_ui_text_style(const char* name, const char* attrs);
 // set with world_ui_set: UIF_MAX_LEN (characters, default 4000, at most 16384), UIF_READONLY,
 // UIF_TA_WRAP, UIF_TA_LINE_HEIGHT (x the size), UIF_TA_SCROLL_Y — all of them at run time too (a
 // journal locks its field with UIF_READONLY); its placeholder and its three event names
-// (`change`, `submit`, `commit`: string fields 1, 2 and 8) are authored string fields.
+// (`change`, `submit`, `commit`: string fields 1, 2 and 8) are authored string fields, or set at
+// run time with world_ui_set_placeholder and world_ui_set_event. UIF_SEL_R, _G, _B: its selection's colour.
 //   * THE VALUE is world_ui_set_text / world_ui_text, UNBOUNDED here (up to max_len); a new line is
 //     a '\n' byte. A game's set_text sends no event and puts the caret at the end, the view at the top.
 //   * A PLAYER's edit (typing, a paste, a cut, a deletion, an IME commit) pushes its `change`
@@ -365,6 +381,11 @@ bool world_view_ready();
 // done and total (either may be null): how many of the meshes and materials wanted are in, for a progress line; 0 and 0 until
 // they have been counted, and the total can change as regions wake. A shell that does not judge: true, 0 and 0.
 bool world_regions_ready(int* done, int* total);
+// NOTHING OF THE WORLD SHOWS (2026-12-16): a full-screen, opaque UI covers it. Call it EVERY FRAME while that is so,
+// from the game's frame hook; the page then leaves out drawing the 3D view for that frame. The UI is drawn, ticks run and
+// textures go on arriving. The first frame without the call draws the world again, so a menu that is fading out must
+// stop calling before any of the world shows. Presentation only.
+void world_view_covered();
 // Which lighting model this project renders with: 0 simple (one sun), 1 advanced
 // (project.json "lighting_model"; docs/decisions.md ▸ Lighting models). Presentation: a game
 // may choose what to spawn by it, but nothing it decides from it may reach the simulation.
@@ -963,6 +984,10 @@ int  world_get_world_pos_milli(int entity, int axis);
 int  world_get_pos_milli(int entity, int axis);                  // local
 void world_set_pos_milli(int entity, int xm, int ym, int zm);    // local (+sync)
 void world_set_world_pos_milli(int entity, int xm, int ym, int zm);
+// PRESENTATION, from a frame hook: where an object of this player's own view stands THIS frame (what hangs at the eye),
+// world position in metres and rotation x y z w, to a micrometre. It is drawn there in the same frame, not blended
+// between ticks (docs/agent-api.md). Never for an object the sim reads or hashes: the floats are this machine's.
+void world_set_world_pose_frame(int entity, const float* pos3, const float* quat4);
 
 // ---- runtime instantiate/destroy (the prefab primitives) --------------------
 int  world_instantiate(int src_entity, int parent);   // deep copy, -1 on fail
@@ -1387,7 +1412,12 @@ void  world_ui_set_scale(float s);
 enum : int { CAPTION_KEY = 0, CAPTION_DETAIL = 1 };
 int  world_caption(const char* text, int kind, int ms, int source);
 void world_caption_end(int id);
+// The next words of one speaker: caption `id` says `text` now, where it stood, for `ms` -- no second line over a fading first.
+// A caption that has gone is asked for afresh. Returns its id, 0 when the player's mode does not show it.
+int  world_caption_next(int id, const char* text, int ms);
 void world_captions_clear();
+// the band's lower edge for now, a fraction of the height (a full-screen menu moves it off what it shows); 0: the project's
+void world_captions_band(float y);
 // the player's setting: 0 off, 1 key events (the default), 2 every sound
 int  world_captions_mode();
 void world_captions_set_mode(int mode);
