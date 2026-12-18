@@ -259,7 +259,7 @@
       "tier": "hinted",
       "room": "vestibule",
       "prompt_object": "Register Case",
-      "prompt": "Eleven numbered slots behind glass, and every one empty.",
+      "prompt": "Eleven numbered slots behind glass. Not every one is filled.",
       "solved_text": "The eleventh register goes home. In the circulation desk a drawer unlocks: a key, two candles, a card in green ink.",
       "when": {
         "run": "vestibule.registers",

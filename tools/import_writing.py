@@ -472,7 +472,7 @@ def main():
         lk = yaml_load(src.read('writing/look-texts.yaml')) or {}
     except (OSError, subprocess.CalledProcessError):
         lk = {}
-    looks = {k: {i: {f: str(e[f]) for f in ('name', 'examine') if e and e.get(f)} for i, e in (lk.get(k) or {}).items()}
+    looks = {k: {i: {f: str(e[f]) for f in ('name', 'examine', 'examine_done') if e and e.get(f)} for i, e in (lk.get(k) or {}).items()}
              for k in ('puzzles', 'items')}
     looks['messages'] = {k: str(v) for k, v in (lk.get('messages') or {}).items()}   # the game's own lines ({book}: its title)
     # THE PANELS' AND THE TEACHING'S LINES (writing bf0c4e04, onboarding.md gaps 1 and 15): panel-texts.yaml flattened
@@ -571,7 +571,7 @@ def main():
     if any(looks.values()):
         for k in ('puzzles', 'items'):
             for i, e in looks[k].items():
-                if len(e.get('name', '')) >= 48 or len(e.get('examine', '').encode('utf-8')) >= 200:
+                if len(e.get('name', '')) >= 48 or any(len(e.get(f, '').encode('utf-8')) >= 200 for f in ('examine', 'examine_done')):
                     notes.append(f'look {k}.{i}: name or examine too long, cut')
         write_if_changed(os.path.join(a.out, 'looks.json'), {'_doc': 'GENERATED from writing/look-texts.yaml', 'looks': looks})
     for room, books in by_room.items():
