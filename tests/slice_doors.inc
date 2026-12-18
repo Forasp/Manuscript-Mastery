@@ -21,17 +21,24 @@ static void doors_check() {
         if (!std::strcmp(why, "Locked.")) { ++mute; std::printf("  (%s, %s: only \"Locked.\")\n", catalog().doors[d->def].id, object_name(e)); }
     }
     std::printf("doors: %d locked, %d that open for a price, %d open; %d locked ones have no line of their own\n", locked, priced, open, mute);
-    CHECK(locked > 10 && open > 5);
+    CHECK(locked > 10 && open >= 1);                            // (a new game: nearly all are still shut)
     // ---- the Reading Room's: the hover, and the count going down ----
     const int door = E("Reading Room Doors");
     const auto hover = [&]() {
         go_to(door);
         ticks(1);
+        {   // (from 1.8 m: within the door's pick sphere, 0.9 m round its middle, the ray starts inside it and finds only its far side)
+            const float ax = X(g_pl, 0) - X(door, 0), az = X(g_pl, 2) - X(door, 2), al = std::max(0.01f, std::hypot(ax, az));
+            put_player3(X(door, 0) + ax / al * 1.8f, X(g_pl, 1), X(door, 2) + az / al * 1.8f);
+            ticks(2);
+        }
         const float ex = X(g_pl, 0), ey = X(g_pl, 1) + P(g_pl)->eye_cur / 1000.f, ez = X(g_pl, 2);
         const float dx = X(door, 0) - ex, dy = X(door, 1) + 1.2f - ey, dz = X(door, 2) - ez;
         look_set(int(std::atan2(dx, dz) * 1000.f), int(std::atan2(-dy, std::sqrt(dx * dx + dz * dz)) * 1000.f));
         ticks(3);
-        return frame_view().target == door;
+        const int t = frame_view().target, l = frame_view().looked_at;   // (a door is aimed at as the thing looked at, as the prompt takes it)
+        if (t != door && l != door) std::printf("  (aimed at %s, looking at %s, from %.2f %.2f %.2f; the door at %.2f %.2f %.2f)\n", t >= 0 ? object_name(t) : "nothing", l >= 0 ? object_name(l) : "nothing", ex, ey, ez, X(door, 0), X(door, 1), X(door, 2));
+        return t == door || l == door;
     };
     const auto why_now = [&]() { static char why[480]; return std::string(door_reason(door, why, sizeof(why))); };
     CHECK_EQ(int(door_shut(door)), int(DOOR_LOCKED));
