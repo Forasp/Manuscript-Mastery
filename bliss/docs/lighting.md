@@ -1412,6 +1412,27 @@ so several rooms can be ready at once.
 
 **Measured:** `docs/shipping.md` ▸ Room by room.
 
+#### Only what the wait is for
+
+The title and a door's black wait for the drawn rooms' meshes, materials and base maps (`world_regions_ready`). While
+such a wait is on, and any of those is queued or on its way (priority 0 or less), nothing else starts (`rhi_lighting.js` ▸
+`holdExtras`, 2026-12-18). A wait is the game asking whether the regions or the view are in (`bliss_regions_asked`,
+`bliss_view_asked`), or the boot until its first such set is in. In ordinary play nothing is held, so the rooms ahead keep
+coming while the player walks. While it holds:
+- not their detail maps, not the rooms ahead, not a room one door away (both queues: priority above 0 waits);
+- not a pack nobody reads from (`static_fetch.js`): on a host without Range, only a pack a waited-for file is read
+  from goes out; the room blocks, the first load's other packs and the detail-map packs wait their turn;
+- not a sound for a room not drawn (`bliss_audio.js`: clips of priority 1 and up).
+
+300 ms after the last of them lands the rest goes on (`bliss:extras-free`), which leaves time for the next look to ask
+for what it names. A wait held 15 s lets the rest go until the next wait begins, so a file that keeps failing holds
+nothing for good. Before this, the line carried the room's detail maps, the rooms ahead and the room blocks beside
+what the wait was for: 12 to 20 s of "Loading" at 25 Mbit/s for 3.7 to 12 MB of it.
+
+**What arrived, in order:** `BlissLighting.arrivals()` (each mesh, `.bmat` and map as it landed: ms, queue, name,
+bytes, priority, ms asked) and `BLISS_STATIC_API.lineLog()` (each pack or span the line carried: ms asked, ms in,
+pack, bytes, how), both on the page clock. `tests/wait_only_test.js` counts the bytes before a wait ends.
+
 #### The app's memory
 
 The memory a game is held to is its own: what this app's code made and holds, counted by that code. The

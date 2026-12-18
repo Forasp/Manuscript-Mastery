@@ -46,14 +46,18 @@ const check = (ok, what) => { if (!ok) bad++; console.log(`  ${ok ? 'ok  ' : 'FA
   const next = line.slice(8, 12).map(x => x.url);
   check(['desk.bmesh', 'desk_LOD1.bmesh', 'spine.bmat'].every(u => next.slice(0, 3).includes(u)), 'the room walked into comes next, its levels of detail with it');
   check(line.slice(8, 11).every(x => !x.low), '...no longer at low priority on the network');
-  check(/^first/.test(next[3]), '...and then the first room goes on');
+  check(next.length === 3, '...and nothing of a room ahead beside them while they come (rhi_lighting.js > holdExtras)');
   check(line.filter(x => x.url === 'desk.bmesh').length === 1, 'nothing is asked for twice');
 
   line.find(x => x.url === 'spine.bmat').land({ regions: ['band'] }); await tick();
   check(line[line.length - 1].url === 'band.bmat' && !line[line.length - 1].low, "a region its material names comes at the material's new priority");
+  for (const u of ['desk.bmesh', 'desk_LOD1.bmesh', 'band.bmat']) line.find(x => x.url === u).land();
+  await tick(); await new Promise(r => setTimeout(r, 400)); await tick();
   const begun = line.length;
+  check(/^first/.test(line[begun - 1].url), 'once they are in, the first room goes on');
   P.streamRequest('lamp', 1, 5); line[4].land(); await tick();
-  check(line.length === begun + 1 && /^first/.test(line[begun].url), 'a worse priority changes nothing');
+  check(line[line.length - 1].url === 'lamp.bmesh' && line.filter(x => /^first/.test(x.url)).length === 12,
+        'a worse priority changes nothing: the lamp still comes after the whole first room');
   console.log(bad ? `ASSET HURRY: ${bad} FAILED` : 'ASSET HURRY: PASS');
   process.exit(bad ? 1 : 0);
 })().catch(e => { console.error('FAIL', e); process.exit(1); });
