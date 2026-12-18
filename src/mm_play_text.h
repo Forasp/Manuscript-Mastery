@@ -35,7 +35,8 @@ void frame(float dt_ms, bool page, bool menu);
 
 // the words drawn now, a line each, as one would read them: for the tests
 const char* debug_text();
-const float* debug_plate();          // the prompt's plate: x, y, w, h in the 1920x1080 design
+const float* debug_plate();
+float debug_pill_foot();              // the held pill's bottom when a narrow screen sets it under the top band (-1: at the top)          // the prompt's plate: x, y, w, h in the 1920x1080 design
 
 // THE KEYS DRAWN THIS FRAME, for a finger (touch controls): the pill's, the prompt's and the spell chip's, each where its cap and its word stand, in
 // CSS pixels, with the key as it was written ("LMB", "F"; a pad's button while a pad is in use). None while a page or a menu has the floor
