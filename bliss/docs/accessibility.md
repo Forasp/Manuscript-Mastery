@@ -74,6 +74,22 @@ Every key is optional, and a kind with none of them is drawn exactly as above.
 - `blissCaptions.style(obj)` swaps the project's style at run time, for tools and tests. `null`
   gives the project's back. `blissCaptions.look(kind)` returns the look a kind is drawn in.
 
+### A height budget, for short screens
+
+`"captions": { "max_height": 0.18 }` caps how tall a stack of captions may be, as a share of the
+screen's height (0.05 to 0.6). There is none by default, and with none captions draw exactly as above.
+With a budget:
+
+- On a short screen (under 600 CSS px high), lines wrap at 90% of the width instead of 70%. A kind's
+  own `max_w` widens to 90% too.
+- A stack still taller than the budget is drawn smaller: its text, padding, corners and gaps shrink
+  together, a step at a time, until it fits.
+- The text never goes under `min_px`, the player's minimum text size, the presentation floor or 12 px.
+  The minimum wins over the budget, so a stack at its floor may stay taller than the budget.
+- The shrink is worked out once per set of captions and screen size, not every frame.
+  `blissCaptions.fit()` returns the last frame's `{ k, wide, h, budget }`: the shrink, the wrap
+  width, and the tallest stack and the budget in canvas px.
+
 ## Reduced motion
 
 `world_reduced_motion()` / `world_set_reduced_motion(on)`. It defaults to the player's OS setting
