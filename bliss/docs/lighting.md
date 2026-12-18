@@ -25,6 +25,7 @@ This page is the reference: what a project sets, what each component carries, wh
 | `lighting.cull_pixels` | `1` | an object smaller than this on screen (px, 0..16) is not drawn; 0 never culls for size |
 | `lighting.region_fit` | `true` | the sun's last cascade covers the drawn region when the region is the smaller (Big rooms). `room_fit`, its old name, is still read |
 | `lighting.texture_fetches` | `6` | material images fetched at once (1..32) — Texture streaming |
+| `lighting.asset_fetches` | `8` | meshes and materials fetched at once (1..32); `?assetfetches=N` for one run — Room-by-room streaming |
 | `lighting.texture_decodes` | `6` | material images decoded at once (1..32); a fetch slot is freed once the body is in — Texture streaming |
 | `lighting.decode_worker` | `true` | material images decoded in a worker, off the page's thread (`false`: on the page, as before; `?decodeworker=0` for one run) — Texture streaming |
 | `lighting.near_rooms` | `whole` | what a room near but not drawn gets: `whole`, or `first_sight` (meshes, materials and base maps) — Rooms ahead |

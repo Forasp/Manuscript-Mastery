@@ -1615,6 +1615,7 @@ const BlissLighting = (() => {
     // texture streaming: images in flight at once, and how long an unused material stays resident
     TQ.max = cfg.texture_fetches > 0 ? Math.min(32, Math.max(1, cfg.texture_fetches | 0)) : 6;
     ST.firstSight = cfg.near_rooms === 'first_sight';                    // (▸ Rooms ahead)
+    AQ.max = assetFetches(cfg, typeof location !== 'undefined' ? location.search : '');
     DQ.max = cfg.texture_decodes > 0 ? Math.min(32, Math.max(1, cfg.texture_decodes | 0)) : 6;
     ST.releaseMs = (cfg.texture_release_s >= 0 && cfg.texture_release_s !== undefined ? +cfg.texture_release_s : 30) * 1000;
     const changed = want.cascadeSize !== CFG.cascadeSize || want.cubeSize !== CFG.cubeSize || want.cubes !== CFG.cubes;
@@ -3194,11 +3195,18 @@ const BlissLighting = (() => {
   // A QUEUE: at most `max` requests in flight, the lowest `prio` first, transient failures retried.
   // Two of them: TQ for material images (texture_fetches, 6), AQ for the player shell's boot
   // assets — the project's .bmesh and .bmat files (2026-11-26: game.html fetched all 643 of the
-  // slice's at once; AQ_MAX, 8). Both obey the same rule; each counts its own.
+  // slice's at once; asset_fetches, 8). Both obey the same rule; each counts its own.
   const makeQueue = (max, what) => ({ max, what, active: 0, queue: [], seq: 0, sorted: true,
     stats: { requested: 0, loaded: 0, retries: 0, failed: 0, maxInFlight: 0, cancelled: 0 } });
   const TQ = makeQueue(6, 'texture');
+  // lighting.asset_fetches (2026-12-16): a file holds its place until the page's own thread has taken it in, so on a slow
+  // computer the number in flight, not the line, sets how many come a second; most so in a bundle, where the files come
+  // out of packs already here. ?assetfetches=N overrides it for one run (a before and after on one build)
   const AQ_MAX = 8;
+  const assetFetches = (cfg, search) => {
+    const q = /[?&]assetfetches=(\d+)/.exec(search || ''), n = q ? +q[1] : cfg && cfg.asset_fetches;
+    return n > 0 ? Math.min(32, Math.max(1, n | 0)) : AQ_MAX;
+  };
   const AQ = makeQueue(AQ_MAX, 'asset');
   // DECODES APART FROM THE FETCHES (2026-12-11, GH on the fresh wasm: play pop-in p95 3.0 s, of which the queue wait 3.1 s;
   // fetch p50 23 ms, body + decode p50 71 ms; the fetch gate never shut). A map held one of TQ's six slots through its
