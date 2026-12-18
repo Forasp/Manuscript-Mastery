@@ -231,4 +231,31 @@ static void play_check() {
         game::world_cmd_game(OP_PAUSE, g_pl, 0, 0, 0, 0);
         ticks(2);
     }
+    // ---- A NARROW SCREEN (844 x 390 at a UI scale of 1.6, fp-touch's picture): the held pill drops under the top band, centred, and the
+    //      prompt stands below it, or under the crosshair when the pale book would push it up past it; a wide screen is as before ----
+    {
+        bliss_set_viewport(844.f, 390.f, 1.f);
+        bliss_ui_set_player_scale(1.6f);
+        ticks(3);
+        play::held("A Catalogue of the Book-Treasures of the Abbey, XIX      [G] drop   [F] read");
+        float foot_band = 0.f;
+        for (const float top : { -1.f, 0.30f, 0.10f }) {
+            play::prompt("Shelf      [LMB] shelve it here", top);
+            play::frame(16.f, false, false);
+            const float pill = play::debug_pill_foot(), * q = play::debug_plate();
+            if (const int e = find_object("HUD Resource 0"); e >= 0) foot_band = bliss_ui_rect(e, 1) + bliss_ui_rect(e, 3);
+            std::printf("play, narrow: the pill's foot %.0f, the prompt at %.0f %.0f %.0f %.0f (the marker's top %.2f)\n", pill, q[0], q[1], q[2], q[3], top);
+            CHECK(pill > 200.f);
+            CHECK(q[1] >= pill + 15.f);
+            CHECK(q[1] >= 540.f + 16.f || q[1] + q[3] <= 540.f - 15.f);   // (clear of the crosshair, the design's middle)
+        }
+        (void)foot_band;
+        bliss_ui_set_player_scale(1.f);
+        bliss_set_viewport(1280.f, 720.f, 1.f);
+        ticks(3);
+        play::frame(16.f, false, false);
+        CHECK(play::debug_pill_foot() < 0.f);
+        play::held("");
+        play::prompt("", -1.f);
+    }
 }
