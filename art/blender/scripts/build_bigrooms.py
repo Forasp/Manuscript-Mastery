@@ -423,6 +423,24 @@ def build_spiral_iron(coll, hatch=False, name='SM_Stair_Spiral_Iron'):
     return ob
 
 
+def build_spiral_iron_lip(coll, name='SM_Stair_Spiral_Iron_Lip', edge=1.35):
+    """An iron landing plate from SM_Stair_Spiral_Iron's top tread to a deck whose edge runs square to the top tread's end,
+    `edge` m from the column (the Catalogue Hall's 6 m decks: 1.35, where the top tread stops 0.45 m short and a walk
+    dropped through). Placed with the spiral's own position and yaw; its top flush with the deck (the spiral's H), 4 cm
+    thick, from 0.75 m out to 5 cm under the deck, 1.6 m across (0.6 back past the column's line, 1.0 forward)."""
+    s = big()['spiral_stair']
+    H = s['rise']
+    ta = math.radians(0.85 * 360)                                     # the top tread's end: the deck lies this way
+    u = Vector((math.cos(ta), math.sin(ta), 0.0))
+    v = Vector((math.cos(ta - math.pi / 2), math.sin(ta - math.pi / 2), 0.0))   # across, toward the climb's start
+    pts = [u * a + v * b + Vector((0, 0, z)) for a in (0.75, edge + 0.05) for b in (-0.6, 1.0) for z in (H - 0.04, H)]
+    bm = bmesh.new()
+    hull(bm, pts, IRON)
+    ob = finish(name, bm, coll, smooth_angle=10)
+    mm.collider_hull('COL_' + name[3:], pts, coll)
+    return ob
+
+
 def build_ladder_fixed(coll, H=3.0, name='SM_Ladder_Fixed_3m'):
     """A fixed oak ladder to a gallery or hatch: H m (3, or 2.6 for the Memory Theatre's tiers), 0.55 m wide,
     leaning 10 degrees; origin at the foot, top at the gallery edge (+Y)."""
@@ -717,6 +735,7 @@ def modules():
         ('SM_Stair_Spiral_Iron_Hatch', lambda c: build_spiral_iron(c, hatch=True, name='SM_Stair_Spiral_Iron_Hatch')),
         ('SM_Stair_Grand_3m', build_grand_stair),
         ('SM_Stair_Spiral_Iron', build_spiral_iron),
+        ('SM_Stair_Spiral_Iron_Lip', build_spiral_iron_lip),
         ('SM_Ladder_Fixed_3m', build_ladder_fixed),
         ('SM_Ladder_Head', build_ladder_head),
         ('SM_Ladder_Fixed_2p6m', lambda c: build_ladder_fixed(c, H=2.6, name='SM_Ladder_Fixed_2p6m')),
