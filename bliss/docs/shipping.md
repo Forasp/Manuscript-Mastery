@@ -564,7 +564,15 @@ refused:
 - the game, and the build: the project and engine commits and the export time;
 - the time, the browser and its version, the screen;
 - the renderer and the WebGPU adapter (vendor, architecture, device), the WebGL2 renderer;
+- **Graphics**: the GPU in use (its model, and "built-in" for a laptop's integrated one), the tier and why
+  the auto-detect picked it, the first-run benchmark's steps, the render scale, the cap and the display's
+  step (▸ lighting.md, The auto-detect and the benchmark);
 - the JS and engine heaps, the tick, the recent errors and the last 300 log lines.
+
+**On demand** (2026-12-17): `?details=1` on the page shows the report over the running game, with Keep
+playing to close it (nothing is saved, the game goes on), so a player with a slow game can send the same
+report as one with an error. On a built-in GPU it adds the line for a laptop with two GPUs (Windows'
+Graphics settings). A game can open it too: `blissGraphics.details()`.
 
 It is **scrubbed**: query strings and fragments are dropped from every URL (room codes), e-mail
 addresses and long hex tokens are replaced, and lines are cut at 400 characters. It is never sent

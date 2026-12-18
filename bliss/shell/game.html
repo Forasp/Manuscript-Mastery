@@ -3856,6 +3856,7 @@ function gfxSave() {
   if (GFX.bench) o.bench = GFX.bench;
   if (GFX.detect) o.detect = GFX.detect;
   try { localStorage.setItem(GFX_STORE, JSON.stringify(o)); } catch (e) {}
+  gfxNote();
 }
 function gfxLoad() {
   try { const o = JSON.parse(localStorage.getItem(GFX_STORE) || 'null'); return o && (o.v === 1 || o.v === 2) ? o : null; }
@@ -3870,18 +3871,68 @@ function gfxDetect() {
   const mem = navigator.deviceMemory || 0, cores = navigator.hardwareConcurrency || 0;
   const v = String(info.vendor || '').toLowerCase(), arch = String(info.architecture || '').toLowerCase();
   const desc = String(info.description || '').toLowerCase();
+  const renderer = String(info.renderer || '');
   const integrated = v === 'intel' || /intel|uhd|iris/.test(desc) || v === 'qualcomm' || v === 'arm' ||
-                     /adreno|mali|powervr/.test(desc) || /^gen-/.test(arch);
+                     /adreno|mali|powervr/.test(desc) || /^gen-/.test(arch) || gfxBuiltInRadeon(v, desc + ' ' + renderer);
   let preset = 2, why = 'a discrete or Apple GPU';
   if (GL.backend !== 'webgpu') { preset = 0; why = 'no WebGPU (the WebGL2 fallback)'; }
   else if (info.isFallbackAdapter) { preset = 0; why = 'a software adapter'; }
   else if (mobile) { preset = 0; why = 'a phone or tablet'; }
   else if (mem && mem <= 2) { preset = 0; why = 'little memory'; }
-  else if (integrated) { preset = 1; why = 'an integrated GPU'; }
+  else if (integrated) { preset = 1; why = 'an integrated GPU' + (gfxAdapter().name ? ' (' + gfxAdapter().name + ')' : ''); }
   else if ((mem && mem <= 4) || (cores && cores <= 4)) { preset = 1; why = 'few cores or little memory'; }
-  GFX.detect = { preset, why, vendor: v, architecture: arch, description: desc, memory: mem, cores, mobile: !!mobile,
+  GFX.detect = { preset, why, vendor: v, architecture: arch, description: desc, renderer, memory: mem, cores, mobile: !!mobile,
                  backend: GL.backend };
   return preset;
+}
+// THE GPU IN USE, for a player's report and a Settings screen: { vendor, architecture, name, builtIn }. name is the
+// model from the WebGL2 renderer string ("AMD Radeon(TM) 610M"), or '' where the browser does not tell it.
+function gfxAdapter() {
+  const info = (typeof BlissWebGPU !== 'undefined' && BlissWebGPU.adapterInfo) || {};
+  const v = String(info.vendor || '').toLowerCase(), r = String(info.renderer || ''), desc = String(info.description || '');
+  const m = /^ANGLE \([^,]*,\s*(.+?)(?:\s+\(0x[0-9a-f]+\))?(?:\s+Direct3D.*|\s+OpenGL.*|\s+Vulkan.*|,.*)?\)?$/i.exec(r);
+  const name = (m ? m[1] : r || desc).trim();
+  const builtIn = v === 'intel' || v === 'qualcomm' || v === 'arm' || /intel|uhd|iris|adreno|mali|powervr/i.test(desc + ' ' + r) ||
+                  gfxBuiltInRadeon(v, desc + ' ' + r);
+  return { vendor: v, architecture: String(info.architecture || ''), name, builtIn: !!(v && builtIn) };
+}
+// what the details report says of the graphics (shell/bliss_diag.js ▸ Copy details): the GPU, the tier and why,
+// the benchmark's steps, the render scale and the cap. Set at every save (the benchmark's result included).
+function gfxNote() {
+  if (typeof BlissDiag === 'undefined' || !BlissDiag.setNote || !Module._bliss_graphics_version) return;
+  try {
+    const a = gfxAdapter(), s = gfxAll(), names = ['Low', 'Medium', 'High', 'Ultra'];
+    const tier = s.preset >= 0 ? names[s.preset] || s.preset : 'custom';
+    const b = GFX.bench, d = GFX.detect;
+    BlissDiag.setNote('Graphics', `${a.name || (a.vendor + ' ' + a.architecture).trim() || '?'}${a.builtIn ? ' (built-in)' : ''}; ` +
+      `${tier}` + (d ? `, detected ${names[d.preset]} (${d.why})` : '') +
+      (b ? (b.to >= 0 ? `, benchmark ${b.steps.map(x => names[x.preset] + ' ' + x.ms + ' ms (GPU ' + x.gpu + ')').join(' -> ')}` : ', benchmark running') : '') +
+      `; scale ${GFX.cur.toFixed(2)}${GFX.dyn ? ' dynamic' : ''}; cap ${GFX.cap || 'none'}; display step ${GFX.pacer ? GFX.pacer.refresh.toFixed(1) : GFX.refresh.toFixed(1)} ms`);
+  } catch (e) {}
+}
+// ?details=1: the details report on demand, over a running game (Keep playing closes it; nothing is saved)
+function gfxDetailsCard() {
+  if (typeof BlissDiag === 'undefined' || !BlissDiag.show) return;
+  gfxNote();
+  const a = gfxAdapter();
+  const msg = ['This page is the game\'s own report for a bug or a slow game. Copy details puts it on the clipboard; ' +
+               'paste it into your report. It names the browser, the graphics card and the game\'s settings, nothing of yours.'];
+  if (a.name) msg.push('Graphics card in use: ' + a.name + (a.builtIn ? ' (built into the processor).' : '.'));
+  BlissDiag.show('details', { title: 'Details for a report', message: msg, hints: a.builtIn ? [GFX_TWO_GPUS] : [],
+                              actions: [{ id: 'keep', label: 'Keep playing', primary: true, run: () => BlissDiag.hide() }] });
+}
+// THE HELP LINE for a slow game on a built-in GPU (a laptop with two GPUs runs the browser on the small one unless told)
+const GFX_TWO_GPUS = 'On a laptop with two graphics cards, Windows can give your browser the faster one: Settings, System, ' +
+                     'Display, Graphics; choose your browser and set it to High performance, then restart the browser.';
+// A LAPTOP'S BUILT-IN RADEON (2026-12-17): WebGPU names it only "amd" and its architecture, as it does a desktop
+// card, so High was picked and the first run played at ~25 fps (a Radeon 610M: ~40 ms a frame at High) until the
+// benchmark stepped down. Its model name (the WebGL2 renderer string, BlissWebGPU.adapterInfo.renderer) tells it
+// apart: "AMD Radeon(TM) Graphics", "Radeon(TM) 610M" / 780M / 890M (a number and M), "Radeon Vega 8 Graphics".
+// A discrete card is "Radeon RX ...", "Radeon Pro ..." or a number without the M.
+function gfxBuiltInRadeon(vendor, name) {
+  if (vendor !== 'amd' && !/\b(amd|radeon)\b/i.test(name)) return false;
+  if (/\bradeon\b[^,(]*\b(rx|pro)\b/i.test(name)) return false;
+  return /\bradeon(\(tm\))?\s+(vega\s+\d+\s+)?graphics\b/i.test(name) || /\bradeon(\(tm\))?\s+\d{3,4}m\b/i.test(name);
 }
 // THE STARTUP BENCHMARK (first run only): once the game is in and its frames have SETTLED (two
 // 30-frame windows in a row within 20% of each other: past the room-waking spike, 4 s at most), 90 drawn
@@ -3929,6 +3980,7 @@ function gfxBenchmark() {
 async function gfxBoot() {
   if (GFX.booted || !Module._bliss_graphics_version) return;
   GFX.booted = true;
+  GFX.detailsPending = new URLSearchParams(location.search).get('details') === '1';
   await rendererReady();
   const saved = gfxLoad();
   const tier = saved ? gfxTierOf(saved) : -1;
@@ -3997,6 +4049,7 @@ function gfxFrame(now) {
   GFX.refresh = Math.max(1000 / 240, Math.min(GFX.refresh + 0.005, iv));   // the display's frame, from the fastest seen
   GFX.ema = GFX.ema ? GFX.ema * 0.9 + iv * 0.1 : iv;
   if (GFX.benchPending && inGame && !BOOT_HOLD && !BOOT_COVER) { GFX.benchPending = false; gfxBenchmark(); }
+  if (GFX.detailsPending && inGame && !BOOT_HOLD && !BOOT_COVER) { GFX.detailsPending = false; gfxDetailsCard(); }
   // not while booting (under a game's cover too): the load's hitches are not the machine's speed (2 s into the game first)
   if (!inGame || BOOT_HOLD || BOOT_COVER) { GFX.nextEval = now + 2000; return; }
   if (!GFX.dyn || now < GFX.nextEval) return;
@@ -4091,7 +4144,9 @@ window.blissGraphics = { get: gfxAll, get detect() { return GFX.detect; }, get b
                          get pace() { return { refresh: GFX.pacer.refresh, every: GFX.pacer.every(GFX.cap), interval: gfxWant() }; }, get draws() { return GFX.draws; },
                          get resizes() { return GFX.resizes; }, get frameMs() { return GFX.ema; }, store: GFX_STORE,
                          // the GPU's own time a frame (ms; null with no timestamps), and a stand-in for it (tests)
-                         get gpuMs() { return gfxGpuMs(); }, gpuOverride(ms) { window.BLISS_GPU_OVERRIDE = ms === null ? undefined : +ms; } };
+                         get gpuMs() { return gfxGpuMs(); }, gpuOverride(ms) { window.BLISS_GPU_OVERRIDE = ms === null ? undefined : +ms; },
+                         // the GPU in use ({ vendor, architecture, name, builtIn }) and the line for a player on a built-in one
+                         get adapter() { return gfxAdapter(); }, twoGpusHint: GFX_TWO_GPUS, details: gfxDetailsCard };
 
 // ================================= boot ====================================
 function resize() {

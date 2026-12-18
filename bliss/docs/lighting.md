@@ -134,8 +134,23 @@ The first time a game runs on a device (nothing saved), the player page picks a 
 what it can see:
 - **Low:** no WebGPU (the WebGL2 fallback), a software adapter, a phone or tablet, or 2 GB of memory or less;
 - **Medium:** an integrated GPU (the adapter's vendor or description: Intel, Qualcomm, ARM, Adreno,
-  Mali), or 4 cores or fewer, or 4 GB of memory or less;
+  Mali; or a laptop's built-in Radeon, told by its model name), or 4 cores or fewer, or 4 GB of memory or less;
 - **High:** anything else (a discrete or Apple GPU). Ultra is never picked (it is left for tools and tests).
+
+**A built-in Radeon** (2026-12-17): WebGPU names an AMD GPU only by vendor and architecture ("amd",
+"rdna-2"), the same for a laptop's small built-in chip as for a desktop card, so such a laptop started on
+High at about 25 fps (a Radeon 610M: about 40 ms a frame) until the benchmark stepped it down. The page
+reads the GPU's model from the WebGL2 renderer string (`BlissWebGPU.adapterInfo.renderer`, kept only when
+it names the WebGPU adapter's vendor): "Radeon(TM) Graphics", "Radeon 610M" (a number and M) and "Radeon
+Vega 8 Graphics" are built in; "Radeon RX ..." and "Radeon Pro ..." are not.
+
+**The GPU in use** is `blissGraphics.adapter` (`{ vendor, architecture, name, builtIn }`). A laptop with
+two GPUs may run the browser on the built-in one whatever the page asks for (the WebGPU
+`powerPreference` changes nothing there, and which one it gets can change from one start of the browser
+to the next). A Settings screen can show the name, and on a built-in GPU the player's way out,
+`blissGraphics.twoGpusHint` (Windows' Graphics settings, the browser on High performance). The details
+report (▸ shipping.md, Copy details) has a **Graphics** line: the GPU, the tier and why it was picked, the
+benchmark's steps, the render scale, the cap and the display's step.
 
 Then, about 1.5 s into the game and once its frames have **settled** (two 30-frame windows in a
 row within 20% of each other, so the start room's waking spike is past; 4 s at most), it
