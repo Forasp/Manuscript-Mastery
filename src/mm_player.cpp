@@ -22,6 +22,8 @@
 #include "logic/hold.h"
 #include "logic/hold_art.h"
 #include "logic/spine_art.h"
+#include "logic/title_hold.h"
+#include "logic/passage_fade.h"
 
 #include "../bliss/game/game_actions.h"
 #include "../bliss/game/game_registry.h"
@@ -184,6 +186,7 @@ void panel_tab(int step) {                       // 0 bag, 1 crafting, 2 upgrade
     sfx_event("ui.click");
 }
 float g_frame_fade = 0.f;      // a portal journey's fade (presentation)
+PassageFade g_passage;         // ...and what it waits for: the room arrived in
 int g_sel_spell = -1, g_sel_verb = -1, g_sel_object = -1;     // presentation: what the keys compose / cast
 int g_spell_pick_serial = 0;                                   // presentation: N pressed (the HUD's spell line flashes)
 bool pressed(const bliss::InputSystem& in, unsigned short a);
@@ -1532,16 +1535,17 @@ int g_load_watch = 0;
 bool g_ngplus_after_load = false;
 // THE TITLE STAYS UP UNTIL THE SAVE IS THERE (Continue pressed within half a second of a fresh page's title: the title went at
 // once, and for a second or so the player saw a bare wall and the clock of a house not begun). 0 no load asked from the
-// title; 1 asked: the title holds, its Continue row saying so, and takes no press; 2 landed: it holds until what the keeper
-// will see is there to draw (world_view_ready: its meshes and their first textures; a fresh page is still fetching them for a
-// second or two), 8 s at the most. A load that fails leaves the title up, with the reason
+// title; 1 asked: the title holds, the row pressed saying so, and takes no press; 2 landed (New Game: begun, with nothing to
+// load): it holds until all of the room is there to draw, whichever way the keeper turns (world_regions_ready: its meshes and
+// their first textures), or until the wait is given up (logic/title_hold.h). A load that fails leaves the title up, with the
+// reason
 int g_title_loading = 0;
+int g_title_loading_row = 0;                     // the row that says so: the one pressed
+TitleHold g_title_hold;
 const char* g_title_failed = nullptr;             // why the last one asked did not load, in a word or two: on the Continue row until another is asked
-double g_title_landed_ms = 0.0;
 // THE HOUSE BEHIND THE TITLE IS THE SAVE (Save and quit has just gone to the title, and nothing has been loaded since): Continue
 // shows it at once, as it always has, and loads the save under it; there is nothing to wait for
 bool g_behind_is_save = false;
-constexpr double TITLE_HOLD_MS = 8000.0;
 // nullptr: saved; else why not, in a sentence (said on the HUD here, and in the shell's message: page_hook)
 const char* quick_save() {
     static char why[160];
@@ -2072,7 +2076,7 @@ bool mm_frame(double now_ms, float dt) {
             // A SAVE MADE FROM THE PAUSE CARD (Save and quit, the usual one) HOLDS A PAUSED HOUSE: played on from, its clock
             // and its run timer stood still until the card was opened and closed again. It runs, unless a card is up here
             if (!g_pause_open && g_title != 1) game::world_cmd_game(OP_PAUSE, body_for_slot(0), 0, 0, 0, 0);
-            if (g_title_loading) { g_title_loading = 2; g_title_landed_ms = now_ms; game::world_cmd_game(OP_PAUSE, body_for_slot(0), 1, 0, 0, 0); }
+            if (g_title_loading) { g_title_loading = 2; g_title_hold.begin(now_ms); game::world_cmd_game(OP_PAUSE, body_for_slot(0), 1, 0, 0, 0); }
             title_ngplus_landed(now_ms);                 // (its new run is begun behind the title too)
         }
         else if (--g_load_watch == 0 && g_title_loading) {
@@ -2103,6 +2107,7 @@ bool mm_frame(double now_ms, float dt) {
     action_ids();
     const bliss::InputSystem& in = *game::player_input();
     PlayerState* p = state_of<PlayerState>(T.player, pe);
+    next_rooms_frame(pe, now_ms, g_scene_epoch, g_title != 1);
     send_run(pe);
     replay_frame();
     if (replay_playing()) L.synced = false;                   // a replay: the camera follows the body
@@ -2198,17 +2203,23 @@ bool mm_frame(double now_ms, float dt) {
             // (no pointer request here: one the browser refuses reads as the lock lost, which opened the pause card; the
             //  first click takes the view, "Click to look around." saying so: writing's checklist, 2026-11-28)
         };
-        // a load asked from here: the title holds until it has landed and been drawn a few frames
-        auto load_behind = [&](auto&& ask) {
+        // a load asked from here: the title holds until it has landed and its room is in
+        auto load_behind = [&](int row, auto&& ask) {
             g_title_card = g_title_credits = false;
             g_title_failed = nullptr;
             ask();
             if (g_load_watch <= 0) g_title_failed = "couldn't be read";
             g_title_loading = g_load_watch > 0 ? 1 : 0;
+            g_title_loading_row = row;
         };
         bool admitted = false;
         if (g_title_loading) {
-            if (g_title_loading > 1 && !g_run.active && (game::world_view_ready() || now_ms - g_title_landed_ms > TITLE_HOLD_MS)) close_title();
+            if (g_title_loading > 1) {
+                int done = 0, total = 0;
+                const bool in = game::world_regions_ready(&done, &total);
+                if (g_run.active) g_title_hold.begin(now_ms);             // (a New Game Plus run being begun: not the room's time)
+                else if (g_title_hold.over(now_ms, in, done, total)) close_title();
+            }
         } else if (sound_panel_open()) {
             // Settings has the keys and the pointer (sound_panel_frame below). BACK TO THE TITLE: Esc or the pad's B here;
             // Back or a click off the panel there (the live build froze here: Settings opened from the title under the title's own screen, and nothing
@@ -2231,7 +2242,12 @@ bool mm_frame(double now_ms, float dt) {
             else if (m_ok || clicked) {
                 game::world_cmd_game(OP_DIFFICULTY, pe, g_title_card_sel, 0, 0, 0);
                 g_behind_is_save = false;
-                close_title();
+                // the house is there already, standing still behind the title; its room may not be (a fresh page)
+                g_title_card = false;
+                g_title_failed = nullptr;
+                g_title_loading = 2;
+                g_title_loading_row = 1;
+                g_title_hold.begin(now_ms);
             }
         } else {
             int s = g_title_sel;
@@ -2245,12 +2261,12 @@ bool mm_frame(double now_ms, float dt) {
                 if (s == 0) {                      // Continue: an older save is refused here, the title kept open
                     if (const char* no = quick_load_refusal()) { message(MSG_WARN, "%s", no); g_title_failed = "couldn't be read"; }
                     else if (g_behind_is_save) { g_title_failed = nullptr; close_title(); quick_load(); }
-                    else load_behind([] { quick_load(); });
+                    else load_behind(0, [] { quick_load(); });
                 }
                 else if (s == 1) { g_title_card = true; g_title_card_sel = 1; }
                 else if (s == 2) {                 // New Game Plus: the save's own run, once it has finished (above)
                     if (const char* no = quick_load_refusal()) { message(MSG_WARN, "%s", no); g_title_failed = "couldn't be read"; }
-                    else load_behind([] { title_ngplus_choose(); });
+                    else load_behind(2, [] { title_ngplus_choose(); });
                 }
                 else if (s == 3) coop_join_set_open(true);
                 else if (s == 4) sound_panel_set_open(true);
@@ -2263,7 +2279,7 @@ bool mm_frame(double now_ms, float dt) {
             }
             if (pressed(in, A.import_save)) save_import();
         }
-        if (imported) { imported = false; g_behind_is_save = false; load_behind([] { quick_load(); }); }
+        if (imported) { imported = false; g_behind_is_save = false; load_behind(0, [] { quick_load(); }); }
     }
     if (g_title != 1) {
         auto set_pause = [&](bool on) {
@@ -2334,14 +2350,29 @@ bool mm_frame(double now_ms, float dt) {
         coop_pause_frame(in, g_pause_open && !sound_panel_open() && !g_controls_open);   // its host line (M / Y: open the house)
         if (imported) { set_pause(false); quick_load(); }             // an import finished: it is played at once
     }
+    // ---- a portal journey: face into the room arrived in, and fade up from black once that room is in (presentation;
+    //      logic/passage_fade.h). While it waits the look, the walk and every action key are held, as under a menu (`typing`, below),
+    //      and Esc still brings the pause card, over the black (mm_hud.cpp)
+    {
+        static int seen_travels = -1;
+        if (seen_travels >= 0 && p->travels != seen_travels) {
+            L.yaw = float(double(u32(p->yaw)) / 4294967296.0 * 6.283185307179586);
+            L.pitch = 0;
+            L.last_yaw = u32(p->yaw);
+            g_passage.begin(now_ms);
+        }
+        seen_travels = p->travels;
+        const bool in_now = g_passage.asks() && game::world_regions_ready(nullptr, nullptr);
+        g_frame_fade = g_passage.step(now_ms, dt_ms, in_now, text_quick() ? 150.f : 450.f);   // 0.45 s up from black (0.15 quick)
+    }
     const bool settings_keys = sound_panel_frame(in, dt_ms);   // (Pause > Settings: it has the keys while it is open)
     // THE LEARNED CARD (mm_settings.cpp): an ability this keeper has just come to know, once, over the game; it waits for any
     // menu, the title and the reader to close, and holds the keys while it is up
     const bool learned_keys = learned_popup_frame(in, pe, settings_keys || g_title == 1 || g_title_card || g_pause_open ||
                                                   g_controls_open || coop_join_open() || g_bag_open || g_craft_open || g_upgrade_open ||
-                                                  g_run_panel || g_journal || p->reading >= 0 || game::world_ui_focus() >= 0 ||
+                                                  g_passage.waiting || g_run_panel || g_journal || p->reading >= 0 || game::world_ui_focus() >= 0 ||
                                                   (library() && library()->turning));   // (not over the Turning: the next turn shows it)
-    const bool typing = settings_keys || learned_keys || g_pause_open || g_title == 1 || game::world_ui_focus() >= 0;
+    const bool typing = settings_keys || learned_keys || g_pause_open || g_title == 1 || g_passage.waiting || game::world_ui_focus() >= 0;
     const bool blind = typing || full_menu_open();        // (a menu over the whole screen: the keeper stands still under it)
     {   // the nav layer while a menu holds the screen (above); off in play, so the pad's buttons are the game's actions
         const bool want_nav = g_title == 1 || g_pause_open || settings_keys || g_bag_open || g_craft_open || g_upgrade_open || g_run_panel;
@@ -2385,21 +2416,6 @@ bool mm_frame(double now_ms, float dt) {
         L.last_yaw = yb;
         L.last_pitch = pb;
         L.last_send_ms = now_ms;
-    }
-
-    // ---- a portal journey: face into the room arrived in, and fade up from black (presentation) ----
-    {
-        static int seen_travels = -1;
-        static float fade = 0.f;
-        if (seen_travels >= 0 && p->travels != seen_travels) {
-            L.yaw = float(double(u32(p->yaw)) / 4294967296.0 * 6.283185307179586);
-            L.pitch = 0;
-            L.last_yaw = u32(p->yaw);
-            fade = 1.f;
-        }
-        seen_travels = p->travels;
-        fade = fade > 0.f ? fade - dt_ms / (text_quick() ? 150.f : 450.f) : 0.f;   // 0.45 s up from black (0.15 quick)
-        g_frame_fade = fade > 0.f ? fade : 0.f;
     }
 
     // ---- camera: the body's drawn position, the sim's eye height, the local look ----
@@ -2788,7 +2804,7 @@ bool mm_frame(double now_ms, float dt) {
         //  too -- has the captions along the bottom under it as the menus do, or a voice's lines stand over its middle rows)
         // (and on a narrow screen in play: the prompt stands under the crosshair, where the captions would)
         if (!full_menu_open() && (g_pause_open || g_title_card || g_title_credits || g_controls_open || sound_panel_open() || play::narrow_now()))
-            game::world_captions_band(0.985f);
+            game::world_captions_band(0.995f);             // (lower than a menu's: a stack of two lines and a sound stays under the card)
         menu_upgrades(in, pe, p, g_upgrade_open, &close);
         if (close) full_menu_close();
     }
@@ -2925,6 +2941,8 @@ bool pause_card_open() { return g_pause_open; }
 bool any_menu_open() { return menu_open_now(); }
 bool title_open() { return g_title == 1; }
 bool title_loading() { return g_title == 1 && g_title_loading > 0; }
+int title_loading_row() { return title_loading() ? g_title_loading_row : -1; }
+int title_loading_percent() { return g_title_loading > 1 ? g_title_hold.percent() : -1; }
 const char* title_load_failed() { return g_title_failed; }
 int hud_stamp() { return g_scene_epoch * 4 + int(game::W_comps().instance_count(u32(T.hud))); }
 bool hold_ready(int kind) { return kind > 0 && kind < 32 && (g_holds >> kind & 1u); }
@@ -3390,6 +3408,48 @@ extern "C" EMSCRIPTEN_KEEPALIVE int mm_debug_mark_home(int item, int whole_room)
 }
 // (every e2e that reads the HUD: the words of the text in play, as given, a line each -- its nodes hold them in pieces)
 extern "C" EMSCRIPTEN_KEEPALIVE const char* mm_debug_play_text() { return mm::play::debug_text(); }
+// (the probes that walk the house through its real doors, as a keeper who earned each would: a flag set, an ability known by every
+//  body, or a door's whole lock made to hold -- its flags set and its abilities known, the doors it names opened the same way.
+//  Returns how many of the lock's terms it could not make true (a puzzle, a room's restoration, ...): 0 the door now opens; -1 no such door)
+namespace {
+void debug_know(uint32_t h) {
+    using namespace mm;
+    auto& comps = game::W_comps();
+    for (u32 i = 0, n = comps.instance_count(u32(T.player)); i < n; ++i) {
+        auto* p = static_cast<PlayerState*>(comps.instance_state(u32(T.player), i));
+        bool has = false;
+        for (i32 x : p->spells) has = has || x == i32(h);
+        if (!has) for (i32& x : p->spells) if (!x) { x = i32(h); break; }
+    }
+}
+int debug_hold(int node, int depth) {
+    using namespace mm;
+    const Catalog& cat = catalog();
+    if (node < 0 || depth > 8) return 0;
+    const CondNode& c = cat.conds.nodes[node];
+    int left = 0;
+    switch (c.op) {
+    case C_TRUE: return 0;
+    case C_ALL: case C_ANY: case C_COUNT:
+        for (int k = 0; k < c.kid_count; ++k) left += debug_hold(cat.conds.kids[c.first_kid + k], depth + 1);
+        return left;
+    case C_FLAG: library_set_flag(cat.names.at(c.a)); return 0;
+    case C_KNOWS: debug_know(uint32_t(c.a)); return 0;
+    case C_DOOR_OPEN: {
+        const int d = cat.find_door_hash(fact_hash(cat.names.at(c.a)));
+        return d >= 0 ? debug_hold(cat.doors[d].lock, depth + 1) : 1;
+    }
+    default: return 1;
+    }
+}
+}  // namespace
+extern "C" EMSCRIPTEN_KEEPALIVE void mm_debug_flag(const char* name) { if (name && *name) mm::library_set_flag(name); }
+extern "C" EMSCRIPTEN_KEEPALIVE void mm_debug_ability(const char* id) { if (id && *id) debug_know(mm::fact_hash(id)); }
+extern "C" EMSCRIPTEN_KEEPALIVE int mm_debug_door_unlock(const char* door_id) {
+    using namespace mm;
+    const int d = door_id ? catalog().find_door_hash(fact_hash(door_id)) : -1;
+    return d < 0 ? -1 : debug_hold(catalog().doors[d].lock, 0);
+}
 extern "C" EMSCRIPTEN_KEEPALIVE int mm_debug_play_canvas() { return mm::menu::play_canvas(); }
 // (e2e_mark_shelf: Mark Shelf's last upgrade, given; and how much is marked, a MarkWhat, 0 nothing)
 extern "C" EMSCRIPTEN_KEEPALIVE int mm_debug_mark_case(int give) {

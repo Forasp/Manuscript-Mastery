@@ -442,7 +442,7 @@ const BlissWebGPU = (() => {
   // stops. The exposure eases toward it in log space: `up_s` (seconds) when it must brighten (the
   // eye opening to the dark: slow) and `down_s` when it must darken. It stays on the GPU (a
   // 16-byte buffer the composites read), so nothing waits for a readback. Off (the default), the
-  // buffer holds 1. The composites multiply: the scene's own exposure (the day's, a room's mood)
+  // buffer holds 1. The composites multiply: the scene's own exposure (the day's, a region's grade)
   // × this × the grade's (world_grade "exposure"), so an ending's fade still reads.
   const WGSL_AE = /* wgsl */`
     struct AEU { dt: f32, key: f32, minE: f32, maxE: f32, upS: f32, downS: f32, reset: f32, comp: f32,
@@ -987,7 +987,8 @@ const BlissWebGPU = (() => {
         S.hasTimestamps = wantTs;
         // what the page may know of the GPU (vendor, architecture): the graphics auto-detect reads it
         try { const i = adapter.info || {}; S.adapterInfo = { vendor: i.vendor || '', architecture: i.architecture || '',
-              description: i.description || '', isFallbackAdapter: !!(i.isFallbackAdapter || adapter.isFallbackAdapter) }; }
+              description: i.description || '', isFallbackAdapter: !!(i.isFallbackAdapter || adapter.isFallbackAdapter),
+              renderer: adapterRenderer(i.vendor) }; }
         catch (e) { S.adapterInfo = {}; }
         if (wantTs) {
           // GPU PASS TIMING for the editor's profiler: two timestamps per pass,
@@ -1787,6 +1788,21 @@ const BlissWebGPU = (() => {
     return draws;
   }
 
+  // THE GPU'S NAME (2026-12-17): a WebGPU adapter tells only its vendor and architecture ("amd", "rdna-2"),
+  // which a laptop's small built-in Radeon shares with a desktop card. The WebGL2 renderer string names the
+  // model ("ANGLE (AMD, AMD Radeon(TM) 610M ...)"); the auto-detect reads it to tell a built-in GPU, and the
+  // details report shows it. Kept only when it names the same vendor as the WebGPU adapter (a machine with
+  // two GPUs could, in principle, give WebGL the other one); '' otherwise.
+  function adapterRenderer(vendor) {
+    let r = '';
+    try { r = typeof BlissDiag !== 'undefined' && BlissDiag.renderer ? BlissDiag.renderer() : ''; } catch (e) { r = ''; }
+    r = String(r || '');
+    const v = String(vendor || '').toLowerCase();
+    if (!r || !v || r === 'none' || r === 'unknown') return '';
+    const names = { amd: /\b(amd|ati|radeon)\b/i, nvidia: /\bnvidia|geforce|quadro|rtx\b/i, intel: /\bintel\b/i, apple: /\bapple\b/i,
+                    qualcomm: /qualcomm|adreno/i, arm: /\barm\b|mali/i };
+    return names[v] && !names[v].test(r) ? '' : r;
+  }
   // Editor profiler hooks. setGpuTiming(fn) turns pass timing on (fn receives
   // (frameTag, {pass: ms}) a frame or two later, like the GL path's queries);
   // null turns it off. beginGpuFrame(tag) names the frame about to render.

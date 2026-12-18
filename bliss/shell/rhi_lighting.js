@@ -55,8 +55,8 @@ const BlissLighting = (() => {
   const OUTLINE_PASS = PASS_NAMES.indexOf('gpu.outline');
   // project.json "lighting": { cascade_size, cube_size, shadow_lights } — the shell passes it
   // through configure(); the shadow budget itself is enforced on the C++ side.
-  // and (2026-11-26, big rooms) { lod_bias, cull_pixels, room_fit, shadow_updates }
-  const CFG = { cascadeSize: 1024, cubeSize: 512, cubes: 4, shaftSteps: 16, lodBias: 1, cullPixels: 1, roomFit: true };
+  // and (2026-11-26, big rooms) { lod_bias, cull_pixels, region_fit (was room_fit), shadow_updates }
+  const CFG = { cascadeSize: 1024, cubeSize: 512, cubes: 4, shaftSteps: 16, lodBias: 1, cullPixels: 1, regionFit: true };
   const SHADOW_SLOTS_MAX = 32;                                // render_lights.inc's SHADOW_SLOTS_MAX
   const A = { ready: false, failed: false, dev: null, S: null, stats: {} };
 
@@ -1567,6 +1567,8 @@ const BlissLighting = (() => {
     if (cfg.image_yuv !== undefined) PIX.yuvOn = !!cfg.image_yuv;
     // a JPEG's path: 'yuv' (its planes, made RGB on the GPU; the default), 'rgba' (copyTo's bytes), 'bitmap' (an ImageBitmap)
     if (typeof cfg.image_jpeg === 'string') { PIX.jpeg = cfg.image_jpeg; PIX.yuvOn = cfg.image_jpeg === 'yuv'; }
+    // THE DECODE WORKER (▸ wkDecode): lighting.decode_worker (true; false = maps decoded on the page, as before)
+    if (cfg.decode_worker !== undefined && !cfg.decode_worker) WK.on = false;
     // THE UPLOAD THROTTLE (rhi_webgpu ▸ the upload throttle): lighting.upload_held_mb (96) decoded maps waiting for
     // their copy before the fetch queue pauses, lighting.upload_transient_mb (64) full-size copies in flight
     // THE IN-FLIGHT UPLOAD BUDGET, ONE SWITCH (the lead, 2026-12-13: the GPU peak follows a room change's upload burst):
@@ -1591,7 +1593,7 @@ const BlissLighting = (() => {
                    // an object smaller than this many pixels on screen is not drawn (0 = never culled for size)
                    cullPixels: cfg.cull_pixels === undefined ? 1 : Math.max(0, Math.min(16, +cfg.cull_pixels || 0)),
                    // the sun's last cascade covers the drawn room when the room is the smaller
-                   roomFit: cfg.room_fit === undefined ? true : !!cfg.room_fit,
+                   regionFit: (v => v === undefined ? true : !!v)(cfg.region_fit === undefined ? cfg.room_fit : cfg.region_fit),   // (room_fit: its old name)
                    // 1 full shading (metals reflect the room, sheen, clearcoat), 0 simple (the graphics settings' Low)
                    shading: cfg.shading === 0 ? 0 : 1,
                    // SMALL CASTERS (2026-11-28, docs/lighting.md ▸ Small props at scale): a caster whose bounding
@@ -1612,6 +1614,8 @@ const BlissLighting = (() => {
                    prepassAuto: cfg.prepass_instances > 0 ? Math.min(1e6, Math.max(1, cfg.prepass_instances | 0)) : 1000 };
     // texture streaming: images in flight at once, and how long an unused material stays resident
     TQ.max = cfg.texture_fetches > 0 ? Math.min(32, Math.max(1, cfg.texture_fetches | 0)) : 6;
+    ST.firstSight = cfg.near_rooms === 'first_sight';                    // (▸ Rooms ahead)
+    AQ.max = assetFetches(cfg, typeof location !== 'undefined' ? location.search : '');
     DQ.max = cfg.texture_decodes > 0 ? Math.min(32, Math.max(1, cfg.texture_decodes | 0)) : 6;
     ST.releaseMs = (cfg.texture_release_s >= 0 && cfg.texture_release_s !== undefined ? +cfg.texture_release_s : 30) * 1000;
     const changed = want.cascadeSize !== CFG.cascadeSize || want.cubeSize !== CFG.cubeSize || want.cubes !== CFG.cubes;
@@ -1723,6 +1727,8 @@ const BlissLighting = (() => {
     const o = d && typeof d.opacity === 'number' && isFinite(d.opacity) ? d.opacity : 1;
     return Math.max(0, Math.min(1, o));
   }
+  // casts no shadow: a flame or a lamp's glass whose .bmat says so, or a pane more clear than not
+  const castsNone = d => !!d && (d.cast_shadows === false || glassOpacity(d) < 0.5);
   // a material's regions: .bmat "regions": ["<material>", "<material>"] (at most two; a region's own
   // regions are not followed). [region 1 or null, region 2 or null]
   function regionMats(mat) {
@@ -2092,7 +2098,7 @@ const BlissLighting = (() => {
       const mt = X.material(c);
       const op = mt && mt.def ? glassOpacity(mt.def) : 1;
       glassOp[c] = op;
-      noCast[c] = (mt && mt.def && mt.def.cast_shadows === false) || op < 0.5 ? 1 : 0;
+      noCast[c] = mt && castsNone(mt.def) ? 1 : 0;
     }
     frustumPlanes(_vp);
     // the animated instances' joint palettes (docs/animation.md), then what rides their sockets
@@ -2158,7 +2164,7 @@ const BlissLighting = (() => {
     if (sunShadows) {
       const sf = [Ls[sun + 8], Ls[sun + 9], Ls[sun + 10]];
       A.cascN = cascades(EYE, basis, X.fovY, aspect, sf, Math.max(2, Ls[sun + 17]), _casc, _splits, _texels,
-                         CFG.roomFit ? room : null);
+                         CFG.regionFit ? room : null);
     } else { _splits[0] = _splits[1] = _splits[2] = -1; A.cascN = 0; }
     fu[64] = sunShadows ? _splits[0] : -1; fu[65] = sunShadows ? _splits[1] : -1; fu[66] = sunShadows ? _splits[2] : -1;
     fu[67] = CFG.cubeSize;
@@ -3189,11 +3195,18 @@ const BlissLighting = (() => {
   // A QUEUE: at most `max` requests in flight, the lowest `prio` first, transient failures retried.
   // Two of them: TQ for material images (texture_fetches, 6), AQ for the player shell's boot
   // assets — the project's .bmesh and .bmat files (2026-11-26: game.html fetched all 643 of the
-  // slice's at once; AQ_MAX, 8). Both obey the same rule; each counts its own.
+  // slice's at once; asset_fetches, 8). Both obey the same rule; each counts its own.
   const makeQueue = (max, what) => ({ max, what, active: 0, queue: [], seq: 0, sorted: true,
     stats: { requested: 0, loaded: 0, retries: 0, failed: 0, maxInFlight: 0, cancelled: 0 } });
   const TQ = makeQueue(6, 'texture');
+  // lighting.asset_fetches (2026-12-16): a file holds its place until the page's own thread has taken it in, so on a slow
+  // computer the number in flight, not the line, sets how many come a second; most so in a bundle, where the files come
+  // out of packs already here. ?assetfetches=N overrides it for one run (a before and after on one build)
   const AQ_MAX = 8;
+  const assetFetches = (cfg, search) => {
+    const q = /[?&]assetfetches=(\d+)/.exec(search || ''), n = q ? +q[1] : cfg && cfg.asset_fetches;
+    return n > 0 ? Math.min(32, Math.max(1, n | 0)) : AQ_MAX;
+  };
   const AQ = makeQueue(AQ_MAX, 'asset');
   // DECODES APART FROM THE FETCHES (2026-12-11, GH on the fresh wasm: play pop-in p95 3.0 s, of which the queue wait 3.1 s;
   // fetch p50 23 ms, body + decode p50 71 ms; the fetch gate never shut). A map held one of TQ's six slots through its
@@ -3271,9 +3284,113 @@ const BlissLighting = (() => {
     if (!l) BUFPOOL.bySize.set(n, l = []);
     l.push(a); BUFPOOL.bytes += n; BUFPOOL.given++;
   };
-  const pixelImage = (data, w, h) => ({ width: w, height: h, data, close() { const d = this.data; this.data = null; if (d) bufGive(d); } });
-  const yuvImage = (data, layout, w, h, limited) => ({ width: w, height: h, yuv: { data, layout, cw: (w + 1) >> 1, ch: (h + 1) >> 1, limited },
-                                                       close() { const y = this.yuv; this.yuv = null; if (y && y.data) bufGive(y.data); } });
+  // give: where a closed image's bytes go back to (BUFPOOL here, or the decode worker's pool for the bytes it made)
+  const pixelImage = (data, w, h, give) => ({ width: w, height: h, data, close() { const d = this.data; this.data = null; if (d) (give || bufGive)(d); } });
+  const yuvImage = (data, layout, w, h, limited, give) => ({ width: w, height: h, yuv: { data, layout, cw: (w + 1) >> 1, ch: (h + 1) >> 1, limited },
+                                                       close() { const y = this.yuv; this.yuv = null; if (y && y.data) (give || bufGive)(y.data); } });
+  // THE DECODE WORKER (2026-12-17, the slow-frame probe: entering a room, 67-79 % of the slow frames' extra time was the
+  // page's tasks between frames while 20-37 MB of maps a frame landed: the decoder's frames copied out (copyTo) and the
+  // promise work around them, on the page's thread). The same decode, in one worker: ImageDecoder, then copyTo as RGBA
+  // bytes or as YUV planes, or an ImageBitmap (the bitmap path, or copyTo's own failure), each as on the page, sent back
+  // by transfer. The page gets the same images (pixelImage, yuvImage, an ImageBitmap) and so does everything after.
+  // WHAT IS DECODED NEXT stays the page's (DQ, decPump: the most urgent waiting first): the worker is handed one job per
+  // free DQ slot, so it never holds more than DQ.max, and a priority changed while bytes wait (tqSetPrio, a room ahead
+  // drawn) still counts. The bytes a closed image held go back to the worker's own pool (BUFPOOL's sizes and caps).
+  // Off: lighting.decode_worker false, or ?decodeworker=0 for one run; a worker that cannot decode (no ImageDecoder
+  // there) or fails is let go of, and the page decodes as before. Counted in stats.imagePath.worker.
+  const WK = { on: true, w: null, ready: null, broken: '', next: 1, jobs: new Map(), done: 0, failed: 0, given: 0, ms: 0,
+              // the worker's memory, as the page knows it (BlissDiag counts it): its pool at its last reply, the bytes given
+              // back since, and the files sent and not yet answered
+              pool: 0, givenSince: 0, inBytes: 0 };
+  try { if (/[?&]decodeworker=0(&|$)/.test(location.search || '')) WK.on = false; } catch (e) {}
+  const WK_SRC = `'use strict';
+const OPTS = { colorSpaceConversion: 'none', premultiplyAlpha: 'none' };
+const POOL = { bySize: new Map(), bytes: 0, max: 64 * 1048576, perSize: 8 };
+const take = n => { const l = POOL.bySize.get(n); if (l && l.length) { POOL.bytes -= n; return new Uint8Array(l.pop()); } return new Uint8Array(n); };
+const give = b => { const n = b.byteLength; let l = POOL.bySize.get(n);
+  if (POOL.bytes + n > POOL.max || (l && l.length >= POOL.perSize)) return; if (!l) POOL.bySize.set(n, l = []); l.push(b); POOL.bytes += n; };
+const yuvOk = image => { if (image.format !== 'I420') return [false, '']; const cs = image.colorSpace || {};
+  const ok = !cs.matrix || cs.matrix === 'bt470bg' || cs.matrix === 'smpte170m'; return [ok, ok ? '' : cs.matrix + ' fullRange ' + cs.fullRange]; };
+self.onmessage = async ev => {
+  const m = ev.data;
+  if (m.give) { give(m.give); return; }
+  if (m.hello) { self.postMessage({ hello: true, decoder: typeof ImageDecoder !== 'undefined' && typeof VideoFrame !== 'undefined' }); return; }
+  const t0 = performance.now(), out = { id: m.id };
+  let dec = null, image = null;
+  try {
+    dec = new ImageDecoder({ data: m.bytes, type: m.type, colorSpaceConversion: 'none', premultiplyAlpha: 'none' });
+    image = (await dec.decode()).image;
+    const w = image.visibleRect ? image.visibleRect.width : image.displayWidth, h = image.visibleRect ? image.visibleRect.height : image.displayHeight;
+    out.w = w; out.h = h;
+    if (m.mode !== 'bitmap' && typeof image.copyTo === 'function') {
+      try {
+        const [yuv, other] = m.yuv ? yuvOk(image) : [false, ''];
+        if (other) out.yuvOther = other;
+        if (yuv) {
+          const data = take(image.allocationSize()), layout = await image.copyTo(data);
+          out.kind = 'yuv'; out.data = data; out.layout = layout; out.limited = !!(image.colorSpace && image.colorSpace.fullRange === false);
+        } else {
+          const data = take(w * h * 4); await image.copyTo(data, { format: 'RGBA' });
+          out.kind = 'rgba'; out.data = data;
+        }
+      } catch (e) { out.copyFailed = image.format + ': ' + (e && e.message || e); }
+    }
+    if (!out.kind) { out.kind = 'bitmap'; out.bmp = await createImageBitmap(image, OPTS); }
+  } catch (e) { out.kind = ''; out.err = String(e && e.message || e); }
+  finally { try { if (image) image.close(); } catch (e) {} try { if (dec) dec.close(); } catch (e) {} }
+  out.ms = performance.now() - t0; out.pool = POOL.bytes;
+  self.postMessage(out, out.data ? [out.data.buffer] : out.bmp ? [out.bmp] : []);
+};`;
+  function wkStart() {
+    if (WK.ready || !WK.on) return WK.ready;
+    WK.ready = new Promise(res => {
+      try {
+        const url = URL.createObjectURL(new Blob([WK_SRC], { type: 'text/javascript' }));
+        WK.w = new Worker(url); URL.revokeObjectURL(url);
+        const dead = why => {
+          if (WK.broken) return;
+          WK.broken = why; WK.on = false;
+          console.info('[bliss] the decode worker is off (' + why + '): maps are decoded on the page');
+          for (const j of WK.jobs.values()) j.rej(new Error('decode worker: ' + why));
+          WK.jobs.clear(); WK.inBytes = 0; WK.pool = 0; WK.givenSince = 0; try { WK.w.terminate(); } catch (e) {} res(false);
+        };
+        WK.w.onerror = e => dead((e && e.message) || 'error');
+        WK.w.onmessage = ev => {
+          const m = ev.data;
+          if (m.hello) { WK.answered = true; if (m.decoder) res(true); else dead('no ImageDecoder in a worker'); return; }
+          const j = WK.jobs.get(m.id); if (!j) return;
+          WK.jobs.delete(m.id); WK.ms += m.ms || 0; WK.inBytes -= j.nb || 0;
+          if (m.pool !== undefined) { WK.pool = m.pool; WK.givenSince = 0; }
+          if (m.err) { WK.failed++; j.rej(new Error(m.err)); } else { WK.done++; j.res(m); }
+        };
+        WK.w.postMessage({ hello: true });
+        setTimeout(() => { if (!WK.answered) dead('no answer in 10 s'); }, 10000);
+      } catch (e) { WK.broken = String(e && e.message || e); WK.on = false; res(false); }
+    });
+    return WK.ready;
+  }
+  // a buffer the worker made, back to its pool once its image is closed (its bytes already written to the GPU)
+  const wkGive = a => { if (WK.w && !WK.broken && a && a.buffer && a.byteOffset === 0 && a.byteLength === a.buffer.byteLength) {
+                          WK.given++; WK.givenSince += a.byteLength; try { WK.w.postMessage({ give: a.buffer }, [a.buffer]); } catch (e) {} } };
+  // the worker's decode of one map's bytes (they are handed over: the page no longer has them), as decodeImageBytes'
+  // image; null when the worker is off or not up (the page decodes)
+  async function wkDecode(bytes, type, held) {
+    if (!WK.on || !(await wkStart())) return null;
+    const mode = (!PIX.on || (PIX.jpeg === 'bitmap' && type === 'image/jpeg') || typeof BlissWebGPU === 'undefined' || !BlissWebGPU.putImage) ? 'bitmap' : 'pixels';
+    const yuv = mode === 'pixels' && PIX.yuvOn && !!BlissWebGPU.yuvStats;
+    const id = WK.next++;
+    const nb = bytes.byteLength; WK.inBytes += nb;
+    const m = await new Promise((res, rej) => { WK.jobs.set(id, { res, rej, nb }); WK.w.postMessage({ id, bytes, type, mode, yuv }, [bytes]); });
+    if (m.yuvOther && !PIX.yuvOther) PIX.yuvOther = m.yuvOther;
+    if (m.copyFailed && !PIX.fallback++) console.info(`[bliss] maps as ImageBitmaps: VideoFrame.copyTo gave no RGBA (${m.copyFailed})`);
+    if (m.kind === 'yuv') {
+      PIX.yuv++; if (m.limited) PIX.yuvLimited = (PIX.yuvLimited || 0) + 1;
+      const y = yuvImage(m.data, m.layout, m.w, m.h, m.limited, wkGive);
+      return BlissWebGPU.trackImage ? BlissWebGPU.trackImage(y, m.data.byteLength) : y;
+    }
+    if (m.kind === 'rgba') { PIX.pixels++; return held(pixelImage(m.data, m.w, m.h, wkGive)); }
+    PIX.bitmaps++; return held(m.bmp);
+  }
   // a BT.601 4:2:0 frame: a JPEG's (full range) or a lossy WebP's (limited range: GH3f, 776 of the maps; the probe had
   // sampled only lossless ones, so these still took copyTo's nearest chroma)
   const yuvFrame = image => {
@@ -3292,6 +3409,7 @@ const BlissLighting = (() => {
   async function decodeImageBytes(bytes, type) {
     const held = b => (typeof BlissWebGPU !== 'undefined' && BlissWebGPU.trackImage) ? BlissWebGPU.trackImage(b, b.width * b.height * 4) : b;
     if (!(await canDecode(type))) { PIX.bitmaps++; return held(await createImageBitmap(new Blob([bytes], { type }), BMP_OPTS)); }
+    if (WK.on && bytes instanceof ArrayBuffer) { const img = await wkDecode(bytes, type, held); if (img) return img; }
     const dec = new ImageDecoder({ data: bytes, type, ...BMP_OPTS });
     try {
       const { image } = await dec.decode();
@@ -3319,6 +3437,27 @@ const BlissLighting = (() => {
         return held(await createImageBitmap(image, BMP_OPTS));
       } finally { image.close(); }
     } finally { dec.close(); }
+  }
+  // THE WORKER'S DECODE AGAINST THE PAGE'S, per file (tests): the same bytes decoded both ways, the results compared
+  // byte for byte. { url, kind, same, bytes } or { url, err }; kind is what the worker made (rgba, yuv, bitmap: not compared)
+  async function decodeWorkerCompare(urls) {
+    const out = [];
+    for (const url of urls) {
+      try {
+        const r = await fetch(url), type = imageType(r), bytes = await r.arrayBuffer();
+        const held = b => b;
+        const w = await wkDecode(bytes.slice(0), type, held);
+        if (!w) { out.push({ url, err: 'the worker is off: ' + (WK.broken || 'not on') }); continue; }
+        const on = WK.on; WK.on = false;
+        let p; try { p = await decodeImageBytes(bytes, type); } finally { WK.on = on; }
+        const a = w.yuv ? w.yuv.data : w.data, b = p.yuv ? p.yuv.data : p.data;
+        let same = null;
+        if (a && b) { same = a.byteLength === b.byteLength; for (let i = 0; same && i < a.length; i++) if (a[i] !== b[i]) same = false; }
+        out.push({ url, kind: w.yuv ? 'yuv' : w.data ? 'rgba' : 'bitmap', same, bytes: a ? a.byteLength : 0 });
+        w.close(); p.close();
+      } catch (e) { out.push({ url, err: String(e && e.message || e) }); }
+    }
+    return out;
   }
   // THE PIXEL PATH AGAINST THE BITMAP PATH, per file (tools/diag/pixpath_probe.js): each url decoded once, uploaded both
   // ways and compared on the GPU (BlissWebGPU.compareUpload). [{ url, type, format, ...diff }] or { url, err }
@@ -3442,6 +3581,7 @@ const BlissLighting = (() => {
       if (Q === TQ && DQ.waiting.length >= 2 * DQ.max) break;           // bodies waiting to decode (DQ): decPump pumps again
       if (!Q.sorted) { Q.queue.sort((x, y) => x.prio - y.prio || (x.d || 0) - (y.d || 0) || x.seq - y.seq); Q.sorted = true; }
       if (bootHolds(Q, Q.queue.find(x => !x.cancelled) || Q.queue[0])) break;
+      { const head = Q.queue.find(x => !x.cancelled); if (head && head.prio > 0 && holdExtras()) break; }   // (sorted: all after it wait too)
       // VISIBILITY FIRST (sorted above): on screen (-1), then the drawn rooms (0), ...; within a priority the NEAREST use first
       const it = Q.queue.shift();
       if (it.cancelled) continue;
@@ -3449,20 +3589,28 @@ const BlissLighting = (() => {
       if (Q.active > Q.stats.maxInFlight) Q.stats.maxInFlight = Q.active;
       it.started = true; if (!it.tStart) it.tStart = performance.now();
       let freed = false;
-      const free = () => { if (!freed) { freed = true; Q.active--; tqPump(Q); } };
+      if (it.prio <= 0) { it.urgent = true; URG.active++; }
+      const free = () => { if (!freed) { freed = true; Q.active--; if (it.urgent) urgentDone(); tqPump(Q); } };
       // THE NETWORK'S ORDER TOO (2026-12-12, fp-memory: texture_fetches 24): a page's fetch() is High priority in Chrome, so
       // more maps in flight than the 6 connections a host gets queued AHEAD of the asset queue's meshes, and the first
       // view and start room came later (2.7 -> 3.3 s, 3.5 -> 5.7 s). An on-screen map (prio -1) and every asset stay
       // High; the rest of the maps are Low, so the browser hands a free connection to what the screen needs first.
       // 2026-12-16 (mapPrio): the drawn rooms' base maps (prio <= 0) are High, every detail map Low.
-      fetch(it.url, Q === TQ && it.prio > 0 ? { priority: 'low' } : undefined).then(r => {
+      // ...and so is whatever a room ahead wants, of either queue (2026-12-17).
+      fetch(it.url, it.prio > 0 ? { priority: 'low' } : undefined).then(r => {
         it.tGot = performance.now();                                   // the response's headers
         if (!r.ok) { const e = new Error('HTTP ' + r.status); e.status = r.status; throw e; }
+        it.nBytes = +(r.headers && r.headers.get && r.headers.get('content-length')) || 0;
         if (it.kind !== 'bitmap') return decode(it.kind, r);
         // an image: the slot is the network's part (-> body in), the decode waits its turn in DQ
         const type = imageType(r);
-        return r.arrayBuffer().then(bytes => { it.tBody = performance.now(); free(); return decSlot(it, () => decodeImageBytes(bytes, type)); });
-      }).then(val => { Q.stats.loaded++; it.tDone = performance.now(); it.resolve(val); }, err => {
+        return r.arrayBuffer().then(bytes => { it.tBody = performance.now(); it.nBytes = bytes.byteLength; free(); return decSlot(it, () => decodeImageBytes(bytes, type)); });
+      }).then(val => {
+        Q.stats.loaded++; it.tDone = performance.now();
+        if (val && val.byteLength) it.nBytes = val.byteLength;
+        arrived(Q, it);
+        it.resolve(val);
+      }, err => {
           const status = err && err.status;
           // a missing or forbidden file will not appear by asking again, nor will a file that does
           // not parse; a refused, dropped or overloaded request (no status, 408, 429, 5xx) will
@@ -3484,6 +3632,60 @@ const BlissLighting = (() => {
         }).finally(free);
     }
   }
+  // ONLY WHAT THE WAIT IS FOR (2026-12-18; docs/lighting.md > Only what the wait is for): while a wait is on, and anything the
+  // drawn rooms need is queued or on its way (priority 0 or less: their meshes, materials and base maps), nothing else starts:
+  // not their detail maps, not the rooms ahead, not a room one door away, not a pack nobody reads from (static_fetch.js), not
+  // the sounds of a room not drawn (bliss_audio.js). A WAIT: the game asking whether the regions or the view are in (the title's
+  // hold, a door's black: bliss_regions_asked, bliss_view_asked), and the boot until its first such set is in. In ordinary play
+  // nothing is held, so the rooms ahead keep coming while the player walks. Before this the line carried the rest beside the
+  // wait (12 to 20 s of "Loading" at 25 Mbit/s for 3.7 to 12 MB). HOLD_GRACE_MS after the last of it lands the rest goes on:
+  // time for the next look (textures every 8 frames, the asset list every 250 ms) to ask for what it names. A wait held
+  // HOLD_MAX_MS lets the rest go until the next wait begins (a priority-0 file that keeps failing holds nothing for good).
+  const HOLD_GRACE_MS = 300, HOLD_MAX_MS = 15000;
+  const URG = { active: 0, lastDone: 0, ever: false, booted: false, since: 0, capped: false, timer: 0, held: 0 };
+  function urgentQueued() {
+    for (const Q of [AQ, TQ]) for (const x of Q.queue) if (!x.cancelled && x.prio <= 0) return true;
+    return false;
+  }
+  function waitAsked() {
+    try {
+      const M = typeof Module !== 'undefined' ? Module : null;
+      return !!(M && ((M._bliss_regions_asked && M._bliss_regions_asked()) || (M._bliss_view_asked && M._bliss_view_asked())));
+    } catch (e) { return false; }
+  }
+  function holdExtras() {
+    const now = performance.now();
+    const busy = URG.active > 0 || urgentQueued() || (URG.ever && now - URG.lastDone < HOLD_GRACE_MS);
+    if (!busy && URG.ever) URG.booted = true;                 // the boot's first set is in
+    const waiting = !URG.booted || waitAsked();
+    if (!waiting) { URG.since = 0; URG.capped = false; return false; }   // (a new wait starts afresh)
+    if (!busy || URG.capped) return false;
+    if (!URG.since) URG.since = now;
+    if (now - URG.since > HOLD_MAX_MS) { URG.capped = true; return false; }
+    URG.held++;
+    armRelease();
+    return true;
+  }
+  function armRelease() {                       // look again once it could be over, and let the rest go if it is
+    if (URG.timer) return;
+    URG.timer = setTimeout(() => {
+      URG.timer = 0;
+      if (holdExtras()) return;                 // (armed again)
+      tqPump(AQ); tqPump(TQ);
+      try { globalThis.dispatchEvent(new Event('bliss:extras-free')); } catch (e) {}
+    }, HOLD_GRACE_MS + 20);
+  }
+  function urgentDone() { URG.active--; URG.ever = true; URG.lastDone = performance.now(); armRelease(); }
+  globalThis.BLISS_HOLD_EXTRAS = holdExtras;       // (globalThis: the page's window; static_fetch.js and bliss_audio.js ask it)
+
+  // EVERY FILE AS IT ARRIVES, IN ORDER (2026-12-18; BlissLighting.arrivals()): [ms (page clock), queue ('asset': meshes and
+  // .bmat; 'map': images), name, bytes, prio, ms asked for]. Bytes are the file's own; what the line carried for it (a whole
+  // pack, a span) is static_fetch's BLISS_STATIC_API.lineLog(). The first 20,000.
+  const ARRIVALS = [];
+  function arrived(Q, it) {
+    if (ARRIVALS.length < 20000)
+      ARRIVALS.push([Math.round(it.tDone), Q === TQ ? 'map' : 'asset', it.label, it.nBytes || 0, it.prio, Math.round(it.tReq)]);
+  }
   // one request: { promise, prio, cancel() }; lower prio first. kind: 'bitmap' (default), 'json', 'buffer'
   function tqRequest(url, prio, label, kind, Q, d) {
     Q = Q || TQ;
@@ -3498,7 +3700,14 @@ const BlissLighting = (() => {
   }
   // The player shell's boot assets (.bmesh as bytes, .bmat as JSON) through AQ: resolves to the
   // value, or null once it has failed for good (and been named in a warning).
-  function fetchAsset(url, prio, label, kind) { return tqRequest(url, prio, label, kind, AQ).promise; }
+  // d (a mesh's: game.html ▸ meshOrder): within a priority, the lowest first; none: 0, in the order asked
+  function fetchAsset(url, prio, label, kind, d) { return tqRequest(url, prio, label, kind, AQ, d).promise; }
+  // asked for again with a better priority (a room that was ahead is drawn now): one still waiting moves up; one under way goes on
+  function hurryAsset(url, prio, d) {
+    const it = AQ.queue.find(x => x.url === url && !x.cancelled);
+    if (it && prio < it.prio) { it.prio = prio; AQ.sorted = false; }
+    if (it && d !== undefined && d !== it.d) { it.d = d; AQ.sorted = false; }   // (its place within the priority)
+  }
   function assetStats() { return { ...AQ.stats, inFlight: AQ.active, queued: AQ.queue.length, fetches: AQ.max }; }
   // EVERY DRAWN MATERIAL'S BASE MAP BEFORE ANY DETAIL MAP (2026-12-16: a room whose base maps wait is plain pale shapes; what
   // the player faced got its normal and orm maps before the walls behind had any colour). prio is the material's: -1 on
@@ -3513,7 +3722,7 @@ const BlissLighting = (() => {
 
   // name -> { def, urlFor, state: 'cold' | 'loading' | 'resident', items, prio, lastWanted, pinned }
   const MS = new Map();
-  const ST = { frame: 0, lastScan: -1e9, releaseMs: 30000, scanEvery: 8, streaming: false, view: new Set(),
+  const ST = { frame: 0, lastScan: -1e9, scanAt: -1e9, releaseMs: 30000, scanEvery: 8, scanMs: 150, streaming: false, view: new Set(),
               mipNear: 6, detailNear: 2.5, detailMid: 0, budget: 1024 * 1048576, lastBudget: -1e9, evicted: 0, tierChanges: 0, meshEvict: null, meshEvicted: 0 };
   // MIP RESIDENCY (2026-12-06, docs/lighting.md ▸ Mip residency). A material whose nearest drawn use
   // (bliss_render_material_dist: metres from the eye to the nearest instance's bounds) is far keeps
@@ -3575,8 +3784,11 @@ const BlissLighting = (() => {
   function loadMaterial(name, def, urlFor, opts) {
     const prev = MS.get(name);
     if (prev) for (const it of prev.items) it.cancel();
+    // A LAMP'S GLASS CAN COME AFTER ITS SHADOW (2026-12-16): until a .bmat is in, its mesh casts, and what a map was drawn from
+    // (render_lights.inc) holds the material's number, not what its .bmat says. So the lamps' maps are drawn again when that changes
+    if (castsNone(prev && prev.def) !== castsNone(def)) A.forceCubes = true;
     const e = { name, def: def || {}, urlFor, state: 'cold', items: [], prio: Infinity, lastWanted: -1e12,
-                pinned: !!(opts && opts.eager) };
+                pinned: !!(opts && opts.eager), firstSight: false, now: Infinity, lastDrawn: -1e12 };
     MS.set(name, e);
     const mat = BlissWebGPU.setMaterial(name, def, null);              // its colours at once, no maps yet
     // fetched straight away: pinned ones, one that was resident or loading before (an edit), and
@@ -3589,6 +3801,9 @@ const BlissLighting = (() => {
     const def = e.def;
     if (keep && !onlyDetail) for (const it of e.items) it.cancel();
     const cold = e.state === 'cold', t0 = performance.now(), boot = !ST.bootDone;
+    // ROOMS AHEAD (2026-12-17, lighting.near_rooms "first_sight"): for a room nobody is in yet, the base maps alone; the rest
+    // when the room is drawn (stream ▸ one)
+    e.firstSight = ST.firstSight && ST.streaming && prio >= 1 && !e.pinned;
     e.state = 'loading'; e.prio = prio; e.tier = tier | 0;
     e.dtier = Math.max(e.tier, dtier === undefined ? e.tier : dtier | 0);
     const items = onlyDetail ? e.items : (e.items = []);       // a detail-only reload adds to what is in flight
@@ -3608,7 +3823,7 @@ const BlissLighting = (() => {
     const sharper = !!keep && BlissWebGPU.materialBaseIn(e.name);
     const map = (listKey, oneKey, detail) => Array.isArray(def[listKey]) && def[listKey].length
       ? Promise.all(def[listKey].map(f => one(f, detail))) : (def[oneKey] ? one(def[oneKey], detail) : null);
-    const images = onlyDetail
+    const images = e.firstSight ? { base: map('base_maps', 'base_map', false) } : onlyDetail
       ? { normal: map('normal_maps', 'normal_map', true), orm: map('orm_maps', 'orm_map', true) }
       : { base: map('base_maps', 'base_map', sharper), normal: map('normal_maps', 'normal_map', true),
           orm: map('orm_maps', 'orm_map', true), emissive: map('emissive_maps', 'emissive_map', true) };
@@ -3638,23 +3853,35 @@ const BlissLighting = (() => {
   }
   function msRelease(e) {
     for (const it of e.items) it.cancel();
-    e.items = []; e.state = 'cold'; e.prio = Infinity; e.warmT0 = 0; e.tier = 0; e.coarseSince = 0; e.dtier = 0; e.dCoarseSince = 0;
+    e.items = []; e.state = 'cold'; e.prio = Infinity; e.warmT0 = 0; e.firstSight = false; e.tier = 0; e.coarseSince = 0; e.dtier = 0; e.dCoarseSince = 0;
     BlissWebGPU.setMaterial(e.name, e.def, null);                       // the old textures are destroyed once the GPU is done
   }
-  // Called by the shells once a frame (both, WebGPU only). Every `scanEvery` frames: ask the C++
+  // Called by the shells once a frame (both, WebGPU only). Every `scanEvery` frames, or every `scanMs` when frames are
+  // slow (2026-12-16: by frames alone, 8 frames a second meant one look a second, and the maps began late): ask the C++
   // side which materials the drawn rooms and their portal neighbours use, fetch what is cold,
   // hurry what is on screen, release what has gone unused for `releaseMs`.
   function stream(Module, tableStr) {
     ST.streaming = true;
-    if (++ST.frame - ST.lastScan < ST.scanEvery) return;
-    ST.lastScan = ST.frame;
     const now = performance.now();
+    if (++ST.frame - ST.lastScan < ST.scanEvery && now - ST.scanAt < ST.scanMs) return;
+    ST.lastScan = ST.frame; ST.scanAt = now;
     // A DETAIL-ONLY RELOAD needs every other map already in: it gives the material a new record on the GPU side, which
     // drops what the old one was still waiting for, so a base map in flight was lost and the material drew without it
     // until its next whole reload. Still loading: reload it whole (the files come from the HTTP cache).
     const mapsIn = e => e.state === 'resident' && BlissWebGPU.materialReady(e.name);
+    // a room ahead starts nothing new while the textures stand near the budget: what is drawn may need the room
+    const tight = ST.firstSight && ST.budget > 0 && BlissWebGPU.texBytes() + meshTexBytes() > ST.budget * 0.85;
     const one = (e, prio, d) => {
-      e.lastWanted = now; e.scan = ST.frame;
+      e.lastWanted = now; e.scan = ST.frame; e.now = prio;
+      if (ST.firstSight && prio >= 1 && !e.pinned) {
+        e.dist = d;
+        if (e.state === 'cold') { if (tight) ST.aheadHeld = (ST.aheadHeld || 0) + 1; else msLoad(e, prio, tierFor(e, d, now), false, 2); }
+        // a room left: its finer maps go as an unused material's do; its base maps come back small at the next look
+        else if (!e.firstSight) { if (now - e.lastDrawn > ST.releaseMs) msRelease(e); }
+        else if (prio !== e.prio) { e.prio = prio; for (const it of e.items) tqSetPrio(it, mapPrio(prio, it.detail), d); }
+        return;
+      }
+      e.lastDrawn = now;
       const tier = tierFor(e, d, now);
       const dtier = detailTierFor(e, d, tier, now);
       e.dist = d;
@@ -3664,6 +3891,7 @@ const BlissLighting = (() => {
         if (e.state === 'resident') popWarm(0); else if (!e.warmT0) e.warmT0 = now;
       }
       if (e.state === 'cold') msLoad(e, prio, tier, false, dtier);
+      else if (e.firstSight) msLoad(e, prio, tier, true, dtier);           // a room ahead, now drawn: all of it, what is in kept meanwhile
       else if (tier !== (e.tier | 0)) { ST.tierChanges++; msLoad(e, Math.min(prio, e.prio), tier, true, dtier); }
       else if (dtier !== (e.dtier | 0)) { ST.detailChanges = (ST.detailChanges || 0) + 1; msLoad(e, Math.min(prio, e.prio), tier, true, dtier, mapsIn(e)); }
       else {                                                                // waiting: a better priority, and the use's distance now
@@ -3680,7 +3908,7 @@ const BlissLighting = (() => {
       one(e, prio, d);
       // the materials its regions draw with come with it (docs/lighting.md ▸ Material regions)
       if (Array.isArray(e.def.regions)) for (const rn of e.def.regions.slice(0, 2))
-        if (typeof rn === 'string' && rn !== name) { const r = MS.get(rn); if (r && r.scan !== ST.frame) one(r, prio, d); }
+        if (typeof rn === 'string' && rn !== name) { const r = MS.get(rn); if (r && (r.scan !== ST.frame || prio < r.now)) one(r, prio, d); }
     };
     // boot ends when the queue first runs dry with streaming under way (pop-in's boot / play line)
     if (!ST.bootDone && ST.frame > ST.scanEvery * 2 && TQ.stats.requested > 0 && TQ.active === 0 && !TQ.queue.some(x => !x.cancelled)) ST.bootDone = now;
@@ -3707,6 +3935,11 @@ const BlissLighting = (() => {
     if (over <= 0) return;
     const live = [...MS.values()].filter(e => e.state !== 'cold' && !e.pinned);
     for (const e of live.filter(e => e.scan !== ST.frame).sort((a, b) => a.lastWanted - b.lastWanted)) {
+      if (over <= 0) return;
+      over -= BlissWebGPU.materialBytes(e.name); ST.evicted++; msRelease(e);
+    }
+    // then the rooms ahead, the last named first (they start again once there is room: stream ▸ tight)
+    if (ST.firstSight) for (const e of live.filter(e => e.state !== 'cold' && e.scan === ST.frame && e.now >= 1).sort((a, b) => b.now - a.now)) {
       if (over <= 0) return;
       over -= BlissWebGPU.materialBytes(e.name); ST.evicted++; msRelease(e);
     }
@@ -3797,6 +4030,7 @@ const BlissLighting = (() => {
     return { ...TQ.stats, inFlight: TQ.active, queued: TQ.queue.filter(x => !x.cancelled).length, view: viewStats(),
              resident: by.resident.sort(), loading: by.loading.sort(), cold: by.cold.length, fetches: TQ.max,
              releaseMs: ST.releaseMs, popIn: popStats(), imagePath: { jpeg: PIX.jpeg, pixels: PIX.pixels, yuv: PIX.yuv, yuvLimited: PIX.yuvLimited || 0, bitmaps: PIX.bitmaps, fallback: PIX.fallback, on: PIX.on, yuvOn: PIX.yuvOn,
+                          worker: { on: WK.on, up: !!(WK.w && !WK.broken), broken: WK.broken, done: WK.done, failed: WK.failed, inFlight: WK.jobs.size, given: WK.given, ms: Math.round(WK.ms) },
                           ...(PIX.yuvOther ? { yuvOther: PIX.yuvOther } : {}) },
              uploadBudgetMB: ST.uploadBudget, uploads: (() => { try { const u = BlissWebGPU.uploads; return u ? { transientMaxMB: u.transientMaxMB, heldMaxMB: u.heldMaxMB, heldPeakMB: u.heldPeakMB, transientWaits: u.transientWaits } : null; } catch (e) { return null; } })(),
              bufPool: { mb: +(BUFPOOL.bytes / 1048576).toFixed(1), sizes: BUFPOOL.bySize.size, hits: BUFPOOL.hits, misses: BUFPOOL.misses, given: BUFPOOL.given, dropped: BUFPOOL.dropped },
@@ -3878,10 +4112,14 @@ const BlissLighting = (() => {
     c('lighting.decTypes', () => decTypes); c('lighting.lodCache', () => _lodCache); c('lighting.skinOf', () => _skinOf);
     c('lighting.boundsSent', () => _boundsSent); c('lighting.clipNames', () => _clipNames);
     c('lighting.meshBG', () => A.meshBG); c('lighting.rings', () => A.rings); c('lighting.qsPool', () => A.qsPool);
+    c('lighting.bufPool', () => BUFPOOL.bySize);
+    // the decode worker's memory, which the page cannot see: its pool (at most its cap) and the files it has not answered
+    c('lighting.decodeWorker', () => WK.w && !WK.broken ? { offHeapBytes: Math.min(64 * 1048576, WK.pool + WK.givenSince) + Math.max(0, WK.inBytes) } : null);
   }
 
   return { init, prewarm, render, configure, invalidate, PASS_NAMES, setModel, frameInputs, loadMaterial, probeClusters, setDebug, shadowDiag, probeOcclusion, probeAO,
-           glowWaits, stream, streamStats, imagePathCompare, fetchAsset, assetStats, readSkin, noteSkin, sendSockets,
+           glowWaits, stream, streamStats, imagePathCompare, decodeWorkerCompare, fetchAsset, hurryAsset, assetStats, arrivals: () => ARRIVALS.slice(),
+           holdStats: () => ({ holding: holdExtras(), urgentActive: URG.active, held: URG.held, booted: URG.booted, capped: URG.capped }), readSkin, noteSkin, sendSockets,
            // mip residency at run time (tests, the screenshot comparisons): { near (m; 0 off), budgetMB }
            // without configure()'s other keys returning to their defaults
            setMipResidency(o) { if (o && o.near !== undefined) ST.mipNear = Math.max(0, +o.near || 0);

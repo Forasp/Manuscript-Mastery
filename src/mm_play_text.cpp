@@ -296,7 +296,8 @@ void draw_prompt(const float extra[3]) {
         if (g_marker_top >= 0.f) y = std::fmin(y, g_marker_top * (1080.f + 2.f * extra[1]) - extra[1] - 24.f - h);   // clear of the pale book in the gap
         if (y < 104.f - extra[1]) y = 104.f - extra[1];                                 // (and of the pill)
         if (low && y < floor_) {                                  // (a narrow screen: never over the pill or the band; pushed up past them, under the crosshair)
-            y = g_marker_top < 0.f && floor_ + h <= 540.f - 16.f ? floor_ : 590.f;   // (and never over the crosshair itself)
+            // (and never over the crosshair itself: just under it, so a caption stack along the bottom clears it on a short screen)
+            y = g_marker_top < 0.f && floor_ + h <= 540.f - 16.f ? floor_ : 552.f;
             x = MIDDLE - w / 2.f;
             break;
         }

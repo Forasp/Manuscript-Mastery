@@ -197,7 +197,7 @@ static bool str_named(i32 idx);
 static int T_MESH = -1, T_SPRITE = -1, T_AUDIO = -1, T_LISTENER = -1,
            T_COLLIDER = -1, T_RIGIDBODY = -1, T_JOINT = -1, T_CAMERA = -1, T_CONVEXHULL = -1, T_COLLIDEROFFSET = -1,
            T_REGION = -1, T_OCCUPANT = -1,
-           T_PORTAL = -1, T_REVERB = -1, T_FOLLOWER = -1;   // rooms.inc
+           T_PORTAL = -1, T_REVERB = -1, T_FOLLOWER = -1;   // portals.inc
 
 // BlissUI — per-user presentation, never sim state (engine/ui/ui.h)
 static UiSystem g_uisys;
@@ -782,7 +782,7 @@ static void sprite_field_changed(i32 e, void* st, u32) {
 // RECORD v4 (2026-11-26, rooms): 18 region — the room (Region entity) the sound is IN, -1 none.
 // The shell hears a room's voices only while that room is awake and (when the listener is in a
 // room) only in the listener's room; a voice with an object re-asks each frame (it may be carried
-// through a portal). docs/rooms.md.
+// through a portal). docs/portals.md.
 // LOOPING CLIPS (2026-11-28): a CLIP with loop (5) set and entity (0) <= -2 is a looping clip
 // with a HANDLE (world_audio_loop_clip): the shell files it under that key (-1 - handle), so a
 // STOP, a VOLUME or a MOVE naming the key reaches it. MOVE (op 5) carries 6/10/7 x y z and 18 room.
@@ -850,7 +850,7 @@ static float* audio_slot() {
 // presentation, so dropping a sound never touches the sim.
 static bool audio_replaying();
 // ROOMS. A DORMANT ROOM is not heard (regions: its loops stop and resume with it, its one-shots
-// are dropped), and every sound carries the room it is IN (record field 18; rooms.inc) so the shell
+// are dropped), and every sound carries the room it is IN (record field 18; portals.inc) so the shell
 // hears a room only from inside it.
 static bool region_gate();                // regions (below): a dormant room is not heard
 static void parked_clear();               // regions (below): residency's parked objects
@@ -869,8 +869,8 @@ static void anim_mix_hashes(u64* inst_hash, u32 ninst);
 static void attach_register();
 // SPELL AND MAGIC EFFECTS (render_fx.inc): flashes, gutters, directed bursts, heat shimmer
 static void fx_register();
-// A ROOM'S MOOD (render_mood.inc): grades the day's ambient, exposure and fog in one room
-static void mood_register();
+// A REGION'S GRADE (render_region_grade.inc): grades the day's ambient, exposure and fog in one room
+static void region_grade_register();
 static void attach_begin_list();
 static void attach_note_slot(i32 e, u32 slot);
 static void attach_place_all();
@@ -944,7 +944,7 @@ static void audio_on_start(i32 e, void* st) {
     // pool has already marked the instance started by the time this is called.
 }
 
-static void rooms_register();   // rooms.inc: Portal, AudioReverb, Follower
+static void portals_register();   // portals.inc: Portal, AudioReverb, Follower
 static void register_engine_components() {
     ComponentTypeDef mesh{};
     mesh.name = "MeshRenderer";
@@ -1072,16 +1072,16 @@ static void register_engine_components() {
     oc.hash_only_if_present = true;
     T_OCCUPANT = g_comps.register_type(oc);
 
-    // ROOMS (2026-11-26, rooms.inc): Portal and AudioReverb, appended after the regions.
-    rooms_register();
+    // ROOMS (2026-11-26, portals.inc): Portal and AudioReverb, appended after the regions.
+    portals_register();
     // ANIMATION (2026-11-26, render_anim.inc): Animator, appended after the rooms. Presentation.
     anim_register();
     // ATTACH (2026-11-26, render_attach.inc): drawn at another object's socket. Presentation.
     attach_register();
     // HEAT SHIMMER (2026-11-28, render_fx.inc): presentation
     fx_register();
-    // ROOM MOOD (2026-11-28, render_mood.inc): a room's grade of the day's light. Presentation.
-    mood_register();
+    // REGION GRADE (2026-11-28, render_region_grade.inc): a room's grade of the day's light. Presentation.
+    region_grade_register();
     // COLLIDER OFFSET (2026-11-28), appended last: an empty pool hashes nothing (hash_only_if_present),
     // so every world without one keeps its hashes
     ComponentTypeDef co{};
@@ -1100,7 +1100,7 @@ static void register_engine_components() {
 // 5 NET membership (engine: op = LockstepSession::MEMBER_JOIN/LEAVE, entity = the slot;
 //   honoured only from the host's blob — docs/networking.md ▸ Drop-in sessions)
 static constexpr u8 CMD_NET_MEMBER = 5;
-// 6 PORTAL (rooms.inc): entity = the body going through, x = the portal, y z qx qy qz qw = up to
+// 6 PORTAL (portals.inc): entity = the body going through, x = the portal, y z qx qy qz qw = up to
 //   six objects it carries (-1 = none). Laid out on the wire exactly like a game command.
 static constexpr u8 CMD_PORTAL = 6;
 struct PendingCmd { i32 entity; i32 x, y, z; i32 qx, qy, qz, qw; u8 type; u8 op; };
@@ -1494,6 +1494,7 @@ static void cache_world_row(u32 i, bool init_prev) {
 // above them. See render_lists_clear for what went wrong without it.
 static void render_lists_clear();
 static void audio_dormant_clear();   // render_stream.inc: the dormant AudioSources (world_audio_set_dormant)
+static void prefetch_rooms_clear();  // ...and the rooms a game named (world_render_prefetch_region)
 
 // ---- WHICH SCENES ARE LOADED ------------------------------------------------
 // THE REGISTRY THAT MAKES ADDITIVE LOADING POSSIBLE. Until now the world WAS a
@@ -1569,6 +1570,7 @@ static void scene_new(const char* name) {
     render_lists_clear();
     outline_reset();                    // a new world has nothing outlined
     audio_dormant_clear();
+    prefetch_rooms_clear();
     g_entities.reset();
     g_comps.clear();
     parked_clear();                     // a new world: residency parks again from its records
@@ -3897,7 +3899,7 @@ BLISS_EXPORT int bliss_object_reparent_keep_world(int e, int parent) {
     return reparent_keep_world(e, parent) ? 1 : 0;
 }
 
-#include "rooms.inc"            // portals, room acoustics (docs/rooms.md)
+#include "portals.inc"            // portals, room acoustics (docs/portals.md)
 
 // ---- DESYNC FORENSICS (off unless asked: bliss_hash_parts_enable) -------------------
 // Two peers' tick hashes disagree: WHICH part? With this on, every tick also keeps, for each
@@ -4120,7 +4122,7 @@ static void sim_tick_hook(u64 tick) {
                            cmd.qx, cmd.qy, cmd.qz, cmd.qw);
             continue;
         }
-        if (cmd.type == CMD_PORTAL) {          // rooms.inc: through a door, with what it carries
+        if (cmd.type == CMD_PORTAL) {          // portals.inc: through a door, with what it carries
             const i32 carried[6] = { cmd.y, cmd.z, cmd.qx, cmd.qy, cmd.qz, cmd.qw };
             portal_traverse(e, cmd.x, carried, 6);
             continue;
@@ -6915,7 +6917,7 @@ static int bliss_audio_listener_impl() {
 }
 static i32 audio_listener_entity() { return bliss_audio_listener_impl(); }
 
-// ---- ROOMS, for the audio shell (rooms.inc, docs/rooms.md). Presentation reads. ----------------
+// ---- ROOMS, for the audio shell (portals.inc, docs/portals.md). Presentation reads. ----------------
 // The room (Region entity) an object is in — its Region in the tree, else the box holding it — or -1.
 BLISS_EXPORT int bliss_audio_entity_region(int e) { return region_containing(e); }
 BLISS_EXPORT int bliss_audio_listener_region() { return audio_listener_region(); }
@@ -7358,7 +7360,7 @@ BLISS_EXPORT const float* bliss_render_drawn_pose(int e) {
 }
 #include "render_quality.inc"    // graphics quality: the player's settings (presentation)
 #include "render_atmo.inc"      // the day / season keys drive the sun the light list emits
-#include "render_mood.inc"      // a room's mood: grades the day's ambient, exposure, fog
+#include "render_region_grade.inc"      // a region's grade: grades the day's ambient, exposure, fog
 #include "render_lights.inc"
 #include "render_fx.inc"        // flashes, gutters, directed bursts, heat shimmer (spells, magic)
 #include "render_moment.inc"    // the grade (saturation, exposure, tint, edges, ghost) and the lamp wave
@@ -8917,7 +8919,7 @@ bool world_reparent_keep_world(int e, int new_parent) {
 }
 int world_sim_hz() { return g_engine.sim_hz(); }
 
-// ---- rooms (rooms.inc) ------------------------------------------------------------------------
+// ---- rooms (portals.inc) ------------------------------------------------------------------------
 int world_region_containing(int e) { return region_containing(e); }
 bool world_portal_traverse(int body, int portal, const int* carried, int n) {
     return portal_traverse(body, portal, carried, n);
@@ -12343,19 +12345,19 @@ int main(int argc, char** argv) {
                     "a burst is thrown along a direction (and from a point) for one frame, heat shimmer listed, tick hash untouched\n");
     }
 
-    // ---- 2026-11-28: A ROOM'S MOOD (render_mood.inc, docs/lighting.md ▸ A room's mood) -----------
-    // Two rooms, each with a RoomMood, and one in no room (the scene's). With the eye in a room, its
-    // mood grades the environment the renderer reads: tint x ambient on both halves of the
+    // ---- 2026-11-28: A REGION'S GRADE (render_region_grade.inc, docs/lighting.md ▸ A region's grade) -----------
+    // Two rooms, each with a RegionGrade, and one in no room (the scene's). With the eye in a room, its
+    // grade grades the environment the renderer reads: tint x ambient on both halves of the
     // hemisphere, the floor added, the exposure multiplied, the fog replaced (or kept at -1). With
-    // the eye in no room, the scene's mood; a mood switched off, none. And under an Atmosphere (the
+    // the eye in no room, the scene's grade; a grade switched off, none. And under an Atmosphere (the
     // day's keys, which used to override every room's own look): the same grade on the day's values.
     // Nothing of it reaches the tick hash.
     {
-        if (T_MOOD < 0) { std::fprintf(stderr, "mood: no RoomMood type\n"); return 1; }
-        const u32 MD = u32(T_MOOD);
+        if (T_REGION_GRADE < 0) { std::fprintf(stderr, "grade: no RegionGrade type\n"); return 1; }
+        const u32 MD = u32(T_REGION_GRADE);
         i32 ra = -1, rb = -1, ma = -1, mb = -1, ms = -1;
-        auto build = [&](bool moods, bool atmo) {
-            world_scene_new("mood_probe");
+        auto build = [&](bool grades, bool atmo) {
+            world_scene_new("grade_probe");
             player_set_viewport(800.f, 600.f, 1.f);
             const i32 env = bliss_object_new(-1);
             bliss_attach(game::TYPES.environment, env);            // ambient 420/440/520 x 350, exposure 1000
@@ -12371,7 +12373,7 @@ int main(int argc, char** argv) {
                 g_comps.set_field(u32(game::TYPES.atmosphere_key), key, 17, 1000);   // the day's ambient: 420/440/520 x 1
                 g_comps.set_field(u32(game::TYPES.atmosphere_key), key, 22, 1500);   // ...and its exposure 1.5
             }
-            if (moods) {
+            if (grades) {
                 ma = bliss_object_new(ra); bliss_attach(int(MD), ma);
                 g_comps.set_field(MD, ma, 1, 2000); g_comps.set_field(MD, ma, 3, 500);            // tint 2, 1, 0.5
                 mb = bliss_object_new(rb); bliss_attach(int(MD), mb);
@@ -12390,50 +12392,88 @@ int main(int argc, char** argv) {
         auto frames = [&](int k) { for (int i = 0; i < k; ++i) bliss_frame(16.6667); };
         auto eye_at = [&](float x) { bliss_camera_look_at(x, 1.f, 0.f, 0.f, 0.f, 1.f); frames(2); };
         auto near = [](float a, float b) { return std::fabs(a - b) < 1e-4f; };
-        // the tick hash, with and without moods
+        // the tick hash, with and without grades
         build(false, false); frames(30);
         const u64 h0 = g_state_hash;
         build(true, false); frames(30);
-        if (g_state_hash != h0) { std::fprintf(stderr, "mood: a RoomMood moved the tick hash\n"); return 1; }
+        if (g_state_hash != h0) { std::fprintf(stderr, "grade: a RegionGrade moved the tick hash\n"); return 1; }
         const float a0 = 0.42f * 0.35f, a2 = 0.52f * 0.35f, g0 = 0.26f * 0.35f;
         eye_at(0.f);
         const float* o = bliss_render_env();
-        if (bliss_render_mood() != ma || !near(o[0], a0 * 2.f) || !near(o[2], a2 * 0.5f) || !near(o[3], g0 * 2.f) || !near(o[11], 1.f)) {
-            std::fprintf(stderr, "mood: in room A (mood %d, want %d) the ambient reads %.4f %.4f ground %.4f exposure %.3f\n",
-                         bliss_render_mood(), ma, double(o[0]), double(o[2]), double(o[3]), double(o[11])); return 1;
+        if (bliss_render_region_grade() != ma || !near(o[0], a0 * 2.f) || !near(o[2], a2 * 0.5f) || !near(o[3], g0 * 2.f) || !near(o[11], 1.f)) {
+            std::fprintf(stderr, "grade: in room A (grade %d, want %d) the ambient reads %.4f %.4f ground %.4f exposure %.3f\n",
+                         bliss_render_region_grade(), ma, double(o[0]), double(o[2]), double(o[3]), double(o[11])); return 1;
         }
         eye_at(100.f);
         o = bliss_render_env();
-        if (bliss_render_mood() != mb || !near(o[0], 0.1f) || !near(o[1], 0.05f) || !near(o[2], 0.2f) || !near(o[4], 0.05f) ||
+        if (bliss_render_region_grade() != mb || !near(o[0], 0.1f) || !near(o[1], 0.05f) || !near(o[2], 0.2f) || !near(o[4], 0.05f) ||
             !near(o[11], 2.f) || !near(o[6], 0.5f) || !near(o[7], 0.f) || !near(o[9], 0.02f)) {
-            std::fprintf(stderr, "mood: in room B the ambient reads %.4f %.4f %.4f exposure %.3f fog %.3f %.3f density %.4f\n",
+            std::fprintf(stderr, "grade: in room B the ambient reads %.4f %.4f %.4f exposure %.3f fog %.3f %.3f density %.4f\n",
                          double(o[0]), double(o[1]), double(o[2]), double(o[11]), double(o[6]), double(o[7]), double(o[9])); return 1;
         }
-        eye_at(50.f);                                         // between the rooms: the scene's mood
+        eye_at(50.f);                                         // between the rooms: the scene's grade
         o = bliss_render_env();
-        if (bliss_render_mood() != ms || !near(o[0], a0) || !near(o[11], 0.5f) || !near(o[9], 0.f)) {
-            std::fprintf(stderr, "mood: in no room (mood %d, want the scene's %d) exposure %.3f ambient %.4f\n",
-                         bliss_render_mood(), ms, double(o[11]), double(o[0])); return 1;
+        if (bliss_render_region_grade() != ms || !near(o[0], a0) || !near(o[11], 0.5f) || !near(o[9], 0.f)) {
+            std::fprintf(stderr, "grade: in no room (grade %d, want the scene's %d) exposure %.3f ambient %.4f\n",
+                         bliss_render_region_grade(), ms, double(o[11]), double(o[0])); return 1;
         }
-        g_comps.set_field(MD, ms, 0, 0);                       // the scene's mood off: none
+        g_comps.set_field(MD, ms, 0, 0);                       // the scene's grade off: none
         o = bliss_render_env();
-        if (bliss_render_mood() != -1 || !near(o[11], 1.f)) { std::fprintf(stderr, "mood: a mood switched off still grades\n"); return 1; }
+        if (bliss_render_region_grade() != -1 || !near(o[11], 1.f)) { std::fprintf(stderr, "grade: a grade switched off still grades\n"); return 1; }
         // under the day's keys (an Atmosphere): the room's grade on top of the day's values
         build(true, true); frames(5);
         eye_at(0.f);
         o = bliss_render_env();
-        if (o[20] != 1.f || bliss_render_mood() != ma || !near(o[0], 0.42f * 2.f) || !near(o[2], 0.52f * 0.5f) || !near(o[11], 1.5f)) {
-            std::fprintf(stderr, "mood: under an Atmosphere, room A reads ambient %.4f %.4f exposure %.3f (atmo %.0f)\n",
+        if (o[20] != 1.f || bliss_render_region_grade() != ma || !near(o[0], 0.42f * 2.f) || !near(o[2], 0.52f * 0.5f) || !near(o[11], 1.5f)) {
+            std::fprintf(stderr, "grade: under an Atmosphere, room A reads ambient %.4f %.4f exposure %.3f (atmo %.0f)\n",
                          double(o[0]), double(o[2]), double(o[11]), double(o[20])); return 1;
         }
         eye_at(100.f);
         o = bliss_render_env();
         if (!near(o[0], 0.1f) || !near(o[11], 3.f)) {
-            std::fprintf(stderr, "mood: under an Atmosphere, room B reads ambient %.4f exposure %.3f\n", double(o[0]), double(o[11])); return 1;
+            std::fprintf(stderr, "grade: under an Atmosphere, room B reads ambient %.4f exposure %.3f\n", double(o[0]), double(o[11])); return 1;
         }
-        world_scene_new("mood_done");
+        // ITS OLD NAME (ComponentTypeDef::was): a .bsb and a save written when the type was called "RoomMood" load as
+        // they did, and what is written now has the new name
+        {
+            ComponentTypeDef& def = const_cast<ComponentTypeDef&>(g_comps.type(MD));
+            const char* now = def.name;
+            if (bliss_comp_find("RoomMood") != int(MD) || bliss_comp_find("RegionGrade") != int(MD) || bliss_comp_find("RoomMoo") != -1) {
+                std::fprintf(stderr, "grade: the type is not found by its old name\n"); return 1;
+            }
+            auto has = [](const u8* p, int n, const char* s) { const usize k = std::strlen(s); for (int i = 0; i + int(k) <= n; ++i) if (!std::memcmp(p + i, s, k)) return true; return false; };
+            build(true, false);
+            def.name = "RoomMood";                             // the old build writes its scene
+            const int len = bliss_bsb_write();
+            def.name = now;
+            if (len <= 0 || !has(g_bsb, len, "RoomMood") || has(g_bsb, len, "RegionGrade")) { std::fprintf(stderr, "grade: the old scene was not made\n"); return 1; }
+            if (!bliss_bsb_load(len) || g_comps.instance_count(MD) != 3) {
+                std::fprintf(stderr, "grade: an old scene loaded %u of its 3 grades\n", g_comps.instance_count(MD)); return 1;
+            }
+            eye_at(0.f);
+            o = bliss_render_env();
+            if (!near(o[0], a0 * 2.f) || !near(o[2], a2 * 0.5f)) { std::fprintf(stderr, "grade: an old scene's grade reads %.4f %.4f\n", double(o[0]), double(o[2])); return 1; }
+            const int again = bliss_bsb_write();
+            if (again <= 0 || has(g_bsb, again, "RoomMood") || !has(g_bsb, again, "RegionGrade")) { std::fprintf(stderr, "grade: the scene is written with the old name\n"); return 1; }
+            // ...and a save with a grade attached since the scene was built
+            const i32 env = g_comps.instance_entity(u32(game::TYPES.environment), 0);
+            g_comps.attach(MD, env);
+            def.name = "RoomMood";
+            const int sn = world_serialize();
+            def.name = now;
+            const std::vector<u8> save(world_serialized(), world_serialized() + (sn > 0 ? sn : 0));
+            const bool kept = has(save.data(), int(save.size()), "RoomMood");
+            g_comps.detach(MD, env);
+            world_deserialize(save.data(), int(save.size()));
+            frames(1);
+            if (!kept || world_deserialize_status() != 1 || !g_comps.has(MD, env)) {
+                std::fprintf(stderr, "grade: an old save (%d bytes, names it: %d) loads %d, its grade is %s\n", sn, kept ? 1 : 0,
+                             world_deserialize_status(), g_comps.has(MD, env) ? "there" : "missing"); return 1;
+            }
+        }
+        world_scene_new("grade_done");
         world_scene_finish();
-        std::printf("mood OK: a room's mood grades the ambient (tint, strength, floor), the exposure and the fog "
+        std::printf("grade OK: a region's grade grades the ambient (tint, strength, floor), the exposure and the fog "
                     "while the eye is in it, the scene's elsewhere, none when off, on top of an Atmosphere's day, "
                     "tick hash untouched\n");
     }
@@ -13813,7 +13853,7 @@ int main(int argc, char** argv) {
         g_engine.reset_sim();
     }
 
-    // ---- ROOMS x DROP-IN (docs/rooms.md): co-op across portal doors ---------------------
+    // ---- ROOMS x DROP-IN (docs/portals.md): co-op across portal doors ---------------------
     // Three big rooms 250 m apart in ONE scene (docs/decisions.md ▸ Regions), joined by Portal doors. Only occupied
     // rooms are awake; a dormant room's clock stops where it was. The host is in A, a second
     // player in B (two awake rooms; real peers in real browsers are e2e_rooms_coop's); the
@@ -14964,9 +15004,9 @@ int main(int argc, char** argv) {
             for (int t = 0; t <= 80; ++t) {
                 if (t == 40) game::world_set_world_pos_milli(player, 100000, 0, 0);   // into B, the same in both passes
                 if (pass == 0) {                     // every streaming list, every frame
-                    bliss_render_asset_wants(); bliss_render_material_wants(); bliss_render_asset_rooms();
-                    bliss_render_room_links();
-                    for (int r = 0; r < 3; ++r) { bliss_render_room_wanted(R[r]); bliss_render_room_will_wake(R[r]); }
+                    bliss_render_asset_wants(); bliss_render_material_wants(); bliss_render_asset_regions();
+                    bliss_render_region_links();
+                    for (int r = 0; r < 3; ++r) { bliss_render_region_wanted(R[r]); bliss_render_region_will_wake(R[r]); }
                     if (t == 20) {
                         if (wants(1, "mesh_a") != 0 || wants(1, "mesh_b") != 1 || wants(1, "mesh_c") != -1 ||
                             wants(2, "clip_a") != 0 || wants(2, "clip_b") != 1 || wants(2, "clip_c") != -1 || wants(0, "mesh_a") != 0) {
@@ -14991,7 +15031,7 @@ int main(int argc, char** argv) {
                 std::fprintf(stderr, "streaming: asking for the lists moved the tick hash at frame %d\n", t);
                 return 1;
             }
-        const i32* l = bliss_render_room_links();
+        const i32* l = bliss_render_region_links();
         if (l[0] != 4) { std::fprintf(stderr, "streaming: %d room links, want 4 (two doors each way)\n", l[0]); return 1; }
         std::printf("streaming OK: in A, A's mesh and clip are wanted at 0 and B's (one portal) at 1, C's not at all; "
                     "in B, B's at 0 and A's and C's at 1; 81 tick hashes identical with and without every list asked "

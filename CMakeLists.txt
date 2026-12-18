@@ -227,6 +227,7 @@ if(NOT EMSCRIPTEN)
     add_test(NAME mm_things_stand COMMAND ${Python3_EXECUTABLE} "${CMAKE_CURRENT_SOURCE_DIR}/tests/test_things_stand.py")
     # A SCENE BUILD MOVES NO LOOSE THING WHOSE SPOT IS STILL FREE (tools/floor_places.py), and says how many it moved: exit 1
     add_test(NAME mm_floor_places COMMAND ${Python3_EXECUTABLE} "${CMAKE_CURRENT_SOURCE_DIR}/tests/test_floor_places.py")
+    add_test(NAME mm_no_test_hooks COMMAND ${Python3_EXECUTABLE} "${CMAKE_CURRENT_SOURCE_DIR}/tests/test_no_test_hooks.py")
     # NO OVERLAPPING CASES OR FURNITURE in art's layouts (the playtest 2026-11-27b #3): exit code = pairs
     add_test(NAME mm_layout_overlaps COMMAND ${Python3_EXECUTABLE} "${CMAKE_CURRENT_SOURCE_DIR}/tools/check_overlaps.py")
     # EVERY BOOK'S MESH AGREES WITH ITS DATA AND THE BOOK CONVENTION (the playtest 2026-11-27c: "some books are authored

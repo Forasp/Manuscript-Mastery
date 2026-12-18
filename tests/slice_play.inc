@@ -249,7 +249,7 @@ static void play_check() {
             std::printf("play, narrow: the pill's foot %.0f, the prompt at %.0f %.0f %.0f %.0f (the marker's top %.2f)\n", pill, q[0], q[1], q[2], q[3], top);
             CHECK(pill > 200.f);
             CHECK(q[1] >= pill + 15.f);
-            CHECK(q[1] >= 540.f + 16.f || q[1] + q[3] <= 540.f - 15.f);   // (clear of the crosshair, the design's middle)
+            CHECK(q[1] >= 540.f + 10.f || q[1] + q[3] <= 540.f - 15.f);   // (clear of the crosshair, the design's middle)
         }
         (void)foot_band;
         bliss_ui_set_player_scale(1.f);

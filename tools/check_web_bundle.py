@@ -15,7 +15,9 @@ Fails (exit 1) on any of:
     lacks, or puts a member past the end of its pack;
   - a config that names an entrypoint or any binding (the host must stay assets-only: no code,
     nothing metered);
-  - any finding of tools/prepush_scan.py over the bundle (personal data, local paths, secrets).
+  - any finding of tools/prepush_scan.py over the bundle (personal data, local paths, secrets);
+  - a test hook in the shipped code: any mm_debug_ name in a .wasm or .js (the test build's probes: set a flag, open a door's
+    lock, ... are compiled out of the public build, MM_PUBLIC_BUILD; one found here means a test build is being shipped).
 Prints a one-line summary on success.
 """
 import hashlib
@@ -91,6 +93,13 @@ def main(argv):
         for marker, why in markers:
             if marker not in page:
                 problems.append(f'{name} is {why} (no {marker!r})')
+    # NO TEST HOOKS SHIP (the director, 2026-12-18: nothing of the test build's tools reachable on the live site)
+    for rel in files:
+        if rel.lower().endswith(('.wasm', '.js')):
+            with open(os.path.join(root, rel), 'rb') as f:
+                blob = f.read()
+            for m in sorted(set(re.findall(rb'mm_debug_[A-Za-z0-9_]+', blob)))[:5]:
+                problems.append(f'a test hook in the shipped code: {m.decode()} in {rel} (a test build, not MM_PUBLIC_BUILD)')
     if '_headers' not in files:
         problems.append('no _headers (copy deploy/web/_headers into the bundle)')
 

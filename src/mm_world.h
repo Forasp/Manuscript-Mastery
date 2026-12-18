@@ -188,6 +188,7 @@ void apply_effect_list(const Effect* list, int count);
 void sleep_to_dawn();
 void sleep_hours(int hours);                        // the keeper's bed: the clock `hours` on
 bool world_cond(int root);
+RoomState* room_state_idx(int room_idx);               // a catalogue room's MMRoom in this scene, or null
 // THE OBJECTIVES (mm_library.cpp; project/data/objectives.json): the current one (a catalogue index, -1 all done), its
 // count now (books found or shelved, for "3 / 10"), and a step over them (quiet: no HUD note -- a save caught up on load).
 // objective_serial counts completions; objective_last is the last one done (an index, -1 none)
@@ -229,6 +230,8 @@ bool use_object(PlayerState* p, int pe, int target);
 void wheel_pose(int e, const UseState* u);           // a word wheel's turn from its face
 // PORTAL DOORS (mm_hands.cpp): through a door to its other end. True when target was a door.
 bool use_door(PlayerState* p, int pe, int target);
+// the rooms behind this room's doors, fetched before the keeper gets there (mm_hands.cpp): presentation, each frame
+void next_rooms_frame(int pe, double now_ms, int epoch, bool on);
 // an item belongs to the room its holder is in (a dormant room's subtree takes it out of the world)
 void item_to_room_of(int item, int body);
 // PHYSICS RESIDENCY (docs/game-core.md): an item goes into its room BEFORE it is moved or shown there, never after
@@ -281,7 +284,9 @@ bool dev_mode();                           // the debug keys answer (native buil
 int title_sel();                           // its chosen row (0 Continue .. 6 Quit)
 int title_card();                          // the difficulty card's chosen option (0 Easy .. 2 Hard), -1 shut
 const char* title_load_failed();           // the last save asked from it did not load: why, in a word or two (nullptr: it did)
-bool title_loading();                      // a save asked from it is on its way: its Continue row says so
+bool title_loading();                      // a save asked from it is on its way, or the room of a new game: the row pressed says so
+int title_loading_row();                   // that row; -1 when it is not loading
+int title_loading_percent();               // how much of the room is in, 0 to 99; -1 not known yet
 bool title_credits();                      // the credits are open over it
 bool title_row_enabled(int row);           // a row that can be chosen now
 // THE BOOK DROP'S HOPPER (the drop room): its lid is shut over what has come in, and opens at a press, for good
