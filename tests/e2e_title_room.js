@@ -198,7 +198,7 @@ const WATCH = () => {
         const dir = JSON.parse(fs.readFileSync(path.join(BUNDLE, 'data', dirf), 'utf8'));
         const boot = f => f === 'bliss.wasm' || f === 'game_data.bdp' || f === 'published/index.json' || /^published\/[^/]*\.bsb$/.test(f) || f.startsWith('published/fonts/');
         for (const [f, m] of Object.entries(dir.files)) if (boot(f)) bootPacks.add(dir.packs[m[0]].split('/').pop());
-        await H.route('**/data/*.pack', q => { if (holds && !bootPacks.has(q.url().split('/').pop().split('?')[0])) holds.push(q); else q.continue(); });
+        await H.route('**/data/*.pack', q => { if (holds && !bootPacks.has(q.request().url().split('/').pop().split('?')[0])) holds.push(q); else q.continue(); });
       }
       await H.goto(url); await titleUp();
       const backend = await H.evaluate(() => GL.backend);
