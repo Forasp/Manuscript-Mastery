@@ -2777,7 +2777,8 @@ def build(books_by_room, spec):
     rooms_bedroom.place_extras(sys.modules[__name__], rooms, rng, floors)
 
     # ---- the slice's things that are not books ----
-    rigid_item(V, 'The Bindery Key', 'vestibule.bindery-key', 'gb_key', {'mesh': 'gb_key', 'tint_r': 0.9, 'tint_g': 0.72, 'tint_b': 0.35},
+    # (art's own key since PR 222: a worn iron key on a loop of string, laid out as the Lamp-Room key; the item, its box and its place as before)
+    rigid_item(V, 'The Bindery Key', 'vestibule.bindery-key', 'SM_Key_Bindery', {'mesh': KIT['SM_Key_Bindery']['parts'][0]},
                at(desk, dy, (0.42, DESK_TOP + 0.016, -0.95)), 0, (0.05, 0.015, 0.02), 0.2, radius=0.1)
     rigid_item(V, "A Porter's Coat", 'vestibule.porters-coat', 'SM_LeatherOffcut',
                # (round 41: dropped at the stand's foot its 0.66 m length reached 60 mm into the Vestibule's arch wall, 0.45 m off)
