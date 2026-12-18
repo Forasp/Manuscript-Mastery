@@ -258,4 +258,24 @@ static void play_check() {
         play::held("");
         play::prompt("", -1.f);
     }
+    // ---- THE QUICK SAVE KEY OVER THE PAUSE CARD (the soak: 5 there did nothing and said nothing): it saves, and says so ----
+    {
+        const auto key = [](const char* code, int n) {
+            unsigned h = 0x811c9dc5u;
+            for (const char* c = code; *c; ++c) { h ^= unsigned(static_cast<unsigned char>(*c)); h *= 0x01000193u; }
+            bliss_input_key(h, 1); ticks(1); bliss_input_key(h, 0); ticks(n);
+        };
+        key("Escape", 3);
+        CHECK(pause_card_open());
+        game::world_file_delete("mm/quick.sav");
+        const unsigned char* none = nullptr;
+        CHECK_EQ(quick_save_bytes(&none), 0);
+        key("Digit5", 3);
+        const unsigned char* saved = nullptr;
+        if (!says("Saved.")) std::printf("  (5 over the pause card: \"%s\")\n", play::debug_text());
+        CHECK(quick_save_bytes(&saved) > 1000);
+        CHECK(says("Saved."));
+        key("Escape", 3);
+        CHECK(!pause_card_open());
+    }
 }
