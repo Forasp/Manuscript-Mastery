@@ -1723,6 +1723,8 @@ const BlissLighting = (() => {
     const o = d && typeof d.opacity === 'number' && isFinite(d.opacity) ? d.opacity : 1;
     return Math.max(0, Math.min(1, o));
   }
+  // casts no shadow: a flame or a lamp's glass whose .bmat says so, or a pane more clear than not
+  const castsNone = d => !!d && (d.cast_shadows === false || glassOpacity(d) < 0.5);
   // a material's regions: .bmat "regions": ["<material>", "<material>"] (at most two; a region's own
   // regions are not followed). [region 1 or null, region 2 or null]
   function regionMats(mat) {
@@ -2092,7 +2094,7 @@ const BlissLighting = (() => {
       const mt = X.material(c);
       const op = mt && mt.def ? glassOpacity(mt.def) : 1;
       glassOp[c] = op;
-      noCast[c] = (mt && mt.def && mt.def.cast_shadows === false) || op < 0.5 ? 1 : 0;
+      noCast[c] = mt && castsNone(mt.def) ? 1 : 0;
     }
     frustumPlanes(_vp);
     // the animated instances' joint palettes (docs/animation.md), then what rides their sockets
@@ -3575,6 +3577,9 @@ const BlissLighting = (() => {
   function loadMaterial(name, def, urlFor, opts) {
     const prev = MS.get(name);
     if (prev) for (const it of prev.items) it.cancel();
+    // A LAMP'S GLASS CAN COME AFTER ITS SHADOW (2026-12-16): until a .bmat is in, its mesh casts, and what a map was drawn from
+    // (render_lights.inc) holds the material's number, not what its .bmat says. So the lamps' maps are drawn again when that changes
+    if (castsNone(prev && prev.def) !== castsNone(def)) A.forceCubes = true;
     const e = { name, def: def || {}, urlFor, state: 'cold', items: [], prio: Infinity, lastWanted: -1e12,
                 pinned: !!(opts && opts.eager) };
     MS.set(name, e);
