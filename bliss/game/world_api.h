@@ -1403,7 +1403,9 @@ void  world_ui_set_scale(float s);
 // oldest first, in a band ABOVE the bottom edge (its lower edge at "y": 0.72 of the height).
 // Returns the caption's id (world_caption_end fades it early: a loop that stopped), 0 when the
 // player's mode does not show it. Up to 160 bytes; ms 0 = 3.5 s.
-enum : int { CAPTION_KEY = 0, CAPTION_DETAIL = 1 };
+// SPEECH is a speaker's words (world_caption_next makes them): shown as KEY is, drawn in the project's
+// speech style ("captions": { "speech": {...} }; docs/accessibility.md).
+enum : int { CAPTION_KEY = 0, CAPTION_DETAIL = 1, CAPTION_SPEECH = 2 };
 int  world_caption(const char* text, int kind, int ms, int source);
 void world_caption_end(int id);
 // The next words of one speaker: caption `id` says `text` now, where it stood, for `ms` -- no second line over a fading first.
@@ -1427,6 +1429,12 @@ void world_set_reduced_motion(bool on);
 // plate gets one, and its colour moves toward white or black until the ratio holds.
 float world_ui_min_text_px();
 void  world_ui_set_min_text_px(float px);
+// A PRESENTATION FLOOR, the game's (not the player's): no label, button, text field or caption is drawn
+// under `px` CSS px on screen (not grown by the UI scale; 0..48, 0 = none, the default). Never saved, never
+// shown as a setting, and it never changes world_ui_min_text_px: the drawn floor is the larger of the two
+// (the player's grown by the UI scale). For a small screen: 15 below 900 px tall, 0 otherwise.
+float world_ui_min_text_floor();
+void  world_ui_set_min_text_floor(float px);
 int   world_ui_text_contrast();
 void  world_ui_set_text_contrast(int mode);
 void world_ui_scroll_into_view(int entity);
