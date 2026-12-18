@@ -35,8 +35,13 @@ void frame(float dt_ms, bool page, bool menu);
 const char* debug_text();
 const float* debug_plate();          // the prompt's plate: x, y, w, h in the 1920x1080 design
 
+// THE KEYS DRAWN THIS FRAME, for a finger (touch controls): the pill's, the prompt's and the spell chip's, each where its cap and its word stand, in
+// CSS pixels, with the key as it was written ("LMB", "F"; a pad's button while a pad is in use). None while a page or a menu has the floor
+struct Cap { float x, y, w, h; char key[24]; };
+int caps(const Cap** out);
+
 // ---- the parts, by themselves (tests/test_logic.cpp) ----
-struct Key { char cap[24]; char act[64]; };
+struct Key { char cap[24]; char act[64]; char key[24]; };      // key: as it was written ("LMB"), cap: as it is drawn ("Click")
 struct Line { char title[256]; Key keys[4]; int key_count; };
 void split(const char* line, Line* out);
 

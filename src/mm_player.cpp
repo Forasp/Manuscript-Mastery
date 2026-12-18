@@ -354,6 +354,27 @@ int nearest_slot(const float* eye, const float* fwd, float reach_m, float static
 // item's own box, the hands take the one whose box is NEAREST THE LINE OF SIGHT, inside reach, not behind a wall: a loose
 // one within 8 cm of it, a small thing in a place of its own (a tag on its hook) too, a shelved book within 4 (its
 // neighbours stand close). Holding a book, only a loose BOOK to stack, within 5 (a click on the floor beside one sets down)
+// A BOOK STILL MOVING IS TAKEN LIKE ANY OTHER: lifting one out of a pile wakes all round it, and a pile rests only once every book in it has
+// been still for half a second, so the next one aimed at was nearly always on the move, and full hands were offered nothing.
+// But not one these hands have just let go, while it falls: a second quick press sets the next one down, it does not take that back
+struct LetGo { int item = -1; float ms = 0.f; } g_let_go[4];
+void watch_let_go(int held, float dt_ms) {
+    static int was = -1;
+    for (LetGo& l : g_let_go) if (l.item >= 0 && (l.ms += dt_ms) > 1000.f) l.item = -1;
+    if (was >= 0 && was != held)
+        if (const ItemState* it = state_of<ItemState>(T.item, was); it && it->mode == IM_FALLING) {
+            LetGo* at = &g_let_go[0];
+            for (LetGo& l : g_let_go) if (l.item < 0 || (at->item >= 0 && l.ms > at->ms)) at = &l;
+            *at = { was, 0.f };
+        }
+    was = held;
+}
+bool lies_free(int e, const ItemState* it) {
+    if (it->mode == IM_LOOSE) return true;
+    if (it->mode != IM_FALLING) return false;
+    for (const LetGo& l : g_let_go) if (l.item == e) return false;
+    return true;
+}
 // `finger`: what a fingertip covers a metre away, in metres (touch_finger; 0: none). It covers more the farther off a thing is, so
 // it takes the larger of the two, at most 15 cm, a book to stack 8, a shelved one 6
 int nearest_item(const float* eye, const float* fwd, float reach_m, float static_dist, int held, float finger) {
@@ -365,7 +386,7 @@ int nearest_item(const float* eye, const float* fwd, float reach_m, float static
     for (u32 i = 0, n = comps.instance_count(u32(T.item)); i < n; ++i) {
         const int e = comps.instance_entity(u32(T.item), i);
         const auto* it = static_cast<const ItemState*>(comps.instance_state(u32(T.item), i));
-        if (e == held || (it->mode != IM_LOOSE && (it->mode != IM_SLOTTED || held >= 0)) || !in_world(e) || !ents.active_world(e)) continue;
+        if (e == held || (!lies_free(e, it) && (it->mode != IM_SLOTTED || held >= 0)) || !in_world(e) || !ents.active_world(e)) continue;
         const float* o = game::world_render_pos(e);
         constexpr float BOUND = 2.5f;                       // (as the ray's: no box reaches further from its origin)
         const float ox = o[0] - eye[0], oy = o[1] - eye[1], oz = o[2] - eye[2], along = ox * fwd[0] + oy * fwd[1] + oz * fwd[2];
@@ -1909,7 +1930,7 @@ static int container_item(int hopper, const float* eye, const float* fwd, int he
     for (u32 i = 0, n = comps.instance_count(u32(T.item)); i < n; ++i) {
         const int e = comps.instance_entity(u32(T.item), i);
         const auto* it = static_cast<const ItemState*>(comps.instance_state(u32(T.item), i));
-        if (e == held || it->mode != IM_LOOSE || !in_world(e) || (held >= 0 && !(it->cat >= 0 && catalog().items[it->cat].is_book))) continue;
+        if (e == held || !lies_free(e, it) || !in_world(e) || (held >= 0 && !(it->cat >= 0 && catalog().items[it->cat].is_book))) continue;
         const Vec3fp l = bliss::q_rotate(bliss::q_conjugate(w.rot), world_pos(e) - w.pos);          // (the hopper 0.75 by 0.55 and 0.85 deep, the case no larger)
         if (bliss::fp_abs(l.x) > milli_fp(UM(375)) || bliss::fp_abs(l.z) > milli_fp(UM(275)) || l.y < fp::from_int(0) || l.y > milli_fp(UM(1000))) continue;
         const float* o = game::world_render_pos(e);
@@ -2344,6 +2365,7 @@ bool mm_frame(double now_ms, float dt) {
     hands_behind_menus(p);
 
     // ---- the hands' aim ----
+    watch_let_go(p->held, dt_ms);
     const bool holding = p->held >= 0;
     const u32 mask = holding ? (Q_SLOTS | Q_ITEMS | Q_STATIC) : (Q_ITEMS | Q_LAMPS | Q_USE | Q_STATIC);
     RayHit hit;
@@ -2372,7 +2394,7 @@ bool mm_frame(double now_ms, float dt) {
             //  free slots nearest the line of sight decide, below, with the home's pull and the dwell)
             // THE STACK OF FOUR FROM THE KEYS (writing's onboarding gap 4): a loose book nearer than any slot, while a
             // book is held, stays the target: LMB stacks it on the one in hand (OP_GRAB while holding)
-            if (books && it && it->mode == IM_LOOSE) { v.target = hit.entity; v.what = Q_ITEMS; }
+            if (books && it && lies_free(hit.entity, it)) { v.target = hit.entity; v.what = Q_ITEMS; }
             else {
                 if (books && it && it->mode == IM_SLOTTED) shelved_on_ray = hit.entity;   // (FP-9, below)
                 v.target = -1; v.what = 0;
@@ -2409,11 +2431,14 @@ bool mm_frame(double now_ms, float dt) {
         // book is held, the shelved book under the crosshair is the target only when no free slot is near the line of
         // sight; any slot there keeps the aim (the steady shelving of 2026-12-10 stays the rule). LMB / E stacks it
         else if (shelved_on_ray >= 0) { v.target = shelved_on_ray; v.what = Q_ITEMS; }
-        // ...and the forgiving pick while holding: the ray on no item, no slot near it, a loose book just off it stacks
-        else if (!any_hit || hit.what != Q_ITEMS) {
+        // ...and the forgiving pick while holding: no slot near it, a loose book just off it stacks -- also past a thing the ray met that full
+        // hands cannot take (a cup on the pile; what can be taken by none says so, mm_hud.cpp)
+        else {
+            float wall = any_hit && hit.what == Q_STATIC ? hit.dist : 0.f;
+            if (RayHit sh; any_hit && hit.what != Q_STATIC && physics().raycast(eye, aim, p->reach / 1000.f, Q_STATIC, p->held, &sh)) wall = sh.dist;
             const ItemState* hi = state_of<ItemState>(T.item, p->held);
             const int b = hi && hi->cat >= 0 && (catalog().items[hi->cat].is_book || catalog().items[hi->cat].text >= 0)
-                        ? nearest_item(eye, aim, p->reach / 1000.f, any_hit && hit.what == Q_STATIC ? hit.dist : 0.f, p->held, tip) : -1;
+                        ? nearest_item(eye, aim, p->reach / 1000.f, wall, p->held, tip) : -1;
             if (b >= 0) { v.target = b; v.what = Q_ITEMS; }
         }
     }
