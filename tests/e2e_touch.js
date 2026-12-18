@@ -231,7 +231,15 @@ const W = 844, H_ = 390;
     // ---- (pictures only, for the text sizes on a phone: the player's own UI scale at 1.6, in play and on the pause card) ----
     if (await H.evaluate(() => !!Module._bliss_ui_set_player_scale)) {
       await H.evaluate(() => Module._bliss_ui_set_player_scale(1.6)); await game.frames(H, 20);
+      await game.standBy(H, pl, book, centre);
+      await game.cmd(H, OP.GRAB, pl, book); await game.frames(H, 30);
       await shot('11_scale16_play');
+      // (the buttons and the keys stand where they are drawn at any UI scale: the drawn [G] still sets the book down)
+      const g = await H.evaluate(() => { for (let i = 0; i < Module._mm_debug_cap_count(); i++) if (UTF8ToString(Module._mm_debug_cap_key(i)) === 'G') return [Module._mm_debug_cap(i, 0), Module._mm_debug_cap(i, 1)]; return null; });
+      if (g && g[0] > 0 && g[0] < W && g[1] > 0 && g[1] < H_) {
+        await tap(g[0], g[1]); await game.frames(H, 40);
+        if (await held() !== book) r.ok('at a UI scale of 1.6 the drawn [G] still sets the book down'); else r.fail(`at a UI scale of 1.6 a tap on the drawn [G] at ${g} did nothing`);
+      } else r.fail('at a UI scale of 1.6 the [G] is not on the screen: ' + JSON.stringify(g));
       const more = await game.ids(H, ['HUD Medallion Pause', 'HUD Pause Card']), med = more['HUD Medallion Pause'], card = more['HUD Pause Card'];
       const [x, y, w, h] = await H.evaluate(e => [0, 1, 2, 3].map(k => Module._bliss_ui_rect(e, k)), med);
       await tap(x + w / 2, y + h / 2);
