@@ -572,6 +572,29 @@ def build_round_gallery_rail(coll, R=9.0, D=2.0, arc=45.0, name='SM_Gallery_Roun
     return ob
 
 
+def build_round_gallery_end(coll, R=9.0, D=2.0, arc=45.0, name='SM_Gallery_Round_R9_End'):
+    """A rail across a segment's cut end, where the ring stops (at +3 over the entrance): radial, from the inner rail to the
+    wall, 0.05 m in from the end. Placed like the segment whose end it closes: SM_Gallery_Round_R9_End on the segment's
+    +22.5 deg end (a = +arc/2, measured from +Y toward +X), SM_Gallery_Round_R9_End_B on its -22.5 deg end."""
+    sgn = -1 if name.endswith('_B') else 1
+    bm = bmesh.new()
+    rr0, rr1 = R - D + GALLERY_RAIL_R, R - 0.05
+    a = sgn * (math.radians(arc / 2) - GALLERY_RAIL_R / (R - D / 2))
+    at = lambda r, z: Vector((math.sin(a) * r, math.cos(a) * r, z))
+    n = 4
+    for k in range(n):
+        mm.add_cylinder_between(bm, at(rr0 + (rr1 - rr0) * k / n, GALLERY_RAIL_H), at(rr0 + (rr1 - rr0) * (k + 1) / n, GALLERY_RAIL_H),
+                                0.03, 6, WOOD, caps=False)
+    for k in range(n + 1):
+        r = rr0 + (rr1 - rr0) * k / n
+        mm.add_cylinder_between(bm, at(r, 0), at(r, GALLERY_RAIL_H), 0.018, 6, WOOD, caps=False)
+    ob = finish(name, bm, coll, smooth_angle=25)
+    side = Vector((math.cos(a), -math.sin(a), 0.0)) * 0.03
+    mm.collider_hull(f'COL_{name[3:]}_0', [at(r, z) + side * s2 for r in (rr0, rr1) for z in (0.0, GALLERY_RAIL_H + 0.03)
+                                            for s2 in (-1, 1)], coll)
+    return ob
+
+
 # THE GALLERY OVER A SPIRAL (Flett's Shelves: its iron spirals stand in the gallery band, R 0.9 m at 7.6 m from the room
 # centre, and the ring above was solid, so a keeper climbing met its underside 2.8 m up at the fifth step). The same
 # segment with a WELL over the spiral: the floor is cut away over the part of the climb a head passes under (the treads
@@ -836,7 +859,8 @@ def modules():
         ('SM_BellFrame', build_bell_frame), ('SM_Bell_Drowned', build_bell), ('SM_Gramophone', build_gramophone),
         ('SM_DrawerCabinet_1m', build_drawer_cabinet), ('SM_Stair_Tier_1_5m', build_tier_stair),
         ('SM_ReturnsDoorModel', build_returns_model), ('SM_Wall_Round_R9_6', build_round_wall),
-        ('SM_Gallery_Round_R9', build_round_gallery), ('SM_Gallery_Round_R9_Rail', build_round_gallery_rail), ('SM_Gallery_Round_R9_Well', build_round_gallery_well),
+        ('SM_Gallery_Round_R9', build_round_gallery), ('SM_Gallery_Round_R9_Rail', build_round_gallery_rail), ('SM_Gallery_Round_R9_End', build_round_gallery_end),
+        ('SM_Gallery_Round_R9_End_B', lambda c: build_round_gallery_end(c, name='SM_Gallery_Round_R9_End_B')), ('SM_Gallery_Round_R9_Well', build_round_gallery_well),
         ('SM_Gallery_Round_R9_Well_B', lambda coll: build_round_gallery_well(coll, name='SM_Gallery_Round_R9_Well_B')),
         ('SM_Backdrop_8m', build_backdrop),
         ('SM_HouseDial', build_house_dial),
