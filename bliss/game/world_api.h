@@ -1403,7 +1403,9 @@ void  world_ui_set_scale(float s);
 // oldest first, in a band ABOVE the bottom edge (its lower edge at "y": 0.72 of the height).
 // Returns the caption's id (world_caption_end fades it early: a loop that stopped), 0 when the
 // player's mode does not show it. Up to 160 bytes; ms 0 = 3.5 s.
-enum : int { CAPTION_KEY = 0, CAPTION_DETAIL = 1 };
+// SPEECH is a speaker's words (world_caption_next makes them): shown as KEY is, drawn in the project's
+// speech style ("captions": { "speech": {...} }; docs/accessibility.md).
+enum : int { CAPTION_KEY = 0, CAPTION_DETAIL = 1, CAPTION_SPEECH = 2 };
 int  world_caption(const char* text, int kind, int ms, int source);
 void world_caption_end(int id);
 // The next words of one speaker: caption `id` says `text` now, where it stood, for `ms` -- no second line over a fading first.

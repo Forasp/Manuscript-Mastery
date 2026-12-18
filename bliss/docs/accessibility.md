@@ -10,7 +10,7 @@ READABLE TEXT, and `shell/game.html` ▸ drawCaptions / applyA11y.
 ## Captions
 
 ```cpp
-int  world_caption(const char* text, int kind, int ms, int source);   // CAPTION_KEY / CAPTION_DETAIL
+int  world_caption(const char* text, int kind, int ms, int source);   // CAPTION_KEY / CAPTION_DETAIL / CAPTION_SPEECH
 void world_caption_end(int id);          // a loop that stopped: fade it now
 int  world_caption_next(int id, const char* text, int ms);   // a speaker's next words, in the place of the last
 void world_captions_clear();
@@ -19,7 +19,8 @@ int  world_captions_mode();  void world_captions_set_mode(int mode);  // 0 off, 
 ```
 
 - **Kinds.** KEY events are shown by default; DETAIL ones (ambience, footsteps, far sounds) only
-  when the player asks for every sound.
+  when the player asks for every sound. SPEECH is a speaker's words: `world_caption_next` makes
+  them. They show as KEY does and can be drawn in a style of their own (below).
 - **On screen.** At most `max_lines` (default 3) show, oldest first. A caption already showing is
   refreshed, not repeated. Over the limit, the oldest DETAIL line goes first.
 - **Timing.** Captions fade in over 150 ms and out over their last 400 ms, on display time.
@@ -31,6 +32,39 @@ int  world_captions_mode();  void world_captions_set_mode(int mode);  // 0 off, 
   0.72 }` of the height, so the bottom stays clear. Text is 20 px × the UI scale and never under
   the minimum text size. Lines wrap at 70% of the width. Captions are drawn over every UI node.
   `world_captions_band(y)` moves the lower edge while a full-screen menu is up; 0 gives the project's back.
+
+### The look, per kind
+
+A project can style speech and sound captions apart. "speech" is SPEECH; "sound" is KEY and DETAIL.
+Every key is optional, and a kind with none of them is drawn exactly as above.
+
+```json
+"captions": {
+  "y": 0.72,
+  "speech": { "font": "Georgia, serif", "italic": true, "size": 32, "color": "#F2EAD8",
+              "plate": "#0A0A0E", "plate_opacity": 0.85, "bottom": 176 },
+  "sound":  { "size": 22, "bottom": 120 }
+}
+```
+
+| key | what | default |
+|---|---|---|
+| `plate`, `plate_opacity` | the plate's colour (any CSS colour) and opacity | #0A0A0E, 0.82 |
+| `border`, `border_width`, `border_opacity` | a line round the plate; width in px at 1080p | none |
+| `font`, `weight`, `italic` | the family (a CSS font list), weight, italic or upright | "Segoe UI", 500, upright |
+| `size` | text px at 1080p | 20 screen px |
+| `min_px` | the smallest the text may be, in screen px | none |
+| `color` | the text | #F2EAD8 |
+| `bottom` | the lower edge of the kind's last plate, px above the bottom at 1080p | the band, `y` |
+
+- Sizes in px at 1080p scale with the canvas height and grow with the player's UI scale. The text is
+  never under `min_px`, the player's minimum text size or 12 px.
+- A kind with a `bottom` stacks on its own, oldest on top. Kinds without one share the band.
+- The engine keeps the rest: the mode, repeats, fading, the direction marks and the player's minimum.
+  While a full-screen menu holds the band (`world_captions_band`), every kind stacks there as before.
+- A font named here must already be loaded by the page; the shell loads none.
+- `blissCaptions.style(obj)` swaps the project's style at run time, for tools and tests. `null`
+  gives the project's back. `blissCaptions.look(kind)` returns the look a kind is drawn in.
 
 ## Reduced motion
 
@@ -116,6 +150,7 @@ dE00 below 5 reads as the same colour; below 10 is hard to tell apart in small m
 - `tests/e2e_accessibility.js` (Edge):
   - captions drawn in the project's band with the bottom clear;
   - detail captions only in "every sound";
+  - a style per kind read and drawn at each kind's own height, and with none every kind drawn as before;
   - reduced motion from `prefers-reduced-motion` until the player chooses;
   - high contrast plating the title at 15:1, and the minimum text size;
   - every setting kept across reloads.

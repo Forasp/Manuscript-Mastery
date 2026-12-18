@@ -2376,10 +2376,10 @@ function renderBlissUI() {
 // an ink plate, cream text at the player's size (20 px x the UI scale, never under the minimum),
 // with where the sound came from: "‹ " left, " ›" right, "(behind) ".
 // (A caption's rows and their widths are measured once, not every frame it is up: a word-by-word wrap is twenty or so
-//  measureText a frame. Kept for the captions on screen, by text, size and width)
+//  measureText a frame. Kept for the captions on screen, by text, font and width; ctx.font is `font` already)
 let captionRows = new Map();
-function captionWrap(ctx, t, size, room) {
-  const key = size + '|' + room + '|' + t;
+function captionWrap(ctx, t, font, room) {
+  const key = font + '|' + room + '|' + t;
   let c = captionRows.get(key);
   if (c) return c;
   if (captionRows.size > 16) captionRows.clear();
@@ -2395,6 +2395,60 @@ function captionWrap(ctx, t, size, room) {
   captionWrap.made = (captionWrap.made || 0) + 1;                // (for tests: how many were measured)
   return c;
 }
+// THE CAPTIONS' LOOK, per kind (project.json "captions": { "speech": {...}, "sound": {...} };
+// docs/accessibility.md). "speech" is a speaker's words (SPEECH), "sound" every other caption (KEY,
+// DETAIL). Each key is optional; a kind with none of them is drawn exactly as it always was:
+//   plate, plate_opacity     the plate's colour (any CSS colour) and opacity      (ink, 0.82)
+//   border, border_width, border_opacity   a line round the plate, px at 1080p   (none)
+//   font, weight, italic     the family (CSS), weight, italic or upright          ("Segoe UI", 500, upright)
+//   size, min_px             text px at 1080p, grown with the player's UI scale; never under min_px
+//                            screen px (nor the player's own minimum)             (20 screen px x the UI scale)
+//   color                    the text                                             (cream)
+//   bottom                   the plate stack's lower edge, px above the bottom at 1080p, grown with
+//                            the UI scale                                         (the band, "y")
+// The mode, repeats, fading, where a sound came from, the player's minimum and a band the game holds
+// for now (a full-screen menu) stay the engine's: while one is held every kind stacks there as before.
+// (blissCaptions.style(obj) swaps the project's for tools and tests; null gives it back)
+const CAPTION_DEFAULT = { font: '"Segoe UI", system-ui, sans-serif', plate: 'rgba(10,10,14,0.82)', color: 'rgb(242,234,216)' };
+let captionCfg;                                  // { speech, sound }: the project's, read once
+const captionPick = c => { const p = o => (o && typeof o === 'object' && Object.keys(o).length) ? o : null; return { speech: p(c.speech), sound: p(c.sound) }; };
+function captionStyles() {
+  if (captionCfg === undefined) captionCfg = captionPick(projectCfg('captions') || {});
+  return captionCfg;
+}
+const captionNum = (v, lo, hi) => (typeof v === 'number' && isFinite(v)) ? Math.min(hi, Math.max(lo, v)) : null;
+// the look a caption of `kind` is drawn in, in canvas px (H the canvas height, d the device pixel ratio)
+function captionLook(kind, H, d, scale, minPx) {
+  const s = captionStyles()[kind === 2 ? 'speech' : 'sound'];
+  const base = Math.max(20 * scale, minPx * scale, 12) * d;          // today's size
+  if (!s) return { size: base, font: `500 ${base}px ${CAPTION_DEFAULT.font}`, plate: CAPTION_DEFAULT.plate, plateA: 1,
+                   color: CAPTION_DEFAULT.color, borderW: 0, bottom: null };
+  const at = H / 1080 * scale;                                        // px at 1080p, grown with the UI scale
+  const px = captionNum(s.size, 4, 400);
+  const size = px == null ? base : Math.max(px * at, (captionNum(s.min_px, 0, 400) || 0) * d, minPx * scale * d, 12 * d);
+  const weight = captionNum(s.weight, 100, 900) || 500;
+  const fam = typeof s.font === 'string' && s.font.trim() ? s.font : CAPTION_DEFAULT.font;
+  const bw = captionNum(s.border_width, 0, 40) || 0;
+  const bottom = captionNum(s.bottom, 0, 1080);
+  return {
+    size, font: `${s.italic ? 'italic ' : ''}${weight} ${size}px ${fam}`,
+    plate: typeof s.plate === 'string' ? s.plate : (s.plate_opacity != null ? 'rgb(10,10,14)' : CAPTION_DEFAULT.plate),
+    plateA: s.plate_opacity != null ? (captionNum(s.plate_opacity, 0, 1) ?? 0.82) : (typeof s.plate === 'string' ? 0.82 : 1),
+    color: typeof s.color === 'string' ? s.color : CAPTION_DEFAULT.color,
+    borderW: bw > 0 ? Math.max(bw * at, d) : 0, border: typeof s.border === 'string' ? s.border : CAPTION_DEFAULT.color,
+    borderA: captionNum(s.border_opacity, 0, 1) ?? 1,
+    bottom: bottom == null ? null : H - bottom * at,
+  };
+}
+window.blissCaptions = {
+  style(obj) { captionCfg = obj == null ? undefined : captionPick(obj); captionRows.clear(); },
+  look(kind) {
+    const c = document.getElementById('overlay'), d = devicePixelRatio || 1;
+    const scale = Module._bliss_ui_player_scale ? Module._bliss_ui_player_scale() : 1;
+    const minPx = Module._bliss_a11y_get ? Module._bliss_a11y_get(3) / 10 : 0;
+    return captionLook(kind, c ? c.height : 1080, d, scale, minPx);
+  },
+};
 function drawCaptions(ctx) {
   if (!Module._bliss_captions_count) return;
   const n = Module._bliss_captions_count();
@@ -2402,31 +2456,49 @@ function drawCaptions(ctx) {
   const d = devicePixelRatio || 1, W = ctx.canvas.width, H = ctx.canvas.height;
   const scale = Module._bliss_ui_player_scale ? Module._bliss_ui_player_scale() : 1;
   const minPx = Module._bliss_a11y_get ? Module._bliss_a11y_get(3) / 10 : 0;
-  const size = Math.max(20 * scale, minPx * scale, 12) * d;
-  const pad = 0.45 * size, gap = 0.3 * size, maxW = W * 0.7;
+  const maxW = W * 0.7;
+  const held = Module._bliss_captions_band_held ? Module._bliss_captions_band_held() : 0;
+  const band = H * Module._bliss_captions_y();
   ctx.save();
-  ctx.font = `500 ${size}px "Segoe UI", system-ui, sans-serif`;
   ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-  const lines = [];
+  // each line in its kind's look; lines with one lower edge stack together, oldest on top
+  const stacks = new Map();
   for (let i = 0; i < n; i++) {
+    const kind = Module._bliss_caption_kind ? Module._bliss_caption_kind(i) : 0;
+    const L = captionLook(kind, H, d, scale, minPx);
+    const pad = 0.45 * L.size;
     let t = UTF8ToString(Module._bliss_caption_text(i));
     const dir = Module._bliss_caption_dir(i);
     if (dir === -1) t = '\u2039 ' + t; else if (dir === 1) t = t + ' \u203a'; else if (dir === 2) t = '(behind) ' + t;
-    const c = captionWrap(ctx, t, size, maxW - 2 * pad);   // a long caption wraps at 70% of the width
-    lines.push({ rows: c.rows, w: c.w, a: Module._bliss_caption_alpha(i) });
+    ctx.font = L.font;
+    const c = captionWrap(ctx, t, L.font, maxW - 2 * pad);   // a long caption wraps at 70% of the width
+    const own = !held && L.bottom != null, at = own ? L.bottom : band;
+    if (!stacks.has(at)) stacks.set(at, []);
+    stacks.get(at).own = own;
+    stacks.get(at).push({ rows: c.rows, w: c.w, a: Module._bliss_caption_alpha(i), L, pad });
   }
-  const lineH = size * 1.25;
-  let total = 0;
-  for (const l of lines) total += l.rows.length * lineH + 2 * pad * 0.6 + gap;
-  let yy = H * Module._bliss_captions_y() - total;
-  for (const l of lines) {
-    const bw = Math.min(maxW, l.w + 2 * pad), bh = l.rows.length * lineH + 2 * pad * 0.6;
-    ctx.globalAlpha = l.a;
-    ctx.fillStyle = 'rgba(10,10,14,0.82)';
-    ctx.beginPath(); ctx.roundRect(W / 2 - bw / 2, yy, bw, bh, 0.3 * size); ctx.fill();
-    ctx.fillStyle = 'rgb(242,234,216)';
-    l.rows.forEach((r, k) => ctx.fillText(r, W / 2, yy + pad * 0.6 + lineH * (k + 0.5)));
-    yy += bh + gap;
+  for (const [bottom, lines] of stacks) {
+    let total = 0;
+    for (const l of lines) total += l.rows.length * l.L.size * 1.25 + 2 * l.pad * 0.6 + 0.3 * l.L.size;
+    // (a kind's own "bottom" is its last plate's lower edge; the band keeps the gap under its last line it always had)
+    if (lines.own) total -= 0.3 * lines[lines.length - 1].L.size;
+    let yy = bottom - total;
+    for (const l of lines) {
+      const L = l.L, lineH = L.size * 1.25, pad = l.pad;
+      const bw = Math.min(maxW, l.w + 2 * pad), bh = l.rows.length * lineH + 2 * pad * 0.6;
+      ctx.globalAlpha = l.a * L.plateA;
+      ctx.fillStyle = L.plate;
+      ctx.beginPath(); ctx.roundRect(W / 2 - bw / 2, yy, bw, bh, 0.3 * L.size); ctx.fill();
+      if (L.borderW > 0) {
+        ctx.globalAlpha = l.a * L.borderA;
+        ctx.strokeStyle = L.border; ctx.lineWidth = L.borderW; ctx.stroke();
+      }
+      ctx.globalAlpha = l.a;
+      ctx.font = L.font;
+      ctx.fillStyle = L.color;
+      l.rows.forEach((r, k) => ctx.fillText(r, W / 2, yy + pad * 0.6 + lineH * (k + 0.5)));
+      yy += bh + 0.3 * L.size;
+    }
   }
   ctx.restore();
 }

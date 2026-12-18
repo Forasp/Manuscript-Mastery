@@ -68,7 +68,17 @@ static int accessibility_test() {
         if (bliss_captions_count() != 0) return fail("world_caption_next kept the first one's time");
         const int again = world_caption_next(first, "and later", 1000);
         if (again <= 0 || again == first || bliss_captions_count() != 1) return fail("world_caption_next of a gone caption was not asked for afresh");
+        if (bliss_caption_kind(0) != CAPTION_SPEECH) return fail("a speaker's words are not a SPEECH caption");
         world_captions_clear();
+        // SPEECH shows as KEY does (the default mode), and the shell may be told it by kind
+        if (world_caption("spoken words", CAPTION_SPEECH, 2000, -1) <= 0 || bliss_caption_kind(0) != CAPTION_SPEECH)
+            return fail("a SPEECH caption did not show in the default mode");
+        if (world_caption("[an odd kind]", 7, 2000, -1) <= 0 || bliss_caption_kind(1) != CAPTION_KEY) return fail("an unknown kind is not KEY");
+        world_captions_clear();
+        world_captions_band(0.98f);
+        if (!bliss_captions_band_held()) return fail("bliss_captions_band_held: the game's band not seen");
+        world_captions_band(0.f);
+        if (bliss_captions_band_held()) return fail("bliss_captions_band_held: still held after world_captions_band(0)");
     }
     world_captions_set_mode(0);
     if (world_caption_next(0, "nobody reads this", 1000) != 0) return fail("captions off still showed the next words");
