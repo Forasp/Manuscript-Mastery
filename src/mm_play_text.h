@@ -9,6 +9,8 @@ namespace play {
 // what the hover says, as mm_hud.cpp writes it: "Title      [KEY] act   [KEY] act" (or the keys on the line after). "" hides it. `marker_top`: the
 // pale book's top in a gap, a fraction of the height from the top, kept clear of; below 0 none
 void prompt(const char* line, float marker_top);
+void quiet(bool on);                               // the prompt fades out while on (its keys still work): something has the middle of the screen
+bool quieted();
 // the held thing, in the same form; "" nothing held
 void held(const char* line);
 // A MESSAGE (MsgKind: mm_world.h): a card on the right, at most three, the newest at the bottom, a symbol and a short second line. The same words

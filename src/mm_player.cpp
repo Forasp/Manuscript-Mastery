@@ -2712,6 +2712,10 @@ bool mm_frame(double now_ms, float dt) {
     {   // THE FULL-SCREEN MENUS draw themselves, and say when their close button was pressed
         bool close = false;
         if (!full_menu_open()) menu::frame(menu::NONE, 0);
+        // (a full-screen card that is not one of those menus -- the pause card, the New Game card, Settings and Controls, from the title
+        //  too -- has the captions along the bottom under it as the menus do, or a voice's lines stand over its middle rows)
+        if (!full_menu_open() && (g_pause_open || g_title_card || g_title_credits || g_controls_open || sound_panel_open()))
+            game::world_captions_band(0.985f);
         menu_upgrades(in, pe, p, g_upgrade_open, &close);
         if (close) full_menu_close();
     }
@@ -3289,6 +3293,7 @@ extern "C" EMSCRIPTEN_KEEPALIVE int mm_debug_mark_home(int item, int whole_room)
 }
 // (every e2e that reads the HUD: the words of the text in play, as given, a line each -- its nodes hold them in pieces)
 extern "C" EMSCRIPTEN_KEEPALIVE const char* mm_debug_play_text() { return mm::play::debug_text(); }
+extern "C" EMSCRIPTEN_KEEPALIVE int mm_debug_play_canvas() { return mm::menu::play_canvas(); }
 // (e2e_mark_shelf: Mark Shelf's last upgrade, given; and how much is marked, a MarkWhat, 0 nothing)
 extern "C" EMSCRIPTEN_KEEPALIVE int mm_debug_mark_case(int give) {
     using namespace mm;
