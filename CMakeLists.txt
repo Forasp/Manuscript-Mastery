@@ -163,6 +163,12 @@ if(_mm_rich GREATER -1)
     add_compile_definitions(MM_HAVE_RICH_TEXT=1)
     message(STATUS "Manuscript Mastery: engine has rich text - the reader paginates")
 endif()
+# A floor on drawn text that is not saved (engine PR 219): on a small screen the game keeps every word at 15 px or more
+# (src/mm_play_moments.cpp), never touching the player's own readable-text setting
+string(FIND "${_mm_world_api}" "world_ui_set_min_text_floor(" _mm_floor)
+if(_mm_floor GREATER -1)
+    add_compile_definitions(MM_HAVE_TEXT_FLOOR=1)
+endif()
 # Inline icons in rich text (engine mm/rich-icon, round 19: <icon=NAME scale= tint=>): the Commonplace Book's note, lore
 # and lead lines wear art's icons (src/mm_hud.cpp). Without it the tag would print as text, so it is left out.
 if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/bliss/engine/ui/rich_text.h")

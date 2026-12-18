@@ -1849,7 +1849,8 @@ void library_sim_tick(u64) {
                 r->milestones |= i32(fresh);
                 const i32 renown = room_milestone_renown(cat.rooms[r->room_idx], fresh);
                 ledger_earn(*reinterpret_cast<Ledger*>(lib->ledger), LK_RENOWN, renown);
-                message(MSG_GAIN, "%s is %d%% restored.", cat.rooms[r->room_idx].name, int(r->restoration));
+                if (r->restoration < 100)              // (at 100 the room's own moment says it: mm_play_moments.cpp)
+                    message(MSG_GAIN, "%s is %d%% restored.", cat.rooms[r->room_idx].name, int(r->restoration));
                 sfx_event("renown.gain");
             }
         }
