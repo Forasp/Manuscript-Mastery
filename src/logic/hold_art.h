@@ -10,6 +10,7 @@ struct HoldRow { const char* mesh; HoldKind kind; char form; Seat seat; };
 inline constexpr HoldRow HOLD_ROWS[] = {
     { "SM_Book_Scroll", HOLD_AUTO, 'r', {} },               // (the log: a roll)
     { "SM_Key_LampRoom",       HOLD_THIN, 0, { 0, -0.004f, -0.045f, 0, -90.f, 0 } },   // by its bow
+    { "SM_Key_Bindery",        HOLD_THIN, 0, { 0, -0.004f, -0.02f, 0, -90.f, 0 } },    // by the shank, at the bow (its SOCKET_Grip)
     { "SM_Spectacles",         HOLD_THIN, 0, { -0.05f, -0.021f, -0.098f, 0, 0, 0 } },   // by the end of one arm
     { "SM_WakefulCollar",      HOLD_THIN, 0, { 0, -0.007f, -0.038f, 0, 0, 0 } },   // by the band
     { "SM_TuningFork",         HOLD_THIN, 0, { 0, -0.004f, -0.045f, 0, 0, 0 } },   // by its stem
