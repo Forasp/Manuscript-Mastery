@@ -2529,6 +2529,22 @@ bool mm_frame(double now_ms, float dt) {
         // (NEW GAME PLUS AFTER ANY ENDING, a design ruling: the title's NG+ row reads it from the save, g_ngplus_after_load)
         if (lb && lb->turning && !lb->paused && g_title != 1 && !g_run.active && net_is_host() && turning_held >= TURNING_BEAT_MS && !voice_holds_turning()) request_run(true, now_ms);
     }
+    // THE QUICK SAVE AND QUICK LOAD KEYS ANSWER EVERYWHERE (the lead, 2026-12-18: 5 on the pause card did nothing, and said nothing):
+    // over the pause card, a menu or a book as in play; where they cannot act, one short line says why. Never while a field takes
+    // the keys as letters
+    if (!settings_keys && game::world_ui_focus() < 0) {
+        const bool on_title = g_title == 1 || g_title_card || g_title_credits;
+        if (pressed(in, A.save)) {
+            if (on_title) message(MSG_WARN, "Nothing to save here: Continue keeps your last save.");
+            else if (library() && library()->turning) message(MSG_WARN, "Not while the house turns: save after.");
+            else quick_save();                             // (it says "Saved.", or why not)
+        }
+        if (pressed(in, A.load)) {
+            if (!dev_mode()) message(MSG_WARN, on_title ? "Continue loads your save." : "Your save is loaded from the title: Continue.");
+            else if (on_title) message(MSG_WARN, "Continue loads your save.");
+            else quick_load();
+        }
+    }
     if (!typing && full_menu_open()) full_menu_keys(in);   // (its own keys, and the other menus'; nothing of the world's)
     else if (!typing && !click_spent) {
         if (pressed(in, A.grab) && !ui_spent) {
@@ -2572,12 +2588,10 @@ bool mm_frame(double now_ms, float dt) {
         }
         const float wh = wheel_of(in, A.hold_wheel);
         if (wh != 0 && holding) game::world_cmd_game(OP_HOLD_DIST, pe, wh > 0 ? -UM(100) : UM(100), 0, 0, 0);
-        if (pressed(in, A.save)) quick_save();
         // THE DEBUG KEYS ARE A DEVELOPER'S (the lead, 2026-11-28: 9 or 0 while hosting ended the co-op session): quick
         // load, a new run, the set seed, NG+, a simulacrum, the debug line answer only in dev mode (dev_mode(): a native
         // build, or a browser with the pref mm.dev=1); the title's Continue is the player's load
         const bool dev = dev_mode();
-        if (dev && pressed(in, A.load)) quick_load();
         if (dev && pressed(in, A.summon)) game::world_cmd_game(OP_SUMMON, pe, 0, 0, 0, 0);
         if (pressed(in, A.pin) && p->reading >= 0) game::world_cmd_game(OP_PIN, pe, p->reading, -1, 0, 0);
         // (no Difficulty key: difficulty lives in Pause > Settings and the New Game card; the lead, 2026-11-28)
