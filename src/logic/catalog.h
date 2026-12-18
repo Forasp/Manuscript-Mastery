@@ -466,7 +466,7 @@ struct Catalog {
     // line (F), keyed by puzzle id (its prompt object) or item id. Data "looks": {"puzzles": {id: {name, examine}},
     // "items": {...}}; an id the data does not have is skipped (counted in looks_skipped)
     static constexpr int LOOK_CAP = 1024;                 // puzzles, items, and writing's props (137) and room props
-    struct Look { uint8_t kind; int32_t index; char name[160]; char examine[480]; };   // kind 0 puzzle, 1 item
+    struct Look { uint8_t kind; int32_t index; char name[160]; char examine[480]; char done[240]; };   // kind 0 puzzle, 1 item; done: examined once it is solved ("": examine still holds)
     Look looks[LOOK_CAP];
     int look_count = 0, looks_skipped = 0;
     int32_t label_blank[2] = { -1, -1 };       // case_labels.json "blank": a clean label, for a case with no row

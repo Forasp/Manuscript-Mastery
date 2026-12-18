@@ -354,6 +354,27 @@ int nearest_slot(const float* eye, const float* fwd, float reach_m, float static
 // item's own box, the hands take the one whose box is NEAREST THE LINE OF SIGHT, inside reach, not behind a wall: a loose
 // one within 8 cm of it, a small thing in a place of its own (a tag on its hook) too, a shelved book within 4 (its
 // neighbours stand close). Holding a book, only a loose BOOK to stack, within 5 (a click on the floor beside one sets down)
+// A BOOK STILL MOVING IS TAKEN LIKE ANY OTHER: lifting one out of a pile wakes all round it, and a pile rests only once every book in it has
+// been still for half a second, so the next one aimed at was nearly always on the move, and full hands were offered nothing.
+// But not one these hands have just let go, while it falls: a second quick press sets the next one down, it does not take that back
+struct LetGo { int item = -1; float ms = 0.f; } g_let_go[4];
+void watch_let_go(int held, float dt_ms) {
+    static int was = -1;
+    for (LetGo& l : g_let_go) if (l.item >= 0 && (l.ms += dt_ms) > 1000.f) l.item = -1;
+    if (was >= 0 && was != held)
+        if (const ItemState* it = state_of<ItemState>(T.item, was); it && it->mode == IM_FALLING) {
+            LetGo* at = &g_let_go[0];
+            for (LetGo& l : g_let_go) if (l.item < 0 || (at->item >= 0 && l.ms > at->ms)) at = &l;
+            *at = { was, 0.f };
+        }
+    was = held;
+}
+bool lies_free(int e, const ItemState* it) {
+    if (it->mode == IM_LOOSE) return true;
+    if (it->mode != IM_FALLING) return false;
+    for (const LetGo& l : g_let_go) if (l.item == e) return false;
+    return true;
+}
 int nearest_item(const float* eye, const float* fwd, float reach_m, float static_dist, int held) {
     auto& comps = game::W_comps();
     auto& ents = game::W_entities();
@@ -363,7 +384,7 @@ int nearest_item(const float* eye, const float* fwd, float reach_m, float static
     for (u32 i = 0, n = comps.instance_count(u32(T.item)); i < n; ++i) {
         const int e = comps.instance_entity(u32(T.item), i);
         const auto* it = static_cast<const ItemState*>(comps.instance_state(u32(T.item), i));
-        if (e == held || (it->mode != IM_LOOSE && (it->mode != IM_SLOTTED || held >= 0)) || !in_world(e) || !ents.active_world(e)) continue;
+        if (e == held || (!lies_free(e, it) && (it->mode != IM_SLOTTED || held >= 0)) || !in_world(e) || !ents.active_world(e)) continue;
         const float* o = game::world_render_pos(e);
         constexpr float BOUND = 2.5f;                       // (as the ray's: no box reaches further from its origin)
         const float ox = o[0] - eye[0], oy = o[1] - eye[1], oz = o[2] - eye[2], along = ox * fwd[0] + oy * fwd[1] + oz * fwd[2];
@@ -1761,6 +1782,19 @@ void request_run(bool ngplus, double now_ms, bool set_seed = false) {
 }  // namespace
 
 void quick_save_now() { quick_save(); }
+// THE 5 AND 9 KEYS, wherever they are pressed (the input frame calls these over the pause card, a menu or a book as in play)
+void quick_save_key() {
+    const bool on_title = g_title == 1 || g_title_card || g_title_credits;
+    if (on_title) message(MSG_WARN, "Nothing to save here: Continue keeps your last save.");
+    else if (library() && library()->turning) message(MSG_WARN, "Not while the house turns: save after.");
+    else quick_save();                                     // (it says "Saved.", or why not)
+}
+void quick_load_key() {
+    const bool on_title = g_title == 1 || g_title_card || g_title_credits;
+    if (!dev_mode()) message(MSG_WARN, on_title ? "Continue loads your save." : "Your save is loaded from the title: Continue.");
+    else if (on_title) message(MSG_WARN, "Continue loads your save.");
+    else quick_load();
+}
 const char* hands_debug_line() { return g_hands_dbg; }
 int quick_save_bytes(const unsigned char** data) { return quick_save_read(data); }
 int quick_save_version_now() { return quick_save_version(); }
@@ -1959,7 +1993,7 @@ static int container_item(int hopper, const float* eye, const float* fwd, int he
     for (u32 i = 0, n = comps.instance_count(u32(T.item)); i < n; ++i) {
         const int e = comps.instance_entity(u32(T.item), i);
         const auto* it = static_cast<const ItemState*>(comps.instance_state(u32(T.item), i));
-        if (e == held || it->mode != IM_LOOSE || !in_world(e) || (held >= 0 && !(it->cat >= 0 && catalog().items[it->cat].is_book))) continue;
+        if (e == held || !lies_free(e, it) || !in_world(e) || (held >= 0 && !(it->cat >= 0 && catalog().items[it->cat].is_book))) continue;
         const Vec3fp l = bliss::q_rotate(bliss::q_conjugate(w.rot), world_pos(e) - w.pos);          // (the hopper 0.75 by 0.55 and 0.85 deep, the case no larger)
         if (bliss::fp_abs(l.x) > milli_fp(UM(375)) || bliss::fp_abs(l.z) > milli_fp(UM(275)) || l.y < fp::from_int(0) || l.y > milli_fp(UM(1000))) continue;
         const float* o = game::world_render_pos(e);
@@ -2392,6 +2426,7 @@ bool mm_frame(double now_ms, float dt) {
     hands_behind_menus(p);
 
     // ---- the hands' aim ----
+    watch_let_go(p->held, dt_ms);
     const bool holding = p->held >= 0;
     const u32 mask = holding ? (Q_SLOTS | Q_ITEMS | Q_STATIC) : (Q_ITEMS | Q_LAMPS | Q_USE | Q_STATIC);
     RayHit hit;
@@ -2415,7 +2450,7 @@ bool mm_frame(double now_ms, float dt) {
             //  free slots nearest the line of sight decide, below, with the home's pull and the dwell)
             // THE STACK OF FOUR FROM THE KEYS (writing's onboarding gap 4): a loose book nearer than any slot, while a
             // book is held, stays the target: LMB stacks it on the one in hand (OP_GRAB while holding)
-            if (books && it && it->mode == IM_LOOSE) { v.target = hit.entity; v.what = Q_ITEMS; }
+            if (books && it && lies_free(hit.entity, it)) { v.target = hit.entity; v.what = Q_ITEMS; }
             else {
                 if (books && it && it->mode == IM_SLOTTED) shelved_on_ray = hit.entity;   // (FP-9, below)
                 v.target = -1; v.what = 0;
@@ -2452,10 +2487,12 @@ bool mm_frame(double now_ms, float dt) {
         // book is held, the shelved book under the crosshair is the target only when no free slot is near the line of
         // sight; any slot there keeps the aim (the steady shelving of 2026-12-10 stays the rule). LMB / E stacks it
         else if (shelved_on_ray >= 0) { v.target = shelved_on_ray; v.what = Q_ITEMS; }
-        // ...and the forgiving pick while holding: the ray on no item, no slot near it, a loose book just off it stacks
-        else if (!any_hit || hit.what != Q_ITEMS) {
-            const int b = stacks_in_hands(p->held)
-                        ? nearest_item(eye, fwd, p->reach / 1000.f, any_hit && hit.what == Q_STATIC ? hit.dist : 0.f, p->held) : -1;
+        // ...and the forgiving pick while holding: no slot near it, a loose book just off it stacks -- also past a thing the ray met that full
+        // hands cannot take (a cup on the pile; what can be taken by none says so, mm_hud.cpp)
+        else {
+            float wall = any_hit && hit.what == Q_STATIC ? hit.dist : 0.f;
+            if (RayHit sh; any_hit && hit.what != Q_STATIC && physics().raycast(eye, fwd, p->reach / 1000.f, Q_STATIC, p->held, &sh)) wall = sh.dist;
+            const int b = stacks_in_hands(p->held) ? nearest_item(eye, fwd, p->reach / 1000.f, wall, p->held) : -1;
             if (b >= 0) { v.target = b; v.what = Q_ITEMS; }
         }
     }
@@ -2559,6 +2596,13 @@ bool mm_frame(double now_ms, float dt) {
         // (NEW GAME PLUS AFTER ANY ENDING, a design ruling: the title's NG+ row reads it from the save, g_ngplus_after_load)
         if (lb && lb->turning && !lb->paused && g_title != 1 && !g_run.active && net_is_host() && turning_held >= TURNING_BEAT_MS && !voice_holds_turning()) request_run(true, now_ms);
     }
+    // THE QUICK SAVE AND QUICK LOAD KEYS ANSWER EVERYWHERE (the lead, 2026-12-18: 5 on the pause card did nothing, and said nothing):
+    // over the pause card, a menu or a book as in play; where they cannot act, one short line says why. Never while a field takes
+    // the keys as letters
+    if (!settings_keys && game::world_ui_focus() < 0) {
+        if (pressed(in, A.save)) quick_save_key();
+        if (pressed(in, A.load)) quick_load_key();
+    }
     if (!typing && full_menu_open()) full_menu_keys(in);   // (its own keys, and the other menus'; nothing of the world's)
     else if (!typing && !click_spent) {
         if (pressed(in, A.grab) && !ui_spent) {
@@ -2602,12 +2646,10 @@ bool mm_frame(double now_ms, float dt) {
         }
         const float wh = wheel_of(in, A.hold_wheel);
         if (wh != 0 && holding) game::world_cmd_game(OP_HOLD_DIST, pe, wh > 0 ? -UM(100) : UM(100), 0, 0, 0);
-        if (pressed(in, A.save)) quick_save();
         // THE DEBUG KEYS ARE A DEVELOPER'S (the lead, 2026-11-28: 9 or 0 while hosting ended the co-op session): quick
         // load, a new run, the set seed, NG+, a simulacrum, the debug line answer only in dev mode (dev_mode(): a native
         // build, or a browser with the pref mm.dev=1); the title's Continue is the player's load
         const bool dev = dev_mode();
-        if (dev && pressed(in, A.load)) quick_load();
         if (dev && pressed(in, A.summon)) game::world_cmd_game(OP_SUMMON, pe, 0, 0, 0, 0);
         if (pressed(in, A.pin) && p->reading >= 0) game::world_cmd_game(OP_PIN, pe, p->reading, -1, 0, 0);
         // (no Difficulty key: difficulty lives in Pause > Settings and the New Game card; the lead, 2026-11-28)
@@ -2744,7 +2786,8 @@ bool mm_frame(double now_ms, float dt) {
         if (!full_menu_open()) menu::frame(menu::NONE, 0);
         // (a full-screen card that is not one of those menus -- the pause card, the New Game card, Settings and Controls, from the title
         //  too -- has the captions along the bottom under it as the menus do, or a voice's lines stand over its middle rows)
-        if (!full_menu_open() && (g_pause_open || g_title_card || g_title_credits || g_controls_open || sound_panel_open()))
+        // (and on a narrow screen in play: the prompt stands under the crosshair, where the captions would)
+        if (!full_menu_open() && (g_pause_open || g_title_card || g_title_credits || g_controls_open || sound_panel_open() || play::narrow_now()))
             game::world_captions_band(0.985f);
         menu_upgrades(in, pe, p, g_upgrade_open, &close);
         if (close) full_menu_close();

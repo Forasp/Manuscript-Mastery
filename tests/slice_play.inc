@@ -25,6 +25,8 @@ static void play_check() {
     CHECK(P(g_pl)->held >= 0 && says("[G] drop") && !says("Holding"));
     while (P(g_pl)->held >= 0) { game::world_cmd_game(OP_PLACE, g_pl, -1, 0, 0, 0); ticks(3); }
     CHECK(!says("[G] drop"));
+    for (int k = 0; k < 120 && play::quieted(); ++k) ticks(1);     // (the room's first-entry moment holds the middle of the screen: the prompt waits it out)
+    CHECK(!play::quieted());
     auto& comps = game::W_comps();
     int looked = 0, last = -1;
     for (u32 i = 0, n = comps.instance_count(u32(T.item)); i < n && looked < 5; i += 37) {
@@ -169,6 +171,23 @@ static void play_check() {
             }
         std::printf("play: the prompt's plate in %d places, %d beside the counters, %d touching something\n", looked, moved, touched);
         CHECK(looked > 100 && moved > 0);
+        // ---- the keys drawn, as a finger finds them: on the plate, in screen pixels, named as they were written ----
+        play::prompt("Shelf      [LMB] shelve it here   [RMB] unmark it", -1.f);
+        play::frame(16.f, false, false);
+        const play::Cap* caps = nullptr;
+        const int n = play::caps(&caps);
+        const float* plate = play::debug_plate();
+        int lmb = -1, rmb = -1;
+        for (int c = 0; c < n; ++c) { if (!std::strcmp(caps[c].key, "LMB")) lmb = c; if (!std::strcmp(caps[c].key, "RMB")) rmb = c; }
+        CHECK(lmb >= 0 && rmb >= 0);
+        if (lmb >= 0 && rmb >= 0) {
+            for (int c : { lmb, rmb })
+                CHECK(caps[c].w > 10.f && caps[c].h > 10.f && caps[c].x >= plate[0] * k - 1.f && caps[c].x + caps[c].w <= (plate[0] + plate[2]) * k + 1.f &&
+                      caps[c].y >= plate[1] * k - 1.f && caps[c].y + caps[c].h <= (plate[1] + plate[3]) * k + 1.f);
+            CHECK(caps[lmb].x + caps[lmb].w <= caps[rmb].x);
+        }
+        play::frame(16.f, true, false);                         // (a page has the floor)
+        CHECK_EQ(play::caps(&caps), 0);
         CHECK_EQ(touched, 0);
         play::prompt("", -1.f);
     }
@@ -213,5 +232,45 @@ static void play_check() {
         CHECK(says("Saved."));
         game::world_cmd_game(OP_PAUSE, g_pl, 0, 0, 0, 0);
         ticks(2);
+    }
+    // ---- A NARROW SCREEN (844 x 390 at a UI scale of 1.6, fp-touch's picture): the held pill drops under the top band, centred, and the
+    //      prompt stands below it, or under the crosshair when the pale book would push it up past it; a wide screen is as before ----
+    {
+        bliss_set_viewport(844.f, 390.f, 1.f);
+        bliss_ui_set_player_scale(1.6f);
+        ticks(3);
+        play::held("A Catalogue of the Book-Treasures of the Abbey, XIX      [G] drop   [F] read");
+        float foot_band = 0.f;
+        for (const float top : { -1.f, 0.30f, 0.10f }) {
+            play::prompt("Shelf      [LMB] shelve it here", top);
+            play::frame(16.f, false, false);
+            const float pill = play::debug_pill_foot(), * q = play::debug_plate();
+            if (const int e = find_object("HUD Resource 0"); e >= 0) foot_band = bliss_ui_rect(e, 1) + bliss_ui_rect(e, 3);
+            std::printf("play, narrow: the pill's foot %.0f, the prompt at %.0f %.0f %.0f %.0f (the marker's top %.2f)\n", pill, q[0], q[1], q[2], q[3], top);
+            CHECK(pill > 200.f);
+            CHECK(q[1] >= pill + 15.f);
+            CHECK(q[1] >= 540.f + 16.f || q[1] + q[3] <= 540.f - 15.f);   // (clear of the crosshair, the design's middle)
+        }
+        (void)foot_band;
+        bliss_ui_set_player_scale(1.f);
+        bliss_set_viewport(1280.f, 720.f, 1.f);
+        ticks(3);
+        play::frame(16.f, false, false);
+        CHECK(play::debug_pill_foot() < 0.f);
+        play::held("");
+        play::prompt("", -1.f);
+    }
+    // ---- THE QUICK SAVE KEY (the soak: 5 over the pause card did nothing and said nothing; the input frame now calls this anywhere,
+    //      the browser checks the card): it saves, and says so ----
+    {
+        game::world_file_delete("mm/quick.sav");
+        const unsigned char* none = nullptr;
+        CHECK_EQ(quick_save_bytes(&none), 0);
+        play::skip();
+        quick_save_key();
+        ticks(3);
+        const unsigned char* saved = nullptr;
+        CHECK(quick_save_bytes(&saved) > 1000);
+        CHECK(says("Saved."));
     }
 }

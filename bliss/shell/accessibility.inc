@@ -9,8 +9,9 @@
 // says where an event came from relative to the camera (left, right, behind) and fades each out;
 // the shell draws them in a band ABOVE the bottom edge (project.json "captions": { "y" } — the
 // band's lower edge as a fraction of the height, default 0.72: the bottom stays clear).
-// Two kinds: KEY events (on by default) and DETAIL (ambience, footsteps: only when the player asks
-// for every sound). The player's mode: 0 off, 1 key events (default), 2 all.
+// Kinds: KEY events (on by default), DETAIL (ambience, footsteps: only when the player asks for
+// every sound) and SPEECH (a speaker's words, world_caption_next: shown as KEY is, drawn in the
+// project's speech style). The player's mode: 0 off, 1 key events and speech (default), 2 all.
 //
 // REDUCED MOTION: the engine's own motion is calmed — a light's flicker (a quarter of the depth,
 // under half the speed), particles (half the speed, a burst let out over a third of a second
@@ -58,7 +59,7 @@ static void captions_tick(double dt_ms) {
 namespace game {
 int world_caption(const char* text, int kind, int ms, int source) {
     if (!text || !*text) return 0;
-    if (kind != CAPTION_DETAIL) kind = CAPTION_KEY;
+    if (kind != CAPTION_DETAIL && kind != CAPTION_SPEECH) kind = CAPTION_KEY;
     if (g_captions_mode == 0 || (kind == CAPTION_DETAIL && g_captions_mode < 2)) { ++g_captions_filtered; return 0; }
     if (ms <= 0) ms = 3500;
     if (ms > 60000) ms = 60000;
@@ -91,7 +92,7 @@ int world_caption_next(int id, const char* text, int ms) {
         c.total_ms = c.left_ms + 150.0;                // (up already: it does not fade in again)
         return id;
     }
-    return world_caption(text, CAPTION_KEY, ms, -1);
+    return world_caption(text, CAPTION_SPEECH, ms, -1);
 }
 void world_captions_clear() { g_captions.clear(); }
 int  world_captions_mode() { return g_captions_mode; }
@@ -110,6 +111,8 @@ int  world_ui_text_contrast() { return g_uisys.text_contrast(); }
 void world_ui_set_text_contrast(int mode) { g_uisys.set_text_contrast(mode); shell_req(REQ_A11Y, 0, nullptr); }
 float world_ui_min_text_px() { return g_uisys.min_text_px(); }
 void world_ui_set_min_text_px(float px) { g_uisys.set_min_text_px(px); shell_req(REQ_A11Y, 0, nullptr); }
+float world_ui_min_text_floor() { return g_uisys.text_floor_px(); }
+void world_ui_set_min_text_floor(float px) { g_uisys.set_text_floor_px(px); }      // (not saved: no REQ_A11Y)
 } // namespace game
 
 // ---- the shell's side: drawing the captions, keeping and restoring the settings ----
@@ -126,6 +129,10 @@ BLISS_EXPORT float bliss_caption_alpha(int i) {
 BLISS_EXPORT int bliss_caption_dir(int i) { return (i >= 0 && i < int(g_captions.size())) ? g_captions[usize(i)].dir : 0; }
 BLISS_EXPORT int bliss_caption_kind(int i) { return (i >= 0 && i < int(g_captions.size())) ? g_captions[usize(i)].kind : 0; }
 BLISS_EXPORT float bliss_captions_y() { return g_captions_band > 0.f ? g_captions_band : g_captions_y; }
+// 1 while the game holds the band somewhere for now (world_captions_band): every kind's own place gives way to it
+// the game's presentation floor on text, CSS px (world_ui_set_min_text_floor): the shell's captions keep to it too
+BLISS_EXPORT float bliss_ui_text_floor() { return g_uisys.text_floor_px(); }
+BLISS_EXPORT int bliss_captions_band_held() { return g_captions_band > 0.f ? 1 : 0; }
 BLISS_EXPORT double bliss_captions_stat(int which) { return double(which == 0 ? g_captions_shown : g_captions_filtered); }
 // the project's caption band (project.json "captions": { "y", "max_lines" })
 BLISS_EXPORT void bliss_captions_configure(float y, int max_lines) {

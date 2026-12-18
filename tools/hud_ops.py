@@ -68,11 +68,12 @@ def hud_ops(op, obj, has_rich, has_fonts=False):
             'offset_b': 0}
     PANEL = dict(col('bg', (0.039, 0.039, 0.055), 0.58), **col('border', BRASS, 0.38), border_w=1)
 
-    # the top scrim: rgba(6,6,9,.62) fading out over 300 px (three steps; the UI has no gradient)
-    for k, (t0, t1, a_) in enumerate(((0, 110, 0.5), (110, 200, 0.3), (200, 300, 0.12))):
-        panel(f'$scrim{k}', {'anchor_min_x': 0, 'anchor_min_y': 0, 'anchor_max_x': 1, 'anchor_max_y': 0, 'offset_l': 0,
-                             'offset_t': d(t0), 'offset_r': 0, 'offset_b': d(t1), **col('bg', (0.024, 0.024, 0.035), a_),
-                             'border_a': 0}, name=f'HUD Scrim {k}')
+    # the top scrim: rgba(6,6,9,.62) at the top, .28 at 55 %, gone at 300 px: one smooth wash (project/sprites/hud_scrim.png,
+    # stretched; round 2 undid the three bands it had drifted into)
+    op({'op': 'ui.add', 'parent': '$canvas', 'type': 'panel', 'as': '$scrim0', 'image': 'hud_scrim',
+        'fields': rect({'anchor_min_x': 0, 'anchor_min_y': 0, 'anchor_max_x': 1, 'anchor_max_y': 0, 'offset_l': 0, 'offset_t': 0,
+                        'offset_r': 0, 'offset_b': d(300), 'bg_a': 0, 'border_a': 0, 'img_fit': 0, **col('img', (1, 1, 1))})})
+    op({'op': 'object.set', 'id': '$scrim0', 'name': 'HUD Scrim 0'})
 
     # the reticle: a 14 px ring and a 3 px dot (children of the crosshair node, so they hide with it)
     text('$cross', '', dict(c, offset_l=-12, offset_t=-14, offset_r=12, offset_b=14, text_size=22, align=1))
@@ -116,6 +117,11 @@ def hud_ops(op, obj, has_rich, has_fonts=False):
             'fields': rect(dict(c, offset_l=-d(13), offset_t=-d(13), offset_r=d(13), offset_b=d(13), bg_a=0, border_a=0,
                                 img_fit=1, **col('img', TXT)))})
         op({'op': 'object.set', 'id': f'$med{k}_g', 'name': f'HUD Medallion {nm} Glyph'})
+        # its inner ring (round 2 undid its loss): a dark 3 px band inside the rim, and a thin brass ring at its inner edge
+        panel(f'$med{k}_r', dict(FILL, offset_l=1, offset_t=1, offset_r=-1, offset_b=-1, bg_a=0, **col('border', (0.039, 0.039, 0.055), 0.7),
+                                 border_w=3, radius=MED / 2 - 1), parent=f'$med{k}', name=f'HUD Medallion {nm} Ring')
+        panel(f'$med{k}_r2', dict(FILL, offset_l=4, offset_t=4, offset_r=-4, offset_b=-4, bg_a=0, **col('border', BRASS, 0.22),
+                                  border_w=1, radius=MED / 2 - 4), parent=f'$med{k}', name=f'HUD Medallion {nm} Inner Ring')
         ntext(f'$med{k}_k', key, dict(TL, offset_l=x - 6, offset_t=d(12) + MED + d(5), offset_r=x + MED + 6,
                                       offset_b=d(12) + MED + d(5) + 13, text_size=d(11) + 1, align=1, **col('fg', TXT_LO)),
               parent='$menu')
@@ -160,8 +166,15 @@ def hud_ops(op, obj, has_rich, has_fonts=False):
 
     # ---- top right: the almanac (day dial, period, time, date), the run line, the resources ----
     AW = d(84) + d(18) + 220 + d(36)
-    panel('$alm', dict(TR, offset_l=-d(40) - AW, offset_t=d(32), offset_r=-d(40), offset_b=d(32) + d(108), radius=d(8), **PANEL),
-          name='HUD Almanac')
+    # its plate has a round left end (52 px) and small right corners (8): a panel has one radius, so the plate and its edge are
+    # two images over a clear panel (round 2 undid the plain rectangle it had drifted into). The HUD tints the edge with the accent
+    panel('$alm', dict(TR, offset_l=-d(40) - AW, offset_t=d(32), offset_r=-d(40), offset_b=d(32) + d(108), radius=d(8), bg_a=0,
+                       **col('border', BRASS, 0.38), border_w=0), name='HUD Almanac')
+    for ref, img, nm, tint, ta in (('$alm_plate', 'hud_almanac_plate', 'HUD Almanac Plate', (1, 1, 1), 1.0),
+                                   ('$alm_edge', 'hud_almanac_edge', 'HUD Almanac Edge', BRASS, 0.38)):
+        op({'op': 'ui.add', 'parent': '$alm', 'type': 'panel', 'as': ref, 'image': img,
+            'fields': rect(dict(FILL, bg_a=0, border_a=0, img_fit=0, **col('img', tint, ta)))})
+        op({'op': 'object.set', 'id': ref, 'name': nm})
     DIAL = d(84)
     panel('$dial', dict(TL, offset_l=d(12), offset_t=d(12), offset_r=d(12) + DIAL, offset_b=d(12) + DIAL, radius=DIAL / 2,
                         **col('bg', (0.039, 0.039, 0.055), 0.6), **col('border', BRASS), border_w=1.2), parent='$alm',
@@ -212,8 +225,12 @@ def hud_ops(op, obj, has_rich, has_fonts=False):
             'fields': rect(dict(TL, offset_l=6, offset_t=5, offset_r=20, offset_b=19, bg_a=0, border_a=0, img_fit=1,
                                 **col('img', BRASS)))})
         op({'op': 'object.set', 'id': f'$res{k}_i', 'name': f'HUD Resource {k} Icon'})
-        ntext(f'$res{k}_t', '', dict(FILL, offset_l=24, offset_t=6, offset_r=-6, text_size=12, **col('fg', TXT)),
+        # two sizes (round 2 undid one): the count in Cinzel, bold, 17 px; then its word, 15 px, quieter. The HUD writes each and
+        # sets the word's left edge just after the count (src/mm_hud.cpp); an older HUD writes "17  teja" into the count alone
+        ntext(f'$res{k}_t', '', dict(FILL, offset_l=24, offset_t=5, offset_r=-6, text_size=d(17), text_weight=600, **col('fg', TXT_HI)),
               parent=f'$res{k}', name=f'HUD Resource {k} Text')
+        ntext(f'$rlab{k}', '', dict(FILL, offset_l=46, offset_t=6, offset_r=-6, text_size=d(15), **col('fg', TXT_LO)),
+              parent=f'$res{k}', name=f'HUD Resource {k} Label')
     # the old ledger and timer lines: hidden (the resources and the almanac say them)
     text('$ledger', '', {'offset_l': 16, 'offset_t': 12, 'offset_r': 900, 'offset_b': 36, 'text_size': 15, 'visible': 0})
     text('$timer', '', {'anchor_min_x': 1, 'anchor_max_x': 1, 'offset_l': -620, 'offset_t': 12, 'offset_r': -16, 'offset_b': 36,
