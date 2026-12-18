@@ -6,6 +6,9 @@
 // panel moves onto it when it lands (docs/game-core.md).
 #include <algorithm>
 #include "mm_world.h"
+#include "mm_menu_frame.h"
+#include "mm_play_text.h"
+#include "mm_play_moments.h"
 #include "mm_view.h"
 #include "mm_teach.h"
 #include "mm_look.h"
@@ -282,59 +285,6 @@ void set_status(int first_line, const char* text) {
     else set_text(first_line, text);
 }
 
-// THE PROMPT IN TWO LINES WHEN ONE IS TOO LONG: the house's longest titles ran off both sides of the screen. Its keys go to the
-// second line; a title longer than a line by itself goes on there, before them, and what still does not fit is cut with an
-// ellipsis from the title, never from the keys. The second line is a label under the prompt's own, made the first time
-int letters(const char* s, const char* end) { int n = 0; for (; s < end && *s; ++s) n += (static_cast<unsigned char>(*s) & 0xC0) != 0x80; return n; }
-void set_prompt(int node, const char* s) {
-    constexpr int LINE = 110;                             // letters that fit the prompt's box at its size
-    static int under = -1, under_of = -1;
-    static char a[512], b[512];
-    if (node < 0) return;
-    b[0] = 0;
-    const char* end = s + std::strlen(s);
-    if (letters(s, end) <= LINE) std::snprintf(a, sizeof(a), "%s", s);
-    else {
-        const char* keys = std::strstr(s, "      [");       // ("<name>      [LMB] take   [F] read")
-        if (!keys) keys = end;
-        const char* cut = keys;
-        if (letters(s, keys) > LINE)                      // the name alone is too long: its last whole word that fits
-            for (const char* c = s; c < keys && letters(s, c) <= LINE; ++c) if (*c == ' ') cut = c;
-        std::snprintf(a, sizeof(a), "%.*s", int(cut - s), s);
-        while (*cut == ' ') ++cut;
-        const char* k = keys;
-        while (*k == ' ') ++k;
-        const char* name_end = cut < keys ? keys : cut;
-        // (a set's volume is told by its name's end, ", III.19": that stays, and the ellipsis goes before it)
-        const char* tail = keys;
-        for (const char* c = cut; c < keys; ++c) if (*c == ',' && letters(c, keys) <= 14) { tail = c; break; }
-        const int whole = LINE - letters(k, end) - 6;     // what the keys leave the rest of the name
-        const bool shortened = cut < keys && letters(cut, keys) > whole;
-        const int room = shortened ? whole - letters(tail, keys) - 1 : whole;
-        if (shortened) name_end = tail;
-        while (name_end > cut && letters(cut, name_end) > room) {
-            do --name_end; while (name_end > cut && (static_cast<unsigned char>(*name_end) & 0xC0) == 0x80);
-        }
-        if (name_end > cut) std::snprintf(b, sizeof(b), "%.*s%s%.*s      %s", int(name_end - cut), cut, shortened ? "\xE2\x80\xA6" : "", shortened ? int(keys - tail) : 0, tail, k);
-        else std::snprintf(b, sizeof(b), "%s", k);
-    }
-    set_text(node, a);
-    auto& ents = game::W_entities();
-    if (under >= 0 && (under_of != node || !ents.is_object(under) || ents.parent(under) != node)) under = -1;   // (a load took it)
-    if (under < 0 && b[0]) {
-        under = game::world_ui_add(node, bliss::UI_TEXT);
-        under_of = node;
-        if (under < 0) return;
-        const float f[][2] = { { bliss::UIF_ANCHOR_MIN_X, 0.f }, { bliss::UIF_ANCHOR_MAX_X, 1.f }, { bliss::UIF_ANCHOR_MIN_Y, 1.f }, { bliss::UIF_ANCHOR_MAX_Y, 1.f },
-                               { bliss::UIF_OFFSET_L, 0.f }, { bliss::UIF_OFFSET_R, 0.f }, { bliss::UIF_OFFSET_T, -6.f }, { bliss::UIF_OFFSET_B, -30.f },
-                               { bliss::UIF_TEXT_SIZE, 23.3f }, { bliss::UIF_ALIGN, 1.f }, { bliss::UIF_TEXT_WEIGHT, 500.f }, { bliss::UIF_INTERACTIVE, 0.f },
-                               { bliss::UIF_FG_R, 0.953f }, { bliss::UIF_FG_G, 0.925f }, { bliss::UIF_FG_B, 0.855f }, { bliss::UIF_FG_A, 1.f } };
-        for (const auto& kv : f) game::world_ui_set(under, int(kv[0]), kv[1]);
-        game::world_ui_set_font(under, "Cormorant");
-    }
-    if (under >= 0) set_text(under, b);
-}
-
 int call_text(const ItemDef& d, const ItemState& it, char* out, int cap) {
     if (!d.has_call) { out[0] = 0; return 0; }
     char full[48];
@@ -595,7 +545,7 @@ static const Catalog::Look* look_for(int e) {
             const Catalog::Look* L = cat.look_of(0, i);
             if (!L) continue;
             if (!(lib && bit_get(reinterpret_cast<const uint32_t*>(lib->solved_bits), i))) return L;
-            if (!solved) solved = L;
+            if (!solved || (!solved->done[0] && L->done[0])) solved = L;      // (two on one thing, both solved: the one that says so)
         }
         if (solved) return solved;
     }
@@ -659,7 +609,15 @@ const char* place_name(int slot, char* out, size_t cap) {
 // prompt object) its puzzle's prompt words; a thing that is not a book: its look line
 bool is_prompt_object(int e) { return prompt_for(e) != nullptr; }
 const char* examine_text(int e) {
-    if (const Catalog::Look* L = look_for(e); L && L->examine[0]) return L->examine;
+    if (state_of<DoorState>(T.door, e) && door_shut(e) == DOOR_LOCKED) {       // (a locked door: why)
+        static char why[480];
+        return door_reason(e, why, sizeof(why));
+    }
+    if (const Catalog::Look* L = look_for(e); L && L->examine[0]) {
+        // (a puzzle's thing once it is solved: look_for gives a solved one only when none on it is open)
+        const LibraryState* lib = library();
+        return L->kind == 0 && L->done[0] && lib && bit_get(reinterpret_cast<const uint32_t*>(lib->solved_bits), L->index) ? L->done : L->examine;
+    }
     if (const PuzzleDef* pz = prompt_for(e)) return pz->prompt;
     if (const ItemState* it = state_of<ItemState>(T.item, e); it && it->cat >= 0 && !catalog().items[it->cat].is_book)
         if (const Catalog::Look* L = catalog().look_of(1, it->cat); L && L->examine[0]) return L->examine;
@@ -679,6 +637,21 @@ const char* hud_gain_text(int counter) {
     std::snprintf(t, sizeof(t), n ? "%+d" : "", int(n));
     return t;
 }
+// (round 2, art-ui's) HOW MUCH A HUD WORD OF `size` (the HUD canvas's units) GROWS ON THIS SCREEN: the engine draws every word at
+// least at its floor (the game's, set on small screens by mm_play_moments.cpp, or the player's own minimum), so a box made for
+// the authored size must grow by as much to hold it. 1 on a large screen. `any`: a node on the HUD's canvas
+static float hud_text_grow(int any, float size) {
+#if defined(MM_HAVE_TEXT_FLOOR)
+    const float fl = std::fmax(game::world_ui_min_text_floor(), game::world_ui_min_text_px());
+    float rr[4];
+    const int cv = any >= 0 ? game::W_entities().parent(any) : -1;
+    if (fl > 0.f && cv >= 0 && game::world_ui_rect(cv, rr) && rr[3] > 0.f) return std::fmax(1.f, fl / (size * rr[3] / 900.f));
+#else
+    (void)any; (void)size;
+#endif
+    return 1.f;
+}
+
 void hud_frame(int, HudState* h, float dt_ms) {
     BootLap bl;                                           // (the first sim ticks' window only: hud_frame by section, in the boot-phases line)
     const FrameView& v = frame_view();
@@ -766,7 +739,18 @@ void hud_frame(int, HudState* h, float dt_ms) {
             if (use_spent(u)) std::snprintf(line, sizeof(line), "%s%s", nm, ex ? "      [F] examine" : "");   // (open, or empty: only looked at)
             else std::snprintf(line, sizeof(line), "%s      [LMB] %s%s", nm, act, ex ? "   [F] examine" : "");
         } else if (state_of<DoorState>(T.door, v.target)) {
-            std::snprintf(line, sizeof(line), "%s      [LMB] go through", display_name(v.target));
+            // (a locked one is not offered as a way through: it says so, and F or a press says why)
+            const Amounts* price = nullptr;
+            const DoorShut shut = door_shut(v.target, &price);
+            if (shut == DOOR_LOCKED) std::snprintf(line, sizeof(line), "%s (locked)      [F] examine", display_name(v.target));
+            else if (shut == DOOR_PRICED && price && price->n) {
+                char cost[64] = "";
+                for (int k = 0; k < price->n; ++k) {
+                    const size_t len = std::strlen(cost);
+                    std::snprintf(cost + len, sizeof(cost) - len, "%s%d %s", k ? " and " : "", int(price->amount[k]), catalog().ledger.name[price->key[k]]);
+                }
+                std::snprintf(line, sizeof(line), "%s (locked)      [LMB] open it for %s", display_name(v.target), cost);
+            } else std::snprintf(line, sizeof(line), "%s      [LMB] go through", display_name(v.target));
         } else if (drop_lid_shut(v.target)) {
             char act[64];
             std::snprintf(line, sizeof(line), "%s      [LMB] %s   [F] examine", display_name(v.target), text_of(act, sizeof(act), "drop.open_lid", "open the lid"));
@@ -778,6 +762,11 @@ void hud_frame(int, HudState* h, float dt_ms) {
         if (const Catalog::Look* L = look_for(at); L && (L->name[0] || L->examine[0]))
             std::snprintf(line, sizeof(line), "%s%s", display_name(at), L->examine[0] ? "      [F] examine" : "");
     }
+    if (!line[0] && p->held >= 0 && v.target < 0)          // (a thing under the crosshair that full hands cannot take: why)
+        if (const ItemState* it = state_of<ItemState>(T.item, v.looked_at); it && it->cat >= 0 && it->mode == IM_LOOSE) {
+            char why[96];
+            std::snprintf(line, sizeof(line), "%s: %s", item_title(catalog().items[it->cat]), text_of(why, sizeof(why), "thing_hands_full", "your hands are full"));
+        }
     if (const PuzzleDef* pz = prompt_for(v.target >= 0 ? v.target : v.looked_at)) {
         size_t len = std::strlen(line);
         if (!len) std::snprintf(line, sizeof(line), "%s      [F] examine", display_name(v.target >= 0 ? v.target : v.looked_at));
@@ -806,41 +795,11 @@ void hud_frame(int, HudState* h, float dt_ms) {
     }
     // a menu up (the pause card, a menu panel) has the floor too: the world's prompt and the toasts wait behind it
     const bool menu_up = menu_holds_screen();
-    set_prompt(h->target, (p->reading >= 0 || v.journal_open || menu_up) ? "" : on_pad(line));    // an open page has the floor
-    // THE PROMPT STANDS CLEAR OF THE MARKER (the lead, round 19's shot: the pale marker poked through the text): aimed at a
-    // gap with a book in hand, the prompt goes a line above the marker's projected top, else at 33 %
-    if (h->target >= 0) {
-        float y = 0.33f;
-        if (p->held >= 0 && v.mark_top > -0.5f) {              // (the player projects the marker's top: its look, the lens)
-            if (v.mark_top - 0.07f < y) y = v.mark_top - 0.07f;
-            if (y < 0.12f) y = 0.12f;
-        }
-        static float shown_y = -1.f;
-        if (std::fabs(y - shown_y) > 0.004f) {               // (by its offsets from the authored 33 % anchor: the layout
-            shown_y = y;                                     //  re-solves an offset change, as the hint's move does)
-            const float dpx = (y - 0.33f) * 900.f;           // the canvas is 900 tall
-            game::world_ui_set(h->target, bliss::UIF_OFFSET_T, -18.f + dpx);
-            game::world_ui_set(h->target, bliss::UIF_OFFSET_B, -18.f - dpx);   // (measured inward: negated)
-        }
-        // LEVEL WITH THE COUNTERS it stands as much to the left as keeps its end clear of them (it ran under the first of them)
-        static int first = -1, first_of = -1;
-        static float shown_x = 0.f;
-        if (first_of != g_hands_scene_gen) { first_of = g_hands_scene_gen; first = find_object("HUD Resource 0"); shown_x = 0.f; }   // (a load: as authored)
-        const int all = int(game::W_entities().parent(h->target));      // (the prompt's box lies across the middle of it)
-        float x = 0.f, q[4], c[4], s[4];
-        if (y < 0.25f && first >= 0 && all >= 0 && game::world_ui_rect(all, s) && game::world_ui_rect(h->target, q) && game::world_ui_rect(first, c) && q[3] > 0.f && c[2] > 0.f) {
-            const float k = q[3] / 36.f;                     // (its box is 36 high: screen pixels to a canvas unit)
-            const float end = (s[0] + s[2] / 2.f) / k + game::world_ui_text_width(h->target) / 2.f, over = end - (c[0] / k - 14.f);
-            x = over > 0.f ? -std::ceil(std::fmin(over, 180.f) / 4.f) * 4.f : 0.f;
-        }
-        if (x != shown_x) {
-            static float left = 0.f, right = 0.f;
-            if (shown_x == 0.f) { left = game::world_ui_get(h->target, bliss::UIF_OFFSET_L); right = game::world_ui_get(h->target, bliss::UIF_OFFSET_R); }
-            shown_x = x;
-            game::world_ui_set(h->target, bliss::UIF_OFFSET_L, left + x);
-            game::world_ui_set(h->target, bliss::UIF_OFFSET_R, right - x);
-        }
-    }
+    // (the prompt stands over the crosshair on its plate, clear of the pale marker in the gap aimed at: mm_play_text.cpp)
+    const bool has_floor = p->reading >= 0 || v.journal_open || menu_up;
+    set_text(h->target, "");
+    // (the view not yet captured, and nothing aimed at: the word to click)
+    play::prompt(has_floor ? "" : line[0] ? on_pad(line) : !look_captured() ? "Click to look around." : "", p->held >= 0 ? v.mark_top : -1.f);
 
     bl.mark("hud.1_hands_hover");
     // ---- THE EDGE GLOW (design ruling, r41: "the edges of the screen don't glow in the direction of an off-screen shelf when holding
@@ -941,35 +900,23 @@ void hud_frame(int, HudState* h, float dt_ms) {
     // ---- what they hold ----
     if (const ItemState* it = state_of<ItemState>(T.item, p->held)) {
         const ItemDef* d = it->cat >= 0 ? &catalog().items[it->cat] : nullptr;
-        // THE LESSON (the playtest): until a book has gone home, the holding line says how. The title on its own line, the
-        // keys on the next (bot chunk 3: a long title wrapped the line mid-hint, "[F] read" alone below)
-        int len = shelving_taught()
-            ? std::snprintf(line, sizeof(line), "Holding %s\n[LMB] shelve / set down   [G] drop   [R]/[T] turn   [F] read",
-                            d ? item_title(*d) : object_name(p->held))
-            : row_frame_shown() >= 0
-            ? std::snprintf(line, sizeof(line), "Holding %s.\n[LMB] a slot on the glowing shelf   [G] drop   [F] read",
-                            d ? item_title(*d) : object_name(p->held))
-            // (a home with no row frame: a fixture, a hook, the letter's rack: writing's onboarding gap 6)
-            : std::snprintf(line, sizeof(line), "Holding %s.\nIts place is shown pale: [LMB] there.   [G] drop   [F] read",
-                            d ? item_title(*d) : object_name(p->held));
+        // (the title and its keys on the pill at the top; what to do with it is the teaching's to say, and the prompt's)
+        const Catalog::Look* L = d && !d->is_book ? catalog().look_of(1, it->cat) : nullptr;
+        std::snprintf(line, sizeof(line), "%s      [G] drop   [F] %s", d ? item_title(*d) : object_name(p->held), L && L->examine[0] ? "examine" : "read");
+        play::held(on_pad(line));
+        line[0] = 0;
+        if (p->reading >= 0) std::snprintf(line, sizeof(line), "%s", difficulty_now() == DIFF_HARD ? "[F] close the book   [P] pin a passage in your journal" : "[F] close the book");
         uint32_t hf[1];
         const int nf = (d && d->place_fact >= 0) ? 1 : 0;      // where it shelves
         if (nf) hf[0] = catalog().facts[d->place_fact].hash;
         hint_for(hf, nf);
-        (void)len;
     } else {
+        play::held("");
         // ([P] only on Hard: on Easy and Normal reading notes every fact, so P had nothing to do: writing's gap 12)
         std::snprintf(line, sizeof(line), "%s", p->reading < 0 ? "" : difficulty_now() == DIFF_HARD ?
-                      "[F] close the book   [P] pin a passage to the Commonplace Book" : "[F] close the book");
+                      "[F] close the book   [P] pin a passage in your journal" : "[F] close the book");
     }
-    {   // THE TEACHING'S LINE (writing/teaching.yaml): the status box's spare line, under what the hands hold; until the
-        // view is captured, the word to click (writing's onboarding gap 14: the first click was spent unexplained)
-        const char* teach = !look_captured() && !menu_up ? "Click to look around." : teach_line();
-        if (teach && *teach) {
-            const size_t n = std::strlen(line);
-            std::snprintf(line + n, sizeof(line) - n, "%s%s", n ? "\n" : "", teach);
-        }
-    }
+    play::tip(on_pad(teach_line()));
     set_status(h->status, line);
 
     // ---- the ledger ----
@@ -1084,30 +1031,32 @@ void hud_frame(int, HudState* h, float dt_ms) {
             was_spell = v.spell; was_verb = v.verb; was_object = v.object; was_pick = spell_pick_serial();
         }
         left_ms = left_ms > dt_ms ? left_ms - dt_ms : 0.f;
-        int len = 0;
-        line[0] = 0;
+        set_text(h->spell, "");
+        char next[24] = "";                                  // (its key's cap, or the pad's button)
+        {
+            const char* k = on_pad("[N]");
+            const size_t n = std::strlen(k);
+            if (n > 2) std::snprintf(next, sizeof(next), "%.*s", int(n - 2), k + 1);
+        }
         if (left_ms > 0.f && (v.verb >= 0 || v.object >= 0)) {
-            char pv[64], pm[64];
+            char pv[64], pm[64], both[140];
             text_of(pv, sizeof(pv), "spell_line.pick_verb", "a verb");
             text_of(pm, sizeof(pm), "spell_line.pick_matter", "a matter");
-            len = std::snprintf(line, sizeof(line), "Compose: %s + %s", v.verb >= 0 ? b.parts[v.verb].name : pv,
-                                v.object >= 0 ? b.parts[v.object].name : pm);
+            std::snprintf(both, sizeof(both), "%s + %s", v.verb >= 0 ? b.parts[v.verb].name : pv, v.object >= 0 ? b.parts[v.object].name : pm);
+            play::spell("", "Compose", both, "");
         } else if (v.spell >= 0 && v.spell < b.spell_count) {
             const SpellDef& s = b.spells[v.spell];
             const SpellParams pr = spells_params(s, sv);
-            char cost[64] = "free";
+            char cost[64] = "free", ic[48];
             if (pr.cost.n) {
                 int o = 0;
                 for (int k = 0; k < pr.cost.n && o < int(sizeof(cost)) - 24; ++k)
                     o += std::snprintf(cost + o, sizeof(cost) - size_t(o), "%s%d %s", k ? ", " : "", int(pr.cost.amount[k]),
                                        catalog().ledger.name[pr.cost.key[k]]);
             }
-            len = left_ms > 0.f ? std::snprintf(line, sizeof(line), "Spell: %s  (%s%s)   [N] next   [RMB] cast", s.name, cost, pr.cost.n ? " a cast" : "")
-                                : std::snprintf(line, sizeof(line), "Spell: %s  (%s)", s.name, cost);
-        }
-        (void)len;
-        set_text(h->spell, on_pad(line));
-        game::world_ui_set(h->spell, bliss::UIF_FG_A, left_ms > 0.f ? 1.f : 0.55f);   // (quiet while it stays, bright on a change)
+            std::snprintf(ic, sizeof(ic), "spell.%s", s.id);
+            play::spell(ic, s.name, cost, next);
+        } else play::spell("", "", "", "");
     }
 
     // ---- THE OBJECTIVE (design ruling, 2026-12-13; project/data/objectives.json): the current one on its line under the room
@@ -1116,7 +1065,7 @@ void hud_frame(int, HudState* h, float dt_ms) {
     {
         const int line_e = find_object("HUD Objective"), note_e = find_object("HUD Objective Note");
         static int seen_serial = -1;
-        static float note_ms = 0.f;
+        static float note_ms = 0.f;                           // (the tests' g_objective_dbg: the note is up)
         static char note[200] = "";
         const int serial = objective_serial();
         if (seen_serial < 0 || serial < seen_serial) seen_serial = serial;     // (the first frame, or a world loaded)
@@ -1125,8 +1074,8 @@ void hud_frame(int, HudState* h, float dt_ms) {
             const int li = objective_last();
             if (li >= 0) {
                 const ObjectiveDef& o = catalog().objectives[li];
-                if (o.done_text[0]) std::snprintf(note, sizeof(note), "%s", o.done_text);
-                else std::snprintf(note, sizeof(note), "Done: %s", o.text);
+                std::snprintf(note, sizeof(note), "%s", o.done_text[0] ? o.done_text : o.text);
+                play::note(MSG_GAIN, "hud.objective_done", on_pad(note), o.done_text[0] ? "" : "Done");
                 note_ms = 4500.f;
                 if (catalog().audio.event(fact_hash("objective.done"))) sfx_event("objective.done");   // (audio's, when it has one)
                 else sfx(SFX_BOON);
@@ -1134,44 +1083,27 @@ void hud_frame(int, HudState* h, float dt_ms) {
         }
         note_ms = note_ms > dt_ms ? note_ms - dt_ms : 0.f;
         const bool hide = p->reading >= 0 || menu_up || v.journal_open;
-        char obj[200] = "";
+        char obj[200] = "", count[32] = "";
         const int ci = objective_current();
         if (!hide && ci >= 0) {
             const ObjectiveDef& o = catalog().objectives[ci];
+            std::snprintf(obj, sizeof(obj), "%s", o.text);
             if (o.progress != OP_NONE) {
                 const int have = objective_progress(ci);
-                std::snprintf(obj, sizeof(obj), "%s  %d / %d", o.text, have < o.goal ? have : o.goal, int(o.goal));
-            } else std::snprintf(obj, sizeof(obj), "%s", o.text);
-        }
-        set_text(line_e, on_pad(obj));                       // (its keys said as the pad's buttons with a pad in use)
-        set_text(note_e, !hide && note_ms > 0.f ? note : "");
-        // THE LOOK (art-ui, 2026-12-13): a brass bookmark beside the objective, a brass check beside the note, each shown only
-        // with its line's text. A new objective fades in over 0.4 s; the note fades in over 0.25 s and out over its last 0.8
-        {
-            static int line_m = -2, note_m = -2, stamp = -1;
-            const int st = hud_stamp();        // (a scene (re)loaded: find them again)
-            if (line_m == -2 || st != stamp) { stamp = st; line_m = find_object("HUD Objective Mark"); note_m = find_object("HUD Objective Note Mark"); }
-            static char shown_obj[200] = "";
-            static float obj_in_ms = 0.f;
-            if (std::strcmp(shown_obj, obj)) {
-                if (obj[0] && std::strncmp(shown_obj, obj, std::strlen(obj) > 12 ? 12 : std::strlen(obj))) obj_in_ms = 400.f;   // (a new one; not a count ticking)
-                std::snprintf(shown_obj, sizeof(shown_obj), "%s", obj);
-            }
-            obj_in_ms = obj_in_ms > dt_ms ? obj_in_ms - dt_ms : 0.f;
-            const float a_line = 1.f - obj_in_ms / 400.f;
-            const float in = (4500.f - note_ms) / 250.f, out = note_ms / 800.f;
-            const float a_note = note_ms > 0.f ? (in < out ? (in < 1.f ? in : 1.f) : (out < 1.f ? out : 1.f)) : 0.f;
-            if (line_e >= 0) game::world_ui_set(line_e, bliss::UIF_FG_A, a_line);
-            if (note_e >= 0) game::world_ui_set(note_e, bliss::UIF_FG_A, a_note);
-            if (line_m >= 0) {
-                game::world_ui_set(line_m, bliss::UIF_VISIBLE, obj[0] ? 1.f : 0.f);
-                game::world_ui_set(line_m, bliss::UIF_IMG_A, a_line);
-            }
-            if (note_m >= 0) {
-                game::world_ui_set(note_m, bliss::UIF_VISIBLE, !hide && note_ms > 0.f ? 1.f : 0.f);
-                game::world_ui_set(note_m, bliss::UIF_IMG_A, a_note);
+                std::snprintf(count, sizeof(count), "%d / %d", have < o.goal ? have : o.goal, int(o.goal));
             }
         }
+        play::objective(on_pad(obj), count);                 // (its keys said as the pad's buttons with a pad in use)
+        {   // (the authored line and note, and their marks, stand empty: a chip and a card say them)
+            static int stamp = -1;
+            if (stamp != hud_stamp()) {
+                stamp = hud_stamp();
+                set_text(line_e, "");
+                set_text(note_e, "");
+                for (const char* m : { "HUD Objective Mark", "HUD Objective Note Mark" }) if (const int e = find_object(m); e >= 0) game::world_ui_set(e, bliss::UIF_VISIBLE, 0.f);
+            }
+        }
+        if (count[0]) { const size_t n = std::strlen(obj); std::snprintf(obj + n, sizeof(obj) - n, "  %s", count); }
         std::snprintf(g_objective_dbg, sizeof(g_objective_dbg), "current %s | line %s | note %s", ci >= 0 ? catalog().objectives[ci].id : "-",
                       obj, note_ms > 0.f ? note : "");
     }
@@ -1216,6 +1148,7 @@ void hud_frame(int, HudState* h, float dt_ms) {
         enum { N_MENU, N_ALM, N_DIAL, N_HAND, N_MARK, N_RNAME, N_RFILL, N_RPROG, N_PERIOD, N_CLOCK, N_DATE, N_RUN, N_PAUSED,
                N_DIFF, N_DIFF_T, N_PAUSE, N_PCARD, N_PTITLE, N_CONTROLS, N_DIV, N_COUNT };
         static int med[6], med_g[6], chip[4], chip_t[4], res[5], res_i[5], res_t[5], res_g[5], pbtn[7], pbtn_t[7];
+        static int res_l[5], alm_edge = -1, med_ring[6];          // round 2 (art-ui's): the counters' words, the almanac's edge, the rings
         static int stamp = -1;
         const int st = hud_stamp();
         if (st != stamp) {
@@ -1226,6 +1159,7 @@ void hud_frame(int, HudState* h, float dt_ms) {
             for (int k = 0; k < 6; ++k) {
                 std::snprintf(nm, sizeof(nm), "HUD Medallion %s", MENUS[k]); med[k] = find_object(nm);
                 std::snprintf(nm, sizeof(nm), "HUD Medallion %s Glyph", MENUS[k]); med_g[k] = find_object(nm);
+                std::snprintf(nm, sizeof(nm), "HUD Medallion %s Inner Ring", MENUS[k]); med_ring[k] = find_object(nm);   // (round 2)
                 // (a medallion answers the pointer: hit-tested, so hover and press are read below and in mm_player.cpp)
                 g_med[k] = med[k];
                 if (med[k] >= 0) game::world_ui_set(med[k], bliss::UIF_INTERACTIVE, 1.f);
@@ -1271,10 +1205,12 @@ void hud_frame(int, HudState* h, float dt_ms) {
             }
             for (int k = 0; k < 7; ++k) { g_pause_btn_ids[k] = k < g_pause_rows ? pbtn[k] : -1; make_hit(g_pause_btn_ids[k]); }
             make_hit(g_pause_card_id);
+            alm_edge = find_object("HUD Almanac Edge");          // (round 2, art-ui's; -1 in an older scene)
             for (int k = 0; k < 5; ++k) {
                 std::snprintf(nm, sizeof(nm), "HUD Resource %d", k); res[k] = find_object(nm);
                 std::snprintf(nm, sizeof(nm), "HUD Resource %d Icon", k); res_i[k] = find_object(nm);
                 std::snprintf(nm, sizeof(nm), "HUD Resource %d Text", k); res_t[k] = find_object(nm);
+                std::snprintf(nm, sizeof(nm), "HUD Resource %d Label", k); res_l[k] = find_object(nm);     // (round 2; -1 in an older scene)
                 // (its "+1", just under it: made here, so no scene is re-authored)
                 g_gain[k].forget();
                 res_g[k] = res[k] >= 0 ? game::world_ui_add(res[k], bliss::UI_TEXT) : -1;
@@ -1315,6 +1251,9 @@ void hud_frame(int, HudState* h, float dt_ms) {
                 std::memcpy(shown_acc, acc, sizeof(acc));
                 shown_hc = hc;
                 for (int id : { N(N_MENU), N(N_ALM), N(N_PCARD) }) rgb(id, bliss::UIF_BORDER_R, acc, ba);
+                // (round 2, art-ui's: the almanac's plate is an image with a round end, its edge tinted; the medallions' inner rings)
+                if (alm_edge >= 0) rgb(alm_edge, bliss::UIF_IMG_R, acc, ba);
+                for (int k = 0; k < 6; ++k) if (med_ring[k] >= 0) rgb(med_ring[k], bliss::UIF_BORDER_R, acc, 0.22f);
                 for (int k = 0; k < 4; ++k) { rgb(chip[k], bliss::UIF_BORDER_R, acc, ba); rgb(pbtn[k], bliss::UIF_BORDER_R, acc, ba); }
                 for (int k = 0; k < 5; ++k) { rgb(res[k], bliss::UIF_BORDER_R, acc, ba); rgb(res_i[k], bliss::UIF_IMG_R, acc, 1.f); }
                 rgb(N(N_DIAL), bliss::UIF_BORDER_R, acc, 1.f);
@@ -1342,12 +1281,14 @@ void hud_frame(int, HudState* h, float dt_ms) {
                 for (int b = 0; b < 6 && nt < 4; ++b) if (rd.roles >> b & 1) tags[nt++] = ROLES[b];
                 if (!r->unlocked && nt < 4) tags[nt++] = "LOCKED";
                 float x = 46.f * 900.f / 1080.f;
+                const float gc = hud_text_grow(N(N_MENU), 10.f);         // (round 2, art-ui's: a small screen's floor grows the chips)
                 for (int k = 0; k < 4; ++k) {
                     ui(chip[k], bliss::UIF_VISIBLE, k < nt ? 1.f : 0.f);
                     if (k >= nt) continue;
-                    const float w = 16.f + 7.6f * float(std::strlen(tags[k]));
+                    const float w = 16.f + 7.6f * gc * float(std::strlen(tags[k]));
                     ui(chip[k], bliss::UIF_OFFSET_L, x);
                     ui(chip[k], bliss::UIF_OFFSET_R, -(x + w));          // (the RectTransform measures the right edge inward)
+                    ui(chip[k], bliss::UIF_OFFSET_B, -(game::world_ui_get(chip[k], bliss::UIF_OFFSET_T) + 18.f * gc));
                     set_text(chip_t[k], tags[k]);
                     x += w + 5.f;
                 }
@@ -1383,6 +1324,16 @@ void hud_frame(int, HudState* h, float dt_ms) {
                 std::snprintf(d2, sizeof(d2), "%s", difficulty_name(lib->difficulty));
                 for (char* c2 = d2; *c2; ++c2) if (*c2 >= 'a' && *c2 <= 'z') *c2 = char(*c2 - 32);
                 set_text(N(N_DIFF_T), d2);
+                {   // (round 2, art-ui's: on a small screen the run line's chips and words draw at the floor: their boxes grow to
+                    //  hold them, from the right edge in -- the difficulty, the line, the paused chip -- as tools/hud_ops.py lays them)
+                    const float gc = hud_text_grow(N(N_MENU), 10.f), gr = hud_text_grow(N(N_MENU), 19.f * 900.f / 1080.f);
+                    const float edge = 40.f * 900.f / 1080.f, top = game::world_ui_get(N(N_DIFF), bliss::UIF_OFFSET_T);
+                    const float dw = 72.f * gc, rw = 174.f * gr, pw = 68.f * gc;
+                    ui(N(N_DIFF), bliss::UIF_OFFSET_L, -edge - dw); ui(N(N_DIFF), bliss::UIF_OFFSET_B, -(top + 18.f * gc));
+                    ui(N(N_RUN), bliss::UIF_OFFSET_R, edge + dw + 6.f); ui(N(N_RUN), bliss::UIF_OFFSET_L, -edge - dw - 6.f - rw);
+                    ui(N(N_PAUSED), bliss::UIF_OFFSET_R, edge + dw + 10.f + rw); ui(N(N_PAUSED), bliss::UIF_OFFSET_L, -edge - dw - 10.f - rw - pw);
+                    ui(N(N_PAUSED), bliss::UIF_OFFSET_B, -(top + 18.f * gc));
+                }
             }
             // the resources: teja, pamor, candle, lamp oil, renown
             {
@@ -1395,8 +1346,15 @@ void hud_frame(int, HudState* h, float dt_ms) {
                     const int key = ledger_key(cat.ledger, RESOURCES[k]);
                     const i32 have = key >= 0 ? ledger_balance(key) : 0;
                     char t[48];
-                    std::snprintf(t, sizeof(t), "%d  %s", int(have), k == 3 ? "lamp oil" : RESOURCES[k]);
-                    set_text(res_t[k], t);
+                    if (res_l[k] >= 0) {                               // (round 2, art-ui's: the count, then its word just after it)
+                        std::snprintf(t, sizeof(t), "%d", int(have));
+                        set_text(res_t[k], t);
+                        set_text(res_l[k], k == 3 ? "lamp oil" : RESOURCES[k]);
+                        game::world_ui_set(res_l[k], bliss::UIF_OFFSET_L, 24.f + menu::width_of(t, 900.f / 1080.f * 17.f, menu::DISPLAY) + 6.f);
+                    } else {
+                        std::snprintf(t, sizeof(t), "%d  %s", int(have), k == 3 ? "lamp oil" : RESOURCES[k]);
+                        set_text(res_t[k], t);
+                    }
                     // WHAT CAME OR WENT, JUST UNDER IT: "+1", adding up in place, drifting up a little as it fades (with reduced
                     // motion it only fades)
                     GainNote& g = g_gain[k];
@@ -1600,7 +1558,7 @@ void hud_frame(int, HudState* h, float dt_ms) {
                             "D-pad Up / Down  turn the held book      LT / RT  turn the page",
                             "D-pad Left  cast      LB  next spell      RB  a nudge (hint)",
                             "D-pad Right  bag; then LB / RB: crafting, upgrades, the run",
-                            "Y  the Commonplace Book (reading, on Hard: pin a passage)",
+                            "Y  the journal (reading, on Hard: pin a passage)",
                             "View  skip the message, or the voice      Menu  pause",
                             "In menus: D-pad choose, A take, B back", "", "B  back" };
                         for (int k = 0; k < int(sizeof(LINES) / sizeof(LINES[0])); ++k) {
@@ -1839,55 +1797,32 @@ void hud_frame(int, HudState* h, float dt_ms) {
     //      Each shows the moment it lands and stays its few seconds (Quick text: sooner); several at once share the
     //      toast's three lines, the newest first; Enter clears them. HudState.last_msg_serial: the serial last seen ----
     {
+        // A LINE THAT ANSWERS A MENU SHOWS OVER IT (the short set's e2e_save_transfer, 2026-12-10): one that landed while a menu was up is
+        // shown at once, over it; the world's lines wait behind it, and do not grow old there
         const int serial = message_serial();
-        static double born[8] = {};                       // when each ring slot's line landed (presentation ms)
-        static i32 born_tick[8] = {};                     // and at which sim tick: a run fast-forwarded (the bot's) ages them too
-        static double now = 0.0;
-        now += double(dt_ms);
-        const LibraryState* mlib = library();
-        const i32 tick_now = mlib ? mlib->tick_count : 0;
-        const double ms_per_tick = game::world_sim_hz() > 0 ? 1000.0 / double(game::world_sim_hz()) : 100.0;
-        // A LINE THAT ANSWERS A MENU SHOWS OVER IT (the short set's e2e_save_transfer, 2026-12-10: V and I in the pause card and
-        // on the title said "Exported: ….bsave, in your downloads" or why a file was refused while the card was up -- and the
-        // toasts wait behind a menu while they age, so the player never saw it): a line that landed while a menu was up is
-        // shown at once, over it; the world's lines still wait behind it
-        static bool born_menu[8] = {};
-        const bool menu_now = menu_holds_screen();
         if (h->last_msg_serial > serial) h->last_msg_serial = 0;                  // a new scene's messages
-        for (int sn = h->last_msg_serial + 1; sn <= serial; ++sn) {
-            born[(sn - 1) & 7] = now; born_tick[(sn - 1) & 7] = tick_now; born_menu[(sn - 1) & 7] = menu_now;
+        for (int back = std::min(serial - h->last_msg_serial, 8) - 1; back >= 0; --back) {
+            int kind = 0;
+            const char* m = message_text(back, &kind);
+            if ((kind & MSG_IN_MENU) && menu::open()) continue;
+            kind &= ~MSG_IN_MENU;
+            play::message(kind, on_pad(m), menu_holds_screen() && !menu::open());      // (a full-screen menu answers for itself: the card waits)
         }
         h->last_msg_serial = serial;
         static unsigned short a_skip = 0xFFFF;
         if (a_skip == 0xFFFF) a_skip = game::game_action_id("SkipText");
-        bool skip = false;
         if (const bliss::InputSystem* in = game::player_input(); in && a_skip != 0xFFFF)
             for (u32 k = 0; k < in->event_count(); ++k)
-                if (in->events()[k].action == a_skip && in->events()[k].type == bliss::EV_PRESSED) skip = true;
-        static char shown[1024];
-        int n = 0, lines = 0;
-        shown[0] = 0;
-        for (int back = 0; back < 8 && back < serial && lines < 3; ++back) {
-            const int slot = (serial - 1 - back) & 7;
-            if (skip) born[slot] = -1e18;
-            int kind = 0;
-            const char* m = message_text(back, &kind);
-            const float hold = text_quick() ? 2000.f + float(std::strlen(m)) * 12.f    // NG+'s speed affordance (GDD 4.13)
-                                            : 6000.f + float(std::strlen(m)) * 35.f;  // a long line stays long enough to read
-            // (TOASTS EXPIRE, the lead's bot shots 2026-11-28: one stood 8 minutes: by the frames' time or the sim's, the sooner)
-            if (now - born[slot] >= double(hold) || double(tick_now - born_tick[slot]) * ms_per_tick >= double(hold) || !*m) continue;
-            if (menu_now && !born_menu[slot]) continue;       // (a world line, behind the menu)
-            n += std::snprintf(shown + n, sizeof(shown) - size_t(n), "%s%s", n ? "\n" : "", m);
-            if (n >= int(sizeof(shown))) n = int(sizeof(shown)) - 1;
-            ++lines;
-        }
-        g_toast_up = lines > 0;
+                if (in->events()[k].action == a_skip && in->events()[k].type == bliss::EV_PRESSED) play::skip();
         h->msg_ms = 0.f;
-        const char* m = shown;
-        const bool show = serial > 0 && *m;                  // (with a menu up, only its own lines are in `shown`)
-        // a panel of lines (the slice's HUD): word-wrapped; a single UiText (an older scene): as is
-        if (h->message >= 0 && game::W_entities().first_child(h->message) > 0) set_lines(h->message, show ? m : "", 72);   // (its band)
-        else set_text(h->message, show ? m : "");
+        static int emptied = -1;                              // (the authored band stands empty)
+        if (emptied != hud_stamp()) {
+            emptied = hud_stamp();
+            if (h->message >= 0 && game::W_entities().first_child(h->message) > 0) set_lines(h->message, "", 72); else set_text(h->message, "");
+        }
+        play::frame(dt_ms, has_floor, menu_holds_screen());
+        moments::frame(dt_ms, v.player, has_floor || menu_holds_screen() || voice_speaking() || hud_prompt_puzzle() >= 0);   // a room's name (art-ui's)
+        g_toast_up = play::messages_up();
     }
 
     bl.mark("hud.6_messages");
@@ -2016,7 +1951,7 @@ void hud_frame(int, HudState* h, float dt_ms) {
         char jt[96], jl[200];
         const bool rebuild = (g_journal_age++ % 10) == 0;   // (rebuilt every tenth frame: its lines are looked up by key)
         if (!rebuild) goto journal_shown;
-        text_of(jt, sizeof(jt), "journal.title", "The Commonplace Book");
+        text_of(jt, sizeof(jt), "journal.title", "Journal");
         n += std::snprintf(book + n, sizeof(book) - size_t(n), rich ? "<p=j_title>%s\n\n" : "%s\n\n", jt);
         // THE JOURNAL BY ROOM (design ruling, 2026-11-28: "No hints on hard. No automatic journal entries on hard. Automatic journal
         // entries are automatic on easy and normal"; writing/journal.yaml, c0ef92e4): a section for the room you are in,
@@ -2422,7 +2357,7 @@ void hud_frame(int, HudState* h, float dt_ms) {
                                             game::world_ui_rich_page(h->reader_rich) + 1, pages);
                         teach(TEACH_first_pages);
                     }
-                    if (const char* t = teach_line(); *t) std::snprintf(line + ln, sizeof(line) - size_t(ln), "\n%s", t);
+                    if (const char* t = on_pad(teach_line()); *t) std::snprintf(line + ln, sizeof(line) - size_t(ln), "\n%s", t);
                 }
                 set_status(h->status, line);
                 return;                                    // the rich page is the reader; the line nodes stay empty
