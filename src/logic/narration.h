@@ -143,6 +143,8 @@ public:
     bool speaking() const { return line_ >= 0; }
     bool ending_holds() const;                         // an ending's line waits or sounds
     int  line() const { return line_; }
+    int  line_group() const { return group_; }         // the group of the line sounding or held, -1 none
+    bool held() const { return paused_; }              // that line held (a book, a menu)
     int  waiting() const { return queue_.empty() ? -1 : queue_[0].group; }   // the next one's group, -1 none
     int  queued() const { return int(queue_.size()); }
     int  queued_line(int k) const { return queue_[size_t(k)].line; }
