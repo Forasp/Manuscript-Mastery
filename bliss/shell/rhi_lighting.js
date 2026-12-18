@@ -1905,8 +1905,18 @@ const BlissLighting = (() => {
     const st = A.stats; st.lodInstances = [0, 0, 0, 0, 0, 0];
     for (let c = 0; c < cmds; c++) {
       const tIdx = drawList[1 + c * 3];
-      const base = meshes[meshFor(tIdx)] || meshes[0];
+      const base = meshes[meshFor(tIdx)] || null;
       const chain = [base];
+      if (!base) {
+        // NOT HERE (2026-12-17): not drawn, and no shadow, and no part of the room's box (it was the placeholder cube)
+        chains[c] = chain;
+        for (let k = drawList[2 + c * 3], e = k + drawList[3 + c * 3]; k < e; k++) {
+          const o = k * INST_FLOATS;
+          sph[k * 4] = inst[o]; sph[k * 4 + 1] = inst[o + 1]; sph[k * 4 + 2] = inst[o + 2]; sph[k * 4 + 3] = 0;
+          A.cmdOf[k] = c; A.castOf[k] = 0; A.inView[k] = 0; A.lodOf[k] = 0;
+        }
+        continue;
+      }
       const more = X.lods ? X.lods(tIdx) : null;
       if (more) for (const slot of more) {
         const lm = meshes[slot];
@@ -3011,7 +3021,7 @@ const BlissLighting = (() => {
     const baseOf = A.baseOf || (A.baseOf = []);
     baseOf.length = cmds;
     for (let c = 0; c < cmds; c++) {
-      baseOf[c] = meshes[meshFor(drawList[1 + c * 3])] || meshes[0];
+      baseOf[c] = meshes[meshFor(drawList[1 + c * 3])] || null;
       const first = drawList[2 + c * 3], count = drawList[3 + c * 3];
       for (let k = first; k < first + count; k++) A.cmdOf[k] = c;
     }
@@ -3390,8 +3400,12 @@ const BlissLighting = (() => {
       BOOT.deadline = now + STAGE_MS[1];
       if (typeof BlissWebGPU !== 'undefined' && BlissWebGPU.setBootFocus) BlissWebGPU.setBootFocus(true);
     }
-    // the sets are taken at the first scan that sees the screen's materials (the view is known a frame after the first)
-    if (!BOOT.view && onScreen.size) { BOOT.view = [...onScreen]; BOOT.room = [...drawn]; }
+    // ONCE THE BOOT'S OWN FILES ARE IN (2026-12-17): frames run under a game's cover while its meshes still come, and one not
+    // here is not drawn, so a set taken then would be the few things that came first and its stage over at once. A page that
+    // loads room by room says when (STREAM.bootDone, game.html)
+    if (!BOOT.filesAt && !(typeof STREAM !== 'undefined' && !STREAM.bootDone && !window.BLISS_EMBEDDED_ASSETS)) BOOT.filesAt = ST.frame;
+    // the sets are taken at the next scan that sees the screen's materials (the view is the frame before's)
+    if (!BOOT.view && onScreen.size && BOOT.filesAt && ST.frame > BOOT.filesAt) { BOOT.view = [...onScreen]; BOOT.room = [...drawn]; }
     const done = names => names.every(n => { const e = MS.get(n); return !e || e.state === 'resident'; });
     const based = names => names.every(n => !MS.has(n) || BlissWebGPU.materialBaseIn(n));
     if (BOOT.view && !BOOT.viewAt && based(BOOT.view)) BOOT.viewAt = now;
