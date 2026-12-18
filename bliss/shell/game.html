@@ -2384,7 +2384,7 @@ function captionWrap(ctx, t, font, room) {
   const key = font + '|' + room + '|' + t;
   let c = captionRows.get(key);
   if (c) return c;
-  if (captionRows.size > 16) captionRows.clear();
+  if (captionRows.size > 48) captionRows.clear();
   const rows = [];
   let cur = '';
   for (const wd of t.split(' ')) {
@@ -2418,9 +2418,15 @@ function captionWrap(ctx, t, font, room) {
 // from and a band the game holds for now (a full-screen menu) stay the engine's: while one is held
 // every kind stacks there as before. (blissCaptions.style(obj) swaps the project's for tools and
 // tests; null gives it back; blissCaptions.look(kind) the look a kind is drawn in)
+// A HEIGHT BUDGET (project.json "captions": { "max_height": 0.18 }, a share of the screen's height;
+// none by default): on a short screen (under 600 CSS px high) lines wrap at 90% of the width, not 70%,
+// and a stack still taller than the budget is drawn smaller until it fits, but never under the floors
+// above: the player's minimum wins over the budget. (blissCaptions.fit() what the last frame used)
 const CAPTION_DEFAULT = { font: '"Segoe UI", system-ui, sans-serif', plate: 'rgba(10,10,14,0.82)', color: 'rgb(242,234,216)' };
 let captionCfg;                                  // { speech, sound }: the project's, read once
-const captionPick = c => { const p = o => (o && typeof o === 'object' && Object.keys(o).length) ? o : null; return { speech: p(c.speech), sound: p(c.sound) }; };
+const captionPick = c => { const p = o => (o && typeof o === 'object' && Object.keys(o).length) ? o : null;
+  const mh = +c.max_height;
+  return { speech: p(c.speech), sound: p(c.sound), maxH: mh > 0 ? Math.min(0.6, Math.max(0.05, mh)) : 0 }; };
 function captionStyles() {
   if (captionCfg === undefined) captionCfg = captionPick(projectCfg('captions') || {});
   return captionCfg;
@@ -2432,24 +2438,27 @@ function captionMinCss(scale) {
   const floor = Module._bliss_ui_text_floor ? Module._bliss_ui_text_floor() : 0;
   return Math.max(minPx * scale, floor);
 }
-// the look a caption of `kind` is drawn in, in canvas px (W, H the canvas, d the device pixel ratio)
-function captionLook(kind, W, H, d, scale, minCss) {
+// the look a caption of `kind` is drawn in, in canvas px (W, H the canvas, d the device pixel ratio;
+// k shrinks the text and the plate's lengths for the height budget, wide the share of the width to wrap at, 0 as authored)
+function captionLook(kind, W, H, d, scale, minCss, k = 1, wide = 0) {
   const s = captionStyles()[kind === 2 ? 'speech' : 'sound'];
-  const base = Math.max(20 * scale, minCss, 12) * d;                 // today's size
+  const base = Math.max(20 * scale * k, minCss, 12) * d;             // today's size (k 1)
   if (!s) {
     const pad = 0.45 * base;
     return { size: base, font: `500 ${base}px ${CAPTION_DEFAULT.font}`, plate: CAPTION_DEFAULT.plate, plateA: 1,
              color: CAPTION_DEFAULT.color, borderW: 0, bottom: null, lineH: base * 1.25,
-             pad: [pad * 0.6, pad, pad * 0.6, pad], radius: 0.3 * base, gap: 0.3 * base, maxW: W * 0.7 };
+             pad: [pad * 0.6, pad, pad * 0.6, pad], radius: 0.3 * base, gap: 0.3 * base, maxW: W * Math.max(0.7, wide) };
   }
   const at = H / 1080 * scale;                                        // px at 1080p, grown with the UI scale
   const px = captionNum(s.size, 4, 400);
-  const size = px == null ? base : Math.max(px * at, (captionNum(s.min_px, 0, 400) || 0) * d, minCss * d, 12 * d);
+  const size = px == null ? base : Math.max(px * at * k, (captionNum(s.min_px, 0, 400) || 0) * d, minCss * d, 12 * d);
+  const full = px == null ? Math.max(20 * scale, minCss, 12) * d : Math.max(px * at, (captionNum(s.min_px, 0, 400) || 0) * d, minCss * d, 12 * d);
+  const kl = size / full;                                             // the lengths shrink only as far as the text did
   const weight = captionNum(s.weight, 100, 900) || 500;
   const fam = typeof s.font === 'string' && s.font.trim() ? s.font : CAPTION_DEFAULT.font;
   const bw = captionNum(s.border_width, 0, 40) || 0;
   const bottom = captionNum(s.bottom, 0, 1080);
-  const len = (v, dflt) => { const n = captionNum(v, 0, 1080); return n == null ? dflt : n * at; };
+  const len = (v, dflt) => { const n = captionNum(v, 0, 1080); return n == null ? dflt : n * at * kl; };
   const P = Array.isArray(s.padding) && s.padding.length === 4 ? s.padding : [s.padding, s.padding, s.padding, s.padding];
   const dflt = [0.27 * size, 0.45 * size, 0.27 * size, 0.45 * size];
   const maxW = captionNum(s.max_w, 40, 4000);
@@ -2463,9 +2472,12 @@ function captionLook(kind, W, H, d, scale, minCss) {
     bottom: bottom == null ? null : H - bottom * at,
     lineH: size * (captionNum(s.line_height, 0.8, 3) || 1.25),
     pad: P.map((v, i) => len(v, dflt[i])), radius: len(s.radius, 0.3 * size), gap: len(s.gap, 0.3 * size),
-    maxW: maxW == null ? W * 0.7 : Math.min(maxW * at, W * 0.96),
+    maxW: maxW == null ? W * Math.max(0.7, wide) : Math.min(Math.max(maxW * at, W * wide), W * 0.96),
   };
 }
+// the height budget's last answer, kept while the same captions are up on the same screen (a shrink is
+// a few re-wraps, not one a frame): { key, k, wide, h the tallest stack, budget }, both in canvas px
+let captionFitLast = { key: '', k: 1, wide: 0, h: 0, budget: 0 };
 window.blissCaptions = {
   style(obj) { captionCfg = obj == null ? undefined : captionPick(obj); captionRows.clear(); },
   look(kind) {
@@ -2473,7 +2485,31 @@ window.blissCaptions = {
     const scale = Module._bliss_ui_player_scale ? Module._bliss_ui_player_scale() : 1;
     return captionLook(kind, c ? c.width : 1920, c ? c.height : 1080, d, scale, captionMinCss(scale));
   },
+  fit() { const f = captionFitLast; return { k: f.k, wide: f.wide, h: f.h, budget: f.budget }; },
 };
+// the captions laid out with the text at k and wrapped at `wide`: stacks by lower edge, and the tallest stack's height
+function captionLayout(ctx, lines, W, H, d, scale, minCss, held, band, k, wide) {
+  const stacks = new Map();
+  for (const ln of lines) {
+    const L = captionLook(ln.kind, W, H, d, scale, minCss, k, wide);
+    ctx.font = L.font;
+    const c = captionWrap(ctx, ln.t, L.font, L.maxW - L.pad[1] - L.pad[3]);   // a long caption wraps inside the plate's widest
+    const own = !held && L.bottom != null, at = own ? L.bottom : band;
+    if (!stacks.has(at)) stacks.set(at, []);
+    stacks.get(at).own = own;
+    stacks.get(at).push({ rows: c.rows, w: c.w, a: ln.a, L });
+  }
+  let tallest = 0;
+  for (const lines of stacks.values()) {
+    let total = 0;
+    for (const l of lines) total += l.rows.length * l.L.lineH + l.L.pad[0] + l.L.pad[2] + l.L.gap;
+    // (a kind's own "bottom" is its last plate's lower edge; the band keeps the gap under its last line it always had)
+    if (lines.own) total -= lines[lines.length - 1].L.gap;
+    lines.total = total;
+    tallest = Math.max(tallest, total);
+  }
+  return { stacks, tallest };
+}
 function drawCaptions(ctx) {
   if (!Module._bliss_captions_count) return;
   const n = Module._bliss_captions_count();
@@ -2485,27 +2521,38 @@ function drawCaptions(ctx) {
   const band = H * Module._bliss_captions_y();
   ctx.save();
   ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-  // each line in its kind's look; lines with one lower edge stack together, oldest on top
-  const stacks = new Map();
+  const lines = [];
   for (let i = 0; i < n; i++) {
-    const kind = Module._bliss_caption_kind ? Module._bliss_caption_kind(i) : 0;
-    const L = captionLook(kind, W, H, d, scale, minCss);
     let t = UTF8ToString(Module._bliss_caption_text(i));
     const dir = Module._bliss_caption_dir(i);
     if (dir === -1) t = '‹ ' + t; else if (dir === 1) t = t + ' ›'; else if (dir === 2) t = '(behind) ' + t;
-    ctx.font = L.font;
-    const c = captionWrap(ctx, t, L.font, L.maxW - L.pad[1] - L.pad[3]);   // a long caption wraps inside the plate's widest
-    const own = !held && L.bottom != null, at = own ? L.bottom : band;
-    if (!stacks.has(at)) stacks.set(at, []);
-    stacks.get(at).own = own;
-    stacks.get(at).push({ rows: c.rows, w: c.w, a: Module._bliss_caption_alpha(i), L });
+    lines.push({ kind: Module._bliss_caption_kind ? Module._bliss_caption_kind(i) : 0, t, a: Module._bliss_caption_alpha(i) });
   }
-  for (const [bottom, lines] of stacks) {
-    let total = 0;
-    for (const l of lines) total += l.rows.length * l.L.lineH + l.L.pad[0] + l.L.pad[2] + l.L.gap;
-    // (a kind's own "bottom" is its last plate's lower edge; the band keeps the gap under its last line it always had)
-    if (lines.own) total -= lines[lines.length - 1].L.gap;
-    let yy = bottom - total;
+  // each line in its kind's look; lines with one lower edge stack together, oldest on top. With a height
+  // budget: wider on a short screen, then smaller until the tallest stack fits (or the text is at its floor)
+  const maxH = captionStyles().maxH;
+  let k = 1, wide = 0, lay;
+  if (maxH > 0) {
+    const budget = maxH * H;
+    wide = H / d < 600 ? 0.9 : 0;
+    const key = W + 'x' + H + '|' + scale + '|' + minCss + '|' + held + '|' + band + '|' + lines.map(l => l.kind + l.t).join('\n');
+    if (captionFitLast.key === key) { k = captionFitLast.k; lay = captionLayout(ctx, lines, W, H, d, scale, minCss, held, band, k, wide); }
+    else {
+      lay = captionLayout(ctx, lines, W, H, d, scale, minCss, held, band, 1, wide);
+      for (let tries = 0; tries < 6 && lay.tallest > budget; tries++) {
+        const nk = k * Math.max(0.5, Math.min(0.97, budget / lay.tallest));
+        const next = captionLayout(ctx, lines, W, H, d, scale, minCss, held, band, nk, wide);
+        if (next.tallest > lay.tallest * 0.99) break;               // at the floor: the minimum wins
+        k = nk; lay = next;
+      }
+    }
+    captionFitLast = { key, k, wide, h: lay.tallest, budget };
+  } else {
+    lay = captionLayout(ctx, lines, W, H, d, scale, minCss, held, band, 1, 0);
+    captionFitLast = { key: '', k: 1, wide: 0, h: lay.tallest, budget: 0 };
+  }
+  for (const [bottom, lines] of lay.stacks) {
+    let yy = bottom - lines.total;
     for (const l of lines) {
       const L = l.L, pad = L.pad;
       const bw = Math.min(L.maxW, l.w + pad[1] + pad[3]), bh = l.rows.length * L.lineH + pad[0] + pad[2];
