@@ -70,6 +70,23 @@ const words = page => page.evaluate(() => {
         Module.ccall('bliss_caption', 'number', ['string', 'number', 'number', 'number'], ['a page turns, close by', 0, 8000, -1]); });
       await page.waitForTimeout(900);
       await page.screenshot({ path: path.join(SHOTS, `${tag}_captions.png`) });
+      // the pause card open, and Flett speaking: the captions keep below the card (game core's lowering), the card's rows clear
+      const ids = await L.game.ids(page, ['HUD Medallion Pause', 'HUD Pause Button 0']);
+      const centre = e => page.evaluate(e => {
+        const c = document.querySelector('canvas').getBoundingClientRect();
+        return [c.left + Module._bliss_ui_rect(e, 0) + Module._bliss_ui_rect(e, 2) / 2, c.top + Module._bliss_ui_rect(e, 1) + Module._bliss_ui_rect(e, 3) / 2];
+      }, e);
+      if (ids['HUD Medallion Pause'] !== undefined) {
+        const [px, py] = await centre(ids['HUD Medallion Pause']);
+        await page.mouse.click(px, py);
+        await page.waitForTimeout(700);
+        await page.evaluate(() => Module.ccall('mm_debug_speech', 'number', ['string', 'number'], ['The house keeps what it is given, and gives back what it keeps.', 8000]));
+        await page.waitForTimeout(900);
+        await page.screenshot({ path: path.join(SHOTS, `${tag}_pause_captions.png`) });
+        if (ids['HUD Pause Button 0'] !== undefined) { const [bx, by] = await centre(ids['HUD Pause Button 0']); await page.mouse.click(bx, by); }
+        await page.waitForTimeout(700);
+        await page.mouse.move(W / 2, H * 0.7);
+      } else r.fail(`${tag}: no pause medallion to open the card with`);
       const ws = await words(page);
       const least = ws.reduce((m, w) => Math.min(m, w.size), 99);
       fs.writeFileSync(path.join(SHOTS, `${tag}_words.json`), JSON.stringify(ws, null, 1));
