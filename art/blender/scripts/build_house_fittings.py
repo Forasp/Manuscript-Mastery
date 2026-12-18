@@ -4,7 +4,9 @@
 
 SM_Lamp_Chain_1m  a metre of chain for a hanging lamp: its foot at the origin (the lamp's hook, SM_HangingLamp's own origin), up to
                   z 1.0; the next metre stands on it, a quarter turn on. The last one runs up into the ceiling, out of sight
-SM_Lamp_Rose      the iron boss the chain comes out of: origin on the ceiling's face, hanging down from it
+SM_Lamp_Chain_R8, _R4, _R2, _R1  8, 4, 2 and 1 rings of the same chain (13 rings make the metre), to stop the chain under the ceiling
+SM_Lamp_Rose      the iron boss the chain comes out of: origin on the ceiling's face, hanging down from it, with a 10 cm stem the
+                  chain's top ring meets
 SM_Landing_Iron   the last step of the spiral up through the Vestibule's trapdoor: a plate from the top tread to the floor's edge.
                   Origin: the middle of the floor's edge at floor height; it runs out toward +Y, its top 11 cm under the floor, where
                   the spiral and its rail stop too, so the leaf closes over it
@@ -27,37 +29,37 @@ import build_bigrooms as bb      # noqa: E402
 import mm_common as mm           # noqa: E402
 
 IRON, WOOD = bb.IRON, bb.WOOD
-LINK, PITCH, WIDE, WIRE = 0.062, 0.050, 0.013, 0.0032       # a link: its length, the next one's step, half its width, its wire's radius
+RINGS = 13                       # rings to a metre: SM_HangingLamp's own chain is 3 cm rings of 6 mm iron every 7.5 cm (build_rooms2.py);
+PITCH = 1.0 / RINGS              # 13 to the metre is 7.7 cm, near enough, and an odd count keeps the turns alternating across pieces
+FIRST = 0.060                    # the lamp's top ring sits 1.5 cm under its origin, so the next one up is 7.5 cm above that
 
 
 def link(bm, z, turn):
-    """One long link, its middle at height z: four bars of three-sided wire. 24 triangles: there are 77 lamps, metres over one's head."""
-    h = LINK / 2 - WIRE
-    ring = [Vector((0, 0, -h)), Vector((WIDE, 0, 0)), Vector((0, 0, h)), Vector((-WIDE, 0, 0))]
-    rot = Matrix.Rotation(turn, 3, 'Z')
-    loops = []
-    for p in ring:
-        out = p.normalized()
-        side = Vector((0, 1, 0))
-        loops.append([bm.verts.new(rot @ (p + (out * math.cos(a) + side * math.sin(a)) * WIRE) + Vector((0, 0, z)))
-                      for a in (0, 2 * math.pi / 3, 4 * math.pi / 3)])
-    for k in range(4):
-        a, b = loops[k], loops[(k + 1) % 4]
-        for j in range(3):
-            bm.faces.new((a[j], a[(j + 1) % 3], b[(j + 1) % 3], b[j])).material_index = IRON
+    """One round link, its middle at height z, made as the lamp's own (8 sides, 32 triangles), standing in the XZ plane turned by `turn`."""
+    before = set(bm.verts)
+    mm.add_lathe(bm, [(0.012, -0.003), (0.015, 0), (0.012, 0.003)], 8, IRON, cap_top=False, cap_bottom=False)
+    bmesh.ops.transform(bm, matrix=Matrix.Translation((0, 0, z)) @ Matrix.Rotation(turn, 4, 'Z') @ Matrix.Rotation(math.radians(90), 4, 'X'),
+                        verts=[v for v in bm.verts if v not in before])
 
 
-def lamp_chain(coll, length=1.0):
+def lamp_chain(coll, rings=RINGS, name='SM_Lamp_Chain_1m'):
+    """The lamp's chain carried on up: its foot at the lamp's origin, first ring a quarter turn from the lamp's top one. The next piece
+    stands `rings` x PITCH higher, turned a further quarter turn for each ring below it, and the rings keep alternating."""
     bm = bmesh.new()
-    n = round(length / PITCH)
-    for i in range(n):
-        link(bm, (i + 0.5) * PITCH, math.pi / 2 * (i % 2) + 0.35)
-    return bb.finish('SM_Lamp_Chain_1m', bm, coll, smooth_angle=60)
+    for i in range(rings):
+        link(bm, FIRST + i * PITCH, math.pi / 2 * ((i + 1) % 2))
+    return bb.finish(name, bm, coll, smooth_angle=60)
+
+
+# short pieces to stop under the ceiling: 8, 4, 2 and 1 rings make up any count under a metre
+SHORT = {'SM_Lamp_Chain_R%d' % n: n for n in (8, 4, 2, 1)}
 
 
 def lamp_rose(coll):
     bm = bmesh.new()
-    mm.add_lathe(bm, [(0.075, 0.002), (0.078, -0.008), (0.060, -0.018), (0.030, -0.030), (0.016, -0.046), (0.0005, -0.050)], 10, IRON)
+    # a stem 10 cm down for the chain's top ring to hang on: wherever the last ring stops (up to one ring short), it meets the stem
+    mm.add_lathe(bm, [(0.075, 0.002), (0.078, -0.008), (0.060, -0.018), (0.030, -0.030), (0.016, -0.046), (0.009, -0.058),
+                      (0.008, -0.092), (0.011, -0.097), (0.0005, -0.101)], 10, IRON)
     return bb.finish('SM_Lamp_Rose', bm, coll, smooth_angle=50)
 
 
@@ -98,7 +100,7 @@ def stair_rail(coll):
     return ob
 
 
-PIECES = (('SM_Lamp_Chain_1m', lamp_chain), ('SM_Lamp_Rose', lamp_rose), ('SM_Landing_Iron', landing_iron),
+PIECES = (('SM_Lamp_Chain_1m', lamp_chain),) + tuple((n, lambda c, n=n, k=k: lamp_chain(c, k, n)) for n, k in SHORT.items()) + (('SM_Lamp_Rose', lamp_rose), ('SM_Landing_Iron', landing_iron),
           ('SM_Stair_Straight_Rail', stair_rail))
 
 
