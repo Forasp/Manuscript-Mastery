@@ -163,7 +163,12 @@ const WATCH = () => {
       // ---- a save to go on from, made at full speed ----
       const fresh = way === 'new' || way === 'stalled';
       if (!fresh) {
-        await H.goto(url); await titleUp(); await game.frames(H, 60);
+        await H.goto(url);
+      if (way === 'stalled') {                                        // (the room loads behind the title now, so the host stalls
+        await H.waitForFunction(() => typeof inGame !== 'undefined' && inGame, null, { timeout: 240000, polling: 50 });   // as soon as the game runs)
+        holds = [];
+      }
+      await titleUp(); await game.frames(H, 60);
         if (way === 'continue') await begin();
         else {
           const pick = H.waitForEvent('filechooser', { timeout: 30000 });
@@ -172,8 +177,10 @@ const WATCH = () => {
         }
         if (!(await until(async () => !(await shown('Title')), 1800))) throw new Error('the game to be saved never began');
         await H.waitForTimeout(4000);
-        await H.keyboard.press('Escape');
-        if (!(await until(() => shown('HUD Pause Card'), 120))) throw new Error('no pause card');
+        // (a card that came up with the game, as an older save's prompts do, takes an Escape first: press until Pause is up)
+        let paused = false;
+        for (let k = 0; k < 6 && !paused; k++) { await H.keyboard.press('Escape'); paused = await until(() => shown('HUD Pause Card'), 60); }
+        if (!paused) throw new Error('no pause card after six presses of Escape');
         await press('HUD Pause Button 3');
         if (!(await until(() => shown('Title'), 300))) throw new Error('Save and quit did not come back to the title');
         await H.waitForTimeout(2500);                                 // (the browser's storage)
@@ -192,7 +199,7 @@ const WATCH = () => {
       await H.evaluate(n => { window.__row = n; }, fresh ? 'Title Row 1' : 'Title Row 0');
       await H.evaluate(WATCH);
       const titleAt = await H.evaluate(() => performance.now());
-      if (fresh) { if (way === 'stalled') holds = []; await begin(); } else await press('Title Row 0');
+      if (fresh) await begin(); else await press('Title Row 0');
       const pressedAt = await H.evaluate(() => performance.now());
       await H.waitForFunction(() => window.__room.gone > 0, null, { timeout: 90000, polling: 'raf' }).catch(async () => {
         throw new Error(`the title never went (${await H.evaluate(() => window.__room.lost)} frames had no node of that name)`); });
@@ -277,11 +284,17 @@ const WATCH = () => {
         }
         await game.frames(H, 1);
       };
+      const hook = await H.evaluate(() => typeof Module._mm_debug_look === 'function');   // (not in a public build)
       const face = async goal => {                                    // turned to a heading, the view measured and put right
-        for (let t = 0; t < 3; t++) {
+        if (hook) {                                                   // (the camera's yaw is the look's: the basis is (sin y, 0, cos y))
+          await H.evaluate(g => Module._mm_debug_look(Math.round(Math.atan2(Math.sin(g), Math.cos(g)) * 1000), 0), goal);
+          await game.frames(H, 3);
+          return;
+        }
+        for (let t = 0; t < 6; t++) {
           const was = await heading(), off = wrap(was - goal), px = off * perRad;
           if (Math.abs(off) < 0.03) break;
-          await drag(px);
+          await drag(px); await game.frames(H, 3);
           const moved = wrap(was - (await heading()));
           if (Math.abs(moved) > 0.05 && Math.sign(moved) === Math.sign(px)) perRad = Math.max(50, Math.min(2000, px / moved));
         }

@@ -277,9 +277,12 @@ async function gateChecks(browser, base) {
       if (t['Title Card'] !== undefined && await game.shown(page, t['Title Card'])) r.ok('New Game opens the difficulty card');
       else r.fail('New Game did not open the difficulty card');
       if (SHOTS) await page.screenshot({ path: path.join(SHOTS, 'title_difficulty.png') });
+      // the title stays (with "Loading… n%" on the row) until the room behind it is in: 30 s at the most, then it goes anyway
       await page.keyboard.press('Enter'); await game.frames(page, 10);
-      if (t.Title !== undefined && !await game.shown(page, t.Title)) r.ok('Normal begins: the title is gone');
-      else r.fail('the title is still up after the difficulty card');
+      const held = Date.now();
+      while (t.Title !== undefined && await game.shown(page, t.Title) && Date.now() - held < 40000) await game.frames(page, 10);
+      if (t.Title !== undefined && !await game.shown(page, t.Title)) r.ok(`Normal begins: the title is gone (held ${((Date.now() - held) / 1000).toFixed(1)} s for the room)`);
+      else r.fail('the title is still up 40 s after the difficulty card (its wait gives up at 30 s)');
     }
     const ledger = await game.waitHud(page, /teja/, 30);
     if (ledger) r.ok('the HUD is up: ' + ledger.trim());
