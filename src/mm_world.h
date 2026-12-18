@@ -148,6 +148,10 @@ int room_idx_at(const Vec3fp& p);
 // ---- the library's view (mm_library.cpp) ----------------------------------------------------
 LibraryState* library();                             // nullptr when the scene has none
 bool room_unlocked_idx(int room_idx);
+// a door as the keeper finds it now: open; locked; or it opens for a price (*price: what it takes), paid on the press
+enum DoorShut : int { DOOR_OPEN = 0, DOOR_LOCKED, DOOR_PRICED };
+DoorShut door_shut(int door, const Amounts** price = nullptr);
+const char* door_reason(int door, char* out, size_t cap);   // why it is locked
 // the room's unlock rule tried now (and its cost paid): true when it is, or now is, unlocked -- every door into it asks
 bool room_try_unlock(int room_idx);
 // a ledger key's balance
@@ -328,7 +332,9 @@ void simulacrum_leave(int slot);
 void object_shown_set(int e, bool on);               // a puzzle's activate / deactivate effect on an object (tests drive it)                     // its curses merge back into the host, the body goes
 int body_for_slot(int slot);
 void copies_restore();                         // after a load, at its first tick: each saved copy's peer and is_host from copy_slot
-void quick_save_now();                          // the host's quick save to mm/quick.sav (+ mm/quick.scene)
+void quick_save_now();
+void quick_save_key();                            // the 5 key, anywhere: saves, or says why it cannot
+void quick_load_key();                            // the 9 key, anywhere: the developer's load; a player is told where it is                          // the host's quick save to mm/quick.sav (+ mm/quick.scene)
 int quick_save_version_now();                     // mm/quick.ver as a version (logic/save_version.h; 0 none)
 const char* quick_load_refused();                 // why quick_load would refuse the save (nullptr: it loads)
 int quick_save_bytes(const unsigned char** data); // mm/quick.sav read whole (sized to it), as quick_load reads it: its bytes, 0 none

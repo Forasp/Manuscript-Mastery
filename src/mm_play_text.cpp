@@ -31,6 +31,7 @@ void split(const char* s, Line* out) {
         const char* close = std::strchr(p, ']');
         const std::string cap(p + 1, close);
         std::snprintf(k.cap, sizeof(k.cap), "%s", cap == "LMB" ? "Click" : cap == "RMB" ? "Right click" : cap.c_str());
+        std::snprintf(k.key, sizeof(k.key), "%s", cap.c_str());
         const char* a = close + 1;
         while (*a == ' ') ++a;
         const char* e = a;
@@ -50,6 +51,8 @@ constexpr float MIDDLE = 960.f;
 constexpr Rgb CAP = hex(0x121114);
 std::string g_prompt, g_held, g_tip, g_said;
 float g_marker_top = -1.f;
+std::vector<Cap> g_caps;                          // (caps)
+float g_screen[3] = { 0.f, 0.f, 1.f };            // the design's left and top edge on the screen, and its scale, this frame
 float g_plate[4] = {};                            // the prompt's plate, as last drawn (tests)
 
 Box plate(float radius) {
@@ -70,6 +73,10 @@ void key(const Key& k, float x, float cy, float size, float a = 1.f) {
     panel(x, cy - CAP_H / 2.f, w, CAP_H, b);
     label(x, cy - CAP_H / 2.f, w, CAP_H, k.cap, CAP_SIZE, accent(), CENTER, DISPLAY, a);
     if (k.act[0]) label(x + w + CAP_GAP, cy - CAP_H / 2.f, width_of(k.act, size) + 8.f, CAP_H, k.act, size, TEXT_MID, LEFT, BODY, a);
+    if (a < 0.5f) return;                                  // (fading out: not a key to touch)
+    Cap c{ (x + g_screen[0]) * g_screen[2], (cy - CAP_H / 2.f + g_screen[1]) * g_screen[2], key_width(k, size) * g_screen[2], CAP_H * g_screen[2], {} };
+    std::snprintf(c.key, sizeof(c.key), "%s", k.key);
+    g_caps.push_back(c);
 }
 // a title in at most `most` lines of `max` wide. What does not fit ends in an ellipsis, and a set's volume keeps its number after it: it is told
 // by its name's end ("..., III.19")
@@ -111,12 +118,25 @@ void say(const std::string& line) {                       // (as it was given, f
     g_said += line;
 }
 
+// A NARROW SCREEN (a phone, or a large UI scale): under about 1500 design px across, the top band cannot hold the medallions, the held
+// pill and the almanac side by side. The corners keep their places and the pill drops under them, centred; the prompt keeps below it
+bool narrow(const float extra[3]) { return 1920.f + 2.f * extra[0] < 1500.f; }
+float band_foot(const float extra[3]) {                   // the lower of the two corner groups' bottoms, in the design
+    static int nodes[2] = { -1, -1 }, stamp = -1;
+    if (stamp != hud_stamp()) { stamp = hud_stamp(); nodes[0] = find_object("HUD Resource 0"); nodes[1] = find_object("HUD Room Progress"); }
+    float foot = 232.f - extra[1], r[4];
+    for (const int n : nodes) if (n >= 0 && game::world_ui_rect(n, r) && r[3] > 0.f) foot = std::fmax(foot, (r[1] + r[3]) / extra[2] - extra[1]);
+    return foot;
+}
+float g_pill_foot = -1.f;                                 // the held pill's bottom this frame, when it stands under the band (-1 not)
 void draw_held(const float extra[3]) {
     Line l;
     split(g_held.c_str(), &l);
     say(g_held);
     constexpr float SIZE = 23.f, KEYS = 20.f, GAP = 24.f, PAD = 26.f, HIGH = 62.f, MOST = 760.f;
-    const float TOP = 32.f - extra[1];                     // (from the screen's top edge, wherever the layer's scale puts it)
+    const bool low = narrow(extra);
+    const float TOP = low ? band_foot(extra) + 12.f : 32.f - extra[1];   // (from the screen's top edge, wherever the layer's scale puts it)
+    g_pill_foot = low ? TOP + HIGH : -1.f;
     float keys = 0.f;
     for (int i = 0; i < l.key_count; ++i) keys += GAP + key_width(l.keys[i], KEYS);
     std::string t[2];
@@ -180,6 +200,7 @@ float draw_card(const Card& c, float x, float y) {
 void draw_cards(bool page, bool menu, const float extra[2]) {
     const float x = 1450.f + extra[0];
     float y = 272.f - extra[1];
+    if (g_pill_foot >= 0.f) y = std::fmax(y, g_pill_foot + 12.f);
     bool any = false;
     for (const Card& c : g_cards) if (!menu || c.over_menu) { y += draw_card(c, x, y) + 12.f; any = true; }
     if (any || page || g_tip.empty() || tip_waits()) return;
@@ -203,6 +224,7 @@ void draw_centre(const Centre& c) {
 void draw_chips(const float extra[2]) {
     const float x = 46.f - extra[0];
     float y = 276.f - extra[1];
+    if (g_pill_foot >= 0.f) y = std::fmax(y, g_pill_foot + 12.f);   // (a narrow screen: under the pill that stands under the band)
     if (!g_goal.empty()) {
         constexpr float SIZE = 21.f, LINE = 25.6f, MOST = 430.f;
         const float cw = g_goal_count.empty() ? 0.f : 14.f + width_of(g_goal_count.c_str(), 20.f);
@@ -225,7 +247,7 @@ void draw_chips(const float extra[2]) {
         if (!g_spell_icon.empty()) icon(g_spell_icon.c_str(), x + 27.f, y + 26.f, 26.f, accent());
         label(x + lead, y, nw + 8.f, 52.f, g_spell.c_str(), 20.f, TEXT_HI);
         if (cw > 0.f) label(x + lead + nw + 12.f, y, cw + 8.f, 52.f, g_spell_cost.c_str(), 18.f, SECOND);
-        if (kw > 0.f) { Key k{}; std::snprintf(k.cap, sizeof(k.cap), "%s", g_spell_key.c_str()); key(k, x + lead + nw + cw + 12.f, y + 26.f, 20.f); }
+        if (kw > 0.f) { Key k{}; std::snprintf(k.cap, sizeof(k.cap), "%s", g_spell_key.c_str()); std::snprintf(k.key, sizeof(k.key), "%s", k.cap); key(k, x + lead + nw + cw + 12.f, y + 26.f, 20.f); }
         say("Spell: " + g_spell + (g_spell_cost.empty() ? "" : "  (" + g_spell_cost + ")"));
     }
 }
@@ -261,6 +283,8 @@ void draw_prompt(const float extra[3]) {
     // (aimed high, the plate rises to stand clear of the pale book, level with the counters: there it is no wider than what lies between them
     //  and the room's name, and stands that much to the left)
     const float beside = c.left - APART - ROOM_NAME;
+    const bool low = narrow(extra);
+    const float floor_ = (g_pill_foot >= 0.f ? g_pill_foot : band_foot(extra)) + 16.f;
     for (const float most : { MOST, std::fmax(beside, 420.f) }) {
         t[0].clear(); t[1].clear();
         n = in_lines(l.title, SIZE, most - 2 * PAD, 2, t);
@@ -271,6 +295,11 @@ void draw_prompt(const float extra[3]) {
         y = 344.f;
         if (g_marker_top >= 0.f) y = std::fmin(y, g_marker_top * (1080.f + 2.f * extra[1]) - extra[1] - 24.f - h);   // clear of the pale book in the gap
         if (y < 104.f - extra[1]) y = 104.f - extra[1];                                 // (and of the pill)
+        if (low && y < floor_) {                                  // (a narrow screen: never over the pill or the band; pushed up past them, under the crosshair)
+            y = g_marker_top < 0.f && floor_ + h <= 540.f - 16.f ? floor_ : 590.f;   // (and never over the crosshair itself)
+            x = MIDDLE - w / 2.f;
+            break;
+        }
         x = MIDDLE - w / 2.f;
         const bool level = y < c.foot + APART && y + h > c.top - APART && x + w > c.left - APART;
         if (!level) break;
@@ -342,6 +371,7 @@ bool tip_waits() { return messages_up() || !g_examine.body.empty() || voice_spea
 
 void frame(float dt_ms, bool page, bool menu) {
     g_said.clear();
+    g_caps.clear();
     static int gen = -1;                                  // (another world: what was said in the last one goes with it, but for an answer to a menu)
     if (gen != g_hands_scene_gen) {
         gen = g_hands_scene_gen;
@@ -367,9 +397,11 @@ void frame(float dt_ms, bool page, bool menu) {
     g_prompt_a = g_quiet ? std::fmax(0.f, g_prompt_a - dt_ms / 250.f) : std::fmin(1.f, g_prompt_a + dt_ms / 250.f);   // (a quarter second each way)
     float extra[3];
     if (!play_begin(extra)) return;
+    for (int k = 0; k < 3; ++k) g_screen[k] = extra[k];
+    g_pill_foot = -1.f;
     if (!page) {
+        if (!g_held.empty()) draw_held(extra);             // (first: on a narrow screen the chips and the cards stand under it)
         draw_chips(extra);
-        if (!g_held.empty()) draw_held(extra);
         if (!g_prompt.empty()) draw_prompt(extra);
         if (!g_examine.body.empty()) draw_centre(g_examine);
         else if (g_story.left_ms > 0.f) draw_centre(g_story);
@@ -379,6 +411,9 @@ void frame(float dt_ms, bool page, bool menu) {
 }
 const char* debug_text() { return g_said.c_str(); }
 const float* debug_plate() { return g_plate; }
+bool narrow_now() { return narrow(g_screen); }
+float debug_pill_foot() { return g_pill_foot; }
+int caps(const Cap** out) { *out = g_caps.data(); return int(g_caps.size()); }
 
 } // namespace play
 } // namespace mm

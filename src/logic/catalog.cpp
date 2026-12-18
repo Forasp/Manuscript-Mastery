@@ -1393,6 +1393,7 @@ static bool load_looks(Catalog& cat, const JDoc& d, const JVal* v, char* err) {
             L.index = idx;
             copy(L.name, sizeof(L.name), d.str(e, "name"));
             copy(L.examine, sizeof(L.examine), d.str(e, "examine"));
+            copy(L.done, sizeof(L.done), d.str(e, "examine_done"));
         }
     }
     auto prop = [&](const JVal* e, int kind, const char* key) {      // writing's dressing looks (props, props_by_room)
