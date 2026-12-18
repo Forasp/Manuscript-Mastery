@@ -3460,11 +3460,17 @@ const BlissLighting = (() => {
       fetch(it.url, it.prio > 0 ? { priority: 'low' } : undefined).then(r => {
         it.tGot = performance.now();                                   // the response's headers
         if (!r.ok) { const e = new Error('HTTP ' + r.status); e.status = r.status; throw e; }
+        it.nBytes = +(r.headers && r.headers.get && r.headers.get('content-length')) || 0;
         if (it.kind !== 'bitmap') return decode(it.kind, r);
         // an image: the slot is the network's part (-> body in), the decode waits its turn in DQ
         const type = imageType(r);
-        return r.arrayBuffer().then(bytes => { it.tBody = performance.now(); free(); return decSlot(it, () => decodeImageBytes(bytes, type)); });
-      }).then(val => { Q.stats.loaded++; it.tDone = performance.now(); it.resolve(val); }, err => {
+        return r.arrayBuffer().then(bytes => { it.tBody = performance.now(); it.nBytes = bytes.byteLength; free(); return decSlot(it, () => decodeImageBytes(bytes, type)); });
+      }).then(val => {
+        Q.stats.loaded++; it.tDone = performance.now();
+        if (val && val.byteLength) it.nBytes = val.byteLength;
+        arrived(Q, it);
+        it.resolve(val);
+      }, err => {
           const status = err && err.status;
           // a missing or forbidden file will not appear by asking again, nor will a file that does
           // not parse; a refused, dropped or overloaded request (no status, 408, 429, 5xx) will
@@ -3485,6 +3491,14 @@ const BlissLighting = (() => {
           }
         }).finally(free);
     }
+  }
+  // EVERY FILE AS IT ARRIVES, IN ORDER (2026-12-18; BlissLighting.arrivals()): [ms (page clock), queue ('asset': meshes and
+  // .bmat; 'map': images), name, bytes, prio, ms asked for]. Bytes are the file's own; what the line carried for it (a whole
+  // pack, a span) is static_fetch's BLISS_STATIC_API.lineLog(). The first 20,000.
+  const ARRIVALS = [];
+  function arrived(Q, it) {
+    if (ARRIVALS.length < 20000)
+      ARRIVALS.push([Math.round(it.tDone), Q === TQ ? 'map' : 'asset', it.label, it.nBytes || 0, it.prio, Math.round(it.tReq)]);
   }
   // one request: { promise, prio, cancel() }; lower prio first. kind: 'bitmap' (default), 'json', 'buffer'
   function tqRequest(url, prio, label, kind, Q, d) {
@@ -3910,7 +3924,7 @@ const BlissLighting = (() => {
   }
 
   return { init, prewarm, render, configure, invalidate, PASS_NAMES, setModel, frameInputs, loadMaterial, probeClusters, setDebug, shadowDiag, probeOcclusion, probeAO,
-           glowWaits, stream, streamStats, imagePathCompare, fetchAsset, hurryAsset, assetStats, readSkin, noteSkin, sendSockets,
+           glowWaits, stream, streamStats, imagePathCompare, fetchAsset, hurryAsset, assetStats, arrivals: () => ARRIVALS.slice(), readSkin, noteSkin, sendSockets,
            // mip residency at run time (tests, the screenshot comparisons): { near (m; 0 off), budgetMB }
            // without configure()'s other keys returning to their defaults
            setMipResidency(o) { if (o && o.near !== undefined) ST.mipNear = Math.max(0, +o.near || 0);
