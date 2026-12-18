@@ -162,6 +162,36 @@ BLISS_EXPORT void bliss_view_judge_set(int in) {
     for (int k = 0; k < 3; ++k) { g_view.eye[k] = e[k]; g_view.fwd[k] = f[k]; }
 }
 BLISS_EXPORT int bliss_view_ready() { return game::world_view_ready() ? 1 : 0; }
+// ---- ARE THE REGIONS IN? (2026-12-16; world_regions_ready) -----------------------------------------------------------------
+// The view's question without the camera: everything the drawn regions want (bliss_render_asset_wants, priority 0) has come. The same
+// page answers (game.html > regionsJudge, told by bliss_view_judged), only while the game asks, for one world (g_view_epoch).
+static struct { bool any = false; u64 asked = 0; u32 epoch = 0; int run = 0, done = 0, total = 0; } g_regin;
+static bool regions_asking() { return g_regin.any && g_frames_run - g_regin.asked <= VIEW_ASK_FRAMES; }
+namespace game {
+bool world_regions_ready(int* done, int* total) {
+    if (done) *done = 0;
+    if (total) *total = 0;
+    if (!g_view.judged) return true;
+    if (!regions_asking()) g_regin.run = g_regin.done = g_regin.total = 0;       // nobody was asking: old
+    g_regin.any = true;
+    g_regin.asked = g_frames_run;
+    if (view_load_waiting() || g_regin.epoch != g_view_epoch) return false;
+    if (done) *done = g_regin.done;
+    if (total) *total = g_regin.total;
+    return g_regin.run >= VIEW_RUN;
+}
+}
+BLISS_EXPORT int bliss_regions_asked() { return regions_asking() ? 1 : 0; }
+// which world is drawn: another number after a load or a restore
+BLISS_EXPORT int bliss_view_world() { return int(g_view_epoch & 0x7fffffffu); }
+// the frame just drawn: was all its regions want there? and how much of it
+BLISS_EXPORT void bliss_regions_judge_set(int in, int done, int total) {
+    if (g_regin.epoch != g_view_epoch) g_regin.run = 0;
+    g_regin.epoch = g_view_epoch;
+    g_regin.run = in ? (g_regin.run < VIEW_RUN ? g_regin.run + 1 : VIEW_RUN) : 0;
+    g_regin.done = done; g_regin.total = total;
+}
+BLISS_EXPORT int bliss_regions_ready() { return game::world_regions_ready(nullptr, nullptr) ? 1 : 0; }
 
 // IS THE WORLD COVERED? (2026-12-16; world_view_covered) The game said so in the frame just run (g_frames_run counts
 // the frame in progress), or it is not: nothing to clear, so no menu can leave the world undrawn.

@@ -4363,6 +4363,49 @@ function viewWantsIn() {                                // has the loader looked
   if (!VIEWJ.settled && (tick !== VIEWJ.tick || now - VIEWJ.since > 500)) { VIEWJ.settled = now; STREAM.lastTick = 0; }   // it looks next frame
   return VIEWJ.settled > 0 && STREAM.lastTick > VIEWJ.settled;
 }
+// ARE THE REGIONS IN? (2026-12-16; render_stream.inc > world_regions_ready) The same for everything the drawn regions want, wherever the
+// camera looks, and how much of it is here: what the loader is asked for at priority 0. Right after a load every region is
+// awake until the first tick, so a new world is counted after one (or half a second, for a held sim).
+const REGIONJ = { world: -1, since: 0, tick: 0, woken: false, next: 0, why: '', done: 0, total: 0 };
+window.BLISS_REGIONS = REGIONJ;
+function regionsJudge() {
+  if (!VIEWJ.sent || !Module._bliss_regions_asked) return;
+  const now = performance.now(), world = Module._bliss_view_world(), tick = Module._bliss_current_tick();
+  if (world !== REGIONJ.world) { REGIONJ.world = world; REGIONJ.since = now; REGIONJ.tick = tick; REGIONJ.woken = false; }
+  if (!REGIONJ.woken && (tick !== REGIONJ.tick || now - REGIONJ.since > 500)) REGIONJ.woken = true;
+  if (!Module._bliss_regions_asked()) { REGIONJ.next = 0; return; }
+  if (now < REGIONJ.next) return;                          // (something was missing a moment ago: the list is long)
+  if (REGIONJ.woken) regionsCount(); else { REGIONJ.why = 'the regions to wake'; REGIONJ.done = REGIONJ.total = 0; }
+  REGIONJ.next = REGIONJ.why ? now + 100 : 0;
+  Module._bliss_regions_judge_set(REGIONJ.why ? 0 : 1, REGIONJ.done, REGIONJ.total);
+}
+function regionsCount() {
+  const J = REGIONJ;
+  J.why = ''; J.done = J.total = 0;
+  if (GL.backend !== 'webgpu') return;
+  if (!STREAM.idx && !window.BLISS_EMBEDDED_ASSETS) { J.why = 'the index'; return; }
+  const advanced = typeof BlissLighting !== 'undefined' && BlissLighting.model === 'advanced';
+  const hasBase = def => !!def && !!(def.base_map || (Array.isArray(def.base_maps) && def.base_maps.length));
+  const matIn = name => !STREAM.mats.has(name) && !STREAM.defs.has(name) ? true              // (in no index: it will not come)
+    : !STREAM.defs.has(name) ? streamFailed('0:' + name) : BlissWebGPU.materialBaseIn(name);
+  for (const w of streamWants()) {
+    if (w.prio !== 0 || w.kind === 2) continue;
+    let has;
+    if (w.kind === 1) {
+      const slot = meshIds[w.name];
+      if (slot === undefined && !STREAM.known.has(w.name)) continue;
+      const m = slot === undefined ? null : GL.meshes[slot];
+      // (its own texture counts where no material of its name brings a base map)
+      has = slot === undefined ? streamFailed('1:' + w.name) : !!m && !!m.vb && !m.pendingUpload && !(m.texDue && !(advanced && hasBase(STREAM.defs.get(w.name))));
+    } else {
+      if (!advanced || (!STREAM.mats.has(w.name) && !STREAM.defs.has(w.name))) continue;
+      const def = STREAM.defs.get(w.name);
+      has = matIn(w.name) && !(def && Array.isArray(def.regions) && def.regions.slice(0, 2).some(r => typeof r === 'string' && r && !matIn(r)));
+    }
+    ++J.total;
+    if (has) ++J.done; else if (!J.why) J.why = (w.kind === 1 ? 'mesh ' : 'material ') + w.name;
+  }
+}
 const streamFailed = key => { const s = STREAM.state.get(key); return !!(s && s.failed); };
 function viewMissing() {                                // '' when all of it is in, else the first thing missing
   if (GL.backend !== 'webgpu') return '';               // (the device lost, the WebGL2 fallback)
@@ -4774,6 +4817,7 @@ function bootEngine(idx) {
         if (catching) CATCHUP_DRAWN = now;
         renderViewport();
         viewJudge();         // is all of it there? (world_view_ready)
+        regionsJudge();         // ...and all its regions want? (world_regions_ready)
         docviewWorldFx();
         gfxFrame(now);
       }
