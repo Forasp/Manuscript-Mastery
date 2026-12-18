@@ -266,7 +266,8 @@ function pickBackend(builtins, initWebGL2) {
   }
   else GL.backend = 'webgpu-pending';
 }
-// THE PLACEHOLDER: a unit cube in slot 0, drawn for a mesh that is missing or still loading.
+// THE PLACEHOLDER: a unit cube in slot 0, for an object whose mesh name is empty. A mesh that is missing or still loading
+// draws as nothing here (glMeshFor); the editor shows the cube for it.
 const BUILTIN_CUBE = flatMesh(
   [[-1,-1,-1],[1,-1,-1],[1,1,-1],[-1,1,-1],[-1,-1,1],[1,-1,1],[1,1,1],[-1,1,1]],
   [[0,2,1],[0,3,2],[4,5,6],[4,6,7],[0,1,5],[0,5,4],[3,6,2],[3,7,6],[0,4,7],[0,7,3],[1,2,6],[1,6,5]]);
@@ -847,7 +848,8 @@ function renderGL(sprites, covered) {
   const cmdCount = dl[dlPtr], dm = Module._bliss_render_draw_materials ? Module._bliss_render_draw_materials() >> 2 : 0;
   for (let c = 0; c < cmdCount; c++) {
     const mesh = dl[dlPtr + 1 + c*3], first = dl[dlPtr + 2 + c*3], count = dl[dlPtr + 3 + c*3];
-    const m = GL.meshes[glMeshFor(mesh)] || GL.meshes[0];
+    const m = GL.meshes[glMeshFor(mesh)];
+    if (!m) continue;                        // not here yet: not drawn
     gl.bindVertexArray(m.vao);
     bindInstances(gl, first * INST_FLOATS * 4);
     gl.bindTexture(gl.TEXTURE_2D, m.tex || GL.whiteTex);
@@ -2775,7 +2777,7 @@ function glMeshFor(tableIdx) {
   let id = tableMeshCache[tableIdx];
   if (id === undefined) {
     const nm = tableStr(tableIdx);
-    id = tableMeshCache[tableIdx] = meshIds[nm] !== undefined ? meshIds[nm] : -1;
+    id = tableMeshCache[tableIdx] = meshIds[nm] !== undefined ? meshIds[nm] : nm === '' ? 0 : -1;   // -1: not here, not drawn
   }
   return id;
 }
@@ -3716,7 +3718,7 @@ function measureSafeArea() {
 const GFX_KEYS = ['preset', 'render_scale', 'dynamic_res', 'dyn_min', 'lighting_model', 'shadow_lights',
                   'shadow_size', 'cascade_size', 'shafts', 'particles', 'frame_cap', 'shading', 'ssao'];
 const GFX_STORE = 'bliss:graphics:' + location.pathname;
-const GFX = { version: -1, scale: 1, cur: 1, dyn: false, dynMin: 0.5, cap: 0, due: 0, prev: 0,
+const GFX = { version: -1, scale: 1, cur: 1, dyn: false, dynMin: 0.5, cap: 0, prev: 0,
               ema: 0, refresh: 1000 / 60, nextEval: 0, holdUp: 0, booted: false,
               detect: null, bench: null, resizes: 0, draws: 0,
               gpuT: [], gpu: null, gpuEvery: 4, gpuHooked: false };
@@ -3797,7 +3799,7 @@ function gfxDetect() {
 function gfxBenchmark() {
   const steps = [];
   GFX.bench = { from: Module._bliss_graphics_detected(), steps, timed: false };
-  const want = () => GFX.cap ? Math.max(1000 / GFX.cap, GFX.refresh) : GFX.refresh;
+  const want = gfxWant;
   const run = () => {
     let n = 0, t0 = 0, w0 = 0, prevWin = 0, settled = false;
     const t00 = performance.now();
@@ -3881,7 +3883,7 @@ function gfxApply() {
   GFX.dynMin = Math.min(GFX.scale, s.dyn_min / 1000);
   GFX.cur = GFX.scale;                    // a change starts from the full scale; dynamic resolution walks down if it must
   GFX.cap = s.frame_cap;
-  GFX.due = 0; GFX.ema = 0;
+  GFX.ema = 0;
   GFX.nextEval = performance.now() + 1500;   // a change's own hitch (new shadow maps) is not a slow machine
   resize();
   if (GFX.booted) gfxSave();
@@ -3905,7 +3907,7 @@ function gfxFrame(now) {
   if (!inGame || BOOT_HOLD || BOOT_COVER) { GFX.nextEval = now + 2000; return; }
   if (!GFX.dyn || now < GFX.nextEval) return;
   GFX.nextEval = now + 500;
-  const want = GFX.cap ? Math.max(1000 / GFX.cap, GFX.refresh) : GFX.refresh;
+  const want = gfxWant();
   // with the GPU's own time known: fewer pixels only when the GPU is the slow part (over 0.8 of the frame),
   // more again whenever it has room (under 0.55), whatever the CPU is doing; without it, the frame time alone
   const gpu = gfxGpuMs();
@@ -3920,18 +3922,62 @@ function gfxFrame(now) {
     GFX.nextEval = now + 1500;
   }
 }
-// The frame cap: true when this rAF should be skipped (the sim catches up on the next one)
-function gfxSkip(now) {
-  if (!GFX.cap) return false;
-  const iv = 1000 / GFX.cap;
-  if (GFX.due && now < GFX.due - 1.5) return true;
-  GFX.due = GFX.due ? GFX.due + iv : now + iv;
-  if (now - GFX.due > iv) GFX.due = now + iv;
-  return false;
+// THE FRAME CAP, IN WHOLE REFRESHES (2026-12-16). A cap that does not divide the display's rate cannot be kept evenly: 60 on
+// a 165 Hz display left a quarter of the pictures up for 2 refreshes and the rest for 3 (12 and 18 ms), which shows as a
+// shake in every turn at a perfect frame rate; and on a display a hair faster than its cap (60.1 Hz at 60) the old margin
+// dropped a frame every few seconds. So each picture stays up for the same number of refreshes: the fewest whose rate is
+// at most a quarter or so above the cap (165 Hz at 60: 3, 55 a second; 144: 2, 72; 75: 1, 75; 120: 2, 60).
+// The display's refresh is learnt from the callbacks' own times. A slow page's callbacks come every second or third
+// refresh: an estimate that is a multiple of the one known changes nothing (and counts right on a slower display too).
+// With no rhythm to learn (a browser not tied to a display, a variable-rate one) the cap is kept as a rate, by the clock.
+function capPacer() {
+  const N = 120, iv = new Float64Array(N), sorted = new Float64Array(N);
+  let n = 0, prev = 0, drawn = 0, due = 0, R = 0;
+  const learn = () => {
+    const m = Math.min(n, N);
+    for (let i = 0; i < N; i++) sorted[i] = i < m ? iv[i] : Infinity;
+    sorted.sort();
+    const q = sorted[Math.floor(m * 0.1)];
+    let sum = 0, k = 0, fits = 0;
+    for (let i = 0; i < m; i++) if (sorted[i] > q * 0.8 && sorted[i] < q * 1.2) { sum += sorted[i]; k++; }
+    const r = k ? sum / k : 0;
+    for (let i = 0; i < m; i++) { const x = sorted[i] / r; if (Math.abs(x - Math.round(x)) < 0.13) fits++; }
+    if (!(r > 1.9) || fits < m * 0.75) { R = 0; return; }
+    const x = R ? r / R : 0, w = Math.round(x);
+    if (!(w >= 2 && Math.abs(x - w) < 0.04 * w)) R = r;
+  };
+  const P = {
+    get refresh() { return R; },
+    every: cap => cap && R ? Math.max(1, Math.ceil(1000 / R / (cap * 1.26) - 1e-6)) : cap ? 0 : 1,       // refreshes a picture; 0: by the clock
+    interval: cap => cap ? (R ? P.every(cap) * R : 1000 / cap) : R,                                       // ms between pictures
+    skip(now, cap) {
+      const d = now - prev; prev = now;
+      if (d > 0.5 && d < 100) { iv[n++ % N] = d; if (n % 30 === 0) learn(); }
+      if (!cap) { drawn = now; due = 0; return false; }
+      const e = P.every(cap);
+      if (e) {
+        due = 0;
+        if (e > 1 && now - drawn < (e - 0.5) * R && now >= drawn) return true;
+      } else {
+        const i = 1000 / cap;
+        if (due && now < due - 1.5) return true;
+        due = due ? due + i : now + i;
+        if (now - due > i) due = now + i;
+      }
+      drawn = now;
+      return false;
+    } };
+  return P;
 }
+GFX.pacer = capPacer();
+// true when this rAF should be skipped (the sim catches up on the next one)
+function gfxSkip(now) { return GFX.pacer.skip(now, GFX.cap); }
+// what a frame should take: the cap's interval, as the display can keep it, or the display's own
+function gfxWant() { return GFX.cap ? Math.max(GFX.pacer.interval(GFX.cap), GFX.refresh) : GFX.refresh; }
 // for a game's tests and the Settings screen's "what was detected" line
 window.blissGraphics = { get: gfxAll, get detect() { return GFX.detect; }, get bench() { return GFX.bench; }, get restored() { return !!GFX.restored; },
-                         get scale() { return GFX.cur; }, get cap() { return GFX.cap; }, get draws() { return GFX.draws; },
+                         get scale() { return GFX.cur; }, get cap() { return GFX.cap; },
+                         get pace() { return { refresh: GFX.pacer.refresh, every: GFX.pacer.every(GFX.cap), interval: gfxWant() }; }, get draws() { return GFX.draws; },
                          get resizes() { return GFX.resizes; }, get frameMs() { return GFX.ema; }, store: GFX_STORE,
                          // the GPU's own time a frame (ms; null with no timestamps), and a stand-in for it (tests)
                          get gpuMs() { return gfxGpuMs(); }, gpuOverride(ms) { window.BLISS_GPU_OVERRIDE = ms === null ? undefined : +ms; } };
@@ -3990,6 +4036,8 @@ async function loadAssets() {
   await Promise.all(firsts);
   STREAM.bootDone = performance.now();
   tableMeshCache = {};                          // the loaded scene's mesh names resolve again
+  // the lamps' shadows drawn under the cover were drawn without what had not come
+  if (typeof BlissLighting !== 'undefined' && BlissLighting.invalidate) BlissLighting.invalidate();
   // the rest of the near rooms, behind whatever the first frame wants
   for (const w of boot) if (w.prio >= 1 && w.kind !== 2) streamRequest(w.name, w.kind, 1 + w.prio);
 }

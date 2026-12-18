@@ -206,6 +206,7 @@ enum SfxId : int {
     SFX_COUNT
 };
 void sfx(int id, int entity = -1, int delay_ms = 0);
+void sfx_book(bool open, char form);               // a book opened or closed: a folio's is lower (logic/keepers_order.h FORM_*)
 void sfx_event(const char* event_id, int entity = -1, int delay_ms = 0);   // audio's event by its id (a door class's)
 // A loop event (audio_cues.json "loop": curse.active, possession.loop, ...) runs from its sfx_event until the event
 // whose "stop" names it plays, or until audio_stop(its id, the same entity; -1 any).

@@ -179,6 +179,34 @@ def lectern(coll, sp):
     return ob
 
 
+# a snapped tread's two stubs, top tread first (left, right): how far each of its four strips of wood still reaches in (m)
+STUBS = (((0.050, 0.085, 0.120, 0.070), (0.060, 0.040, 0.030, 0.045)),
+         ((0.035, 0.055, 0.040, 0.030), (0.075, 0.130, 0.095, 0.060)),
+         ((0.090, 0.145, 0.110, 0.065), (0.040, 0.065, 0.085, 0.050)))
+
+
+def snapped_stub(bm, sx, x0, z, reach):
+    """What is left of a flat tread at one rail: the board's section at the rail (x0), torn into strips along the grain,
+    each running out to a thin edge at its own length, high or low in the board by turns."""
+    y0, y1, h = -0.05, 0.03, 0.012
+    w = (y1 - y0) / len(reach)
+    faces = []
+    for k, r in enumerate(reach):
+        ya, yb = y0 + k * w, y0 + (k + 1) * w
+        zt = z + (0.006 if k % 2 else -0.005)                       # the tip's height in the board
+        xm, xe = x0 - sx * r * 0.55, x0 - sx * r                    # solid to just past the middle, then torn to the tip
+        yt = (ya + yb) / 2
+        ring = lambda x, a, b, lo, hi: [bm.verts.new(p) for p in ((x, a, lo), (x, b, lo), (x, b, hi), (x, a, hi))]
+        R = [ring(x0, ya, yb, z - h, z + h), ring(xm, ya, yb, z - h, z + h),
+             ring(xe, yt - w * 0.18, yt + w * 0.18, zt - 0.0015, zt + 0.0015)]
+        for a, b in zip(R, R[1:]):
+            faces += [bm.faces.new((a[j], a[(j + 1) % 4], b[(j + 1) % 4], b[j])) for j in range(4)]
+        faces += [bm.faces.new(R[0]), bm.faces.new(R[-1])]
+    for f in faces:
+        f.material_index = OAK
+    bmesh.ops.recalc_face_normals(bm, faces=faces)
+
+
 def ladder(coll, sp, rail_h, rail_off=0.07, missing_top=0, name='SM_RollingLadder'):
     """Leans toward +Y (the bay) at lean_deg; the hooks sit on SM_LadderRail.
     Built upright, then tilted about the wheel axle."""
@@ -198,13 +226,14 @@ def ladder(coll, sp, rail_h, rail_off=0.07, missing_top=0, name='SM_RollingLadde
     for i in range(1, n + 1 - missing_top):
         z = i * rung
         mm.add_box(bm, (-hw + 0.02, -0.05, z - 0.012), (hw - 0.02, 0.03, z + 0.012), OAK)   # flat treads
+    # the snapped treads' stubs, on the rails like the whole ones (they go in before the tilt: added after it they stood in a
+    # straight line up from the floor, beside the rails)
+    for k in range(missing_top):
+        z = (n - k) * rung
+        for sx in (-1, 1):
+            snapped_stub(bm, sx, sx * (hw - 0.02), z, STUBS[k % len(STUBS)][(sx + 1) // 2])
     m = Matrix.Translation((0, 0, wr)) @ Matrix.Rotation(-lean, 4, 'X')
     bmesh.ops.transform(bm, matrix=m, verts=bm.verts[:])
-    if missing_top:                                             # snapped stubs where the top treads were
-        for i in range(n + 1 - missing_top, n + 1):
-            z = i * rung
-            for sx in (-1, 1):
-                mm.add_box(bm, (sx * (hw - 0.02) - 0.03 * (sx > 0), -0.05, z - 0.012), (sx * (hw - 0.02) + 0.03 * (sx < 0), 0.03, z + 0.012), OAK)
     ob = finish(name, bm, coll, smooth_angle=30)
     tag = name.replace('SM_', '')
     for sx in (-1, 1):
