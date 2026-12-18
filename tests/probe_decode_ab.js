@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // PROBE: WHAT THE DECODE WORKER TAKES OFF THE MAIN THREAD, counted and attributed (bliss/tests/lib/frame_split.js).
 //
-// Fresh page loads, A and B interleaved (A B, B A, A B ...), each timed from the moment the graphics are chosen:
+// Fresh page loads, A and B interleaved (A, B, A, B ...), each timed from the moment the graphics are chosen:
 //   A  ?decodeworker=0   maps decoded on the page
 //   B  (as shipped)      maps decoded in the worker
 // Each load is timed over two stretches: the boot (until the play has run 6 s) and a cold room (the keeper sent to
@@ -39,7 +39,7 @@ const sumOf = (part, test) => Object.keys(part).filter(test).reduce((s, n) => s 
   const runs = [];
   try {
     for (let k = 0; k < ROUNDS * 2; k++) {
-      const round = k >> 1, which = (round % 2 === 0) === (k % 2 === 0) ? 'A' : 'B';
+      const round = k >> 1, which = k % 2 === 0 ? 'A' : 'B';
       const ctx = await b.newContext({ viewport: { width: 1280, height: 720 } });
       await ctx.addInitScript(() => { try { localStorage.setItem('bliss:persist:mm.title', 'skip'); } catch (e) {} });
       await ctx.addInitScript(() => { Object.defineProperty(Document.prototype, 'pointerLockElement', { get() { return window.__lk ? document.querySelector('canvas') : null; }, configurable: true }); });
