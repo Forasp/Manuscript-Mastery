@@ -354,7 +354,9 @@ def fit_curls(p, side, boxes):
     one. The four fingers are fitted together, each kept near its neighbours (a hand closes as a cascade, not one
     finger hooked and the next straight: the director's "fingers in odd positions"); the thumb's opposition is fitted with its
     curl."""
-    grid = [-0.1 + 0.02 * i for i in range(61)]
+    # (inside a hand's easy range: the thumb's last two joints bend 28 deg each at most, a finger's 90 together. Without a limit
+    # a digit that couldn't reach bent on and on)
+    grid = [-0.04 + 0.02 * i for i in range(34)]
     fingers = ('index', 'middle', 'ring', 'pinky')
 
     def digit_cost(M, d, c):
@@ -393,7 +395,7 @@ def fit_curls(p, side, boxes):
     # the thumb: its opposition and curl together
     best = None
     for opp in [0.05 * i for i in range(17)]:
-        for c in grid[::2]:
+        for c in [0.18 + 0.04 * i for i in range(12)]:
             q = dict(p); q['thumb'] = opp; q['curl'] = (tuple(c * x for x in CURL_BASE['thumb']),) + tuple(out[1:])
             _SWIVEL_PREV.clear()
             M = solve(q, side)
@@ -518,6 +520,8 @@ def hold_pair(pL, size='s'):
 bh.grip_hand = grip_hand
 bh.pair_fit = pair_fit
 bh.hold_pair = hold_pair
+# the holds as they are now: palm and digits found together, and one hand for small things
+exec(compile(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'fp_grip.py'), encoding='utf-8').read(), 'fp_grip.py', 'exec'))
 REST_ARM = bh.pose((0.17, -0.20, 0.36), d=(0, 0.05, 1), n=(0, 1, 0), curl=(0.08, 0.06, 0.08, 0.1, 0.12), spread=0.04, thumb=0.1)
 PHOTO_ARM = bh.pose((0.17, -0.20, 0.36), d=(0, 0.05, 1), n=(0, 1, 0), curl=(0.08, 0.06, 0.08, 0.1, 0.12), spread=0.04, thumb=-0.20)
 PHOTO_ARM['photo'] = True
@@ -535,10 +539,14 @@ bh.sockets(rig, coll, REST_M)
 # (round 3) SOCKET_Grip_R where the fitted pinch holds the book (build_hands placed it from the fitted middle finger)
 _Gm = bh.solve_pose(bh.P(bh.reach_poses()[0], bh.hold('s', 1)['L']))
 bpy.data.objects['SOCKET_Grip_R'].matrix_world = rig.matrix_world @ REST_M['middle_02_R'] @ _Gm['middle_02_R'].inverted() @ _REACH_FIT[2]
-# the modelled fingers are fuller than build_hands' procedural ones: the sheet sits 2.2 cm further toward the eye
-# (its own +Z, the written face) so the fingertips behind it stay behind it
-let = bpy.data.objects['SOCKET_Letter']
-let.matrix_basis = let.matrix_basis @ Matrix.Translation(Vector((0, 0, 0.022)))
+# the letter's sheet where it always was before the eye, on the hand that now pinches it
+_SWIVEL_PREV.clear()
+_Lh = bh.solve_pose(bh.letter_hold())['hand_R']
+bpy.data.objects['SOCKET_Letter'].matrix_world = rig.matrix_world @ REST_M['hand_R'] @ _Lh.inverted() @ _LETTER['sheet']
+for _name, _m, _what in one_sockets(REST_M):
+    _e = bpy.data.objects.new(_name, None); _e.empty_display_size = 0.02; coll.objects.link(_e)
+    _e.parent, _e.parent_type, _e.parent_bone = rig, 'BONE', 'hand_R'
+    _e.matrix_world = rig.matrix_world @ _m; _e['holds'] = _what
 # ---------------------------------------------------------------------------- the read pose (art-themed, 2026-12-07)
 # The open book is not a mesh: it is the engine's held reading view, art's cut-out reading_<form>.png drawn as UI over
 # the frame (game core's read-pose-book-size.md). Seen from the eye it is a rectangle at SOCKET_Book's depth d: the
