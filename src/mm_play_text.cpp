@@ -126,12 +126,13 @@ void for_touch(Line& l) {
         else if (!std::strcmp(l.keys[i].key, "RMB")) std::snprintf(l.keys[i].cap, sizeof(l.keys[i].cap), "Cast");
 }
 
-void draw_held() {
+void draw_held(const float extra[3]) {
     Line l;
     split(g_held.c_str(), &l);
     for_touch(l);
     say(g_held);
-    constexpr float SIZE = 23.f, KEYS = 20.f, GAP = 24.f, PAD = 26.f, HIGH = 62.f, TOP = 32.f, MOST = 760.f;
+    constexpr float SIZE = 23.f, KEYS = 20.f, GAP = 24.f, PAD = 26.f, HIGH = 62.f, MOST = 760.f;
+    const float TOP = 32.f - extra[1];                     // (from the screen's top edge, wherever the layer's scale puts it)
     float keys = 0.f;
     for (int i = 0; i < l.key_count; ++i) keys += GAP + key_width(l.keys[i], KEYS);
     std::string t[2];
@@ -280,8 +281,8 @@ void draw_prompt(const float extra[3]) {
         w = std::fmin(most, std::fmax(tw, kw) + 2 * PAD);
         h = 16.f + float(n) * LINE + (l.key_count ? (n ? 12.f : 0.f) + CAP_H : 0.f) + 18.f;
         y = 344.f;
-        if (g_marker_top >= 0.f) y = std::fmin(y, g_marker_top * 1080.f - 24.f - h);     // clear of the pale book in the gap
-        if (y < 104.f) y = 104.f;                                                       // (and of the pill)
+        if (g_marker_top >= 0.f) y = std::fmin(y, g_marker_top * (1080.f + 2.f * extra[1]) - extra[1] - 24.f - h);   // clear of the pale book in the gap
+        if (y < 104.f - extra[1]) y = 104.f - extra[1];                                 // (and of the pill)
         x = MIDDLE - w / 2.f;
         const bool level = y < c.foot + APART && y + h > c.top - APART && x + w > c.left - APART;
         if (!level) break;
@@ -377,7 +378,7 @@ void frame(float dt_ms, bool page, bool menu) {
     for (int k = 0; k < 3; ++k) g_screen[k] = extra[k];
     if (!page) {
         draw_chips(extra);
-        if (!g_held.empty()) draw_held();
+        if (!g_held.empty()) draw_held(extra);
         if (!g_prompt.empty()) draw_prompt(extra);
         if (!g_examine.body.empty()) draw_centre(g_examine);
         else if (g_story.left_ms > 0.f) draw_centre(g_story);
