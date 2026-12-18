@@ -401,6 +401,17 @@ def build_spiral_iron(coll, hatch=False, name='SM_Stair_Spiral_Iron'):
         pts = [Vector((rr * math.cos(t), rr * math.sin(t), z)) for rr in (0.0, R) for t in a for z in (i * rise, (i + 1) * rise)]
         mm.collider_hull(f'COL_{name[3:]}_{i}', pts, coll)
     mm.collider_box(f'COL_{name[3:]}_Column', (-0.07, -0.07, 0), (0.07, 0.07, H - 0.11 if hatch else H + 1.0), coll)
+    # the rail stops a body (it was only to look at, and where the treads stand out over a gallery's edge, as in Flett's
+    # Shelves, their outer side dropped 4 to 10 m): a slab along each tread's outer edge, from its top to the rail's;
+    # the way on at the first tread's front and off over the last's back stays open
+    for i in range(n - 1 if hatch else n):
+        z = (i + 1) * rise
+        post = min(0.95, H - 0.11 - z) if hatch else 0.95
+        if post <= 0.05:
+            continue
+        a = [2 * math.pi * 0.85 * (i + f) / n for f in (0.0, 0.5, 1.0)]
+        mm.collider_hull(f'COL_{name[3:]}_Rail_{i}', [Vector((rr * math.cos(t), rr * math.sin(t), zz)) for rr in (R - 0.07, R)
+                                                        for t in a for zz in (z, z + post + 0.02)], coll)
     ta = 2 * math.pi * 0.85
     mm.socket('SOCKET_StairTop', (R * 0.6 * math.cos(ta), R * 0.6 * math.sin(ta), H), coll, rise=H,
               note='walkable: one collider per tread (a climb volume is no longer needed)')
@@ -422,6 +433,26 @@ def build_ladder_fixed(coll, H=3.0, name='SM_Ladder_Fixed_3m'):
     ob = finish(name, bm, coll)
     mm.collider_hull('COL_' + name[3:], [Vector((x, y, z)) for x in (-W / 2, W / 2) for y, z in ((0, 0), (lean, H + 0.9), (0.1, 0), (lean + 0.1, H + 0.9))], coll)
     mm.socket('SOCKET_Climb', (0, lean * 0.5, H * 0.5), coll, climb=True, top=[0, lean, H])
+    return ob
+
+
+def build_ladder_head(coll, H=3.0, name='SM_Ladder_Head'):
+    """The head of SM_Ladder_Fixed_3m at a loft: its stiles (which already stand 0.9 m over the loft floor) carried on to
+    1.05 m as grab posts, a bar across between them at 1.0 m, and a collision slab over the ladder's width from the loft
+    floor to the bar, so nobody walks off the loft into the ladder's hole. Origin and yaw as the ladder's own (its foot);
+    the loft floor is at z = H. The ladder is still aimed at over it (a portal: the keeper does not climb)."""
+    W = 0.55
+    lean = math.tan(math.radians(10)) * H
+    yt = lambda z: lean * z / (H + 0.9)                     # the stiles' line (they lean on to H + 0.9)
+    bm = bmesh.new()
+    top = H + 1.05
+    for sx in (-1, 1):
+        mm.add_cylinder_between(bm, (sx * W / 2, lean, H + 0.9), (sx * W / 2, lean, top), 0.035, 6, OAK)
+        mm.add_box(bm, (sx * W / 2 - 0.045, lean - 0.045, top), (sx * W / 2 + 0.045, lean + 0.045, top + 0.03), OAK)   # caps
+    mm.add_cylinder_between(bm, (-W / 2, lean, H + 1.0), (W / 2, lean, H + 1.0), 0.028, 6, OAK, caps=False)  # the bar
+    ob = finish(name, bm, coll)
+    mm.collider_hull('COL_' + name[3:], [Vector((x, y, z)) for x in (-W / 2 - 0.035, W / 2 + 0.035)
+                                          for y, z in ((yt(H) - 0.035, H), (yt(H) + 0.035, H), (lean - 0.035, top), (lean + 0.035, top))], coll)
     return ob
 
 
@@ -682,6 +713,7 @@ def modules():
         ('SM_Stair_Grand_3m', build_grand_stair),
         ('SM_Stair_Spiral_Iron', build_spiral_iron),
         ('SM_Ladder_Fixed_3m', build_ladder_fixed),
+        ('SM_Ladder_Head', build_ladder_head),
         ('SM_Ladder_Fixed_2p6m', lambda c: build_ladder_fixed(c, H=2.6, name='SM_Ladder_Fixed_2p6m')),
         ('SM_Column_6m', build_column),
         ('SM_Arch_Span_4m', build_arch_span),

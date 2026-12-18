@@ -99,24 +99,17 @@ def hull(bm, pts, mat):
 # ------------------------------------------------------------ architecture --
 def stair_spiral(coll):
     """One storey (3 m) of spiral stair: 16 wedge treads round a newel,
-    outer handrail on balusters. Origin at the newel base; climbs counter-
-    clockwise from +X. Stack per storey with the next turn on top."""
+    no rail of its own: SM_Stair_Spiral_Rail (build_house_fittings.py), one a tread, is the rail and stops a body. Origin at
+    the newel base; climbs counter-clockwise from +X. Stack per storey with the next turn on top."""
     R, H, n = 1.6, 3.0, 16
     rise = H / n
     bm = bmesh.new()
     mm.add_lathe(bm, [(0.14, 0), (0.11, 0.12), (0.1, H - 0.05), (0.13, H)], 12, OAK)
-    rail = []
     for i in range(n):
         a0, a1 = 2 * math.pi * i / n, 2 * math.pi * (i + 1.08) / n
         z = (i + 1) * rise
         pts = [Vector((r * math.cos(a), r * math.sin(a), zz)) for r in (0.1, R) for a in (a0, a1) for zz in (z - 0.07, z)]
         hull(bm, pts, OAK)
-        am = (a0 + a1) / 2
-        base = Vector(((R - 0.06) * math.cos(am), (R - 0.06) * math.sin(am), z))
-        mm.add_cylinder_between(bm, base, base + Vector((0, 0, 0.9)), 0.016, 6, WOOD)
-        rail.append(base + Vector((0, 0, 0.9)))
-    for a, b in zip(rail, rail[1:]):
-        mm.add_cylinder_between(bm, a, b, 0.026, 6, WOOD)
     ob = finish('SM_Stair_Spiral', bm, coll, smooth_angle=30)
     # one collider per tread, cut to its own 22.5 deg and solid down to the tread below's top (physics' walk audit,
     # 2026-11-28: the old hulls took two treads each at the higher one's height, a 0.375 m step, and overhung the next
