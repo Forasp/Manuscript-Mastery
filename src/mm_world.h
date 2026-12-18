@@ -331,7 +331,8 @@ void simulacrum_leave(int slot);
 void object_shown_set(int e, bool on);               // a puzzle's activate / deactivate effect on an object (tests drive it)                     // its curses merge back into the host, the body goes
 int body_for_slot(int slot);
 void copies_restore();                         // after a load, at its first tick: each saved copy's peer and is_host from copy_slot
-void quick_save_now();                          // the host's quick save to mm/quick.sav (+ mm/quick.scene)
+void quick_save_now();
+const char* hands_debug_line();                   // the hands' own state line (the browser's mm_debug_hands_text)                          // the host's quick save to mm/quick.sav (+ mm/quick.scene)
 int quick_save_version_now();                     // mm/quick.ver as a version (logic/save_version.h; 0 none)
 const char* quick_load_refused();                 // why quick_load would refuse the save (nullptr: it loads)
 int quick_save_bytes(const unsigned char** data); // mm/quick.sav read whole (sized to it), as quick_load reads it: its bytes, 0 none

@@ -1760,6 +1760,7 @@ void request_run(bool ngplus, double now_ms, bool set_seed = false) {
 }  // namespace
 
 void quick_save_now() { quick_save(); }
+const char* hands_debug_line() { return g_hands_dbg; }
 int quick_save_bytes(const unsigned char** data) { return quick_save_read(data); }
 int quick_save_version_now() { return quick_save_version(); }
 const char* quick_load_refused() { return quick_load_refusal(); }

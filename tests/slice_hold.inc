@@ -1,7 +1,6 @@
 // EVERY THING THE KEEPER CAN PICK UP THAT IS NO BOOK, in the hands (src/logic/hold.h; a key once lay across two palms as an octavo would).
 // Included by test_slice.cpp; alone: MM_SLICE_HOLD_ONLY=1
 #include "../src/logic/hold.h"
-extern "C" const char* mm_debug_hands_text();
 static void hold_check() {
     CHECK(load_scene());
     g_pl = E("Librarian");
@@ -47,7 +46,7 @@ static void hold_check() {
         ticks(20);                                              // (past the pickup)
         if (P(g_pl)->held != e) continue;
         ++taken;
-        const std::string hands = mm_debug_hands_text(), pill = play::debug_text();
+        const std::string hands = hands_debug_line(), pill = play::debug_text();
         const bool book = hands.find("SOCKET_Stack") != std::string::npos || hands.find("SOCKET_Scroll") != std::string::npos;
         if (book && hold_ready(hold_kind(e))) std::printf("  (%s: %s)\n", kv.first.c_str(), hands.c_str());
         if (hold_ready(hold_kind(e)) && kv.first != "SM_Book_Scroll") CHECK(!book);      // (the log is a roll)
