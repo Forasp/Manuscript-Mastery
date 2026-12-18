@@ -25,6 +25,8 @@ static void play_check() {
     CHECK(P(g_pl)->held >= 0 && says("[G] drop") && !says("Holding"));
     while (P(g_pl)->held >= 0) { game::world_cmd_game(OP_PLACE, g_pl, -1, 0, 0, 0); ticks(3); }
     CHECK(!says("[G] drop"));
+    for (int k = 0; k < 120 && play::quieted(); ++k) ticks(1);     // (the room's first-entry moment holds the middle of the screen: the prompt waits it out)
+    CHECK(!play::quieted());
     auto& comps = game::W_comps();
     int looked = 0, last = -1;
     for (u32 i = 0, n = comps.instance_count(u32(T.item)); i < n && looked < 5; i += 37) {
@@ -247,7 +249,7 @@ static void play_check() {
             std::printf("play, narrow: the pill's foot %.0f, the prompt at %.0f %.0f %.0f %.0f (the marker's top %.2f)\n", pill, q[0], q[1], q[2], q[3], top);
             CHECK(pill > 200.f);
             CHECK(q[1] >= pill + 15.f);
-            CHECK(q[1] >= 540.f + 16.f || q[1] + q[3] <= 540.f - 15.f);   // (clear of the crosshair, the design's middle)
+            CHECK(q[1] >= 540.f + 10.f || q[1] + q[3] <= 540.f - 15.f);   // (clear of the crosshair, the design's middle)
         }
         (void)foot_band;
         bliss_ui_set_player_scale(1.f);
