@@ -173,6 +173,7 @@ struct PuzzleDef {
     PuzzleTier tier = TIER_EXPLICIT;
     int32_t when = -1;                 // condition root
     int32_t prompt_object = -1;        // explicit/hinted: the object whose look shows the prompt
+    int32_t prompt_within = 0;         // mm: how near that object the crosshair counts, when it is a place with nothing solid (0: a hand's breadth)
     char prompt[400] = {};             // explicit: shown from the start; hinted: on the hint object
     char solved_text[400] = {};        // shown when it solves (never for silent)
     Effect effects[8];
@@ -266,7 +267,7 @@ struct AudioEventDef {
     int32_t ref_mm = 1000, max_mm = 50000, rolloff = 1000;    // the preset, milli-METRES
     int32_t var[16] = {};              // variant clip names (offsets into AudioCues::text)
     int nvar = 0;
-    int32_t then_clip = -1, then_delay_ms = 0;               // a follow-up (the teja after a correct place)
+    int32_t then_clip = -1, then_delay_ms = 0, then_volume = 1000;   // a follow-up (the teja after a correct place)
     AudioDuck duck[2];
     int nduck = 0;
     int32_t cooldown_ms = 0;           // it does not play again within this (per event: Novel's meows, a locked door)
@@ -540,6 +541,7 @@ struct Catalog {
     Amounts start;                             // the ledger a new game starts with
     // refining (GDD §4.5): `rate` of `from` (teja) make one `to` (pamor)
     int32_t refine_from = -1, refine_to = -1, refine_rate = 0;
+    bool slot_colours[3] = { true, true, false };   // easy, normal, hard: the aimed slot says what shelving there would come to
     int32_t hand_stack = 4;      // books the hands carry at once, the held one too (economy.json hand_stack; design ruling: "fixed at 4")
     ClockRules clock;                          // days and seasons (data "calendar")
     SpellBook spellbook;                       // spell parts and spells (data "spell_parts", "spells")

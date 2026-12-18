@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// TEST FONTS, built here rather than shipped (tests/e2e_project_fonts.js). Two TrueType fonts whose
+// TEST FONTS, built here rather than shipped (tests/e2e_project_fonts.js). Three TrueType fonts whose
 // every letter and digit is one block glyph, so text drawn in them is unmistakable by its WIDTH:
 //
 //   BlissTestBlock.ttf          static: each glyph 2000 units wide on a 1000-unit em, about twice
@@ -7,6 +7,8 @@
 //   BlissTestVar[wght].ttf      VARIABLE, one axis wght 100..900 (default 100): the glyph is 1000
 //                                units wide at 100 and 2000 at 900 (gvar on its right edge and its
 //                                advance), so a label's width says which weight the browser used
+//   BlissTestFeature.ttf        static, the block font with one OpenType feature, lnum: with it on, every
+//                                block is 1000 units wide, so a label's width says whether it was on
 //
 //   node tests/fixtures/make_test_fonts.js <out dir>
 //
@@ -53,12 +55,13 @@ function nameTable(family, extra = []) {
   return Buffer.concat([...head, ...entries, ...strs]);
 }
 
-function build(family, variable) {
+function build(family, variable, feature) {
   const W0 = variable ? 1000 : 2000;
   const glyphs = [Buffer.alloc(0), Buffer.alloc(0), glyfBlock(W0)];
   const advances = [500, 400, W0];
+  if (feature) { glyphs.push(glyfBlock(1000)); advances.push(1000); }   // 3: what lnum puts for the block
   const glyf = Buffer.concat(glyphs);
-  const loca = Buffer.concat([0, glyphs[0].length, glyphs[0].length + glyphs[1].length, glyf.length].map(o => u16(o / 2)));
+  const loca = Buffer.concat([0, ...glyphs.map((_, k) => glyphs.slice(0, k + 1).reduce((s, g) => s + g.length, 0))].map(o => u16(o / 2)));
   const head = Buffer.concat([fixed(1), fixed(1), u32(0) /* checkSumAdjustment, set below */, u32(0x5F0F3CF5),
     u16(0x000B), u16(UPEM), Buffer.alloc(8), Buffer.alloc(8), i16(0), i16(0), i16(2000), i16(1000),
     u16(0), u16(8), i16(2), i16(0) /* short loca */, i16(0)]);
@@ -84,6 +87,11 @@ function build(family, variable) {
     u16(0), u16(0x20), u16(0)]);
   const post = Buffer.concat([fixed(3), fixed(0), i16(-100), i16(50), u32(0), u32(0), u32(0), u32(0), u32(0)]);
   const tables = { cmap, glyf, head, hhea, hmtx, loca, maxp, post, 'OS/2': os2 };
+  // GSUB: script DFLT, one feature lnum, one single substitution, glyph 2 -> 3
+  if (feature) tables.GSUB = Buffer.concat([fixed(1), u16(10), u16(30), u16(44),
+    u16(1), Buffer.from('DFLT'), u16(8), u16(4), u16(0), u16(0), u16(0xffff), u16(1), u16(0),   // scripts
+    u16(1), Buffer.from('lnum'), u16(8), u16(0), u16(1), u16(0),                                // features
+    u16(1), u16(4), u16(1), u16(0), u16(1), u16(8), u16(1), u16(6), i16(1), u16(1), u16(1), u16(2)]);   // lookups
   if (!variable) tables.name = nameTable(family);
   else {
     tables.name = nameTable(family, [[256, 'Weight']]);
@@ -128,6 +136,7 @@ if (require.main === module) {
   fs.mkdirSync(out, { recursive: true });
   fs.writeFileSync(path.join(out, 'BlissTestBlock.ttf'), build('Bliss Test Block', false));
   fs.writeFileSync(path.join(out, 'BlissTestVar[wght].ttf'), build('Bliss Test Var', true));
-  console.log('wrote BlissTestBlock.ttf and BlissTestVar[wght].ttf to ' + out);
+  fs.writeFileSync(path.join(out, 'BlissTestFeature.ttf'), build('Bliss Test Feature', false, true));
+  console.log('wrote BlissTestBlock.ttf, BlissTestVar[wght].ttf and BlissTestFeature.ttf to ' + out);
 }
 module.exports = { build };

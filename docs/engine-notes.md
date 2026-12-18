@@ -79,7 +79,10 @@ the entrance hall and the vault are as named. Not checked: puzzle faces close up
 
 ### Effects and moments
 
-- Ink Lift: iron-gall motes lifting off a shelf bay.
+- The editor's **Dark Motes** preset (Ink Lift until 2026-12): iron-gall motes lifting off a shelf bay. **Glow Points**
+  (Green Points) are the green that stays put as the dark comes up.
+- **Day & Seasons** had this game's palette until 2026-12 (paper-yellow summer, tea-coloured autumn, `writing/seasons.md`),
+  opening in late autumn. The house's own keys are in its scene and have not changed.
 - The grade's `edge`: a page's edges. The warm tint (≈ 1.08 1.0 0.86) is the page-light.
 - The 2048 ParticleEmitter capacity came from the 32-room house: each of its effect props had its own emitter.
 

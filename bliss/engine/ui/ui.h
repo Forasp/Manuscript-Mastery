@@ -126,6 +126,15 @@ enum UiField : int {
     UIF_TA_WRAP, UIF_TA_LINE_HEIGHT, UIF_TA_SCROLL_Y,
     // APPENDED (2026-11-30): a rich node's ink blend (UiRichTextState::blend)
     UIF_RICH_BLEND,
+    // APPENDED (2026-12-16): a label's letter spacing, em (UiText.letter_spacing)
+    UIF_LETTER_SPACING,
+    // APPENDED (2026-12-16): the border's dash length, px (UiImage.border_dash, 0 = solid), and a button
+    // without the shell's own hover and press look (UiButton.plain)
+    UIF_BORDER_DASH, UIF_BUTTON_PLAIN,
+    // APPENDED (2026-12-16): a scroll viewport's bar colour (white by default)
+    UIF_BAR_R, UIF_BAR_G, UIF_BAR_B,
+    // APPENDED (2026-12-16): a text area's selection colour
+    UIF_SEL_R, UIF_SEL_G, UIF_SEL_B,
     UIF_COUNT,
 };
 
@@ -222,6 +231,9 @@ struct UiImageState {
     // sprite tints: `source-in` throws the art's colour away and turns every
     // full-colour texture into a flat silhouette of the tint.
     i32 img_r = 1000, img_g = 1000, img_b = 1000, img_a = 1000;
+    // A DASHED BORDER: the length of a dash and of the gap after it, milli px, fitted to the outline
+    // so it closes evenly on any shape. 0 = solid. APPENDED 2026-12-16.
+    i32 border_dash = 0;
 };
 
 struct UiTextState {
@@ -244,6 +256,9 @@ struct UiTextState {
     // text_weight and text_size, as rich text does from its own family; a variable font's
     // weight axis gives every text_weight. An older scene carries no value and gets "".
     i32 font_idx = 0;
+    // LETTER SPACING, milli-em, added after every character. APPENDED 2026-12-16. For a label and a
+    // button's label; the text fields do not use it. 0 = the font's own.
+    i32 letter_spacing = 0;
     // RUNTIME: the live label. Authored text is text_idx above; this is what is
     // actually drawn, and UiSystem::set_text is how a script writes one.
     //
@@ -264,6 +279,10 @@ struct UiTextState {
 
 struct UiButtonState {
     i32 event_idx = 0;                      // FIELD_STRING (authored value)
+    // 1000 = PLAIN: drawn the same whatever the pointer does (the draw list says UI_NORMAL), for a
+    // game that draws its own hover and press. The button still hovers, presses, clicks and takes
+    // navigation. APPENDED 2026-12-16.
+    i32 plain = 0;
     char event[24] = {};                    // runtime: live event name
 };
 
@@ -335,6 +354,7 @@ struct UiTextAreaState {
     i32 line_height = 1300;    // milli x the text size
     i32 scroll_y = 0;          // milli REFERENCE px: the view's top, clamped by solve()
     i32 commit_idx = 0;        // FIELD_STRING: the event pushed when the field LOSES FOCUS (any way)
+    i32 sel_r = 290, sel_g = 565, sel_b = 886;   // milli: the selection's colour (APPENDED 2026-12-16)
     // ---- runtime ----
     char placeholder[64] = {};
     char change[24] = {};
@@ -361,6 +381,8 @@ struct UiScrollState {
     // How far one wheel notch moves it. A field and not a constant because
     // "one notch" is a different distance in a chat log and in a map of tiles.
     i32 wheel_step = 60000;
+    // THE BAR'S COLOUR, milli (a text area's bar takes its text's colour). APPENDED 2026-12-16.
+    i32 bar_r = 1000, bar_g = 1000, bar_b = 1000;
     // ---- runtime: MEASURED from the children, in reference px ----
     float content_w = 0, content_h = 0;
 };
@@ -419,7 +441,12 @@ struct UiTextStyleState {
 //      all zero unless this node is a scroll viewport. Carried in the list so
 //      a shell can draw a scrollbar from the same numbers the layout used,
 //      instead of calling back per node per frame to ask.
-inline constexpr int UI_DRAW_FLOATS = 47;
+// [41..46] the node's transform (rotation), layout to screen
+// (a scroll viewport has no text: its fg, [9..11], is its scroll bar's colour)
+// [47] letter spacing, em of the text size
+// [48] border dash length (0 = solid)
+// [49..51] a text area's selection colour rgb (0 for any other node)
+inline constexpr int UI_DRAW_FLOATS = 52;
 
 struct RichStore;
 
@@ -489,6 +516,11 @@ public:
     const char* image_of(int node) const;
     void set_image(int node, const char* name);
     const float* rect_of(int node) const;    // 4 floats, null if not solved
+    // HOW WIDE A LABEL'S TEXT IS (a UiText's or a button's), in its canvas's reference px: its
+    // text, font, weight, spacing and size as drawn, the player's minimum text size included. 0 for
+    // any other node and for an empty label. Measured by the host (rich_text.h), so it changes when
+    // a font finishes loading.
+    float text_width(int node) const;
 
     // layout: solve every rect for the given viewport (CSS px)
     void solve(float vw, float vh);
@@ -606,6 +638,10 @@ public:
     void set_caret(int node, int byte_index, bool extend);
     int  caret_of(int node) const;         // -1 if not an input
     const char* placeholder_of(int node) const;
+    // THE STRINGS OF A FIELD MADE AT RUN TIME: its hint (63 bytes), and the event it pushes (23 bytes): a
+    // button's click, a text field's submit, a text area's commit (0), change (1) or submit (2).
+    void set_placeholder(int node, const char* s);
+    void set_event_of(int node, int which, const char* name);
 
     // ---- the text area (UiTextArea; see the state struct above) -----------------
     // Its layout, as of the last solve (lines are byte ranges of text_of); null if not one.

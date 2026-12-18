@@ -266,7 +266,8 @@ function pickBackend(builtins, initWebGL2) {
   }
   else GL.backend = 'webgpu-pending';
 }
-// THE PLACEHOLDER: a unit cube in slot 0, drawn for a mesh that is missing or still loading.
+// THE PLACEHOLDER: a unit cube in slot 0, for an object whose mesh name is empty. A mesh that is missing or still loading
+// draws as nothing here (glMeshFor); the editor shows the cube for it.
 const BUILTIN_CUBE = flatMesh(
   [[-1,-1,-1],[1,-1,-1],[1,1,-1],[-1,1,-1],[-1,-1,1],[1,-1,1],[1,1,1],[-1,1,1]],
   [[0,2,1],[0,3,2],[4,5,6],[4,6,7],[0,1,5],[0,5,4],[3,6,2],[3,7,6],[0,4,7],[0,7,3],[1,2,6],[1,6,5]]);
@@ -789,7 +790,9 @@ function matHasRegions(nameIdx) {
   REGION_MATS.set(nameIdx, r);
   return r;
 }
-function renderGL(sprites) {
+// the game covers the whole view with an opaque UI this frame (world_view_covered): the 3D view is not drawn
+const viewCovered = () => !!(Module._bliss_view_covered && Module._bliss_view_covered());
+function renderGL(sprites, covered) {
   // a skinned mesh's sockets, told to the engine once it is loaded (Attach; either backend)
   if (typeof BlissLighting !== 'undefined' && BlissLighting.sendSockets) BlissLighting.sendSockets(Module, meshIds);
   if (GL.backend === 'webgpu') {
@@ -802,6 +805,7 @@ function renderGL(sprites) {
     // the ADVANCED lighting model's inputs (null for a simple project): shell/rhi_lighting.js
     // texture streaming: fetch the materials the drawn rooms use (both lighting models read them)
     if (typeof BlissLighting !== 'undefined' && BlissLighting.stream) BlissLighting.stream(Module, tableStr);
+    if (covered) { if (BlissWebGPU.landUploads) BlissWebGPU.landUploads(); drawCalls = 0; return; }   // (what it needs goes on arriving)
     const LX = typeof BlissLighting !== 'undefined' ? BlissLighting.frameInputs(Module, GL.backend, tableStr, meshIds) : null;
     BlissWebGPU.outlines(Module);                        // world_outline_set's objects, as drawn this frame
     drawCalls = BlissWebGPU.render(VP, EYE, ENV, inst, dl, glMeshFor, devicePixelRatio, sprites, LX);
@@ -809,6 +813,7 @@ function renderGL(sprites) {
   }
   const gl = GL.gl; if (!gl) return;
   drawCalls = 0;
+  if (covered) return;
   const n = Module._bliss_render_instance_count();
   const ptr = Module._bliss_render_instances();
   const inst = Module.HEAPF32.subarray(ptr >> 2, (ptr >> 2) + n * INST_FLOATS);
@@ -843,7 +848,8 @@ function renderGL(sprites) {
   const cmdCount = dl[dlPtr], dm = Module._bliss_render_draw_materials ? Module._bliss_render_draw_materials() >> 2 : 0;
   for (let c = 0; c < cmdCount; c++) {
     const mesh = dl[dlPtr + 1 + c*3], first = dl[dlPtr + 2 + c*3], count = dl[dlPtr + 3 + c*3];
-    const m = GL.meshes[glMeshFor(mesh)] || GL.meshes[0];
+    const m = GL.meshes[glMeshFor(mesh)];
+    if (!m) continue;                        // not here yet: not drawn
     gl.bindVertexArray(m.vao);
     bindInstances(gl, first * INST_FLOATS * 4);
     gl.bindTexture(gl.TEXTURE_2D, m.tex || GL.whiteTex);
@@ -1462,6 +1468,13 @@ function buildSpriteBatch() {
 }
 function renderViewport() {
   refreshCamera();
+  if (viewCovered()) {                    // only the UI
+    renderGL(null, true);
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    selrect.style.display = 'none';
+    renderBlissUI();
+    return;
+  }
   const batch = buildSpriteBatch();       // the world sprites, for the GPU (null: the 2D painter below)
   renderGL(batch);
   ctx.clearRect(0, 0, canvas.width, canvas.height);
@@ -1627,6 +1640,15 @@ function persistFlush() {
 //   2 COVER    fill, aspect kept, overflow cropped — which needs the scissor.
 // The clip is the node's own rounded rect, so a rounded panel rounds its art
 // too instead of poking square corners out through the border.
+// A DASHED BORDER (UiImage.border_dash): dash and gap alike, as near `dash` long as fits a whole number
+// of them into the rounded rect's outline, so the last gap meets the first dash. Device px. Clear it
+// with setLineDash([]) after the stroke.
+function uiBorderDash(c2, w, h, rad, dash) {
+  const r = Math.max(0, Math.min(rad, w / 2, h / 2));
+  const around = 2 * (w + h) - 8 * r + 2 * Math.PI * r;
+  const len = around / (2 * Math.max(2, Math.round(around / (2 * dash))));
+  c2.setLineDash([len, len]);
+}
 function drawUiTexture(c2, nameIdx, x, y, w, h, rad, fit, r, g, b, a) {
   if (a <= 0.002 || w <= 0 || h <= 0) return;
   const img = spriteImage(nameIdx);
@@ -1660,14 +1682,15 @@ const RICH_DEC = new TextDecoder();
 const richFamily = f => !f ? RICH_FONT : (/[,"']/.test(f) || !/\s/.test(f)) ? f : `"${f}"`;
 const richFont = (italic, weight, size, family) => `${italic ? 'italic ' : ''}${weight} ${size}px ${richFamily(family)}`;
 const RICH_MEASURE = { ctx: null, cache: new Map() };
-function richMeasure(family, size, weight, italic, text) {
+function richMeasure(family, size, weight, italic, text, spacing) {
   const c = RICH_MEASURE.ctx || (RICH_MEASURE.ctx = document.createElement('canvas').getContext('2d'));
   const font = richFont(italic, weight, size, family);
-  const key = font + '\u0001' + text;
+  const key = font + (spacing ? '\u0001' + spacing : '') + '\u0001' + text;
   let w = RICH_MEASURE.cache.get(key);
   if (w === undefined) {
     c.font = font;
-    w = c.measureText(text).width;
+    c.letterSpacing = (spacing || 0) + 'px';
+    w = Math.max(0, c.measureText(text).width);
     if (RICH_MEASURE.cache.size > 60000) RICH_MEASURE.cache.clear();
     RICH_MEASURE.cache.set(key, w);
   }
@@ -1696,18 +1719,31 @@ function fontBytesFromBase64(b64) {
   for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i);
   return u.buffer;
 }
+// An entry's "features" (["lnum", "ss01", "cv05=2"]: OpenType tags, each on, or at a value) as the
+// FontFace descriptor, so every text drawn or measured in that family has them. A tag that is not
+// four letters or digits is named in a warning and left out.
+function fontFeatureCss(list, family) {
+  const out = [];
+  for (const t of Array.isArray(list) ? list : list ? [list] : []) {
+    const m = /^([A-Za-z0-9]{4})(?:=(\d{1,3}))?$/.exec(String(t).trim());
+    if (m) out.push(`"${m[1]}" ${m[2] === undefined ? 1 : +m[2]}`);
+    else console.warn(`[bliss] font "${family}": "${t}" is not an OpenType feature tag; left out`);
+  }
+  return out.join(', ') || 'normal';
+}
 async function loadProjectFonts(list, bytesFor) {
   if (!Array.isArray(list) || !list.length || typeof FontFace === 'undefined' || !document.fonts) return;
   await Promise.all(list.map(async e => {
     const family = String((e && e.family) || '').trim(), src = String((e && (e.src || e.file)) || '');
-    const key = family + '|' + src + '|' + (e && e.weight) + '|' + (e && e.style);
+    const key = family + '|' + src + '|' + (e && e.weight) + '|' + (e && e.style) + '|' + (e && e.features);
     if (PROJECT_FONTS.keys.has(key)) return;             // this page has it already
     try {
       if (!family) throw new Error('the entry names no family');
       const buf = await bytesFor(e);
       if (!buf) throw new Error('no such file');
       const face = new FontFace(family, buf, { weight: String((e && e.weight) || '100 900'),
-                                               style: String((e && e.style) || 'normal') });
+                                               style: String((e && e.style) || 'normal'),
+                                               featureSettings: fontFeatureCss(e && e.features, family) });
       await face.load();
       document.fonts.add(face);
       PROJECT_FONTS.keys.add(key);
@@ -1741,7 +1777,7 @@ function richPage(node) {
     styles.push({ family: UTF8ToString(Module._bliss_ui_rich_family(node, F[sp])), size: F[sp + 1],
                   weight: F[sp + 2], italic: F[sp + 3] > 0, u: F[sp + 4] > 0,
                   fill: `rgba(${F[sp + 5] * 255 | 0},${F[sp + 6] * 255 | 0},${F[sp + 7] * 255 | 0},${F[sp + 8]})`,
-                  rgba: [F[sp + 5], F[sp + 6], F[sp + 7], F[sp + 8]] });
+                  rgba: [F[sp + 5], F[sp + 6], F[sp + 7], F[sp + 8]], ls: F[sp + 9] });
   }
   const frags = [];
   const nf = Module._bliss_ui_rich_frag_count(node), FS = Module._bliss_ui_rich_frag_stride();
@@ -1790,7 +1826,9 @@ function drawRichPage(c2, node, x, y, d) {
     const fs = richFont(st.italic, st.weight, st.size * s, st.family);
     if (fs !== font) { c2.font = fs; font = fs; }
     c2.fillStyle = st.fill;
+    if (st.ls) c2.letterSpacing = st.ls * st.size * s + 'px';
     c2.fillText(f.text, x + f.x * s, y + f.y * s);
+    if (st.ls) c2.letterSpacing = '0px';
     if (st.u) c2.fillRect(x + f.x * s, y + (f.y + st.size * 0.12) * s, f.w * s, Math.max(1, st.size * s / 15));
   }
 }
@@ -2083,6 +2121,8 @@ function drawUiTextArea(c2, F, o, x, y, w, h, d, nodeId, value, family) {
   const sub = (a, b) => UI_DEC.decode(B.bytes.subarray(a, b));
   const caret = F[o + 30], selLo = F[o + 31], selHi = F[o + 32];
   const ins = A.inset * d, lh = A.lineH * d, size = F[o + 19] * d;
+  const selRgb = a => Module._bliss_ui_draw_stride() > 51   // its own selection colour (UiTextArea sel_r ..)
+    ? `rgba(${Math.round(F[o + 49] * 255)},${Math.round(F[o + 50] * 255)},${Math.round(F[o + 51] * 255)},${a})` : `rgba(74,144,226,${a})`;
   const top = y + ins - A.scroll * d;
   const fg = a => `rgba(${F[o+9]*255|0},${F[o+10]*255|0},${F[o+11]*255|0},${a})`;
   c2.save();
@@ -2103,7 +2143,7 @@ function drawUiTextArea(c2, F, o, x, y, w, h, d, nodeId, value, family) {
       const xa = c2.measureText(sub(s, a)).width, xb = c2.measureText(sub(s, b)).width;
       // a selection that runs on past this line's end covers its newline too: a sliver
       const more = selHi > e && i + 1 < A.lines.length ? size * 0.3 : 0;
-      c2.fillStyle = 'rgba(74,144,226,0.45)';
+      c2.fillStyle = selRgb(0.45);
       c2.fillRect(x + ins + xa, ly, xb - xa + more, lh);
     }
     if (e > s) { c2.fillStyle = fg(F[o + 12]); c2.fillText(sub(s, e), x + ins, ly + lh / 2); }
@@ -2118,7 +2158,7 @@ function drawUiTextArea(c2, F, o, x, y, w, h, d, nodeId, value, family) {
     let cx = x + ins + c2.measureText(sub(A.lines[li][0], Math.min(caret, A.lines[li][1]))).width;
     if (uiPreedit) {                    // the composition, underlined, ahead of the caret
       const pw = c2.measureText(uiPreedit).width;
-      c2.fillStyle = 'rgba(74,144,226,0.18)';
+      c2.fillStyle = selRgb(0.18);
       c2.fillRect(cx, ly, pw, lh);
       c2.fillStyle = fg(F[o + 12]);
       c2.fillText(uiPreedit, cx, ly + lh / 2);
@@ -2137,7 +2177,6 @@ function drawUiTextArea(c2, F, o, x, y, w, h, d, nodeId, value, family) {
     }
   }
   c2.restore();
-  drawUiScrollbar(c2, x, y, w, h, d, A.content, A.scroll);
 }
 
 // A SCROLLBAR DRAWN FROM THE SAME NUMBERS THE LAYOUT USED. Slots 37..40 carry
@@ -2145,7 +2184,9 @@ function drawUiTextArea(c2, F, o, x, y, w, h, d, nodeId, value, family) {
 // units, so this needs no callback and cannot disagree with where the children
 // actually ended up. An indicator, not a control: dragging it is a gesture
 // nobody has asked for yet, and the wheel already works.
-function drawUiScrollbar(c2, x, y, w, h, d, contentCss, scrollCss) {
+// The rect is in device px, the content and the scroll in CSS px; rgb: the bar's colour, 'r,g,b' (a text
+// area's text colour, a viewport's bar colour).
+function drawUiScrollbar(c2, x, y, w, h, d, contentCss, scrollCss, rgb) {
   const view = h / d;
   if (!(contentCss > view + 0.5)) return;          // nothing to scroll: no bar
   const barW = 4 * d, pad = 2 * d;
@@ -2153,9 +2194,9 @@ function drawUiScrollbar(c2, x, y, w, h, d, contentCss, scrollCss) {
   const thumb = Math.max(16 * d, track * (view / contentCss));
   const t = Math.max(0, Math.min(1, scrollCss / (contentCss - view)));
   const bx = x + w - barW - pad;
-  c2.fillStyle = 'rgba(255,255,255,0.10)';
+  c2.fillStyle = `rgba(${rgb},0.10)`;
   c2.fillRect(bx, y + pad, barW, track);
-  c2.fillStyle = 'rgba(255,255,255,0.34)';
+  c2.fillStyle = `rgba(${rgb},0.34)`;
   c2.fillRect(bx, y + pad + (track - thumb) * t, barW, thumb);
 }
 
@@ -2200,6 +2241,7 @@ function renderBlissUI() {
     if (v !== uiTextRev) {
       uiTextRev = v;
       for (const k of Object.keys(uiTextCache)) delete uiTextCache[k];
+      for (const k of Object.keys(uiFontCache)) delete uiFontCache[k];   // (a label's family too: a node given another one, or its id reused, kept the old)
     }
   }
   uiSyncKeyboardFocus();
@@ -2262,7 +2304,10 @@ function renderBlissUI() {
         ctx.lineWidth = F[o+17] * d;
         ctx.strokeStyle = state >= 1 && type === 3
           ? rgba(0.56, 0.78, 1, borA) : rgba(F[o+13], F[o+14], F[o+15], borA);
+        const dash = S > 48 ? F[o+48] * d : 0;
+        if (dash > 0) uiBorderDash(ctx, w, h, rad, dash);
         ctx.stroke();
+        if (dash > 0) ctx.setLineDash([]);
       }
     }
     if (type === 4) {                                // text entry field
@@ -2300,6 +2345,8 @@ function renderBlissUI() {
         // 1080p window and regular on a 720p one. The editor's own preview,
         // which never had the rule, disagreed with the game about both.
         ctx.font = uiFontCss(F[o+23], size, fam);
+        const ls = S > 47 ? F[o+47] : 0;                             // letter spacing, em (UiText.letter_spacing)
+        if (ls) ctx.letterSpacing = ls * size + 'px';
         ctx.textBaseline = 'middle';
         const align = type === 3 ? 1 : F[o+20];
         ctx.textAlign = align === 1 ? 'center' : align === 2 ? 'right' : 'left';
@@ -2316,10 +2363,11 @@ function renderBlissUI() {
         }
         ctx.fillStyle = rgba(F[o+9], F[o+10], F[o+11], F[o+12]);
         ctx.fillText(txt, tx, y + h / 2 + size * 0.05);
+        if (ls) ctx.letterSpacing = '0px';
       }
     }
     if (F[o+38] > 0 && !(Module._bliss_docview_node && Module._bliss_docview_node(3) === (F[o+22] | 0)))   // (the document view's scroll: no bar over its page)
-      drawUiScrollbar(ctx, x, y, w, h, d, F[o+38] * d, F[o+40] * d);
+      drawUiScrollbar(ctx, x, y, w, h, d, F[o+38], F[o+40], `${F[o+9] * 255 | 0},${F[o+10] * 255 | 0},${F[o+11] * 255 | 0}`);
     if (clipped) ctx.restore();
     if (turned) ctx.restore();
   }
@@ -2329,6 +2377,26 @@ function renderBlissUI() {
 // bliss_captions_y() of the height: project.json "captions"), centred, oldest line first, each on
 // an ink plate, cream text at the player's size (20 px x the UI scale, never under the minimum),
 // with where the sound came from: "‹ " left, " ›" right, "(behind) ".
+// (A caption's rows and their widths are measured once, not every frame it is up: a word-by-word wrap is twenty or so
+//  measureText a frame. Kept for the captions on screen, by text, size and width)
+let captionRows = new Map();
+function captionWrap(ctx, t, size, room) {
+  const key = size + '|' + room + '|' + t;
+  let c = captionRows.get(key);
+  if (c) return c;
+  if (captionRows.size > 16) captionRows.clear();
+  const rows = [];
+  let cur = '';
+  for (const wd of t.split(' ')) {
+    const tryS = cur ? cur + ' ' + wd : wd;
+    if (cur && ctx.measureText(tryS).width > room) { rows.push(cur); cur = wd; } else cur = tryS;
+  }
+  if (cur) rows.push(cur);
+  c = { rows, w: Math.max(...rows.map(q => ctx.measureText(q).width)) };
+  captionRows.set(key, c);
+  captionWrap.made = (captionWrap.made || 0) + 1;                // (for tests: how many were measured)
+  return c;
+}
 function drawCaptions(ctx) {
   if (!Module._bliss_captions_count) return;
   const n = Module._bliss_captions_count();
@@ -2346,19 +2414,15 @@ function drawCaptions(ctx) {
     let t = UTF8ToString(Module._bliss_caption_text(i));
     const dir = Module._bliss_caption_dir(i);
     if (dir === -1) t = '\u2039 ' + t; else if (dir === 1) t = t + ' \u203a'; else if (dir === 2) t = '(behind) ' + t;
-    // a long caption wraps at 70% of the width
-    const words = t.split(' '), wrapped = [];
-    let cur = '';
-    for (const wd of words) { const tryS = cur ? cur + ' ' + wd : wd; if (cur && ctx.measureText(tryS).width > maxW - 2 * pad) { wrapped.push(cur); cur = wd; } else cur = tryS; }
-    if (cur) wrapped.push(cur);
-    lines.push({ rows: wrapped, a: Module._bliss_caption_alpha(i) });
+    const c = captionWrap(ctx, t, size, maxW - 2 * pad);   // a long caption wraps at 70% of the width
+    lines.push({ rows: c.rows, w: c.w, a: Module._bliss_caption_alpha(i) });
   }
   const lineH = size * 1.25;
   let total = 0;
   for (const l of lines) total += l.rows.length * lineH + 2 * pad * 0.6 + gap;
   let yy = H * Module._bliss_captions_y() - total;
   for (const l of lines) {
-    const bw = Math.min(maxW, Math.max(...l.rows.map(r => ctx.measureText(r).width)) + 2 * pad), bh = l.rows.length * lineH + 2 * pad * 0.6;
+    const bw = Math.min(maxW, l.w + 2 * pad), bh = l.rows.length * lineH + 2 * pad * 0.6;
     ctx.globalAlpha = l.a;
     ctx.fillStyle = 'rgba(10,10,14,0.82)';
     ctx.beginPath(); ctx.roundRect(W / 2 - bw / 2, yy, bw, bh, 0.3 * size); ctx.fill();
@@ -2713,7 +2777,7 @@ function glMeshFor(tableIdx) {
   let id = tableMeshCache[tableIdx];
   if (id === undefined) {
     const nm = tableStr(tableIdx);
-    id = tableMeshCache[tableIdx] = meshIds[nm] !== undefined ? meshIds[nm] : -1;
+    id = tableMeshCache[tableIdx] = meshIds[nm] !== undefined ? meshIds[nm] : nm === '' ? 0 : -1;   // -1: not here, not drawn
   }
   return id;
 }
@@ -3654,7 +3718,7 @@ function measureSafeArea() {
 const GFX_KEYS = ['preset', 'render_scale', 'dynamic_res', 'dyn_min', 'lighting_model', 'shadow_lights',
                   'shadow_size', 'cascade_size', 'shafts', 'particles', 'frame_cap', 'shading', 'ssao'];
 const GFX_STORE = 'bliss:graphics:' + location.pathname;
-const GFX = { version: -1, scale: 1, cur: 1, dyn: false, dynMin: 0.5, cap: 0, due: 0, prev: 0,
+const GFX = { version: -1, scale: 1, cur: 1, dyn: false, dynMin: 0.5, cap: 0, prev: 0,
               ema: 0, refresh: 1000 / 60, nextEval: 0, holdUp: 0, booted: false,
               detect: null, bench: null, resizes: 0, draws: 0,
               gpuT: [], gpu: null, gpuEvery: 4, gpuHooked: false };
@@ -3735,7 +3799,7 @@ function gfxDetect() {
 function gfxBenchmark() {
   const steps = [];
   GFX.bench = { from: Module._bliss_graphics_detected(), steps, timed: false };
-  const want = () => GFX.cap ? Math.max(1000 / GFX.cap, GFX.refresh) : GFX.refresh;
+  const want = gfxWant;
   const run = () => {
     let n = 0, t0 = 0, w0 = 0, prevWin = 0, settled = false;
     const t00 = performance.now();
@@ -3819,7 +3883,7 @@ function gfxApply() {
   GFX.dynMin = Math.min(GFX.scale, s.dyn_min / 1000);
   GFX.cur = GFX.scale;                    // a change starts from the full scale; dynamic resolution walks down if it must
   GFX.cap = s.frame_cap;
-  GFX.due = 0; GFX.ema = 0;
+  GFX.ema = 0;
   GFX.nextEval = performance.now() + 1500;   // a change's own hitch (new shadow maps) is not a slow machine
   resize();
   if (GFX.booted) gfxSave();
@@ -3830,6 +3894,7 @@ function gfxFrame(now) {
   if (!Module._bliss_graphics_version) return;
   if (Module._bliss_graphics_version() !== GFX.version) gfxApply();
   GFX.drawnAt = now; GFX.draws++;
+  if (viewCovered()) { GFX.prev = now; GFX.nextEval = now + 1000; return; }   // its frame times say nothing about the 3D view's
   // the next frame timed by the GPU (every gpuEvery-th; the renderer clears the tag after each frame)
   gfxGpuHook();
   if (GFX.gpuHooked && GFX.draws % GFX.gpuEvery === 0) BlissWebGPU.beginGpuFrame(7);
@@ -3842,7 +3907,7 @@ function gfxFrame(now) {
   if (!inGame || BOOT_HOLD || BOOT_COVER) { GFX.nextEval = now + 2000; return; }
   if (!GFX.dyn || now < GFX.nextEval) return;
   GFX.nextEval = now + 500;
-  const want = GFX.cap ? Math.max(1000 / GFX.cap, GFX.refresh) : GFX.refresh;
+  const want = gfxWant();
   // with the GPU's own time known: fewer pixels only when the GPU is the slow part (over 0.8 of the frame),
   // more again whenever it has room (under 0.55), whatever the CPU is doing; without it, the frame time alone
   const gpu = gfxGpuMs();
@@ -3857,18 +3922,62 @@ function gfxFrame(now) {
     GFX.nextEval = now + 1500;
   }
 }
-// The frame cap: true when this rAF should be skipped (the sim catches up on the next one)
-function gfxSkip(now) {
-  if (!GFX.cap) return false;
-  const iv = 1000 / GFX.cap;
-  if (GFX.due && now < GFX.due - 1.5) return true;
-  GFX.due = GFX.due ? GFX.due + iv : now + iv;
-  if (now - GFX.due > iv) GFX.due = now + iv;
-  return false;
+// THE FRAME CAP, IN WHOLE REFRESHES (2026-12-16). A cap that does not divide the display's rate cannot be kept evenly: 60 on
+// a 165 Hz display left a quarter of the pictures up for 2 refreshes and the rest for 3 (12 and 18 ms), which shows as a
+// shake in every turn at a perfect frame rate; and on a display a hair faster than its cap (60.1 Hz at 60) the old margin
+// dropped a frame every few seconds. So each picture stays up for the same number of refreshes: the fewest whose rate is
+// at most a quarter or so above the cap (165 Hz at 60: 3, 55 a second; 144: 2, 72; 75: 1, 75; 120: 2, 60).
+// The display's refresh is learnt from the callbacks' own times. A slow page's callbacks come every second or third
+// refresh: an estimate that is a multiple of the one known changes nothing (and counts right on a slower display too).
+// With no rhythm to learn (a browser not tied to a display, a variable-rate one) the cap is kept as a rate, by the clock.
+function capPacer() {
+  const N = 120, iv = new Float64Array(N), sorted = new Float64Array(N);
+  let n = 0, prev = 0, drawn = 0, due = 0, R = 0;
+  const learn = () => {
+    const m = Math.min(n, N);
+    for (let i = 0; i < N; i++) sorted[i] = i < m ? iv[i] : Infinity;
+    sorted.sort();
+    const q = sorted[Math.floor(m * 0.1)];
+    let sum = 0, k = 0, fits = 0;
+    for (let i = 0; i < m; i++) if (sorted[i] > q * 0.8 && sorted[i] < q * 1.2) { sum += sorted[i]; k++; }
+    const r = k ? sum / k : 0;
+    for (let i = 0; i < m; i++) { const x = sorted[i] / r; if (Math.abs(x - Math.round(x)) < 0.13) fits++; }
+    if (!(r > 1.9) || fits < m * 0.75) { R = 0; return; }
+    const x = R ? r / R : 0, w = Math.round(x);
+    if (!(w >= 2 && Math.abs(x - w) < 0.04 * w)) R = r;
+  };
+  const P = {
+    get refresh() { return R; },
+    every: cap => cap && R ? Math.max(1, Math.ceil(1000 / R / (cap * 1.26) - 1e-6)) : cap ? 0 : 1,       // refreshes a picture; 0: by the clock
+    interval: cap => cap ? (R ? P.every(cap) * R : 1000 / cap) : R,                                       // ms between pictures
+    skip(now, cap) {
+      const d = now - prev; prev = now;
+      if (d > 0.5 && d < 100) { iv[n++ % N] = d; if (n % 30 === 0) learn(); }
+      if (!cap) { drawn = now; due = 0; return false; }
+      const e = P.every(cap);
+      if (e) {
+        due = 0;
+        if (e > 1 && now - drawn < (e - 0.5) * R && now >= drawn) return true;
+      } else {
+        const i = 1000 / cap;
+        if (due && now < due - 1.5) return true;
+        due = due ? due + i : now + i;
+        if (now - due > i) due = now + i;
+      }
+      drawn = now;
+      return false;
+    } };
+  return P;
 }
+GFX.pacer = capPacer();
+// true when this rAF should be skipped (the sim catches up on the next one)
+function gfxSkip(now) { return GFX.pacer.skip(now, GFX.cap); }
+// what a frame should take: the cap's interval, as the display can keep it, or the display's own
+function gfxWant() { return GFX.cap ? Math.max(GFX.pacer.interval(GFX.cap), GFX.refresh) : GFX.refresh; }
 // for a game's tests and the Settings screen's "what was detected" line
 window.blissGraphics = { get: gfxAll, get detect() { return GFX.detect; }, get bench() { return GFX.bench; }, get restored() { return !!GFX.restored; },
-                         get scale() { return GFX.cur; }, get cap() { return GFX.cap; }, get draws() { return GFX.draws; },
+                         get scale() { return GFX.cur; }, get cap() { return GFX.cap; },
+                         get pace() { return { refresh: GFX.pacer.refresh, every: GFX.pacer.every(GFX.cap), interval: gfxWant() }; }, get draws() { return GFX.draws; },
                          get resizes() { return GFX.resizes; }, get frameMs() { return GFX.ema; }, store: GFX_STORE,
                          // the GPU's own time a frame (ms; null with no timestamps), and a stand-in for it (tests)
                          get gpuMs() { return gfxGpuMs(); }, gpuOverride(ms) { window.BLISS_GPU_OVERRIDE = ms === null ? undefined : +ms; } };
@@ -3927,6 +4036,8 @@ async function loadAssets() {
   await Promise.all(firsts);
   STREAM.bootDone = performance.now();
   tableMeshCache = {};                          // the loaded scene's mesh names resolve again
+  // the lamps' shadows drawn under the cover were drawn without what had not come
+  if (typeof BlissLighting !== 'undefined' && BlissLighting.invalidate) BlissLighting.invalidate();
   // the rest of the near rooms, behind whatever the first frame wants
   for (const w of boot) if (w.prio === 1 && w.kind !== 2) streamRequest(w.name, w.kind, 2);
 }
@@ -4344,7 +4455,7 @@ var Module = {
                     : 'The game engine stopped unexpectedly (' + String(what).slice(0, 160) + '). Reload to continue.'],
       actions: [BlissDiag.reload] });
   },
-  blissMeasureText: (family, size, weight, italic, text) => richMeasure(family, size, weight, italic, text),
+  blissMeasureText: (family, size, weight, italic, text, spacing) => richMeasure(family, size, weight, italic, text, spacing),
   print: t => console.log(t),
   printErr: t => console.warn(t),
   onRuntimeInitialized() {

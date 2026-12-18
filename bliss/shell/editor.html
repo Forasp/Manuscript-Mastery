@@ -1647,15 +1647,14 @@ const EFFECT_PRESETS = [
               size: 0.02, size_end: 0.006, col_r: 1, col_g: 0.6, col_b: 0.2, col_end_r: 1, col_end_g: 0.25,
               col_end_b: 0.05, alpha: 1, alpha_end: 0, blend: 1, lit: 0, emissive: 3, max: 128 },
     svg: '<g fill="#ff9a3a"><circle cx="16" cy="30" r="2.5"/><circle cx="24" cy="18" r="2"/><circle cx="30" cy="26" r="1.6"/><circle cx="20" cy="10" r="1.4"/></g>' },
-  // THE TURNING (2026-11-28, docs/lighting.md ▸ Moments): a page's ink lifting off as dark motes,
-  // from a shelf bay (a box, `extent` its half-size); and the green that stays put as the dark
-  // comes up (a few still points with a faint glow of their own)
-  { name: 'Ink Lift', comp: 'ParticleEmitter', y: 1.2, folder: 'Effects',
+  // dark motes lifting off a surface (a box, `extent` its half-size), and a few still points with a
+  // faint glow of their own
+  { name: 'Dark Motes', comp: 'ParticleEmitter', y: 1.2, folder: 'Effects',
     fields: { rate: 60, lifetime: 5, speed: 0.08, spread: 30, gravity: 0.18, drag: 0.4, turbulence: 0.12,
               size: 0.04, size_end: 0.025, col_r: 0.106, col_g: 0.09, col_b: 0.078, col_end_r: 0.2, col_end_g: 0.19,
               col_end_b: 0.18, alpha: 0.85, alpha_end: 0, shape: 2, extent: 1, blend: 0, lit: 1, max: 600 },
     svg: '<g fill="#1b1714"><rect x="10" y="30" width="4" height="4"/><rect x="20" y="20" width="3" height="3"/><rect x="29" y="26" width="4" height="4"/><rect x="16" y="11" width="3" height="3"/><rect x="30" y="8" width="2.5" height="2.5"/></g>' },
-  { name: 'Green Points', comp: 'ParticleEmitter', y: 1.2, folder: 'Effects',
+  { name: 'Glow Points', comp: 'ParticleEmitter', y: 1.2, folder: 'Effects',
     fields: { rate: 3, lifetime: 20, speed: 0, spread: 0, gravity: 0, drag: 1, turbulence: 0.01,
               size: 0.025, size_end: 0.025, col_r: 0.18, col_g: 0.43, col_b: 0.27, col_end_r: 0.18, col_end_g: 0.43,
               col_end_b: 0.27, alpha: 0.9, alpha_end: 0.9, shape: 2, extent: 1, blend: 1, lit: 0, emissive: 1.6, max: 80 },
@@ -1670,10 +1669,10 @@ const EFFECT_PRESETS = [
     fields: { mode: 0, col_r: 0.62, col_g: 0.45, col_b: 0.28, opacity: 0.7, size_x: 0.8, size_y: 0.4, size_z: 0.8 },
     svg: '<circle cx="22" cy="22" r="13" fill="none" stroke="#8a5a30" stroke-width="5"/>' },
   // THE DAY: an Atmosphere, a window light it turns, and keys for dawn / noon / dusk / night,
-  // with the seasons' own noons on top (writing/seasons.md: brittle bright winter,
-  // paper-yellow summer, tea-coloured autumn). Opens in late autumn.
+  // with a noon of its own for winter (cool, low sun), summer (high sun, blue sky) and autumn (warm).
+  // Opens in spring, whose noon is the plain one.
   { name: 'Day & Seasons', comp: 'Atmosphere', y: 0, folder: 'Environment',
-    fields: { time: 12, season: 3.4, drive_sun_dir: 1 },
+    fields: { time: 12, season: 1, drive_sun_dir: 1 },
     children: [
       { name: 'Window Light', comp: 'Light', fields: { shadows: 1, shadow_distance: 30 }, as: '$wl', y: 6 },
       atmoKey(0, -1, { sun_r: 0.5, sun_g: 0.6, sun_b: 0.9, sun_intensity: 0.06, sun_elevation: 35, sun_azimuth: 10,
@@ -1691,15 +1690,15 @@ const EFFECT_PRESETS = [
       atmoKey(12, 0, { sun_r: 0.92, sun_g: 0.96, sun_b: 1, sun_intensity: 1.6, sun_elevation: 28, sun_azimuth: 0,
                   sky_r: 0.72, sky_g: 0.77, sky_b: 0.82, ambient_r: 0.6, ambient_g: 0.66, ambient_b: 0.78, ambient: 0.55,
                   fog_r: 0.65, fog_g: 0.7, fog_b: 0.76, exposure: 1, shafts: 0.2 }),
-      atmoKey(12, 2, { sun_r: 1, sun_g: 0.92, sun_b: 0.7, sun_intensity: 1.3, sun_elevation: 62, sun_azimuth: 0,
-                  sky_r: 0.76, sky_g: 0.68, sky_b: 0.5, ambient_r: 0.66, ambient_g: 0.6, ambient_b: 0.45, ambient: 0.5,
-                  fog_r: 0.6, fog_g: 0.55, fog_b: 0.42, exposure: 1, shafts: 0.3 }),
-      atmoKey(12, 3, { sun_r: 0.95, sun_g: 0.72, sun_b: 0.45, sun_intensity: 1.1, sun_elevation: 38, sun_azimuth: 0,
-                  sky_r: 0.55, sky_g: 0.4, sky_b: 0.28, ambient_r: 0.55, ambient_g: 0.42, ambient_b: 0.3, ambient: 0.42,
-                  fog_r: 0.45, fog_g: 0.34, fog_b: 0.24, exposure: 1.05, shafts: 0.35 }),
-      atmoKey(18, 3, { sun_r: 0.85, sun_g: 0.5, sun_b: 0.25, sun_intensity: 0.8, sun_elevation: 6, sun_azimuth: 72,
-                  sky_r: 0.4, sky_g: 0.24, sky_b: 0.14, ambient_r: 0.45, ambient_g: 0.3, ambient_b: 0.2, ambient: 0.28,
-                  fog_r: 0.36, fog_g: 0.22, fog_b: 0.12, exposure: 1.2, shafts: 1.6 }),
+      atmoKey(12, 2, { sun_r: 1, sun_g: 0.97, sun_b: 0.88, sun_intensity: 1.4, sun_elevation: 62, sun_azimuth: 0,
+                  sky_r: 0.5, sky_g: 0.64, sky_b: 0.82, ambient_r: 0.58, ambient_g: 0.62, ambient_b: 0.66, ambient: 0.5,
+                  fog_r: 0.56, fog_g: 0.62, fog_b: 0.68, exposure: 1, shafts: 0.3 }),
+      atmoKey(12, 3, { sun_r: 1, sun_g: 0.87, sun_b: 0.68, sun_intensity: 1.15, sun_elevation: 38, sun_azimuth: 0,
+                  sky_r: 0.58, sky_g: 0.58, sky_b: 0.6, ambient_r: 0.56, ambient_g: 0.53, ambient_b: 0.5, ambient: 0.43,
+                  fog_r: 0.5, fog_g: 0.48, fog_b: 0.46, exposure: 1.05, shafts: 0.35 }),
+      atmoKey(18, 3, { sun_r: 1, sun_g: 0.58, sun_b: 0.32, sun_intensity: 0.8, sun_elevation: 6, sun_azimuth: 72,
+                  sky_r: 0.42, sky_g: 0.3, sky_b: 0.27, ambient_r: 0.48, ambient_g: 0.37, ambient_b: 0.32, ambient: 0.28,
+                  fog_r: 0.38, fog_g: 0.28, fog_b: 0.24, exposure: 1.2, shafts: 1.4 }),
     ],
     after: [{ op: 'component.set', id: '$p', type: 'Atmosphere', fields: { sun: '$wl' } }],
     svg: '<circle cx="22" cy="22" r="16" fill="#2a3150"/><path d="M22 6a16 16 0 0 1 0 32z" fill="#e8c07a"/>' },
@@ -2134,7 +2133,7 @@ function glMeshFor(tableIdx) {
   let id = tableMeshCache[tableIdx];
   if (id === undefined) {
     const nm = tableStr(tableIdx);
-    id = tableMeshCache[tableIdx] = meshIds[nm] !== undefined ? meshIds[nm] : -1;
+    id = tableMeshCache[tableIdx] = meshIds[nm] !== undefined ? meshIds[nm] : 0;     // the cube: an author should see what is missing
   }
   return id;
 }
@@ -5277,7 +5276,7 @@ function pickBackend(builtins, initWebGL2) {
   if (!tryGpu) initWebGL2();
   else GL.backend = 'webgpu-pending';
 }
-// THE PLACEHOLDER: a unit cube in slot 0, drawn for a mesh that is missing or still loading.
+// THE PLACEHOLDER: a unit cube in slot 0, drawn for a mesh that is missing or still loading (glMeshFor; the player draws nothing).
 const BUILTIN_CUBE = flatMesh(
   [[-1,-1,-1],[1,-1,-1],[1,1,-1],[-1,1,-1],[-1,-1,1],[1,-1,1],[1,1,1],[-1,1,1]],
   [[0,2,1],[0,3,2],[4,5,6],[4,6,7],[0,1,5],[0,5,4],[3,6,2],[3,7,6],[0,4,7],[0,7,3],[1,2,6],[1,6,5]]);
@@ -7348,6 +7347,15 @@ function renderUiInspector() {
 //   2 COVER    fill, aspect kept, overflow cropped — which needs the scissor.
 // The clip is the node's own rounded rect, so a rounded panel rounds its art
 // too instead of poking square corners out through the border.
+// A DASHED BORDER (UiImage.border_dash): dash and gap alike, as near `dash` long as fits a whole number
+// of them into the rounded rect's outline, so the last gap meets the first dash. Device px. Clear it
+// with setLineDash([]) after the stroke.
+function uiBorderDash(c2, w, h, rad, dash) {
+  const r = Math.max(0, Math.min(rad, w / 2, h / 2));
+  const around = 2 * (w + h) - 8 * r + 2 * Math.PI * r;
+  const len = around / (2 * Math.max(2, Math.round(around / (2 * dash))));
+  c2.setLineDash([len, len]);
+}
 function drawUiTexture(c2, nameIdx, x, y, w, h, rad, fit, r, g, b, a) {
   if (a <= 0.002 || w <= 0 || h <= 0) return;
   const img = spriteImage(nameIdx);
@@ -7381,14 +7389,15 @@ const RICH_DEC = new TextDecoder();
 const richFamily = f => !f ? RICH_FONT : (/[,"']/.test(f) || !/\s/.test(f)) ? f : `"${f}"`;
 const richFont = (italic, weight, size, family) => `${italic ? 'italic ' : ''}${weight} ${size}px ${richFamily(family)}`;
 const RICH_MEASURE = { ctx: null, cache: new Map() };
-function richMeasure(family, size, weight, italic, text) {
+function richMeasure(family, size, weight, italic, text, spacing) {
   const c = RICH_MEASURE.ctx || (RICH_MEASURE.ctx = document.createElement('canvas').getContext('2d'));
   const font = richFont(italic, weight, size, family);
-  const key = font + '\u0001' + text;
+  const key = font + (spacing ? '\u0001' + spacing : '') + '\u0001' + text;
   let w = RICH_MEASURE.cache.get(key);
   if (w === undefined) {
     c.font = font;
-    w = c.measureText(text).width;
+    c.letterSpacing = (spacing || 0) + 'px';
+    w = Math.max(0, c.measureText(text).width);
     if (RICH_MEASURE.cache.size > 60000) RICH_MEASURE.cache.clear();
     RICH_MEASURE.cache.set(key, w);
   }
@@ -7417,18 +7426,31 @@ function fontBytesFromBase64(b64) {
   for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i);
   return u.buffer;
 }
+// An entry's "features" (["lnum", "ss01", "cv05=2"]: OpenType tags, each on, or at a value) as the
+// FontFace descriptor, so every text drawn or measured in that family has them. A tag that is not
+// four letters or digits is named in a warning and left out.
+function fontFeatureCss(list, family) {
+  const out = [];
+  for (const t of Array.isArray(list) ? list : list ? [list] : []) {
+    const m = /^([A-Za-z0-9]{4})(?:=(\d{1,3}))?$/.exec(String(t).trim());
+    if (m) out.push(`"${m[1]}" ${m[2] === undefined ? 1 : +m[2]}`);
+    else console.warn(`[bliss] font "${family}": "${t}" is not an OpenType feature tag; left out`);
+  }
+  return out.join(', ') || 'normal';
+}
 async function loadProjectFonts(list, bytesFor) {
   if (!Array.isArray(list) || !list.length || typeof FontFace === 'undefined' || !document.fonts) return;
   await Promise.all(list.map(async e => {
     const family = String((e && e.family) || '').trim(), src = String((e && (e.src || e.file)) || '');
-    const key = family + '|' + src + '|' + (e && e.weight) + '|' + (e && e.style);
+    const key = family + '|' + src + '|' + (e && e.weight) + '|' + (e && e.style) + '|' + (e && e.features);
     if (PROJECT_FONTS.keys.has(key)) return;             // this page has it already
     try {
       if (!family) throw new Error('the entry names no family');
       const buf = await bytesFor(e);
       if (!buf) throw new Error('no such file');
       const face = new FontFace(family, buf, { weight: String((e && e.weight) || '100 900'),
-                                               style: String((e && e.style) || 'normal') });
+                                               style: String((e && e.style) || 'normal'),
+                                               featureSettings: fontFeatureCss(e && e.features, family) });
       await face.load();
       document.fonts.add(face);
       PROJECT_FONTS.keys.add(key);
@@ -7464,7 +7486,7 @@ function richPage(node) {
     styles.push({ family: UTF8ToString(Module._bliss_ui_rich_family(node, F[sp])), size: F[sp + 1],
                   weight: F[sp + 2], italic: F[sp + 3] > 0, u: F[sp + 4] > 0,
                   fill: `rgba(${F[sp + 5] * 255 | 0},${F[sp + 6] * 255 | 0},${F[sp + 7] * 255 | 0},${F[sp + 8]})`,
-                  rgba: [F[sp + 5], F[sp + 6], F[sp + 7], F[sp + 8]] });
+                  rgba: [F[sp + 5], F[sp + 6], F[sp + 7], F[sp + 8]], ls: F[sp + 9] });
   }
   const frags = [];
   const nf = Module._bliss_ui_rich_frag_count(node), FS = Module._bliss_ui_rich_frag_stride();
@@ -7513,7 +7535,9 @@ function drawRichPage(c2, node, x, y, d) {
     const fs = richFont(st.italic, st.weight, st.size * s, st.family);
     if (fs !== font) { c2.font = fs; font = fs; }
     c2.fillStyle = st.fill;
+    if (st.ls) c2.letterSpacing = st.ls * st.size * s + 'px';
     c2.fillText(f.text, x + f.x * s, y + f.y * s);
+    if (st.ls) c2.letterSpacing = '0px';
     if (st.u) c2.fillRect(x + f.x * s, y + (f.y + st.size * 0.12) * s, f.w * s, Math.max(1, st.size * s / 15));
   }
 }
@@ -7806,6 +7830,8 @@ function drawUiTextArea(c2, F, o, x, y, w, h, d, nodeId, value, family) {
   const sub = (a, b) => UI_DEC.decode(B.bytes.subarray(a, b));
   const caret = F[o + 30], selLo = F[o + 31], selHi = F[o + 32];
   const ins = A.inset * d, lh = A.lineH * d, size = F[o + 19] * d;
+  const selRgb = a => Module._bliss_ui_draw_stride() > 51   // its own selection colour (UiTextArea sel_r ..)
+    ? `rgba(${Math.round(F[o + 49] * 255)},${Math.round(F[o + 50] * 255)},${Math.round(F[o + 51] * 255)},${a})` : `rgba(74,144,226,${a})`;
   const top = y + ins - A.scroll * d;
   const fg = a => `rgba(${F[o+9]*255|0},${F[o+10]*255|0},${F[o+11]*255|0},${a})`;
   c2.save();
@@ -7826,7 +7852,7 @@ function drawUiTextArea(c2, F, o, x, y, w, h, d, nodeId, value, family) {
       const xa = c2.measureText(sub(s, a)).width, xb = c2.measureText(sub(s, b)).width;
       // a selection that runs on past this line's end covers its newline too: a sliver
       const more = selHi > e && i + 1 < A.lines.length ? size * 0.3 : 0;
-      c2.fillStyle = 'rgba(74,144,226,0.45)';
+      c2.fillStyle = selRgb(0.45);
       c2.fillRect(x + ins + xa, ly, xb - xa + more, lh);
     }
     if (e > s) { c2.fillStyle = fg(F[o + 12]); c2.fillText(sub(s, e), x + ins, ly + lh / 2); }
@@ -7841,7 +7867,7 @@ function drawUiTextArea(c2, F, o, x, y, w, h, d, nodeId, value, family) {
     let cx = x + ins + c2.measureText(sub(A.lines[li][0], Math.min(caret, A.lines[li][1]))).width;
     if (uiPreedit) {                    // the composition, underlined, ahead of the caret
       const pw = c2.measureText(uiPreedit).width;
-      c2.fillStyle = 'rgba(74,144,226,0.18)';
+      c2.fillStyle = selRgb(0.18);
       c2.fillRect(cx, ly, pw, lh);
       c2.fillStyle = fg(F[o + 12]);
       c2.fillText(uiPreedit, cx, ly + lh / 2);
@@ -7860,7 +7886,6 @@ function drawUiTextArea(c2, F, o, x, y, w, h, d, nodeId, value, family) {
     }
   }
   c2.restore();
-  drawUiScrollbar(c2, x, y, w, h, d, A.content, A.scroll);
 }
 
 // A SCROLLBAR DRAWN FROM THE SAME NUMBERS THE LAYOUT USED. Slots 37..40 carry
@@ -7868,7 +7893,9 @@ function drawUiTextArea(c2, F, o, x, y, w, h, d, nodeId, value, family) {
 // units, so this needs no callback and cannot disagree with where the children
 // actually ended up. An indicator, not a control: dragging it is a gesture
 // nobody has asked for yet, and the wheel already works.
-function drawUiScrollbar(c2, x, y, w, h, d, contentCss, scrollCss) {
+// The rect is in device px, the content and the scroll in CSS px; rgb: the bar's colour, 'r,g,b' (a text
+// area's text colour, a viewport's bar colour).
+function drawUiScrollbar(c2, x, y, w, h, d, contentCss, scrollCss, rgb) {
   const view = h / d;
   if (!(contentCss > view + 0.5)) return;          // nothing to scroll: no bar
   const barW = 4 * d, pad = 2 * d;
@@ -7876,9 +7903,9 @@ function drawUiScrollbar(c2, x, y, w, h, d, contentCss, scrollCss) {
   const thumb = Math.max(16 * d, track * (view / contentCss));
   const t = Math.max(0, Math.min(1, scrollCss / (contentCss - view)));
   const bx = x + w - barW - pad;
-  c2.fillStyle = 'rgba(255,255,255,0.10)';
+  c2.fillStyle = `rgba(${rgb},0.10)`;
   c2.fillRect(bx, y + pad, barW, track);
-  c2.fillStyle = 'rgba(255,255,255,0.34)';
+  c2.fillStyle = `rgba(${rgb},0.34)`;
   c2.fillRect(bx, y + pad + (track - thumb) * t, barW, thumb);
 }
 
@@ -7933,7 +7960,10 @@ function renderEditorUi() {
         ctx.roundRect(x, y, w, h, rad);
         ctx.lineWidth = F[o+17]*d;
         ctx.strokeStyle = `rgba(${F[o+13]*255|0},${F[o+14]*255|0},${F[o+15]*255|0},${F[o+16]})`;
+        const dash = S > 48 ? F[o+48] * d : 0;
+        if (dash > 0) uiBorderDash(ctx, w, h, rad, dash);
         ctx.stroke();
+        if (dash > 0) ctx.setLineDash([]);
       }
     }
     // a rich node's text can be a chapter long: never decoded per frame here (drawRich caches)
@@ -7957,10 +7987,13 @@ function renderEditorUi() {
       ctx.textBaseline = 'middle';
       const align = type === 3 ? 1 : F[o+20];
       ctx.textAlign = align === 1 ? 'center' : align === 2 ? 'right' : 'left';
+      const ls = S > 47 ? F[o+47] : 0;                 // letter spacing, em (UiText.letter_spacing)
+      if (ls) ctx.letterSpacing = ls * size + 'px';
       ctx.fillText(txt, align === 1 ? x + w/2 : align === 2 ? x + w - 8*d : x + 8*d, y + h/2);
+      if (ls) ctx.letterSpacing = '0px';
     }
     if (F[o+38] > 0 && !(Module._bliss_docview_node && Module._bliss_docview_node(3) === (F[o+22] | 0)))   // (the document view's scroll: no bar over its page)
-      drawUiScrollbar(ctx, x, y, w, h, d, F[o+38] * d, F[o+40] * d);
+      drawUiScrollbar(ctx, x, y, w, h, d, F[o+38], F[o+40], `${F[o+9] * 255 | 0},${F[o+10] * 255 | 0},${F[o+11] * 255 | 0}`);
     // The selection outline is AUTHORING CHROME and is drawn unclipped on
     // purpose: a node scrolled out of its viewport must still be findable by
     // the person who just selected it in the hierarchy.
@@ -8877,7 +8910,7 @@ function loadDataPack() {
 }
 let EDITOR_DATA_PACK_READ = false;
 var Module = {
-  blissMeasureText: (family, size, weight, italic, text) => richMeasure(family, size, weight, italic, text),
+  blissMeasureText: (family, size, weight, italic, text, spacing) => richMeasure(family, size, weight, italic, text, spacing),
   print: t => clog(t, 'engine'),
   printErr: t => clog(t, 'err'),
   onRuntimeInitialized() {

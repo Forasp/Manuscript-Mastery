@@ -269,6 +269,19 @@ void draw() {
     if (g_panel < 0) return;
     game::world_ui_set(g_panel, bliss::UIF_VISIBLE, g_open ? 1.f : 0.f);
     if (!g_open) return;
+    {   // THE CAPTIONS ROW SAYS WHAT EACH CHOICE SHOWS, on the key line while it is the picked one
+        static int help = -1, for_panel = -1;
+        static std::string keys;
+        if (for_panel != g_panel) {
+            for_panel = g_panel;
+            help = find_object("Sound: Help");
+            keys = help >= 0 && game::world_ui_text(help) ? game::world_ui_text(help) : "";
+        }
+        static const char* const SHOWS[3] = { "No captions", "Curses, locks, bells and other key sounds", "Every sound, down to steps and each book shelved" };
+        const int m = game::world_captions_mode();
+        const bool on = g_row >= 0 && g_row < NROWS && ROWS[g_row].kind == RK_CAPTIONS;
+        if (help >= 0) game::world_ui_set_text(help, on ? SHOWS[m >= 0 && m < 3 ? m : 1] : keys.c_str());
+    }
     for (int k = 0; k < NROWS; ++k) {
         char t[24] = "";
         if (barred(k)) {
