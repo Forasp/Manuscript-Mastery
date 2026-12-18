@@ -399,9 +399,12 @@ const game = {
   hud: page => page.evaluate(() => {
     const out = [];
     const ends = [[0, Module._bliss_high_index ? Module._bliss_high_index() : 40000]].concat(Module._mm_debug_ui_high ? [[Module._mm_debug_ui_base(), Module._mm_debug_ui_high() - 1]] : []);
+    // (the text in play's own nodes are skipped: they hold its words in pieces, and keep them when hidden; its lines come whole below)
+    const play = Module._mm_debug_play_canvas ? Module._mm_debug_play_canvas() : -1;
+    const inPlay = e => { for (let k = e, up = 0; play >= 0 && k >= 0 && k !== 0xFFFFFFFF && up < 4; k = Module._bliss_ui_parent(k), up++) if (k === play) return true; return false; };
     for (const [a, b] of ends) for (let e = a; e <= b; e++) {
       const p = Module._bliss_ui_text(e);
-      if (p) { const s = UTF8ToString(p); if (s) out.push(s); }
+      if (p && !inPlay(e)) { const s = UTF8ToString(p); if (s) out.push(s); }
     }
     // (the text in play stands in pieces, a key on its cap: its lines as the game said them)
     if (Module._mm_debug_play_text) out.push(...UTF8ToString(Module._mm_debug_play_text()).split('\n').filter(s => s));
