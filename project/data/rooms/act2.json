@@ -493,6 +493,18 @@
   ],
   "doors": [
     {
+      "id": "keepers-quarters.loft-ladder",
+      "kind": "portal",
+      "a": {
+        "room": "keepers-quarters",
+        "at": "loft-ladder-foot"
+      },
+      "b": {
+        "room": "keepers-quarters",
+        "at": "loft-ladder-top"
+      }
+    },
+    {
       "id": "still-room.loft-ladder",
       "kind": "portal",
       "a": {

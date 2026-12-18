@@ -481,7 +481,11 @@ class Room:
                 self.__dict__.setdefault('floor_squares', []).append((pos[0] - h, pos[2] - h, pos[0] + h, pos[2] + h))
             if mesh.startswith(('SM_DisplayCase', 'SM_GreatLectern', 'SM_Lectern')) and pos[1] < 0.5:
                 CLEAR_SPOTS.append((float(pos[0]), 1.5, float(pos[2])))
-            if mesh.startswith(('SM_Stair', 'SM_Alcove')) and pos[1] < 0.5:
+            if mesh.startswith('SM_Stair_Tier') and pos[1] < 0.5:
+                # a short flight up to a stage: only its own footprint (1.2 m wide, 2.4 m along its +Z), and a step before it
+                cs = [at(pos, p['yaw'], (sx * 0.8, 0, sz)) for sx in (-1, 1) for sz in (-0.4, 2.6)]
+                self.avoid.append((min(c[0] for c in cs), min(c[2] for c in cs), max(c[0] for c in cs), max(c[2] for c in cs)))
+            elif mesh.startswith(('SM_Stair', 'SM_Alcove')) and pos[1] < 0.5:
                 # a stair's solid ramp runs well past 3 m from its origin (physics, 2026-11-28: a Vestibule book 12 cm
                 # inside COL_Stair_Grand_Ramp at 3.3 m): the whole flight and its landing kept clear
                 r = 4.6 if mesh.startswith('SM_Stair_Grand') else 4.2   # a spiral's flight reaches past 3 m (art's review: 29 at the Long Stair's)
