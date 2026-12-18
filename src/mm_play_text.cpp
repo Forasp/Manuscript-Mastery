@@ -63,13 +63,13 @@ Box plate(float radius) {
 constexpr float CAP_H = 34.f, CAP_SIZE = 16.f, CAP_GAP = 10.f;
 float cap_width(const char* cap) { return std::fmax(34.f, width_of(cap, CAP_SIZE, DISPLAY) + 22.f); }
 float key_width(const Key& k, float size) { return cap_width(k.cap) + (k.act[0] ? CAP_GAP + width_of(k.act, size) : 0.f); }
-void key(const Key& k, float x, float cy, float size) {
+void key(const Key& k, float x, float cy, float size, float a = 1.f) {
     const float w = cap_width(k.cap);
     Box b = plate(8.f);
-    b.bg = CAP; b.bg_a = 0.9f;
+    b.bg = CAP; b.bg_a = 0.9f * a; b.border_a *= a;
     panel(x, cy - CAP_H / 2.f, w, CAP_H, b);
-    label(x, cy - CAP_H / 2.f, w, CAP_H, k.cap, CAP_SIZE, accent(), CENTER, DISPLAY);
-    if (k.act[0]) label(x + w + CAP_GAP, cy - CAP_H / 2.f, width_of(k.act, size) + 8.f, CAP_H, k.act, size, TEXT_MID);
+    label(x, cy - CAP_H / 2.f, w, CAP_H, k.cap, CAP_SIZE, accent(), CENTER, DISPLAY, a);
+    if (k.act[0]) label(x + w + CAP_GAP, cy - CAP_H / 2.f, width_of(k.act, size) + 8.f, CAP_H, k.act, size, TEXT_MID, LEFT, BODY, a);
 }
 // a title in at most `most` lines of `max` wide. What does not fit ends in an ellipsis, and a set's volume keeps its number after it: it is told
 // by its name's end ("..., III.19")
@@ -111,11 +111,12 @@ void say(const std::string& line) {                       // (as it was given, f
     g_said += line;
 }
 
-void draw_held() {
+void draw_held(const float extra[3]) {
     Line l;
     split(g_held.c_str(), &l);
     say(g_held);
-    constexpr float SIZE = 23.f, KEYS = 20.f, GAP = 24.f, PAD = 26.f, HIGH = 62.f, TOP = 32.f, MOST = 760.f;
+    constexpr float SIZE = 23.f, KEYS = 20.f, GAP = 24.f, PAD = 26.f, HIGH = 62.f, MOST = 760.f;
+    const float TOP = 32.f - extra[1];                     // (from the screen's top edge, wherever the layer's scale puts it)
     float keys = 0.f;
     for (int i = 0; i < l.key_count; ++i) keys += GAP + key_width(l.keys[i], KEYS);
     std::string t[2];
@@ -242,7 +243,12 @@ Edge counters(const float extra[3]) {
     e.foot = (r[1] + r[3]) / extra[2] - extra[1] + 30.f;
     return e;
 }
+// QUIET: while something has the middle of the screen to itself (a room's name, large), the prompt fades out; its keys still work
+bool g_quiet = false;
+float g_prompt_a = 1.f;
 void draw_prompt(const float extra[3]) {
+    const float a = g_prompt_a;
+    if (a < 0.01f) return;
     Line l;
     split(g_prompt.c_str(), &l);
     say(g_prompt);
@@ -263,8 +269,8 @@ void draw_prompt(const float extra[3]) {
         w = std::fmin(most, std::fmax(tw, kw) + 2 * PAD);
         h = 16.f + float(n) * LINE + (l.key_count ? (n ? 12.f : 0.f) + CAP_H : 0.f) + 18.f;
         y = 344.f;
-        if (g_marker_top >= 0.f) y = std::fmin(y, g_marker_top * 1080.f - 24.f - h);     // clear of the pale book in the gap
-        if (y < 104.f) y = 104.f;                                                       // (and of the pill)
+        if (g_marker_top >= 0.f) y = std::fmin(y, g_marker_top * (1080.f + 2.f * extra[1]) - extra[1] - 24.f - h);   // clear of the pale book in the gap
+        if (y < 104.f - extra[1]) y = 104.f - extra[1];                                 // (and of the pill)
         x = MIDDLE - w / 2.f;
         const bool level = y < c.foot + APART && y + h > c.top - APART && x + w > c.left - APART;
         if (!level) break;
@@ -272,16 +278,20 @@ void draw_prompt(const float extra[3]) {
         if (w <= beside) break;
     }
     g_plate[0] = x; g_plate[1] = y; g_plate[2] = w; g_plate[3] = h;
-    panel(x, y, w, h, plate(16.f));
-    for (int i = 0; i < n; ++i) label(x, y + 16.f + float(i) * LINE, w, LINE, t[i].c_str(), SIZE, TEXT_HI, CENTER, BODY, 1.f, 600);
+    Box pb = plate(16.f);
+    pb.bg_a *= a; pb.border_a *= a;
+    panel(x, y, w, h, pb);
+    for (int i = 0; i < n; ++i) label(x, y + 16.f + float(i) * LINE, w, LINE, t[i].c_str(), SIZE, TEXT_HI, CENTER, BODY, a, 600);
     float at = x + w / 2.f - kw / 2.f;
     const float cy = y + h - 18.f - CAP_H / 2.f;
-    for (int i = 0; i < l.key_count; ++i) { if (i) at += GAP; key(l.keys[i], at, cy, KEYS); at += key_width(l.keys[i], KEYS); }
+    for (int i = 0; i < l.key_count; ++i) { if (i) at += GAP; key(l.keys[i], at, cy, KEYS, a); at += key_width(l.keys[i], KEYS); }
 }
 
 } // namespace
 
 void prompt(const char* line, float marker_top) { g_prompt = line ? line : ""; g_marker_top = marker_top; }
+void quiet(bool on) { g_quiet = on; }
+bool quieted() { return g_quiet; }
 void held(const char* line) { g_held = line ? line : ""; }
 void tip(const char* line) { g_tip = line ? line : ""; }
 void objective(const char* text, const char* count) { g_goal = text ? text : ""; g_goal_count = count ? count : ""; }
@@ -354,11 +364,12 @@ void frame(float dt_ms, bool page, bool menu) {
         g_examine.away_ms = looked_at(g_examine.entity) && !page ? 0.f : g_examine.away_ms + dt_ms;
         if (g_examine.away_ms > 330.f) g_examine = Centre{};
     }
+    g_prompt_a = g_quiet ? std::fmax(0.f, g_prompt_a - dt_ms / 250.f) : std::fmin(1.f, g_prompt_a + dt_ms / 250.f);   // (a quarter second each way)
     float extra[3];
     if (!play_begin(extra)) return;
     if (!page) {
         draw_chips(extra);
-        if (!g_held.empty()) draw_held();
+        if (!g_held.empty()) draw_held(extra);
         if (!g_prompt.empty()) draw_prompt(extra);
         if (!g_examine.body.empty()) draw_centre(g_examine);
         else if (g_story.left_ms > 0.f) draw_centre(g_story);
