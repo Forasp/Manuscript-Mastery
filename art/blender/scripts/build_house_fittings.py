@@ -28,7 +28,7 @@ import build_architecture as ba  # noqa: E402
 import build_bigrooms as bb      # noqa: E402
 import mm_common as mm           # noqa: E402
 
-IRON, WOOD = bb.IRON, bb.WOOD
+IRON, WOOD = bb.IRON_WORN, bb.WOOD                  # the spiral's worn iron
 RINGS = 13                       # rings to a metre: SM_HangingLamp's own chain is 3 cm rings of 6 mm iron every 7.5 cm (build_rooms2.py);
 PITCH = 1.0 / RINGS              # 13 to the metre is 7.7 cm, near enough, and an odd count keeps the turns alternating across pieces
 FIRST = 0.060                    # the lamp's top ring sits 1.5 cm under its origin, so the next one up is 7.5 cm above that
