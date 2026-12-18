@@ -3236,6 +3236,14 @@ double pred_stat(int k) {
 extern "C" EMSCRIPTEN_KEEPALIVE void mm_debug_look(int yaw_milli, int pitch_milli) { mm::look_set(yaw_milli, pitch_milli); }
 extern "C" EMSCRIPTEN_KEEPALIVE int mm_debug_look_yaw() { return int(std::lround(mm::L.yaw * 1000.f)); }       // (e2e_touch: which way a drag turned it)
 extern "C" EMSCRIPTEN_KEEPALIVE int mm_debug_look_pitch() { return int(std::lround(mm::L.pitch * 1000.f)); }
+// (e2e_touch: the keys drawn while playing, where they stand in CSS px: how many, the i-th's middle x (what 0) and y (1), and its key)
+extern "C" EMSCRIPTEN_KEEPALIVE int mm_debug_cap_count() { const mm::play::Cap* c; return mm::play::caps(&c); }
+extern "C" EMSCRIPTEN_KEEPALIVE int mm_debug_cap(int i, int what) {
+    const mm::play::Cap* c;
+    if (i < 0 || i >= mm::play::caps(&c)) return -1;
+    return int(what == 0 ? c[i].x + c[i].w * 0.5f : c[i].y + c[i].h * 0.5f);
+}
+extern "C" EMSCRIPTEN_KEEPALIVE const char* mm_debug_cap_key(int i) { const mm::play::Cap* c; return i >= 0 && i < mm::play::caps(&c) ? c[i].key : ""; }
 // THE AIM, AS THE HANDS HAVE IT (e2e_shelving): the slot a press of LMB would place into this frame (-1 none), and the
 // held book's home slot (-1 none or nothing held)
 extern "C" EMSCRIPTEN_KEEPALIVE int mm_debug_aim_slot() { return mm::g_view.what == mm::Q_SLOTS ? mm::g_view.target : -1; }

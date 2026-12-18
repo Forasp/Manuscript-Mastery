@@ -12,7 +12,7 @@ moment. Keyboard, mouse and pad are not changed by it.
 | Tap anywhere | a click on the thing **under the finger**: take the book, shelve into that gap, open the door, light the lamp |
 | Tap an empty place, a book in hand | puts the book down there, when it is in reach |
 | Finger held still | nothing |
-| Tap a key in the prompt or the held thing's pill | does what that key does (read, examine, drop, mark) |
+| Tap a key in the prompt or the held thing's pill | does what that key does (read, examine, drop, mark); a finger's target is at least 44 px each way, and the mouse's keys read Tap and Cast |
 | Round buttons, bottom right | crouch (on / off), cast; while something is held, turn it |
 | The menu buttons, top left | as now, large enough for a finger |
 
