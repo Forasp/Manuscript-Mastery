@@ -564,6 +564,7 @@
     setGpu(info) { facts.gpu = info; },
     setBackend(b) { facts.backend = b; },
     setNote(k, v) { facts.notes[k] = String(v); },
+    renderer: webglInfo,                 // the WebGL2 renderer string (names the GPU model), read once
     get release() { return release(); },
     lines,
   };
