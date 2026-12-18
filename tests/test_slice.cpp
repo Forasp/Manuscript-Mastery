@@ -2057,6 +2057,7 @@ static void ending_try(const char* who, const char* id) {
 
 #include "slice_voice.inc"
 #include "slice_gains.inc"
+#include "slice_play.inc"
 #include "slice_mark.inc"
 // ======================================================================================================== THE SECTION RUNNER
 // (design ruling, 2026-12-10: most changes need a few sections, not 3 hours.) Each top-level section of main is a SECTION_BLOCK(N, label),
@@ -2283,6 +2284,11 @@ int main() {
     }
     if (const char* vo = std::getenv("MM_SLICE_VOICE_ONLY"); vo && *vo == '1') {   // (the narration: a minute)
         voice_check();
+        std::printf("mm_slice: %d checks, %d failed\n", g_checks, g_fail);
+        return g_fail;
+    }
+    if (const char* py = std::getenv("MM_SLICE_PLAY_ONLY"); py && *py == '1') {   // (the text in play: seconds)
+        play_check();
         std::printf("mm_slice: %d checks, %d failed\n", g_checks, g_fail);
         return g_fail;
     }

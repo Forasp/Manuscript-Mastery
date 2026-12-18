@@ -5,7 +5,7 @@
 //   * the "learned" card shows ("You remember: Mark Shelf"), painted, and a click anywhere dismisses it;
 //   * N: the HUD's spell line names Mark Shelf;
 //   * looking at a shelf: the hover line offers "[RMB] mark this shelf";
-//   * a right click: "The shelf is marked." -- and the hover line then offers "[RMB] unmark this shelf";
+//   * a right click marks it -- and the hover line then offers "[RMB] unmark this shelf";
 //   * a book of that shelf set down at the keeper's feet is outlined, and back in its place is not;
 //   * with the spell's last upgrade, on a gamepad: cast at the same shelf again and its bookcase is marked, then nothing.
 // A screenshot at each step goes to --shots (default build/review-shots/mark_shelf). Fails on any console or page error,
@@ -168,8 +168,9 @@ const r = L.reporter();
       await shot('03_offer');
       // (down and up where the pointer already is: mouse.click would send a move first)
       await H.mouse.down({ button: 'right' }); await game.frames(H, 2); await H.mouse.up({ button: 'right' }); await game.frames(H, 10);
-      if (await waitHud(/The shelf is marked/, 30)) r.ok('a right click: "The shelf is marked."');
-      else r.fail(`a right click: no "The shelf is marked" (${(await game.hud(H)).join(' | ').slice(0, 300)})`);
+      const isMarked = await H.evaluate(() => Module._mm_debug_mark_case(0));        // (nothing is said: the prompt and the outlines show it)
+      if (isMarked === 1) r.ok('a right click marks the shelf');
+      else r.fail(`a right click: marked ${isMarked} (${(await game.hud(H)).join(' | ').slice(0, 300)})`);
       if (await waitHud(/\[RMB\] unmark this shelf/, 30)) r.ok('...and the hover line now offers "[RMB] unmark this shelf"');
       else r.fail('...the hover line does not offer the unmark');
       await shot('04_marked');

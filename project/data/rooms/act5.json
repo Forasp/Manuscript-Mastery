@@ -136,7 +136,7 @@
         ]
       },
       "refuse": "The ledger is not on its stand, or you have not read it.",
-      "text": "You write the Commonplace Book's last page out in green, to Flett, and lay it in the ledger at the open page.",
+      "text": "You write your journal's last page out in green, to Flett, and lay it in the ledger at the open page.",
       "effects": [
         {
           "flag": "laid-last-page"
@@ -160,7 +160,7 @@
         ]
       },
       "refuse": "Not now.",
-      "text": "You lay the whole Commonplace Book in the ledger, beside Flett's entry.",
+      "text": "You lay your whole journal in the ledger, beside Flett's entry.",
       "effects": [
         {
           "flag": "laid-whole-book"
