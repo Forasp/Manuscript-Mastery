@@ -10,6 +10,8 @@ SM_Lamp_Rose      the iron boss the chain comes out of: origin on the ceiling's 
 SM_Landing_Iron   the last step of the spiral up through the Vestibule's trapdoor: a plate from the top tread to the floor's edge.
                   Origin: the middle of the floor's edge at floor height; it runs out toward +Y, its top 11 cm under the floor, where
                   the spiral and its rail stop too, so the leaf closes over it
+SM_Stair_Spiral_Rail  the stone spiral's handrail and baluster over one tread (22.5 degrees), with a collision that stops a body;
+                  origin at the spiral's axis, laid for tread 0: piece k at height 0.1875 k, turned 22.5 k degrees
 SM_Stair_Straight_Rail  a balustrade for one side of SM_Stair_Straight, on its string. Origin: the stair's foot, on the rail's own line,
                   0.64 m to the side of the stair's middle (either side: it's the same both ways round); climbs +Y as the stair does
 
@@ -100,8 +102,36 @@ def stair_rail(coll):
     return ob
 
 
+# THE STONE SPIRAL'S RAIL, one tread at a time (build_rooms2.py stair_spiral: r 1.60, 16 treads a 3 m turn, tread i from yaw
+# 22.5*i climbing counter-clockwise from +X, its top at 0.1875*(i + 1)). Its own rail was only to look at and ran across every join;
+# this one stops a body and is left out where a landing or a flight meets the stair
+SPIRAL_R, SPIRAL_RISE, SPIRAL_STEP = 1.60, 3.0 / 16, math.radians(22.5)
+
+
+def spiral_rail(coll):
+    """SM_Stair_Spiral_Rail: the handrail and baluster over one tread. Origin at the spiral's axis at the storey's base, laid for
+    tread 0 (yaw 0 to 22.5 degrees, its top at 0.1875): place piece k at height 0.1875*k, turned 22.5*k degrees about the axis."""
+    bm = bmesh.new()
+    rb = SPIRAL_R - 0.06                                           # where the spiral's own balusters stood
+    top = SPIRAL_RISE
+    at = lambda a, z: Vector((rb * math.cos(a), rb * math.sin(a), z))
+    mid = SPIRAL_STEP / 2
+    mm.add_cylinder_between(bm, at(mid, top), at(mid, top + 0.9), 0.016, 6, WOOD)                  # the baluster, on its tread
+    rail_z = lambda a: top + 0.9 + SPIRAL_RISE * (a / SPIRAL_STEP - 0.5)                         # the handrail, at the stair's pitch
+    seg = 3
+    pts = [at(SPIRAL_STEP * j / seg, rail_z(SPIRAL_STEP * j / seg)) for j in range(seg + 1)]
+    for p0, p1 in zip(pts, pts[1:]):
+        mm.add_cylinder_between(bm, p0, p1, 0.026, 6, WOOD)
+    ob = bb.finish('SM_Stair_Spiral_Rail', bm, coll, smooth_angle=50)
+    # its collision: a sloped band from r 1.50 to 1.60, from the tread's top to a metre above the rail's line
+    hull = [Vector((r * math.cos(a), r * math.sin(a), z)) for r in (1.50, SPIRAL_R) for a in (0.0, mid, SPIRAL_STEP)
+            for z in (top, rail_z(a) + 0.1)]
+    mm.collider_hull('COL_Stair_Spiral_Rail', hull, coll)
+    return ob
+
+
 PIECES = (('SM_Lamp_Chain_1m', lamp_chain),) + tuple((n, lambda c, n=n, k=k: lamp_chain(c, k, n)) for n, k in SHORT.items()) + (('SM_Lamp_Rose', lamp_rose), ('SM_Landing_Iron', landing_iron),
-          ('SM_Stair_Straight_Rail', stair_rail))
+          ('SM_Stair_Straight_Rail', stair_rail), ('SM_Stair_Spiral_Rail', spiral_rail))
 
 
 def main():

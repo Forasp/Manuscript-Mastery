@@ -11,7 +11,7 @@ scenery: no automaton-workshop.reader), #12 the calling (the circle's cases are 
 """
 import math
 
-from rooms_act1 import sock, mark_used, card, hidden_item, strata_by_floor
+from rooms_act1 import sock, mark_used, card, hidden_item, strata_by_floor, ladder
 
 ROOMS = ('automaton-workshop', 'chapel-of-rites', 'music-room', 'little-theatre', 'catalogue-hall', 'keepers-quarters')
 CLOCKS_START = (3, 7, 0, 11, 5)            # each wall clock's hour at the start; the answer is the thirteenth (face 12 of 13)
@@ -327,6 +327,7 @@ def keepers_quarters(S, R, bays, slots, books, special):
     card(S, R, 'Lamp lit (on the glass)', (wpos[0], 1.6, wpos[2] + (-0.15 if wpos[2] > 0 else 0.15)), 0, False, tint=(0.85, 0.9, 1.0))
     R.lights({'study lamp': 'Study Lamp', 'the range': 'Quarters Range'})
     R.portals({'keepers-quarters.front-door': 'Catalogue Hall Door (front)', 'keepers-quarters.study-door': "Flett's Shelves Door (study)"})
+    ladder(S, R, 'keepers-quarters.loft-ladder')                   # (the upper floor's ladder is taken, as in the Bindery)
     cases = {i: '0' for i, p in enumerate(R.L['pieces']) if p['mesh'] == 'SM_Bookcase_Standard'}   # Flett's papers: house works, bay 0
     bays.room(R, books, strata=cases)
     R.build_rest()

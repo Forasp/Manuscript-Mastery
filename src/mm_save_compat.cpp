@@ -22,6 +22,7 @@
 #include "logic/knowledge.h"
 #include "logic/save_version.h"
 #include "../bliss/game/world_api.h"
+#include <cmath>
 
 #include <cstdio>
 #include <cstdlib>
@@ -270,6 +271,39 @@ int bring_out_strays() {
     }
     return moved;
 }
+// FURNITURE MOVED SINCE THE SAVE: a piece is the scene's and stands in its new place by itself; what the keeper had laid on it is the
+// save's, and would hang in the air where it was. It goes the same way. And nobody is left standing in the piece
+int follow_moved_furniture() {
+    struct Moved { i32 x0, x1, y0, y1, z0, z1, dx, dz; };                     // mm: the room on its top, where it stood; how far it went
+    static const Moved MOVED[] = {
+        { 235000, 239000, 700, 1500, -1000, 200, 0, -2400 },                   // the Reading Room's table before the stair to the gallery
+    };
+    auto& comps = game::W_comps();
+    int went = 0;
+    for (u32 i = 0, n = T.item >= 0 ? comps.instance_count(u32(T.item)) : 0; i < n; ++i) {
+        const auto* it = static_cast<const ItemState*>(comps.instance_state(u32(T.item), i));
+        if (it->mode != IM_LOOSE && it->mode != IM_FALLING) continue;           // (one still settling when saved is falling)
+        const int e = comps.instance_entity(u32(T.item), i);
+        const Vec3fp at = in_world(e) ? world_pos(e) : game::W_entities().local(e).pos;
+        for (const Moved& m : MOVED) {
+            if (at.x < milli_fp(UM(m.x0)) || at.x > milli_fp(UM(m.x1)) || at.y < milli_fp(UM(m.y0)) || at.y > milli_fp(UM(m.y1)) || at.z < milli_fp(UM(m.z0)) || at.z > milli_fp(UM(m.z1))) continue;
+            const Vec3fp to{ at.x + milli_fp(UM(m.dx)), at.y, at.z + milli_fp(UM(m.dz)) };
+            if (in_world(e)) physics().teleport(e, to, game::W_entities().local(e).rot);
+            else game::W_entities().local(e).pos = to;
+            ++went;
+            break;
+        }
+    }
+    for (u32 i = 0, n = T.player >= 0 ? comps.instance_count(u32(T.player)) : 0; i < n; ++i) {
+        const int e = comps.instance_entity(u32(T.player), i);
+        if (!in_world(e)) continue;
+        const Vec3fp at = world_pos(e);
+        for (const Moved& m : MOVED)                                           // (a metre round where it is now: its chairs stand there)
+            if (at.x > milli_fp(UM(m.x0 + m.dx - 1000)) && at.x < milli_fp(UM(m.x1 + m.dx + 1000)) && at.z > milli_fp(UM(m.z0 + m.dz - 1000)) && at.z < milli_fp(UM(m.z1 + m.dz + 1000)) &&
+                at.y < milli_fp(UM(m.y1)) && step_clear(e)) { ++went; break; }
+    }
+    return went;
+}
 // A WHEEL A KEEPER HAS TURNED KEEPS ITS OLD PLACE IN A SAVE (its turn is its transform): where its stand or wall was put right
 // since, it goes where this build has it, its face as it was left. The rest take the build's place by themselves
 int reseat_wheels() {
@@ -389,7 +423,11 @@ void reseat_shelved(SaveLoadReport& r) {
         const auto& w = game::W_entities().world(it->slot).rot;
         const i64 dot = (i64(fp_milli(q.x)) * fp_milli(w.x) + i64(fp_milli(q.y)) * fp_milli(w.y) + i64(fp_milli(q.z)) * fp_milli(w.z) +
                          i64(fp_milli(q.w)) * fp_milli(w.w)) / 1000;
-        const bool turned = dot < 996 && dot > -996;
+        // (to the quaternions' own lengths: a pose the scene keeps to thousandths is not quite of length 1 -- the toppled case's,
+        //  (0.049, 0.049, 0.705, 0.705), dotted with itself is 0.996 -- and a book on it is not turned for that)
+        const i64 len = i64(std::sqrt(double(i64(fp_milli(q.x)) * fp_milli(q.x) + i64(fp_milli(q.y)) * fp_milli(q.y) + i64(fp_milli(q.z)) * fp_milli(q.z) + i64(fp_milli(q.w)) * fp_milli(q.w)) *
+                                      double(i64(fp_milli(w.x)) * fp_milli(w.x) + i64(fp_milli(w.y)) * fp_milli(w.y) + i64(fp_milli(w.z)) * fp_milli(w.z) + i64(fp_milli(w.w)) * fp_milli(w.w))) / 1000.0);
+        const bool turned = dot * 1000 < 996 * len && dot * 1000 > -996 * len;
         if (mx * mx + my * my + mz * mz > 30 * 30 || turned) { seat_quiet(ie, it->slot); ++r.reseated; }
     }
 }
@@ -430,6 +468,7 @@ SaveLoadReport save_after_load(int file_version) {
     if (lib) lib->layout_hash = now;
     hud_gains_forget();
     bring_out_strays();
+    follow_moved_furniture();
     marks_after_load();
     lay_boards();
     reseat_wheels();

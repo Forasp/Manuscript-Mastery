@@ -79,6 +79,7 @@ struct ItemDef {
     bool needs_identify = true;  // the stratum is unknown until read (cataloguing puzzle)
     const char* mystery = "";       // a mystery-graph link, carried for the writing pipeline
     int32_t weight_milli = 1000; // 1000 = an ordinary book
+    uint8_t hold = 0;            // a HoldKind it states itself (data "hold": a HOLD_NAMES), 0: by its size (logic/hold.h)
     // ---- knowledge (GDD §4.12) ----
     static constexpr int TEACH_CAP = 12;
     int32_t teaches[TEACH_CAP] = {};   // fact indices its text teaches
