@@ -401,6 +401,17 @@ def build_spiral_iron(coll, hatch=False, name='SM_Stair_Spiral_Iron'):
         pts = [Vector((rr * math.cos(t), rr * math.sin(t), z)) for rr in (0.0, R) for t in a for z in (i * rise, (i + 1) * rise)]
         mm.collider_hull(f'COL_{name[3:]}_{i}', pts, coll)
     mm.collider_box(f'COL_{name[3:]}_Column', (-0.07, -0.07, 0), (0.07, 0.07, H - 0.11 if hatch else H + 1.0), coll)
+    # the rail stops a body (it was only to look at, and where the treads stand out over a gallery's edge, as in Flett's
+    # Shelves, their outer side dropped 4 to 10 m): a slab along each tread's outer edge, from its top to the rail's;
+    # the way on at the first tread's front and off over the last's back stays open
+    for i in range(n - 1 if hatch else n):
+        z = (i + 1) * rise
+        post = min(0.95, H - 0.11 - z) if hatch else 0.95
+        if post <= 0.05:
+            continue
+        a = [2 * math.pi * 0.85 * (i + f) / n for f in (0.0, 0.5, 1.0)]
+        mm.collider_hull(f'COL_{name[3:]}_Rail_{i}', [Vector((rr * math.cos(t), rr * math.sin(t), zz)) for rr in (R - 0.07, R)
+                                                        for t in a for zz in (z, z + post + 0.02)], coll)
     ta = 2 * math.pi * 0.85
     mm.socket('SOCKET_StairTop', (R * 0.6 * math.cos(ta), R * 0.6 * math.sin(ta), H), coll, rise=H,
               note='walkable: one collider per tread (a climb volume is no longer needed)')
