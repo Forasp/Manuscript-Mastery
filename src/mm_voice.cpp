@@ -110,6 +110,7 @@ struct Seen {
     int held = -1;                                     // the thing in hand
     int place_serial = 0, solved = 0;
     float since_slow = 1e9f;
+    int entry_room = -1; float entry_wait = 0.f;       // the room last come into, and how long its entrance has been waiting
 };
 Seen g_seen;
 
@@ -165,6 +166,7 @@ bool at_place(size_t g, const VoiceGroup& G, const Vec3fp& me, int room, i64* ab
     bool near_now = false;
     *above = 0;
     if (G.room != room) return false;
+    if (G.entrance) return true;
     for (int e : g_seen.near_[g]) {
         if (!game::W_entities().is_object(e)) continue;
         const Vec3fp at = world_pos(e);
@@ -175,7 +177,7 @@ bool at_place(size_t g, const VoiceGroup& G, const Vec3fp& me, int room, i64* ab
     return near_now;
 }
 
-void watch(const VoiceData& d, const PlayerState& p, const LibraryState& lib, int room, float dt) {
+void watch(const VoiceData& d, const PlayerState& p, const LibraryState& lib, int room, float dt, bool arriving) {
     Narration& n = narration();
     // a book closed (the key, or walked away from it)
     if (p.reading != g_seen.reading) {
@@ -201,13 +203,18 @@ void watch(const VoiceData& d, const PlayerState& p, const LibraryState& lib, in
     if (g_seen.since_slow < 250.f) return;
     const float step = g_seen.since_slow > 1000.f ? 1000.f : g_seen.since_slow;
     g_seen.since_slow = 0.f;
+    // A ROOM'S ENTRANCE waits for the journey's fade and the message that came with the room: its clock starts after them
+    // (but not for ever: messages can follow one another)
+    if (room != g_seen.entry_room) { g_seen.entry_room = room; g_seen.entry_wait = 0.f; }
+    const bool hold = arriving && g_seen.entry_wait < 20000.f;
+    if (hold) g_seen.entry_wait += step;
     const Vec3fp me = world_pos(g_body);
     for (size_t g = 0; g < d.groups.size(); ++g) {
         const VoiceGroup& G = d.groups[g];
         if (G.kind == VOICE_PLACE) {
             i64 above = 0;
             const bool near_now = at_place(g, G, me, room, &above);
-            n.place(int(g), near_now, int(above / UM(1)), step, g_world);
+            n.place(int(g), near_now, int(above / UM(1)), G.entrance && near_now && hold ? 0.f : step, g_world);
         } else if (G.kind == VOICE_EVENT) {
             if (G.when >= 0) {
                 const bool holds = world_cond(G.when);
@@ -285,7 +292,7 @@ void voice_frame(float dt_ms, bool message_up) {
     const int solved = solved_count();
     f.puzzle = solved != g_seen.solved || (u && (u->kind == UK_STATION || u->kind == UK_WHEEL || u->kind == UK_BELL));
     g_seen.solved = solved;
-    if (f.running) watch(d, *p, *lib, room, dt_ms);
+    if (f.running) watch(d, *p, *lib, room, dt_ms, message_up || v.fade > 0.05f);
     Narration& n = narration();
     const bool was = n.speaking();
     // ITS KEY: Backspace, or the pad's View once no message is up for it to skip
@@ -305,7 +312,7 @@ bool voice_speaking() { return narration().speaking(); }
 
 // ---- for tests and tools ----
 const char* voice_state_text() {
-    static char s[512];
+    static char s[768];
     const VoiceData& d = catalog().voice;
     const Narration& n = narration();
     const int l = n.line(), w = n.waiting();
@@ -315,6 +322,13 @@ const char* voice_state_text() {
     std::snprintf(s, sizeof(s), "enabled %d, on %d, lines %d, saying %s, waiting %s (%d), since %.0f, quiet %.0f, heard %d, version %d", int(g_enabled),
                   int(voice_on()), int(d.lines.size()), l >= 0 ? d.lines[size_t(l)].id.c_str() : "-",
                   w >= 0 ? d.groups[size_t(w)].id.c_str() : "-", n.queued(), double(n.since_ms()), double(n.quiet_for_ms()), heard, p ? int(p->voice_version) : 0);
+    // where: the keeper's room, the line's group and its room, how it stands, and whether the keeper is busy
+    const int room = g_body >= 0 ? room_idx_at(world_pos(g_body)) : -1, lg = n.line_group();
+    const int lroom = lg >= 0 ? d.groups[size_t(lg)].room : -1;
+    const auto room_id = [](int r) { return r >= 0 && r < catalog().room_count ? catalog().rooms[r].id : "-"; };
+    const size_t at = std::strlen(s);
+    std::snprintf(s + at, sizeof(s) - at, ", room %s, group %s in %s, %s, busy %d", room_id(room), lg >= 0 ? d.groups[size_t(lg)].id.c_str() : "-",
+                  room_id(lroom), l < 0 ? "-" : n.held() ? "held" : "playing", p ? int(p->reading >= 0 || any_menu_open() || cursed(*p)) : -1);
     return s;
 }
 void voice_debug_clock(float since_ms, float quiet_ms) { narration().debug_clock(since_ms, quiet_ms); }
@@ -334,7 +348,7 @@ int voice_places_found(const char** missing) {         // how many places have s
     int n = 0;
     for (size_t g = 0; g < d.groups.size(); ++g) {
         const VoiceGroup& G = d.groups[g];
-        bool ok = G.kind == VOICE_PLACE ? !g_seen.near_[g].empty() : G.use_of.empty() || g_seen.used[g] >= 0;
+        bool ok = G.kind == VOICE_PLACE ? G.entrance || !g_seen.near_[g].empty() : G.use_of.empty() || g_seen.used[g] >= 0;
         for (int e : g_seen.near_[g]) ok = ok && room_idx_at(world_pos(e)) == G.room;      // (each in its own room)
         if (ok && G.kind == VOICE_PLACE) ++n;
         if (!ok && missing) *missing = G.id.c_str();
