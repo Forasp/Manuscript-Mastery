@@ -43,6 +43,32 @@ static void doors_check() {
     const auto why_now = [&]() { static char why[480]; return std::string(door_reason(door, why, sizeof(why))); };
     CHECK_EQ(int(door_shut(door)), int(DOOR_LOCKED));
     CHECK(hover());
+    // ---- RIGHT UP AT IT: 0.3, 0.6 and 0.9 m from its middle (inside its pick sphere), the door is aimed at when faced, and never when
+    //      the player has turned aside or away ----
+    {
+        const float ax = X(g_pl, 0) - X(door, 0), az = X(g_pl, 2) - X(door, 2), al = std::max(0.01f, std::hypot(ax, az));
+        int faced = 0, aside = 0;
+        for (const float dist : { 0.3f, 0.6f, 0.9f }) {
+            put_player3(X(door, 0) + ax / al * dist, X(g_pl, 1), X(door, 2) + az / al * dist);
+            ticks(2);
+            const float ex = X(g_pl, 0), ey = X(g_pl, 1) + P(g_pl)->eye_cur / 1000.f, ez = X(g_pl, 2);
+            const float dx = X(door, 0) - ex, dy = X(door, 1) + 1.2f - ey, dz = X(door, 2) - ez;
+            const int yaw = int(std::atan2(dx, dz) * 1000.f), pitch = int(std::atan2(-dy, std::sqrt(dx * dx + dz * dz)) * 1000.f);
+            look_set(yaw, pitch);
+            ticks(3);
+            const bool at = frame_view().target == door;
+            faced += at;
+            std::printf("  (%.1f m from the door's middle, %.2f m from it as the body stands: faced, %s)\n", dist, std::hypot(X(g_pl, 0) - X(door, 0), X(g_pl, 2) - X(door, 2)), at ? "aimed at" : "NOT aimed at");
+            for (const int turn : { 1571, 3142, -1571 }) {           // (a quarter turn each way, and away)
+                look_set(yaw + turn, 0);
+                ticks(3);
+                aside += frame_view().target == door;
+            }
+        }
+        CHECK_EQ(faced, 3);
+        CHECK_EQ(aside, 0);
+        CHECK(hover());                                         // (and from 1.8 m, as before)
+    }
     const std::string line = play::debug_text();
     if (line.find("(locked)") == std::string::npos) std::printf("  (the hover: \"%s\")\n", line.c_str());
     CHECK(line.find("(locked)") != std::string::npos && line.find("[F] examine") != std::string::npos && line.find("go through") == std::string::npos);

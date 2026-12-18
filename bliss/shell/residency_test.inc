@@ -130,7 +130,7 @@ static int residency_run(bool on, int grace, std::vector<u64>* hashes, std::vect
     if (on) {
         if (g_comps.instance_count(u32(T_COLLIDER)) || g_comps.instance_count(u32(T_RIGIDBODY)) || g_comps.instance_count(u32(T_JOINT)))
             return fail("the load put " + std::to_string(g_comps.instance_count(u32(T_COLLIDER))) + " colliders in the pool");
-        if (bliss_physics_stored_rooms() != ROOMS) return fail("the load stored " + std::to_string(bliss_physics_stored_rooms()) + " rooms, wanted every one");
+        if (bliss_physics_stored_regions() != ROOMS) return fail("the load stored " + std::to_string(bliss_physics_stored_regions()) + " rooms, wanted every one");
     } else if (!g_comps.instance_count(u32(T_COLLIDER))) return fail("residency off: the load put nothing in the pools");
     g_engine.reset_sim();
     auto tick_once = [&]() { const u64 t0 = g_engine.current_tick(); for (int k = 0; k < 8 && g_engine.current_tick() == t0; ++k) bliss_frame(dt); };
@@ -142,12 +142,12 @@ static int residency_run(bool on, int grace, std::vector<u64>* hashes, std::vect
     if (on) {
         for (int r = 1; r < ROOMS; ++r) if (!stored(r)) return fail("room " + std::to_string(r) + " not stored after the grace");
         if (stored(0)) return fail("the occupied room was not loaded");
-        if (bliss_physics_live_rooms() != 1) return fail("live rooms " + std::to_string(bliss_physics_live_rooms()) + ", wanted 1");
+        if (bliss_physics_live_regions() != 1) return fail("live rooms " + std::to_string(bliss_physics_live_regions()) + ", wanted 1");
         u32 out0 = 0;
         for (u32 i = 0, n = g_comps.instance_count(u32(T_COLLIDER)); i < n; ++i)
             if (region_of(g_comps.instance_entity(u32(T_COLLIDER), i)) != rooms[0]) ++out0;
         if (out0) return fail(std::to_string(out0) + " colliders of stored rooms are in the pool");
-    } else if (bliss_physics_stored_rooms()) return fail("residency off stored a room");
+    } else if (bliss_physics_stored_regions()) return fail("residency off stored a room");
     // 10. the drawer's parts sleep with room 1, stored or only dormant, and are not drawn
     auto parts_asleep = [&](bool want) {
         region_gate();
@@ -163,11 +163,11 @@ static int residency_run(bool on, int grace, std::vector<u64>* hashes, std::vect
     if (on && stored(1)) return fail("room 1 not loaded when entered");
     go(1, 2);
     run_ticks(2);
-    if (on && (bliss_physics_live_rooms() != 3 || bliss_physics_grace_rooms() != 1))   // rooms 1 and 2 occupied, room 0 in its grace
-        return fail("live " + std::to_string(bliss_physics_live_rooms()) + ", in grace " + std::to_string(bliss_physics_grace_rooms()) + ": wanted 3 and 1");
+    if (on && (bliss_physics_live_regions() != 3 || bliss_physics_grace_regions() != 1))   // rooms 1 and 2 occupied, room 0 in its grace
+        return fail("live " + std::to_string(bliss_physics_live_regions()) + ", in grace " + std::to_string(bliss_physics_grace_regions()) + ": wanted 3 and 1");
     run_ticks(grace + 3);
     if (on && stored(1)) return fail("room 1 stored while a player is still in it");
-    if (on && bliss_physics_grace_rooms() != 0) return fail("a room still in its grace after it ran out");
+    if (on && bliss_physics_grace_regions() != 0) return fail("a room still in its grace after it ran out");
     go(0, 2);                                            // the last one leaves: stored after exactly the grace
     run_ticks(grace - 1);
     if (on && stored(1)) return fail("room 1 stored before the grace ran out");
@@ -211,7 +211,7 @@ static int residency_run(bool on, int grace, std::vector<u64>* hashes, std::vect
         walk(ha);
         std::memcpy(g_bsav, snap.data(), snap.size());
         if (!bliss_snapshot_restore(int(snap.size()))) return fail(std::string("the snapshot did not restore: ") + bliss_snapshot_error());
-        if (bliss_physics_stored_rooms() != 2) return fail("the restored snapshot holds " + std::to_string(bliss_physics_stored_rooms()) + " stored rooms, not 2");
+        if (bliss_physics_stored_regions() != 2) return fail("the restored snapshot holds " + std::to_string(bliss_physics_stored_regions()) + " stored rooms, not 2");
         g_entities.local(players[0]) = p0; g_entities.local(players[1]) = p1;
         walk(hb);
         if (ha != hb) {
@@ -578,7 +578,7 @@ static int residency_test() {
             std::fprintf(stderr, "residency: FAILED: book %zu is not where a run without residency has it\n", i);
             return 1;
         }
-    if (bliss_physics_stored_rooms()) { std::fprintf(stderr, "residency: FAILED: residency off left a room stored\n"); return 1; }
+    if (bliss_physics_stored_regions()) { std::fprintf(stderr, "residency: FAILED: residency off left a room stored\n"); return 1; }
     if (residency_save_check(GRACE, &why)) { std::fprintf(stderr, "residency: FAILED (saves): %s\n", why.c_str()); return 1; }
     if (residency_roundtrip(false, GRACE, &why)) { std::fprintf(stderr, "residency: FAILED (a save round trip, residency OFF: the control): %s\n", why.c_str()); return 1; }
     if (residency_roundtrip(true, GRACE, &why)) { std::fprintf(stderr, "residency: FAILED (a save round trip): %s\n", why.c_str()); return 1; }

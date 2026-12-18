@@ -52,8 +52,8 @@ file, so no host re-encodes it.
 (`docs/lighting.md` ▸ Room-by-room streaming).
 
 **The layout.** The export asks the engine, scene by scene, which room uses each mesh, material
-(with its maps) and clip, and which rooms a Portal joins (`bliss_render_asset_rooms`,
-`bliss_render_room_links`, `bliss_render_room_will_wake`). Then:
+(with its maps) and clip, and which rooms a Portal joins (`bliss_render_asset_regions`,
+`bliss_render_region_links`, `bliss_render_region_will_wake`). Then:
 - every file goes with the nearest room that uses it, counted in portals from the start scene's
   awake rooms; what is under no room counts as the start;
 - among rooms equally far, or where a game joins its rooms by doors of its own and the scene has
@@ -119,7 +119,7 @@ the median of each step.
   - Reading every piece at once took all six connections Edge gives a host, and the start scene's
     own read queued behind them (8.5 s at 25 Mbps).
 - **The render stream's exports compose the world once per change.** `bliss_render_asset_wants`,
-  `bliss_render_room_wanted` and the export's queries each ran `update_world()` on every call. The
+  `bliss_render_region_wanted` and the export's queries each ran `update_world()` on every call. The
   audio prewarm called one per AudioSource, which cost 168 ms on the house. They now share one
   composition, keyed on the frame, the tick, the object count and the world's own compose count
   (`wants_compose`, `shell/render_stream.inc`).
@@ -564,7 +564,15 @@ refused:
 - the game, and the build: the project and engine commits and the export time;
 - the time, the browser and its version, the screen;
 - the renderer and the WebGPU adapter (vendor, architecture, device), the WebGL2 renderer;
+- **Graphics**: the GPU in use (its model, and "built-in" for a laptop's integrated one), the tier and why
+  the auto-detect picked it, the first-run benchmark's steps, the render scale, the cap and the display's
+  step (▸ lighting.md, The auto-detect and the benchmark);
 - the JS and engine heaps, the tick, the recent errors and the last 300 log lines.
+
+**On demand** (2026-12-17): `?details=1` on the page shows the report over the running game, with Keep
+playing to close it (nothing is saved, the game goes on), so a player with a slow game can send the same
+report as one with an error. On a built-in GPU it adds the line for a laptop with two GPUs (Windows'
+Graphics settings). A game can open it too: `blissGraphics.details()`.
 
 It is **scrubbed**: query strings and fragments are dropped from every URL (room codes), e-mail
 addresses and long hex tokens are replaced, and lines are cut at 400 characters. It is never sent

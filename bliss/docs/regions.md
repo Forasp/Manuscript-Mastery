@@ -5,7 +5,7 @@ The model is `engine/scene/region.h`; the passes that honour it are in `shell/ma
 game-facing calls are in `game/world_api.h` ▸ *regions*.
 
 A game's world can be many big rooms (186 m² and up, several floors). They are separate, distant
-places in **one scene**, joined by portal doors (`docs/rooms.md`). **Only occupied rooms simulate
+places in **one scene**, joined by portal doors (`docs/portals.md`). **Only occupied rooms simulate
 and render.** A `Region` component makes its object's subtree one room. At any tick each Region
 is **awake** or **dormant**.
 
@@ -78,7 +78,7 @@ fp (`region_box_contains`), because it decides sim state.
 
 **`RegionOccupant`** (`enabled`, default 1000, SERIALIZED) goes on whatever keeps an auto room
 awake: a player's avatar, a companion, a ghost that must keep haunting.
-`world_region_set_occupant` attaches it. A `Follower` is not an occupant (`docs/rooms.md` ▸
+`world_region_set_occupant` attaches it. A `Follower` is not an occupant (`docs/portals.md` ▸
 Followers).
 
 Both are engine components appended after `ConvexHull` and `hash_only_if_present`, so a scene

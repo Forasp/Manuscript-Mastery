@@ -6,7 +6,8 @@
 //   3. it is asked for only while the game asks, and an ask after a pause starts over;
 //   4. a scene load, another scene beside it, a snapshot restore (waiting, then laid) each start it over;
 //   5. so does a jump of the camera, and a small move does not;
-//   6. world_view_covered holds for the frame it was said in, and no longer.
+//   6. world_regions_ready, the same for all of the regions drawn: 1, 2, 3 and a restore as above, its counts, and no camera in it.
+//   7. world_view_covered holds for the frame it was said in, and no longer.
 
 static int view_ready_test() {
     using namespace game;
@@ -64,7 +65,32 @@ static int view_ready_test() {
     if (until(1) < 0) return fail("the new place: never ready");
     look(30.f, 1.5f);
     if (world_view_ready()) return fail("the camera turned round, still ready");
-    // 6. the view covered
+    // 6. the room
+    auto rframe = [](int d, int t) { bliss_frame(16.0); if (bliss_regions_asked()) bliss_regions_judge_set(d >= t, d, t); };
+    auto runtil = [&](int d, int t) { for (int k = 0; k < 10; ++k) { if (world_regions_ready(nullptr, nullptr)) return k; rframe(d, t); } return -1; };
+    int d = -1, t = -1;
+    if (world_regions_ready(&d, &t) || d != 0 || t != 0) return fail("the room at the first ask: ready, or counted already");
+    rframe(3, 8);
+    if (world_regions_ready(&d, &t) || d != 3 || t != 8) return fail("the room, 3 of 8: " + std::to_string(d) + " of " + std::to_string(t));
+    if (runtil(7, 8) >= 0) return fail("the room with one missing: ready");
+    if (runtil(8, 8) != 3) return fail("the room in: not after three good frames");
+    look(-30.f, 3.f);
+    if (!world_regions_ready(nullptr, nullptr)) return fail("the camera turned, and the room started over");
+    rframe(7, 8);
+    if (world_regions_ready(nullptr, nullptr)) return fail("something more wanted, the room still ready");
+    if (runtil(8, 8) < 0) return fail("the room in again: never ready");
+    for (int k = 0; k < 12; ++k) rframe(8, 8);
+    if (bliss_regions_asked()) return fail("the room still judged with nobody asking");
+    if (world_regions_ready(&d, &t) || t != 0) return fail("the room, an ask after a pause answered from before it");
+    if (runtil(8, 8) < 0) return fail("the room after a pause: never ready");
+    const int world = bliss_view_world();
+    world_snapshot_restore(snap.data(), len);
+    if (world_regions_ready(nullptr, nullptr)) return fail("a restore waits, the room ready");
+    bliss_frame(16.0);
+    if (bliss_view_world() == world) return fail("a restored world has the number of the one before");
+    if (world_regions_ready(&d, &t) || t != 0) return fail("a restored world, its room answered from the one before");
+    if (runtil(8, 8) < 0) return fail("a restored world: the room never ready");
+    // 7. the view covered
     bliss_frame(16.0);
     if (bliss_view_covered()) return fail("covered, and nobody said so");
     world_view_covered();
@@ -72,7 +98,8 @@ static int view_ready_test() {
     bliss_frame(16.0);
     if (bliss_view_covered()) return fail("still covered a frame after it was last said");
     bliss_view_judged(0);
+    if (!world_regions_ready(&d, &t) || t != 0) return fail("a shell that does not judge: the room not ready");
     std::printf("view-ready OK: true natively; judged: three good frames, off at a bad one, only while asked; a load, "
-                "a restore and a camera jump start it over\n");
+                "a restore and a camera jump start it over; the room: the same without the camera, and counted\n");
     return 0;
 }

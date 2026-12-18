@@ -821,7 +821,7 @@ bool world_region_resident(int region) {
 BLISS_EXPORT void bliss_residency_set(int on, int grace_ticks) { game::world_residency_set(on != 0, grace_ticks); }
 BLISS_EXPORT int bliss_region_resident(int region) { return game::world_region_resident(region) ? 1 : 0; }
 // rooms whose physics is resident now (every Region not stored); the co-op soak fails above 4
-BLISS_EXPORT int bliss_physics_live_rooms() {
+BLISS_EXPORT int bliss_physics_live_regions() {
     if (T_REGION < 0) return 0;
     int n = 0;
     const u32 T = u32(T_REGION), c = g_comps.instance_count(T);
@@ -831,7 +831,7 @@ BLISS_EXPORT int bliss_physics_live_rooms() {
 // ...of which, rooms nobody is in, inside their grace (resident until it runs out: the design rule keeps a room a
 // player just left, so four players splitting from one room into four hold five for the grace's length).
 // The steady state is live - grace <= 4.
-BLISS_EXPORT int bliss_physics_grace_rooms() {
+BLISS_EXPORT int bliss_physics_grace_regions() {
     if (T_REGION < 0 || !g_res_on) return 0;
     int n = 0;
     const u32 T = u32(T_REGION), c = g_comps.instance_count(T);
@@ -841,7 +841,7 @@ BLISS_EXPORT int bliss_physics_grace_rooms() {
     }
     return n;
 }
-BLISS_EXPORT int bliss_physics_stored_rooms() {
+BLISS_EXPORT int bliss_physics_stored_regions() {
     int n = 0;
     for (const ResidencyRoom& r : g_res_rooms) if (r.stored) ++n;
     return n;

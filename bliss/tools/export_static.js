@@ -196,17 +196,17 @@ async function exportStatic({ project, engineDir, out, zip = null, packMb = null
     // packs can be laid out room by room (an engine without these exports packs by type, as before)
     const sceneRooms = [];
     const onScene = (M, id) => {
-      if (!M._bliss_render_asset_rooms) return;
+      if (!M._bliss_render_asset_regions) return;
       const str = i => M.UTF8ToString(M._bliss_table_str(i));
       const nameOf = e => M.UTF8ToString(M._bliss_object_name(e));
       const uses = [], links = [], ids = new Set();
-      let p = M._bliss_render_asset_rooms() >> 2;
+      let p = M._bliss_render_asset_regions() >> 2;
       for (let k = 0, n = M.HEAP32[p]; k < n; k++) {
         const room = M.HEAP32[p + 3 + 3 * k];
         uses.push({ name: str(M.HEAP32[p + 1 + 3 * k]), kind: M.HEAP32[p + 2 + 3 * k], room });
         if (room >= 0) ids.add(room);
       }
-      p = M._bliss_render_room_links() >> 2;
+      p = M._bliss_render_region_links() >> 2;
       for (let k = 0, n = M.HEAP32[p]; k < n; k++) {
         const a = M.HEAP32[p + 1 + 2 * k], c = M.HEAP32[p + 2 + 2 * k];
         links.push([a, c]); ids.add(a); ids.add(c);
@@ -219,7 +219,7 @@ async function exportStatic({ project, engineDir, out, zip = null, packMb = null
       for (const r of ids) {
         names.set(r, nameOf(r));
         at.set(r, [0, 1, 2].map(a => M._bliss_object_get_pos_milli(r, a) / 1000));
-        if (M._bliss_render_room_will_wake(r)) awake.add(r);
+        if (M._bliss_render_region_will_wake(r)) awake.add(r);
       }
       sceneRooms.push({ id, uses, links, names, awake, at });
     };
@@ -398,8 +398,15 @@ async function exportStatic({ project, engineDir, out, zip = null, packMb = null
       if (list.length && gone.length > list.length * 0.1)
         log(`warning: ${Math.round(gone.length / list.length * 100)} % of the first-load list no longer exists: record it again (docs/shipping.md > Packs and the first load)`);
     }
+    // A ROOM'S BIG THINGS FIRST (2026-12-18): within a room, its meshes by reach (the index's mesh_info), the largest first,
+    // after its scenes and materials, so its first pack holds what fills the view and the loose books come last
+    const meshInfo = idx.mesh_info || {};
+    const within = r => {
+      const m = /^published\/assets\/(.+)\.bmesh$/.exec(r), info = m && meshInfo[m[1]];
+      return info ? '1' + String(9999999 - Math.min(9999999, Math.round(info[1] * 1000))).padStart(7, '0') + r : '0' + r;
+    };
     const key = r => bootFile(r) ? [0, 0, 0, '', 0, r] : firstAt.has(r) ? [1, firstTier(r), firstAt.get(r), '', 0, r]
-      : home.has(r) ? [2, home.get(r).order, home.get(r).space, home.get(r).room, typeTier(r), r]
+      : home.has(r) ? [2, home.get(r).order, home.get(r).space, home.get(r).room, typeTier(r), within(r)]
       : [3, typeTier(r), 0, '', 0, r];
     // what a pack may hold: the boot files, the first load, one room's files, or the rest
     const section = r => { const k = key(r); return k[0] === 2 ? (late(r) ? '2 late ' : '2 ') + k[3] : k[0] === 1 ? (k[1] > 3 ? '1 late' : '1') : String(k[0]); };

@@ -264,7 +264,7 @@ def main():
             books[v["work"]].append(b)
     works = {}
     for m in man:
-        if "work" not in m:
+        if "work" not in m or m["id"] in named:      # (a hand rule has it: a book does not use it up first)
             continue
         w = works.setdefault(m["work"], {"id": m["work"], "room": m["room"], "books": books[m["work"]], "lines": []})
         u = {"line": m["id"]}

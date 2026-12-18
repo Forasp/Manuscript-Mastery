@@ -1,4 +1,4 @@
-# Bliss Engine — rooms: regions, portals, room acoustics
+# Bliss Engine — portals, followers and acoustics between regions
 
 Rooms are **big**
 (186 m² and up, several floors, rooms within rooms) and **separate, distant places in one scene,
@@ -7,7 +7,7 @@ joined by portal doors**. Going through a door moves you to the matching door in
 bit of its state, and carries on from there when someone comes back.
 
 Three parts. Regions are **docs/regions.md** (`engine/scene/region.h`, `shell/main.cpp`); portals,
-followers and room acoustics are `shell/rooms.inc`:
+followers and room acoustics are `shell/portals.inc`:
 
 | part | what | sim or presentation |
 |---|---|---|

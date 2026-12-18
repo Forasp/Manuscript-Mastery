@@ -673,7 +673,9 @@ void hud_frame(int, HudState* h, float dt_ms) {
     g_hud_body = v.player;
     if (h->fade >= 0) {                        // a portal journey: up from black (src/mm_player.cpp)
         static float shown = -1.f;
-        if (v.fade != shown) { game::world_ui_set(h->fade, bliss::UIF_BG_A, v.fade); shown = v.fade; }
+        // (the black stands over the pause card and Settings: with one of them up it goes, and their shade is the black, below)
+        const float black = pause_card_open() || sound_panel_open() ? 0.f : v.fade;
+        if (black != shown) { game::world_ui_set(h->fade, bliss::UIF_BG_A, black); shown = black; }
     }
     audio_frame(v.player, dt_ms);              // cues the sim named, the room's music and tone, footsteps
     pet_audio_frame();                         // Novel's paws
@@ -1514,8 +1516,11 @@ void hud_frame(int, HudState* h, float dt_ms) {
             // SETTINGS HAS THE PAUSE'S DIM BEHIND IT, from the title as from the pause card: the pause's full-screen shade
             // stays up over the HUD and the world, and only its card stands aside
             const bool settings = sound_panel_open();
-            ui(N(N_PAUSE), bliss::UIF_VISIBLE, settings || (pause_card_open() && !controls_open()) ? 1.f : 0.f);
-            ui(g_pause_card_id, bliss::UIF_VISIBLE, settings ? 0.f : 1.f);
+            // (and behind Controls while a door's black waits for its room: that card has no shade of its own)
+            const bool under_controls = controls_open() && v.fade > 0.f;
+            ui(N(N_PAUSE), bliss::UIF_VISIBLE, settings || (pause_card_open() && (!controls_open() || under_controls)) ? 1.f : 0.f);
+            ui(g_pause_card_id, bliss::UIF_VISIBLE, settings || under_controls ? 0.f : 1.f);
+            ui(N(N_PAUSE), bliss::UIF_BG_A, v.fade > 0.62f ? v.fade : 0.62f);      // (0.62: as tools/hud_ops.py has it)
             {   // ...AND FROM THE TITLE, THE TITLE'S PICTURE: the title screen stands aside for Settings, and it is what covers
                 // the house while that still loads (a bare wall, an unfinished room, the HUD of a game not begun). Its picture
                 // stands here instead, darkened, over the shade and the HUD and under the Settings card
@@ -1665,7 +1670,7 @@ void hud_frame(int, HudState* h, float dt_ms) {
                 if (e < 0) return;
                 game::world_ui_set(e, f, c[0]); game::world_ui_set(e, f + 1, c[1]); game::world_ui_set(e, f + 2, c[2]); game::world_ui_set(e, f + 3, a);
             };
-            static int said_loading = 0;                   // Continue's note is "Loading" while its save is on its way
+            static int said_loading = 0, said_row = 0;     // the note of the row pressed is "Loading" while its save, or its room, is on its way
             static char continue_note[160] = "";
             if (!texts) {                                  // the words, once
                 texts = true;
@@ -1751,16 +1756,26 @@ void hud_frame(int, HudState* h, float dt_ms) {
             }
             const bool loading = title_loading();
             const char* failed = loading || quick_save_version_now() > MM_SAVE_VERSION ? nullptr : title_load_failed();
-            const int says = loading ? 1 : failed ? 2 + failed[0] + int(std::strlen(failed)) : 0;
-            if (says != said_loading) {
+            const int lrow = loading ? title_loading_row() : 0, pct = loading ? title_loading_percent() : -1;
+            const int says = loading ? -2 - pct : failed ? 2 + failed[0] + int(std::strlen(failed)) : 0;
+            if (says != said_loading || lrow != said_row) {
                 char b[160];
-                if (loading) { set_text(row_n[0], text_of(b, sizeof(b), "title_menu.rows.continue_loading", "Loading\xE2\x80\xA6")); }
+                if (said_loading < 0 && said_row > 0 && lrow != said_row) set_text(row_n[said_row], "");
+                if (loading) {
+                    char p[40] = "";
+                    const char* word = text_of(b, sizeof(b), "title_menu.rows.continue_loading", "Loading\xE2\x80\xA6");
+                    if (pct >= 0) std::snprintf(p, sizeof(p), " %d%%", pct);
+                    char line[208];
+                    std::snprintf(line, sizeof(line), "%s%s", word, p);
+                    set_text(row_n[lrow], line);
+                }
                 else set_text(row_n[0], failed ? failed : continue_note);   // (the message says it in full, for a few seconds; the row keeps it)
                 said_loading = says;
+                said_row = lrow;
             }
             const int sel = title_sel(), cs = title_card();
             for (int k = 0; k < 7; ++k) {
-                const bool en = title_row_enabled(k) && (!loading || k == 0);
+                const bool en = title_row_enabled(k) && (!loading || k == lrow);
                 // (Quit: desktop builds; Join co-op: where co-op is offered, coop_offered)
                 if (rows[k] >= 0) game::world_ui_set(rows[k], bliss::UIF_VISIBLE, k == 6 || (k == 3 && !coop_offered()) ? 0.f : 1.f);
                 const bool on = en && k == sel && cs < 0 && !title_credits();

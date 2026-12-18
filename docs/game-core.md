@@ -891,7 +891,8 @@ each a subtree under its root object. **Doors are portals**: an
 `MMDoor` end names writing's door graph (`writing/rooms.md` "Door graph", imported as
 `doors.json`); taking it (the take key) checks the graph's lock and puts the body at the other
 end with the engine's `world_teleport` (the hold carried across), facing into that room, what it
-carries with it; the frame turns the eyes and fades up from black (0.45 s). Audio's portal
+carries with it; the frame turns the eyes and fades up from black (0.45 s) once the room
+is in (4 s at most; `src/logic/passage_fade.h`). Audio's portal
 sequence plays (`portal.oak.open`, `portal.through` at 350 ms, `portal.oak.close` at the far door
 at 900 ms). Sealed doors and doors into rooms the slice does not have say so.
 
@@ -1084,7 +1085,7 @@ ruined / restored tones.
 **Big rooms** (engine): per-instance culling, LODs, a shadow budget and
 room-fitted cascades are the renderer's; the game's part is `project.json` `lighting`
 (`shadow_lights` 8 at `cube_size` 256, `shadow_updates` 4, `cull_pixels` 2, `lod_bias` 1,
-`room_fit`) and only ever having one room awake (a dormant region is not emitted). **Frame cost
+`region_fit`) and only ever having one room awake (a dormant region is not emitted). **Frame cost
 with each room awake** (`docs/perf-rooms.json`, `tools/slice_tour.js --perf`: headless Edge,
 WebGPU, 1280 × 720, 60 frames simulated and rendered back to back then the GPU drained, best of
 three; RTX 5070 Ti laptop):
