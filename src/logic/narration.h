@@ -54,6 +54,7 @@ struct VoiceGroup {
     std::vector<std::string> near_;    // objects by name: near any of them
     int32_t radius_mm = 2500, height_mm = 2500;   // level, and up or down from it
     bool entrance = false;             // the room itself, by whichever door; a game taken up in it counts, until its first line is heard
+                                       // (the room's SPOTS then wait spot_gap_ms after it, and come on the next arrival at them)
     int32_t from_above_mm = 0;         // only just come down from at least this far above it
     int32_t dwell_ms = 0, settle_ms = 0;          // stood there this long; `when` has held this long
     int32_t when = -1;                 // a place's condition; an event's: it comes to hold
@@ -67,7 +68,7 @@ struct VoiceGroup {
 };
 struct VoiceTiming {
     int32_t follow_ms = 8000, quiet_ms = 600000, calm_ms = 1500, read_ms = 3000, away_ms = 60000, hush_ms = 180000,
-            puzzle_ms = 12000, held_max_ms = 120000, fade_ms = 250;
+            puzzle_ms = 12000, held_max_ms = 120000, fade_ms = 250, spot_gap_ms = 180000;
 };
 struct VoiceData {
     std::vector<VoiceLine> lines;
@@ -142,6 +143,8 @@ public:
     bool speaking() const { return line_ >= 0; }
     bool ending_holds() const;                         // an ending's line waits or sounds
     int  line() const { return line_; }
+    int  line_group() const { return group_; }         // the group of the line sounding or held, -1 none
+    bool held() const { return paused_; }              // that line held (a book, a menu)
     int  waiting() const { return queue_.empty() ? -1 : queue_[0].group; }   // the next one's group, -1 none
     int  queued() const { return int(queue_.size()); }
     int  queued_line(int k) const { return queue_[size_t(k)].line; }
@@ -150,13 +153,17 @@ public:
     float quiet_for_ms() const { return quiet_; }
     void  debug_clock(float since, float quiet) { since_ = since; quiet_ = quiet; }
 private:
-    struct Spot { float near_ms = 0.f, away_ms = 0.f, true_ms = 0.f, above_ms = 1e9f; bool used = false, here = false, seen = false, was_true = false; int visits = 0; };
+    struct Spot { float near_ms = 0.f, away_ms = 0.f, true_ms = 0.f, above_ms = 1e9f, said_ms = 1e9f; bool used = false, here = false, seen = false, was_true = false, put_off = false; int visits = 0; };
     void end(NarrationOut& out, bool heard);
     void note_heard(NarrationOut& out);
     struct Waiting { int group, line, item, visits; float delay; };
     bool waits(int line) const;                        // it is queued, or it is the one sounding
     int  pick_again(const Waiting& q, const NarrationWorld& w) const;
     void let_go(size_t k);                             // out of the queue, unheard
+    int  entrance_of(int group) const;                 // a spot's room's entrance (a group index), -1 none
+    bool entrance_first(int entrance, const NarrationWorld& w) const;   // it is to come, sounds, or was said a short while ago
+    bool any_heard(const VoiceGroup& g, const NarrationWorld& w) const;
+    bool begun(int group, const NarrationWorld& w) const;               // a spot whose room has spoken: the keeper has been here before
     bool first_to_come(int group, const NarrationWorld& w) const;
     bool was_heard(const VoiceLine& l, const NarrationWorld& w) const;
     bool gates(const VoiceUse& u, int visits, bool before, const NarrationWorld& w) const;
@@ -170,6 +177,7 @@ private:
     bool turning_ = false;
     bool paused_ = false, marked_ = false, ducked_ = false;
     float held_ = 0.f, unheard_ms_ = 0.f;
+    bool sounded_ = false;                             // the line playing has been heard to sound (not only waited for its clip)
     std::vector<int> failed_;                          // lines whose clip could not be had (this page): not tried again
 };
 

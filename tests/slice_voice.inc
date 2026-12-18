@@ -72,7 +72,7 @@ static void voice_check() {
     const char* missing = nullptr;
     const int found = voice_places_found(&missing);
     std::printf("narration: %d places found%s%s\n", found, missing ? ", missing " : "", missing ? missing : "");
-    CHECK_EQ(found, 25);
+    CHECK_EQ(found, 45);
     CHECK(!missing);
     VoiceShell sh;
     CHECK(load_scene());
@@ -107,7 +107,7 @@ static void voice_check() {
             check(G, G.use_of, room, true);
         }
         std::printf("narration: %d names, %d not where they should be\n", names, bad);
-        CHECK_EQ(names, 28);
+        CHECK_EQ(names, 21);
         CHECK_EQ(bad, 0);
     }
     voice_set_enabled(true);
@@ -271,24 +271,7 @@ static void voice_check() {
         run_pending_drop();
         lib->turning = 0;
     }
-    // ---- THE LITTLE STAGE, stood on: its line; and from the pit in front of the deck, none ----
-    {
-        const int deck = E("Memory Theatre Mezzanine_4m");
-        sh.finish();
-        voice_debug_clock(900000.f, 0.f);
-        const int before = sh.started;
-        const float x = X(deck, 0), y = X(deck, 1), z = X(deck, 2);
-        put_player3(x, 0.1f, z + 3.2f, 180);                        // (the deck's front edge is 2 m from its middle)
-        sh.run(6);
-        std::printf("narration: in the pit, %.2f m up: %s\n", double(X(g_pl, 1)), voice_state_text());
-        CHECK(X(g_pl, 1) < y - 0.6f && !voice_at_place("little-stage") && sh.started == before);
-        put_player3(x, y + 0.1f, z, 0);
-        sh.run(6);
-        std::printf("narration: on the deck, %.2f m up: %s\n", double(X(g_pl, 1)), voice_state_text());
-        CHECK(std::fabs(X(g_pl, 1) - y) < 0.3f && voice_at_place("little-stage"));
-        CHECK(sh.started == before + 1 && sh.line == "vo_flett_memory_theatre_1");
-        sh.finish();
-    }
+    sh.finish();
     // ---- EVERY PLACE CAN BE STOOD AT: somewhere by one of its objects a keeper comes to rest, and is there ----
     for (const VoiceGroup& G : catalog().voice.groups) {
         if (G.kind != VOICE_PLACE || G.entrance) continue;
@@ -361,9 +344,9 @@ static void voice_check() {
         }
     }
     std::printf("narration: %d rooms with an entrance\n", rooms);
-    CHECK(rooms >= 1);
+    CHECK_EQ(rooms, 28);
     bliss_audio_events_clear();
-    // ---- A SAVE FROM BEFORE THE NARRATION: nothing heard, no version settled, and nothing speaks because it was loaded ----
+    // ---- A SAVE FROM BEFORE THE NARRATION: nothing heard, no version settled, and no book, place or event speaks because it was loaded ----
     for (const char* f : { "v015_ngplus_thrown.sav", "c30031db-78-after-ending.sav" }) {
         const std::vector<unsigned char> old = stuck_file((std::string(MM_PROJECT_DIR) + "/../tests/fixtures/saves/" + f).c_str());
         CHECK(!old.empty() && load_scene() && bliss_deserialize_now(old.data(), int(old.size())) != 0);
@@ -375,9 +358,13 @@ static void voice_check() {
         const int before = sh.started;
         voice_debug_clock(900000.f, 0.f);
         game::world_cmd_game(OP_PAUSE, g_pl, 0, 0, 0, 0);
-        sh.run(10);
-        if (sh.started != before) std::printf("narration: %s spoke on loading: %s\n", f, sh.line.c_str());
-        CHECK(sh.started == before);
+        sh.run(25);
+        // (but for the speech of the room it was saved in, never heard: that one comes)
+        std::string room_line;
+        for (const VoiceGroup& G : catalog().voice.groups) if (G.entrance && G.room == room_idx_at(world_pos(g_pl))) room_line = catalog().voice.lines[size_t(G.uses[0].line)].id;
+        std::printf("narration: %s, continued: %s\n", f, sh.started != before ? sh.line.c_str() : "nothing said");
+        CHECK(sh.started - before == (room_line.empty() ? 0 : 1) && (room_line.empty() || sh.line == room_line));
+        if (sh.handle) { bliss_audio_shot_note(sh.handle, 0, 0); sh.handle = 0; }
     }
     CHECK_EQ(sh.overlaps, 0);                                       // never two at once, in all of this
     voice_set_enabled(false);

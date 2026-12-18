@@ -310,7 +310,7 @@ void voice_frame(float dt_ms, bool message_up) {
 
 // ---- for tests and tools ----
 const char* voice_state_text() {
-    static char s[512];
+    static char s[768];
     const VoiceData& d = catalog().voice;
     const Narration& n = narration();
     const int l = n.line(), w = n.waiting();
@@ -320,6 +320,13 @@ const char* voice_state_text() {
     std::snprintf(s, sizeof(s), "enabled %d, on %d, lines %d, saying %s, waiting %s (%d), since %.0f, quiet %.0f, heard %d, version %d", int(g_enabled),
                   int(voice_on()), int(d.lines.size()), l >= 0 ? d.lines[size_t(l)].id.c_str() : "-",
                   w >= 0 ? d.groups[size_t(w)].id.c_str() : "-", n.queued(), double(n.since_ms()), double(n.quiet_for_ms()), heard, p ? int(p->voice_version) : 0);
+    // where: the keeper's room, the line's group and its room, how it stands, and whether the keeper is busy
+    const int room = g_body >= 0 ? room_idx_at(world_pos(g_body)) : -1, lg = n.line_group();
+    const int lroom = lg >= 0 ? d.groups[size_t(lg)].room : -1;
+    const auto room_id = [](int r) { return r >= 0 && r < catalog().room_count ? catalog().rooms[r].id : "-"; };
+    const size_t at = std::strlen(s);
+    std::snprintf(s + at, sizeof(s) - at, ", room %s, group %s in %s, %s, busy %d", room_id(room), lg >= 0 ? d.groups[size_t(lg)].id.c_str() : "-",
+                  room_id(lroom), l < 0 ? "-" : n.held() ? "held" : "playing", p ? int(p->reading >= 0 || any_menu_open() || cursed(*p)) : -1);
     return s;
 }
 void voice_debug_clock(float since_ms, float quiet_ms) { narration().debug_clock(since_ms, quiet_ms); }
