@@ -583,6 +583,12 @@ public:
     // Applied in build_draw_list: what a shell draws, not what a scene says.
     void set_min_text_px(float px) { min_text_px_ = (px != px || px < 0.f) ? 0.f : px > 48.f ? 48.f : px; }
     float min_text_px() const { return min_text_px_; }
+    //   text_floor_px the game's presentation floor (world_ui_set_min_text_floor): CSS px on screen, NOT grown
+    //                 by the UI scale, never saved nor shown as a setting; 0 = none. The drawn floor is the
+    //                 larger of it and the player's min_text_px x the UI scale (text_floor()).
+    void set_text_floor_px(float px) { text_floor_px_ = (px != px || px < 0.f) ? 0.f : px > 48.f ? 48.f : px; }
+    float text_floor_px() const { return text_floor_px_; }
+    float text_floor() const { const float p = min_text_px_ * player_scale_; return p > text_floor_px_ ? p : text_floor_px_; }
     void set_text_contrast(int mode) { text_contrast_ = mode < 0 ? 0 : mode > 2 ? 2 : mode; }
     int text_contrast() const { return text_contrast_; }
     // the WCAG contrast ratio of two sRGB colours (0..1 each), 1..21
@@ -722,6 +728,7 @@ private:
     int exclusive_ = -1;                     // set_exclusive: the one canvas laid out and drawn
     float player_scale_ = 1.f;               // set_player_scale
     float min_text_px_ = 0.f;                // set_min_text_px
+    float text_floor_px_ = 0.f;              // set_text_floor_px
     int text_contrast_ = 0;                  // set_text_contrast
     bool label_backdrop(int e, float* rgb) const;   // the opaque plate a label is drawn on, if any
     float last_px_ = -1e9f, last_py_ = -1e9f; // the real pointer's last position
