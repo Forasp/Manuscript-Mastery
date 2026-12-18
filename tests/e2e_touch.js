@@ -148,11 +148,12 @@ const W = 844, H_ = 390;
 
     // ---- the round buttons: Turn while a thing is held, Crouch on and off ----
     {
-      const rot = () => H.evaluate(e => { const b = Module._bliss_entity_view() / 4 + e * 10; const F = typeof HEAPF32 !== 'undefined' ? HEAPF32 : Module.HEAPF32; return Array.from(F.subarray(b + 3, b + 7)); }, book);
-      const a0 = await rot();
+      // (what Turn changes is the hands' hold, OP_ROTATE: a book in both hands is shown in their pose, so its picture need not move)
+      const turns = () => H.evaluate(() => Module._mm_debug_hold_turns());
+      const t0 = await turns();
       await tap(W - 84 - 28, H_ - 14 - 28); await game.frames(H, 40);
-      const a1 = await rot(), same = Math.abs(a0.reduce((t, v, i) => t + v * a1[i], 0));
-      if (same < 0.999 && await held() === book) r.ok('the Turn button turns what is held'); else r.fail(`the Turn button: held ${await held()}, turned ${same}`);
+      const t1 = await turns();
+      if (t1 === (t0 + 1) % 24 && await held() === book) r.ok('the Turn button turns what is held a 24th of a turn'); else r.fail(`the Turn button: held ${await held()} (the book ${book}), turns ${t0} then ${t1}`);
       const eye = () => H.evaluate(() => EYE[1]);
       const e0 = await eye();
       await tap(W - 14 - 28, H_ - 14 - 28); await game.frames(H, 60);
@@ -225,6 +226,20 @@ const W = 844, H_ = 390;
       await shot('09_pause');
       await tap(12, H_ - 12);
       if (await until(async () => !(await game.shown(H, card)), 60)) r.ok('a tap beside the card plays on'); else r.fail('a tap beside the pause card did nothing');
+    }
+
+    // ---- (pictures only, for the text sizes on a phone: the player's own UI scale at 1.6, in play and on the pause card) ----
+    if (await H.evaluate(() => !!Module._bliss_ui_set_player_scale)) {
+      await H.evaluate(() => Module._bliss_ui_set_player_scale(1.6)); await game.frames(H, 20);
+      await shot('11_scale16_play');
+      const more = await game.ids(H, ['HUD Medallion Pause', 'HUD Pause Card']), med = more['HUD Medallion Pause'], card = more['HUD Pause Card'];
+      const [x, y, w, h] = await H.evaluate(e => [0, 1, 2, 3].map(k => Module._bliss_ui_rect(e, k)), med);
+      await tap(x + w / 2, y + h / 2);
+      await until(() => game.shown(H, card), 60);
+      await shot('12_scale16_pause');
+      await tap(12, H_ - 12);
+      await until(async () => !(await game.shown(H, card)), 60);
+      await H.evaluate(() => Module._bliss_ui_set_player_scale(1)); await game.frames(H, 10);
     }
 
     // ---- held upright: it asks to be turned, and takes the touches ----
