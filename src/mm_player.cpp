@@ -3249,6 +3249,12 @@ extern "C" EMSCRIPTEN_KEEPALIVE const char* mm_debug_cap_key(int i) { const mm::
 extern "C" EMSCRIPTEN_KEEPALIVE int mm_debug_aim_slot() { return mm::g_view.what == mm::Q_SLOTS ? mm::g_view.target : -1; }
 // (e2e_slot_colours: what the marker says of the slot aimed at -- -1 nothing, 0 another shelf, 1 its shelf, 2 its place)
 extern "C" EMSCRIPTEN_KEEPALIVE int mm_debug_slot_colour() { return mm::slot_colour_shown(); }
+// (e2e_touch: how far the held thing has been turned by Rotate, in 24ths of a turn)
+extern "C" EMSCRIPTEN_KEEPALIVE int mm_debug_hold_turns() {
+    const int pe = mm::local_player();
+    const mm::PlayerState* p = pe >= 0 ? mm::state_of<mm::PlayerState>(mm::T.player, pe) : nullptr;
+    return p ? int(std::llround(double(bliss::u32(p->hold_yaw)) / (4294967296.0 / 24.0))) % 24 : -1;
+}
 extern "C" EMSCRIPTEN_KEEPALIVE int mm_debug_home_slot() {
     const int pe = mm::local_player();
     const mm::PlayerState* p = pe >= 0 ? mm::state_of<mm::PlayerState>(mm::T.player, pe) : nullptr;
