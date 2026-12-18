@@ -128,7 +128,7 @@ async function openProject(page, name, sceneTitle) {
     await page.evaluate(([o, mode, cfg]) => {
       BlissLighting.setDebug(mode === 'before' ? { noCull: true, noLod: true } : (cfg.debug || null));
       BlissLighting.setModel('advanced', Module, { shadow_lights: 24, cube_size: 256, cascade_size: 2048, shaft_steps: 24,
-                                                  shadow_updates: 4, room_fit: mode !== 'before', ...cfg });
+                                                  shadow_updates: 4, region_fit: mode !== 'before', ...cfg });
       Module._bliss_set_camera_clip(0.05, 300);
       Module._bliss_camera_look_at(o.target[0], o.target[1], o.target[2], o.yaw, o.pitch, o.dist);
       BlissLighting.invalidate();
@@ -200,7 +200,7 @@ async function openProject(page, name, sceneTitle) {
       `lights ${r.lights}, cubes ${r.cubes}, froxel max ${r.clusters && r.clusters.max} mean ${r.clusters && r.clusters.mean.toFixed(1)}`);
     const ALT = process.argv.includes('--alternate') ? [['culling off', { debug: { noCull: true } }], ['as shipped', {}],
       ['culling off', { debug: { noCull: true } }], ['as shipped', {}], ['pixel cull off', { cull_pixels: 0 }], ['as shipped', {}]] : null;
-    for (const [tag, cfg] of ALT || [['as shipped', {}], ['room fit off', { room_fit: false }], ['LOD off', { debug: { noLod: true } }],
+    for (const [tag, cfg] of ALT || [['as shipped', {}], ['region fit off', { region_fit: false }], ['LOD off', { debug: { noLod: true } }],
                               ['culling off', { debug: { noCull: true } }], ['no light shafts', { shaft_steps: 0 }], ['shafts 12 steps', { shaft_steps: 12 }],
                               ['8 shadowed lights', { shadow_lights: 8 }], ['no shadowed lights', { shadow_lights: 0 }],
                               ['cube shadows 512', { cube_size: 512 }]]) {

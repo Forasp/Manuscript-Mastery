@@ -196,17 +196,17 @@ async function exportStatic({ project, engineDir, out, zip = null, packMb = null
     // packs can be laid out room by room (an engine without these exports packs by type, as before)
     const sceneRooms = [];
     const onScene = (M, id) => {
-      if (!M._bliss_render_asset_rooms) return;
+      if (!M._bliss_render_asset_regions) return;
       const str = i => M.UTF8ToString(M._bliss_table_str(i));
       const nameOf = e => M.UTF8ToString(M._bliss_object_name(e));
       const uses = [], links = [], ids = new Set();
-      let p = M._bliss_render_asset_rooms() >> 2;
+      let p = M._bliss_render_asset_regions() >> 2;
       for (let k = 0, n = M.HEAP32[p]; k < n; k++) {
         const room = M.HEAP32[p + 3 + 3 * k];
         uses.push({ name: str(M.HEAP32[p + 1 + 3 * k]), kind: M.HEAP32[p + 2 + 3 * k], room });
         if (room >= 0) ids.add(room);
       }
-      p = M._bliss_render_room_links() >> 2;
+      p = M._bliss_render_region_links() >> 2;
       for (let k = 0, n = M.HEAP32[p]; k < n; k++) {
         const a = M.HEAP32[p + 1 + 2 * k], c = M.HEAP32[p + 2 + 2 * k];
         links.push([a, c]); ids.add(a); ids.add(c);
@@ -219,7 +219,7 @@ async function exportStatic({ project, engineDir, out, zip = null, packMb = null
       for (const r of ids) {
         names.set(r, nameOf(r));
         at.set(r, [0, 1, 2].map(a => M._bliss_object_get_pos_milli(r, a) / 1000));
-        if (M._bliss_render_room_will_wake(r)) awake.add(r);
+        if (M._bliss_render_region_will_wake(r)) awake.add(r);
       }
       sceneRooms.push({ id, uses, links, names, awake, at });
     };

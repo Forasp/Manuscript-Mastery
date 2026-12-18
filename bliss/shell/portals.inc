@@ -1,5 +1,5 @@
-// Bliss Engine — ROOMS: portals and room acoustics, on the regions model (rooms that sleep).
-// Included once by shell/main.cpp, just before the deterministic tick. docs/rooms.md is the
+// Bliss Engine — PORTALS, FOLLOWERS AND ACOUSTICS, on the regions model (rooms that sleep).
+// Included once by shell/main.cpp, just before the deterministic tick. docs/portals.md is the
 // reference; docs/decisions.md ▸ Regions is the ruling (2026-11-26): rooms are big, separate,
 // distant places in ONE scene, joined by portal doors, and only occupied rooms simulate and render.
 //
@@ -192,7 +192,7 @@ static const FieldDef AUDIO_REVERB_FIELDS[] = {
     { "enabled", 1000, 0, 1000, 1000 },
 };
 
-static void rooms_register() {
+static void portals_register() {
     ComponentTypeDef po{};
     po.name = "Portal";
     po.fields = PORTAL_FIELDS; po.field_count = sizeof(PORTAL_FIELDS) / sizeof(PORTAL_FIELDS[0]);

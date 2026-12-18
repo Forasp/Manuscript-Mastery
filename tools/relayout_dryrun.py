@@ -22,7 +22,7 @@ import urllib.request
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 
-SCHEMA = {'components': {k: {} for k in ('ParticleEmitter', 'Decal', 'RoomMood', 'Region', 'RegionOccupant', 'AudioReverb')}
+SCHEMA = {'components': {k: {} for k in ('ParticleEmitter', 'Decal', 'RegionGrade', 'Region', 'RegionOccupant', 'AudioReverb')}
           | {'UiText': {'fields': ['font']}}, 'ui': {'types': ['rich']}}
 
 

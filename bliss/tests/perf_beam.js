@@ -59,7 +59,7 @@ process.on('exit', () => scratch.cleanup());
     const rr = BlissWebGPU.render;
     BlissWebGPU.render = function (...a) { BlissWebGPU.beginGpuFrame(1); return rr.apply(this, a); };
     BlissLighting.setModel('advanced', Module, { shadow_lights: 24, cube_size: 256, cascade_size: 2048, shaft_steps: 24,
-                                                shadow_updates: 4, room_fit: true });
+                                                shadow_updates: 4, region_fit: true });
     Module._bliss_set_camera_clip(0.05, 300);
     Module._bliss_camera_look_at(cam.target[0], cam.target[1], cam.target[2], cam.yaw, cam.pitch, cam.dist);
     const ST = Module.ccall('bliss_comp_find', 'number', ['string'], ['SpotLight']);

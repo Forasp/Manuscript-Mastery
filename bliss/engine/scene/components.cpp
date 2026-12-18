@@ -49,11 +49,11 @@ bool ComponentSystem::describe_serial(const char* type_name, const SerialDescrip
 }
 
 // ---- serialization: packing, unpacking, the baseline hash (serialize.h) ----
-static bool name_matches(const SerialField& c, const char* saved_name) {
-    if (std::strcmp(c.name, saved_name) == 0) return true;
-    if (!c.was) return false;
+// is `saved_name` one of the names in `was` ("old, older")?
+static bool was_named(const char* was, const char* saved_name) {
+    if (!was) return false;
     const usize n = std::strlen(saved_name);
-    for (const char* p = c.was; *p;) {                     // "old, older"
+    for (const char* p = was; *p;) {
         while (*p == ' ' || *p == ',') ++p;
         const char* q = p;
         while (*q && *q != ',' && *q != ' ') ++q;
@@ -61,6 +61,9 @@ static bool name_matches(const SerialField& c, const char* saved_name) {
         p = q;
     }
     return false;
+}
+static bool name_matches(const SerialField& c, const char* saved_name) {
+    return std::strcmp(c.name, saved_name) == 0 || was_named(c.was, saved_name);
 }
 void serial_pack(u8* out, const u8* state, const SerialDescription& desc, const SerialLinks& links) {
     u32 at = 0;
@@ -275,6 +278,8 @@ const u32* ComponentSystem::live_instances(u32 t, int which, u32* n) const {
 int ComponentSystem::find_type(const char* name) const {
     for (u32 t = 0; t < type_count_; ++t)
         if (std::strcmp(defs_[t].name, name) == 0) return int(t);
+    for (u32 t = 0; t < type_count_; ++t)                  // (a name in use wins over an old one)
+        if (was_named(defs_[t].was, name)) return int(t);
     return -1;
 }
 
@@ -764,7 +769,9 @@ const char* ComponentSystem::schema_json() const {
                 "\"min\":%d,\"max\":%d,\"step\":%d}",
                 f ? "," : "", fd.name, fd.kind, fd.def, fd.min, fd.max, fd.step);
         }
-        n += std::snprintf(buf + n, rem(n), "]}");
+        n += std::snprintf(buf + n, rem(n), "]");
+        if (d.was) n += std::snprintf(buf + n, rem(n), ",\"was\":\"%s\"", d.was);   // its old names
+        n += std::snprintf(buf + n, rem(n), "}");
         if (n > int(sizeof(buf)) - 512) break;
     }
     std::snprintf(buf + n, rem(n), "]}");
