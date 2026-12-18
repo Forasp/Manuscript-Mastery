@@ -1726,6 +1726,19 @@ void request_run(bool ngplus, double now_ms, bool set_seed = false) {
 }  // namespace
 
 void quick_save_now() { quick_save(); }
+// THE 5 AND 9 KEYS, wherever they are pressed (the input frame calls these over the pause card, a menu or a book as in play)
+void quick_save_key() {
+    const bool on_title = g_title == 1 || g_title_card || g_title_credits;
+    if (on_title) message(MSG_WARN, "Nothing to save here: Continue keeps your last save.");
+    else if (library() && library()->turning) message(MSG_WARN, "Not while the house turns: save after.");
+    else quick_save();                                     // (it says "Saved.", or why not)
+}
+void quick_load_key() {
+    const bool on_title = g_title == 1 || g_title_card || g_title_credits;
+    if (!dev_mode()) message(MSG_WARN, on_title ? "Continue loads your save." : "Your save is loaded from the title: Continue.");
+    else if (on_title) message(MSG_WARN, "Continue loads your save.");
+    else quick_load();
+}
 int quick_save_bytes(const unsigned char** data) { return quick_save_read(data); }
 int quick_save_version_now() { return quick_save_version(); }
 const char* quick_load_refused() { return quick_load_refusal(); }
@@ -2533,17 +2546,8 @@ bool mm_frame(double now_ms, float dt) {
     // over the pause card, a menu or a book as in play; where they cannot act, one short line says why. Never while a field takes
     // the keys as letters
     if (!settings_keys && game::world_ui_focus() < 0) {
-        const bool on_title = g_title == 1 || g_title_card || g_title_credits;
-        if (pressed(in, A.save)) {
-            if (on_title) message(MSG_WARN, "Nothing to save here: Continue keeps your last save.");
-            else if (library() && library()->turning) message(MSG_WARN, "Not while the house turns: save after.");
-            else quick_save();                             // (it says "Saved.", or why not)
-        }
-        if (pressed(in, A.load)) {
-            if (!dev_mode()) message(MSG_WARN, on_title ? "Continue loads your save." : "Your save is loaded from the title: Continue.");
-            else if (on_title) message(MSG_WARN, "Continue loads your save.");
-            else quick_load();
-        }
+        if (pressed(in, A.save)) quick_save_key();
+        if (pressed(in, A.load)) quick_load_key();
     }
     if (!typing && full_menu_open()) full_menu_keys(in);   // (its own keys, and the other menus'; nothing of the world's)
     else if (!typing && !click_spent) {
