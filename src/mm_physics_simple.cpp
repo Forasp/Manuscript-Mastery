@@ -183,10 +183,20 @@ public:
             for (u32 i = 0, n = comps.instance_count(u32(T.door)); i < n; ++i) {
                 const int e = comps.instance_entity(u32(T.door), i);
                 if (!in_world(e)) continue;
-                const auto* d = static_cast<const DoorState*>(comps.instance_state(u32(T.door), i));
+                const auto* ds = static_cast<const DoorState*>(comps.instance_state(u32(T.door), i));
                 const float* p = game::world_render_pos(e);
-                const float c[3] = { p[0], p[1] + 1.2f * float(UNITS_PER_METRE), p[2] };
-                sphere(e, Q_USE, c, d->radius / 1000.f);
+                const float c[3] = { p[0], p[1] + 1.2f * float(UNITS_PER_METRE), p[2] }, r = ds->radius / 1000.f;
+                // STANDING RIGHT AT IT (inside its pick sphere) the ray starts in the sphere and meets only its far side, past the leaves:
+                // the door is aimed at when the ray points roughly toward its middle (within about 45 degrees), at the middle's
+                // distance along the ray, so a thing nearer on the ray still wins and a door beside or behind is never picked
+                const float vx = c[0] - o[0], vy = c[1] - o[1], vz = c[2] - o[2], l = std::sqrt(vx * vx + vy * vy + vz * vz);
+                if (l < r) {
+                    const float t = vx * d[0] + vy * d[1] + vz * d[2];
+                    if (t > 0.f && t >= 0.7f * l && t < best.dist) {
+                        consider(e, Q_USE, t);
+                        best_mid[0] = c[0]; best_mid[1] = c[1]; best_mid[2] = c[2]; best_r = r; best_c = best_mid;
+                    }
+                } else sphere(e, Q_USE, c, r);
             }
         }
         if (mask & Q_STATIC) {
