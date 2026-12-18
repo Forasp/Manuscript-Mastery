@@ -657,7 +657,8 @@ Held held_of(int e) {
         ItemBox b;
         if (row && row->kind == r.kind) r.seat = row->seat;
         else if (item_box(e, &b)) r.seat = hold_seat(r.kind, 2.f * b.half.x.to_float_presentation_only(), 2.f * b.half.y.to_float_presentation_only(), 2.f * b.half.z.to_float_presentation_only());
-        return r;
+        if (std::strncmp(m, "SM_Book_", 8) && std::strncmp(m, "SM_Vol_", 7)) return r;
+        // (a thing drawn as a book -- a ledger on a book's mesh -- keeps a book's size below, as the shelves' table has it)
     }
     // WHICH TURN READS UPRIGHT: logic/spine_art.h's table, by the mesh and the AUTHORED material (MeshRenderer field 6: a
     // held cover swapped in at run time is the renderer's, not this field, so the turn stays its source's)
