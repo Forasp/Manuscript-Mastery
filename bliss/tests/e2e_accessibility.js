@@ -149,6 +149,34 @@ fs.writeFileSync(pjPath, JSON.stringify(pj, null, 2) + '\n');
   if (JSON.stringify(await page.evaluate(() => blissCaptions.look(2))) !== JSON.stringify(looks[2])) await fail('blissCaptions.style(null) did not give the project\'s look back');
   ok(`a style per kind is read: speech italic ${sp.size.toFixed(1)} px on its blue plate (${px.blue} px, border ${px.gold} px), its lower edge at ${px.blueLow} (want ${sp.bottom.toFixed(0)}); sound ${so.size.toFixed(1)} px ending at ${px.inkLow} (want ${so.bottom.toFixed(0)}); with none, every kind is drawn as before`);
 
+  // ---- 1c. a rect the game keeps clear (world_captions_clear_rect): the captions stack under it, or none when none fits ----
+  // (two captions in the project's look, long enough to outlast the section)
+  await page.evaluate(() => { const c = (t, k) => Module.ccall('bliss_caption', 'number', ['string', 'number', 'number', 'number'], [t, k, 30000, -1]);
+    c('a voice, kept clear of', 2); c('[a door shuts]', 0); });
+  const capPx = () => page.evaluate(() => {
+    const c = document.getElementById('overlay'), d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data, was = __before;
+    let n = 0, top = -1, low = -1;
+    for (let i = 0; i < d.length; i += 4) {
+      if (d[i] === was[i] && d[i + 1] === was[i + 1] && d[i + 2] === was[i + 2] && d[i + 3] === was[i + 3]) continue;
+      const row = Math.floor((i / 4) / c.width); n++; if (top < 0) top = row; low = row;
+    }
+    return { n, top, low, H: c.height, d: devicePixelRatio || 1 };
+  });
+  await page.evaluate(() => Module._bliss_captions_set_clear(0, 0, innerWidth, innerHeight * 0.6));
+  await until(() => { const c = document.getElementById('overlay'), d = c.getContext('2d').getImageData(0, 0, c.width, Math.floor(c.height * 0.6)).data, was = __before;
+    for (let i = 0; i < d.length; i++) if (d[i] !== was[i]) return false; return true; }, null, 'no caption drawn over a rect the game keeps clear');
+  const under = await capPx();
+  if (!(under.n > 300 && under.top >= under.H * 0.6 && Math.abs(under.low - under.H * 0.985) <= 3))
+    await fail('the captions under a kept-clear rect: ' + JSON.stringify(under));
+  await page.evaluate(() => Module._bliss_captions_set_clear(0, 0, innerWidth, innerHeight * 0.98));
+  await until(() => { const c = document.getElementById('overlay'), d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data, was = __before;
+    for (let i = 0; i < d.length; i++) if (d[i] !== was[i]) return false; return true; }, null, 'no caption at all when none fits under the kept-clear rect');
+  const still = await page.evaluate(() => Module._bliss_captions_count());
+  if (still < 2) await fail('the captions\' timers did not keep running under a kept-clear rect (' + still + ' left)');
+  await page.evaluate(() => Module._bliss_captions_set_clear(0, 0, 0, 0));
+  if (await page.evaluate(() => Module._bliss_captions_clear(2)) !== 0) await fail('the kept-clear rect not cleared');
+  ok(`a kept-clear rect: the captions drawn under it (${under.n} px, rows ${under.top}..${under.low} of ${under.H}), none when the gap is too small, both still timed`);
+
   // ---- 2. reduced motion follows the OS until the player chooses ----
   await page.evaluate(() => localStorage.removeItem('bliss:a11y:' + location.pathname));
   await page.emulateMedia({ reducedMotion: 'reduce' });

@@ -15,6 +15,7 @@ void world_caption_end(int id);          // a loop that stopped: fade it now
 int  world_caption_next(int id, const char* text, int ms);   // a speaker's next words, in the place of the last
 void world_captions_clear();
 void world_captions_band(float y);       // the lower edge for now (0: the project's)
+void world_captions_clear_rect(float x, float y, float w, float h);   // keep clear of a rect, CSS px (w or h 0: none)
 int  world_captions_mode();  void world_captions_set_mode(int mode);  // 0 off, 1 key (default), 2 every sound
 ```
 
@@ -32,6 +33,12 @@ int  world_captions_mode();  void world_captions_set_mode(int mode);  // 0 off, 
   0.72 }` of the height, so the bottom stays clear. Text is 20 px × the UI scale and never under
   the minimum text size. Lines wrap at 70% of the width. Captions are drawn over every UI node.
   `world_captions_band(y)` moves the lower edge while a full-screen menu is up; 0 gives the project's back.
+- **Keeping a card clear.** `world_captions_clear_rect(x, y, w, h)` names a rect on screen, in CSS px
+  from the top-left, that captions must not cover, such as an open full-screen card. While it is set,
+  every caption stacks up from the bottom edge (98.5% of the height), under the rect; that wins over
+  the band and each kind's own place. When the gap is too small the oldest lines are left out, and
+  when not one fits none is drawn. Lines keep their timers, so one still running shows again once the
+  rect is cleared. It holds until cleared: w or h of 0 (or a NaN) clears it.
 
 ### The look, per kind
 
@@ -159,11 +166,13 @@ dE00 below 5 reads as the same colour; below 10 is hard to tell apart in small m
 
 - `bliss_smoke --accessibility` (ctest `accessibility`): captions, reduced motion (flicker swing
   0.79 → 0.19; a 200-particle burst over 20 frames at half speed), contrast (2.33:1 → 4.66 / 7.17;
-  bare labels plated), minimum text with the UI scale, and none of it sim state.
+  bare labels plated), minimum text with the UI scale, the kept-clear rect read back and cleared,
+  and none of it sim state.
 - `tests/e2e_accessibility.js` (Edge):
   - captions drawn in the project's band with the bottom clear;
   - detail captions only in "every sound";
   - a style per kind read and drawn at each kind's own height, and with none every kind drawn as before;
+  - nothing drawn over a kept-clear rect: the captions under it, or none when none fits, still timed;
   - reduced motion from `prefers-reduced-motion` until the player chooses;
   - high contrast plating the title at 15:1, and the minimum text size;
   - every setting kept across reloads.

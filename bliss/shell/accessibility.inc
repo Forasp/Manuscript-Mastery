@@ -26,6 +26,7 @@ static int  g_captions_mode = 1;              // 0 off, 1 key events, 2 all
 static float g_captions_y = 0.72f;            // the band's lower edge, a fraction of the height
 static int  g_captions_max = 3;               // lines at once
 static float g_captions_band = 0.f;           // the game's own lower edge for now (world_captions_band); 0: the project's
+static float g_captions_keep_clear[4] = {0.f, 0.f, 0.f, 0.f};   // x, y, w, h in CSS px the captions stay under (world_captions_clear_rect); w or h 0: none
 struct CaptionLine { u32 id; std::string text; int kind; double left_ms, total_ms; i32 source; int dir; u32 repeats; };
 static std::vector<CaptionLine> g_captions;
 static u32 g_caption_next = 1;
@@ -97,6 +98,11 @@ int world_caption_next(int id, const char* text, int ms) {
 void world_captions_clear() { g_captions.clear(); }
 int  world_captions_mode() { return g_captions_mode; }
 void world_captions_band(float y) { g_captions_band = y > 0.f ? (y < 0.1f ? 0.1f : y > 1.f ? 1.f : y) : 0.f; }
+void world_captions_clear_rect(float x, float y, float w, float h) {
+    const bool none = !(w > 0.f) || !(h > 0.f) || x != x || y != y;     // (NaN counts as none)
+    g_captions_keep_clear[0] = none ? 0.f : x; g_captions_keep_clear[1] = none ? 0.f : y;
+    g_captions_keep_clear[2] = none ? 0.f : w; g_captions_keep_clear[3] = none ? 0.f : h;
+}
 void world_captions_set_mode(int mode) {
     g_captions_mode = mode < 0 ? 0 : mode > 2 ? 2 : mode;
     if (g_captions_mode == 0) g_captions.clear();
@@ -129,10 +135,14 @@ BLISS_EXPORT float bliss_caption_alpha(int i) {
 BLISS_EXPORT int bliss_caption_dir(int i) { return (i >= 0 && i < int(g_captions.size())) ? g_captions[usize(i)].dir : 0; }
 BLISS_EXPORT int bliss_caption_kind(int i) { return (i >= 0 && i < int(g_captions.size())) ? g_captions[usize(i)].kind : 0; }
 BLISS_EXPORT float bliss_captions_y() { return g_captions_band > 0.f ? g_captions_band : g_captions_y; }
-// 1 while the game holds the band somewhere for now (world_captions_band): every kind's own place gives way to it
 // the game's presentation floor on text, CSS px (world_ui_set_min_text_floor): the shell's captions keep to it too
 BLISS_EXPORT float bliss_ui_text_floor() { return g_uisys.text_floor_px(); }
+// 1 while the game holds the band somewhere for now (world_captions_band): every kind's own place gives way to it
 BLISS_EXPORT int bliss_captions_band_held() { return g_captions_band > 0.f ? 1 : 0; }
+// the rect the captions keep clear of (world_captions_clear_rect), CSS px: 0 x, 1 y, 2 w, 3 h; all 0 when none
+BLISS_EXPORT float bliss_captions_clear(int i) { return (i >= 0 && i < 4) ? g_captions_keep_clear[i] : 0.f; }
+// (the same from the page: tools and tests)
+BLISS_EXPORT void bliss_captions_set_clear(float x, float y, float w, float h) { game::world_captions_clear_rect(x, y, w, h); }
 BLISS_EXPORT double bliss_captions_stat(int which) { return double(which == 0 ? g_captions_shown : g_captions_filtered); }
 // the project's caption band (project.json "captions": { "y", "max_lines" })
 BLISS_EXPORT void bliss_captions_configure(float y, int max_lines) {

@@ -1414,6 +1414,11 @@ int  world_caption_next(int id, const char* text, int ms);
 void world_captions_clear();
 // the band's lower edge for now, a fraction of the height (a full-screen menu moves it off what it shows); 0: the project's
 void world_captions_band(float y);
+// A rect on screen the captions keep clear of, in CSS px from the top-left (an open full-screen card, say): while it is set,
+// every caption stacks up from the screen's bottom edge, under it; the oldest lines are left out when the gap is too small,
+// and none is drawn when not one fits. Lines keep their timers. It wins over the band and each kind's own place, and
+// holds until cleared: w or h <= 0 clears it.
+void world_captions_clear_rect(float x, float y, float w, float h);
 // the player's setting: 0 off, 1 key events (the default), 2 every sound
 int  world_captions_mode();
 void world_captions_set_mode(int mode);

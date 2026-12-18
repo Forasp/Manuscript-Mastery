@@ -2481,6 +2481,9 @@ function drawCaptions(ctx) {
   const minCss = captionMinCss(scale);
   const held = Module._bliss_captions_band_held ? Module._bliss_captions_band_held() : 0;
   const band = H * Module._bliss_captions_y();
+  // a rect the game keeps clear (world_captions_clear_rect, CSS px): every line stacks under it, up from the bottom edge
+  const clr = Module._bliss_captions_clear && Module._bliss_captions_clear(2) > 0;
+  const clearTop = clr ? (Module._bliss_captions_clear(1) + Module._bliss_captions_clear(3)) * d : -1;
   ctx.save();
   ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
   // each line in its kind's look; lines with one lower edge stack together, oldest on top
@@ -2493,9 +2496,9 @@ function drawCaptions(ctx) {
     if (dir === -1) t = '‹ ' + t; else if (dir === 1) t = t + ' ›'; else if (dir === 2) t = '(behind) ' + t;
     ctx.font = L.font;
     const c = captionWrap(ctx, t, L.font, L.maxW - L.pad[1] - L.pad[3]);   // a long caption wraps inside the plate's widest
-    const own = !held && L.bottom != null, at = own ? L.bottom : band;
+    const own = !clr && !held && L.bottom != null, at = clr ? H * 0.985 : own ? L.bottom : band;
     if (!stacks.has(at)) stacks.set(at, []);
-    stacks.get(at).own = own;
+    stacks.get(at).own = own || clr;
     stacks.get(at).push({ rows: c.rows, w: c.w, a: Module._bliss_caption_alpha(i), L });
   }
   for (const [bottom, lines] of stacks) {
@@ -2503,6 +2506,14 @@ function drawCaptions(ctx) {
     for (const l of lines) total += l.rows.length * l.L.lineH + l.L.pad[0] + l.L.pad[2] + l.L.gap;
     // (a kind's own "bottom" is its last plate's lower edge; the band keeps the gap under its last line it always had)
     if (lines.own) total -= lines[lines.length - 1].L.gap;
+    // under a kept-clear rect the oldest lines give way until the rest fit below it; when none fits, none is drawn
+    if (clr) {
+      while (lines.length && bottom - total < clearTop + lines[0].L.gap) {
+        const l = lines.shift();
+        total -= l.rows.length * l.L.lineH + l.L.pad[0] + l.L.pad[2] + (lines.length ? l.L.gap : 0);
+      }
+      if (!lines.length) continue;
+    }
     let yy = bottom - total;
     for (const l of lines) {
       const L = l.L, pad = L.pad;

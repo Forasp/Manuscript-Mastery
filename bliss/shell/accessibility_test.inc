@@ -79,6 +79,16 @@ static int accessibility_test() {
         if (!bliss_captions_band_held()) return fail("bliss_captions_band_held: the game's band not seen");
         world_captions_band(0.f);
         if (bliss_captions_band_held()) return fail("bliss_captions_band_held: still held after world_captions_band(0)");
+        // the rect the captions keep clear of: read back as set, cleared by a zero size, a NaN is none
+        if (bliss_captions_clear(2) != 0.f) return fail("a clear rect set before any was asked for");
+        world_captions_clear_rect(160.f, 90.f, 960.f, 540.f);
+        if (bliss_captions_clear(0) != 160.f || bliss_captions_clear(1) != 90.f || bliss_captions_clear(2) != 960.f ||
+            bliss_captions_clear(3) != 540.f || bliss_captions_clear(4) != 0.f)
+            return fail("world_captions_clear_rect: the rect not read back as set");
+        world_captions_clear_rect(0.f, 0.f, 0.f, 0.f);
+        if (bliss_captions_clear(2) != 0.f || bliss_captions_clear(1) != 0.f) return fail("world_captions_clear_rect: not cleared by a zero size");
+        world_captions_clear_rect(std::nanf(""), 0.f, 100.f, 100.f);
+        if (bliss_captions_clear(2) != 0.f) return fail("world_captions_clear_rect: a NaN rect kept");
     }
     world_captions_set_mode(0);
     if (world_caption_next(0, "nobody reads this", 1000) != 0) return fail("captions off still showed the next words");
