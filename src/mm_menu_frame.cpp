@@ -184,7 +184,8 @@ bool play_begin(float extra[3]) {
     extra[2] = 1.f;
     float r[4];
     if (game::world_ui_rect(g_play_canvas, r) && r[2] > 0.f && r[3] > 0.f) {
-        const float k = std::fmin(r[2] / W, r[3] / H);
+        // (the player's own UI scale enlarges the layer past the fit, so the screen holds that much less of it)
+        const float s = game::world_ui_scale(), k = std::fmin(r[2] / W, r[3] / H) * (s > 0.f ? s : 1.f);
         extra[0] = (r[2] / k - W) / 2.f;
         extra[1] = (r[3] / k - H) / 2.f;
         extra[2] = k;
