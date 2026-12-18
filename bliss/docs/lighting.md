@@ -1405,6 +1405,25 @@ so several rooms can be ready at once.
 
 **Measured:** `docs/shipping.md` ▸ Room by room.
 
+#### The app's memory
+
+The memory a game is held to is its own: what this app's code made and holds, counted by that code. The
+browser's own figures are not the measure: not its process totals, and not the JS heap size
+(`performance.memory`), which holds the browser's own parts too. `BlissDiag.appMemory(capMb)` gives it:
+- **Categories, MB:** `wasm` (the memory reserved; it never shrinks), `gpu_textures` and `gpu_buffers`
+  (what the page created), `audio` (decoded clips and those decoding), `packs` (a static bundle's whole
+  packs and kept spans, `BLISS_STATIC_API.heldBytes()`), `caches` (the ArrayBuffers, pixels and images the
+  page's and the engine's caches hold).
+- **`total_mb` against `cap_mb`** (the argument, else `window.BLISS_APP_MEM_CAP_MB`), with `over_cap`. With
+  no cap there is no verdict. Each category's own budget (`texture_budget_mb`, the clip cache, the kept
+  spans) is listed under `budgets_mb`.
+- **Complete only with the hooks** (`?memdiag=1`): they count every GPU texture and buffer the page makes.
+  Without them, `gpu_textures` is the materials' and meshes' textures alone, `gpu_buffers` is 0,
+  `complete` is false, and `uncounted` says what is missing. A check of memory runs with the hooks.
+
+`BlissDiag.mem()` and `tools/diag/mem_walk.js` set this beside the browser's process figures, to find what
+the app does not account for. That is a diagnosis, not the measure.
+
 ### Mesh texture residency
 A streamed mesh's own texture (the one in its `.bmesh`, which the simple model draws and the advanced model
 reads for a mesh with no material) is released once the mesh has been neither wanted by a room (prio 0 or

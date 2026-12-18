@@ -99,7 +99,7 @@
         else if (r.ok) {
           const all = await r.arrayBuffer();
           back = size ? all.byteLength === size : all.byteLength > 0;
-          if (back) { stats.wholePacks++; whole.set(p, Promise.resolve(all)); }
+          if (back) { stats.wholePacks++; whole.set(p, Promise.resolve(all)); held.set(p, all.byteLength); }
         } else if (isMissing(r.status) && !(await buildServed())) { setGone(name); break; }
       } catch (e) { /* not reached: asked again */ }
       if (back) {
@@ -126,6 +126,7 @@
   let range = cfg.range === false ? false : null;
   let probe = null;
   const whole = new Map();                           // pack -> Promise<ArrayBuffer>
+  const held = new Map();                            // pack -> its bytes, once in (BLISS_STATIC_API.heldBytes: the app's memory)
 
   // WHOLE PACKS, IN TURN (2026-12-16; docs/shipping.md ▸ Whole packs, in turn). A room's packs all asked for at once share
   // the line, so the first one, which holds what is drawn first, comes no sooner than the last. At most PACKS_MAX are on
@@ -187,8 +188,9 @@
       const fetched = () => { stats.wholePacks++; return insist(name, ask).finally(packEnds); };
       const got = turn ? turn.then(fetched) : fetched();
       whole.set(p, got);
+      got.then(b => { if (whole.get(p) === got && b && b.byteLength) held.set(p, b.byteLength); }, () => {});
       // a failure is not kept: the next read asks again (a pack of a build that is gone: not asked for again)
-      got.catch(e => { if (e.buildGone) missing.add(p); if (whole.get(p) === got) whole.delete(p); });
+      got.catch(e => { if (e.buildGone) missing.add(p); if (whole.get(p) === got) { whole.delete(p); held.delete(p); } });
     }
     wanted(p, how);
     // (after this round of asking: a room's packs, or a frame's files, are all in line before the first is picked)
@@ -318,7 +320,9 @@
     pump();
     return true;
   }
-  window.BLISS_STATIC_API = { prefetch, stats, get gone() { return GONE.is; } };
+  // what this script holds in memory: whole packs (a host without Range keeps them all) and the kept spans, against their budget
+  function heldBytes() { let packs = 0; for (const b of held.values()) packs += b; return { packs, spans: spanBytes, spanBudget: budget }; }
+  window.BLISS_STATIC_API = { prefetch, stats, heldBytes, get gone() { return GONE.is; } };
   // THE START ROOMS AT ONCE (2026-11-28; docs/shipping.md ▸ Boot): the export names them, so their
   // blocks are read now, while the wasm compiles and the engine starts, instead of once the start
   // scene is built and asks (game.html ▸ streamPrefetchRooms then finds them here)
