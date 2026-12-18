@@ -961,8 +961,8 @@ const BlissWebGPU = (() => {
   // ---- init ----------------------------------------------------------------------
   // Returns true if WebGPU is available and the device is being acquired.
   // `meshes` is the shell's shared GL.meshes array; `builtins` are the 24-byte flat meshes
-  // the shells define in the first slots (slot 0, the placeholder cube, stands in for a mesh
-  // that is missing or not loaded yet).
+  // the shells define in the first slots (slot 0: the placeholder cube). A shell's meshFor says what a mesh that is
+  // missing or not loaded yet draws as: slot 0 the cube (the editor), -1 nothing (the player).
   function init(canvas, meshes, builtins, onReady, onFail) {
     if (!navigator.gpu) { S.failed = true; S.failReason = 'this browser has no WebGPU (navigator.gpu)'; return false; }
     S.canvas = canvas; S.meshes = meshes;
@@ -1662,7 +1662,7 @@ const BlissWebGPU = (() => {
     const D = S.drawList;
     for (let c = 0; c < D[0]; c++) {
       const first = D[2 + c * 3];
-      if (slot >= first && slot < first + D[3 + c * 3]) return S.meshes[S.meshFor(D[1 + c * 3])] || S.meshes[0];
+      if (slot >= first && slot < first + D[3 + c * 3]) return S.meshes[S.meshFor(D[1 + c * 3])] || null;
     }
     return null;
   }
@@ -1733,7 +1733,7 @@ const BlissWebGPU = (() => {
     const cmdCount = drawList[0];
     for (let c = 0; c < cmdCount; c++) {
       const meshIdx = drawList[1 + c * 3], first = drawList[2 + c * 3], count = drawList[3 + c * 3];
-      const m = S.meshes[meshFor(meshIdx)] || S.meshes[0];
+      const m = S.meshes[meshFor(meshIdx)];                     // (none: not here, not drawn)
       if (!m || !m.vb || m.pendingUpload) continue;
       scenePass.setBindGroup(1, m.bg);
       scenePass.setVertexBuffer(0, m.vb, m.vbo || 0);

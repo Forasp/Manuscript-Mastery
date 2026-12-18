@@ -209,6 +209,7 @@ enum SfxId : int {
     SFX_COUNT
 };
 void sfx(int id, int entity = -1, int delay_ms = 0);
+void sfx_book(bool open, char form);               // a book opened or closed: a folio's is lower (logic/keepers_order.h FORM_*)
 void sfx_event(const char* event_id, int entity = -1, int delay_ms = 0);   // audio's event by its id (a door class's)
 // A loop event (audio_cues.json "loop": curse.active, possession.loop, ...) runs from its sfx_event until the event
 // whose "stop" names it plays, or until audio_stop(its id, the same entity; -1 any).
@@ -331,7 +332,9 @@ void simulacrum_leave(int slot);
 void object_shown_set(int e, bool on);               // a puzzle's activate / deactivate effect on an object (tests drive it)                     // its curses merge back into the host, the body goes
 int body_for_slot(int slot);
 void copies_restore();                         // after a load, at its first tick: each saved copy's peer and is_host from copy_slot
-void quick_save_now();                          // the host's quick save to mm/quick.sav (+ mm/quick.scene)
+void quick_save_now();
+void quick_save_key();                            // the 5 key, anywhere: saves, or says why it cannot
+void quick_load_key();                            // the 9 key, anywhere: the developer's load; a player is told where it is                          // the host's quick save to mm/quick.sav (+ mm/quick.scene)
 int quick_save_version_now();                     // mm/quick.ver as a version (logic/save_version.h; 0 none)
 const char* quick_load_refused();                 // why quick_load would refuse the save (nullptr: it loads)
 int quick_save_bytes(const unsigned char** data); // mm/quick.sav read whole (sized to it), as quick_load reads it: its bytes, 0 none
