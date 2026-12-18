@@ -558,8 +558,55 @@
     return out;
   }
 
+  // ---- THE APP'S MEMORY (2026-12-18): what this app holds, counted by its own code, against a cap ----
+  // The measure is the app's own usage, never the browser's: no process totals and no JS heap size (the browser's,
+  // with its own parts in it). Categories, MB: wasm (the memory reserved: it never shrinks), gpu_textures and
+  // gpu_buffers (what this page created; the hooks count every one, else only the materials' and meshes'
+  // textures are counted and complete is false), audio (decoded clips, and those decoding), packs (the static
+  // bundle's whole packs and kept spans), caches (ArrayBuffers, pixels and images the page's and the engine's
+  // caches hold). cap_mb: the argument, else window.BLISS_APP_MEM_CAP_MB, else none (no verdict). Each
+  // category's own budget, where it has one, is listed under budgets.
+  function appMemory(capMb) {
+    const cat = {}, budgets = {}, uncounted = [];
+    try { cat.wasm = global.Module && global.Module.HEAPU8 ? mb(global.Module.HEAPU8.length) : 0; } catch (e) { cat.wasm = 0; }
+    let tex = null;
+    try { if (typeof BlissLighting !== 'undefined' && BlissLighting.streamStats) tex = BlissLighting.streamStats(); } catch (e) {}
+    if (tex && tex.budgetMB) budgets.gpu_textures = tex.budgetMB;
+    if (memOn) {
+      let tb = 0, bb = 0;
+      for (const [k, s] of Object.entries(MEM.gpuSite)) { if (k.startsWith('texture')) tb += s.bytes; else bb += s.bytes; }
+      cat.gpu_textures = mb(tb); cat.gpu_buffers = mb(bb);
+    } else {
+      cat.gpu_textures = tex ? tex.texMB || 0 : 0;
+      cat.gpu_buffers = 0;
+      uncounted.push('gpu textures other than materials\' and meshes\' (render targets, shadow maps): run with ?memdiag=1',
+                     'gpu buffers: run with ?memdiag=1');
+    }
+    if (typeof AUDIO !== 'undefined' && AUDIO.clipBytes !== undefined) {
+      cat.audio = mb((AUDIO.clipBytes || 0) + (AUDIO.clipInflight || 0));
+      if (AUDIO.clipBudget) budgets.audio = mb(AUDIO.clipBudget);
+    } else cat.audio = 0;
+    const api = global.BLISS_STATIC_API;
+    if (api && typeof api.heldBytes === 'function') {
+      const h = api.heldBytes(); cat.packs = mb(h.packs + h.spans); budgets.pack_spans = mb(h.spanBudget);
+    } else cat.packs = 0;
+    let cb = 0;
+    const add = get => { let v; try { v = get(); } catch (e) { return; } if (v === undefined || v === null) return;
+      const acc = { js: 0, abuf: 0, audio: 0, pixels: 0, img: 0, gpu: 0 };
+      try { sizeOf(v, 3, acc, new WeakSet()); } catch (e) {}
+      cb += acc.abuf + acc.pixels + acc.img; };       // (audio and gpu are counted above)
+    for (const get of Object.values(pageCaches)) add(get);
+    for (const get of memCaches.values()) add(get);
+    cat.caches = mb(cb);
+    let total = 0; for (const v of Object.values(cat)) total += v;
+    total = Math.round(total * 10) / 10;
+    const cap = capMb !== undefined && capMb !== null ? +capMb : (global.BLISS_APP_MEM_CAP_MB !== undefined ? +global.BLISS_APP_MEM_CAP_MB : null);
+    return { counted_by: 'app', complete: memOn, categories_mb: cat, total_mb: total,
+             cap_mb: cap, over_cap: cap ? total > cap : null, budgets_mb: budgets, uncounted };
+  }
+
   global.BlissDiag = {
-    show, hide, fatal, details, fetchRetry, theme, record, reload, cache, mem,
+    show, hide, fatal, details, fetchRetry, theme, record, reload, cache, mem, appMemory,
     get shown() { return shown ? shown.kind : null; },
     setGpu(info) { facts.gpu = info; },
     setBackend(b) { facts.backend = b; },
