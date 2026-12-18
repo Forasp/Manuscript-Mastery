@@ -123,7 +123,7 @@ a move (op 5: x y z in 6/10/7, room in 18) naming the key reaches that voice alo
 
 ## Rooms: who hears what, and the room's reverb
 
-Rooms are separate places joined by portal doors (`docs/rooms.md`). Each voice has a **room gate**
+Rooms are separate places joined by portal doors (`docs/portals.md`). Each voice has a **room gate**
 after its voice gain: heard only while its room is awake and, when the listener is in a room, only
 in the listener's room (a co-op peer's awake room is somewhere else). A one-shot asked for in a
 dormant room is dropped by the engine. The **AudioReverb** component is a room's (or a zone's)
@@ -134,7 +134,7 @@ when the listener's zone changes, and the gates ramp with it. Graph:
     sfx, voice (+ ambience × ambience_send) duck ─▶ reverb in ─▶ slot A | slot B ─▶ master
 
 AudioReverb's fields, how its zone is picked and how the gates ramp are in
-`docs/rooms.md` ▸ Room acoustics.
+`docs/portals.md` ▸ Room acoustics.
 
 ## Catch-up is silent
 
@@ -225,7 +225,7 @@ adding to the extension lists in `bliss_audio.js`, `serve.py` and
 * `tests/e2e_audio_gaps.js`: G1–G11 (the audio gaps closed in 2026-11) in the
   editor, the published player shell and a built page with a boot set; G13, a
   looping clip with a handle (one voice through a re-ask, carried, ramped, stopped).
-* Room gates and reverb: `docs/rooms.md` ▸ Verification.
+* Room gates and reverb: `docs/portals.md` ▸ Verification.
 
 ## Streamed clips
 

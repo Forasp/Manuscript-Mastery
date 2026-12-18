@@ -35,6 +35,7 @@ void g_view_debug_toggle();
 void journal_set_open(bool on);      // tests and tools: the journal open or shut, as its key leaves it
 float look_yaw_now();                // tests: the local look's yaw, radians (it grows to the LEFT)
 void run_panel_set_open(bool on);    // tests and tools: the run panel open or shut, as L leaves it
+const char* display_name(int e);     // a thing's name to a player (mm_hud.cpp)
 bool text_quick();                   // the settings menu's Text: Quick, or Auto in NG+ (messages go sooner, the fade is short)
 
 } // namespace mm

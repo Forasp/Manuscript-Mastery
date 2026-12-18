@@ -92,6 +92,14 @@ const EVEN = [[165, 60, 3], [165, 30, 5], [165, 90, 2], [165, 144, 1], [144, 60,
       else if (early) bad(`cap ${cap}: ${early} of ${n} pictures replaced early; ${line}`);
       else ok(`cap ${cap || 'none'}: ${n} frames, none early, and the game is given the time between them`);
     }
+    // a page slow from its first frame (30 a second on a 60 Hz display, capped at 60): the target is the cap's, not the page's own pace
+    const want = await g.evaluate(() => {
+      const p = GFX.pacer, r = GFX.refresh, c = GFX.cap;
+      GFX.pacer = capPacer(); GFX.cap = 60; GFX.refresh = 1000 / 60;
+      for (let i = 0, t = 5000; i < 600; i++, t += 2000 / 60) GFX.pacer.skip(t, 60);
+      const w = gfxWant(); GFX.pacer = p; GFX.refresh = r; GFX.cap = c; return w;
+    });
+    Math.abs(want - 1000 / 60) < 0.1 ? ok('a page slow from the start is still measured against its cap') : bad(`a page slow from the start is measured against ${want.toFixed(1)} ms`);
     errors.length ? bad('page errors: ' + errors.slice(0, 3).join(' | ')) : ok('no page error');
   } catch (e) { bad(e.stack || e); }
   console.log(failures ? `[frame pace] FAIL (${failures})` : '[frame pace] PASS');

@@ -163,6 +163,12 @@ if(_mm_rich GREATER -1)
     add_compile_definitions(MM_HAVE_RICH_TEXT=1)
     message(STATUS "Manuscript Mastery: engine has rich text - the reader paginates")
 endif()
+# A floor on drawn text that is not saved (engine PR 219): on a small screen the game keeps every word at 15 px or more
+# (src/mm_play_moments.cpp), never touching the player's own readable-text setting
+string(FIND "${_mm_world_api}" "world_ui_set_min_text_floor(" _mm_floor)
+if(_mm_floor GREATER -1)
+    add_compile_definitions(MM_HAVE_TEXT_FLOOR=1)
+endif()
 # Inline icons in rich text (engine mm/rich-icon, round 19: <icon=NAME scale= tint=>): the Commonplace Book's note, lore
 # and lead lines wear art's icons (src/mm_hud.cpp). Without it the tag would print as text, so it is left out.
 if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/bliss/engine/ui/rich_text.h")
@@ -221,6 +227,7 @@ if(NOT EMSCRIPTEN)
     add_test(NAME mm_things_stand COMMAND ${Python3_EXECUTABLE} "${CMAKE_CURRENT_SOURCE_DIR}/tests/test_things_stand.py")
     # A SCENE BUILD MOVES NO LOOSE THING WHOSE SPOT IS STILL FREE (tools/floor_places.py), and says how many it moved: exit 1
     add_test(NAME mm_floor_places COMMAND ${Python3_EXECUTABLE} "${CMAKE_CURRENT_SOURCE_DIR}/tests/test_floor_places.py")
+    add_test(NAME mm_no_test_hooks COMMAND ${Python3_EXECUTABLE} "${CMAKE_CURRENT_SOURCE_DIR}/tests/test_no_test_hooks.py")
     # NO OVERLAPPING CASES OR FURNITURE in art's layouts (the playtest 2026-11-27b #3): exit code = pairs
     add_test(NAME mm_layout_overlaps COMMAND ${Python3_EXECUTABLE} "${CMAKE_CURRENT_SOURCE_DIR}/tools/check_overlaps.py")
     # EVERY BOOK'S MESH AGREES WITH ITS DATA AND THE BOOK CONVENTION (the playtest 2026-11-27c: "some books are authored

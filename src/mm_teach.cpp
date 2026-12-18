@@ -1,5 +1,6 @@
 // THE TEACHING (mm_teach.h): writing's first-hour prompts at their moments. Presentation; what has shown is saved
 // in the body's PlayerState.taught by OP_TAUGHT, so a reload never teaches twice.
+#include "mm_play_text.h"
 #include "mm_teach.h"
 #include "mm_world.h"
 #include "mm_view.h"
@@ -55,11 +56,6 @@ int saved_count(int id) {
     const PlayerState* p = state_of<PlayerState>(T.player, g_body);
     return p ? int((u32(p->taught[id >> 4]) >> ((id & 15) * 2)) & 3u) : 0;
 }
-bool has_second(int id) {
-    char k[64];
-    std::snprintf(k, sizeof(k), "teach.%s.2", NAMES[id]);
-    return catalog().message_text(k, nullptr) != nullptr;
-}
 const char* roman(int n, char* out, size_t sz) {
     static const int V[] = { 10, 9, 5, 4, 1 };
     static const char* S[] = { "X", "IX", "V", "IV", "I" };
@@ -92,7 +88,7 @@ const char* teach_state_text() {
 
 void teach(TeachId id, std::initializer_list<const char*> kv) {
     if (!g_teach_on || id < 0 || id >= TEACH_COUNT || g_body < 0) return;
-    const int max = has_second(id) ? 2 : 1;
+    const int max = 1;                       // (once ever)
     const int n = saved_count(id) > g_local[id] ? saved_count(id) : g_local[id];
     for (int i = 0; i < g_qn; ++i) if (g_q[i].id == id) { g_q[i].age_ms = 0.f; return; }   // (still its moment)
     if (n >= max || g_now_id == id) return;
@@ -108,8 +104,14 @@ void teach(TeachId id, std::initializer_list<const char*> kv) {
     }
     if (g_qn >= QUEUE) return;
     char key[64];
-    std::snprintf(key, sizeof(key), n ? "teach.%s.2" : "teach.%s", NAMES[id]);
+    std::snprintf(key, sizeof(key), "teach.%s", NAMES[id]);
     Pending q;
+    // (what a key line cannot say of a pad, its sticks, has words of its own: "teach.<name>_pad")
+    if (game::world_input_device() == game::INPUT_PAD) {
+        char pad[72];
+        std::snprintf(pad, sizeof(pad), "%s_pad", key);
+        if (catalog().message_text(pad, nullptr)) std::snprintf(key, sizeof(key), "teach.%s_pad", NAMES[id]);
+    }
     text_of(q.text, sizeof(q.text), key, "", kv);
     if (!q.text[0]) return;                  // writing has no line for it (a build without teaching.yaml)
     q.id = id;
@@ -240,8 +242,8 @@ void teach_frame(const FrameView& v, float dt_ms) {
         if (back >= 8) continue;
         int kind = 0;
         const char* t = message_text(back, &kind);
-        if (!std::strncmp(t, "Noted in the Commonplace Book", 29)) teach(TEACH_first_noted);
-        if (kind == MSG_GAIN && std::strstr(t, "% restored.")) teach(TEACH_first_run_panel);
+        if (!std::strncmp(t, "Noted in your journal", 21)) teach(TEACH_first_noted);
+        if ((kind & ~MSG_IN_MENU) == MSG_GAIN && std::strstr(t, "% restored.")) teach(TEACH_first_run_panel);
         if (!std::strcmp(t, "The house does not answer.")) teach(TEACH_first_dud);
         // A DOOR THAT ASKS PAMOR (writing/teaching.yaml 31: "an upgrade whose cost is pamor, a door that asks it"): a door
         // whose opening the keeper cannot pay says so (mm_hands.cpp try_open_door); when what it asks is pamor, the fold
@@ -319,11 +321,13 @@ void teach_frame(const FrameView& v, float dt_ms) {
             --g_qn;
         } else ++i;
     }
-    if (g_now_id >= 0) {
+    // (a tip is a card by itself: it waits for a message, a speech, a puzzle looked at, and stands aside for one)
+    const bool waits = play::tip_waits();
+    if (g_now_id >= 0 && !waits) {
         g_now_ms += dt_ms;
         if (g_now_ms >= SHOW_MS) { g_now[0] = 0; g_now_id = -1; }
     }
-    if (g_now_id < 0 && g_qn > 0) {
+    if (g_now_id < 0 && g_qn > 0 && !waits) {
         g_now_id = g_q[0].id;
         std::snprintf(g_now, sizeof(g_now), "%s", g_q[0].text);
         g_now_ms = 0.f;

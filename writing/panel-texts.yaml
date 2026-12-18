@@ -299,7 +299,7 @@ items:
   chapel-of-rites.blank-page: { line: "A blank page, laid flat between two others." }
   chapel-of-rites.wick: { line: "A wick in a saucer of oil. Keep it level." }
   chapel-of-rites.closed-book: { line: "A small book, shut and tied." }
-  chapel-of-rites.flett-bookmark: { line: "Flett’s bookmark: a length of lamp-wick." }
+  chapel-of-rites.flett-bookmark: { line: "Flett’s bookmark: a strip of card cut from a chart." }
   chapel-of-rites.tuning-fork: { line: "A steel tuning fork, in its own corner of the bag." }
   music-room.record-k3417: { line: "A shellac record in a paper sleeve. Carry it flat." }
   music-room.record-k2210: { line: "A shellac record in a paper sleeve. Carry it flat." }
@@ -421,7 +421,7 @@ curse_line:
   dispelled: "(quiet for good)"
 
 journal:
-  title: "The Commonplace Book"
+  title: "Journal"
   rooms_index: "Rooms"
   room_heading: "{room}"
   notes: "Your notes"
@@ -438,7 +438,7 @@ journal:
     offer_step_cost: "{key:SkipText} note the next step ({n} teja)"
     offer_book: "{key:Hint} mark the book that knows"
     offer_book_cost: "{key:Hint} mark the book that knows ({n} teja)"
-    noted: "The next step is noted in the Commonplace Book."
+    noted: "The next step is noted in your journal."
     read_first: "The next step rests on a book not yet read. {key:Hint} marks it."
     marked: "Marked: {book}, in {room}."
     cost: "The next step costs {n} teja."
@@ -458,8 +458,8 @@ journal:
   workings_empty: "No parts yet. Books teach them."
   empty: "Nothing yet. Read, and it fills."
   empty_hard: "Blank pages. Pin passages here while you read ({key:Pin})."
-  noted: "Noted in the Commonplace Book."
-  already: "Everything in it is already in your Commonplace Book."
+  noted: "Noted in your journal."
+  already: "Everything in it is already in your journal."
   pinned_msg: "Pinned: {passage}"
   pinned_fallback: "a passage"
 
@@ -521,7 +521,7 @@ pause:
     - { keys: "{key:Compose}", label: "compose" }
     - { keys: "{key:Bag}", label: "bag" }
     - { keys: "{key:RunPanel}", label: "the run" }
-    - { keys: "{key:Journal}", label: "Commonplace Book" }
+    - { keys: "{key:Journal}", label: "Journal" }
     - { keys: "{key:Upgrade}", label: "upgrades" }
     - { keys: "{key:Refine}", label: "crafting" }
     - { keys: "{key:QuickSave}", label: "save" }

@@ -826,7 +826,7 @@ static const char* freeze_check_one(int how, bool verbose) {
             for (i32 c = g_entities.first_child(e); c != ENTITY_NONE; c = g_entities.next_sibling(c)) st.push_back(c);
         }
         if (found != 5) return "set-up: the house came back wrong from its .bsb";
-        if (bliss_physics_stored_rooms() != 2) return "set-up: the boot did not store both rooms";
+        if (bliss_physics_stored_regions() != 2) return "set-up: the boot did not store both rooms";
     }
     g_engine.reset_sim();
     auto tick = []() { const u64 t0 = g_engine.current_tick(); for (int n = 0; n < 8 && g_engine.current_tick() == t0; ++n) bliss_frame(1000.0 / 30.0); };

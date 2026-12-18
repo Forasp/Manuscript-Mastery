@@ -39,11 +39,17 @@ void begin(const char* title, const char* close_word, const char* close_key);
 void end();
 bool open();                                      // a full-screen menu is up
 
+// The text in play (mm_play_text.cpp): the same calls on a layer of its own, between these two, every frame
+bool play_begin(float extra[3]);                  // how far the screen reaches past the design at each side and above, and the scale
+void play_end();
+int play_canvas();                                 // the text in play's canvas, -1 none (e2e: its nodes hold its words in pieces)
+
 void panel(float x, float y, float w, float h, const Box& b);
 void label(float x, float y, float w, float h, const char* s, float size, Rgb c, Align a = LEFT, Font f = BODY, float alpha = 1.f, int weight = 500,
            float spacing = 0.f);                  // (letter spacing, ems)
 // wrapped text, lines `lh` of the size apart; returns the height it takes
-float text(float x, float y, float w, const char* s, float size, Rgb c, float lh = 1.32f, Align a = LEFT, Font f = BODY, int weight = 500);
+float text(float x, float y, float w, const char* s, float size, Rgb c, float lh = 1.32f, Align a = LEFT, Font f = BODY, int weight = 500, bool italic = false);
+float text_height(const char* s, float size, float w, float lh = 1.32f, Font f = BODY);     // what text() would take
 void icon(const char* id, float cx, float cy, float size, Rgb c, float alpha = 1.f);      // project/sprites/icon_<id>, its dots as underscores
 float width_of(const char* s, float size, Font f = BODY, float spacing = 0.f);          // about how wide a label is
 void line(float x0, float y0, float x1, float y1, float w, Rgb c);

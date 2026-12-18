@@ -9,7 +9,7 @@
 //   bed_casts_none    the four-poster's MeshRenderer cast_shadows 0, everything else as shipped. Its drapes and canopy are
 //                     the same single mesh as the mattress, so they cannot be hidden on their own: this stops the whole
 //                     bed (drapes, canopy, posts, mattress) casting, the nearest thing to "drapes and canopy hidden"
-//   only_bedside_lamp every PointLight but the Bedside Lamp off, and the sun (Light) at 0; ambient (RoomMood) kept
+//   only_bedside_lamp every PointLight but the Bedside Lamp off, and the sun (Light) at 0; ambient (RegionGrade) kept
 //   only_room_light   the same with only the Bedside Room Light (the other shadowed lamp over the bed)
 //   shadow_2048       cube shadow faces at 2048 px (shadow_size). The shadow depth/normal bias is NOT exposed: it is
 //                     fixed in bliss/shell/rhi_lighting.js shadowPipe(set, bias, slope); this is the nearest knob

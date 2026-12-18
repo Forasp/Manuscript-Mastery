@@ -251,7 +251,7 @@ function createSession(M, opts = {}) {
       for (const c of raw) {
         schema[c.name] = {
           id: c.id, name: c.name, unique: !!c.unique,
-          fields: c.fields,
+          fields: c.fields, was: (c.was || '').split(/[ ,]+/).filter(Boolean),
           index: Object.fromEntries(c.fields.map((f, i) => [f.name, i])),
         };
       }
@@ -259,7 +259,7 @@ function createSession(M, opts = {}) {
     return schema;
   };
   const compOrThrow = name => {
-    const c = getSchema()[name];
+    const c = getSchema()[name] || Object.values(getSchema()).find(x => x.was.includes(name));   // (an old name too)
     if (!c) throw new Error(`unknown component "${name}" (have: ` +
       Object.keys(getSchema()).join(', ') + ')');
     return c;

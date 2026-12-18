@@ -10,6 +10,8 @@ float bliss_ui_get(int e, int f);
 float bliss_ui_rect(int e, int k);
 void bliss_pointer_lock_feed(int locked);
 void bliss_set_viewport(float w, float h, float dpr);
+void bliss_ui_set_player_scale(float s);
+void bliss_input_key(unsigned code_hash, int down);
 int bliss_ui_pointer_move(float x, float y);
 int bliss_ui_pointer_button(int down, float x, float y);
 }
@@ -39,8 +41,12 @@ static MenuPage menu_page() {
         bool up = true;                                       // shown, and every parent
         for (int k = e; k > 0 && up; k = game::W_entities().parent(k)) up = bliss_ui_get(k, 0) > 0.5f || !std::strcmp(object_name(k), "Canvas");
         if (!up) continue;
+        const std::string path = menu_path(e);
+        // (a room's name for its moment, mm_play_moments.cpp, is no menu: it comes and goes with where the keeper walks, and
+        //  a save loaded rightly shows none for a room already seen)
+        if (!path.rfind("/Room Moment", 0)) continue;
         for (int k = 0; k < 4; ++k) n.rect[k] = int(std::lround(bliss_ui_rect(e, k)));
-        m[menu_path(e)] = n;
+        m[path] = n;
     }
     return m;
 }

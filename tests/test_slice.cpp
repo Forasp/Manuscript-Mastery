@@ -72,7 +72,7 @@ int bliss_snapshot_write();
 unsigned char* bliss_snapshot_buffer();
 int bliss_snapshot_restore(int byte_len);
 unsigned bliss_current_tick();
-int bliss_render_room_wanted(int e);
+int bliss_render_region_wanted(int e);
 }
 
 using namespace mm;
@@ -378,7 +378,7 @@ static void through(const char* door) { use(E(door)); ticks(2); }
 // how soon the page fetches a room: 0 it is drawn, 1 and up it is ahead (1 the likeliest), -1 not at all
 static int wanted(const char* room) {
     const RoomState* r = room_state_idx(catalog().find_room(room));
-    return r ? bliss_render_room_wanted(r->root) : -2;
+    return r ? bliss_render_region_wanted(r->root) : -2;
 }
 // every item in the scene by catalogue id
 static int item_named(const char* id) {
@@ -2063,7 +2063,11 @@ static void ending_try(const char* who, const char* id) {
 
 #include "slice_voice.inc"
 #include "slice_gains.inc"
+#include "slice_play.inc"
 #include "slice_mark.inc"
+#include "slice_looks.inc"
+#include "slice_moving.inc"
+#include "slice_doors.inc"
 // ======================================================================================================== THE SECTION RUNNER
 // (design ruling, 2026-12-10: most changes need a few sections, not 3 hours.) Each top-level section of main is a SECTION_BLOCK(N, label),
 // N counted from 1 in file order. A FULL run writes a checkpoint at each section's start -- the world as a SAVE
@@ -2289,6 +2293,26 @@ int main() {
     }
     if (const char* vo = std::getenv("MM_SLICE_VOICE_ONLY"); vo && *vo == '1') {   // (the narration: a minute)
         voice_check();
+        std::printf("mm_slice: %d checks, %d failed\n", g_checks, g_fail);
+        return g_fail;
+    }
+    if (const char* py = std::getenv("MM_SLICE_PLAY_ONLY"); py && *py == '1') {   // (the text in play: seconds)
+        play_check();
+        std::printf("mm_slice: %d checks, %d failed\n", g_checks, g_fail);
+        return g_fail;
+    }
+    if (const char* lk = std::getenv("MM_SLICE_LOOKS_ONLY"); lk && *lk == '1') {   // (what a puzzle's thing says, before and after)
+        looks_check();
+        std::printf("mm_slice: %d checks, %d failed\n", g_checks, g_fail);
+        return g_fail;
+    }
+    if (const char* mv = std::getenv("MM_SLICE_MOVING_ONLY"); mv && *mv == '1') {   // (a disturbed pile's books, taken with one in hand)
+        moving_check();
+        std::printf("mm_slice: %d checks, %d failed\n", g_checks, g_fail);
+        return g_fail;
+    }
+    if (const char* dr = std::getenv("MM_SLICE_DOORS_ONLY"); dr && *dr == '1') {   // (what a locked door offers and says)
+        doors_check();
         std::printf("mm_slice: %d checks, %d failed\n", g_checks, g_fail);
         return g_fail;
     }

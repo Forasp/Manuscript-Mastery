@@ -37,6 +37,14 @@
   "sim_hz": 30,
   "net_input_delay_ticks": 3,
   "predict_local": true,
+  "captions": {
+    "speech": { "font": "Cormorant, Georgia, serif", "italic": true, "weight": 500, "size": 32, "line_height": 1.28, "color": "#F3ECDA",
+                "max_w": 1048, "plate": "rgba(10,10,14,0.78)", "radius": 14, "padding": [14, 34, 16, 34], "border": "#D4B26A",
+                "border_width": 1, "border_opacity": 0.38, "min_px": 15, "bottom": 176 },
+    "sound": { "font": "Cormorant, Georgia, serif", "weight": 400, "size": 21, "color": "#D9D1BE", "plate": "rgba(10,10,14,0.72)",
+               "radius": 16, "padding": [5, 16, 6, 16], "gap": 8, "border": "#D4B26A", "border_width": 1, "border_opacity": 0.38,
+               "min_px": 15, "bottom": 120 }
+  },
   "docview": {
     "forms": { "duodecimo": 0.75, "octavo": 0.88, "quarto": 0.95, "folio": 1.08, "ledger": 1.04, "scroll": 1.15, "tablet": 0.85 },
     "fonts": {
@@ -136,7 +144,7 @@
     "shadow_updates": 4,
     "lod_bias": 1,
     "cull_pixels": 2,
-    "room_fit": true,
+    "region_fit": true,
     "auto_exposure": true,
     "ae_key": 0.1,
     "ae_strength": 0.6,
@@ -377,7 +385,7 @@
       "keys": [
         "KeyP"
       ],
-      "label": "Pin a passage to the Commonplace Book"
+      "label": "Pin a passage in your journal"
     },
     {
       "name": "NewRun",
@@ -500,7 +508,7 @@
         "KeyJ",
         "PadY"
       ],
-      "label": "The Commonplace Book"
+      "label": "The journal"
     },
     {
       "name": "NewRunSetSeed",

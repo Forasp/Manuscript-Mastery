@@ -2378,10 +2378,10 @@ function renderBlissUI() {
 // an ink plate, cream text at the player's size (20 px x the UI scale, never under the minimum),
 // with where the sound came from: "‹ " left, " ›" right, "(behind) ".
 // (A caption's rows and their widths are measured once, not every frame it is up: a word-by-word wrap is twenty or so
-//  measureText a frame. Kept for the captions on screen, by text, size and width)
+//  measureText a frame. Kept for the captions on screen, by text, font and width; ctx.font is `font` already)
 let captionRows = new Map();
-function captionWrap(ctx, t, size, room) {
-  const key = size + '|' + room + '|' + t;
+function captionWrap(ctx, t, font, room) {
+  const key = font + '|' + room + '|' + t;
   let c = captionRows.get(key);
   if (c) return c;
   if (captionRows.size > 16) captionRows.clear();
@@ -2397,38 +2397,132 @@ function captionWrap(ctx, t, size, room) {
   captionWrap.made = (captionWrap.made || 0) + 1;                // (for tests: how many were measured)
   return c;
 }
+// THE CAPTIONS' LOOK, per kind (project.json "captions": { "speech": {...}, "sound": {...} };
+// docs/accessibility.md). "speech" is a speaker's words (SPEECH), "sound" every other caption (KEY,
+// DETAIL). Each key is optional; a kind with none of them is drawn exactly as it always was.
+// Lengths are px at 1080p, grown with the player's UI scale:
+//   plate, plate_opacity     the plate's colour (any CSS colour, its alpha counts) and an opacity over it
+//                                                                                 (#0A0A0E at 0.82; 1)
+//   radius, padding          its corners; padding a number or [top, right, bottom, left]
+//                                                                                 (0.3 x size; 0.27, 0.45 x size)
+//   border, border_width, border_opacity   a line round the plate                 (none)
+//   font, weight, italic     the family (CSS), weight, italic or upright          ("Segoe UI", 500, upright)
+//   size, line_height        text px, and the line's height x size                (20 screen px x the UI scale; 1.25)
+//   min_px                   the smallest the text may be, in screen px           (none)
+//   color                    the text                                             (cream)
+//   max_w                    a plate's widest; the text wraps inside it           (70% of the width)
+//   gap                      between two plates of the kind                       (0.3 x size)
+//   bottom                   the lower edge of the kind's last plate, above the bottom of the screen (the band, "y")
+// The text is never under min_px, the player's minimum (grown with the UI scale), the presentation floor
+// (world_ui_set_min_text_floor, screen px) nor 12 px. The mode, repeats, fading, where a sound came
+// from and a band the game holds for now (a full-screen menu) stay the engine's: while one is held
+// every kind stacks there as before. (blissCaptions.style(obj) swaps the project's for tools and
+// tests; null gives it back; blissCaptions.look(kind) the look a kind is drawn in)
+const CAPTION_DEFAULT = { font: '"Segoe UI", system-ui, sans-serif', plate: 'rgba(10,10,14,0.82)', color: 'rgb(242,234,216)' };
+let captionCfg;                                  // { speech, sound }: the project's, read once
+const captionPick = c => { const p = o => (o && typeof o === 'object' && Object.keys(o).length) ? o : null; return { speech: p(c.speech), sound: p(c.sound) }; };
+function captionStyles() {
+  if (captionCfg === undefined) captionCfg = captionPick(projectCfg('captions') || {});
+  return captionCfg;
+}
+const captionNum = (v, lo, hi) => (typeof v === 'number' && isFinite(v)) ? Math.min(hi, Math.max(lo, v)) : null;
+// the smallest caption text in CSS px: the player's minimum (grown with the UI scale) or the presentation floor
+function captionMinCss(scale) {
+  const minPx = Module._bliss_a11y_get ? Module._bliss_a11y_get(3) / 10 : 0;
+  const floor = Module._bliss_ui_text_floor ? Module._bliss_ui_text_floor() : 0;
+  return Math.max(minPx * scale, floor);
+}
+// the look a caption of `kind` is drawn in, in canvas px (W, H the canvas, d the device pixel ratio)
+function captionLook(kind, W, H, d, scale, minCss) {
+  const s = captionStyles()[kind === 2 ? 'speech' : 'sound'];
+  const base = Math.max(20 * scale, minCss, 12) * d;                 // today's size
+  if (!s) {
+    const pad = 0.45 * base;
+    return { size: base, font: `500 ${base}px ${CAPTION_DEFAULT.font}`, plate: CAPTION_DEFAULT.plate, plateA: 1,
+             color: CAPTION_DEFAULT.color, borderW: 0, bottom: null, lineH: base * 1.25,
+             pad: [pad * 0.6, pad, pad * 0.6, pad], radius: 0.3 * base, gap: 0.3 * base, maxW: W * 0.7 };
+  }
+  const at = H / 1080 * scale;                                        // px at 1080p, grown with the UI scale
+  const px = captionNum(s.size, 4, 400);
+  const size = px == null ? base : Math.max(px * at, (captionNum(s.min_px, 0, 400) || 0) * d, minCss * d, 12 * d);
+  const weight = captionNum(s.weight, 100, 900) || 500;
+  const fam = typeof s.font === 'string' && s.font.trim() ? s.font : CAPTION_DEFAULT.font;
+  const bw = captionNum(s.border_width, 0, 40) || 0;
+  const bottom = captionNum(s.bottom, 0, 1080);
+  const len = (v, dflt) => { const n = captionNum(v, 0, 1080); return n == null ? dflt : n * at; };
+  const P = Array.isArray(s.padding) && s.padding.length === 4 ? s.padding : [s.padding, s.padding, s.padding, s.padding];
+  const dflt = [0.27 * size, 0.45 * size, 0.27 * size, 0.45 * size];
+  const maxW = captionNum(s.max_w, 40, 4000);
+  return {
+    size, font: `${s.italic ? 'italic ' : ''}${weight} ${size}px ${fam}`,
+    plate: typeof s.plate === 'string' ? s.plate : (s.plate_opacity != null ? 'rgb(10,10,14)' : CAPTION_DEFAULT.plate),
+    plateA: captionNum(s.plate_opacity, 0, 1) ?? 1,                  // (times the colour's own alpha)
+    color: typeof s.color === 'string' ? s.color : CAPTION_DEFAULT.color,
+    borderW: bw > 0 ? Math.max(bw * at, d) : 0, border: typeof s.border === 'string' ? s.border : CAPTION_DEFAULT.color,
+    borderA: captionNum(s.border_opacity, 0, 1) ?? 1,
+    bottom: bottom == null ? null : H - bottom * at,
+    lineH: size * (captionNum(s.line_height, 0.8, 3) || 1.25),
+    pad: P.map((v, i) => len(v, dflt[i])), radius: len(s.radius, 0.3 * size), gap: len(s.gap, 0.3 * size),
+    maxW: maxW == null ? W * 0.7 : Math.min(maxW * at, W * 0.96),
+  };
+}
+window.blissCaptions = {
+  style(obj) { captionCfg = obj == null ? undefined : captionPick(obj); captionRows.clear(); },
+  look(kind) {
+    const c = document.getElementById('overlay'), d = devicePixelRatio || 1;
+    const scale = Module._bliss_ui_player_scale ? Module._bliss_ui_player_scale() : 1;
+    return captionLook(kind, c ? c.width : 1920, c ? c.height : 1080, d, scale, captionMinCss(scale));
+  },
+};
 function drawCaptions(ctx) {
   if (!Module._bliss_captions_count) return;
   const n = Module._bliss_captions_count();
   if (!n) return;
   const d = devicePixelRatio || 1, W = ctx.canvas.width, H = ctx.canvas.height;
   const scale = Module._bliss_ui_player_scale ? Module._bliss_ui_player_scale() : 1;
-  const minPx = Module._bliss_a11y_get ? Module._bliss_a11y_get(3) / 10 : 0;
-  const size = Math.max(20 * scale, minPx * scale, 12) * d;
-  const pad = 0.45 * size, gap = 0.3 * size, maxW = W * 0.7;
+  const minCss = captionMinCss(scale);
+  const held = Module._bliss_captions_band_held ? Module._bliss_captions_band_held() : 0;
+  const band = H * Module._bliss_captions_y();
   ctx.save();
-  ctx.font = `500 ${size}px "Segoe UI", system-ui, sans-serif`;
   ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-  const lines = [];
+  // each line in its kind's look; lines with one lower edge stack together, oldest on top
+  const stacks = new Map();
   for (let i = 0; i < n; i++) {
+    const kind = Module._bliss_caption_kind ? Module._bliss_caption_kind(i) : 0;
+    const L = captionLook(kind, W, H, d, scale, minCss);
     let t = UTF8ToString(Module._bliss_caption_text(i));
     const dir = Module._bliss_caption_dir(i);
-    if (dir === -1) t = '\u2039 ' + t; else if (dir === 1) t = t + ' \u203a'; else if (dir === 2) t = '(behind) ' + t;
-    const c = captionWrap(ctx, t, size, maxW - 2 * pad);   // a long caption wraps at 70% of the width
-    lines.push({ rows: c.rows, w: c.w, a: Module._bliss_caption_alpha(i) });
+    if (dir === -1) t = '‹ ' + t; else if (dir === 1) t = t + ' ›'; else if (dir === 2) t = '(behind) ' + t;
+    ctx.font = L.font;
+    const c = captionWrap(ctx, t, L.font, L.maxW - L.pad[1] - L.pad[3]);   // a long caption wraps inside the plate's widest
+    const own = !held && L.bottom != null, at = own ? L.bottom : band;
+    if (!stacks.has(at)) stacks.set(at, []);
+    stacks.get(at).own = own;
+    stacks.get(at).push({ rows: c.rows, w: c.w, a: Module._bliss_caption_alpha(i), L });
   }
-  const lineH = size * 1.25;
-  let total = 0;
-  for (const l of lines) total += l.rows.length * lineH + 2 * pad * 0.6 + gap;
-  let yy = H * Module._bliss_captions_y() - total;
-  for (const l of lines) {
-    const bw = Math.min(maxW, l.w + 2 * pad), bh = l.rows.length * lineH + 2 * pad * 0.6;
-    ctx.globalAlpha = l.a;
-    ctx.fillStyle = 'rgba(10,10,14,0.82)';
-    ctx.beginPath(); ctx.roundRect(W / 2 - bw / 2, yy, bw, bh, 0.3 * size); ctx.fill();
-    ctx.fillStyle = 'rgb(242,234,216)';
-    l.rows.forEach((r, k) => ctx.fillText(r, W / 2, yy + pad * 0.6 + lineH * (k + 0.5)));
-    yy += bh + gap;
+  for (const [bottom, lines] of stacks) {
+    let total = 0;
+    for (const l of lines) total += l.rows.length * l.L.lineH + l.L.pad[0] + l.L.pad[2] + l.L.gap;
+    // (a kind's own "bottom" is its last plate's lower edge; the band keeps the gap under its last line it always had)
+    if (lines.own) total -= lines[lines.length - 1].L.gap;
+    let yy = bottom - total;
+    for (const l of lines) {
+      const L = l.L, pad = L.pad;
+      const bw = Math.min(L.maxW, l.w + pad[1] + pad[3]), bh = l.rows.length * L.lineH + pad[0] + pad[2];
+      ctx.globalAlpha = l.a * L.plateA;
+      ctx.fillStyle = L.plate;
+      ctx.beginPath(); ctx.roundRect(W / 2 - bw / 2, yy, bw, bh, L.radius); ctx.fill();
+      if (L.borderW > 0) {
+        ctx.globalAlpha = l.a * L.borderA;
+        ctx.strokeStyle = L.border; ctx.lineWidth = L.borderW; ctx.stroke();
+      }
+      ctx.globalAlpha = l.a;
+      ctx.font = L.font;
+      ctx.fillStyle = L.color;
+      const x = W / 2 + (pad[3] - pad[1]) / 2;
+      l.rows.forEach((r, k) => ctx.fillText(r, x, yy + pad[0] + L.lineH * (k + 0.5)));
+      yy += bh + L.gap;
+    }
   }
   ctx.restore();
 }
@@ -3719,7 +3813,7 @@ const GFX_KEYS = ['preset', 'render_scale', 'dynamic_res', 'dyn_min', 'lighting_
                   'shadow_size', 'cascade_size', 'shafts', 'particles', 'frame_cap', 'shading', 'ssao'];
 const GFX_STORE = 'bliss:graphics:' + location.pathname;
 const GFX = { version: -1, scale: 1, cur: 1, dyn: false, dynMin: 0.5, cap: 0, prev: 0,
-              ema: 0, refresh: 1000 / 60, nextEval: 0, holdUp: 0, booted: false,
+              ema: 0, refresh: 1000 / 60, nextEval: 0, holdUp: 0, back: 3000, upAt: -1e9, lowAt: -1e9, booted: false,
               detect: null, bench: null, resizes: 0, draws: 0,
               gpuT: [], gpu: null, gpuEvery: 4, gpuHooked: false };
 // GPU TIME (2026-12-02): what the GPU itself spends on a frame, from the renderer's pass timestamps where the
@@ -3762,6 +3856,7 @@ function gfxSave() {
   if (GFX.bench) o.bench = GFX.bench;
   if (GFX.detect) o.detect = GFX.detect;
   try { localStorage.setItem(GFX_STORE, JSON.stringify(o)); } catch (e) {}
+  gfxNote();
 }
 function gfxLoad() {
   try { const o = JSON.parse(localStorage.getItem(GFX_STORE) || 'null'); return o && (o.v === 1 || o.v === 2) ? o : null; }
@@ -3776,18 +3871,68 @@ function gfxDetect() {
   const mem = navigator.deviceMemory || 0, cores = navigator.hardwareConcurrency || 0;
   const v = String(info.vendor || '').toLowerCase(), arch = String(info.architecture || '').toLowerCase();
   const desc = String(info.description || '').toLowerCase();
+  const renderer = String(info.renderer || '');
   const integrated = v === 'intel' || /intel|uhd|iris/.test(desc) || v === 'qualcomm' || v === 'arm' ||
-                     /adreno|mali|powervr/.test(desc) || /^gen-/.test(arch);
+                     /adreno|mali|powervr/.test(desc) || /^gen-/.test(arch) || gfxBuiltInRadeon(v, desc + ' ' + renderer);
   let preset = 2, why = 'a discrete or Apple GPU';
   if (GL.backend !== 'webgpu') { preset = 0; why = 'no WebGPU (the WebGL2 fallback)'; }
   else if (info.isFallbackAdapter) { preset = 0; why = 'a software adapter'; }
   else if (mobile) { preset = 0; why = 'a phone or tablet'; }
   else if (mem && mem <= 2) { preset = 0; why = 'little memory'; }
-  else if (integrated) { preset = 1; why = 'an integrated GPU'; }
+  else if (integrated) { preset = 1; why = 'an integrated GPU' + (gfxAdapter().name ? ' (' + gfxAdapter().name + ')' : ''); }
   else if ((mem && mem <= 4) || (cores && cores <= 4)) { preset = 1; why = 'few cores or little memory'; }
-  GFX.detect = { preset, why, vendor: v, architecture: arch, description: desc, memory: mem, cores, mobile: !!mobile,
+  GFX.detect = { preset, why, vendor: v, architecture: arch, description: desc, renderer, memory: mem, cores, mobile: !!mobile,
                  backend: GL.backend };
   return preset;
+}
+// THE GPU IN USE, for a player's report and a Settings screen: { vendor, architecture, name, builtIn }. name is the
+// model from the WebGL2 renderer string ("AMD Radeon(TM) 610M"), or '' where the browser does not tell it.
+function gfxAdapter() {
+  const info = (typeof BlissWebGPU !== 'undefined' && BlissWebGPU.adapterInfo) || {};
+  const v = String(info.vendor || '').toLowerCase(), r = String(info.renderer || ''), desc = String(info.description || '');
+  const m = /^ANGLE \([^,]*,\s*(.+?)(?:\s+\(0x[0-9a-f]+\))?(?:\s+Direct3D.*|\s+OpenGL.*|\s+Vulkan.*|,.*)?\)?$/i.exec(r);
+  const name = (m ? m[1] : r || desc).trim();
+  const builtIn = v === 'intel' || v === 'qualcomm' || v === 'arm' || /intel|uhd|iris|adreno|mali|powervr/i.test(desc + ' ' + r) ||
+                  gfxBuiltInRadeon(v, desc + ' ' + r);
+  return { vendor: v, architecture: String(info.architecture || ''), name, builtIn: !!(v && builtIn) };
+}
+// what the details report says of the graphics (shell/bliss_diag.js ▸ Copy details): the GPU, the tier and why,
+// the benchmark's steps, the render scale and the cap. Set at every save (the benchmark's result included).
+function gfxNote() {
+  if (typeof BlissDiag === 'undefined' || !BlissDiag.setNote || !Module._bliss_graphics_version) return;
+  try {
+    const a = gfxAdapter(), s = gfxAll(), names = ['Low', 'Medium', 'High', 'Ultra'];
+    const tier = s.preset >= 0 ? names[s.preset] || s.preset : 'custom';
+    const b = GFX.bench, d = GFX.detect;
+    BlissDiag.setNote('Graphics', `${a.name || (a.vendor + ' ' + a.architecture).trim() || '?'}${a.builtIn ? ' (built-in)' : ''}; ` +
+      `${tier}` + (d ? `, detected ${names[d.preset]} (${d.why})` : '') +
+      (b ? (b.to >= 0 ? `, benchmark ${b.steps.map(x => names[x.preset] + ' ' + x.ms + ' ms (GPU ' + x.gpu + ')').join(' -> ')}` : ', benchmark running') : '') +
+      `; scale ${GFX.cur.toFixed(2)}${GFX.dyn ? ' dynamic' : ''}; cap ${GFX.cap || 'none'}; display step ${GFX.pacer ? GFX.pacer.refresh.toFixed(1) : GFX.refresh.toFixed(1)} ms`);
+  } catch (e) {}
+}
+// ?details=1: the details report on demand, over a running game (Keep playing closes it; nothing is saved)
+function gfxDetailsCard() {
+  if (typeof BlissDiag === 'undefined' || !BlissDiag.show) return;
+  gfxNote();
+  const a = gfxAdapter();
+  const msg = ['This page is the game\'s own report for a bug or a slow game. Copy details puts it on the clipboard; ' +
+               'paste it into your report. It names the browser, the graphics card and the game\'s settings, nothing of yours.'];
+  if (a.name) msg.push('Graphics card in use: ' + a.name + (a.builtIn ? ' (built into the processor).' : '.'));
+  BlissDiag.show('details', { title: 'Details for a report', message: msg, hints: a.builtIn ? [GFX_TWO_GPUS] : [],
+                              actions: [{ id: 'keep', label: 'Keep playing', primary: true, run: () => BlissDiag.hide() }] });
+}
+// THE HELP LINE for a slow game on a built-in GPU (a laptop with two GPUs runs the browser on the small one unless told)
+const GFX_TWO_GPUS = 'On a laptop with two graphics cards, Windows can give your browser the faster one: Settings, System, ' +
+                     'Display, Graphics; choose your browser and set it to High performance, then restart the browser.';
+// A LAPTOP'S BUILT-IN RADEON (2026-12-17): WebGPU names it only "amd" and its architecture, as it does a desktop
+// card, so High was picked and the first run played at ~25 fps (a Radeon 610M: ~40 ms a frame at High) until the
+// benchmark stepped down. Its model name (the WebGL2 renderer string, BlissWebGPU.adapterInfo.renderer) tells it
+// apart: "AMD Radeon(TM) Graphics", "Radeon(TM) 610M" / 780M / 890M (a number and M), "Radeon Vega 8 Graphics".
+// A discrete card is "Radeon RX ...", "Radeon Pro ..." or a number without the M.
+function gfxBuiltInRadeon(vendor, name) {
+  if (vendor !== 'amd' && !/\b(amd|radeon)\b/i.test(name)) return false;
+  if (/\bradeon\b[^,(]*\b(rx|pro)\b/i.test(name)) return false;
+  return /\bradeon(\(tm\))?\s+(vega\s+\d+\s+)?graphics\b/i.test(name) || /\bradeon(\(tm\))?\s+\d{3,4}m\b/i.test(name);
 }
 // THE STARTUP BENCHMARK (first run only): once the game is in and its frames have SETTLED (two
 // 30-frame windows in a row within 20% of each other: past the room-waking spike, 4 s at most), 90 drawn
@@ -3818,7 +3963,7 @@ function gfxBenchmark() {
       if (n === 0) t0 = now;
       if (++n <= 90) { requestAnimationFrame(tick); return; }
       const ms = (now - t0) / 90, p = gfxGet('preset'), w = want(), gpu = gfxGpuMs();
-      const slow = ms > w * 1.3, gpuOver = gpu === null ? null : gpu > w * 0.8;
+      const slow = ms > w * 1.3, gpuOver = gfxGpuSlow(gpu, ms, w);
       const bound = !slow ? 'none' : gpu === null ? 'unknown' : gpuOver ? 'gpu' : 'cpu';
       steps.push({ preset: p, ms: +ms.toFixed(2), want: +w.toFixed(2), gpu: gpu === null ? null : +gpu.toFixed(2), bound });
       if (gpu !== null) GFX.bench.timed = true;
@@ -3835,6 +3980,7 @@ function gfxBenchmark() {
 async function gfxBoot() {
   if (GFX.booted || !Module._bliss_graphics_version) return;
   GFX.booted = true;
+  GFX.detailsPending = new URLSearchParams(location.search).get('details') === '1';
   await rendererReady();
   const saved = gfxLoad();
   const tier = saved ? gfxTierOf(saved) : -1;
@@ -3883,7 +4029,7 @@ function gfxApply() {
   GFX.dynMin = Math.min(GFX.scale, s.dyn_min / 1000);
   GFX.cur = GFX.scale;                    // a change starts from the full scale; dynamic resolution walks down if it must
   GFX.cap = s.frame_cap;
-  GFX.ema = 0;
+  GFX.ema = 0; GFX.back = 3000; GFX.upAt = GFX.lowAt = -1e9;
   GFX.nextEval = performance.now() + 1500;   // a change's own hitch (new shadow maps) is not a slow machine
   resize();
   if (GFX.booted) gfxSave();
@@ -3903,6 +4049,7 @@ function gfxFrame(now) {
   GFX.refresh = Math.max(1000 / 240, Math.min(GFX.refresh + 0.005, iv));   // the display's frame, from the fastest seen
   GFX.ema = GFX.ema ? GFX.ema * 0.9 + iv * 0.1 : iv;
   if (GFX.benchPending && inGame && !BOOT_HOLD && !BOOT_COVER) { GFX.benchPending = false; gfxBenchmark(); }
+  if (GFX.detailsPending && inGame && !BOOT_HOLD && !BOOT_COVER) { GFX.detailsPending = false; gfxDetailsCard(); }
   // not while booting (under a game's cover too): the load's hitches are not the machine's speed (2 s into the game first)
   if (!inGame || BOOT_HOLD || BOOT_COVER) { GFX.nextEval = now + 2000; return; }
   if (!GFX.dyn || now < GFX.nextEval) return;
@@ -3911,10 +4058,18 @@ function gfxFrame(now) {
   // with the GPU's own time known: fewer pixels only when the GPU is the slow part (over 0.8 of the frame),
   // more again whenever it has room (under 0.55), whatever the CPU is doing; without it, the frame time alone
   const gpu = gfxGpuMs();
-  const gpuOver = gpu === null ? true : gpu > want * 0.8, gpuRoom = gpu === null ? false : gpu < want * 0.55;
+  const gpuOver = gfxGpuSlow(gpu, GFX.ema, want) !== false, gpuRoom = gpu === null ? false : gpu < want * 0.55;
   let next = GFX.cur;
-  if (GFX.ema > want * 1.25 && gpuOver) { next = Math.max(GFX.dynMin, GFX.cur * 0.85); GFX.holdUp = now + 3000; }
-  else if ((GFX.ema < want * 1.08 || gpuRoom) && now > GFX.holdUp && GFX.cur < GFX.scale) { next = Math.min(GFX.scale, GFX.cur * 1.08); GFX.holdUp = now + 1500; }
+  if (GFX.ema > want * 1.25 && gpuOver) {
+    next = Math.max(GFX.dynMin, GFX.cur * 0.85);
+    // a climb that did not last is tried again later each time (6 s to a minute): at the edge of what the GPU can do the
+    // scale went up and down every few seconds, and each step makes the render targets anew
+    if (GFX.upAt > GFX.lowAt) GFX.back = now - GFX.upAt < 10000 ? Math.min(60000, GFX.back * 2) : 3000;
+    GFX.lowAt = now; GFX.holdUp = now + GFX.back;
+  }
+  else if ((GFX.ema < want * 1.08 || gpuRoom) && now > (gpuRoom ? Math.min(GFX.holdUp, GFX.lowAt + 3000) : GFX.holdUp) && GFX.cur < GFX.scale) {
+    next = Math.min(GFX.scale, GFX.cur * 1.08); GFX.upAt = now; GFX.holdUp = now + 1500;
+  }
   if (Math.abs(next - GFX.cur) >= 0.04 || (next !== GFX.cur && (next === GFX.scale || next === GFX.dynMin))) {
     GFX.cur = next; resize();
     // a resize makes a new set of render targets and lets the old go only once the GPU is done with it: 1.5 s before
@@ -3973,14 +4128,25 @@ GFX.pacer = capPacer();
 // true when this rAF should be skipped (the sim catches up on the next one)
 function gfxSkip(now) { return GFX.pacer.skip(now, GFX.cap); }
 // what a frame should take: the cap's interval, as the display can keep it, or the display's own
-function gfxWant() { return GFX.cap ? Math.max(GFX.pacer.interval(GFX.cap), GFX.refresh) : GFX.refresh; }
+// (the pacer's interval only where it holds frames back, 2 refreshes or more: on a page slow from its first frame the
+// rhythm it learns is the page's own, and measured against that nothing would ever be slow)
+function gfxWant() {
+  if (!GFX.cap) return GFX.refresh;
+  return Math.max(GFX.pacer.every(GFX.cap) > 1 ? GFX.pacer.interval(GFX.cap) : 1000 / GFX.cap, GFX.refresh);
+}
+// IS THE GPU WHAT MAKES THE FRAMES SLOW (2026-12-16)? Over its budget, and at least half of the frame. The budget alone is not
+// enough: at 165 Hz it is 4.8 ms, which an ordinary GPU passes while the CPU takes 45, and the picture was made smaller
+// for nothing. (Half: a GPU just over one refresh shows in frames of two.) null: the GPU is not timed here
+function gfxGpuSlow(gpu, frame, want) { return gpu === null ? null : gpu > want * 0.8 && gpu > frame * 0.5; }
 // for a game's tests and the Settings screen's "what was detected" line
 window.blissGraphics = { get: gfxAll, get detect() { return GFX.detect; }, get bench() { return GFX.bench; }, get restored() { return !!GFX.restored; },
                          get scale() { return GFX.cur; }, get cap() { return GFX.cap; },
                          get pace() { return { refresh: GFX.pacer.refresh, every: GFX.pacer.every(GFX.cap), interval: gfxWant() }; }, get draws() { return GFX.draws; },
                          get resizes() { return GFX.resizes; }, get frameMs() { return GFX.ema; }, store: GFX_STORE,
                          // the GPU's own time a frame (ms; null with no timestamps), and a stand-in for it (tests)
-                         get gpuMs() { return gfxGpuMs(); }, gpuOverride(ms) { window.BLISS_GPU_OVERRIDE = ms === null ? undefined : +ms; } };
+                         get gpuMs() { return gfxGpuMs(); }, gpuOverride(ms) { window.BLISS_GPU_OVERRIDE = ms === null ? undefined : +ms; },
+                         // the GPU in use ({ vendor, architecture, name, builtIn }) and the line for a player on a built-in one
+                         get adapter() { return gfxAdapter(); }, twoGpusHint: GFX_TWO_GPUS, details: gfxDetailsCard };
 
 // ================================= boot ====================================
 function resize() {
@@ -4392,13 +4558,13 @@ function meshTexSweep(now) {
 const nearFirstSight = () => { const l = projectCfg('lighting'); return !!l && l.near_rooms === 'first_sight'; };
 function streamPrefetchRooms() {
   const api = window.BLISS_STATIC_API;
-  if (!api || !api.prefetch || !engineReady || !Module._bliss_render_room_wanted) return;
+  if (!api || !api.prefetch || !engineReady || !Module._bliss_render_region_wanted) return;
   const T = COMPID.Region && COMPID.Region[0];
   if (T === undefined || T < 0) return;
   const n = Module._bliss_comp_count(T), firstSight = nearFirstSight();
   for (let i = 0; i < n; i++) {
     const r = Module._bliss_comp_instance_entity(T, i);
-    const pr = Module._bliss_render_room_wanted(r);
+    const pr = Module._bliss_render_region_wanted(r);
     if (pr < 0 || (pr >= 1 && firstSight)) continue;        // (a room ahead: its files one by one, not its whole block)
     const name = UTF8ToString(Module._bliss_object_name(r));
     const had = STREAM.rooms.get(name);

@@ -917,7 +917,7 @@ static void test_shipped_data() {
         const int nid = g_cat.names.find("vestibule.register-gap");
         const int pz = nid >= 0 ? g_cat.find_puzzle_name(nid) : -1;
         const Catalog::Look* L = pz >= 0 ? g_cat.look_of(0, pz) : nullptr;
-        CHECK(L && !std::strcmp(L->name, "Register Case") && L->examine[0]);
+        CHECK(L && !std::strcmp(L->name, "Register Case") && L->examine[0] && L->done[0] && !std::strstr(L->examine, "every one empty"));
         const int it = g_cat.find_item("map-gallery.spyglass");
         CHECK(it >= 0 && g_cat.look_of(1, it) && !std::strcmp(g_cat.look_of(1, it)->name, "Spyglass"));
         CHECK(g_cat.look_count > 150);

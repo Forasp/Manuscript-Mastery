@@ -55,8 +55,8 @@ const BlissLighting = (() => {
   const OUTLINE_PASS = PASS_NAMES.indexOf('gpu.outline');
   // project.json "lighting": { cascade_size, cube_size, shadow_lights } — the shell passes it
   // through configure(); the shadow budget itself is enforced on the C++ side.
-  // and (2026-11-26, big rooms) { lod_bias, cull_pixels, room_fit, shadow_updates }
-  const CFG = { cascadeSize: 1024, cubeSize: 512, cubes: 4, shaftSteps: 16, lodBias: 1, cullPixels: 1, roomFit: true };
+  // and (2026-11-26, big rooms) { lod_bias, cull_pixels, region_fit (was room_fit), shadow_updates }
+  const CFG = { cascadeSize: 1024, cubeSize: 512, cubes: 4, shaftSteps: 16, lodBias: 1, cullPixels: 1, regionFit: true };
   const SHADOW_SLOTS_MAX = 32;                                // render_lights.inc's SHADOW_SLOTS_MAX
   const A = { ready: false, failed: false, dev: null, S: null, stats: {} };
 
@@ -1593,7 +1593,7 @@ const BlissLighting = (() => {
                    // an object smaller than this many pixels on screen is not drawn (0 = never culled for size)
                    cullPixels: cfg.cull_pixels === undefined ? 1 : Math.max(0, Math.min(16, +cfg.cull_pixels || 0)),
                    // the sun's last cascade covers the drawn room when the room is the smaller
-                   roomFit: cfg.room_fit === undefined ? true : !!cfg.room_fit,
+                   regionFit: (v => v === undefined ? true : !!v)(cfg.region_fit === undefined ? cfg.room_fit : cfg.region_fit),   // (room_fit: its old name)
                    // 1 full shading (metals reflect the room, sheen, clearcoat), 0 simple (the graphics settings' Low)
                    shading: cfg.shading === 0 ? 0 : 1,
                    // SMALL CASTERS (2026-11-28, docs/lighting.md ▸ Small props at scale): a caster whose bounding
@@ -1726,6 +1726,8 @@ const BlissLighting = (() => {
     const o = d && typeof d.opacity === 'number' && isFinite(d.opacity) ? d.opacity : 1;
     return Math.max(0, Math.min(1, o));
   }
+  // casts no shadow: a flame or a lamp's glass whose .bmat says so, or a pane more clear than not
+  const castsNone = d => !!d && (d.cast_shadows === false || glassOpacity(d) < 0.5);
   // a material's regions: .bmat "regions": ["<material>", "<material>"] (at most two; a region's own
   // regions are not followed). [region 1 or null, region 2 or null]
   function regionMats(mat) {
@@ -2095,7 +2097,7 @@ const BlissLighting = (() => {
       const mt = X.material(c);
       const op = mt && mt.def ? glassOpacity(mt.def) : 1;
       glassOp[c] = op;
-      noCast[c] = (mt && mt.def && mt.def.cast_shadows === false) || op < 0.5 ? 1 : 0;
+      noCast[c] = mt && castsNone(mt.def) ? 1 : 0;
     }
     frustumPlanes(_vp);
     // the animated instances' joint palettes (docs/animation.md), then what rides their sockets
@@ -2161,7 +2163,7 @@ const BlissLighting = (() => {
     if (sunShadows) {
       const sf = [Ls[sun + 8], Ls[sun + 9], Ls[sun + 10]];
       A.cascN = cascades(EYE, basis, X.fovY, aspect, sf, Math.max(2, Ls[sun + 17]), _casc, _splits, _texels,
-                         CFG.roomFit ? room : null);
+                         CFG.regionFit ? room : null);
     } else { _splits[0] = _splits[1] = _splits[2] = -1; A.cascN = 0; }
     fu[64] = sunShadows ? _splits[0] : -1; fu[65] = sunShadows ? _splits[1] : -1; fu[66] = sunShadows ? _splits[2] : -1;
     fu[67] = CFG.cubeSize;
@@ -3712,7 +3714,7 @@ self.onmessage = async ev => {
 
   // name -> { def, urlFor, state: 'cold' | 'loading' | 'resident', items, prio, lastWanted, pinned }
   const MS = new Map();
-  const ST = { frame: 0, lastScan: -1e9, releaseMs: 30000, scanEvery: 8, streaming: false, view: new Set(),
+  const ST = { frame: 0, lastScan: -1e9, scanAt: -1e9, releaseMs: 30000, scanEvery: 8, scanMs: 150, streaming: false, view: new Set(),
               mipNear: 6, detailNear: 2.5, detailMid: 0, budget: 1024 * 1048576, lastBudget: -1e9, evicted: 0, tierChanges: 0, meshEvict: null, meshEvicted: 0 };
   // MIP RESIDENCY (2026-12-06, docs/lighting.md ▸ Mip residency). A material whose nearest drawn use
   // (bliss_render_material_dist: metres from the eye to the nearest instance's bounds) is far keeps
@@ -3774,6 +3776,9 @@ self.onmessage = async ev => {
   function loadMaterial(name, def, urlFor, opts) {
     const prev = MS.get(name);
     if (prev) for (const it of prev.items) it.cancel();
+    // A LAMP'S GLASS CAN COME AFTER ITS SHADOW (2026-12-16): until a .bmat is in, its mesh casts, and what a map was drawn from
+    // (render_lights.inc) holds the material's number, not what its .bmat says. So the lamps' maps are drawn again when that changes
+    if (castsNone(prev && prev.def) !== castsNone(def)) A.forceCubes = true;
     const e = { name, def: def || {}, urlFor, state: 'cold', items: [], prio: Infinity, lastWanted: -1e12,
                 pinned: !!(opts && opts.eager), firstSight: false, now: Infinity, lastDrawn: -1e12 };
     MS.set(name, e);
@@ -3843,14 +3848,15 @@ self.onmessage = async ev => {
     e.items = []; e.state = 'cold'; e.prio = Infinity; e.warmT0 = 0; e.firstSight = false; e.tier = 0; e.coarseSince = 0; e.dtier = 0; e.dCoarseSince = 0;
     BlissWebGPU.setMaterial(e.name, e.def, null);                       // the old textures are destroyed once the GPU is done
   }
-  // Called by the shells once a frame (both, WebGPU only). Every `scanEvery` frames: ask the C++
+  // Called by the shells once a frame (both, WebGPU only). Every `scanEvery` frames, or every `scanMs` when frames are
+  // slow (2026-12-16: by frames alone, 8 frames a second meant one look a second, and the maps began late): ask the C++
   // side which materials the drawn rooms and their portal neighbours use, fetch what is cold,
   // hurry what is on screen, release what has gone unused for `releaseMs`.
   function stream(Module, tableStr) {
     ST.streaming = true;
-    if (++ST.frame - ST.lastScan < ST.scanEvery) return;
-    ST.lastScan = ST.frame;
     const now = performance.now();
+    if (++ST.frame - ST.lastScan < ST.scanEvery && now - ST.scanAt < ST.scanMs) return;
+    ST.lastScan = ST.frame; ST.scanAt = now;
     // A DETAIL-ONLY RELOAD needs every other map already in: it gives the material a new record on the GPU side, which
     // drops what the old one was still waiting for, so a base map in flight was lost and the material drew without it
     // until its next whole reload. Still loading: reload it whole (the files come from the HTTP cache).
