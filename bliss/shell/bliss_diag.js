@@ -411,6 +411,8 @@
     if (t === 'string') { acc.js += 16 + v.length * 2; return; }
     if (t !== 'object' && t !== 'function') { acc.js += 8; return; }
     if (seen.has(v)) return; seen.add(v);
+    // memory the page cannot reach (a worker's), as its owner counts it: { offHeapBytes }
+    if (typeof v.offHeapBytes === 'number') { acc.abuf += v.offHeapBytes; acc.js += 32; return; }
     if (global.AudioBuffer && v instanceof AudioBuffer) { acc.audio += v.length * v.numberOfChannels * 4; return; }
     if (v instanceof ArrayBuffer) { if (!MEM.fetched.has(v)) acc.abuf += v.byteLength; acc.js += 32; return; }
     if (ArrayBuffer.isView(v)) { if (!seen.has(v.buffer)) { seen.add(v.buffer); if (!MEM.fetched.has(v.buffer)) acc.abuf += v.buffer.byteLength; } acc.js += 48; return; }

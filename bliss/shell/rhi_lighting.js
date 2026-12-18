@@ -3288,7 +3288,10 @@ const BlissLighting = (() => {
   // drawn) still counts. The bytes a closed image held go back to the worker's own pool (BUFPOOL's sizes and caps).
   // Off: lighting.decode_worker false, or ?decodeworker=0 for one run; a worker that cannot decode (no ImageDecoder
   // there) or fails is let go of, and the page decodes as before. Counted in stats.imagePath.worker.
-  const WK = { on: true, w: null, ready: null, broken: '', next: 1, jobs: new Map(), done: 0, failed: 0, given: 0, ms: 0 };
+  const WK = { on: true, w: null, ready: null, broken: '', next: 1, jobs: new Map(), done: 0, failed: 0, given: 0, ms: 0,
+              // the worker's memory, as the page knows it (BlissDiag counts it): its pool at its last reply, the bytes given
+              // back since, and the files sent and not yet answered
+              pool: 0, givenSince: 0, inBytes: 0 };
   try { if (/[?&]decodeworker=0(&|$)/.test(location.search || '')) WK.on = false; } catch (e) {}
   const WK_SRC = `'use strict';
 const OPTS = { colorSpaceConversion: 'none', premultiplyAlpha: 'none' };
@@ -3325,7 +3328,7 @@ self.onmessage = async ev => {
     if (!out.kind) { out.kind = 'bitmap'; out.bmp = await createImageBitmap(image, OPTS); }
   } catch (e) { out.kind = ''; out.err = String(e && e.message || e); }
   finally { try { if (image) image.close(); } catch (e) {} try { if (dec) dec.close(); } catch (e) {} }
-  out.ms = performance.now() - t0;
+  out.ms = performance.now() - t0; out.pool = POOL.bytes;
   self.postMessage(out, out.data ? [out.data.buffer] : out.bmp ? [out.bmp] : []);
 };`;
   function wkStart() {
@@ -3339,14 +3342,15 @@ self.onmessage = async ev => {
           WK.broken = why; WK.on = false;
           console.info('[bliss] the decode worker is off (' + why + '): maps are decoded on the page');
           for (const j of WK.jobs.values()) j.rej(new Error('decode worker: ' + why));
-          WK.jobs.clear(); try { WK.w.terminate(); } catch (e) {} res(false);
+          WK.jobs.clear(); WK.inBytes = 0; WK.pool = 0; WK.givenSince = 0; try { WK.w.terminate(); } catch (e) {} res(false);
         };
         WK.w.onerror = e => dead((e && e.message) || 'error');
         WK.w.onmessage = ev => {
           const m = ev.data;
           if (m.hello) { WK.answered = true; if (m.decoder) res(true); else dead('no ImageDecoder in a worker'); return; }
           const j = WK.jobs.get(m.id); if (!j) return;
-          WK.jobs.delete(m.id); WK.ms += m.ms || 0;
+          WK.jobs.delete(m.id); WK.ms += m.ms || 0; WK.inBytes -= j.nb || 0;
+          if (m.pool !== undefined) { WK.pool = m.pool; WK.givenSince = 0; }
           if (m.err) { WK.failed++; j.rej(new Error(m.err)); } else { WK.done++; j.res(m); }
         };
         WK.w.postMessage({ hello: true });
@@ -3357,7 +3361,7 @@ self.onmessage = async ev => {
   }
   // a buffer the worker made, back to its pool once its image is closed (its bytes already written to the GPU)
   const wkGive = a => { if (WK.w && !WK.broken && a && a.buffer && a.byteOffset === 0 && a.byteLength === a.buffer.byteLength) {
-                          WK.given++; try { WK.w.postMessage({ give: a.buffer }, [a.buffer]); } catch (e) {} } };
+                          WK.given++; WK.givenSince += a.byteLength; try { WK.w.postMessage({ give: a.buffer }, [a.buffer]); } catch (e) {} } };
   // the worker's decode of one map's bytes (they are handed over: the page no longer has them), as decodeImageBytes'
   // image; null when the worker is off or not up (the page decodes)
   async function wkDecode(bytes, type, held) {
@@ -3365,7 +3369,8 @@ self.onmessage = async ev => {
     const mode = (!PIX.on || (PIX.jpeg === 'bitmap' && type === 'image/jpeg') || typeof BlissWebGPU === 'undefined' || !BlissWebGPU.putImage) ? 'bitmap' : 'pixels';
     const yuv = mode === 'pixels' && PIX.yuvOn && !!BlissWebGPU.yuvStats;
     const id = WK.next++;
-    const m = await new Promise((res, rej) => { WK.jobs.set(id, { res, rej }); WK.w.postMessage({ id, bytes, type, mode, yuv }, [bytes]); });
+    const nb = bytes.byteLength; WK.inBytes += nb;
+    const m = await new Promise((res, rej) => { WK.jobs.set(id, { res, rej, nb }); WK.w.postMessage({ id, bytes, type, mode, yuv }, [bytes]); });
     if (m.yuvOther && !PIX.yuvOther) PIX.yuvOther = m.yuvOther;
     if (m.copyFailed && !PIX.fallback++) console.info(`[bliss] maps as ImageBitmaps: VideoFrame.copyTo gave no RGBA (${m.copyFailed})`);
     if (m.kind === 'yuv') {
@@ -4043,6 +4048,9 @@ self.onmessage = async ev => {
     c('lighting.decTypes', () => decTypes); c('lighting.lodCache', () => _lodCache); c('lighting.skinOf', () => _skinOf);
     c('lighting.boundsSent', () => _boundsSent); c('lighting.clipNames', () => _clipNames);
     c('lighting.meshBG', () => A.meshBG); c('lighting.rings', () => A.rings); c('lighting.qsPool', () => A.qsPool);
+    c('lighting.bufPool', () => BUFPOOL.bySize);
+    // the decode worker's memory, which the page cannot see: its pool (at most its cap) and the files it has not answered
+    c('lighting.decodeWorker', () => WK.w && !WK.broken ? { offHeapBytes: Math.min(64 * 1048576, WK.pool + WK.givenSince) + Math.max(0, WK.inBytes) } : null);
   }
 
   return { init, prewarm, render, configure, invalidate, PASS_NAMES, setModel, frameInputs, loadMaterial, probeClusters, setDebug, shadowDiag, probeOcclusion, probeAO,

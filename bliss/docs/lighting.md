@@ -1198,6 +1198,9 @@ requests drained. Both shells now stream:
   image's bytes go back to the worker's pool. A browser with no `ImageDecoder` in a worker, or a
   worker that fails, leaves the page to decode as before. `BlissLighting.streamStats().imagePath.worker`
   counts the maps done, failed and in flight.
+  The worker's memory is the app's: `BlissDiag.appMemory()` counts it among the caches
+  (`lighting.decodeWorker`). That is its buffer pool, up to 64 MB, as of its last reply plus what was given back since,
+  and the files sent to it and not yet answered. The page's own pool is `lighting.bufPool`.
 - **Only what a drawn room uses.** `bliss_render_material_wants` (C++, `shell/render_stream.inc`)
   lists the materials of every MeshRenderer (its `material`, else its mesh's own `.bmat`) and
   Decal:
@@ -1424,7 +1427,8 @@ browser's own figures are not the measure: not its process totals, and not the J
 - **Categories, MB:** `wasm` (the memory reserved; it never shrinks), `gpu_textures` and `gpu_buffers`
   (what the page created), `audio` (decoded clips and those decoding), `packs` (a static bundle's whole
   packs and kept spans, `BLISS_STATIC_API.heldBytes()`), `caches` (the ArrayBuffers, pixels and images the
-  page's and the engine's caches hold).
+  page's and the engine's caches hold). A cache whose memory the page cannot reach, such as a worker's, gives its
+  getter `{ offHeapBytes }` as its owner counts it.
 - **`total_mb` against `cap_mb`** (the argument, else `window.BLISS_APP_MEM_CAP_MB`), with `over_cap`. With
   no cap there is no verdict. Each category's own budget (`texture_budget_mb`, the clip cache, the kept
   spans) is listed under `budgets_mb`.

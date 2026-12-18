@@ -47,6 +47,13 @@ check(g.BlissDiag.appMemory().cap_mb === null && g.BlissDiag.appMemory().over_ca
 g.BLISS_APP_MEM_CAP_MB = 1000;
 check(g.BlissDiag.appMemory().cap_mb === 1000, 'the cap from window.BLISS_APP_MEM_CAP_MB');
 
+// a cache whose memory the page cannot reach (a worker's) gives { offHeapBytes }, as its owner counts it
+const before = g.BlissDiag.appMemory().categories_mb.caches;
+g.BlissDiag.cache('test.worker', () => ({ offHeapBytes: 24 * MB }));
+check(g.BlissDiag.appMemory().categories_mb.caches === before + 24, `a worker's memory counted among the caches (${before} -> ${g.BlissDiag.appMemory().categories_mb.caches} MB)`);
+g.BlissDiag.cache('test.worker', () => null);
+check(g.BlissDiag.appMemory().categories_mb.caches === before, 'and nothing once it is gone');
+
 const body = diagSrc.slice(diagSrc.indexOf('function appMemory('), diagSrc.indexOf('global.BlissDiag = {'));
 check(body.length > 100 && !/performance\.memory|PrivatePage|WorkingSet|process/i.test(body.replace(/\/\/.*$/gm, '')),
       'appMemory reads no browser or process figure');
