@@ -106,7 +106,13 @@ const WATCH = () => {
     const now = performance.now(), there = window.__node('Title') >= 0, up = there && window.__shown('Title');
     if (!there) W.lost++;
     if (up && W.gone) W.back = true;
-    if (there && !up && !W.gone) { W.gone = now; W.first = missing(); W.packs = window.BLISS_STATIC_STATS ? BLISS_STATIC_STATS.wholePacks : -1; }
+    const world = Module._bliss_view_world ? Module._bliss_view_world() : 0;
+    // (gone only when hidden in two samples running, in one world: a load rebuilds the house between frames, its title node
+    //  hidden until the game's next frame shows it again, and no frame is drawn so)
+    if (there && !up && !W.gone) {
+      if (W.cand && W.cand.world === world) { W.gone = W.cand.at; W.first = W.cand.first; W.packs = W.cand.packs; }
+      else W.cand = { at: now, world, first: missing(), packs: window.BLISS_STATIC_STATS ? BLISS_STATIC_STATS.wholePacks : -1 };
+    } else if (!W.gone) W.cand = null;
     if (up && !W.gone) {
       const e = window.__node(row + ' Note'), p = e < 0 ? 0 : Module._bliss_ui_text(e), t = p ? UTF8ToString(p) : '';
       if (/Loading/.test(t) && W.says[W.says.length - 1] !== t) W.says.push(t);
@@ -163,12 +169,7 @@ const WATCH = () => {
       // ---- a save to go on from, made at full speed ----
       const fresh = way === 'new' || way === 'stalled';
       if (!fresh) {
-        await H.goto(url);
-      if (way === 'stalled') {                                        // (the room loads behind the title now, so the host stalls
-        await H.waitForFunction(() => typeof inGame !== 'undefined' && inGame, null, { timeout: 240000, polling: 50 });   // as soon as the game runs)
-        holds = [];
-      }
-      await titleUp(); await game.frames(H, 60);
+        await H.goto(url); await titleUp(); await game.frames(H, 60);
         if (way === 'continue') await begin();
         else {
           const pick = H.waitForEvent('filechooser', { timeout: 30000 });
@@ -193,7 +194,12 @@ const WATCH = () => {
       const bytes0 = came;
       let holds = null;                                               // the host stalled: the requests it has not answered
       if (way === 'stalled') await H.route('**/data/*.pack', q => { if (holds) holds.push(q); else q.continue(); });
-      await H.goto(url); await titleUp();
+      await H.goto(url);
+      if (way === 'stalled') {                                        // (the room loads behind the title now, so the host stalls
+        await H.waitForFunction(() => typeof inGame !== 'undefined' && inGame, null, { timeout: 240000, polling: 50 });   // as soon as the game runs)
+        holds = [];
+      }
+      await titleUp();
       const backend = await H.evaluate(() => GL.backend);
       if (backend !== 'webgpu') throw new Error(`the renderer is ${backend}: its textures do not stream, so this proves nothing`);
       await H.evaluate(n => { window.__row = n; }, fresh ? 'Title Row 1' : 'Title Row 0');
