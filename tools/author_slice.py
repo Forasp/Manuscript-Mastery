@@ -426,7 +426,9 @@ class Room:
             mesh = relayout_apply.mesh_of(p)              # (a re-laid case: its themed design)
             arch = mesh.startswith(('SM_Wall', 'SM_Floor', 'SM_Ceiling', 'SM_Gallery', 'SM_Mezzanine', 'SM_Railing', 'SM_Stair',
                                     'SM_Portal', 'SM_Alcove', 'SM_Post', 'SM_Column', 'SM_Arch'))
-            colliders = not mesh.startswith(('SM_Ceiling', 'SM_Window', 'SM_Portal_Veil', 'SM_HangingLamp', 'SM_LampBracket',
+            # (a window's pane stops a body: without it a window beside a loft or a gallery was a hole to the outside. Its curtains stay
+            #  open to the walk)
+            colliders = not mesh.startswith(('SM_Ceiling', 'SM_WindowCurtains', 'SM_Portal_Veil', 'SM_HangingLamp', 'SM_LampBracket',
                                              'SM_OilLamp_Desk', 'SM_BookDrop_Plate'))
             if colliders and mesh.startswith('SM_Bookcase'):
                 colliders = 'box'                  # free capacity: its carcass, not its boards

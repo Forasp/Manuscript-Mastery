@@ -2446,6 +2446,46 @@
    ],
    "yaw": 70,
    "note": "dressing (auto)"
+  },
+  {
+   "mesh": "SM_Railing_4m",
+   "pos": [
+    23.0,
+    0.0,
+    3
+   ],
+   "yaw": 90,
+   "note": "the loft's east edge, north half"
+  },
+  {
+   "mesh": "SM_Railing_4m",
+   "pos": [
+    23.0,
+    -3.9,
+    3
+   ],
+   "yaw": 90,
+   "note": "the loft's east edge, south half"
+  },
+  {
+   "mesh": "SM_Railing_1p15m",
+   "pos": [
+    17.0,
+    -5.82,
+    3
+   ],
+   "yaw": 0,
+   "note": "the loft's south edge over the doorway"
+  },
+  {
+   "mesh": "SM_Ladder_Head",
+   "pos": [
+    14.4,
+    -2.0,
+    0
+   ],
+   "yaw": -90,
+   "note": "the ladder's grab posts and bar"
   }
  ],
  "portals": [
