@@ -638,9 +638,14 @@ void test_entrances(const Catalog& cat) {
         r.stand(id, 4.5f);
         r.stand(bindery, 2);                                             // walking on as it speaks: it goes on
         NCHECK(r.n.speaking() && r.said("reading_room_3") && r.out.stops == 0);
-        r.finish();
+        r.out.silent = true;                                             // its stream running dry a moment, in the other room
+        r.stand(bindery, 0.5f);
+        r.out.silent = false;
+        NCHECK(r.n.speaking() && r.out.stops == 0);                      // still the same line, not cut
+        while (r.n.speaking()) r.stand(bindery, 0.1f);                   // heard out in the Bindery ...
+        NCHECK(r.w.heard(cat.voice.lines[size_t(cat.voice.find_line("vo_flett_reading_room_3"))].hash));
         r.stand(bindery, 12);
-        NCHECK(r.said("bindery_2"));
+        NCHECK(r.said("bindery_2") && r.out.hurried == 0);               // ... and the Bindery's follows it by 8 s, not at once
     }
     // A SPOT IN THE ROOM waits three minutes after the room's own speech, and then for the next arrival; it never queues behind it
     const int door = cat.voice.find_group("enter-map-gallery"), globe = cat.voice.find_group("great-globe");

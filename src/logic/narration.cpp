@@ -275,7 +275,7 @@ void Narration::reset() {
     if (line_ >= 0) since_ = quiet_ = 0.f;             // (cut off with its world)
     line_ = base_ = cue_ = group_ = -1;
     handle_ = caption_ = 0;
-    paused_ = marked_ = ducked_ = turning_ = false;
+    paused_ = marked_ = ducked_ = turning_ = sounded_ = false;
 }
 bool Narration::offer(int group, int item, int visits, const NarrationWorld& w) {
     if (group < 0 || group >= int(d_.groups.size())) return false;
@@ -370,7 +370,7 @@ void Narration::end(NarrationOut& out, bool heard) {
     if (ducked_) out.speaking(false);
     line_ = base_ = cue_ = group_ = -1;
     handle_ = caption_ = 0;
-    paused_ = marked_ = ducked_ = false;
+    paused_ = marked_ = ducked_ = sounded_ = false;
     since_ = quiet_ = 0.f;
 }
 bool Narration::stop(NarrationOut& out) {
@@ -393,17 +393,20 @@ void Narration::tick(const NarrationFrame& f, const NarrationWorld& w, Narration
         const VoiceGroup& g = d_.groups[size_t(queue_[k].group)];
         if ((g.kind == VOICE_PLACE && f.room >= 0 && f.room != g.room) || (turning_ && !g.ending)) let_go(k);
     }
-    // A PLACE'S LINE begun but not sounding -- held over a book or a menu, or its clip still coming -- is the room's: the keeper
-    // gone to another, it stops there (heard if most of it was), and is not taken up again in the wrong room. One sounding
-    // aloud goes on to its end as the keeper walks on.
+    // A PLACE'S LINE held over a book or a menu, or whose clip has not yet begun to sound, is the room's: the keeper gone to
+    // another, it stops there (heard if most of it was), and is not taken up again in the wrong room. One that has sounded
+    // aloud goes on to its end as the keeper walks on -- however its clip reports a moment (a stream running dry, its last
+    // frame) -- and the next follows it by follow_ms as ever.
     if (line_ >= 0 && group_ >= 0 && f.room >= 0) {
         const VoiceGroup& g = d_.groups[size_t(group_)];
-        if (g.kind == VOICE_PLACE && !g.ending && f.room != g.room && (paused_ || out.state(handle_) != VS_SOUNDING)) {
+        const int st = out.state(handle_);
+        if (st == VS_SOUNDING) sounded_ = true;
+        if (g.kind == VOICE_PLACE && !g.ending && f.room != g.room && (paused_ || (!sounded_ && st == VS_WAITING))) {
             const bool held = paused_;
             out.stop(handle_, d_.t.fade_ms);
             const float s = since_, q = quiet_;
             end(out, marked_);
-            if (!held) { since_ = s; quiet_ = q; }                 // (never heard: nothing to follow; one held was, and is followed as ended)
+            if (!held) { since_ = s; quiet_ = q; }                 // (never sounded: nothing to follow; one held was, and is followed as ended)
         }
     }
     const int speaks = line_ >= 0 ? group_ : waiting();
@@ -427,7 +430,7 @@ void Narration::tick(const NarrationFrame& f, const NarrationWorld& w, Narration
         const int h = out.play(d_.lines[size_t(l)]);
         if (h <= 0) return;
         line_ = l; base_ = q.line; group_ = q.group; handle_ = h;
-        cue_ = -1; caption_ = 0; paused_ = marked_ = false;
+        cue_ = -1; caption_ = 0; paused_ = marked_ = sounded_ = false;
         held_ = unheard_ms_ = 0.f;
         return;
     }
@@ -472,6 +475,7 @@ void Narration::tick(const NarrationFrame& f, const NarrationWorld& w, Narration
         return;
     }
     unheard_ms_ = 0.f;
+    sounded_ = true;
     const int at = out.ms(handle_);
     if (!ducked_) { out.speaking(true); ducked_ = true; }
     if (at * 2 >= l.ms) note_heard(out);

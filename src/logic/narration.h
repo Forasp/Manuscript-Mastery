@@ -177,6 +177,7 @@ private:
     bool turning_ = false;
     bool paused_ = false, marked_ = false, ducked_ = false;
     float held_ = 0.f, unheard_ms_ = 0.f;
+    bool sounded_ = false;                             // the line playing has been heard to sound (not only waited for its clip)
     std::vector<int> failed_;                          // lines whose clip could not be had (this page): not tried again
 };
 
