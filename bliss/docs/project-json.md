@@ -233,11 +233,13 @@ reads none of them. Reference: `docs/lighting.md`, `docs/atmosphere.md`.
 | `cull_pixels` | 1 | 0..16 | an object smaller than this on screen is not drawn (0: never culled for size) |
 | `region_fit` | true | | the sun's last cascade covers the drawn region when the region is the smaller (`room_fit`, its old name, is still read) |
 | `texture_fetches` | 6 | 1..32 | material images in flight at once (`docs/lighting.md` ▸ Texture streaming) |
+| `asset_fetches` | 8 | 1..32 | meshes (`.bmesh`) and materials (`.bmat`) in flight at once; each holds its place until the page has taken it in |
 | `texture_decodes` | 6 | 1..32 | material images decoding at once; the fetch slot is freed when the body is in |
+| `near_rooms` | `"whole"` | `"whole"`, `"first_sight"` | what a room near but not drawn gets: everything, or its meshes, materials and base maps (`docs/lighting.md` ▸ Rooms ahead) |
 | `texture_release_s` | 30 | 0 and up (the server caps 3600) | seconds an unused material stays resident |
 
 A size that is not a power of two is rounded to the nearest one. The Project Settings dialog
-edits every key but `shaft_steps` and `region_fit`.
+edits every key but `shaft_steps`, `region_fit`, `texture_decodes` and `asset_fetches`.
 
 ## Materials: the `.bmat` asset
 
@@ -445,7 +447,8 @@ These look like project keys but are not:
 
 - **The published index** (`index.json`, written by `publish_project.js`) adds `start`,
   `scenes` (the compiled ids), `assets`, `project_assets`, `materials` (the project's `.bmat`
-  names) and `audio` (which file each clip name is). They are derived from the project's
+  names), `mesh_info` (each mesh's `[KB, reach in metres]`, for the order meshes are fetched in)
+  and `audio` (which file each clip name is). They are derived from the project's
   folders, never authored.
 - **`--audio-base <url>`** is a `build_game.py` flag, not a key: a URL the built page tries first
   for the clips left out of `audio_boot`. The dev server passes `/api/project_audio/<project>/`.

@@ -2051,6 +2051,7 @@ bool mm_frame(double now_ms, float dt) {
     action_ids();
     const bliss::InputSystem& in = *game::player_input();
     PlayerState* p = state_of<PlayerState>(T.player, pe);
+    next_rooms_frame(pe, now_ms, g_scene_epoch, g_title != 1);
     send_run(pe);
     replay_frame();
     if (replay_playing()) L.synced = false;                   // a replay: the camera follows the body
