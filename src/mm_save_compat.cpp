@@ -22,6 +22,7 @@
 #include "logic/knowledge.h"
 #include "logic/save_version.h"
 #include "../bliss/game/world_api.h"
+#include <cmath>
 
 #include <cstdio>
 #include <cstdlib>
