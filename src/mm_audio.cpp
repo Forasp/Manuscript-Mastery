@@ -19,6 +19,7 @@
 //   * cooldown_ms: an event does not replay inside it.
 #include "mm_world.h"
 #include "mm_view.h"
+#include "mm_menu_frame.h"
 #include "logic/audio_rules.h"
 #include "logic/calendar.h"
 #include "../bliss/game/world_api.h"
@@ -45,7 +46,7 @@ const char* const EVENT_ID[SFX_COUNT] = {
     "pet.purr", "pet.meow", "pet.wake", "pet.chirp",
 };
 
-struct Pending { int id; int entity; float delay_ms; const char* clip; uint32_t event = 0; char name[48] = {}; };
+struct Pending { int id; int entity; float delay_ms; const char* clip; uint32_t event = 0; char name[48] = {}; int vol = 1000, pitch = 1000; };   // (thousandths of the event's own; a follow-up clip's volume itself)
 Pending g_q[64];
 int g_qn = 0;
 unsigned g_rng = 0x9e3779b9u;
@@ -80,13 +81,32 @@ void caption_end_loop(uint32_t event, int entity) {
 }
 
 void caption_event(uint32_t event, int entity) {
+    static const uint32_t UPGRADE = fact_hash("spell.upgrade");
+    if (event == UPGRADE && menu::open()) return;           // (the menu it was taken in shows it)
     const AudioCues& cues = catalog().audio;
     const AudioCaption* c = cues.caption(event);
     if (!c) return;
     if (c->ends) caption_end_loop(c->ends, entity);
     if (c->kind < 0 || c->text < 0) return;
-    const int ms = c->hold ? cues.caption_ms[2] : cues.caption_ms[c->kind == 0 ? 0 : 1];
-    const int id = game::world_caption(cues.str(c->text), c->kind == 0 ? game::CAPTION_KEY : game::CAPTION_DETAIL, ms, entity);
+    // A BOOK PUT ON A SHELF is captioned only with "every sound" (its slot's colour said it), and once for a run of them. On a
+    // puzzle's own places, which take no colour, and for a thing that is no book, the caption is a key one as it was
+    int kind = c->kind;
+    static const uint32_t SHELVED[3] = { fact_hash("shelve.right_slot"), fact_hash("shelve.right_row"), fact_hash("item.place_wrong") };
+    static double shelved_ms[3] = { -1e18, -1e18, -1e18 };
+    static int shelved_gen = -1;
+    if (shelved_gen != g_scene_gen) { shelved_gen = g_scene_gen; for (double& t : shelved_ms) t = -1e18; }
+    for (int k = 0; k < 3; ++k) {
+        if (event != SHELVED[k]) continue;
+        const SlotState* s = entity >= 0 ? state_of<SlotState>(T.slot, entity) : nullptr;
+        const ItemState* it = s && s->occupant >= 0 ? state_of<ItemState>(T.item, s->occupant) : nullptr;
+        if (!it || it->cat < 0 || !catalog().items[it->cat].is_book || s->room_idx < 0) break;
+        kind = 1;
+        const bool run = g_now_ms - shelved_ms[k] < 10000.0;
+        shelved_ms[k] = g_now_ms;
+        if (run) return;
+    }
+    const int ms = c->hold ? cues.caption_ms[2] : cues.caption_ms[kind == 0 ? 0 : 1];
+    const int id = game::world_caption(cues.str(c->text), kind == 0 ? game::CAPTION_KEY : game::CAPTION_DETAIL, ms, entity);
     if (c->hold && id > 0) {
         caption_end_loop(event, entity);                   // one caption per loop and thing
         if (g_nheld < int(sizeof(g_held) / sizeof(g_held[0]))) g_held[g_nheld++] = { event, entity, id };
@@ -132,7 +152,7 @@ const char* variant_of(const char* base) {
 }
 
 void play(const Pending& q) {
-    if (q.clip) { game::world_audio_play_clip_2d(variant_of(q.clip), 0, 1000, 1000); return; }   // a follow-up
+    if (q.clip) { game::world_audio_play_clip_2d(variant_of(q.clip), 0, q.vol, 1000); return; }   // a follow-up
     const int id = q.id;
     uint32_t eh = q.event;
     if (!eh) {
@@ -187,9 +207,13 @@ void play(const Pending& q) {
         return;
     }
     const int pitch = ev->tuned ? ev->pitch : ev->pitch + int(rnd() % 60) - 30;   // a bell stays on its note
-    play_clip_at(clip, ev->bus, ev->where, q.entity, ev->volume, pitch, ev->ref_mm, ev->max_mm, ev->rolloff);
+    play_clip_at(clip, ev->bus, ev->where, q.entity, ev->volume * q.vol / 1000, pitch * q.pitch / 1000, ev->ref_mm, ev->max_mm, ev->rolloff);
     for (int k = 0; k < ev->nduck; ++k) duck(ev->duck[k]);
-    if (ev->then_clip >= 0 && g_qn < 64) g_q[g_qn++] = { -1, -1, float(ev->then_delay_ms), cues.str(ev->then_clip) };
+    if (ev->then_clip >= 0 && g_qn < 64) {
+        Pending& t = g_q[g_qn++];
+        t = { -1, -1, float(ev->then_delay_ms), cues.str(ev->then_clip) };
+        t.vol = ev->then_volume;
+    }
 }
 
 // the looping clips on a thing follow it (the engine queues nothing for one that has not moved)
@@ -557,6 +581,13 @@ void carry_rustle(int listener, float dt_ms) {
 void sfx(int id, int entity, int delay_ms) {
     if (g_qn >= 64) return;
     g_q[g_qn++] = { id, entity, float(delay_ms), nullptr };
+}
+
+void sfx_book(bool open, char form) {
+    if (g_qn >= 64) return;
+    Pending& q = g_q[g_qn++];
+    q = { open ? SFX_OPEN : SFX_CLOSE, -1, 0.f, nullptr };
+    if (form == FORM_FOLIO) q.pitch = 860;             // big boards: lower, and slower
 }
 
 void sfx_event(const char* event_id, int entity, int delay_ms) {

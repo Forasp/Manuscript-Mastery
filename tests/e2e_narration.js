@@ -62,10 +62,27 @@ const r = L.reporter();
     await H.waitForTimeout(1500);
     check(await musicDuck() < 0.5, 'the music is down under it', String(await musicDuck()));
     await shot('01_the_opening');
-    const second = opening.captions[1];
+    const second = opening.captions[1], third = opening.captions[2];
+    // (every frame, from the page itself: how many captions are up, and where the band's lower edge and the words are)
+    await H.evaluate(() => {
+      const w = window.__caps = { most: 0, frames: 0, texts: [], made: captionWrap.made || 0 };
+      const f = () => { const n = Module._bliss_captions_count(); w.frames++; w.most = Math.max(w.most, n);
+        const t = n ? UTF8ToString(Module._bliss_caption_text(n - 1)) : ''; if (t && t !== w.texts[w.texts.length - 1]) w.texts.push(t);
+        if (!w.stop) requestAnimationFrame(f); };
+      f();
+    });
+    await shot('06_caption_before');
     await until(async () => (await caption()) === second[1], 30000);
+    await shot('07_caption_after');
     const at = (await sound()).at * 1000;
     check(Math.abs(at - second[0]) < 700, `its second caption comes with its words (${Math.round(at)} ms, written for ${second[0]})`);
+
+    // ---- one caption takes the other's place, and each is wrapped once, however many frames it is up ----
+    await until(async () => (await caption()) === third[1], 30000);
+    await game.frames(H, 20);
+    const caps = await H.evaluate(() => { __caps.stop = true; return { ...__caps, made: captionWrap.made - __caps.made }; });
+    check(caps.most === 1 && caps.texts.length === 3, 'the next words take the last ones\' place: never two captions at once', JSON.stringify(caps));
+    check(caps.made === 2 && caps.frames > 100, `each caption is measured once (${caps.made} new ones over ${caps.frames} frames)`, JSON.stringify(caps));
 
     // ---- the journal over it ----
     await H.keyboard.press('KeyJ');
@@ -76,7 +93,7 @@ const r = L.reporter();
     check(held && (await sound()).at === p0 && (await caption()) === '', 'the journal opened: it is held where it was, with no caption', JSON.stringify(await sound()));
     await H.keyboard.press('KeyJ');
     check(await until(async () => { const s = await sound(); return s && s.sounding; }, 8000), 'the journal closed: it goes on');
-    check(await until(async () => (await caption()) === second[1], 4000), '...from the phrase it was in', await caption());
+    check(await until(async () => (await caption()) === third[1], 4000), '...from the phrase it was in', await caption());
 
     // ---- its key ----
     await H.keyboard.press('Backspace');

@@ -367,6 +367,7 @@ The project's own fonts, which its UI names by family (2026-11-27):
 | `src` | required | the file, a path inside the project (`.ttf`, `.otf`, `.woff`, `.woff2`); a name with brackets is fine |
 | `weight` | `"100 900"` | the weights the file answers: the full axis of a variable `[wght]` font by default; `"400"` for a static one |
 | `style` | `"normal"` | `"italic"` for an italic file |
+| `features` | none | OpenType features to turn on in this family, as tags: `["lnum"]` for lining figures, `["lnum", "tnum"]` for lining figures of one width, `"cv05=2"` for a feature with a value. They hold for all text in the family, measured and drawn. A feature the font lacks does nothing. To have both looks, list the file twice under two family names |
 | `after_boot` | `false` | `true`: not waited for at boot. The player page fetches and registers it once the first frame is up, and rich text lays out again when it lands. A static export keeps it out of the boot pack. For faces the first view does not show (a book's pages, a margin hand) |
 
 - **Each shell registers every entry with `FontFace`** under its family before the UI uses
@@ -390,7 +391,7 @@ The project's own fonts, which its UI names by family (2026-11-27):
 
 `tests/e2e_project_fonts.js` checks all of it in Edge on the player page, a built page and the
 editor. It uses a static and a variable test font (`tests/fixtures/make_test_fonts.js`) and
-proves each label's font by the width it draws. `bliss_tests` ▸ ui font field and
+proves each label's font, and a font feature, by the width it draws. `bliss_tests` ▸ ui font field and
 `bliss_smoke` ▸ "ui font" (a `.bsb` round trip) cover the field.
 
 ## Heaps

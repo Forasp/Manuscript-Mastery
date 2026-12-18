@@ -216,6 +216,11 @@ if(NOT EMSCRIPTEN)
     # THE MODEL THE GAME DRAWS IS THE ONE THE ROOMS WERE LAID OUT FOR: each tiled model has its plain one's sockets, and no book
     # in a slot of its own is cut by its furniture's dividers (the Register Case was drawn in an older design): exit 1 naming them
     add_test(NAME mm_tiled_models COMMAND ${Python3_EXECUTABLE} "${CMAKE_CURRENT_SOURCE_DIR}/tests/test_tiled_models.py")
+    # THINGS STAND ON WHAT HOLDS THEM: a shelved book wholly on its shelf, every lamp, prop and loose thing resting on
+    # something (the desk lamp hung in the air), and each piece drawn with all its parts: exit 1 naming them
+    add_test(NAME mm_things_stand COMMAND ${Python3_EXECUTABLE} "${CMAKE_CURRENT_SOURCE_DIR}/tests/test_things_stand.py")
+    # A SCENE BUILD MOVES NO LOOSE THING WHOSE SPOT IS STILL FREE (tools/floor_places.py), and says how many it moved: exit 1
+    add_test(NAME mm_floor_places COMMAND ${Python3_EXECUTABLE} "${CMAKE_CURRENT_SOURCE_DIR}/tests/test_floor_places.py")
     # NO OVERLAPPING CASES OR FURNITURE in art's layouts (the playtest 2026-11-27b #3): exit code = pairs
     add_test(NAME mm_layout_overlaps COMMAND ${Python3_EXECUTABLE} "${CMAKE_CURRENT_SOURCE_DIR}/tools/check_overlaps.py")
     # EVERY BOOK'S MESH AGREES WITH ITS DATA AND THE BOOK CONVENTION (the playtest 2026-11-27c: "some books are authored

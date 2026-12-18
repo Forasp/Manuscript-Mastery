@@ -15,9 +15,11 @@ every puzzle to its stinger and SFX. It fails if anything points at a clip or ev
 does not exist, and warns about a game-ready clip that nothing uses.
 """
 import argparse
+import fnmatch
 import glob
 import io
 import json
+import math
 import os
 import re
 import sys
@@ -207,6 +209,42 @@ def build():
             if d["bus"] not in BUSES:
                 errors.append("%s: duck bus %s" % (eid, d["bus"]))
 
+    # ---- LEVELS: each event held to its group's limit (levels.json), from its clips' measured loudness (loudness.json).
+    # Its authored volume is the most it plays at. What was used is written out, for mm_tests (tests/test_audio.cpp)
+    lv, loud = load("levels.json"), load("loudness.json")
+
+    def group_of(eid):
+        return next((g for g, d in lv["groups"].items() if any(fnmatch.fnmatchcase(eid, p) for p in d["events"])), None)
+
+    def hold(eid, e, group, variants, bus, where, preset):
+        """e["volume"] down to the group's limit; e["group"] and e["clip_loud"] say why."""
+        if group is None:
+            errors.append("%s: in no group of levels.json: say how loud it may be" % eid)
+            return
+        missing = [v for v in variants if v not in loud]
+        if missing or not variants:
+            errors.append("%s: %s not measured (run audio/tools/loudness.py)" % (eid, missing or "no clip"))
+            return
+        at = sum(loud[v]["loud"] for v in variants) / len(variants)
+        there = at + lv["bus_db"][bus]
+        if where != "listener":              # placed: heard as from its usual distance, and panned (3 dB less than at both ears)
+            p = PRESETS[preset or "near"]
+            far = max(0.0, lv["usual_distance_m"][preset or "near"] - p["ref_m"]) * p["rolloff"] / 1000.0
+            there += 20 * math.log10(p["ref_m"] / (p["ref_m"] + far)) - 10 * math.log10(2)
+        most = 1000 * 10 ** ((lv["groups"][group]["limit"] - there) / 20)
+        e["volume"] = max(1, min(int(e.get("volume", 1000)), int(most)))
+        e["group"] = group
+        e["clip_loud"] = round(at, 1)
+        e["full_loud"] = round(there, 1)
+
+    for eid, ev in events.items():
+        if "clip" not in ev:
+            continue
+        hold(eid, ev, group_of(eid), ev["variants"], ev["bus"], ev.get("where", "listener"), ev.get("preset"))
+        for t in ev.get("then", []):         # (the game plays a follow-up clip at the listener, on the effects)
+            if "clip" in t:
+                hold(eid + " then", t, group_of(eid), clips.get(t["clip"], {}).get("variants", []), "sfx", "listener", None)
+
     # ---- rooms: layers by restoration, room tones by season, puzzles
     rooms = {}
     for rid, room in src["rooms"].items():
@@ -307,6 +345,7 @@ def build():
                                "hold_ms": p.get("hold_ms", 5000), "release_ms": 1500}],
                      "skip_if_stinger_within_ms": 3000,
                      "variants": clips.get(st, {}).get("variants", [])}
+                hold(pid + ".stinger", q, group_of(pid + ".stinger"), q["variants"], "music", "listener", None)
             q["sfx_events"] = [s for s in p.get("sfx", []) if s not in held_ids]
             held_here = [s for s in p.get("sfx", []) if s in held_ids]
             if held_here:                # declared, no take yet: plays without them until they ship
@@ -393,6 +432,7 @@ def build():
                   "volume": "0..1000", "pitch": "1000 = unchanged", "time": "ms"},
         "buses": BUSES,
         "presets": PRESETS,
+        "levels": {g: d["limit"] for g, d in lv["groups"].items()},
         "restoration": {"layer_thresholds": THRESHOLDS,
                         "bed_mix": "equal power: ruined gain cos(r*pi/200), restored gain sin(r*pi/200), r = restoration %",
                         "bed_ramp_ms": 2000, "enter_fade_ms": 3000, "layer_fade_in_ms": 4000, "leave_fade_ms": 3000,

@@ -790,6 +790,8 @@ int mark_thrown() {
         auto* it = static_cast<ItemState*>(comps.instance_state(u32(T.item), i));
         // (never in a hand since the scene laid it: what the player has moved, slotted or holds is theirs)
         if (it->cat < 0 || (it->mode != IM_LOOSE && it->mode != IM_FALLING) || (it->flags & (IF_FOUND | IF_SPENT))) continue;
+        // (nor what has not come yet: no shuffle moves it, and a later scene may lay it elsewhere)
+        if (!game::W_entities().active_self(comps.instance_entity(u32(T.item), i))) continue;
         const Authored& a = g_authored[size_t(it->cat)];
         const RoomState* rs = a.known ? state_of<RoomState>(T.room, room_at(a.pos)) : nullptr;
         if (!rs || rs->mess < 500 || rs->mess_run != lib->run_seed) continue;        // (a room this run has not laid: laid by the new way)
@@ -1007,7 +1009,6 @@ void refine_fold(int a) {
         return;
     }
     ledger_earn(*reinterpret_cast<Ledger*>(lib->ledger), cat.refine_to, a);
-    message(MSG_GAIN, "You fold %d %s into %d %s.", a * cat.refine_rate, cat.ledger.name[cat.refine_from], a, cat.ledger.name[cat.refine_to]);
     sfx_event("teja.refine");                         // the teja's bronze, lower (its own take, pass 9)
 }
 
@@ -1541,6 +1542,8 @@ void library_sim_tick(u64) {
     ProfLap lap;
     season_ring_tick(lib);
     drop_lid_tick(lib);
+    glass_lid_tick(lib);
+    chair_drawer_tick(lib);
     MM_LAP(lap, "mm.lib.season_ring");
     if (!lib->started) {
         ledger_earn_all(*reinterpret_cast<Ledger*>(lib->ledger), cat.start);
@@ -1850,7 +1853,7 @@ void library_sim_tick(u64) {
                 r->milestones |= i32(fresh);
                 const i32 renown = room_milestone_renown(cat.rooms[r->room_idx], fresh);
                 ledger_earn(*reinterpret_cast<Ledger*>(lib->ledger), LK_RENOWN, renown);
-                message(MSG_GAIN, "%s is %d%% restored. Renown +%d.", cat.rooms[r->room_idx].name, int(r->restoration), int(renown));
+                message(MSG_GAIN, "%s is %d%% restored.", cat.rooms[r->room_idx].name, int(r->restoration));
                 sfx_event("renown.gain");
             }
         }
