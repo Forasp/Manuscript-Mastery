@@ -276,6 +276,43 @@ static void moved_table_check() {
     ticks(60);
     CHECK(X(book, 1) > 0.7f);                                  // (it lies on the table)
     CHECK_EQ(follow_moved_furniture(), 0);
+    // ---- the Long Stair, landing 2's flight head: its railing starts 0.45 m from the head's corner, so the toppled case's books are
+    //      reached from the corner. Beyond the deck's edge there (x 748.05) is the stair's well, 6 m down: a body walked, slid along the
+    //      rail or pushed hard at the gap from every side stays up: down the flight is fine, into the well (to the ground) is not (a co-op player pushing is a body moving the same way) ----
+    {
+        int fell = 0, fell_rail = 0, fell_any = 0, runs = 0;
+        for (const auto& at : { std::array<float, 3>{ 748.35f, 6.05f, -1.85f }, std::array<float, 3>{ 748.35f, 6.05f, -2.25f }, std::array<float, 3>{ 748.6f, 6.05f, -1.75f } })
+            for (int k = 0; k < 16; ++k) {
+                put_player3(at[0], at[1], at[2]);
+                ticks(3);
+                // (2 s at full pace, then a sidestep along the rail each way: where it first leaves the deck's height is where it went off)
+                const u32 yaw = u32(double(k) * 22.5 / 360.0 * 4294967296.0);
+                float off[3] = { 0, 99, 0 };
+                for (int t = 0; t < 50; ++t) {
+                    const int f = t < 20 ? 1 : 0, sd = t < 20 ? 0 : t < 35 ? 1 : -1;
+                    game::world_cmd_game(OP_INTENT, g_pl, pack_intent(f, sd, false), int(yaw), 0, 0);
+                    ticks(1);
+                    if (off[1] > 98 && X(g_pl, 1) < 5.4f) { off[0] = X(g_pl, 0); off[1] = X(g_pl, 1); off[2] = X(g_pl, 2); }
+                }
+                game::world_cmd_game(OP_INTENT, g_pl, pack_intent(0, 0, false), int(yaw), 0, 0);
+                ticks(20);
+                ++runs;
+                // (into the well by the gap: it left the deck within half a metre of the gap's middle, and came down to the ground)
+                const bool by_gap = off[1] < 98 && off[0] < 748.05f && off[2] < -1.6f && off[2] > -2.2f,
+                           by_rail = off[1] < 98 && off[0] < 748.05f && off[2] <= -2.2f;   // (where the rail stands: never)
+                fell_rail += X(g_pl, 1) < 2.0f && by_rail;
+                if (X(g_pl, 1) < 2.0f)
+                    std::printf("  %s: from %.2f %.2f %.2f facing %.1f, off the deck at %.2f %.2f %.2f, now %.2f %.2f %.2f\n", by_gap ? "FELL BY THE GAP" : "(down elsewhere)",
+                                at[0], at[1], at[2], float(k) * 22.5f, off[0], off[1], off[2], X(g_pl, 0), X(g_pl, 1), X(g_pl, 2));
+                fell += X(g_pl, 1) < 2.0f && by_gap;
+                fell_any += X(g_pl, 1) < 2.0f;
+            }
+        std::printf("the 6 m flight head's corner: %d walks from three places, %d into the well by the 0.45 m gap, %d past the rail\n", runs, fell, fell_rail);
+        CHECK_EQ(fell_rail, 0);
+        CHECK_EQ(fell_any, 0);                                 // (with the spiral's rail, nobody reaches the ground from the 6 m deck at all)
+        put_player3(242.f, 0.f, -5.f);                         // (back to the Reading Room)
+        ticks(10);
+    }
     // ---- and up the stair to the gallery, by the walking rule ----
     bool up = false;
     for (const Vec3fp& p : walk_from(Vec3fp{ milli_fp(mu(248.f)), fp::from_int(0), milli_fp(mu(-5.f)) }).at) up |= stuck_f(p.y) > 2.9f;
