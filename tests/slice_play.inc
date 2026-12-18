@@ -258,4 +258,17 @@ static void play_check() {
         play::held("");
         play::prompt("", -1.f);
     }
+    // ---- THE QUICK SAVE KEY (the soak: 5 over the pause card did nothing and said nothing; the input frame now calls this anywhere,
+    //      the browser checks the card): it saves, and says so ----
+    {
+        game::world_file_delete("mm/quick.sav");
+        const unsigned char* none = nullptr;
+        CHECK_EQ(quick_save_bytes(&none), 0);
+        play::skip();
+        quick_save_key();
+        ticks(3);
+        const unsigned char* saved = nullptr;
+        CHECK(quick_save_bytes(&saved) > 1000);
+        CHECK(says("Saved."));
+    }
 }
