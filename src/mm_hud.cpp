@@ -8,6 +8,7 @@
 #include "mm_world.h"
 #include "mm_menu_frame.h"
 #include "mm_play_text.h"
+#include "mm_play_moments.h"
 #include "mm_view.h"
 #include "mm_teach.h"
 #include "mm_look.h"
@@ -628,6 +629,21 @@ const char* hud_gain_text(int counter) {
     std::snprintf(t, sizeof(t), n ? "%+d" : "", int(n));
     return t;
 }
+// (round 2, art-ui's) HOW MUCH A HUD WORD OF `size` (the HUD canvas's units) GROWS ON THIS SCREEN: the engine draws every word at
+// least at its floor (the game's, set on small screens by mm_play_moments.cpp, or the player's own minimum), so a box made for
+// the authored size must grow by as much to hold it. 1 on a large screen. `any`: a node on the HUD's canvas
+static float hud_text_grow(int any, float size) {
+#if defined(MM_HAVE_TEXT_FLOOR)
+    const float fl = std::fmax(game::world_ui_min_text_floor(), game::world_ui_min_text_px());
+    float rr[4];
+    const int cv = any >= 0 ? game::W_entities().parent(any) : -1;
+    if (fl > 0.f && cv >= 0 && game::world_ui_rect(cv, rr) && rr[3] > 0.f) return std::fmax(1.f, fl / (size * rr[3] / 900.f));
+#else
+    (void)any; (void)size;
+#endif
+    return 1.f;
+}
+
 void hud_frame(int, HudState* h, float dt_ms) {
     BootLap bl;                                           // (the first sim ticks' window only: hud_frame by section, in the boot-phases line)
     const FrameView& v = frame_view();
@@ -1106,6 +1122,7 @@ void hud_frame(int, HudState* h, float dt_ms) {
         enum { N_MENU, N_ALM, N_DIAL, N_HAND, N_MARK, N_RNAME, N_RFILL, N_RPROG, N_PERIOD, N_CLOCK, N_DATE, N_RUN, N_PAUSED,
                N_DIFF, N_DIFF_T, N_PAUSE, N_PCARD, N_PTITLE, N_CONTROLS, N_DIV, N_COUNT };
         static int med[6], med_g[6], chip[4], chip_t[4], res[5], res_i[5], res_t[5], res_g[5], pbtn[7], pbtn_t[7];
+        static int res_l[5], alm_edge = -1, med_ring[6];          // round 2 (art-ui's): the counters' words, the almanac's edge, the rings
         static int stamp = -1;
         const int st = hud_stamp();
         if (st != stamp) {
@@ -1116,6 +1133,7 @@ void hud_frame(int, HudState* h, float dt_ms) {
             for (int k = 0; k < 6; ++k) {
                 std::snprintf(nm, sizeof(nm), "HUD Medallion %s", MENUS[k]); med[k] = find_object(nm);
                 std::snprintf(nm, sizeof(nm), "HUD Medallion %s Glyph", MENUS[k]); med_g[k] = find_object(nm);
+                std::snprintf(nm, sizeof(nm), "HUD Medallion %s Inner Ring", MENUS[k]); med_ring[k] = find_object(nm);   // (round 2)
                 // (a medallion answers the pointer: hit-tested, so hover and press are read below and in mm_player.cpp)
                 g_med[k] = med[k];
                 if (med[k] >= 0) game::world_ui_set(med[k], bliss::UIF_INTERACTIVE, 1.f);
@@ -1161,10 +1179,12 @@ void hud_frame(int, HudState* h, float dt_ms) {
             }
             for (int k = 0; k < 7; ++k) { g_pause_btn_ids[k] = k < g_pause_rows ? pbtn[k] : -1; make_hit(g_pause_btn_ids[k]); }
             make_hit(g_pause_card_id);
+            alm_edge = find_object("HUD Almanac Edge");          // (round 2, art-ui's; -1 in an older scene)
             for (int k = 0; k < 5; ++k) {
                 std::snprintf(nm, sizeof(nm), "HUD Resource %d", k); res[k] = find_object(nm);
                 std::snprintf(nm, sizeof(nm), "HUD Resource %d Icon", k); res_i[k] = find_object(nm);
                 std::snprintf(nm, sizeof(nm), "HUD Resource %d Text", k); res_t[k] = find_object(nm);
+                std::snprintf(nm, sizeof(nm), "HUD Resource %d Label", k); res_l[k] = find_object(nm);     // (round 2; -1 in an older scene)
                 // (its "+1", just under it: made here, so no scene is re-authored)
                 g_gain[k].forget();
                 res_g[k] = res[k] >= 0 ? game::world_ui_add(res[k], bliss::UI_TEXT) : -1;
@@ -1205,6 +1225,9 @@ void hud_frame(int, HudState* h, float dt_ms) {
                 std::memcpy(shown_acc, acc, sizeof(acc));
                 shown_hc = hc;
                 for (int id : { N(N_MENU), N(N_ALM), N(N_PCARD) }) rgb(id, bliss::UIF_BORDER_R, acc, ba);
+                // (round 2, art-ui's: the almanac's plate is an image with a round end, its edge tinted; the medallions' inner rings)
+                if (alm_edge >= 0) rgb(alm_edge, bliss::UIF_IMG_R, acc, ba);
+                for (int k = 0; k < 6; ++k) if (med_ring[k] >= 0) rgb(med_ring[k], bliss::UIF_BORDER_R, acc, 0.22f);
                 for (int k = 0; k < 4; ++k) { rgb(chip[k], bliss::UIF_BORDER_R, acc, ba); rgb(pbtn[k], bliss::UIF_BORDER_R, acc, ba); }
                 for (int k = 0; k < 5; ++k) { rgb(res[k], bliss::UIF_BORDER_R, acc, ba); rgb(res_i[k], bliss::UIF_IMG_R, acc, 1.f); }
                 rgb(N(N_DIAL), bliss::UIF_BORDER_R, acc, 1.f);
@@ -1232,12 +1255,14 @@ void hud_frame(int, HudState* h, float dt_ms) {
                 for (int b = 0; b < 6 && nt < 4; ++b) if (rd.roles >> b & 1) tags[nt++] = ROLES[b];
                 if (!r->unlocked && nt < 4) tags[nt++] = "LOCKED";
                 float x = 46.f * 900.f / 1080.f;
+                const float gc = hud_text_grow(N(N_MENU), 10.f);         // (round 2, art-ui's: a small screen's floor grows the chips)
                 for (int k = 0; k < 4; ++k) {
                     ui(chip[k], bliss::UIF_VISIBLE, k < nt ? 1.f : 0.f);
                     if (k >= nt) continue;
-                    const float w = 16.f + 7.6f * float(std::strlen(tags[k]));
+                    const float w = 16.f + 7.6f * gc * float(std::strlen(tags[k]));
                     ui(chip[k], bliss::UIF_OFFSET_L, x);
                     ui(chip[k], bliss::UIF_OFFSET_R, -(x + w));          // (the RectTransform measures the right edge inward)
+                    ui(chip[k], bliss::UIF_OFFSET_B, -(game::world_ui_get(chip[k], bliss::UIF_OFFSET_T) + 18.f * gc));
                     set_text(chip_t[k], tags[k]);
                     x += w + 5.f;
                 }
@@ -1273,6 +1298,16 @@ void hud_frame(int, HudState* h, float dt_ms) {
                 std::snprintf(d2, sizeof(d2), "%s", difficulty_name(lib->difficulty));
                 for (char* c2 = d2; *c2; ++c2) if (*c2 >= 'a' && *c2 <= 'z') *c2 = char(*c2 - 32);
                 set_text(N(N_DIFF_T), d2);
+                {   // (round 2, art-ui's: on a small screen the run line's chips and words draw at the floor: their boxes grow to
+                    //  hold them, from the right edge in -- the difficulty, the line, the paused chip -- as tools/hud_ops.py lays them)
+                    const float gc = hud_text_grow(N(N_MENU), 10.f), gr = hud_text_grow(N(N_MENU), 19.f * 900.f / 1080.f);
+                    const float edge = 40.f * 900.f / 1080.f, top = game::world_ui_get(N(N_DIFF), bliss::UIF_OFFSET_T);
+                    const float dw = 72.f * gc, rw = 174.f * gr, pw = 68.f * gc;
+                    ui(N(N_DIFF), bliss::UIF_OFFSET_L, -edge - dw); ui(N(N_DIFF), bliss::UIF_OFFSET_B, -(top + 18.f * gc));
+                    ui(N(N_RUN), bliss::UIF_OFFSET_R, edge + dw + 6.f); ui(N(N_RUN), bliss::UIF_OFFSET_L, -edge - dw - 6.f - rw);
+                    ui(N(N_PAUSED), bliss::UIF_OFFSET_R, edge + dw + 10.f + rw); ui(N(N_PAUSED), bliss::UIF_OFFSET_L, -edge - dw - 10.f - rw - pw);
+                    ui(N(N_PAUSED), bliss::UIF_OFFSET_B, -(top + 18.f * gc));
+                }
             }
             // the resources: teja, pamor, candle, lamp oil, renown
             {
@@ -1285,8 +1320,15 @@ void hud_frame(int, HudState* h, float dt_ms) {
                     const int key = ledger_key(cat.ledger, RESOURCES[k]);
                     const i32 have = key >= 0 ? ledger_balance(key) : 0;
                     char t[48];
-                    std::snprintf(t, sizeof(t), "%d  %s", int(have), k == 3 ? "lamp oil" : RESOURCES[k]);
-                    set_text(res_t[k], t);
+                    if (res_l[k] >= 0) {                               // (round 2, art-ui's: the count, then its word just after it)
+                        std::snprintf(t, sizeof(t), "%d", int(have));
+                        set_text(res_t[k], t);
+                        set_text(res_l[k], k == 3 ? "lamp oil" : RESOURCES[k]);
+                        game::world_ui_set(res_l[k], bliss::UIF_OFFSET_L, 24.f + menu::width_of(t, 900.f / 1080.f * 17.f, menu::DISPLAY) + 6.f);
+                    } else {
+                        std::snprintf(t, sizeof(t), "%d  %s", int(have), k == 3 ? "lamp oil" : RESOURCES[k]);
+                        set_text(res_t[k], t);
+                    }
                     // WHAT CAME OR WENT, JUST UNDER IT: "+1", adding up in place, drifting up a little as it fades (with reduced
                     // motion it only fades)
                     GainNote& g = g_gain[k];
@@ -1740,6 +1782,7 @@ void hud_frame(int, HudState* h, float dt_ms) {
             if (h->message >= 0 && game::W_entities().first_child(h->message) > 0) set_lines(h->message, "", 72); else set_text(h->message, "");
         }
         play::frame(dt_ms, has_floor, menu_holds_screen());
+        moments::frame(dt_ms, v.player, has_floor || menu_holds_screen() || voice_speaking() || hud_prompt_puzzle() >= 0);   // a room's name (art-ui's)
         g_toast_up = play::messages_up();
     }
 
