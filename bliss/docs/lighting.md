@@ -142,7 +142,8 @@ row within 20% of each other, so the start room's waking spike is past; 4 s at m
 **benchmarks** the choice: 90 drawn frames. It steps one preset down, and measures again (at most
 twice), only when **both** of these hold:
 - the frames average more than 1.3 times the frame the cap or the display wants;
-- the **GPU's own time** (the renderer's pass timestamps, median per frame) is over 0.8 of that frame.
+- the **GPU's own time** (the renderer's pass timestamps, median per frame) is over 0.8 of that frame, and at least half of
+  the frames' own length (the GPU is what they wait for).
 
 Slow frames with the GPU under budget are the CPU's (the simulation, scripts, a busy machine): the
 preset stays, since fewer pixels or shadows would not make them faster. A strong GPU on a busy CPU therefore does not
@@ -160,9 +161,10 @@ GPU's time, for tests and debugging; `null` clears it.
 ### Dynamic resolution and the frame cap
 
 The **controller** watches the interval between drawn frames (an average over about 10 frames). It
-compares that with the display's frame (the fastest interval seen) or the cap's, every half second:
-- over 1.25 times the target **and** the GPU over 0.8 of it: the scale drops 15% (not below
-  `dyn_min`), and it waits 3 s before climbing;
+compares that with the display's frame (the fastest interval seen) or the cap's (as kept, in whole refreshes), every half second:
+- over 1.25 times the target **and** the GPU over 0.8 of it and over half of the frame: the scale drops 15% (not below
+  `dyn_min`), and it waits 3 s before climbing. After a climb that did not last 10 s it waits twice as long each time, up
+  to a minute: each step makes the render targets anew;
 - under 1.08 times the target, **or** the GPU under 0.55 of it: the scale climbs 8% (not above
   `render_scale`).
 

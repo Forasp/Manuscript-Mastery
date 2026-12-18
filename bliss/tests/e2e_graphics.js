@@ -216,9 +216,24 @@ const count = (pg, ms) => pg.evaluate(([src, ms]) => (new Function('return ' + s
     await g.waitForFunction(() => blissGraphics.scale <= 0.5 + 1e-6, null, { timeout: 15000, polling: 100 }).catch(e => console.log('  [floor wait] ' + e.message.split('\n')[0]));
     if (process.env.GFX_DEBUG) console.log('  [debug] floor after', Date.now() - t5, 'ms', await g.evaluate(() => [blissGraphics.scale, blissGraphics.frameMs, GFX.cur, GFX.scale, GFX.dyn, GFX.ema]));
     const dLow = await g.evaluate(() => ({ scale: blissGraphics.scale, gw: glcanvas.width, ms: blissGraphics.frameMs }));
-    await g.evaluate(() => { window.__slow = false; blissGraphics.gpuOverride(null); });
+    await g.evaluate(() => { window.__slow = false; blissGraphics.gpuOverride(1); });     // (a GPU with room: what this one needs for a full picture is not the check's, at 165 Hz it may be over one refresh)
     await g.waitForFunction(() => blissGraphics.scale >= 1 - 1e-6, null, { timeout: 20000, polling: 100 }).catch(() => {});
     const dHigh = await g.evaluate(() => ({ scale: blissGraphics.scale, gw: glcanvas.width }));
+    // a GPU that keeps up below 0.7 of the scale and not above: it settles there, with ever fewer tries above
+    const tries = await g.evaluate(async () => {
+      window.__edge = true; const cap = GFX.cap; GFX.cap = 30;                    // (a target this machine meets with ease: its own noise is not the check's)
+      Object.defineProperty(window, 'BLISS_GPU_OVERRIDE', { configurable: true, get: () => blissGraphics.scale > 0.7 ? 60 : 0.7 * gfxWant(), set() {} });
+      const spin = () => { if (!window.__edge) return; if (blissGraphics.scale > 0.7) { const t = performance.now(); while (performance.now() - t < 60); } requestAnimationFrame(spin); };
+      requestAnimationFrame(spin);
+      const at = []; let was = blissGraphics.scale; const t0 = performance.now();
+      while (performance.now() - t0 < 40000) { await new Promise(r => setTimeout(r, 50)); const s = blissGraphics.scale; if (s > 0.7 && was <= 0.7) at.push(Math.round((performance.now() - t0) / 100) / 10); was = s; }
+      window.__edge = false; GFX.cap = cap; Object.defineProperty(window, 'BLISS_GPU_OVERRIDE', { configurable: true, writable: true, value: undefined });
+      return at;
+    });
+    const waits = tries.slice(1).map((v, i) => v - tries[i]);
+    if (tries.length >= 2 && tries.length <= 4 && waits.every((w, i) => !i || w > waits[i - 1])) ok(`at the edge of what the GPU can do it tries a larger picture less and less often (at ${tries.join(', ')} s)`);
+    else bad(`at the edge of what the GPU can do it tried a larger picture at ${tries.join(', ')} s of 40`);
+    await g.evaluate(() => blissGraphics.gpuOverride(null));
     const why5 = timed5 !== null ? 'the GPU over budget' : 'long frames';
     if (!(dLow.scale <= 0.5 + 1e-6 && dLow.gw === 640)) bad(`with ${why5} (${dLow.ms.toFixed(1)} ms) dynamic resolution only reached ${dLow.scale.toFixed(2)} (${dLow.gw} px)`);
     else ok(`with ${why5} (${dLow.ms.toFixed(1)} ms frames) dynamic resolution walked down to its floor, 0.5 (${dLow.gw} px wide)`);
