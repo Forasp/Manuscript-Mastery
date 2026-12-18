@@ -5540,7 +5540,11 @@ int main() {
         ticks(30);
         CHECK(room_is(pet, "bindery"));
         // (FETCH OF ITS OWN ACCORD, design ruling 2026-11-28: no cast; now and then it goes for the next volume of the set in hand)
-        for (int k = 0; k < 600 && nv->mode != PM_FETCH && nv->mode != PM_RETURN; ++k) ticks(1);
+        // (now and then: up to 150 s of the house, past a cooldown or a petting the run leaves it in)
+        for (int k = 0; k < 1500 && nv->mode != PM_FETCH && nv->mode != PM_RETURN; ++k) ticks(1);
+        if (!((nv->mode == PM_FETCH && nv->target == v2) || (nv->mode == PM_RETURN && nv->carrying == v2)))
+            std::printf("  (Novel's fetch: mode %d, target %d, carrying %d (v2 %d); v2 at %.2f %.2f %.2f, mode %d; the keeper at %.2f %.2f %.2f; Novel at %.2f %.2f %.2f)\n",
+                        int(nv->mode), nv->target, nv->carrying, v2, X(v2, 0), X(v2, 1), X(v2, 2), int(I(v2)->mode), X(g_pl, 0), X(g_pl, 1), X(g_pl, 2), X(pet, 0), X(pet, 1), X(pet, 2));
         CHECK((nv->mode == PM_FETCH && nv->target == v2) || (nv->mode == PM_RETURN && nv->carrying == v2));
         for (int k = 0; k < 400 && nv->mode != PM_FOLLOW && nv->mode != PM_SIT; ++k) ticks(1);
         CHECK(nv->carrying < 0 && nv->cool_fetch > 0);
@@ -6544,7 +6548,10 @@ static int old_saves_load() {
             const i64 mx = fp_milli(d.x), my = fp_milli(d.y), mz = fp_milli(d.z);
             const i64 dot = (i64(fp_milli(a.rot.x)) * fp_milli(b.rot.x) + i64(fp_milli(a.rot.y)) * fp_milli(b.rot.y) +
                              i64(fp_milli(a.rot.z)) * fp_milli(b.rot.z) + i64(fp_milli(a.rot.w)) * fp_milli(b.rot.w)) / 1000;
-            if (mx * mx + my * my + mz * mz <= 30 * 30 && (dot >= 996 || dot <= -996)) continue;
+            // (to the quaternions' own lengths: a pose kept to thousandths is not quite of length 1, as save_compat's reseat_shelved)
+            const i64 len = i64(std::sqrt(double(i64(fp_milli(a.rot.x)) * fp_milli(a.rot.x) + i64(fp_milli(a.rot.y)) * fp_milli(a.rot.y) + i64(fp_milli(a.rot.z)) * fp_milli(a.rot.z) + i64(fp_milli(a.rot.w)) * fp_milli(a.rot.w)) *
+                                          double(i64(fp_milli(b.rot.x)) * fp_milli(b.rot.x) + i64(fp_milli(b.rot.y)) * fp_milli(b.rot.y) + i64(fp_milli(b.rot.z)) * fp_milli(b.rot.z) + i64(fp_milli(b.rot.w)) * fp_milli(b.rot.w))) / 1000.0);
+            if (mx * mx + my * my + mz * mz <= 30 * 30 && (dot * 1000 >= 996 * len || dot * 1000 <= -996 * len)) continue;
             if (++astray <= 5) std::printf("  (old save %s: %s is not at its slot, %s)\n", name.c_str(),
                                            object_name(comps.instance_entity(u32(T.item), i)), object_name(it->slot));
         }

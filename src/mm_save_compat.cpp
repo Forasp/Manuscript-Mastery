@@ -422,7 +422,11 @@ void reseat_shelved(SaveLoadReport& r) {
         const auto& w = game::W_entities().world(it->slot).rot;
         const i64 dot = (i64(fp_milli(q.x)) * fp_milli(w.x) + i64(fp_milli(q.y)) * fp_milli(w.y) + i64(fp_milli(q.z)) * fp_milli(w.z) +
                          i64(fp_milli(q.w)) * fp_milli(w.w)) / 1000;
-        const bool turned = dot < 996 && dot > -996;
+        // (to the quaternions' own lengths: a pose the scene keeps to thousandths is not quite of length 1 -- the toppled case's,
+        //  (0.049, 0.049, 0.705, 0.705), dotted with itself is 0.996 -- and a book on it is not turned for that)
+        const i64 len = i64(std::sqrt(double(i64(fp_milli(q.x)) * fp_milli(q.x) + i64(fp_milli(q.y)) * fp_milli(q.y) + i64(fp_milli(q.z)) * fp_milli(q.z) + i64(fp_milli(q.w)) * fp_milli(q.w)) *
+                                      double(i64(fp_milli(w.x)) * fp_milli(w.x) + i64(fp_milli(w.y)) * fp_milli(w.y) + i64(fp_milli(w.z)) * fp_milli(w.z) + i64(fp_milli(w.w)) * fp_milli(w.w))) / 1000.0);
+        const bool turned = dot * 1000 < 996 * len && dot * 1000 > -996 * len;
         if (mx * mx + my * my + mz * mz > 30 * 30 || turned) { seat_quiet(ie, it->slot); ++r.reseated; }
     }
 }
