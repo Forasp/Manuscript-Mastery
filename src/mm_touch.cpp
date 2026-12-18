@@ -9,12 +9,13 @@
 #include "../bliss/game/player.h"
 #include "../bliss/game/world_api.h"
 #include "mm_menu_frame.h"
+#include "mm_play_text.h"
 #include "mm_view.h"
 
 namespace mm {
 namespace {
 
-enum Slot { WALK = 0, LOOK = 1, LOOK_2 = 2, LOOK_LEFT = 3, CROUCH = 4, TURN_IT = 5, CAST = 6, SLOTS = 7 };   // the engine's touch zones this game lays out
+enum Slot { WALK = 0, LOOK = 1, LOOK_2 = 2, LOOK_LEFT = 3, CROUCH = 4, TURN_IT = 5, CAST = 6, CAP_0 = 7, CAPS = 9, SLOTS = CAP_0 + CAPS };   // the engine's touch zones this game lays out
 constexpr float STICK_TRAVEL = 70.f;     // CSS px from where the thumb landed to the stick's edge
 constexpr float RUN_AT = 0.92f;          // of the travel
 constexpr float TAP_MS = 300.f;          // longer is a rest, and a rest does nothing
@@ -40,6 +41,36 @@ void place(const Round& b, float out[2]) {                 // its upper left cor
     const float* v = game::player_viewport_css();
     out[0] = v[0] - safe[2] - b.right - BUTTON;
     out[1] = v[1] - safe[3] - b.bottom - BUTTON;
+}
+
+// THE KEYS DRAWN WHILE PLAYING ARE BUTTONS (play::caps): a finger on "[F] read" reads. Each is pressed where its cap and its word
+// stand, and at least TARGET CSS px each way about their middle, the least a fingertip hits surely. The action is the one the
+// prompts mean by the key as written; a key with none here (Shift, C: the thumbs have their own) is no button
+constexpr float TARGET = 44.f;
+const char* action_of_key(const char* key) {
+    static const char* const MAP[][2] = {
+        { "LMB", "Grab" }, { "E", "Grab" }, { "RMB", "Cast" }, { "Q", "Cast" }, { "F", "Read" }, { "G", "Drop" }, { "R", "Rotate" },
+        { "T", "RotateBack" }, { "X", "PageNext" }, { "Z", "PagePrev" }, { "B", "Bag" }, { "H", "Hint" }, { "N", "NextSpell" },
+        { "J", "Journal" }, { "P", "Pin" }, { "U", "Upgrade" }, { "Y", "Refine" }, { "L", "RunPanel" }, { "K", "Replay" },
+        { "Enter", "SkipText" }, { "Esc", "Pause" }, { "Backspace", "StopVoice" } };
+    for (const auto& m : MAP) if (!std::strcmp(key, m[0])) return m[1];
+    return nullptr;
+}
+void lay_caps(bliss::InputSystem& in) {
+    const play::Cap* c = nullptr;
+    const int n = play::caps(&c);
+    for (int i = 0; i < CAPS; ++i) {
+        const char* act = i < n ? action_of_key(c[i].key) : nullptr;
+        const bliss::u16 id = act ? game::game_action_id(act) : bliss::u16(0xFFFF);
+        if (id == 0xFFFF) { in.touch_zone_clear(CAP_0 + i); continue; }
+        bliss::TouchZone z;
+        z.kind = bliss::ZONE_BUTTON;
+        z.action = id;
+        const float w = std::fmax(c[i].w, TARGET), h = std::fmax(c[i].h, TARGET);
+        z.rect[0] = c[i].x + c[i].w * 0.5f - w * 0.5f; z.rect[1] = c[i].y + c[i].h * 0.5f - h * 0.5f;
+        z.rect[2] = w; z.rect[3] = h;
+        in.touch_zone_set(CAP_0 + i, z);
+    }
 }
 
 bool look_y_inverted() {                 // (the player's own setting for looking up and down)
@@ -88,6 +119,7 @@ void touch_frame(bliss::InputSystem& in, bool play) {
         if (b.action) z2.action = game::game_action_id(b.action);
         in.touch_zone_set(b.slot, z2);
     }
+    lay_caps(in);
     bool down = false;
     if (!in.touch_zone_state(CROUCH, nullptr, nullptr, nullptr, nullptr, &down)) down = false;
     if (down && !g_crouch_down) g_crouched = !g_crouched;

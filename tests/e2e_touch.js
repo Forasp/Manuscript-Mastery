@@ -5,7 +5,8 @@
 //   * a drag takes nothing; a finger held still takes nothing;
 //   * a tap on a book OFF the middle of the view takes it; one on the floor sets it down there; one on its place shelves it;
 //   * a tap beside the middle never asks for the pointer; the picture and the touches are the same size;
-//   * the round buttons: Turn, and Crouch on and off; held upright, the page asks to be turned;
+//   * the round buttons: Turn, and Crouch on and off; the keys drawn while playing are buttons ([G] sets down);
+//   * held upright, the page asks to be turned;
 //   * a key ends touch mode, the next finger begins it again.
 // A screenshot at each step goes to --shots (default build/review-shots/touch). Fails on any console or page error, failed
 // request or HTTP error (tests/lib/e2e_game.js watchedPage).
@@ -181,6 +182,23 @@ const W = 844, H_ = 390;
         if (best < 0.4) break;
       }
       if (best < 0.4) r.ok(`a tap on the floor sets the book down there (${best.toFixed(2)} m off)`); else r.fail(`a tap on the floor: the book lies ${best.toFixed(2)} m off at best`);
+      await game.standBy(H, pl, book, centre);
+      await game.cmd(H, OP.GRAB, pl, book); await game.frames(H, 30);
+      if (await held() !== book) throw new Error('the book was not taken up again');
+    }
+
+    // ---- the keys drawn while playing are buttons: the held book's [G] sets it down ----
+    {
+      const caps = () => H.evaluate(() => Array.from({ length: Module._mm_debug_cap_count() }, (_, i) =>
+        ({ key: UTF8ToString(Module._mm_debug_cap_key(i)), x: Module._mm_debug_cap(i, 0), y: Module._mm_debug_cap(i, 1) })));
+      const all = await caps(), g = all.find(c => c.key === 'G');
+      await shot('07_caps');
+      if (!g) r.fail('no [G] key drawn while a book is held: ' + JSON.stringify(all));
+      else {
+        await tap(g.x, g.y); await game.frames(H, 40);
+        if (await held() !== book) r.ok(`a tap on the drawn [G] sets the book down (keys drawn: ${all.map(c => c.key).join(' ')})`);
+        else r.fail(`a tap on the drawn [G] at ${g.x}, ${g.y} did nothing`);
+      }
       await game.standBy(H, pl, book, centre);
       await game.cmd(H, OP.GRAB, pl, book); await game.frames(H, 30);
       if (await held() !== book) throw new Error('the book was not taken up again');

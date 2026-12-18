@@ -118,9 +118,18 @@ void say(const std::string& line) {                       // (as it was given, f
     g_said += line;
 }
 
+// (by touch there is no mouse: its buttons are named for what a finger does with the cap, which is a button too, mm_touch.cpp)
+void for_touch(Line& l) {
+    if (!touch_mode()) return;
+    for (int i = 0; i < l.key_count; ++i)
+        if (!std::strcmp(l.keys[i].key, "LMB")) std::snprintf(l.keys[i].cap, sizeof(l.keys[i].cap), "Tap");
+        else if (!std::strcmp(l.keys[i].key, "RMB")) std::snprintf(l.keys[i].cap, sizeof(l.keys[i].cap), "Cast");
+}
+
 void draw_held() {
     Line l;
     split(g_held.c_str(), &l);
+    for_touch(l);
     say(g_held);
     constexpr float SIZE = 23.f, KEYS = 20.f, GAP = 24.f, PAD = 26.f, HIGH = 62.f, TOP = 32.f, MOST = 760.f;
     float keys = 0.f;
@@ -252,6 +261,7 @@ Edge counters(const float extra[3]) {
 void draw_prompt(const float extra[3]) {
     Line l;
     split(g_prompt.c_str(), &l);
+    for_touch(l);
     say(g_prompt);
     constexpr float SIZE = 28.f, LINE = 33.6f, KEYS = 21.f, GAP = 26.f, PAD = 28.f, MOST = 820.f, APART = 16.f, ROOM_NAME = 490.f;
     const Edge c = counters(extra);
