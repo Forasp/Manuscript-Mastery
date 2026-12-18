@@ -2133,7 +2133,7 @@ function glMeshFor(tableIdx) {
   let id = tableMeshCache[tableIdx];
   if (id === undefined) {
     const nm = tableStr(tableIdx);
-    id = tableMeshCache[tableIdx] = meshIds[nm] !== undefined ? meshIds[nm] : -1;
+    id = tableMeshCache[tableIdx] = meshIds[nm] !== undefined ? meshIds[nm] : 0;     // the cube: an author should see what is missing
   }
   return id;
 }
@@ -5276,7 +5276,7 @@ function pickBackend(builtins, initWebGL2) {
   if (!tryGpu) initWebGL2();
   else GL.backend = 'webgpu-pending';
 }
-// THE PLACEHOLDER: a unit cube in slot 0, drawn for a mesh that is missing or still loading.
+// THE PLACEHOLDER: a unit cube in slot 0, drawn for a mesh that is missing or still loading (glMeshFor; the player draws nothing).
 const BUILTIN_CUBE = flatMesh(
   [[-1,-1,-1],[1,-1,-1],[1,1,-1],[-1,1,-1],[-1,-1,1],[1,-1,1],[1,1,1],[-1,1,1]],
   [[0,2,1],[0,3,2],[4,5,6],[4,6,7],[0,1,5],[0,5,4],[3,6,2],[3,7,6],[0,4,7],[0,7,3],[1,2,6],[1,6,5]]);

@@ -1,0 +1,15 @@
+{
+ "_doc": "HOW LOUD A SOUND MAY BE (by hand). Every event belongs to one group: the first whose `events` match its id. A group's limit is the loudest 100 ms, in LUFS at the player's ears, the mixer as it comes and the thing at its usual distance. audio/tools/loudness.py measures the clips; build_audio_cues.py turns an event down to its limit, never up. What is heard most often is the softest; only a rare moment stands out. The limits are held by tests/test_audio.cpp too: change both.",
+ "bus_db": { "sfx": 0.0, "music": -5.19, "ui": 0.0, "voice": 0.0, "ambience": 0.0 },
+ "usual_distance_m": { "near": 1.5, "body": 3.0, "room": 4.0, "far": 17.0 },
+ "groups": {
+  "steps": { "limit": -27, "events": ["footstep.*", "pet.step.*"] },
+  "book": { "limit": -30, "events": ["book.open", "book.close"] },
+  "carrying": { "limit": -32, "events": ["item.carry"] },
+  "hands": { "limit": -26, "events": ["item.grab", "item.place_*", "item.land", "shelve.*", "book.page_turn*", "book.pin", "bag.put", "read.scroll.*", "ui.click", "dial.click", "use.choice", "quill.write"] },
+  "moment": { "limit": -17, "events": ["*.stinger", "puzzle.solved", "boon.grant", "renown.gain", "season.*", "spell.upgrade", "working.discover", "mystery.beat", "turning", "curse.trigger", "possession.start", "sleep.*", "cot.wake"] },
+  "often": { "limit": -22, "events": ["lamp.*", "door.*", "lock.open", "furniture.*", "ladder.*", "ui.*", "teja.*", "musing.found", "pet.*", "portal.*", "craft.make", "bell.ring*", "curse.*", "spell.levitate.loop"] },
+  "far": { "limit": -26, "events": ["far.*", "music-room.hum"] },
+  "now_and_then": { "limit": -19, "events": ["spell.*", "closed.*", "possession.loop", "possession.end", "cot.sleep", "bed.sleep", "returns.*", "long-stair.*", "map-gallery.*", "chandlery.*", "scriptorium.*", "chronicle-stacks.*", "automaton-workshop.*", "chapel-of-rites.*", "music-room.*", "little-theatre.*", "catalogue-hall.*", "keepers-quarters.*", "cellar-archive.*", "tablet-vault.*", "flett-shelves.*"] }
+ }
+}
