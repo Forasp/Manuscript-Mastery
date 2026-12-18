@@ -3153,6 +3153,24 @@
   ],
   "colliders": true
  },
+ "SM_Gallery_Round_R9_End": {
+  "parts": [
+   "SM_Gallery_Round_R9_End"
+  ],
+  "colliders": true
+ },
+ "SM_Gallery_Round_R9_End_B": {
+  "parts": [
+   "SM_Gallery_Round_R9_End_B"
+  ],
+  "colliders": true
+ },
+ "SM_Gallery_Round_R9_Rail": {
+  "parts": [
+   "SM_Gallery_Round_R9_Rail"
+  ],
+  "colliders": true
+ },
  "SM_Gallery_Round_R9_Well": {
   "parts": [
    "SM_Gallery_Round_R9_Well",
@@ -3484,6 +3502,12 @@
  "SM_Ladder_Fixed_3m": {
   "parts": [
    "SM_Ladder_Fixed_3m"
+  ],
+  "colliders": true
+ },
+ "SM_Ladder_Head": {
+  "parts": [
+   "SM_Ladder_Head"
   ],
   "colliders": true
  },
@@ -4735,8 +4759,7 @@
  },
  "SM_Stair_Spiral": {
   "parts": [
-   "SM_Stair_Spiral",
-   "SM_Stair_Spiral-1"
+   "SM_Stair_Spiral"
   ],
   "colliders": true
  },
@@ -4749,6 +4772,12 @@
  "SM_Stair_Spiral_Iron_Hatch": {
   "parts": [
    "SM_Stair_Spiral_Iron_Hatch"
+  ],
+  "colliders": true
+ },
+ "SM_Stair_Spiral_Rail": {
+  "parts": [
+   "SM_Stair_Spiral_Rail"
   ],
   "colliders": true
  },

@@ -520,7 +520,7 @@ def build_round_wall(coll, R=9.0, H=6.0, arc=45.0, name='SM_Wall_Round_R9_6'):
 
 def build_round_gallery(coll, R=9.0, D=2.0, arc=45.0, name='SM_Gallery_Round_R9'):
     """A 45 deg segment of gallery walkway round the inside of the round wall
-    (outer edge at R, inner at R - D) with its railing. Origin at the room
+    (outer edge at R, inner at R - D); its railing is SM_Gallery_Round_R9_Rail. Origin at the room
     centre, walk surface at z = 0 (place it at the gallery height)."""
     bm = bmesh.new()
     seg, th = 12, 0.2
@@ -531,11 +531,7 @@ def build_round_gallery(coll, R=9.0, D=2.0, arc=45.0, name='SM_Gallery_Round_R9'
         for k in range(seg):
             f = bm.faces.new((vs[a][k], vs[b][k], vs[b][k + 1], vs[a][k + 1]))
             f.material_index = mat
-    rail = _arc(R - D + 0.05, 1.0, a0, a1, seg)
-    for k in range(seg):
-        mm.add_cylinder_between(bm, rail[k], rail[k + 1], 0.03, 6, WOOD, caps=False)
-    for p in _arc(R - D + 0.05, 0, a0, a1, seg)[::2]:
-        mm.add_cylinder_between(bm, p, p + Vector((0, 0, 1.0)), 0.018, 6, WOOD, caps=False)
+    # its rail is SM_Gallery_Round_R9_Rail, laid on it, which stops a body
     ob = finish(name, bm, coll, smooth_angle=25)
     # ROUND COLLISION (one hull between the segment's ends left the walkway's outer 0.69 m mid-segment with no floor and
     # overhung its inner edge by 0.53 m): six hulls, each 7.5 deg of the walkway, within 2 cm of its curves
@@ -728,7 +724,7 @@ def build_round_gallery_well(coll, R=9.0, D=2.0, arc=45.0, name='SM_Gallery_Roun
                 pts += [q + side * sgn + Vector((0, 0, z)) for q in (a, b) for sgn in (-1, 1) for z in (0.0, 1.03)]
             mm.collider_hull(f'COL_{name[3:]}_Rail_{j}_{i // 4}', pts, coll)
     for j, ks in enumerate(inner_cols):                     # the inner edge's rail stops a body as well
-        ai, aj = a0 + (a1 - a0) * ks[0] / seg, a0 + (a1 - a0) * (ks[-1] + 1) / seg
+        ai, aj = a0 + (a1 - a0) * ks[0] / 12, a0 + (a1 - a0) * (ks[-1] + 1) / 12      # 12: the rail's pieces (seg is reused above)
         rr = R - D + 0.05
         mm.collider_hull(f'COL_{name[3:]}_Edge_{j}', [Vector((math.sin(a) * r, math.cos(a) * r, z)) for a in (ai, aj)
                                                        for r in (rr - 0.03, rr + 0.03) for z in (0.0, 1.03)], coll)
