@@ -425,6 +425,26 @@ def build_ladder_fixed(coll, H=3.0, name='SM_Ladder_Fixed_3m'):
     return ob
 
 
+def build_ladder_head(coll, H=3.0, name='SM_Ladder_Head'):
+    """The head of SM_Ladder_Fixed_3m at a loft: its stiles (which already stand 0.9 m over the loft floor) carried on to
+    1.05 m as grab posts, a bar across between them at 1.0 m, and a collision slab over the ladder's width from the loft
+    floor to the bar, so nobody walks off the loft into the ladder's hole. Origin and yaw as the ladder's own (its foot);
+    the loft floor is at z = H. The ladder is still aimed at over it (a portal: the keeper does not climb)."""
+    W = 0.55
+    lean = math.tan(math.radians(10)) * H
+    yt = lambda z: lean * z / (H + 0.9)                     # the stiles' line (they lean on to H + 0.9)
+    bm = bmesh.new()
+    top = H + 1.05
+    for sx in (-1, 1):
+        mm.add_cylinder_between(bm, (sx * W / 2, lean, H + 0.9), (sx * W / 2, lean, top), 0.035, 6, OAK)
+        mm.add_box(bm, (sx * W / 2 - 0.045, lean - 0.045, top), (sx * W / 2 + 0.045, lean + 0.045, top + 0.03), OAK)   # caps
+    mm.add_cylinder_between(bm, (-W / 2, lean, H + 1.0), (W / 2, lean, H + 1.0), 0.028, 6, OAK, caps=False)  # the bar
+    ob = finish(name, bm, coll)
+    mm.collider_hull('COL_' + name[3:], [Vector((x, y, z)) for x in (-W / 2 - 0.035, W / 2 + 0.035)
+                                          for y, z in ((yt(H) - 0.035, H), (yt(H) + 0.035, H), (lean - 0.035, top), (lean + 0.035, top))], coll)
+    return ob
+
+
 # ----------------------------------------------------------- colonnade --
 def build_column(coll, H=6.0):
     """Stone column: square plinth, torus base, a 16-sided shaft with entasis,
@@ -682,6 +702,7 @@ def modules():
         ('SM_Stair_Grand_3m', build_grand_stair),
         ('SM_Stair_Spiral_Iron', build_spiral_iron),
         ('SM_Ladder_Fixed_3m', build_ladder_fixed),
+        ('SM_Ladder_Head', build_ladder_head),
         ('SM_Ladder_Fixed_2p6m', lambda c: build_ladder_fixed(c, H=2.6, name='SM_Ladder_Fixed_2p6m')),
         ('SM_Column_6m', build_column),
         ('SM_Arch_Span_4m', build_arch_span),
