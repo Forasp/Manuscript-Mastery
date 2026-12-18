@@ -3443,6 +3443,7 @@ const BlissLighting = (() => {
       if (Q === TQ && DQ.waiting.length >= 2 * DQ.max) break;           // bodies waiting to decode (DQ): decPump pumps again
       if (!Q.sorted) { Q.queue.sort((x, y) => x.prio - y.prio || (x.d || 0) - (y.d || 0) || x.seq - y.seq); Q.sorted = true; }
       if (bootHolds(Q, Q.queue.find(x => !x.cancelled) || Q.queue[0])) break;
+      { const head = Q.queue.find(x => !x.cancelled); if (head && head.prio > 0 && holdExtras()) break; }   // (sorted: all after it wait too)
       // VISIBILITY FIRST (sorted above): on screen (-1), then the drawn rooms (0), ...; within a priority the NEAREST use first
       const it = Q.queue.shift();
       if (it.cancelled) continue;
@@ -3450,7 +3451,8 @@ const BlissLighting = (() => {
       if (Q.active > Q.stats.maxInFlight) Q.stats.maxInFlight = Q.active;
       it.started = true; if (!it.tStart) it.tStart = performance.now();
       let freed = false;
-      const free = () => { if (!freed) { freed = true; Q.active--; tqPump(Q); } };
+      if (it.prio <= 0) { it.urgent = true; URG.active++; }
+      const free = () => { if (!freed) { freed = true; Q.active--; if (it.urgent) urgentDone(); tqPump(Q); } };
       // THE NETWORK'S ORDER TOO (2026-12-12, fp-memory: texture_fetches 24): a page's fetch() is High priority in Chrome, so
       // more maps in flight than the 6 connections a host gets queued AHEAD of the asset queue's meshes, and the first
       // view and start room came later (2.7 -> 3.3 s, 3.5 -> 5.7 s). An on-screen map (prio -1) and every asset stay
@@ -3492,6 +3494,43 @@ const BlissLighting = (() => {
         }).finally(free);
     }
   }
+  // ONLY WHAT THE WAIT IS FOR (2026-12-18; docs/lighting.md > Only what the wait is for): while anything the drawn rooms need
+  // is queued or on its way (priority 0 or less: their meshes, materials and base maps), nothing else starts: not their detail
+  // maps, not the rooms ahead, not a room one door away, not a pack nobody reads from (static_fetch.js), not the sounds of a
+  // room not drawn (bliss_audio.js). The title and a door's black wait for exactly that set, and before this the line carried
+  // the rest beside it (12 to 20 s of "Loading" at 25 Mbit/s for 3.7 to 12 MB). HOLD_GRACE_MS after the last of it lands the
+  // rest goes on: time for the next look (textures every 8 frames, the asset list every 250 ms) to ask for what it names.
+  // Boot asks for the drawn rooms' files in the same breath as the rest, so the hold is on from the first. HOLD_MAX_MS of
+  // holding in a row at most, then HOLD_GRACE_MS of letting the rest go (a priority-0 file that never ends holds nothing for good).
+  const HOLD_GRACE_MS = 300, HOLD_MAX_MS = 15000;
+  const URG = { active: 0, lastDone: 0, ever: false, since: 0, freeUntil: 0, timer: 0, held: 0 };
+  function urgentQueued() {
+    for (const Q of [AQ, TQ]) for (const x of Q.queue) if (!x.cancelled && x.prio <= 0) return true;
+    return false;
+  }
+  function holdExtras() {
+    const now = performance.now();
+    if (now < URG.freeUntil) return false;
+    const on = URG.active > 0 || urgentQueued() || (URG.ever && now - URG.lastDone < HOLD_GRACE_MS);
+    if (!on) { URG.since = 0; return false; }
+    if (!URG.since) URG.since = now;
+    if (now - URG.since > HOLD_MAX_MS) { URG.since = 0; URG.freeUntil = now + HOLD_GRACE_MS; return false; }
+    URG.held++;
+    armRelease();
+    return true;
+  }
+  function armRelease() {                       // look again once it could be over, and let the rest go if it is
+    if (URG.timer) return;
+    URG.timer = setTimeout(() => {
+      URG.timer = 0;
+      if (holdExtras()) return;                 // (armed again)
+      tqPump(AQ); tqPump(TQ);
+      try { globalThis.dispatchEvent(new Event('bliss:extras-free')); } catch (e) {}
+    }, HOLD_GRACE_MS + 20);
+  }
+  function urgentDone() { URG.active--; URG.ever = true; URG.lastDone = performance.now(); armRelease(); }
+  globalThis.BLISS_HOLD_EXTRAS = holdExtras;       // (globalThis: the page's window; static_fetch.js and bliss_audio.js ask it)
+
   // EVERY FILE AS IT ARRIVES, IN ORDER (2026-12-18; BlissLighting.arrivals()): [ms (page clock), queue ('asset': meshes and
   // .bmat; 'map': images), name, bytes, prio, ms asked for]. Bytes are the file's own; what the line carried for it (a whole
   // pack, a span) is static_fetch's BLISS_STATIC_API.lineLog(). The first 20,000.
@@ -3922,7 +3961,8 @@ const BlissLighting = (() => {
   }
 
   return { init, prewarm, render, configure, invalidate, PASS_NAMES, setModel, frameInputs, loadMaterial, probeClusters, setDebug, shadowDiag, probeOcclusion, probeAO,
-           glowWaits, stream, streamStats, imagePathCompare, fetchAsset, hurryAsset, assetStats, arrivals: () => ARRIVALS.slice(), readSkin, noteSkin, sendSockets,
+           glowWaits, stream, streamStats, imagePathCompare, fetchAsset, hurryAsset, assetStats, arrivals: () => ARRIVALS.slice(),
+           holdStats: () => ({ holding: holdExtras(), urgentActive: URG.active, held: URG.held }), readSkin, noteSkin, sendSockets,
            // mip residency at run time (tests, the screenshot comparisons): { near (m; 0 off), budgetMB }
            // without configure()'s other keys returning to their defaults
            setMipResidency(o) { if (o && o.near !== undefined) ST.mipNear = Math.max(0, +o.near || 0);

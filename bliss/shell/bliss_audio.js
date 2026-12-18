@@ -265,6 +265,9 @@ function audioFetchPump() {
   const Q = AQ_AUDIO;
   while (Q.active < AUDIO_FETCHES && Q.queue.length) {
     if (!Q.sorted) { Q.queue.sort((x, y) => x.prio - y.prio || x.seq - y.seq); Q.sorted = true; }
+    // ONLY WHAT THE WAIT IS FOR (rhi_lighting.js > holdExtras): a clip not wanted now (1: the rest of the drawn rooms, 2: the
+    // rest) waits while the drawn rooms' own files are coming; 'bliss:extras-free' starts it (sorted: all after it wait too)
+    if (Q.queue[0].prio >= 1 && typeof window !== 'undefined' && window.BLISS_HOLD_EXTRAS && window.BLISS_HOLD_EXTRAS()) break;
     const it = Q.queue.shift();
     Q.active++;
     if (Q.active > Q.stats.maxInFlight) Q.stats.maxInFlight = Q.active;
@@ -301,6 +304,7 @@ function audioFetchQueued(name, urls, prio) {
   if (!AQ_AUDIO.scheduled) { AQ_AUDIO.scheduled = true; Promise.resolve().then(audioFetchPump); }
   return it;
 }
+if (typeof window !== 'undefined' && window.addEventListener) window.addEventListener('bliss:extras-free', () => audioFetchPump());
 function audioFetchStats() { return { ...AQ_AUDIO.stats, inFlight: AQ_AUDIO.active, queued: AQ_AUDIO.queue.length, fetches: AUDIO_FETCHES }; }
 
 // Fetch + decode once per clip name; returns the in-flight promise. Nobody awaits this

@@ -154,13 +154,20 @@
     if (w.low) return 2;
     return first ? 5 : w.room > 0 ? 4 : 3;
   }
+  // ONLY WHAT THE WAIT IS FOR (2026-12-18; rhi_lighting.js > holdExtras): while the drawn rooms' own files are still coming,
+  // a pack goes out only when a file in it is read (turns 0 and 1 asked by a read); the rest wait, then go on in their turn
+  const holding = () => { try { return !!(window.BLISS_HOLD_EXTRAS && window.BLISS_HOLD_EXTRAS()); } catch (e) { return false; } };
+  stats.packsHeld = 0;
   function nextPacks() {
     while (turns.size && packsActive < PACKS_URGENT) {
       let best = -1, b = null, bt = 9;
+      const hold = holding();
       for (const [p, w] of turns) {
+        if (hold && !w.read) { if (!w.heldOnce) { w.heldOnce = true; stats.packsHeld++; } continue; }
         const t = turnOf(p, w);
         if (t < bt || (t === bt && (t === 1 ? p < best : w.seq < b.seq))) { best = p; b = w; bt = t; }
       }
+      if (best < 0) return;
       if (bt > 0 && packsActive >= PACKS_MAX) return;
       turns.delete(best);
       packStarts();
@@ -271,6 +278,7 @@
   const PREFETCH_MAX = 2;
   let pinflight = 0;
   function pump() {
+    if (holding()) return;                           // (a read pulls its own piece meanwhile)
     while (now.length && pinflight < PREFETCH_MAX) { const [p, off, len] = now.shift(); fetchSpan(p, off, len, true); }
     while (!now.length && later.length && inflight === 0 && memberInflight === 0) {
       const [p, off, len] = later.shift();
@@ -332,6 +340,7 @@
   }
   // what this script holds in memory: whole packs (a host without Range keeps them all) and the kept spans, against their budget
   function heldBytes() { let packs = 0; for (const b of held.values()) packs += b; return { packs, spans: spanBytes, spanBudget: budget }; }
+  window.addEventListener('bliss:extras-free', () => { nextPacks(); pump(); });
   window.BLISS_STATIC_API = { prefetch, stats, heldBytes, lineLog: () => LINE.slice(), get gone() { return GONE.is; } };
   // THE START ROOMS AT ONCE (2026-11-28; docs/shipping.md ▸ Boot): the export names them, so their
   // blocks are read now, while the wasm compiles and the engine starts, instead of once the start
