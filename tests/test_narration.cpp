@@ -647,6 +647,35 @@ void test_entrances(const Catalog& cat) {
         r.stand(bindery, 12);
         NCHECK(r.said("bindery_2") && r.out.hurried == 0);               // ... and the Bindery's follows it by 8 s, not at once
     }
+    // A LINE BELONGS TO THE ROOM THE KEEPER IS IN (the door run): the Reading Room speaks, the keeper goes on through four
+    // rooms quickly and stops in the last. Those he only passed through say nothing (and speak on a later visit); the one he
+    // stands in speaks once the line playing has ended, and 8 s after it -- never silent for good because of earlier rooms
+    {
+        House r(cat);
+        std::vector<int> rooms_in;                                       // every room's entrance is looked at, as the game does
+        for (size_t g = 0; g < cat.voice.groups.size(); ++g) if (cat.voice.groups[g].entrance) { rooms_in.push_back(int(g)); r.n.place(int(g), false, 0, 0.f, r.w); }
+        const auto in = [&](const char* id_, float seconds) {
+            const int at = cat.voice.find_group(id_);
+            r.f.room = cat.voice.groups[size_t(at)].room;
+            for (float t = 0.f; t < seconds * 1000.f; t += r.f.dt_ms) {
+                for (int g : rooms_in) r.n.place(g, g == at, 0, r.f.dt_ms, r.w);
+                r.out.run(r.f.dt_ms);
+                r.n.tick(r.f, r.w, r.out);
+            }
+        };
+        in(id, 5);
+        NCHECK(r.said("reading_room_3"));
+        const char* through[] = { "enter-bindery", "enter-map-gallery", "enter-chandlery" };
+        for (const char* g : through) in(g, 4);
+        in("enter-long-stair", 120);
+        bool passed = false;
+        for (const std::string& s : r.out.said) passed = passed || s == "vo_flett_bindery_2" || s.rfind("vo_flett_map_gallery", 0) == 0 || s.rfind("vo_flett_chandlery", 0) == 0;
+        if (!r.said("long_stair_1")) std::printf("  narration: the door run: %d said, the last %s, %s\n", r.out.started, r.out.said.back().c_str(), r.n.waiting() >= 0 ? cat.voice.groups[size_t(r.n.waiting())].id.c_str() : "none waiting");
+        NCHECK(r.said("long_stair_1") && r.out.started == 2 && !passed && r.out.hurried == 0 && r.n.queued() == 0);
+        in("enter-chandlery", 70);                                       // and a room passed through speaks on the next visit
+        in("enter-bindery", 60);
+        NCHECK(r.said("bindery_2"));
+    }
     // A SPOT IN THE ROOM waits three minutes after the room's own speech, and then for the next arrival; it never queues behind it
     const int door = cat.voice.find_group("enter-map-gallery"), globe = cat.voice.find_group("great-globe");
     const auto walk = [&](House& s, float seconds, bool at_globe) {
