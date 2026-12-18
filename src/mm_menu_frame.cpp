@@ -195,6 +195,7 @@ bool play_begin(float extra[3]) {
     return true;
 }
 void play_end() { end(); g_to = &g_menu; }
+int play_canvas() { return g_play_canvas; }
 
 bool open() { return g_which != NONE && g_canvas >= 0; }
 

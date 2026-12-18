@@ -67,13 +67,14 @@ Box plate(float radius) {
 constexpr float CAP_H = 34.f, CAP_SIZE = 16.f, CAP_GAP = 10.f;
 float cap_width(const char* cap) { return std::fmax(34.f, width_of(cap, CAP_SIZE, DISPLAY) + 22.f); }
 float key_width(const Key& k, float size) { return cap_width(k.cap) + (k.act[0] ? CAP_GAP + width_of(k.act, size) : 0.f); }
-void key(const Key& k, float x, float cy, float size) {
+void key(const Key& k, float x, float cy, float size, float a = 1.f) {
     const float w = cap_width(k.cap);
     Box b = plate(8.f);
-    b.bg = CAP; b.bg_a = 0.9f;
+    b.bg = CAP; b.bg_a = 0.9f * a; b.border_a *= a;
     panel(x, cy - CAP_H / 2.f, w, CAP_H, b);
-    label(x, cy - CAP_H / 2.f, w, CAP_H, k.cap, CAP_SIZE, accent(), CENTER, DISPLAY);
-    if (k.act[0]) label(x + w + CAP_GAP, cy - CAP_H / 2.f, width_of(k.act, size) + 8.f, CAP_H, k.act, size, TEXT_MID);
+    label(x, cy - CAP_H / 2.f, w, CAP_H, k.cap, CAP_SIZE, accent(), CENTER, DISPLAY, a);
+    if (k.act[0]) label(x + w + CAP_GAP, cy - CAP_H / 2.f, width_of(k.act, size) + 8.f, CAP_H, k.act, size, TEXT_MID, LEFT, BODY, a);
+    if (a < 0.5f) return;                                  // (a cap faded away is no button)
     Cap c{ (x + g_screen[0]) * g_screen[2], (cy - CAP_H / 2.f + g_screen[1]) * g_screen[2], key_width(k, size) * g_screen[2], CAP_H * g_screen[2], {} };
     std::snprintf(c.key, sizeof(c.key), "%s", k.key);
     g_caps.push_back(c);
@@ -259,7 +260,12 @@ Edge counters(const float extra[3]) {
     e.foot = (r[1] + r[3]) / extra[2] - extra[1] + 30.f;
     return e;
 }
+// QUIET: while something has the middle of the screen to itself (a room's name, large), the prompt fades out; its keys still work
+bool g_quiet = false;
+float g_prompt_a = 1.f;
 void draw_prompt(const float extra[3]) {
+    const float a = g_prompt_a;
+    if (a < 0.01f) return;
     Line l;
     split(g_prompt.c_str(), &l);
     for_touch(l);
@@ -290,16 +296,20 @@ void draw_prompt(const float extra[3]) {
         if (w <= beside) break;
     }
     g_plate[0] = x; g_plate[1] = y; g_plate[2] = w; g_plate[3] = h;
-    panel(x, y, w, h, plate(16.f));
-    for (int i = 0; i < n; ++i) label(x, y + 16.f + float(i) * LINE, w, LINE, t[i].c_str(), SIZE, TEXT_HI, CENTER, BODY, 1.f, 600);
+    Box pb = plate(16.f);
+    pb.bg_a *= a; pb.border_a *= a;
+    panel(x, y, w, h, pb);
+    for (int i = 0; i < n; ++i) label(x, y + 16.f + float(i) * LINE, w, LINE, t[i].c_str(), SIZE, TEXT_HI, CENTER, BODY, a, 600);
     float at = x + w / 2.f - kw / 2.f;
     const float cy = y + h - 18.f - CAP_H / 2.f;
-    for (int i = 0; i < l.key_count; ++i) { if (i) at += GAP; key(l.keys[i], at, cy, KEYS); at += key_width(l.keys[i], KEYS); }
+    for (int i = 0; i < l.key_count; ++i) { if (i) at += GAP; key(l.keys[i], at, cy, KEYS, a); at += key_width(l.keys[i], KEYS); }
 }
 
 } // namespace
 
 void prompt(const char* line, float marker_top) { g_prompt = line ? line : ""; g_marker_top = marker_top; }
+void quiet(bool on) { g_quiet = on; }
+bool quieted() { return g_quiet; }
 void held(const char* line) { g_held = line ? line : ""; }
 void tip(const char* line) { g_tip = line ? line : ""; }
 void objective(const char* text, const char* count) { g_goal = text ? text : ""; g_goal_count = count ? count : ""; }
@@ -373,6 +383,7 @@ void frame(float dt_ms, bool page, bool menu) {
         g_examine.away_ms = looked_at(g_examine.entity) && !page ? 0.f : g_examine.away_ms + dt_ms;
         if (g_examine.away_ms > 330.f) g_examine = Centre{};
     }
+    g_prompt_a = g_quiet ? std::fmax(0.f, g_prompt_a - dt_ms / 250.f) : std::fmin(1.f, g_prompt_a + dt_ms / 250.f);   // (a quarter second each way)
     float extra[3];
     if (!play_begin(extra)) return;
     for (int k = 0; k < 3; ++k) g_screen[k] = extra[k];

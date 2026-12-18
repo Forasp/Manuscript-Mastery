@@ -198,4 +198,37 @@ static void play_check() {
         CHECK(!state_of<LampState>(T.lamp, lamp)->lit);
         CHECK_EQ(message_serial(), at);
     }
+    // ---- QUIET: something has the middle of the screen (a room's name, large): the prompt fades out, and comes back after ----
+    {
+        play::prompt("Shelf      [LMB] shelve it here", -1.f);
+        play::frame(16.f, false, false);
+        CHECK(says("shelve it here"));
+        play::quiet(true);
+        play::frame(300.f, false, false);
+        CHECK(!says("shelve it here"));
+        play::quiet(false);
+        play::frame(300.f, false, false);
+        CHECK(says("shelve it here"));
+        play::prompt("", -1.f);
+    }
+    // ---- ENTER SKIPS the cards up (the SkipText action calls play::skip) ----
+    {
+        message(MSG_INFO, "A line to be skipped.");
+        ticks(3);
+        CHECK(says("A line to be skipped."));
+        play::skip();
+        ticks(2);
+        CHECK(!says("A line to be skipped."));
+    }
+    // ---- A QUICK SAVE WHILE PAUSED says "Saved." where it can be read (the soak's host saves with the house paused) ----
+    {
+        game::world_cmd_game(OP_PAUSE, g_pl, 1, 0, 0, 0);
+        ticks(3);
+        quick_save_now();
+        ticks(3);
+        if (!says("Saved.")) std::printf("  (paused, after a quick save: \"%s\")\n", play::debug_text());
+        CHECK(says("Saved."));
+        game::world_cmd_game(OP_PAUSE, g_pl, 0, 0, 0, 0);
+        ticks(2);
+    }
 }
