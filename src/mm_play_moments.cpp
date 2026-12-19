@@ -20,7 +20,7 @@ namespace {
 using menu::Rgb;
 using menu::hex;
 
-struct Moment { std::string title, line; };
+struct Moment { std::string title, line; int room = -1; };   // room: a first entry's room (-1 any other moment)
 constexpr float SHOW_MS = 4000.f, IN_MS = 450.f, OUT_MS = 700.f;
 constexpr float W = 1920.f, H = 1080.f, TOP = 300.f, NAME = 66.f, LINE = 32.f, RULE_W = 320.f;
 constexpr Rgb TEXT_HI = hex(0xF3ECDA);
@@ -101,7 +101,7 @@ void look(int body) {
     }
     for (int i = 0; i < 128 && i < cat.room_count; ++i) {
         const bool s = room_seen(i);
-        if (s && !g_seen[i]) add(Moment{ cat.rooms[i].name, "" });     // entered for the first time
+        if (s && !g_seen[i]) add(Moment{ cat.rooms[i].name, "", i });  // entered for the first time
         g_seen[i] = s;
     }
     if (ri >= 0 && ri == g_room && g_room_pct < 100 && pct >= 100) {  // restored while the keeper is in it
@@ -111,6 +111,14 @@ void look(int body) {
             if (g_queue[i].title == name && g_queue[i].line.empty()) { g_queue.erase(g_queue.begin() + long(i)); break; }
         if (g_up.title == name && g_up.line.empty()) g_ms = std::fmax(g_ms, SHOW_MS - OUT_MS);
         add(Moment{ name, text_of(t, sizeof(t), "hud.room_restored", "Restored") });
+    }
+    // A ROOM'S NAME IS FOR WHILE THE KEEPER IS IN IT (fp-tests 2026-12-18: through the Reading Room's gallery door within a breath of
+    // coming in, the Scriptorium was greeted by "The Reading Room", still waiting for the screen): on into another room, any first
+    // entry of a room left behind goes from the queue, and one up now fades out. (Between rooms, -1, nothing is dropped)
+    if (ri >= 0 && ri != g_room) {
+        for (size_t i = g_queue.size(); i-- > 0;)
+            if (g_queue[i].room >= 0 && g_queue[i].room != ri) g_queue.erase(g_queue.begin() + long(i));
+        if (g_up.room >= 0 && g_up.room != ri) g_ms = std::fmax(g_ms, SHOW_MS - OUT_MS);
     }
     g_room = ri; g_room_pct = pct;
 }
