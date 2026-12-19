@@ -38,7 +38,7 @@ from mathutils import Matrix, Vector
 import mm_common as mm
 import build_architecture as ba
 
-PLASTER, WOOD, OAK, STONE, MARBLE, BRASS, IRON, GLASS, VEIL, INLAY, PLATE = range(11)
+PLASTER, WOOD, OAK, STONE, MARBLE, BRASS, IRON, GLASS, VEIL, INLAY, PLATE, IRON_WORN = range(12)   # IRON_WORN: finish() adds it
 
 
 def materials():
@@ -62,7 +62,7 @@ def big():
 def finish(name, bm, coll, smooth_angle=35):
     bmesh.ops.remove_doubles(bm, verts=bm.verts[:], dist=1e-5)
     bmesh.ops.recalc_face_normals(bm, faces=bm.faces[:])
-    ob = mm.new_object(name, bm, coll, materials() + [plate_material()])
+    ob = mm.new_object(name, bm, coll, materials() + [plate_material(), mm.tiling_material('iron_worn')])
     mm.box_uv(ob, grain={WOOD: 'long', OAK: 'long'})
     with bpy.context.temp_override(object=ob, active_object=ob, selected_objects=[ob], selected_editable_objects=[ob]):
         bpy.ops.object.shade_smooth_by_angle(angle=math.radians(smooth_angle))
@@ -379,20 +379,20 @@ def build_spiral_iron(coll, hatch=False, name='SM_Stair_Spiral_Iron'):
     rise = H / n
     OPEN = 2                    # the top treads with no rail (below)
     bm = bmesh.new()
-    mm.add_cylinder_between(bm, (0, 0, 0), (0, 0, H - 0.11 if hatch else H + 1.0), 0.07, 10, IRON)
+    mm.add_cylinder_between(bm, (0, 0, 0), (0, 0, H - 0.11 if hatch else H + 1.0), 0.07, 10, IRON_WORN)
     rail = []
     for i in range(n - 1 if hatch else n):
         a0, a1 = 2 * math.pi * 0.85 * i / n, 2 * math.pi * 0.85 * (i + 1.1) / n
         z = (i + 1) * rise
-        hull(bm, [Vector((rr * math.cos(a), rr * math.sin(a), zz)) for rr in (0.07, R) for a in (a0, a1) for zz in (z - 0.04, z)], IRON)
+        hull(bm, [Vector((rr * math.cos(a), rr * math.sin(a), zz)) for rr in (0.07, R) for a in (a0, a1) for zz in (z - 0.04, z)], IRON_WORN)
         am = (a0 + a1) / 2
         base = Vector(((R - 0.04) * math.cos(am), (R - 0.04) * math.sin(am), z))
         post = min(0.95, H - 0.11 - z) if hatch else 0.95                                 # under the hatch: cut short
         if post > 0.05 and (hatch or i < n - OPEN):                       # the rail ends where the top treads are stepped off
-            mm.add_cylinder_between(bm, base, base + Vector((0, 0, post)), 0.012, 5, IRON, caps=False)
+            mm.add_cylinder_between(bm, base, base + Vector((0, 0, post)), 0.012, 5, IRON_WORN, caps=False)
             rail.append(base + Vector((0, 0, post)))
     for a, b in zip(rail, rail[1:]):
-        mm.add_cylinder_between(bm, a, b, 0.022, 6, IRON, caps=False)
+        mm.add_cylinder_between(bm, a, b, 0.022, 6, IRON_WORN, caps=False)
     ob = finish(name, bm, coll, smooth_angle=30)
     # one collider per tread, cut to its own share of the turn and solid down to the tread below's top, and the column
     # (physics' walk audit, 2026-11-28: a single solid column the full height can't be walked by the advanced
@@ -435,7 +435,7 @@ def build_spiral_iron_lip(coll, name='SM_Stair_Spiral_Iron_Lip', edge=1.35):
     v = Vector((math.cos(ta - math.pi / 2), math.sin(ta - math.pi / 2), 0.0))   # across, toward the climb's start
     pts = [u * a + v * b + Vector((0, 0, z)) for a in (0.75, edge + 0.05) for b in (-0.6, 1.0) for z in (H - 0.04, H)]
     bm = bmesh.new()
-    hull(bm, pts, IRON)
+    hull(bm, pts, IRON_WORN)
     ob = finish(name, bm, coll, smooth_angle=10)
     mm.collider_hull('COL_' + name[3:], pts, coll)
     return ob
