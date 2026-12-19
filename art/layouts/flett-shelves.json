@@ -851,8 +851,8 @@
   {
    "mesh": "SM_Bookcase_Standard",
    "pos": [
-    3.349,
-    8.084,
+    3.387,
+    8.176,
     3
    ],
    "yaw": -22.5,
@@ -861,8 +861,8 @@
   {
    "mesh": "SM_Bookcase_Standard",
    "pos": [
-    8.084,
-    3.349,
+    8.176,
+    3.387,
     3
    ],
    "yaw": -67.5,
@@ -871,18 +871,18 @@
   {
    "mesh": "SM_Bookcase_Standard",
    "pos": [
-    8.084,
-    -3.349,
+    8.548,
+    -2.291,
     3
    ],
-   "yaw": -112.5,
+   "yaw": -105.0,
    "note": "ring 1: the timeline climbs round the wall"
   },
   {
    "mesh": "SM_Bookcase_Standard",
    "pos": [
-    -8.084,
-    -3.349,
+    -8.176,
+    -3.387,
     3
    ],
    "yaw": -247.5,
@@ -891,8 +891,8 @@
   {
    "mesh": "SM_Bookcase_Standard",
    "pos": [
-    -8.084,
-    3.349,
+    -8.176,
+    3.387,
     3
    ],
    "yaw": -292.5,
@@ -901,8 +901,8 @@
   {
    "mesh": "SM_Bookcase_Standard",
    "pos": [
-    -3.349,
-    8.084,
+    -3.387,
+    8.176,
     3
    ],
    "yaw": -337.5,
@@ -984,8 +984,8 @@
   {
    "mesh": "SM_Bookcase_Standard",
    "pos": [
-    5.327,
-    6.942,
+    5.388,
+    7.021,
     6
    ],
    "yaw": -37.5,
@@ -994,8 +994,8 @@
   {
    "mesh": "SM_Bookcase_Standard",
    "pos": [
-    8.675,
-    1.142,
+    8.774,
+    1.155,
     6
    ],
    "yaw": -82.5,
@@ -1004,8 +1004,8 @@
   {
    "mesh": "SM_Bookcase_Standard",
    "pos": [
-    6.942,
-    -5.327,
+    7.021,
+    -5.388,
     6
    ],
    "yaw": -127.5,
@@ -1014,8 +1014,8 @@
   {
    "mesh": "SM_Bookcase_Standard",
    "pos": [
-    1.142,
-    -8.675,
+    1.155,
+    -8.774,
     6
    ],
    "yaw": -172.5,
@@ -1024,18 +1024,18 @@
   {
    "mesh": "SM_Bookcase_Standard",
    "pos": [
-    -4.242,
-    -7.653,
+    -3.315,
+    -8.205,
     6
    ],
-   "yaw": -209.0,
+   "yaw": -202.0,
    "note": "ring 2: the timeline climbs round the wall"
   },
   {
    "mesh": "SM_Bookcase_Standard",
    "pos": [
-    -8.675,
-    -1.142,
+    -8.774,
+    -1.155,
     6
    ],
    "yaw": -262.5,
@@ -1044,8 +1044,8 @@
   {
    "mesh": "SM_Bookcase_Standard",
    "pos": [
-    -7.726,
-    4.108,
+    -7.814,
+    4.155,
     6
    ],
    "yaw": -298.0,
@@ -1054,8 +1054,8 @@
   {
    "mesh": "SM_Bookcase_Standard",
    "pos": [
-    -1.142,
-    8.675,
+    -1.155,
+    8.774,
     6
    ],
    "yaw": -352.5,
@@ -1137,8 +1137,8 @@
   {
    "mesh": "SM_Bookcase_Standard",
    "pos": [
-    6.942,
-    5.327,
+    7.021,
+    5.388,
     9
    ],
    "yaw": -52.5,
@@ -1147,8 +1147,8 @@
   {
    "mesh": "SM_Bookcase_Standard",
    "pos": [
-    8.675,
-    -1.142,
+    8.774,
+    -1.155,
     9
    ],
    "yaw": -97.5,
@@ -1157,8 +1157,8 @@
   {
    "mesh": "SM_Bookcase_Standard",
    "pos": [
-    5.327,
-    -6.942,
+    5.388,
+    -7.021,
     9
    ],
    "yaw": -142.5,
@@ -1167,8 +1167,8 @@
   {
    "mesh": "SM_Bookcase_Standard",
    "pos": [
-    -1.142,
-    -8.675,
+    -1.155,
+    -8.774,
     9
    ],
    "yaw": -187.5,
@@ -1177,8 +1177,8 @@
   {
    "mesh": "SM_Bookcase_Standard",
    "pos": [
-    -6.942,
-    -5.327,
+    -7.021,
+    -5.388,
     9
    ],
    "yaw": -232.5,
@@ -1187,8 +1187,8 @@
   {
    "mesh": "SM_Bookcase_Standard",
    "pos": [
-    -8.675,
-    1.142,
+    -8.774,
+    1.155,
     9
    ],
    "yaw": -277.5,
@@ -1197,8 +1197,8 @@
   {
    "mesh": "SM_Bookcase_Standard",
    "pos": [
-    -5.327,
-    6.942,
+    -5.388,
+    7.021,
     9
    ],
    "yaw": -322.5,
@@ -1207,8 +1207,8 @@
   {
    "mesh": "SM_Bookcase_Standard",
    "pos": [
-    1.142,
-    8.675,
+    1.155,
+    8.774,
     9
    ],
    "yaw": -367.5,
@@ -1854,7 +1854,10 @@
   "Floor and ceiling are the square 18 x 18 grid under the round wall (the corners are outside the room).",
   "STAND-IN: the logbook lectern = SM_Lectern.",
   "2026-12-19 (#198, the 1.2 m rule): every gallery case 0.2 m back, its origin from r 8.55 to 8.75 (17 cm before the wall's face): the way between its front and the ring's rail from about 1.05 m to 1.25 m",
-  "2026-12-19 (#198): two 6 m cases along the ring for their 1.2 m ways: the 1906s from 142.5/146 to 152 (clear of spiral 3's treads), the one at 232.5 to 241 (past spiral 2's well rail); the decades' order round the wall kept"
+  "2026-12-19 (#198): two 6 m cases along the ring for their 1.2 m ways: the 1906s from 142.5/146 to 152 (clear of spiral 3's treads), the one at 232.5 to 241 (past spiral 2's well rail); the decades' order round the wall kept",
+  "2026-12-19 (#198): the 3 m case at 337.5 to 345, off spiral 1's well piece, for its 1.2 m way",
+  "2026-12-19 (#198): the gallery cases a further 0.1 m back, to r 8.85 (about 0.12 m before the wall's facets): the way before them about 1.35 m, clear of the 1.2 m rule by more than the plan's 0.1 m grid",
+  "2026-12-19 (#198): that case on to 248, past spiral 2's well piece (to 247.5), for its 1.2 m way"
  ],
  "source": "art/blender/scripts/blockout.py"
 }
