@@ -7,7 +7,8 @@ SM_Bookcase_ReadingRoom_3's design had a pull-out reading shelf across its middl
 inner frame and standing 40 cm out into the room. The design's source model isn't needed to mend it: each end is one beam
 on the frame, so its faces go and the gap they leave in the frame's front edge is closed, with the wood of that same edge.
 SM_Bookcase_Scriptorium_1 is the same with a writing desk: the two ends of its lid stand 27 cm out of the frame. They share
-long faces with the frame, so their points are pressed back into the frame's front instead.
+long faces with the frame, so their points are pressed back into the frame's front instead. SM_Bookcase_MusicRoom_3's two
+open glass doors are pressed back the same way, into the posts they hang from.
 
 The visual meshes change (LOD0 and LOD1), and a side collision box that reached out with a stub comes back to the frame's front.
 The textures, the other collision boxes, the sockets (the shelf rows) and every other face are kept as they are, byte for byte.
@@ -30,8 +31,12 @@ OWL = ((0.395, 0.48), (0.62, 0.85), 0.388, (0.40, 0.45, 0.388, 0.74))
 # Scriptorium_1: the ends of its writing desk's lid share long faces with the frame, so instead of coming off they are pressed
 # back flat into the frame's front ('flat'), as the far model's spikes are
 DESK = ((0.40, 0.62), (0.5, 1.05), 0.72, None, 'flat')
+# MusicRoom_3: its two glass doors stand open, 0.5 m out, woven into the frame's own faces; their points are pressed back into the
+# frame's posts, which hide them
+MUSIC = ((0.48, 0.72), (0.2, 1.9), 0.47, None, 'flat')
 CASES = {'SM_Bookcase_ReadingRoom_3': OWL, 'SM_Bookcase_ReadingRoom_3_Gallery': OWL, 'SM_Bookcase_ReadingRoom_3_Oversize': OWL,
-         'SM_Bookcase_Scriptorium_1': DESK, 'SM_Bookcase_Scriptorium_1_Oversize': DESK}
+         'SM_Bookcase_Scriptorium_1': DESK, 'SM_Bookcase_Scriptorium_1_Oversize': DESK,
+         'SM_Bookcase_MusicRoom_3': MUSIC, 'SM_Bookcase_MusicRoom_3_Oversize': MUSIC}
 TYPE = {5126: ('<f4', 4), 5123: ('<u2', 2), 5125: ('<u4', 4)}
 COUNT = {'SCALAR': 1, 'VEC2': 2, 'VEC3': 3, 'VEC4': 4}
 
