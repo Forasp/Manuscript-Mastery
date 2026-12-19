@@ -200,6 +200,7 @@ Respect rule: living faiths only at Stratum 0 and only with a historian's care
 | 8.20 | Lyric poetry | | reading-room |
 | 8.30 | Drama | play texts | reading-room |
 | 8.40 | Novels and romances | | reading-room |
+| 8.41 | Reaction Mass | one novel, still being written; its own room | reaction-mass |
 | 8.50 | Tales and fables | literary (cf. 3.50) | reading-room |
 | 8.60 | Satire and comedy | | reading-room |
 | 8.70 | Essays, commonplace books and table-talk | | reading-room |

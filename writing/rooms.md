@@ -35,6 +35,7 @@ rooms:
   - { n: 29, id: lodestone-stack,    act: 4, holds: [],  strata: [4], closed_stack: lodestone }
   - { n: 30, id: flett-shelves,   act: 3, holds: ["0.00-9.99"], strata: [0], keepers_timeline: flett }
   - { n: 31, id: own-timeline-wing,  act: 5, holds: ["0.00-9.99"], strata: [0], keepers_timeline: you, post_game: true }
+  - { n: 32, id: reaction-mass,      act: 1, holds: ["8.41-8.41"],               strata: [0], from_start: true }
 ```
 
 ### Door graph (machine-readable)
@@ -50,6 +51,7 @@ doors:
   - { id: vestibule-undercroft, kind: portal, a: { room: vestibule, at: undercroft-stair },   b: { room: cellar-archive, at: stair-foot },      lock: "flag:bag & library:45" }
   - { id: vestibule-returns,   kind: portal, a: { room: vestibule, at: drop-wall-door },      b: { room: returns, at: the-only-door },          lock: "flag:returns-open" }
   - { id: vestibule-outer,     kind: sealed, a: { room: vestibule, at: outer-doors },          b: { room: own-timeline-wing, at: entrance },     lock: "flag:ending-reached" }
+  - { id: vestibule-reactionmass, kind: portal, a: { room: vestibule, at: porters-alcove },  b: { room: reaction-mass, at: entrance },      lock: none }
   - { id: book-drop,           kind: one-way, a: { room: vestibule, at: book-drop-slot },      b: { room: vestibule, at: drop-hopper },          lock: none }
   - { id: longstair-mapgallery, kind: portal, a: { room: long-stair, at: top-door },         b: { room: map-gallery, at: east-door },          lock: "flag:stair-argued" }
   - { id: longstair-chronicle, kind: portal, a: { room: long-stair, at: landing-3-door },     b: { room: chronicle-stacks, at: south-door },    lock: "flag:chronicle-open" }
