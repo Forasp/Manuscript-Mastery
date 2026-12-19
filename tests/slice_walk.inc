@@ -312,6 +312,40 @@ static void moved_table_check() {
         put_player3(242.f, 0.f, -5.f);                         // (back to the Reading Room)
         ticks(10);
     }
+    // ---- FLETT'S THIRD SPIRAL'S HEAD (fp-tests 2026-12-19, v0.1.16: a keeper pushing on round its top treads stepped off over the room's
+    //      well at 8.2 m and fell to the 6 m gallery's underside, and on toward 3 m). Its last two treads are open, to step off onto the 9 m
+    //      ring, but this spiral stands across the ring's inner edge and their open side hangs over the well; a rail stands along it now
+    //      (art/layouts/flett-shelves.json). From treads 11, 12 and 13, walked and pushed every way: up onto the ring and down the stair are
+    //      fine, into the well is not ----
+    {
+        const float mx = 7250.f, cx = -5.374f, cy = 5.374f;      // (the room's middle in the engine's x; the column in the layout's x, y)
+        int runs = 0, fell = 0, onto = 0;
+        for (const auto& tr : { std::array<float, 2>{ 311.f, 8.62f }, std::array<float, 2>{ 333.f, 8.83f }, std::array<float, 2>{ 355.f, 9.05f } })
+            for (int k = 0; k < 16; ++k) {
+                const float a = tr[0] * 3.14159265f / 180.f, lx = cx + 0.6f * std::cos(a), ly = cy + 0.6f * std::sin(a);
+                put_player3(mx - lx, tr[1], ly);
+                ticks(3);
+                const u32 yaw = u32(double(k) * 22.5 / 360.0 * 4294967296.0);
+                for (int t = 0; t < 50; ++t) {
+                    const int f = t < 20 ? 1 : 0, sd = t < 20 ? 0 : t < 35 ? 1 : -1;
+                    game::world_cmd_game(OP_INTENT, g_pl, pack_intent(f, sd, false), int(yaw), 0, 0);
+                    ticks(1);
+                }
+                game::world_cmd_game(OP_INTENT, g_pl, pack_intent(0, 0, false), int(yaw), 0, 0);
+                ticks(30);
+                ++runs;
+                const float px = mx - X(g_pl, 0), py = X(g_pl, 2);
+                const bool in_well = X(g_pl, 1) < 8.0f && std::hypot(px - cx, py - cy) > 1.0f && std::hypot(px, py) < 7.0f;
+                if (in_well) std::printf("  FELL INTO FLETT'S WELL: from tread at %.0f deg facing %.1f, now %.2f %.2f %.2f\n", tr[0], float(k) * 22.5f, X(g_pl, 0), X(g_pl, 1), X(g_pl, 2));
+                fell += in_well;
+                onto += X(g_pl, 1) > 8.9f && std::hypot(px, py) > 7.0f;   // (off the stair onto the 9 m ring)
+            }
+        std::printf("flett's third spiral's head: %d walks from its last three treads, %d into the well, %d onto the 9 m ring\n", runs, fell, onto);
+        CHECK_EQ(fell, 0);
+        CHECK(onto > 0);                                       // (the rail keeps the well side only: the way off its end is open)
+        put_player3(242.f, 0.f, -5.f);
+        ticks(10);
+    }
     // ---- and up the stair to the gallery, by the walking rule ----
     bool up = false;
     for (const Vec3fp& p : walk_from(Vec3fp{ milli_fp(mu(248.f)), fp::from_int(0), milli_fp(mu(-5.f)) }).at) up |= stuck_f(p.y) > 2.9f;

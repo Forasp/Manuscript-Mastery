@@ -1693,6 +1693,16 @@
    ],
    "yaw": 225,
    "note": "the ring's other cut end"
+  },
+  {
+   "mesh": "SM_Railing_0p7m",
+   "pos": [
+    -4.544,
+    5.12,
+    8.78
+   ],
+   "yaw": 73.0,
+   "note": "the third spiral's last two treads, on their side over the room's well: their open edge is the way off onto the 9 m ring for the other spirals, but this one stands across the ring's inner edge and that side hangs over the well (fp-tests 2026-12-19: a fall there); the way off its end stays open"
   }
  ],
  "portals": [
@@ -1857,7 +1867,8 @@
   "2026-12-19 (#198): two 6 m cases along the ring for their 1.2 m ways: the 1906s from 142.5/146 to 152 (clear of spiral 3's treads), the one at 232.5 to 241 (past spiral 2's well rail); the decades' order round the wall kept",
   "2026-12-19 (#198): the 3 m case at 337.5 to 345, off spiral 1's well piece, for its 1.2 m way",
   "2026-12-19 (#198): the gallery cases a further 0.1 m back, to r 8.85 (about 0.12 m before the wall's facets): the way before them about 1.35 m, clear of the 1.2 m rule by more than the plan's 0.1 m grid",
-  "2026-12-19 (#198): that case on to 248, past spiral 2's well piece (to 247.5), for its 1.2 m way"
+  "2026-12-19 (#198): that case on to 248, past spiral 2's well piece (to 247.5), for its 1.2 m way",
+  "2026-12-19: a 0.7 m rail along the third spiral's top two treads, over the well"
  ],
  "source": "art/blender/scripts/blockout.py"
 }
