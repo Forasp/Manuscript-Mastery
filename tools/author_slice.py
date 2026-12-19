@@ -2323,7 +2323,7 @@ def build(books_by_room, spec):
                'carrel 4 bracket': 'Reading Lamp 4', 'carrel 5 bracket': 'Reading Lamp 5', 'carrel 6 bracket': 'Reading Lamp 6',
                'the hearth': 'Hearth', 'kindle 1': 'Passage Lamp 1', 'kindle 2': 'Passage Lamp 2'})
     RR.portals({'reading-room.south-arch': 'Vestibule Doors', 'reading-room.passage-end': 'Bindery Door',
-                'reading-room.gallery-back-stair': 'Gallery Back Stair'})
+                'reading-room.gallery-back-stair': 'Scriptorium Door'})
     bays.room(RR, shelf_books('reading-room'))
     # the gallery bay (the first case up on the gallery): the two thrown books on its top shelf
     gi = next(i for i, p in enumerate(RR.L['pieces']) if p['mesh'] == 'SM_Bookcase_Standard' and p['pos'][2] > 2)
