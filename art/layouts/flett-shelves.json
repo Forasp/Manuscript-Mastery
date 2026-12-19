@@ -1024,11 +1024,11 @@
   {
    "mesh": "SM_Bookcase_Standard",
    "pos": [
-    -5.205,
-    -6.783,
+    -4.145,
+    -7.478,
     6
    ],
-   "yaw": -217.5,
+   "yaw": -209.0,
    "note": "ring 2: the timeline climbs round the wall"
   },
   {
@@ -1852,7 +1852,8 @@
  "notes": [
   "writing: ~250 m2, a round lighthouse lamp-room made enormous, shelves spiralling up the wall; here round, radius 9 m (254 m2), 12 m tall: eight SM_Wall_Round_R9_6 segments in two courses, SM_Gallery_Round_R9 rings at 3, 6 and 9 m (the 3 m ring open over the entrance), the stacks on each ring turned 15 deg on from the one below so they climb round the wall, iron spirals between the rings, the logbook lectern under the lamp-room light.",
   "Floor and ceiling are the square 18 x 18 grid under the round wall (the corners are outside the room).",
-  "STAND-IN: the logbook lectern = SM_Lectern."
+  "STAND-IN: the logbook lectern = SM_Lectern.",
+  "2026-12-19: the 6 m case at 232.5 to 241, out of the way off spiral 2's head: it and the well's rail left 0.6-0.75 m, and in the game no keeper got by (the 6 m ring split, spiral 3 and the 9 m ring out of reach)"
  ],
  "source": "art/blender/scripts/blockout.py"
 }
