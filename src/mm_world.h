@@ -48,7 +48,8 @@ enum : int {
     OP_GRAB = 101,       // e = player; a = target (an item to pick up, a lamp to kindle)
     OP_PLACE = 102,      // e = player; a = slot (-1: set it down where it floats)
     OP_ROTATE = 103,     // e = player; a = steps (+-), 15 degrees each
-    OP_READ = 104,       // e = player; a = item (-1: the held one); toggles reading
+    OP_READ = 104,       // e = player; a = item (-1: the held one); toggles reading; b = 1: along the shelf (the next book on
+                         //   the row of the one read, opened in its place; never closes)
     OP_HOLD_DIST = 105,  // e = player; a = milli units to add to the hold distance
     OP_PIN = 106,        // e = player; a = item being read; b = which of its facts (-1: the next unpinned)
     OP_DIFFICULTY = 107, // e = host; a = Difficulty
@@ -131,6 +132,13 @@ Vec3fp forward_of(u32 yaw_bam, u32 pitch_bam);      // unit, matches the engine 
 // A SHELF ROW (Mark Shelf, mm_hands.cpp): two slots on one shelf (the same case, the same height within 3 cm); the slot
 // nearest a ray (within 35 cm of it, out to `range`), -1 none
 bool same_shelf_row(int slot_a, int slot_b);
+// the book next to `item` along its shelf row (dir +1 right, -1 left, as one faces the case), passing empty places and
+// things that are not books; -1 at the row's end or when `item` stands in no slot (reading along the shelf, mm_hands.cpp)
+int shelf_row_step(int item, int dir);
+// (mm_hud.cpp) the page keys past the end of a book read off a shelf: OP_READ along to the next book of the row; false: none
+// (the row's end, a held book). g_open_last: the item that opens at its last page (going back)
+bool read_along(const PlayerState* p, int pe, int dir);
+extern int g_open_last;
 bool use_spent(const UseState* u);                             // a thing used as often as it gives: a drawer open, a jar empty
 bool same_bookcase(int slot_a, int slot_b);
 bool knows_mark_case(const PlayerState* p);                    // Mark Shelf's last upgrade

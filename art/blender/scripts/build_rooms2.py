@@ -741,6 +741,7 @@ def hanging_lamp(coll):
     mm.add_lathe(bm, [(0.05, z - 0.07), (0.07, z - 0.12), (0.05, z - 0.2), (0.045, z - 0.22)], 12, GLASS, cap_top=False)
     mm.add_lathe(bm, [(0.045, z - 0.22), (0.06, z - 0.24), (0.0005, z - 0.27)], 12, BRASS)
     ob = finish('SM_HangingLamp', bm, coll, smooth_angle=60)
+    ob.data.materials[IRON] = mm.tiling_material('iron_worn')     # its chain in the worn iron of its ceiling chain (same slot: same parts)
     mm.collider_box('COL_HangingLamp', (-0.1, -0.1, z - 0.27), (0.1, 0.1, z), coll)
     mm.socket('SOCKET_Flame', (0, 0, z - 0.16), coll, holds='SM_Flame_Small', light='lamp', radius_m=5, colour='#FFB347', no_shadows_on=['glass'])
     return ob

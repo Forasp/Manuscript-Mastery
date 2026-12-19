@@ -417,6 +417,19 @@ int g_journal_age = 0;                 // frames the journal has been open (its 
 // THE PUZZLE THE HINTS ARE FOR in a room (design ruling, 2026-11-28): the one worked last if it is here, else the first here, unsolved,
 // that has a next step or a book still to read; -1 none
 }  // namespace
+
+// READING ALONG THE SHELF (the director, 2026-12-19): a page key with no page left that way opens the next book along the
+// row of a book read where it stands (mm_hands.cpp shelf_row_step; OP_READ b = 1). The book in the hands never moves on.
+// Going back, the book before opens at its last page: g_open_last is the item to open there
+int g_open_last = -1;
+bool read_along(const PlayerState* p, int pe, int dir) {
+    if (!p || p->reading < 0 || p->reading == p->held) return false;
+    const int to = shelf_row_step(p->reading, dir);
+    if (to < 0) return false;                                // the row's end: it stays on its last (or first) page
+    game::world_cmd_game(OP_READ, pe, to, 1, 0, 0);
+    g_open_last = dir < 0 ? to : -1;
+    return true;
+}
 int hint_puzzle_in(int room_idx, int body) {
     const Catalog& cat = catalog();
     if (room_idx < 0 || room_idx >= cat.room_count) return -1;
@@ -2293,12 +2306,20 @@ void hud_frame(int, HudState* h, float dt_ms) {
                         held_open = true;
                         held_item = p->reading;
                         held_mask = p->reading_notes;
+                        if (g_open_last == p->reading) {     // read along the shelf backwards: the book before, from its end
+                            if (const int last = game::world_docview_page_count() - 1; last > 0) game::world_docview_goto(last);
+                            g_open_last = -1;
+                        }
                         if (sheet) sheet_text = g_rich;
                         set_text(h->reader_rich, "");
                     } else {
                         held_open = false;
                         set_text(h->reader_rich, g_rich);
-                        if (g_reader_item != p->reading) game::world_ui_rich_set_page(h->reader_rich, 0);
+                        if (g_reader_item != p->reading) {
+                            const int last = g_open_last == p->reading ? game::world_ui_rich_page_count(h->reader_rich) - 1 : 0;
+                            game::world_ui_rich_set_page(h->reader_rich, last > 0 ? last : 0);
+                            g_open_last = -1;
+                        }
                     }
                     g_reader_item = p->reading;
                     g_reader_mask = p->reading_notes;
@@ -2339,7 +2360,7 @@ void hud_frame(int, HudState* h, float dt_ms) {
                             else if (hf == FORM_FOLIO) sfx_event("book.page_turn_folio");
                             else sfx(SFX_PAGE);
                             teach(TEACH_first_pages);
-                        }
+                        } else read_along(p, v.player, dir);   // no page left that way: the next book along the shelf
                     }
                     return;
                 }
@@ -2354,8 +2375,14 @@ void hud_frame(int, HudState* h, float dt_ms) {
                 };
                 for (u32 k = 0; in && k < in->event_count(); ++k) {
                     if (in->events()[k].type != bliss::EV_PRESSED) continue;
-                    if (in->events()[k].action == a_next && page + 1 < pages) { game::world_ui_rich_set_page(h->reader_rich, page + 1); turned(); }
-                    if (in->events()[k].action == a_prev && page > 0) { game::world_ui_rich_set_page(h->reader_rich, page - 1); turned(); }
+                    if (in->events()[k].action == a_next) {
+                        if (page + 1 < pages) { game::world_ui_rich_set_page(h->reader_rich, page + 1); turned(); }
+                        else read_along(p, v.player, 1);
+                    }
+                    if (in->events()[k].action == a_prev) {
+                        if (page > 0) { game::world_ui_rich_set_page(h->reader_rich, page - 1); turned(); }
+                        else read_along(p, v.player, -1);
+                    }
                 }
                 {   // (the keys it has: [P] on Hard, the page keys while there are pages: writing's gaps 12 and 13)
                     int ln = std::snprintf(line, sizeof(line), "[F] close%s", difficulty_now() == DIFF_HARD ? "   [P] pin a passage" : "");
