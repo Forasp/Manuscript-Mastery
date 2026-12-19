@@ -469,6 +469,7 @@ SaveLoadReport save_after_load(int file_version) {
     hud_gains_forget();
     bring_out_strays();
     follow_moved_furniture();
+    if (off_old_landing()) std::printf("[saves] the keeper stood on the Reading Room's old back-stair landing: at the gallery door now\n");
     marks_after_load();
     lay_boards();
     reseat_wheels();

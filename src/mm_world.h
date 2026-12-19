@@ -391,6 +391,7 @@ SaveLoadReport save_after_load(int file_version);
 // climbs to are brought to a place a keeper walks, if they still lie where they were laid. At a game's start and after a load
 int  lay_boards();                         // after a load: thin things an older scene left standing on an edge, laid flat
 int  follow_moved_furniture();             // after a load: what lay on a piece moved since goes with it; a keeper standing where it is now steps clear
+int off_old_landing();                   // a keeper saved on the Reading Room's old 6 m landing, at the gallery door
 bool step_clear(int body);                // a body that does not fit where it stands, put at the nearest place it does (true: it moved)
 int  reseat_wheels();                      // after a load: a turned wheel whose stand has moved since, put where it is now
 int  bring_out_strays();

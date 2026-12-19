@@ -1181,7 +1181,7 @@
    "yaw": 90
   },
   {
-   "mesh": "SM_Wall_Plaster_4m_6",
+   "mesh": "SM_Wall_Plaster_4m_3",
    "pos": [
     -18.0,
     6.0,
@@ -1194,7 +1194,7 @@
    "pos": [
     -18.0,
     6.0,
-    6
+    3
    ],
    "yaw": 90
   },
@@ -1203,7 +1203,7 @@
    "pos": [
     -17.81,
     4.8,
-    6
+    3
    ],
    "yaw": 90
   },
@@ -1212,7 +1212,7 @@
    "pos": [
     -17.81,
     7.2,
-    6
+    3
    ],
    "yaw": 90
   },
@@ -1221,7 +1221,7 @@
    "pos": [
     -18.0,
     6.0,
-    6
+    3
    ],
    "yaw": 90
   },
@@ -1611,33 +1611,6 @@
     0
    ],
    "yaw": 0
-  },
-  {
-   "mesh": "SM_Mezzanine_4m",
-   "pos": [
-    -16.0,
-    6.0,
-    6
-   ],
-   "yaw": 0.0
-  },
-  {
-   "mesh": "SM_Railing_4m",
-   "pos": [
-    -16.0,
-    3.96,
-    6
-   ],
-   "yaw": 0.0
-  },
-  {
-   "mesh": "SM_Stair_Straight",
-   "pos": [
-    -9.24,
-    5.15,
-    3
-   ],
-   "yaw": 90
   },
   {
    "mesh": "SM_RollingLadder_Broken",
@@ -2854,85 +2827,24 @@
    "note": "dressing"
   },
   {
-   "mesh": "SM_Gallery_4m_NB",
+   "mesh": "SM_Wall_Plaster_4m_3",
    "pos": [
-    -7.24,
-    5.81,
-    3
+    -18.0,
+    6.0,
+    9
    ],
-   "yaw": 0
-  },
-  {
-   "mesh": "SM_Post_3m",
-   "pos": [
-    -8.9,
-    4.43,
-    0
-   ],
-   "yaw": 0
-  },
-  {
-   "mesh": "SM_Post_3m",
-   "pos": [
-    -5.6,
-    4.43,
-    0
-   ],
-   "yaw": 0
+   "yaw": 90,
+   "note": "over the gallery door (it came down from 6 m: the back stair and its landing went, 2026-12-18)"
   },
   {
    "mesh": "SM_Railing_4m",
    "pos": [
-    -7.24,
-    4.31,
+    -7.275,
+    5.89,
     3
    ],
-   "yaw": 0
-  },
-  {
-   "mesh": "SM_Railing_1p45m",
-   "pos": [
-    -5.28,
-    5.04,
-    3
-   ],
-   "yaw": 90
-  },
-  {
-   "mesh": "SM_Stair_Straight_Rail",
-   "pos": [
-    -9.24,
-    4.51,
-    3
-   ],
-   "yaw": 90
-  },
-  {
-   "mesh": "SM_Stair_Straight_Rail",
-   "pos": [
-    -9.24,
-    5.79,
-    3
-   ],
-   "yaw": 90
-  },
-  {
-   "mesh": "SM_Railing_2m",
-   "pos": [
-    -13.96,
-    6.83,
-    6
-   ],
-   "yaw": 90
-  },
-  {
-   "mesh": "SM_Railing_0p45m",
-   "pos": [
-    -13.96,
-    4.25,
-    6
-   ],
-   "yaw": 90
+   "yaw": 0,
+   "note": "where the back stair's bay opened off the gallery (2026-12-18)"
   }
  ],
  "portals": [
@@ -2964,13 +2876,13 @@
    "pos": [
     -18.0,
     6.0,
-    6
+    3
    ],
    "yaw": 90,
    "spawn": [
     -16.25,
     6.0,
-    6
+    3
    ],
    "spawn_m": 1.6,
    "door_class": "oak",
@@ -3380,7 +3292,8 @@
   "slots": 5257
  },
  "notes": [
-  "writing: ~520 m2 (36 x 14.5); snapped to 36 x 16 (576 m2), 12 m tall so the gallery back stair can rise to its portal."
+  "writing: ~520 m2 (36 x 14.5); snapped to 36 x 16 (576 m2), 12 m tall.",
+  "2026-12-18 (design ruling): the Scriptorium door is in the west wall at the 3 m gallery; the back stair, its 6 m landing and the gallery bay at its foot are gone."
  ],
  "source": "art/blender/scripts/blockout.py"
 }
