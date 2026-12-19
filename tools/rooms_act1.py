@@ -345,7 +345,7 @@ def scriptorium(S, R, bays, slots, books, special):
                                                   'MMUse': {'use': 'scriptorium.card-box', 'kind': 0, 'radius': 0.6}}, parent=R.root, ref=box)
     S.rest_of(box, 'SM_DocumentBox', {'vis_scale': 0.6})
     R.lights({})
-    R.portals({'scriptorium.stair-head': 'Reading Room Back Stair Door', 'scriptorium.press-door': 'Cipher Cabinet Door'})
+    R.portals({'scriptorium.stair-head': 'Reading Room Gallery Door', 'scriptorium.press-door': 'Cipher Cabinet Door'})
     bays.room(R, books)
     R.build_rest()
 

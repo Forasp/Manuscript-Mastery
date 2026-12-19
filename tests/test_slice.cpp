@@ -4744,7 +4744,7 @@ int main() {
     {
         if (bal("renown") < 2) grant("renown", 2);
         const i32 pamor = bal("pamor");
-        through("Gallery Back Stair");
+        through("Scriptorium Door");
         CHECK(flag("scriptorium-open"));
         CHECK_EQ(bal("pamor"), pamor - 3);
         CHECK(room_of(g_pl) == E("Room: Scriptorium"));
@@ -4942,7 +4942,7 @@ int main() {
     }   // (SECTION_BLOCK)
     SECTION_BLOCK(50, "the Chronicle Stacks: rooms 1-7 at least half restored, and 4 pamor...") {
     // ---- the Chronicle Stacks: rooms 1-7 at least half restored, and 4 pamor, at the Long Stair's landing 3 ----
-    through("Reading Room Back Stair Door");
+    through("Reading Room Gallery Door");
     CHECK(room_of(g_pl) == E("Room: Reading Room"));
     through("Vestibule Doors");
     through("Long Stair Door");

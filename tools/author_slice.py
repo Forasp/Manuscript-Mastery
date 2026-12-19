@@ -1753,7 +1753,7 @@ def spiral_steps(mesh):
     signed turn a step, the number of steps)."""
     steps = []
     for c in COLLIDER_PROXIES(mesh):
-        m = re.match(r'COL_.*_(\d+)$', c['name'])
+        m = re.match(r'COL_(?!.*_Rail_).*_(\d+)$', c['name'])   # (a tread; never the iron spirals' rail slabs, COL_..._Rail_k)
         if not m or not c.get('hull'):
             continue
         n = [int(v) for v in c['hull'].split('|')[0].split()]
@@ -1780,7 +1780,7 @@ def spiral_steps(mesh):
 
 def spiral_colliders(mesh, ref):
     proxies = COLLIDER_PROXIES(mesh)
-    steps = [c for c in proxies if re.match(r'COL_.*_\d+$', c['name'])]
+    steps = [c for c in proxies if re.match(r'COL_(?!.*_Rail_).*_\d+$', c['name'])]   # (the rail slabs stay the world's, with the column)
     rest = [c for c in proxies if c not in steps]
     if rest:                                              # the iron spirals' column: the world's, for everyone
         op({'op': 'collider.from_mesh', 'id': ref, 'colliders': rest})
@@ -2348,7 +2348,7 @@ def build(books_by_room, spec):
                'carrel 4 bracket': 'Reading Lamp 4', 'carrel 5 bracket': 'Reading Lamp 5', 'carrel 6 bracket': 'Reading Lamp 6',
                'the hearth': 'Hearth', 'kindle 1': 'Passage Lamp 1', 'kindle 2': 'Passage Lamp 2'})
     RR.portals({'reading-room.south-arch': 'Vestibule Doors', 'reading-room.passage-end': 'Bindery Door',
-                'reading-room.gallery-back-stair': 'Gallery Back Stair'})
+                'reading-room.gallery-back-stair': 'Scriptorium Door'})
     bays.room(RR, shelf_books('reading-room'))
     # the gallery bay (the first case up on the gallery): the two thrown books on its top shelf
     gi = next(i for i, p in enumerate(RR.L['pieces']) if p['mesh'] == 'SM_Bookcase_Standard' and p['pos'][2] > 2)
