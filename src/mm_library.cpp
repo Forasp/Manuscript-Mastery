@@ -699,7 +699,10 @@ void lay_out_mess(LibraryState* lib) {
                     const Vec3fp w = world_pos(ent[i]);
                     const Vec3fp off = bliss::q_rotate(turn, Vec3fp{ w.x - mid.x, fp::from_int(0), w.z - mid.z });
                     const auto* it = state_of<ItemState>(T.item, ent[i]);
-                    clear = room_for(g, fp_milli(to.x + off.x), fp_milli(to.z + off.z)) && !physics().overlaps_static(Vec3fp{ to.x + off.x, probe_y, to.z + off.z }, milli_fp(it ? it->radius : UM(150))) &&
+                    // (each thing of the pile, not its middle alone, 20 cm inside the room's box: a pile drawn by a wall turned one of its
+                    //  books out past the box, behind the Music Room's west wall -- the slice's reach on #236's scene)
+                    const i64 ox = fp_milli(to.x + off.x - c.x), oz = fp_milli(to.z + off.z - c.z);
+                    clear = ox >= -mx && ox <= mx && oz >= -mz && oz <= mz && room_for(g, fp_milli(to.x + off.x), fp_milli(to.z + off.z)) && !physics().overlaps_static(Vec3fp{ to.x + off.x, probe_y, to.z + off.z }, milli_fp(it ? it->radius : UM(150))) &&
                             !near_stair(Vec3fp{ to.x + off.x, probe_y, to.z + off.z }) &&
                             FloorWalk::floored(Vec3fp{ to.x + off.x, floor_walk.mid.y, to.z + off.z }) &&
                             floor_walk.in_reach(Vec3fp{ to.x + off.x, floor_walk.mid.y, to.z + off.z });
