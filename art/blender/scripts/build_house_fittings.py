@@ -14,11 +14,6 @@ SM_Stair_Spiral_Rail  the stone spiral's handrail and baluster over one tread (2
                   origin at the spiral's axis, laid for tread 0: piece k at height 0.1875 k, turned 22.5 k degrees
 SM_Stair_Straight_Rail  a balustrade for one side of SM_Stair_Straight, on its string. Origin: the stair's foot, on the rail's own line,
                   0.64 m to the side of the stair's middle (either side: it's the same both ways round); climbs +Y as the stair does
-SM_Stair_Straight_Wood  SM_Stair_Straight in the galleries' timber, for a flight that hangs clear of the floor: the same footprint,
-                  treads and walking ramp (origin at the foot's middle, climbing +Y), open oak treads housed in two deep strings, on
-                  two trestles of posts standing on the floor a storey (3 m) below the foot
-SM_Stair_Straight_Wood_Rail  its balustrade in the gallery railing's pattern (turned balusters, square handrail, newels), on the
-                  same line as SM_Stair_Straight_Rail: 0.64 m to either side of the stair's middle
 
     blender -b --factory-startup -P art/blender/scripts/build_house_fittings.py
 """
@@ -135,95 +130,8 @@ def spiral_rail(coll):
     return ob
 
 
-# THE TIMBER FLIGHT: SM_Stair_Straight's own numbers, so it walks as the stone one did and its rails stand on the same line
-STRING_W = 0.06                  # the strings' thickness, outside the treads' 1.2 m
-TREAD_T, NOSING = 0.045, 0.03    # oak treads 4.5 cm thick, each running 3 cm forward over the gap below it (open risers)
-TRESTLES = (1.5, 3.4)            # where the posts stand, along the flight from its foot
-POST_X = 0.58                    # the posts' line, under the strings and clear of a gallery's fascia beside the flight
-
-
-def beam(bm, a, b, w, d, mat):
-    """A square-cut timber from a to b, w wide (across, in the XY plane) and d deep (in the vertical plane through a and b)."""
-    a, b = Vector(a), Vector(b)
-    t = (b - a).normalized()
-    across = t.cross(Vector((0, 0, 1)))
-    across = across.normalized() if across.length > 1e-6 else Vector((1, 0, 0))
-    up = across.cross(t).normalized()
-    bb.hull(bm, [p + across * sx * w / 2 + up * sz * d / 2 for p in (a, b) for sx in (-1, 1) for sz in (-1, 1)], mat)
-
-
-def stair_wood(coll):
-    st = ba.spec()['stair']
-    W, R, n, g = st['width'], st['rise'], st['steps'], st['going']
-    r, L = R / n, n * g
-    bm = bmesh.new()
-    for i in range(n):                                                          # open oak treads, nosed over the gap below
-        mm.add_box(bm, (-W / 2, i * g - NOSING * (i > 0), (i + 1) * r - TREAD_T), (W / 2, (i + 1) * g, (i + 1) * r), bb.OAK)
-    lo = lambda y: max(0.0, (R - 0.32) * (y - 0.3) / (L - 0.3))                # the strings' soffit: on the gallery at the foot, under the treads
-    for sx in (-1, 1):                                                          # the strings, their top line the stone stair's (its rail stands there)
-        x0, x1 = (-W / 2 - STRING_W, -W / 2) if sx < 0 else (W / 2, W / 2 + STRING_W)
-        prof = ((-0.05, 0.0), (0.3, 0.0), (L, R - 0.32), (L, R + 0.15), (-0.05, 0.3))
-        vs = [bm.verts.new((x0, y, z)) for y, z in prof]
-        ws = [bm.verts.new((x1, y, z)) for y, z in prof]
-        bm.faces.new(vs if sx > 0 else vs[::-1]).material_index = bb.WOOD
-        bm.faces.new(ws[::-1] if sx > 0 else ws).material_index = bb.WOOD
-        for a in range(len(prof)):
-            b = (a + 1) % len(prof)
-            bm.faces.new((vs[a], vs[b], ws[b], ws[a])).material_index = bb.WOOD
-    floor = -3.0
-    posts = []
-    for y in TRESTLES:                                                          # a bearer under both strings on two posts, braced back
-        top = lo(y - 0.07)
-        mm.add_box(bm, (-W / 2 - STRING_W, y - 0.07, top - 0.16), (W / 2 + STRING_W, y + 0.07, top), bb.WOOD)
-        for sx in (-1, 1):
-            x = sx * POST_X
-            mm.add_box(bm, (x - 0.12, y - 0.12, floor), (x + 0.12, y + 0.12, floor + 0.18), bb.STONE, skip=('-z',))
-            mm.add_box(bm, (x - 0.05, y - 0.05, floor + 0.18), (x + 0.05, y + 0.05, top - 0.16), bb.WOOD, skip=('+z',))
-            posts.append(((x - 0.05, y - 0.05, floor), (x + 0.05, y + 0.05, top - 0.16)))
-            kb = y - 0.9 if y == TRESTLES[0] else y + 0.9                       # a knee brace from the post up to the string
-            beam(bm, (x, y + (0.04 if kb > y else -0.04), top - 1.0), (x, kb, lo(kb) + 0.04), 0.07, 0.07, bb.WOOD)
-        beam(bm, (-POST_X, y, floor + 0.5), (POST_X, y, top - 0.22), 0.06, 0.08, bb.WOOD)   # and a diagonal across the trestle
-    ob = bb.finish('SM_Stair_Straight_Wood', bm, coll, smooth_angle=10)
-    mm.collider_hull('COL_Stair_Straight_Wood_Ramp', [Vector((x, y, z)) for x in (-W / 2, W / 2)          # the stone stair's ramp
-                                                      for y, z in ((0, 0), (L, R), (L, 0), (0, r))], coll)
-    for k, (a, b) in enumerate(posts):
-        mm.collider_box(f'COL_Stair_Straight_Wood_Post_{k}', a, b, coll)
-    mm.socket('SOCKET_StairTop', (0, L, R), coll, rise=R)
-    return ob
-
-
-def stair_wood_rail(coll):
-    """The gallery railing (build_bigrooms build_railing) raked to the stair: a base rail on the string, turned balusters 0.2 m
-    apart, a square handrail 0.9 m above the string, a newel at each end."""
-    st = ba.spec()['stair']
-    R, n, go = st['rise'], st['steps'], st['going']
-    pitch = bb.big()['baluster_pitch']
-    L = n * go
-    string = lambda y: 0.3 + (R + 0.15 - 0.3) * (y + 0.05) / (L + 0.05)
-    H = 0.9                                                                     # the handrail's top over the string: ~1.05 m over the nosings
-    bm = bmesh.new()
-    y0, y1 = 0.07, L - 0.14                                                     # between the newels
-    for lo_, hi_, hw in ((0.0, 0.07, 0.035), (H - 0.06, H, 0.04)):              # base rail and handrail
-        bb.hull(bm, [Vector((sx * hw, y, string(y) + z)) for sx in (-1, 1) for y in (y0, y1) for z in (lo_, hi_)], bb.WOOD)
-    prof = [(0.02, 0.0), (0.03, 0.08), (0.017, 0.31), (0.032, 0.54), (0.017, 0.78), (0.024, 1.0)]   # the gallery's, made 0..1
-    k = int((y1 - y0) / pitch)
-    for i in range(k):
-        y = y0 + (y1 - y0) * (i + 0.5) / k
-        b, t = string(y) + 0.07, string(y) + H - 0.06
-        mm.add_lathe(bm, [(rr, b + (t - b) * zz) for rr, zz in prof], 6, bb.WOOD, axis_origin=(0, y, 0), cap_top=False, cap_bottom=False)
-    for y, z in ((0.0, 0.0), (L - 0.07, R)):                                    # newels, the gallery's SM_Railing_Post
-        top = string(y) + H + 0.12
-        mm.add_box(bm, (-0.06, y - 0.06, z), (0.06, y + 0.06, top), bb.WOOD)
-        mm.add_lathe(bm, [(0.07, top), (0.055, top + 0.06), (0.03, top + 0.11), (0.001, top + 0.14)], 8, bb.WOOD, axis_origin=(0, y, 0))
-    ob = bb.finish('SM_Stair_Straight_Wood_Rail', bm, coll, smooth_angle=30)
-    mm.collider_hull('COL_Stair_Straight_Wood_Rail', [Vector((x, y, z)) for x in (-0.04, 0.04)
-                                                      for y, z in ((0, 0), (L, R), (0, string(0) + H + 0.1), (L, string(L) + H + 0.1))], coll)
-    return ob
-
-
 PIECES = (('SM_Lamp_Chain_1m', lamp_chain),) + tuple((n, lambda c, n=n, k=k: lamp_chain(c, k, n)) for n, k in SHORT.items()) + (('SM_Lamp_Rose', lamp_rose), ('SM_Landing_Iron', landing_iron),
-          ('SM_Stair_Straight_Rail', stair_rail), ('SM_Stair_Spiral_Rail', spiral_rail),
-          ('SM_Stair_Straight_Wood', stair_wood), ('SM_Stair_Straight_Wood_Rail', stair_wood_rail))
+          ('SM_Stair_Straight_Rail', stair_rail), ('SM_Stair_Spiral_Rail', spiral_rail))
 
 
 def main():
