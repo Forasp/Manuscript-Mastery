@@ -1510,7 +1510,16 @@ static char form_of(int item) {
     return d && d->has_call ? d->call.form : char(FORM_OCTAVO);
 }
 static bool is_scroll(int item) { return form_of(item) == FORM_SCROLL; }
-void read(PlayerState* p, int pe, int a) {
+void read(PlayerState* p, int pe, int a, bool along) {
+    // ALONG (OP_READ b = 1, the reader's page keys past the last page): the book next to the one read, on the same row; it opens
+    // in place of it (the shelf book stays where it stands). Never a close: a second press that arrives late finds it open already
+    if (along) {
+        const ItemState* now = item_of(p->reading);
+        const ItemState* to = item_of(a);
+        if (a == p->reading || !now || !to || p->reading == p->held || now->slot < 0 || to->slot < 0 ||
+            !same_shelf_row(now->slot, to->slot))
+            return;
+    }
     if (p->reading >= 0 && (a < 0 || a == p->reading)) {                                                   // close
         if (is_scroll(p->reading)) sfx_event("read.scroll.close");
         else sfx_book(false, form_of(p->reading));
@@ -1770,7 +1779,7 @@ void hands_cmd(int op, int pe, int a, int b, int, int) {
     case OP_ROTATE:
         if (p->held >= 0) p->hold_yaw += i32(u32(a) * (0x100000000ull / 24));
         break;
-    case OP_READ: read(p, pe, a); break;
+    case OP_READ: read(p, pe, a, b == 1); break;
     case OP_PIN: pin(p, pe, a, b); break;
     case OP_HOLD_DIST: {
         i32 v = p->hold_extra + a;
@@ -1906,6 +1915,54 @@ bool same_shelf_row(int a, int b) {
     const i64 dy = fp_milli(ents.local(a).pos.y - ents.local(b).pos.y);
     return dy > -UM(30) && dy < UM(30);
 }
+
+// READING ALONG THE SHELF (the director, 2026-12-19: "the next page/previous page hotkeys ... will also navigate to the next and
+// previous book on the shelf if there are no more pages to turn in that direction"): the book standing next to `item` along its
+// shelf row, `dir` +1 to the right as one faces the case, -1 to the left, passing empty places and anything that is not a book;
+// -1 at the row's end, or when `item` is not standing in a slot. The row is same_shelf_row's (one case, one board); its order
+// left to right is the run's where two of its places share a run, else the case's -X (a case faces -Z: its right as one faces it)
+int shelf_row_step(int item, int dir) {
+    const ItemState* it = item_of(item);
+    if (!it || it->slot < 0 || !dir) return -1;
+    const SlotState* here = state_of<SlotState>(T.slot, it->slot);
+    if (!here || here->occupant != item) return -1;
+    auto& ents = game::W_entities();
+    const int cs = ents.parent(it->slot);
+    if (cs <= 0) return -1;
+    int row[256], n = 0;
+    for (int c = ents.first_child(cs); c >= 0 && ents.is_object(c) && n < 256; c = ents.next_sibling(c))
+        if (state_of<SlotState>(T.slot, c) && same_shelf_row(it->slot, c)) row[n++] = c;
+    const auto x_of = [&](int e) { return fp_milli(ents.local(e).pos.x); };
+    // the run's order, where it says: does it climb with x or against it?
+    int with = 0;
+    for (int a = 0; a < n; ++a)
+        for (int b = a + 1; b < n; ++b) {
+            const SlotState* sa = state_of<SlotState>(T.slot, row[a]);
+            const SlotState* sb = state_of<SlotState>(T.slot, row[b]);
+            const char* ra = game::W_table().get_str(u32(sa->run));
+            if (!ra || !*ra || sa->run_name != sb->run_name || sa->order == sb->order || x_of(row[a]) == x_of(row[b])) continue;
+            with += ((sa->order < sb->order) == (x_of(row[a]) < x_of(row[b]))) ? 1 : -1;
+        }
+    const bool right_is_up = with > 0;                       // (no run says: the case's right is its -X)
+    for (int a = 1; a < n; ++a)                              // left to right, as one faces the case
+        for (int b = a; b > 0; --b) {
+            const i64 xa = x_of(row[b - 1]), xb = x_of(row[b]);
+            if (right_is_up ? xa <= xb : xa >= xb) break;
+            const int t = row[b - 1]; row[b - 1] = row[b]; row[b] = t;
+        }
+    int at = -1;
+    for (int k = 0; k < n; ++k) if (row[k] == it->slot) at = k;
+    if (at < 0) return -1;
+    for (int k = at + (dir > 0 ? 1 : -1); k >= 0 && k < n; k += dir > 0 ? 1 : -1) {
+        const SlotState* s = state_of<SlotState>(T.slot, row[k]);
+        const ItemState* o = s ? item_of(s->occupant) : nullptr;
+        const ItemDef* od = o ? def_of(o) : nullptr;
+        if (!od || !od->is_book || o->slot != row[k] || o->mode == IM_HELD) continue;
+        return s->occupant;
+    }
+    return -1;
+}
+
 bool use_spent(const UseState* u) {
     if (!u || u->kind != UK_USE || u->act < 0) return false;
     const ActionDef& a = catalog().actions[u->act];
