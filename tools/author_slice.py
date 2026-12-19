@@ -2316,7 +2316,7 @@ def build(books_by_room, spec):
     decal('Soot Writing (one line)', (wall_x, 7.7, dpos[2]), soot_q, 'MM_Decals_Multiply', 5, (1.8, 0.5, 0.18),
           parent=RR.root, reveal=0)
     cup = at(dpos, dyaw, (1.6, 0, 0))
-    RR.piece('SM_MapChest', 'Oil Cupboard', (lan[0] + (into[0] - lan[0]) * 0.55, 0, cup[2]), lany + 180,
+    RR.piece('SM_MapChest', 'Oil Cupboard', (lan[0] + (into[0] - lan[0]) * 0.65, 0, cup[2]), lany + 180,
              comps={'MMUse': {'use': 'reading-room.oil', 'kind': 0, 'radius': 0.8}})
     RR.avoid += [(dpos[0] - 2, dpos[2] - 2.5, dpos[0] + 2, dpos[2] + 2.5)]
     RR.lights({'carrel 1 bracket': 'Reading Lamp 1', 'carrel 2 bracket': 'Reading Lamp 2', 'carrel 3 bracket': 'Reading Lamp 3',
@@ -2329,7 +2329,8 @@ def build(books_by_room, spec):
     gi = next(i for i, p in enumerate(RR.L['pieces']) if p['mesh'] == 'SM_Bookcase_Standard' and p['pos'][2] > 2)
     RR.used.add(gi)
     gal, galy = RR.E(*RR.L['pieces'][gi]['pos']), RR.L['pieces'][gi]['yaw']
-    RR.piece(relayout_apply.mesh_of(RR.L['pieces'][gi]), 'Gallery Bay', gal, galy)
+    # (no piece of its own: bays.room has laid this case as Reading Room Bay 0, with its shelves; a second copy stood in it -- the
+    #  overlap check, 2026-12-18)
     # (the re-layout: a themed case's top octavo row holds another count than the kit's 14; the same two spots by share)
     top = [r for r in bays.lay_of(RR.L['pieces'][gi])['rows'] if r['form'] == 'o'][-1]
     nt = len(top['slot_positions'])
