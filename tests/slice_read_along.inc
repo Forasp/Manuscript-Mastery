@@ -104,6 +104,7 @@ static void read_along_check() {
     ticks(2);
     CHECK_EQ(P(g_pl)->reading, -1);
     // ---- a book in the hands never moves on ----
+    if (P(g_pl)->held >= 0) item_release_from(P(g_pl)->held, g_pl, true);   // (the hands empty first: into the bag)
     hands_take(P(g_pl), g_pl, held, true);                                 // (that very book, from wherever it is)
     ticks(2);
     const int in_hand = P(g_pl)->held;
