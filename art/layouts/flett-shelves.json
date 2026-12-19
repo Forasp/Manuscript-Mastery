@@ -1024,11 +1024,11 @@
   {
    "mesh": "SM_Bookcase_Standard",
    "pos": [
-    -5.327,
-    -6.942,
+    -4.242,
+    -7.653,
     6
    ],
-   "yaw": -217.5,
+   "yaw": -209.0,
    "note": "ring 2: the timeline climbs round the wall"
   },
   {
@@ -1044,11 +1044,11 @@
   {
    "mesh": "SM_Bookcase_Standard",
    "pos": [
-    -6.942,
-    5.327,
+    -7.726,
+    4.108,
     6
    ],
-   "yaw": -307.5,
+   "yaw": -298.0,
    "note": "ring 2: the timeline climbs round the wall"
   },
   {
@@ -1853,7 +1853,8 @@
   "writing: ~250 m2, a round lighthouse lamp-room made enormous, shelves spiralling up the wall; here round, radius 9 m (254 m2), 12 m tall: eight SM_Wall_Round_R9_6 segments in two courses, SM_Gallery_Round_R9 rings at 3, 6 and 9 m (the 3 m ring open over the entrance), the stacks on each ring turned 15 deg on from the one below so they climb round the wall, iron spirals between the rings, the logbook lectern under the lamp-room light.",
   "Floor and ceiling are the square 18 x 18 grid under the round wall (the corners are outside the room).",
   "STAND-IN: the logbook lectern = SM_Lectern.",
-  "2026-12-19 (#198, the 1.2 m rule): every gallery case 0.2 m back, its origin from r 8.55 to 8.75 (17 cm before the wall's face): the way between its front and the ring's rail from about 1.05 m to 1.25 m"
+  "2026-12-19 (#198, the 1.2 m rule): every gallery case 0.2 m back, its origin from r 8.55 to 8.75 (17 cm before the wall's face): the way between its front and the ring's rail from about 1.05 m to 1.25 m",
+  "2026-12-19 (#198): two 6 m cases along the ring for their 1.2 m ways: the 1906s from 142.5/146 to 152 (clear of spiral 3's treads), the one at 232.5 to 241 (past spiral 2's well rail); the decades' order round the wall kept"
  ],
  "source": "art/blender/scripts/blockout.py"
 }
