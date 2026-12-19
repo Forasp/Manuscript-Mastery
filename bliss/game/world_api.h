@@ -248,7 +248,14 @@ void world_ui_text_style(const char* name, const char* attrs);
 // and "scroll" (one tall window), on a procedural paper until a project's own arrive.
 //   * world_docview_open(layout, markup, page): rich markup (rich_text.h: <i>, <b>, <p ...>, a blank
 //     line a paragraph); `page` where to open (a spread: any page of it). false: no such layout.
-//   * world_docview_turn(+1 / -1): a spread two pages, a single one, a scroll most of a window.
+//   * world_docview_turn(+1 / -1): a spread two pages, a single one, a scroll most of a window. Returns 1 when it
+//     turned, 0 when there is nothing more that way (a closed view, the first or last spread, a scroll at an end).
+//   * PAST THE END: world_docview_on_end(fn, user) is called by a turn (and so by world_docview_drive) that asks for
+//     a page past the first or last, with the direction (-1 / +1), before the turn returns 0. It may open another
+//     text (world_docview_open, with a page past the end to open at the last: INT_MAX) or close the view.
+//   * THE PAGE MARK: a small "n / m" under the page, in the layout's ink, while the text runs to more than one
+//     spread (a single: page); a text that fits shows none. world_docview_page_mark(fmt) sets its two %d (the
+//     view now and the views in all), "" for none; it holds for every view opened after it, and the one open.
 //   * world_docview_drive(), once a frame while open: Left/Right/LB/RB turn (keys, D-pad), Up/Down
 //     scroll a scroll, a click on the left / right half of the page turns (unless the pointer is
 //     locked). Returns 1 when it turned, -1 when the player pressed Back (close if you agree), 0.
@@ -302,7 +309,10 @@ bool world_docview_define(const DocviewLayoutDef& layout);
 bool world_docview_open(const char* layout, const char* markup, int page);
 void world_docview_close();
 bool world_docview_is_open();
-void world_docview_turn(int dir);
+int  world_docview_turn(int dir);
+using DocviewEndFn = void (*)(int dir, void* user);
+void world_docview_on_end(DocviewEndFn fn, void* user);
+void world_docview_page_mark(const char* fmt);
 int  world_docview_drive();
 int  world_docview_page();
 int  world_docview_page_count();
