@@ -851,8 +851,8 @@
   {
    "mesh": "SM_Bookcase_Standard",
    "pos": [
-    3.272,
-    7.899,
+    3.349,
+    8.084,
     3
    ],
    "yaw": -22.5,
@@ -861,8 +861,8 @@
   {
    "mesh": "SM_Bookcase_Standard",
    "pos": [
-    7.899,
-    3.272,
+    8.084,
+    3.349,
     3
    ],
    "yaw": -67.5,
@@ -871,8 +871,8 @@
   {
    "mesh": "SM_Bookcase_Standard",
    "pos": [
-    7.899,
-    -3.272,
+    8.084,
+    -3.349,
     3
    ],
    "yaw": -112.5,
@@ -881,8 +881,8 @@
   {
    "mesh": "SM_Bookcase_Standard",
    "pos": [
-    -7.899,
-    -3.272,
+    -8.084,
+    -3.349,
     3
    ],
    "yaw": -247.5,
@@ -891,8 +891,8 @@
   {
    "mesh": "SM_Bookcase_Standard",
    "pos": [
-    -7.899,
-    3.272,
+    -8.084,
+    3.349,
     3
    ],
    "yaw": -292.5,
@@ -901,8 +901,8 @@
   {
    "mesh": "SM_Bookcase_Standard",
    "pos": [
-    -3.272,
-    7.899,
+    -3.349,
+    8.084,
     3
    ],
    "yaw": -337.5,
@@ -984,8 +984,8 @@
   {
    "mesh": "SM_Bookcase_Standard",
    "pos": [
-    5.205,
-    6.783,
+    5.327,
+    6.942,
     6
    ],
    "yaw": -37.5,
@@ -994,8 +994,8 @@
   {
    "mesh": "SM_Bookcase_Standard",
    "pos": [
-    8.477,
-    1.116,
+    8.675,
+    1.142,
     6
    ],
    "yaw": -82.5,
@@ -1004,8 +1004,8 @@
   {
    "mesh": "SM_Bookcase_Standard",
    "pos": [
-    6.783,
-    -5.205,
+    6.942,
+    -5.327,
     6
    ],
    "yaw": -127.5,
@@ -1014,8 +1014,8 @@
   {
    "mesh": "SM_Bookcase_Standard",
    "pos": [
-    1.116,
-    -8.477,
+    1.142,
+    -8.675,
     6
    ],
    "yaw": -172.5,
@@ -1024,8 +1024,8 @@
   {
    "mesh": "SM_Bookcase_Standard",
    "pos": [
-    -5.205,
-    -6.783,
+    -5.327,
+    -6.942,
     6
    ],
    "yaw": -217.5,
@@ -1034,8 +1034,8 @@
   {
    "mesh": "SM_Bookcase_Standard",
    "pos": [
-    -8.477,
-    -1.116,
+    -8.675,
+    -1.142,
     6
    ],
    "yaw": -262.5,
@@ -1044,8 +1044,8 @@
   {
    "mesh": "SM_Bookcase_Standard",
    "pos": [
-    -6.783,
-    5.205,
+    -6.942,
+    5.327,
     6
    ],
    "yaw": -307.5,
@@ -1054,8 +1054,8 @@
   {
    "mesh": "SM_Bookcase_Standard",
    "pos": [
-    -1.116,
-    8.477,
+    -1.142,
+    8.675,
     6
    ],
    "yaw": -352.5,
@@ -1137,8 +1137,8 @@
   {
    "mesh": "SM_Bookcase_Standard",
    "pos": [
-    6.783,
-    5.205,
+    6.942,
+    5.327,
     9
    ],
    "yaw": -52.5,
@@ -1147,8 +1147,8 @@
   {
    "mesh": "SM_Bookcase_Standard",
    "pos": [
-    8.477,
-    -1.116,
+    8.675,
+    -1.142,
     9
    ],
    "yaw": -97.5,
@@ -1157,8 +1157,8 @@
   {
    "mesh": "SM_Bookcase_Standard",
    "pos": [
-    5.205,
-    -6.783,
+    5.327,
+    -6.942,
     9
    ],
    "yaw": -142.5,
@@ -1167,8 +1167,8 @@
   {
    "mesh": "SM_Bookcase_Standard",
    "pos": [
-    -1.116,
-    -8.477,
+    -1.142,
+    -8.675,
     9
    ],
    "yaw": -187.5,
@@ -1177,8 +1177,8 @@
   {
    "mesh": "SM_Bookcase_Standard",
    "pos": [
-    -6.783,
-    -5.205,
+    -6.942,
+    -5.327,
     9
    ],
    "yaw": -232.5,
@@ -1187,8 +1187,8 @@
   {
    "mesh": "SM_Bookcase_Standard",
    "pos": [
-    -8.477,
-    1.116,
+    -8.675,
+    1.142,
     9
    ],
    "yaw": -277.5,
@@ -1197,8 +1197,8 @@
   {
    "mesh": "SM_Bookcase_Standard",
    "pos": [
-    -5.205,
-    6.783,
+    -5.327,
+    6.942,
     9
    ],
    "yaw": -322.5,
@@ -1207,8 +1207,8 @@
   {
    "mesh": "SM_Bookcase_Standard",
    "pos": [
-    1.116,
-    8.477,
+    1.142,
+    8.675,
     9
    ],
    "yaw": -367.5,
@@ -1852,7 +1852,8 @@
  "notes": [
   "writing: ~250 m2, a round lighthouse lamp-room made enormous, shelves spiralling up the wall; here round, radius 9 m (254 m2), 12 m tall: eight SM_Wall_Round_R9_6 segments in two courses, SM_Gallery_Round_R9 rings at 3, 6 and 9 m (the 3 m ring open over the entrance), the stacks on each ring turned 15 deg on from the one below so they climb round the wall, iron spirals between the rings, the logbook lectern under the lamp-room light.",
   "Floor and ceiling are the square 18 x 18 grid under the round wall (the corners are outside the room).",
-  "STAND-IN: the logbook lectern = SM_Lectern."
+  "STAND-IN: the logbook lectern = SM_Lectern.",
+  "2026-12-19 (#198, the 1.2 m rule): every gallery case 0.2 m back, its origin from r 8.55 to 8.75 (17 cm before the wall's face): the way between its front and the ring's rail from about 1.05 m to 1.25 m"
  ],
  "source": "art/blender/scripts/blockout.py"
 }

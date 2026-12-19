@@ -40,7 +40,6 @@ static void house_walk() {
         { "Room: Keepers' Study", 354, "the upper floor's ladder cannot be climbed" },
         { "Room: Catalogue Hall", 778, "the galleries are broken off over the doors" },
         { "Room: Little Theatre", 2, "the stage's clock and dresser" },
-        { "Room: Flett's Shelves", 477, "the round gallery: under 0.8 m by the well, to be walked in the game" },
         { "Room: Counting House", 0, "the west wing: under 0.8 m by the strongroom grille" },
         { "Room: Cellar Archive", 0, "a nook 0.9 m up, on a piece of furniture" },
     };
