@@ -2068,6 +2068,7 @@ static void ending_try(const char* who, const char* id) {
 #include "slice_play.inc"
 #include "slice_hold.inc"
 #include "slice_mark.inc"
+#include "slice_read_along.inc"
 #include "slice_looks.inc"
 #include "slice_moving.inc"
 #include "slice_doors.inc"
@@ -2339,6 +2340,11 @@ int main() {
     if (const char* mk = std::getenv("MM_SLICE_MARK_ONLY"); mk && *mk == '1') {   // (Mark Shelf's steps: seconds)
         mark_check();
         spent_check();
+        std::printf("mm_slice: %d checks, %d failed\n", g_checks, g_fail);
+        return g_fail;
+    }
+    if (const char* ra = std::getenv("MM_SLICE_READ_ALONG_ONLY"); ra && *ra == '1') {   // (reading along a shelf's row: seconds)
+        read_along_check();
         std::printf("mm_slice: %d checks, %d failed\n", g_checks, g_fail);
         return g_fail;
     }
