@@ -1728,7 +1728,7 @@ def spiral_steps(mesh):
     signed turn a step, the number of steps)."""
     steps = []
     for c in COLLIDER_PROXIES(mesh):
-        m = re.match(r'COL_.*_(\d+)$', c['name'])
+        m = re.match(r'COL_(?!.*_Rail_).*_(\d+)$', c['name'])   # (a tread; never the iron spirals' rail slabs, COL_..._Rail_k)
         if not m or not c.get('hull'):
             continue
         n = [int(v) for v in c['hull'].split('|')[0].split()]
@@ -1755,7 +1755,7 @@ def spiral_steps(mesh):
 
 def spiral_colliders(mesh, ref):
     proxies = COLLIDER_PROXIES(mesh)
-    steps = [c for c in proxies if re.match(r'COL_.*_\d+$', c['name'])]
+    steps = [c for c in proxies if re.match(r'COL_(?!.*_Rail_).*_\d+$', c['name'])]   # (the rail slabs stay the world's, with the column)
     rest = [c for c in proxies if c not in steps]
     if rest:                                              # the iron spirals' column: the world's, for everyone
         op({'op': 'collider.from_mesh', 'id': ref, 'colliders': rest})
