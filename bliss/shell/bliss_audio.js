@@ -113,7 +113,7 @@ function audioInit() {
   try { const m = JSON.parse(localStorage.getItem(AUDIO.MIX_KEY) || 'null'); if (m) Object.assign(AUDIO.mix, m); } catch (e) {}
   audioApplyMix();
   const resume = () => {
-    if (AUDIO.ctx.state !== 'suspended') return;
+    if (AUDIO.ctx.state !== 'suspended' && AUDIO.ctx.state !== 'interrupted') return;   // (iOS: a call, another app)
     AUDIO.ctx.resume().catch(() => {});        // the loops come back from onstatechange below
   };
   // ANY ROAD TO 'running' re-asks for the loops, not only our resume(): a browser that
@@ -130,6 +130,8 @@ function audioInit() {
   // game whose first gesture is a menu button stayed silent. A window capture listener
   // runs first, and `passive` keeps it out of the gesture's way.
   addEventListener('pointerdown', resume, { passive: true, capture: true });
+  // a FINGER's press is not a gesture a browser starts sound for (HTML, user activation); lifting it is
+  addEventListener('pointerup', resume, { passive: true, capture: true });
   addEventListener('keydown', resume, { passive: true, capture: true });
 }
 

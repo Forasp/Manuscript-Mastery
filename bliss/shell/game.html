@@ -2567,7 +2567,8 @@ canvas.style.pointerEvents = 'auto';
 canvas.addEventListener('contextmenu', e => e.preventDefault());
 // ---- TOUCH. A contact goes, in order, to: a VIRTUAL CONTROL the game laid out (input.h zones:
 // sticks and buttons), else the UI (first refusal, inside the gesture so a text field can open
-// the phone's keyboard), else it is the POINTER ("TouchPoint", never a click-to-fire). Further
+// the phone's keyboard), else a virtual control laid out UNDER the UI (TouchZone.under_ui), else
+// it is the POINTER ("TouchPoint", never a click-to-fire). Further
 // free contacts are kept for the game's gestures (a pinch).
 const touchOwner = new Map();          // pointerId -> 'zone' | 'ui' | 'ptr' | 'free'
 let touchPtrId = null;
@@ -2578,6 +2579,7 @@ function touchDown(e) {
   const took = Module._bliss_ui_pointer_button(1, x, y);
   uiTextPointerDown(x, y);
   if (took) { Module._bliss_input_touch(id, 3, x, y); touchOwner.set(e.pointerId, 'ui'); return; }
+  if (inGame && Module._bliss_input_touch_under && Module._bliss_input_touch_under(id, x, y) >= 0) { touchOwner.set(e.pointerId, 'zone'); return; }
   if (touchPtrId === null && inGame) { touchPtrId = e.pointerId; Module._bliss_input_touch_pointer(0, x, y); touchOwner.set(e.pointerId, 'ptr'); }
   else touchOwner.set(e.pointerId, 'free');
 }
@@ -4155,6 +4157,9 @@ function resize() {
   const gw = Math.max(1, Math.round(w * GFX.cur)), gh = Math.max(1, Math.round(h * GFX.cur));
   if (glcanvas.width !== gw || glcanvas.height !== gh) { glcanvas.width = gw; glcanvas.height = gh; GFX.resizes++; }
   canvas.width = w; canvas.height = h;
+  // BOTH SHOWN AT THE SIZE THEY ARE DRAWN FOR: 100vh is not innerHeight where a phone's browser shows its toolbars, and
+  // a picture stretched to it puts a touch beside what it points at
+  for (const c of [glcanvas, canvas]) { c.style.width = innerWidth + 'px'; c.style.height = innerHeight + 'px'; }
   if (engineReady) { Module._bliss_set_viewport(innerWidth, innerHeight, devicePixelRatio); measureSafeArea(); }
   if (GL.gl) GL.resizeTargets();
 }
