@@ -110,6 +110,9 @@ HAS_REVERB = False
 ops = []
 KIT = {}
 COVERS = {}
+# ONE PUZZLE'S BOOK ON ONE SHELF (the director, 2026-12-16; #188): the works a condition asks to have shelved (`"shelved": <work>` in the
+# rooms' data). Where such a work's volumes would break over a row's end, that row's gaps close up (4 mm down to 2 mm) so they stand together
+PUZZLE_SETS = set()
 BINDINGS = {}         # volume id -> its binding (art/books/BINDINGS.md: project/assets/binding_variants.json)
 DISPLAY = {}          # volume id -> the painted front board of a display work (binding_variants.json `display`, option B)
 FORMATS = {}          # binding format -> {height_m, width_m}
@@ -764,6 +767,7 @@ class Bays:
                 z_mid = r['slot_positions'][0][2]
                 packed = form_key != 's'
                 cursor, end = xs[0] + pitch / 2, xs[-1] - pitch / 2
+                gap = row_gap(these, k, cursor - end - (pitch if first else 0.0)) if packed else 0.004
                 for j, sp in enumerate(r['slot_positions']):
                     if not packed:
                         local = (sp[0], r['top'], sp[2])
@@ -791,7 +795,7 @@ class Bays:
                                                'radius': round(pitch * 0.6, 3), **slot_clear(r, lay, packed, pitch)}},
                         parent=ref, yaw=0)
                     if packed:
-                        cursor -= book_thickness(these[k]) + 0.004
+                        cursor -= book_thickness(these[k]) + gap
                     k += 1
                 if packed:                                    # more volumes than the row's own slot count could still fit
                     while k < len(these) and cursor - book_thickness(these[k]) >= end - 1e-6:
@@ -800,7 +804,7 @@ class Bays:
                         obj('Shelf Slot', (round(cursor - t / 2, 4), r['top'], z_mid),
                             {'MMSlot': {'rule': rule(slot_form(these[k], form_key)), 'run': runv, 'order': ordv,
                                         'radius': round(pitch * 0.6, 3), **slot_clear(r, lay, packed, pitch)}}, parent=ref, yaw=0)
-                        cursor -= t + 0.004
+                        cursor -= t + gap
                         k += 1
             for bf, c in cnt.items():
                 order[bf] = order.get(bf, 0) + c
@@ -1516,6 +1520,27 @@ def rigid_item(room, name, item_id, mesh_name, mr, pos, yaw, half, mass, curse=F
     if HAS_FX and curse:
         obj(f'{name} FX', (0, 0.12, 0), {'ParticleEmitter': dict(CURSE_WISPS)}, parent=ref)
     return ref
+
+
+def row_gap(books, k, width):
+    """The gap between a row's books, from books[k] on, in `width` metres: 4 mm, unless a puzzle's work (PUZZLE_SETS) would break over
+    the row's end with some of its volumes on it; then the widest of 3 and 2 mm at which all of them stand on this row."""
+    def fits(g):
+        used, n = 0.0, k
+        while n < len(books) and used + book_thickness(books[n]) <= width + 1e-6:
+            used += book_thickness(books[n]) + g
+            n += 1
+        return n
+    n = fits(0.004)
+    if not (k < n < len(books)) or books[n].get('book') not in PUZZLE_SETS or books[n - 1].get('book') != books[n].get('book'):
+        return 0.004
+    work, last = books[n].get('book'), n
+    while last + 1 < len(books) and books[last + 1].get('book') == work:
+        last += 1
+    for g in (0.003, 0.002):
+        if fits(g) > last:
+            return g
+    return 0.004
 
 
 def book_thickness(b):
@@ -3018,6 +3043,11 @@ def main():
     a = ap.parse_args()
     load_book_tables()
     LOOPS.update(json.load(open(os.path.join(ROOT, 'audio', 'tools', 'loop_points.json'), encoding='utf-8')))
+    rooms_dir = os.path.join(ROOT, 'project', 'data', 'rooms')
+    for fn in sorted(os.listdir(rooms_dir)):
+        if fn.endswith('.json'):
+            with open(os.path.join(rooms_dir, fn), encoding='utf-8') as f:
+                PUZZLE_SETS.update(re.findall(r'"shelved":\s*"([^"]+)"', f.read()))
     for rid in SLICE_ROOMS:
         LAYOUTS[rid] = rooms_bedroom.layout() if rid == rooms_bedroom.ROOM else             json.load(open(os.path.join(ROOT, 'art', 'layouts', rid + '.json'), encoding='utf-8'))
     doors_file = os.path.join(a.writing, 'doors.json')
