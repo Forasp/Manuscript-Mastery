@@ -3235,6 +3235,28 @@ bool find_clear_place(int e, const PlayerState* p, Vec3fp* out) {
     return false;
 }
 
+// THE READING ROOM'S OLD BACK-STAIR LANDING (design ruling, 2026-12-18): the Scriptorium door came down from its 6 m landing to the
+// 3 m gallery and the landing and its stair went. A keeper saved standing up there lands at the door's foot, where it opens now
+int off_old_landing() {
+    int went = 0;
+    for (u32 i = 0, n = T.player >= 0 ? game::W_comps().instance_count(u32(T.player)) : 0; i < n; ++i) {
+        const int e = game::W_comps().instance_entity(u32(T.player), i);
+        const PlayerState* p = state_of<PlayerState>(T.player, e);
+        if (!p || !in_world(e)) continue;
+        const Vec3fp here = world_pos(e);                                   // the landing: layout x -18..-14, y 4..8, at 6 m
+        if (here.x < milli_fp(UM(263900)) || here.x > milli_fp(UM(268100)) || here.z < milli_fp(UM(3900)) || here.z > milli_fp(UM(8100)) ||
+            here.y < milli_fp(UM(5400))) continue;
+        Vec3fp at;
+        if (!can_stand(Vec3fp{ milli_fp(UM(266250)), milli_fp(UM(3000)), milli_fp(UM(6000)) }, milli_fp(p->radius), &at)) continue;
+#if MM_HAVE_REGIONS
+        game::world_teleport(e, -1, at, game::W_entities().world(e).rot, false);
+#else
+        game::W_entities().local(e).pos = at;
+#endif
+        ++went;
+    }
+    return went;
+}
 bool step_clear(int body) {
     const PlayerState* p = state_of<PlayerState>(T.player, body);
     if (!p) return false;

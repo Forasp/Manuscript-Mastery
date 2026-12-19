@@ -426,14 +426,14 @@ def vestibule():
 
 def reading_room():
     r = Room('reading-room', 36, 16, 12, 'The Reading Room')
-    r.notes.append('writing: ~520 m2 (36 x 14.5); snapped to 36 x 16 (576 m2), 12 m tall so the gallery back stair can rise to its portal.')
+    r.notes.append('writing: ~520 m2 (36 x 14.5); snapped to 36 x 16 (576 m2), 12 m tall.')
     r.floor('SM_Floor_Planks_4m')
     r.ceiling(skylights=[(-8, -2), (-8, 2), (0, -2), (0, 2), (8, -2), (8, 2)])
     c, p = ('c', 4), ('p', 4)
     r.wall('S', [c, c, c, p, ('P', 4, dict(end='south-arch', door='vestibule-reading', to='vestibule.north-wall',
                                            lock='flag:reading-room-open')), p, c, c, c])
     r.wall('N', [c, p, c, p, ('a', 4, dict(low=True)), p, c, p, c])          # the inglenook at the centre (low: under the gallery)
-    r.wall('W', [('l', 4), ('l', 4), p, ('P', 4, dict(z=6, end='gallery-back-stair', door='reading-scriptorium',
+    r.wall('W', [('l', 4), ('l', 4), p, ('P', 4, dict(z=3, end='gallery-back-stair', door='reading-scriptorium',
                                                          to='scriptorium.stair-head', lock='flag:scriptorium-open'))])
     r.wall('E', [('a', 4, dict(alcove=False, low=True)), p, p, p])             # the dark passage opens at the south end (low: under the gallery)
     # gallery round three sides at 3 m, 2 m deep; landing at 6 m in the NW corner with the back stair
@@ -456,9 +456,7 @@ def reading_room():
             r.put('SM_Railing_4m', sx * (gi + 0.04), y, 3, 90)
         r.put('SM_Railing_1p85m', sx * (gi + 0.04), 4.925, 3, 90)
     r.put('SM_Stair_Grand_3m', 14.0, 0.45, 0, 0)                              # main stair up to the north gallery
-    r.put('SM_Mezzanine_4m', -16.0, 6.0, 6)
-    r.put('SM_Railing_4m', -16.0, 3.96, 6)
-    r.put('SM_Stair_Straight', -9.24, 6.85, 3, 90)                           # the gallery back stair, 3 -> 6 m, climbing west
+    # (the Scriptorium door is on the gallery at 3 m, design ruling 2026-12-18: the back stair and its 6 m landing went)
     r.put('SM_RollingLadder_Broken', 16.4, -3.0, 0, -90)
     # bays: four stratum bays of 4 cases on the ground floor, the long gallery lined
     for k, (side, s0) in enumerate((('N', -11.6), ('N', 7.6), ('S', -6.5), ('S', 2.5))):

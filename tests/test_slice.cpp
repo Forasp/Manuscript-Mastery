@@ -4737,7 +4737,7 @@ int main() {
 
     }   // (SECTION_BLOCK)
     SECTION_BLOCK(44, "the Scriptorium: back through the Bindery and the Reading Room, up...") {
-    // ---- the Scriptorium: back through the Bindery and the Reading Room, up the gallery's back stair ----
+    // ---- the Scriptorium: back through the Bindery and the Reading Room, along the gallery to its far door ----
     through("Bindery Back Door");
     through("Passage Door");
     CHECK(room_of(g_pl) == E("Room: Reading Room"));

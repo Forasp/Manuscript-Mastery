@@ -714,15 +714,18 @@ def build_round_gallery_well(coll, R=9.0, D=2.0, arc=45.0, name='SM_Gallery_Roun
         for p in run[::2] + ([run[-1]] if len(run) % 2 == 0 else []):
             mm.add_cylinder_between(bm, p, p + up, 0.018, 6, WOOD, caps=False)
     ob = finish(name, bm, coll, smooth_angle=25)
-    for j, run in enumerate(runs):                              # the rail's colliders: thin slabs, a few points each
-        for i in range(0, len(run) - 1, 4):
-            seg = run[i:i + 5]
+    # the rail's colliders: a thin slab per piece. (They were in fours: a hull over four pieces that turn a corner, as the
+    # wedge's side does into the well's edge, fills the corner -- in _Well_B, whose edge is in 24 deg pieces, a slab 1 m
+    # tall across the hole from the column out, under which the third spiral's climb met it at its fifth tread)
+    for j, run in enumerate(runs):
+        for i in range(len(run) - 1):
+            seg = run[i:i + 2]
             pts = []
             for a, b in zip(seg, seg[1:]):
                 d = (b - a).normalized()
                 side = Vector((-d.y, d.x, 0.0)) * 0.03
                 pts += [q + side * sgn + Vector((0, 0, z)) for q in (a, b) for sgn in (-1, 1) for z in (0.0, 1.03)]
-            mm.collider_hull(f'COL_{name[3:]}_Rail_{j}_{i // 4}', pts, coll)
+            mm.collider_hull(f'COL_{name[3:]}_Rail_{j}_{i}', pts, coll)
     for j, ks in enumerate(inner_cols):                     # the inner edge's rail stops a body as well
         ai, aj = a0 + (a1 - a0) * ks[0] / 12, a0 + (a1 - a0) * (ks[-1] + 1) / 12      # 12: the rail's pieces (seg is reused above)
         rr = R - D + 0.05
