@@ -46,12 +46,18 @@ struct DocviewView {
     int layout = -1;
     i32 canvas = -1, backdrop = -1, page_img = -1, viewport = -1;
     i32 text[2] = { -1, -1 };
+    i32 mark = -1;                      // the page mark (a rich node under the page; none on a scroll)
+    std::string mark_text;              // what it shows now ("" hidden)
     int at = 0;                         // spread: which one (left page 2 at); single: the page
     int prev_exclusive = -1;
     double t = 0;                       // HELD: seconds open (display time), the sway's clock
     u32 rev[2] = { 0, 0 };              // each page's layout as docview_show last placed the spread on it
 };
 static DocviewView g_doc;
+static std::string g_doc_mark_fmt = "%d / %d";              // world_docview_page_mark
+static u32 g_doc_opens = 0;                                  // views opened, so a drive sees its hook open another
+static game::DocviewEndFn g_doc_end_fn = nullptr;            // world_docview_on_end
+static void* g_doc_end_user = nullptr;
 
 static const char* const DOCVIEW_SERIF = "Georgia, \"Palatino Linotype\", \"Times New Roman\", serif";
 
@@ -151,6 +157,19 @@ static void docview_show() {
         g_uisys.rich_set_page(g_doc.text[0], g_doc.at);
     }
     for (int p = 0; p < 2; ++p) g_doc.rev[p] = g_doc.text[p] >= 0 ? g_uisys.rich_rev(g_doc.text[p]) : 0;
+    // THE PAGE MARK: shown only while there is more than one view to turn to
+    const int views = L.kind == DOCVIEW_SPREAD ? (count + 1) / 2 : count;
+    std::string want;
+    if (views > 1 && !g_doc_mark_fmt.empty()) {
+        char buf[96];
+        std::snprintf(buf, sizeof(buf), g_doc_mark_fmt.c_str(), g_doc.at + 1, views);
+        want = buf;
+    }
+    if (g_doc.mark >= 0 && want != g_doc.mark_text) {
+        g_doc.mark_text = want;
+        g_uisys.set_text(g_doc.mark, want.c_str());
+        g_uisys.set(g_doc.mark, UIF_VISIBLE, want.empty() ? 0.f : 1.f);
+    }
 }
 
 bool world_docview_open(const char* layout, const char* markup, int page) {
@@ -225,9 +244,35 @@ bool world_docview_open(const char* layout, const char* markup, int page) {
         }
     }
     if (v.text[0] < 0 || (L.kind == DOCVIEW_SPREAD && v.text[1] < 0)) { g_uisys.remove(v.canvas); return false; }
+    if (L.kind != DOCVIEW_SCROLL) {
+        // THE PAGE MARK: centred under the text rects, a line of small type in the page's ink, kept on the image
+        float x0 = L.rect[0][0], x1 = L.rect[0][0] + L.rect[0][2], bot = L.rect[0][1] + L.rect[0][3];
+        for (int p = 1; p < L.pages; ++p) {
+            x0 = std::fmin(x0, L.rect[p][0]); x1 = std::fmax(x1, L.rect[p][0] + L.rect[p][2]);
+            bot = std::fmax(bot, L.rect[p][1] + L.rect[p][3]);
+        }
+        const float ms = L.size * 0.72f, mh = ms * 1.8f;
+        const float my = std::fmin(bot + L.size * 0.2f, L.ih - mh);
+        v.mark = g_uisys.add(v.page_img, UI_RICH);
+        if (v.mark >= 0) {
+            g_comps.set_field(t_rich, v.mark, 1, i32(g_table.add_str_side(L.font.c_str())));
+            g_uisys.set(v.mark, UIF_RICH_SIZE, ms);
+            g_uisys.set(v.mark, UIF_RICH_R, L.ink[0]); g_uisys.set(v.mark, UIF_RICH_G, L.ink[1]);
+            g_uisys.set(v.mark, UIF_RICH_B, L.ink[2]); g_uisys.set(v.mark, UIF_RICH_A, L.ink[3] * 0.8f);
+            g_uisys.set(v.mark, UIF_RICH_ALIGN, 1.f);                    // centred
+            g_uisys.set(v.mark, UIF_RICH_LINE_HEIGHT, 1.2f);
+            g_uisys.set(v.mark, UIF_RICH_PARA_SPACE, 0.f);
+            g_uisys.set(v.mark, UIF_RICH_INDENT, 0.f);
+            g_uisys.set(v.mark, UIF_RICH_DROP, 0.f);
+            g_uisys.set(v.mark, UIF_RICH_BLEND, L.multiply ? 1.f : 0.f);
+            g_uisys.set(v.mark, UIF_VISIBLE, 0.f);
+            box(v.mark, x0, my, x1 - x0, mh);
+        }
+    }
     v.at = page < 0 ? 0 : (L.kind == DOCVIEW_SPREAD ? page / 2 : page);
     v.open = true;
     g_doc = v;
+    ++g_doc_opens;
     g_uisys.set_exclusive(v.canvas);
     g_uisys.solve(g_ui_vw, g_ui_vh);                                      // laid out now: page counts are known
     docview_show();
@@ -252,17 +297,44 @@ void world_docview_goto(int page) {
     g_doc.at = L.kind == DOCVIEW_SPREAD ? page / 2 : page;
     docview_show();
 }
-void world_docview_turn(int dir) {
-    if (!g_doc.open || !dir) return;
+void world_docview_on_end(DocviewEndFn fn, void* user) { g_doc_end_fn = fn; g_doc_end_user = user; }
+void world_docview_page_mark(const char* fmt) {
+    // (two %d at most, and nothing else with a %: the format is the game's text, not a printf of its choosing)
+    std::string f = fmt ? fmt : "";
+    int ds = 0;
+    for (usize i = 0; i < f.size(); ++i)
+        if (f[i] == '%') {
+            if (i + 1 < f.size() && f[i + 1] == 'd' && ds < 2) { ++ds; ++i; }
+            else if (i + 1 < f.size() && f[i + 1] == '%') ++i;
+            else { f.insert(i, 1, '%'); ++i; }                            // a stray % shown as itself
+        }
+    g_doc_mark_fmt = f;
+    if (g_doc.open) docview_show();
+}
+// past the first or last page: the game's hook (it may open another text or close), then 0
+static int docview_end(int dir) {
+    if (g_doc_end_fn) g_doc_end_fn(dir > 0 ? 1 : -1, g_doc_end_user);
+    return 0;
+}
+int world_docview_turn(int dir) {
+    if (!g_doc.open || !dir) return 0;
     const DocviewLayout& L = g_doc_layouts[usize(g_doc.layout)];
     if (L.kind == DOCVIEW_SCROLL) {                                       // most of a window, so a line carries over
         const float view = L.rect[0][3] - 2 * L.margin;
-        float y = g_uisys.get(g_doc.viewport, UIF_SCROLL_Y) + float(dir) * view * 0.85f;
+        const float now = g_uisys.get(g_doc.viewport, UIF_SCROLL_Y);
+        const float run = -g_uisys.get(g_doc.text[0], UIF_OFFSET_B);      // the text's height (docview_frame cuts it)
+        if (dir < 0 && now <= 0.5f) return docview_end(dir);
+        if (dir > 0 && run > 1.f && run < 999999.f && now >= run - view - 0.5f) return docview_end(dir);
+        float y = now + float(dir) * view * 0.85f;
         g_uisys.set(g_doc.viewport, UIF_SCROLL_Y, y < 0 ? 0 : y);       // the far end is clamped by solve
-        return;
+        return 1;
     }
+    const int count = g_uisys.rich_page_count(g_doc.text[0]);
+    const int last = L.kind == DOCVIEW_SPREAD ? (count > 0 ? (count - 1) / 2 : 0) : (count > 0 ? count - 1 : 0);
+    if ((dir < 0 && g_doc.at <= 0) || (dir > 0 && g_doc.at >= last)) return docview_end(dir);
     g_doc.at += dir > 0 ? 1 : -1;
     docview_show();
+    return 1;
 }
 
 int world_docview_drive() {
@@ -271,8 +343,13 @@ int world_docview_drive() {
     const DocviewLayout& L = g_doc_layouts[usize(g_doc.layout)];
     int r = 0;
     const int before = world_docview_page();
+    const u32 opens = g_doc_opens;
+    // (a turn past an end runs the game's hook, which may open another text or close: then this drive is done)
+    const auto replaced = [&] { return !g_doc.open || g_doc_opens != opens; };
     if (in.nav_pressed(NAVV_RIGHT) || in.nav_pressed(NAVV_TAB_NEXT)) world_docview_turn(1);
+    if (replaced()) return g_doc.open ? 1 : 0;
     if (in.nav_pressed(NAVV_LEFT) || in.nav_pressed(NAVV_TAB_PREV)) world_docview_turn(-1);
+    if (replaced()) return g_doc.open ? 1 : 0;
     if (L.kind == DOCVIEW_SCROLL) {
         const float line = L.size * L.line_height;
         if (in.nav_pressed(NAVV_DOWN)) g_uisys.set(g_doc.viewport, UIF_SCROLL_Y, g_uisys.get(g_doc.viewport, UIF_SCROLL_Y) + 3 * line);
@@ -285,6 +362,7 @@ int world_docview_drive() {
         const float* pr = g_uisys.rect_of(g_doc.page_img);
         if (pr && in.cursor_x() >= pr[0] && in.cursor_x() <= pr[0] + pr[2] && in.cursor_y() >= pr[1] && in.cursor_y() <= pr[1] + pr[3])
             world_docview_turn(in.cursor_x() < pr[0] + pr[2] * 0.5f ? -1 : 1);
+        if (replaced()) return g_doc.open ? 1 : 0;
     }
     if (world_docview_page() != before) r = 1;
     if (in.nav_pressed(NAVV_BACK)) r = -1;
@@ -434,12 +512,13 @@ BLISS_EXPORT void bliss_docview_close() { game::world_docview_close(); }
 BLISS_EXPORT int bliss_docview_is_open() { return game::world_docview_is_open() ? 1 : 0; }
 BLISS_EXPORT int bliss_docview_page() { return game::world_docview_page(); }
 BLISS_EXPORT int bliss_docview_page_count() { return game::world_docview_page_count(); }
-BLISS_EXPORT void bliss_docview_turn(int dir) { game::world_docview_turn(dir); }
+BLISS_EXPORT int bliss_docview_turn(int dir) { return game::world_docview_turn(dir); }
+BLISS_EXPORT void bliss_docview_page_mark(const char* fmt) { game::world_docview_page_mark(fmt); }
 BLISS_EXPORT void bliss_docview_goto(int page) { game::world_docview_goto(page); }
-// the view's nodes, for a shell or a test: 0 canvas, 1 backdrop, 2 background, 3 viewport, 4/5 the text
+// the view's nodes, for a shell or a test: 0 canvas, 1 backdrop, 2 background, 3 viewport, 4/5 the text, 6 the page mark
 BLISS_EXPORT int bliss_docview_node(int k) {
-    const i32 v[6] = { g_doc.canvas, g_doc.backdrop, g_doc.page_img, g_doc.viewport, g_doc.text[0], g_doc.text[1] };
-    return (k >= 0 && k < 6) ? v[k] : -1;
+    const i32 v[7] = { g_doc.canvas, g_doc.backdrop, g_doc.page_img, g_doc.viewport, g_doc.text[0], g_doc.text[1], g_doc.mark };
+    return (k >= 0 && k < 7) ? v[k] : -1;
 }
 // the shells' part of a HELD view: 0 held (1/0), 1 the world's blur now, CSS px at this screen's height
 BLISS_EXPORT float bliss_docview_fx(int k) {
