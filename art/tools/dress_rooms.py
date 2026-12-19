@@ -37,10 +37,12 @@ SKIP_OBST = ('SM_Floor_', 'SM_Ceiling_', 'SM_HangingLamp', 'SM_Rug_', 'SM_BrassC
              'SM_Papers_Scatter', 'SM_Backdrop', 'SM_Curtain')
 
 # ---- clusters: (mesh, x, y, on) in the cluster's frame, its front toward -y; on = a mesh it stands on (z = its top)
+# (2026-12-18, the overlap check: the nook kit spaced so no two of its pieces stand in each other -- the chairs apart from
+#  their side table, the lamp, footstools and atlas stand off the chair and globe; the rooms' placed copies moved the same)
 CLUSTERS = {
-    'nook':     [('SM_Rug_Turkey', 0, 0, None), ('SM_ArmChair', -0.55, 0.35, None, 200), ('SM_SideTable', 0.45, 0.45, None),
-                 ('SM_OilLamp_Desk', 0.45, 0.45, 'SM_SideTable'), ('SM_Footstool', -0.3, -0.45, None)],
-    'nook2':    [('SM_Rug_Indigo', 0, 0, None), ('SM_ReadingChair', -0.5, 0.3, None, 195), ('SM_ReadingChair', 0.55, 0.25, None, 160),
+    'nook':     [('SM_Rug_Turkey', 0, 0, None), ('SM_ArmChair', -0.55, 0.35, None, 200), ('SM_SideTable', 0.5, 0.45, None),
+                 ('SM_OilLamp_Desk', 0.5, 0.45, 'SM_SideTable'), ('SM_Footstool', -0.3, -0.45, None)],
+    'nook2':    [('SM_Rug_Indigo', 0, 0, None), ('SM_ReadingChair', -0.63, 0.22, None, 195), ('SM_ReadingChair', 0.62, 0.21, None, 160),
                  ('SM_SideTable', 0.0, 0.6, None), ('SM_Teapot', 0.0, 0.6, 'SM_SideTable')],
     'desk':     [('SM_ReadingDesk', 0, 0.2, None), ('SM_Chair', 0, -0.45, None, 0),     # SM_Chair faces +y at yaw 0 ('SM_Candlestick', 0.35, 0.3, 'SM_ReadingDesk'),
                  ('SM_Papers_Scatter_A', 0.5, -0.8, None, 25)],
@@ -51,11 +53,11 @@ CLUSTERS = {
                  ('SM_CandleStubs', 0, 0, 'SM_TeaChest_140')],
     'boxes':    [('SM_DocumentBox', 0, 0, None), ('SM_DocumentBox', 0.0, 0.0, 'SM_DocumentBox', 6), ('SM_DocumentBox', 0.6, 0.05, None, -4),
                  ('SM_LedgerStack', -0.6, -0.1, None, 25), ('SM_BookBundle_Tied_B', 0.55, -0.55, None, -30)],
-    'globe':    [('SM_GlobeStand', 0, 0.1, None), ('SM_AtlasStand', 0.9, 0.2, None, -20), ('SM_Footstool', -0.6, -0.2, None)],
+    'globe':    [('SM_GlobeStand', 0, 0.1, None), ('SM_AtlasStand', 1.03, 0.21, None, -20), ('SM_Footstool', -0.69, -0.25, None)],
     'lectern':  [('SM_Lectern', 0, 0, None), ('SM_CandleStand', 0.7, 0.2, None), ('SM_Papers_Scatter_B', -0.5, -0.6, None, -15)],
     'mess':     [('SM_Chair_Toppled', 0, 0, None, 210), ('SM_Papers_Scatter_A', 0.7, -0.3, None, 40), ('SM_LetterBundle', -0.6, 0.4, None, 70),
                  ('SM_BookBundle_Tied_B', 0.3, 0.6, None, -20)],
-    'lamp':     [('SM_BayLamp_Shaded', 0, 0, None), ('SM_ReadingChair', 0.6, -0.1, None, 200), ('SM_Footstool', 0.65, -0.7, None)],
+    'lamp':     [('SM_BayLamp_Shaded', -0.08, 0.01, None), ('SM_ReadingChair', 0.6, -0.1, None, 200), ('SM_Footstool', 0.66, -0.78, None)],
     'bench':    [('SM_Workbench', 0, 0.2, None), ('SM_Stool', -0.5, -0.45, None), ('SM_Lantern', 0.6, 0.25, 'SM_Workbench'),
                  ('SM_TeaChest_117', 1.4, 0.2, None, 10)],
     'candles':  [('SM_CandleStand', 0, 0, None), ('SM_CandleStand', 0.8, 0.0, None), ('SM_Lectern', 0.4, 0.6, None)],
@@ -92,7 +94,7 @@ CLUSTERS = {
                     ('SM_Papers_Scatter_A', -0.5, -0.4, None, 0)],
     'lode_table': [('SM_ReadingDesk', 0, 0.2, None, 0), ('SM_Chair', 0, -0.45, None, 0), ('SM_Inkwell', -0.3, 0.3, 'SM_ReadingDesk', 0),
                    ('SM_Quill', -0.15, 0.3, 'SM_ReadingDesk', 0), ('SM_Lantern', 0.4, 0.3, 'SM_ReadingDesk', 0)],
-    'lode_tidy': [('SM_ReadingChair', -0.55, 0, None, 0), ('SM_ReadingChair', 0.55, 0, None, 0), ('SM_SideTable', 0, 0.5, None, 0),
+    'lode_tidy': [('SM_ReadingChair', -0.65, -0.09, None, 0), ('SM_ReadingChair', 0.65, -0.09, None, 0), ('SM_SideTable', 0, 0.5, None, 0),
                   ('SM_Lantern', 0, 0.5, 'SM_SideTable', 0)],
 }
 # each room: its clusters, in order of preference (repeated as the floor allows)
