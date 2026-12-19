@@ -85,6 +85,7 @@ struct ParaAttrs {
     bool has_dropcolor = false; float dropcolor[4] = { 1, 1, 1, 1 };
     bool has_dropfont = false; std::string dropfont;
     bool has_keep = false; bool keep = true;
+    bool has_keep_next = false; bool keep_next = false;
 };
 
 inline bool is_space(char c) { return c == ' ' || c == '\t' || c == '\r'; }
@@ -138,6 +139,7 @@ void apply_pair(const char* k, int kn, const char* v, int vn, Inline* in, ParaAt
         if (keyis(k, kn, "dropcolor") && parse_color(v, vn, pa->dropcolor)) { pa->has_dropcolor = true; return; }
         if (keyis(k, kn, "dropfont")) { pa->has_dropfont = true; pa->dropfont.assign(v, size_t(vn)); return; }
         if (keyis(k, kn, "keep")) { pa->has_keep = true; pa->keep = !(vn == 1 && v[0] == '0'); return; }
+        if (keyis(k, kn, "keep_next")) { pa->has_keep_next = true; pa->keep_next = !(vn == 1 && v[0] == '0'); return; }
     }
 }
 // "key=value key2=\"quoted value\" b" into the attribute sets.
@@ -175,6 +177,7 @@ void merge_para(ParaAttrs& into, const ParaAttrs& p) {
     if (p.has_dropcolor) { into.has_dropcolor = true; for (int k = 0; k < 4; ++k) into.dropcolor[k] = p.dropcolor[k]; }
     if (p.has_dropfont) { into.has_dropfont = true; into.dropfont = p.dropfont; }
     if (p.has_keep) { into.has_keep = true; into.keep = p.keep; }
+    if (p.has_keep_next) { into.has_keep_next = true; into.keep_next = p.keep_next; }
 }
 
 // ---- the parse -------------------------------------------------------------------------
@@ -651,6 +654,7 @@ void rich_layout(const char* markup, const RichBase& base, float box_w, float bo
 
     std::vector<Chunk> cs;
     std::vector<Line> lines;
+    bool held_run = false;                          // a keep_next run already found room on this page
     for (size_t pi = 0; pi < B.paras.size(); ++pi) {
         Para& P = B.paras[pi];
         if (P.page_break && page_has) new_page();
@@ -664,8 +668,10 @@ void rich_layout(const char* markup, const RichBase& base, float box_w, float bo
         if (drop > 12) drop = 12;
 
         chunks_of(P, out, M, cs);
+        const bool keep_next = P.pa.has_keep_next && P.pa.keep_next;
         if (cs.empty()) {                           // an empty paragraph keeps its spacing only
             if (page_has) y += before + after;
+            held_run = held_run && keep_next;
             continue;
         }
         // the paragraph's body size: its first chunk's
@@ -738,6 +744,20 @@ void rich_layout(const char* markup, const RichBase& base, float box_w, float bo
 
         // ---- PAGES: keep a drop cap's lines together; no orphan, no widow
         if (page_has) y += before;
+        // KEEP WITH THE NEXT (keep_next, a heading): the paragraph, any keep_next paragraphs straight after it (a line
+        // each, at the base size) and two lines of the text that follows must fit below it, or it starts the next page.
+        // Measured once, at the run's first paragraph; a run taller than a whole page is left to break as it falls
+        if (keep_next && page_has && !held_run) {
+            float need = after;
+            for (int k = 0; k < nl; ++k) need += lh_px[size_t(k)];
+            const float base_line = base.size * base.line_height;
+            for (size_t q = pi + 1; q < B.paras.size() && B.paras[q].pa.has_keep_next && B.paras[q].pa.keep_next; ++q)
+                need += base_line + (B.paras[q].pa.has_before ? B.paras[q].pa.before : 0.f)
+                      + (B.paras[q].pa.has_after ? B.paras[q].pa.after : base.para_after);
+            need += 2.f * base_line;
+            if (y + need > box_h + 0.01f && need <= box_h) new_page();
+        }
+        held_run = keep_next;
         auto fits = [&](int from, int count) {
             float h = 0.f;
             for (int k = from; k < from + count && k < nl; ++k) h += lh_px[size_t(k)];

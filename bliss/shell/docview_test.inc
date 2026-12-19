@@ -9,7 +9,12 @@
 //      turns stop at the last line;
 //   4. world_docview_drive: Right (an arrow key) turns, Back asks to close;
 //   5. a layout of the game's own (its image, its rects in its pixels) lays its pages where it says;
-//   6. none of it is sim state: the tick hash is the same with the view open as not.
+//   6. none of it is sim state: the tick hash is the same with the view open as not;
+//   7. TURNING PAGES (2026-12-19): a short text is one spread with no page mark and a turn either way returns 0 and
+//      calls the game's end hook with the direction; a long text shows "n / m", a turn returns 1 and moves the mark;
+//      past its last spread the hook fires and may open another text (at its first page, or at its last with a page
+//      past the end), drive included; the mark's format is the game's ("" none, a stray % harmless); a keep_next
+//      heading starts the next page rather than end one alone.
 
 static int docview_test() {
     using namespace game;
@@ -274,6 +279,96 @@ static int docview_test() {
         bliss_frame(16.0);
     }
 
+    // ---- 7: TURNING PAGES ----
+    {
+        struct EndLog { int calls = 0, dir = 0; const char* open_text = nullptr; int open_page = 0; };
+        static EndLog E;
+        E = EndLog{};
+        const DocviewEndFn hook = [](int dir, void*) {
+            ++E.calls; E.dir = dir;
+            if (E.open_text) world_docview_open("spread", E.open_text, E.open_page);
+        };
+        world_docview_on_end(hook, nullptr);
+        auto mark_text = [] { const int m = bliss_docview_node(6); const char* t = m >= 0 ? g_uisys.text_of(m) : nullptr; return std::string(t ? t : ""); };
+        auto mark_shown = [] { const int m = bliss_docview_node(6); return m >= 0 && g_uisys.get(m, UIF_VISIBLE) > 0.5f; };
+        // a short text: as it was, one spread, no mark; a turn either way is the hook's
+        world_docview_open("spread", "A short text that fits one page.", 0);
+        bliss_frame(16.0);
+        if (world_docview_page_count() != 1 || mark_shown()) return fail("a short text shows a page mark");
+        if (world_docview_turn(1) != 0 || E.calls != 1 || E.dir != 1) return fail("a turn past a short text's end did not call the hook with +1");
+        if (world_docview_turn(-1) != 0 || E.calls != 2 || E.dir != -1) return fail("a turn before a short text's start did not call the hook with -1");
+        if (world_docview_page() != 0 || !world_docview_is_open()) return fail("a turn past the end moved or closed the view");
+        // a long text: the mark, moving with the turns
+        world_docview_open("spread", text.c_str(), 0);
+        bliss_frame(16.0);
+        const int views = (world_docview_page_count() + 1) / 2;
+        if (!mark_shown() || mark_text() != "1 / " + std::to_string(views)) return fail("the long text's mark is '" + mark_text() + "', not 1 / " + std::to_string(views));
+        if (world_docview_turn(1) != 1 || mark_text() != "2 / " + std::to_string(views)) return fail("a turn did not return 1 and move the mark to 2");
+        world_docview_page_mark("page %d of %d");
+        if (mark_text() != "page 2 of " + std::to_string(views)) return fail("the game's own mark format: '" + mark_text() + "'");
+        world_docview_page_mark("50% read, %d/%d %s");
+        if (mark_text() != "50% read, 2/" + std::to_string(views) + " %s") return fail("a stray % in the format: '" + mark_text() + "'");
+        world_docview_page_mark("");
+        if (mark_shown()) return fail("an empty format still shows a mark");
+        world_docview_page_mark("%d / %d");
+        // past the last spread: the hook opens the next text at its first page
+        world_docview_goto(1 << 30);
+        E.calls = 0; E.open_text = "The next document, short."; E.open_page = 0;
+        if (world_docview_turn(1) != 0 || E.calls != 1 || !world_docview_is_open() || world_docview_page_count() != 1 || mark_shown())
+            return fail("the hook's text did not open in place past the last spread");
+        // and before the first: the previous one at its last spread
+        E.calls = 0; E.open_text = text.c_str(); E.open_page = 1 << 30;
+        if (world_docview_turn(-1) != 0 || E.calls != 1 || world_docview_page() != ((world_docview_page_count() - 1) / 2) * 2 ||
+            mark_text() != std::to_string(views) + " / " + std::to_string(views))
+            return fail("the hook's text did not open at its last spread: page " + std::to_string(world_docview_page()) + ", mark '" + mark_text() + "'");
+        // the drive: Right at the last spread runs the hook, which opens another; the drive says so and stops
+        E.calls = 0; E.open_text = "Opened by the drive."; E.open_page = 0;
+        bliss_input_key(input_hash("ArrowRight"), 1);
+        bliss_frame(16.0);
+        const int dr = world_docview_drive();
+        bliss_input_key(input_hash("ArrowRight"), 0);
+        bliss_frame(16.0);
+        if (dr != 1 || E.calls != 1 || world_docview_page_count() != 1) return fail("the drive past the end did not run the hook and say so");
+        // a closed view: 0, no hook
+        world_docview_close();
+        E.calls = 0;
+        if (world_docview_turn(1) != 0 || E.calls != 0) return fail("a turn with no view open called the hook");
+        world_docview_on_end(nullptr, nullptr);
+        // a scroll's ends: the hook at the top and at the bottom
+        world_docview_open("scroll", text.c_str(), 0);
+        for (int k = 0; k < 4; ++k) bliss_frame(16.0);
+        world_docview_on_end(hook, nullptr);
+        E = EndLog{};
+        if (world_docview_turn(-1) != 0 || E.calls != 1 || E.dir != -1) return fail("a scroll at its top did not call the hook");
+        int guard = 0;
+        while (world_docview_turn(1) == 1 && ++guard < 400) bliss_frame(16.0);
+        if (guard >= 400 || E.calls != 2 || E.dir != 1) return fail("a scroll at its bottom did not call the hook");
+        world_docview_on_end(nullptr, nullptr);
+        world_docview_close();
+
+        // KEEP WITH THE NEXT: a heading that would end page 0 alone starts page 1 (ten lines of 10 px to a page)
+        RichBase rb; rb.size = 10; rb.line_height = 1.f; rb.para_after = 0;
+        auto page_of = [&](const char* markup, const char* word) {
+            RichLayout out;
+            rich_layout(markup, rb, 400.f, 100.f, nullptr, rich_measure_approx, nullptr, out);
+            const usize at = out.plain.find(word);
+            for (usize pg = 0; pg < out.pages.size(); ++pg)
+                for (int f = out.pages[pg].frag_begin; f < out.pages[pg].frag_end; ++f)
+                    if (usize(out.frags[usize(f)].start) <= at && at < usize(out.frags[usize(f)].start + out.frags[usize(f)].len)) return int(pg);
+            return -1;
+        };
+        std::string body8;
+        for (int k = 0; k < 8; ++k) body8 += "Line " + std::to_string(k) + ".\n\n";
+        const std::string plain_h = body8 + "<p>Heading\n\nOne.\n\nTwo.\n\nThree.";
+        const std::string kept_h = body8 + "<p keep_next>Heading\n\nOne.\n\nTwo.\n\nThree.";
+        const std::string run_h = body8 + "<p keep_next>Heading\n\n<p keep_next>Byline\n\nOne.\n\nTwo.";
+        const std::string fits_h = "<p keep_next>Heading\n\nOne.\n\nTwo.";
+        if (page_of(plain_h.c_str(), "Heading") != 0) return fail("the heading test's text is not laid out as planned");
+        if (page_of(kept_h.c_str(), "Heading") != 1 || page_of(kept_h.c_str(), "One") != 1) return fail("a keep_next heading ended page 0 alone");
+        if (page_of(run_h.c_str(), "Heading") != 1 || page_of(run_h.c_str(), "Byline") != 1) return fail("a keep_next run was split from its text");
+        if (page_of(fits_h.c_str(), "Heading") != 0) return fail("a keep_next heading with room moved");
+    }
+
     // ---- 6: presentation only ----
     auto run = [&](bool read) {
         g_engine.reset_sim();
@@ -291,7 +386,8 @@ static int docview_test() {
     if (!a || a != b) return fail("the view moved the tick hash");
     std::printf("docview OK: a spread of %d pages (spreads, goto, the last right page), the HUD hidden and back, a scroll cut to its text "
                 "and stopped at its end, Right and Back, a game's own layout at its image pixels, cover, ruled pages, held (placed, "
-                "breathing, stilled, sized by form, grips), hash %016llx\n",
+                "breathing, stilled, sized by form, grips), turning pages (the end hook both ways, the mark, opening at the last, "
+                "the drive, a scroll's ends, keep_next), hash %016llx\n",
                 count, (unsigned long long)a);
     return 0;
 }

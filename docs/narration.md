@@ -37,7 +37,7 @@ Volumes of one set closed quickly bring their lines one after another: three tak
 
 **Act IV's works** say nothing until their own Stack has been entered, wherever their volumes turn up.
 
-**A line the keeper interrupts** (a book opened, a menu) is held, and goes on from the phrase it was in. Held for over two minutes, it is let go: it counts as heard if more than half of it was, and else may come again. A place's line held, or whose clip is still coming, when the keeper is already in another room stops there, on the same terms, and is not taken up in the wrong room. A place's line sounding aloud plays to its end as the keeper walks on.
+**A line the keeper interrupts** (a book opened, a menu) is held, and goes on from the phrase it was in. Held for over two minutes, it is let go: it counts as heard if more than half of it was, and else may come again. A place's line held, or not yet begun aloud (its clip still coming), when the keeper is already in another room stops there, on the same terms, and is not taken up in the wrong room. A place's line once begun aloud plays to its end as the keeper walks on, even if its sound stalls for a moment.
 
 **Second versions:** a run plays the first version of every pair, or the second of every pair. The browser remembers which the last run played, because a new game has no save to ask.
 
