@@ -1604,24 +1604,6 @@
   {
    "mesh": "SM_Railing_4m",
    "pos": [
-    14.96,
-    -4,
-    3
-   ],
-   "yaw": 90
-  },
-  {
-   "mesh": "SM_Railing_4m",
-   "pos": [
-    14.96,
-    0,
-    3
-   ],
-   "yaw": 90
-  },
-  {
-   "mesh": "SM_Railing_4m",
-   "pos": [
     17,
     1.96,
     3
@@ -1900,8 +1882,8 @@
   {
    "mesh": "SM_AtlasStand",
    "pos": [
-    8.825,
-    -4.275,
+    8.839,
+    -4.404,
     0.0
    ],
    "yaw": 250,
@@ -1910,8 +1892,8 @@
   {
    "mesh": "SM_Footstool",
    "pos": [
-    8.425,
-    -2.775,
+    8.38,
+    -2.686,
     0.0
    ],
    "yaw": 270,
@@ -2230,8 +2212,8 @@
   {
    "mesh": "SM_AtlasStand",
    "pos": [
-    13.325,
-    2.225,
+    13.339,
+    2.096,
     0.0
    ],
    "yaw": 250,
@@ -2240,8 +2222,8 @@
   {
    "mesh": "SM_Footstool",
    "pos": [
-    12.925,
-    3.725,
+    12.88,
+    3.814,
     0.0
    ],
    "yaw": 270,
@@ -2486,6 +2468,46 @@
    ],
    "yaw": -90,
    "note": "the ladder's grab posts and bar"
+  },
+  {
+   "mesh": "SM_Railing_2p3m",
+   "pos": [
+    14.96,
+    -4.85,
+    3
+   ],
+   "yaw": 90,
+   "note": "open over the ladder head (the overlap check, 2026-12-18)"
+  },
+  {
+   "mesh": "SM_Railing_1p35m",
+   "pos": [
+    14.96,
+    -3.025,
+    3
+   ],
+   "yaw": 90,
+   "note": "open over the ladder head (the overlap check, 2026-12-18)"
+  },
+  {
+   "mesh": "SM_Railing_1p35m",
+   "pos": [
+    14.96,
+    -1.015,
+    3
+   ],
+   "yaw": 90,
+   "note": "open over the ladder head (the overlap check, 2026-12-18)"
+  },
+  {
+   "mesh": "SM_Railing_2p3m",
+   "pos": [
+    14.96,
+    0.81,
+    3
+   ],
+   "yaw": 90,
+   "note": "open over the ladder head (the overlap check, 2026-12-18)"
   }
  ],
  "portals": [
