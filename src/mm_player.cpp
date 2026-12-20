@@ -14,6 +14,7 @@
 #include <emscripten.h>
 #endif
 #include "mm_look.h"
+#include "mm_metrics.h"
 #include "mm_physics.h"
 #include "mm_play_text.h"
 #include "mm_view.h"
@@ -1821,7 +1822,7 @@ bool title_ngplus_choose() {
 int title_ngplus_landed(double now_ms) {
     if (!g_ngplus_after_load) return -1;
     g_ngplus_after_load = false;
-    if (run_finished(library())) { request_run(true, now_ms); return 1; }
+    if (run_finished(library())) { request_run(true, now_ms); metrics::visit("ngplus"); return 1; }
     say(MSG_INFO, "endings.ngplus.after_ending", "New Game Plus opens once an ending has been tried.");
     return 0;
 }
@@ -2241,6 +2242,7 @@ bool mm_frame(double now_ms, float dt) {
             if (pressed(in, A.pause) || m_back || (click_kind == MROW_TITLE || (ui_click == -1 && in.button_pressed(0)))) g_title_card = false;
             else if (m_ok || clicked) {
                 game::world_cmd_game(OP_DIFFICULTY, pe, g_title_card_sel, 0, 0, 0);
+                metrics::visit("new");
                 g_behind_is_save = false;
                 // the house is there already, standing still behind the title; its room may not be (a fresh page)
                 g_title_card = false;
@@ -2260,8 +2262,8 @@ bool mm_frame(double now_ms, float dt) {
             if (take && title_row_enabled(s)) {
                 if (s == 0) {                      // Continue: an older save is refused here, the title kept open
                     if (const char* no = quick_load_refusal()) { message(MSG_WARN, "%s", no); g_title_failed = "couldn't be read"; }
-                    else if (g_behind_is_save) { g_title_failed = nullptr; close_title(); quick_load(); }
-                    else load_behind(0, [] { quick_load(); });
+                    else if (g_behind_is_save) { g_title_failed = nullptr; close_title(); quick_load(); metrics::visit("continue"); }
+                    else { load_behind(0, [] { quick_load(); }); metrics::visit("continue"); }
                 }
                 else if (s == 1) { g_title_card = true; g_title_card_sel = 1; }
                 else if (s == 2) {                 // New Game Plus: the save's own run, once it has finished (above)
