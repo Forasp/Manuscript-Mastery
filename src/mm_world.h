@@ -73,9 +73,12 @@ enum : int {
     OP_HINT = 123,       // e = body; a = catalogue puzzle index: on Normal, buy its next hint (5, 10, 20 teja)
     OP_TAUGHT = 124,     // e = body; a = mm_teach.h TeachId: that prompt has shown once more (PlayerState.taught, saved)
     OP_UNSTICK = 125,    // e = body; "I'm stuck" (the pause card): this body to the nearest place it can stand and walk
-    OP_HEARD = 126,      // e = body; a = a narration line's hash, b = the version it is of (0 it has one): heard this run
+    OP_HEARD = 126,      // e = body; a = a narration line's hash, b = the version it is of (0 it has one): heard this run.
+                         //   b = HEARD_SAY (co-op, docs/multiplayer.md): body e's page has begun that line, and every other
+                         //   page says it too (presentation; nothing is recorded: the sayer marks the house's body when heard)
     OP_LAST = OP_HEARD, // the engine hands the game ops FIRST..LAST only: a new op past it never arrives (OP_PAUSE did not)
 };
+constexpr int HEARD_SAY = 0x100;
 static_assert(OP_PAUSE <= OP_LAST && OP_DEBUG_SHELVE <= OP_LAST && OP_HINT <= OP_LAST && OP_TAUGHT <= OP_LAST && OP_UNSTICK <= OP_LAST && OP_HEARD <= OP_LAST,
               "every game op is inside the range registered with the engine");
 int hints_bought(int puzzle);
@@ -276,6 +279,8 @@ bool voice_on();                           // the player's switch (Settings; kep
 void voice_set_on(bool on);
 bool voice_holds_turning();                // an ending's line is still to be said: the Turning holds its dark
 void voice_set_enabled(bool on);           // tests: a native build has no speakers, and says nothing unless asked to
+void voice_house_says(int sayer, uint32_t line_hash);   // OP_HEARD + HEARD_SAY, from the tick: body `sayer`'s page began that line
+int voice_house_heard_count();             // tests: lines the house has heard (its host body's record)
 const char* voice_state_text();            // tests: what it says, what waits, its clocks
 void voice_debug_clock(float since_ms, float quiet_ms);
 bool voice_debug_offer(const char* group, int item);

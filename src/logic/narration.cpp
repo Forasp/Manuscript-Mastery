@@ -10,6 +10,15 @@ namespace mm {
 
 // ---- the data ----------------------------------------------------------------------------------------------------
 int VoiceData::find_line(const char* id) const { const auto i = line_by_id.find(id ? id : ""); return i == line_by_id.end() ? -1 : i->second; }
+int VoiceData::find_line_hash(uint32_t hash) const {
+    for (size_t i = 0; i < lines.size(); ++i) if (lines[i].hash == hash) return int(i);
+    return -1;
+}
+int VoiceData::group_of_line(int line) const {
+    for (size_t i = 0; i < lines.size(); ++i) if (lines[i].second == line) { line = int(i); break; }
+    for (size_t g = 0; g < groups.size(); ++g) for (const VoiceUse& u : groups[g].uses) if (u.line == line) return int(g);
+    return -1;
+}
 int VoiceData::find_group(const char* id) const {
     for (size_t i = 0; i < groups.size(); ++i) if (groups[i].id == (id ? id : "")) return int(i);
     return -1;
@@ -275,7 +284,7 @@ void Narration::reset() {
     if (line_ >= 0) since_ = quiet_ = 0.f;             // (cut off with its world)
     line_ = base_ = cue_ = group_ = -1;
     handle_ = caption_ = 0;
-    paused_ = marked_ = ducked_ = turning_ = sounded_ = false;
+    paused_ = marked_ = ducked_ = turning_ = sounded_ = shared_ = false;
 }
 bool Narration::offer(int group, int item, int visits, const NarrationWorld& w) {
     if (group < 0 || group >= int(d_.groups.size())) return false;
@@ -355,6 +364,7 @@ void Narration::note_heard(NarrationOut& out) {
     marked_ = true;
     const uint32_t h = d_.lines[size_t(line_)].hash;
     heard_.push_back(h);
+    if (shared_) return;                                          // (its sayer marks it, for the house)
     int version = 0;
     for (size_t i = 0; i < d_.lines.size(); ++i)
         if (d_.lines[i].second >= 0) {
@@ -370,8 +380,22 @@ void Narration::end(NarrationOut& out, bool heard) {
     if (ducked_) out.speaking(false);
     line_ = base_ = cue_ = group_ = -1;
     handle_ = caption_ = 0;
-    paused_ = marked_ = ducked_ = sounded_ = false;
+    paused_ = marked_ = ducked_ = sounded_ = shared_ = false;
     since_ = quiet_ = 0.f;
+}
+bool Narration::hear(int line, int group, bool on, NarrationOut& out) {
+    if (!on || line_ >= 0 || line < 0 || line >= int(d_.lines.size())) return false;
+    for (size_t k = queue_.size(); k-- > 0;) {                    // the same line (either version) waiting here: it is being said
+        const int q = queue_[k].line;
+        if (q == line || d_.lines[size_t(q)].second == line) let_go(k);
+    }
+    const int h = out.play(d_.lines[size_t(line)]);
+    if (h <= 0) return false;
+    line_ = base_ = line; group_ = group >= 0 && group < int(d_.groups.size()) ? group : -1; handle_ = h;
+    cue_ = -1; caption_ = 0; paused_ = marked_ = sounded_ = false;
+    shared_ = true;
+    held_ = unheard_ms_ = 0.f;
+    return true;
 }
 bool Narration::stop(NarrationOut& out) {
     if (line_ < 0) return false;
@@ -397,7 +421,7 @@ void Narration::tick(const NarrationFrame& f, const NarrationWorld& w, Narration
     // another, it stops there (heard if most of it was), and is not taken up again in the wrong room. One that has sounded
     // aloud goes on to its end as the keeper walks on -- however its clip reports a moment (a stream running dry, its last
     // frame) -- and the next follows it by follow_ms as ever.
-    if (line_ >= 0 && group_ >= 0 && f.room >= 0) {
+    if (line_ >= 0 && group_ >= 0 && f.room >= 0 && !shared_) {     // (another keeper's line is the house's, not this room's)
         const VoiceGroup& g = d_.groups[size_t(group_)];
         const int st = out.state(handle_);
         if (st == VS_SOUNDING) sounded_ = true;

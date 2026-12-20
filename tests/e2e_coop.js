@@ -7,6 +7,8 @@
 //   3. the copy follows through the doors, commanded from its own page: the Vestibule sleeps on
 //      both pages, the joiner's HUD names the Reading Room, and the Reading Room's covers load there
 //   4. the joiner leaves: the copy is folded back into the host on the host's page
+//   1b. FLETT SPEAKS TO THE WHOLE HOUSE (docs/multiplayer.md): a line the host's page begins (OP_HEARD + HEARD_SAY from the
+//      host's body) is said on the joiner's page too, and not again on the host's (its own, come back)
 //   5. every step: tick hashes identical on both pages, the desync tripwire silent, and on both
 //      pages no console error, page error, failed request or HTTP error
 //
@@ -77,6 +79,28 @@ const W = { timeout: 180000 };                         // (the re-cut house, ~15
     if (await game.waitHud(J, /The Vestibule/, 10)) r.ok("the joiner's HUD names the Vestibule");
     else r.fail("joiner: the HUD does not name the Vestibule");
     await hashesAgree([H, J], 'after the drop-in');
+
+    // ---- 1b. a line the host's page begins: the joiner's says it too ----
+    {
+      const lines = require(path.join(L.ROOT, 'project', 'data', 'voice_lines.json')).voice_lines.lines;
+      const line = lines.find(l => /^vo_flett_/.test(l.id) && !/opening/.test(l.id)) || lines[0];
+      let h = 2166136261;                                // fact_hash: FNV-1a, never 0
+      for (const ch of Buffer.from(line.id, 'utf8')) h = Math.imul(h ^ ch, 16777619) >>> 0;
+      if (!h) h = 1;
+      const voice = p => p.evaluate(() => Module._mm_debug_voice ? UTF8ToString(Module._mm_debug_voice()) : '');
+      const hostBody = (await game.ids(H, ['Librarian'])).Librarian;
+      const before = await voice(H);
+      await game.cmd(H, 126, hostBody, h | 0, 0x100);    // OP_HEARD, b = HEARD_SAY: the host's page has begun it
+      let said = '';
+      for (let i = 0; i < 40 && !said.includes('saying ' + line.id); ++i) { await game.frames(J, 3); said = await voice(J); }
+      if (said.includes('saying ' + line.id)) r.ok(`the host's line ${line.id} is said on the joiner's page too`);
+      else r.fail(`joiner: ${line.id} not said (${said || 'no voice hook'})`);
+      await game.frames(H, 10);
+      const after = await voice(H);
+      if (!after.includes('saying ' + line.id) || before.includes('saying ' + line.id)) r.ok("the host's page does not say its own line a second time");
+      else r.fail(`host: its own line said again (${after})`);
+      await hashesAgree([H, J], 'after a line for the house');
+    }
 
     const names = ['Librarian', 'Reading Room Doors', 'Room: Vestibule', 'Vestibule', 'Reading Room'];
     const ids = await game.ids(H, names);

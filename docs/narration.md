@@ -62,7 +62,7 @@ Settings has **Narration** (on or off) and **Voice** (its level). **Backspace** 
 
 ## The save
 
-`PlayerState.voice_heard` holds the ids heard this run, hashed, so lines may be added or reordered. `voice_version` holds which versions the run plays. Both came with save version 5; an older save has heard nothing. In co-op each keeper hears, and keeps, their own.
+`PlayerState.voice_heard` holds the ids heard this run, hashed, so lines may be added or reordered. `voice_version` holds which versions the run plays. Both came with save version 5; an older save has heard nothing. In co-op Flett speaks to the whole house (`docs/multiplayer.md`): each page watches its own keeper as alone, and a line one page begins it tells the others (`OP_HEARD` with `b` = `HEARD_SAY`, applied at a tick), which say it at once unless a line already sounds there. Such a line is not stopped for being in another room, and only its sayer marks it heard. What the house has heard is the host's body's record (alone, the keeper's own), so the save is unchanged and older saves load as before.
 
 ## A line recorded again
 
