@@ -168,6 +168,7 @@
   "recipes": [
     {
       "id": "bindery.mend",
+      "name": "A torn book, mended",
       "station": "bindery-press",
       "inputs": [
         {
@@ -192,6 +193,7 @@
     },
     {
       "id": "bindery.satchel-mend",
+      "name": "The satchel, mended",
       "station": "bindery-press",
       "inputs": [
         {

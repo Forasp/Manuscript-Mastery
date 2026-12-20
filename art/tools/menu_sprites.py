@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
 """The full-screen menus' own sprites (src/mm_menu_frame.cpp), white on transparent so the menu tints them, in project/sprites:
 
-  icon_menu_<kind>   the upgrade tree's symbols: reach, time, count, ease, room, star, satchel, and lock, unknown
+  icon_menu_<kind>   the upgrade tree's symbols: reach, time, count, ease, room, star, satchel, and lock, warn, unknown
+  icon_recipe_bindery_satchel-mend   the satchel again, for the recipe that mends it
   menu_glow          a soft disc, behind a node that can be taken now
+  menu_page_left, menu_page_right   the journal's paper, shaded toward the fold
   menu_ground        the menus' ground: near-black with a faint warm centre (the one that is not tinted)
 
     python art/tools/menu_sprites.py        # the symbols are drawn by headless Edge, as ui_icons.py's are
@@ -31,6 +33,7 @@ KINDS = {
     'star': P('M12 3l2.4 6.1 6.6.5-5 4.2 1.6 6.4L12 16.7 6.4 20.2 8 13.8 3 9.6l6.6-.5z'),
     'satchel': P('M9 7h6') + P('M9.5 7C6 9.5 4.5 13 5.2 16.4 5.8 19.6 18.2 19.6 18.8 16.4 19.5 13 18 9.5 14.5 7') + P('M9.5 4l2.5 3 2.5-3'),
     'lock': P('M6 11h12v9H6z') + P('M8.5 11V8a3.5 3.5 0 0 1 7 0v3'),
+    'warn': P('M12 4.2l8.8 15.3H3.2z') + P('M12 10v4.6') + P('M12 17v.1'),
     'unknown': P('M8.8 9.2a3.3 3.3 0 1 1 4.9 2.9c-1.1.7-1.7 1.3-1.7 2.6') + P('M12 18.2v.1'),
 }
 CELL = 128
@@ -60,6 +63,8 @@ def symbols():
         if a.getbbox() is None:
             raise SystemExit(name + ': empty')
         save('icon_menu_' + name, a)
+        if name == 'satchel':                    # (the recipe that mends it, at the recipes' size)
+            save('icon_recipe_bindery_satchel-mend', a.resize((96, 96), Image.LANCZOS))
 
 
 def save(name, alpha):
@@ -78,6 +83,22 @@ def glow(n=256):
             t = max(0.0, min(1.0, (1.0 - r) / 0.38))
             px[x, y] = round(255 * t * t)
     save('menu_glow', a)
+
+
+def pages(w=682, h=16):
+    """The journal's two pages: paper shaded toward the fold and the edge. Only across, so a thin strip drawn tall is enough."""
+    sides = {'menu_page_left': ((0.0, (0xE7, 0xDB, 0xBF)), (0.6, (0xEF, 0xE5, 0xCC)), (1.0, (0xDC, 0xCF, 0xB1))),
+             'menu_page_right': ((0.0, (0xD6, 0xC8, 0xA8)), (0.3, (0xEE, 0xE4, 0xCB)), (1.0, (0xE8, 0xDC, 0xC0)))}
+    for name, stops in sides.items():
+        im = Image.new('RGB', (w, h))
+        px = im.load()
+        for x in range(w):
+            t = x / (w - 1)
+            (p0, c0), (p1, c1) = next(p for p in zip(stops, stops[1:]) if t <= p[1][0])
+            k = (t - p0) / (p1 - p0)
+            for y in range(h):
+                px[x, y] = tuple(round(c0[i] + (c1[i] - c0[i]) * k) for i in range(3))
+        im.save(os.path.join(OUT, name + '.png'), optimize=True)
 
 
 def ground(w=960, h=540):
@@ -100,4 +121,5 @@ if __name__ == '__main__':
     symbols()
     glow()
     ground()
+    pages()
     print('the menus\' sprites ->', OUT)

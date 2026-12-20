@@ -523,6 +523,31 @@ const game = {
       return { mean: +(sum / (px.length / 4)).toFixed(1), hud: Math.round(hud) };
     }, png);
   },
+  // EACH KEY IS THE GAME'S AGAIN once a menu is closed (a menu's own E once took Grab's): E picks up a book lying near, Q casts, R turns what
+  // is held and G sets it down. The keeper's hands must be empty. `spell`: one to know, so that Q has something to cast
+  playKeys: async (page, r, body, what, spell = 'kindle') => {
+    const hands = () => page.evaluate(() => UTF8ToString(Module._mm_debug_hands_text())), held = async () => { const m = /held (-?\d+)/.exec(await hands()); return m ? +m[1] : -9; };
+    const fnv = s => { let h = 0x811c9dc5; for (const b of Buffer.from(s, 'utf8')) { h ^= b; h = Math.imul(h, 0x01000193) >>> 0; } return h | 0; };
+    const say = (ok, t) => (ok ? r.ok : r.fail)(`${what}: ${t}`);
+    await game.cmd(page, 109, body, 3, fnv(spell)); await game.frames(page, 40);      // (OP_CARRY 3: a working known)
+    for (let k = 0; k < 2; k++) { await page.keyboard.press('Enter'); await game.frames(page, 8); }      // (its learned card)
+    for (const id of ['loop-diary-of-a-june-snow.v1', 'register-of-keepers-eighth', 'register-of-keepers-ninth', 'register-of-keepers-tenth']) {
+      const e = await game.byField0(page, 'MMItem', id); if (!(e >= 0)) continue;
+      const q = await game.where(page, e);
+      await game.standBy(page, body, e, [q[0] + 1, 0, q[2]]); await game.frames(page, 20);
+      const m = await game.where(page, body), dx = q[0] - m[0], dy = q[1] - (m[1] + 1.6), dz = q[2] - m[2];
+      await page.evaluate(([y, p]) => Module._mm_debug_look(y, p), [Math.round(Math.atan2(dx, dz) * 1000), Math.round(Math.atan2(-dy, Math.hypot(dx, dz)) * 1000)]); await game.frames(page, 20);
+      await page.keyboard.press('KeyE'); await game.frames(page, 50);
+      if (await held() >= 0) break;
+    }
+    say(await held() >= 0, 'closed, E picks a book up');
+    const book = await held();
+    await page.keyboard.press('KeyR'); await game.frames(page, 20); say(await held() === book, 'R leaves it in the hands');
+    let cast = false;
+    await page.keyboard.press('KeyQ'); for (let k = 0; k < 40 && !cast; k += 2) { cast = /one-shot cast/.test(await hands()); await game.frames(page, 2); }
+    say(cast, 'Q casts'); await game.frames(page, 60);
+    await page.keyboard.press('KeyG'); await game.frames(page, 40); say(await held() < 0, 'G sets it down');
+  },
   regionAwake: (page, root) => page.evaluate(e => Module._bliss_region_awake(Module._bliss_region_of(e)) === 1, root),
   // the covers of a room: its octavo cover array (one material, a layer per book), loaded
   async covers(page, room, timeout, r, tag) {

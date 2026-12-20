@@ -14,7 +14,10 @@
 #include <emscripten.h>
 #endif
 #include "mm_look.h"
+#include "mm_metrics.h"
 #include "mm_physics.h"
+#include "logic/keepers_book.h"
+#include "mm_menu_data.h"
 #include "mm_play_text.h"
 #include "mm_touch.h"
 #include "mm_view.h"
@@ -165,25 +168,21 @@ int g_title_sel = 1, g_title_card_sel = 1;
 bool g_title_card = false, g_title_credits = false;
 int g_pause_sel = 0;
 bool g_bag_open = false, g_craft_open = false;        // the bag (B) and crafting (Y) panels
-int g_bag_sel = 0;
-char g_bag_text[2048], g_craft_text[1024];
 // ANY MENU, PANEL, CARD OR TEXT FIELD UP ON THIS SCREEN: while one is, the mouse is the UI's (design ruling, 2026-12-10)
 static bool menu_open_now() {
     return g_title == 1 || g_title_card || g_title_credits || g_pause_open || g_controls_open || sound_panel_open() || coop_join_open() ||
            learned_popup_open() ||
            g_bag_open || g_craft_open || g_upgrade_open || g_run_panel || g_journal || game::world_ui_focus() >= 0;
 }
-int g_craft_sel = 0;           // the crafting panel's row on a pad: 0 refine, 1 the verb, 2 the matter, 3 compose
 // THE PANELS ON A PAD (First Playable, fp-engine 2026-12-08): while the bag, crafting or upgrade panel is open the engine's
 // nav layer is on (set in the frame, with the menus'), so the D-pad / left stick choose, A takes, B closes, and LB / RB
 // step between the three panels (the only way a pad reaches crafting and the upgrades: D-pad Right opens the bag)
 bool nav_now(int verb) { return game::world_nav_active() && game::world_nav_pressed(verb); }
 bool pad_in_use() { return game::world_input_device() == game::INPUT_PAD; }
-void panel_tab(int step) {                       // 0 bag, 1 crafting, 2 upgrades, 3 the run (L), round
-    const int cur = g_bag_open ? 0 : g_craft_open ? 1 : g_upgrade_open ? 2 : 3;
-    const int to = (cur + 4 + step) % 4;
-    g_bag_open = to == 0; g_craft_open = to == 1; g_upgrade_open = to == 2; g_run_panel = to == 3;
-    g_bag_sel = g_craft_sel = 0;
+void panel_tab(int step) {                       // 0 bag, 1 crafting, 2 upgrades, 3 the run (L), 4 the journal, round
+    const int cur = g_bag_open ? 0 : g_craft_open ? 1 : g_upgrade_open ? 2 : g_run_panel ? 3 : 4;
+    const int to = (cur + 5 + step) % 5;
+    g_bag_open = to == 0; g_craft_open = to == 1; g_upgrade_open = to == 2; g_run_panel = to == 3; g_journal = to == 4;
     sfx_event("ui.click");
 }
 float g_frame_fade = 0.f;      // a portal journey's fade (presentation)
@@ -216,12 +215,11 @@ void spell_keys(const bliss::InputSystem& in, int pe, PlayerState* p, int target
         g_sel_spell = cycle(g_sel_spell < 0 ? -1 : g_sel_spell, b.spell_count, castable);
         ++g_spell_pick_serial;                                 // (the HUD's spell line flashes, the same spell or not)
     }
-    const bool craft_pad = g_craft_open && (nav_now(game::NAV_RIGHT_V) || nav_now(game::NAV_LEFT_V));   // a crafting row's pick
-    if ((pressed(in, A.verb_next) || (craft_pad && g_craft_sel == 1)) && b.part_count)
+    if (pressed(in, A.verb_next) && b.part_count)
         g_sel_verb = cycle(g_sel_verb, b.part_count, [&](int i) { return b.parts[i].kind == PART_VERB && spells_knows_part(sv, b.parts[i].hash); });
-    if ((pressed(in, A.object_next) || (craft_pad && g_craft_sel == 2)) && b.part_count)
+    if (pressed(in, A.object_next) && b.part_count)
         g_sel_object = cycle(g_sel_object, b.part_count, [&](int i) { return b.parts[i].kind == PART_OBJECT && spells_knows_part(sv, b.parts[i].hash); });
-    if ((pressed(in, A.compose) || (g_craft_open && g_craft_sel == 3 && nav_now(game::NAV_ACCEPT_V))) && g_sel_verb >= 0 && g_sel_object >= 0)
+    if (pressed(in, A.compose) && g_sel_verb >= 0 && g_sel_object >= 0)
         game::world_cmd_game(OP_COMPOSE, pe, int(b.parts[g_sel_verb].hash), int(b.parts[g_sel_object].hash), 0, 0);
     // RIGHT CLICK CASTS (Q and 1 stay): under the pointer lock a right press; with the
     // pointer free a right CLICK -- released within a few pixels of where it was pressed -- since a right DRAG there is
@@ -264,18 +262,21 @@ bool pressed(const bliss::InputSystem& in, unsigned short a) {
 }
 // THE FULL-SCREEN MENUS (mm_menu_frame.h): while one is up the world takes no key. Its own key puts it away, another menu's
 // opens that one instead, and on a pad, where LB and RB turn the menu's own pages, X and Y go round the menus
-bool full_menu_open() { return g_upgrade_open; }
-void full_menu_close() { g_upgrade_open = false; }
+bool full_menu_open() { return g_upgrade_open || g_craft_open || g_bag_open || g_run_panel || g_journal; }
+void full_menu_close() { g_upgrade_open = g_craft_open = g_bag_open = g_run_panel = g_journal = false; }
 void full_menu_keys(const bliss::InputSystem& in) {
-    if (pressed(in, A.upgrade)) { full_menu_close(); return; }
     if (nav_now(game::NAV_ALT1_V)) { panel_tab(-1); return; }
     if (nav_now(game::NAV_ALT2_V)) { panel_tab(1); return; }
-    bool* const to = pressed(in, A.bag) ? &g_bag_open : pressed(in, A.refine) ? &g_craft_open : pressed(in, A.run_panel) ? &g_run_panel
-                   : pressed(in, A.journal) ? &g_journal : nullptr;
+    if ((g_bag_open || g_run_panel || g_journal) && (nav_now(game::NAV_TAB_PREV_V) || nav_now(game::NAV_TAB_NEXT_V))) {   // (these have no pages: LB and RB go round the menus too)
+        panel_tab(nav_now(game::NAV_TAB_PREV_V) ? -1 : 1);
+        return;
+    }
+    bool* const to = pressed(in, A.bag) ? &g_bag_open : pressed(in, A.refine) ? &g_craft_open : pressed(in, A.upgrade) ? &g_upgrade_open
+                   : pressed(in, A.run_panel) ? &g_run_panel : pressed(in, A.journal) ? &g_journal : nullptr;
     if (!to) return;
+    const bool own = *to;
     full_menu_close();
-    *to = true;
-    g_bag_sel = g_craft_sel = 0;
+    *to = !own;
 }
 float wheel_of(const bliss::InputSystem& in, unsigned short a) {
     float v = 0;
@@ -1569,6 +1570,10 @@ const char* quick_save() {
     }
     const char* scene = game::world_scene_id(0);
     game::world_file_write("mm/quick.scene", reinterpret_cast<const unsigned char*>(scene), int(std::strlen(scene)));
+    {   // the keeper's own book: their notes, what they have seen and come across (logic/keepers_book.h)
+        const std::string book = journal_pack();
+        game::world_file_write("mm/quick.book", reinterpret_cast<const unsigned char*>(book.data()), int(book.size()));
+    }
     {   // the title's Continue row reads it: "Day N · Season"
         const ClockNow cn = clock_now_world();
         char note[48];
@@ -1578,6 +1583,11 @@ const char* quick_save() {
     game::world_persist_flush();
     message(MSG_INFO, "Saved.");
     return nullptr;
+}
+std::string quick_book_read() {                                // "" a save from before there was one
+    const int n = game::world_file_size("mm/quick.book");
+    std::string b(size_t(n > 0 ? n : 0), 0);
+    return n > 0 && game::world_file_read("mm/quick.book", reinterpret_cast<unsigned char*>(&b[0]), n) == n ? b : std::string();
 }
 int quick_save_read(const unsigned char** data) {
     const int n = game::world_file_size("mm/quick.sav");
@@ -1647,7 +1657,9 @@ void save_export(bool save_now) {
     char head[256];
     const int hn = save_pack_header(head, int(sizeof(head)), MM_SAVE_VERSION, scene, note);
     if (hn <= 0) { message(MSG_WARN, "Could not export the save."); return; }
-    std::vector<unsigned char> file(head, head + hn);
+    std::string headed(head, size_t(hn));
+    KeepersBook::into_header(headed, quick_book_read());
+    std::vector<unsigned char> file(headed.begin(), headed.end());
     file.insert(file.end(), g_load_buf.begin(), g_load_buf.begin() + n);
     int day = 0;                                               // the save's own day, from its title note ("N|Season")
     for (const char* c = note; *c >= '0' && *c <= '9'; ++c) day = day * 10 + (*c - '0');
@@ -1691,6 +1703,8 @@ const char* import_take() {
             if (vn > 0) game::world_file_write("mm/before-import.ver", small, vn);
             const int sn = game::world_file_read("mm/quick.scene", small, int(sizeof(small)));
             if (sn > 0) game::world_file_write("mm/before-import.scene", small, sn);
+            const std::string old = quick_book_read();
+            game::world_file_write("mm/before-import.book", reinterpret_cast<const unsigned char*>(old.data()), int(old.size()));
         }
     }
     game::world_file_write("mm/quick.sav", f.data() + at, n - at);
@@ -1698,6 +1712,8 @@ const char* import_take() {
     const int vn = std::snprintf(v, sizeof(v), "%d", ver);
     game::world_file_write("mm/quick.ver", reinterpret_cast<const unsigned char*>(v), vn);
     game::world_file_write("mm/quick.scene", reinterpret_cast<const unsigned char*>(scene), int(std::strlen(scene)));
+    const std::string book = KeepersBook::from_header(f.data(), at);
+    game::world_file_write("mm/quick.book", reinterpret_cast<const unsigned char*>(book.data()), int(book.size()));
     if (note[0]) game::world_persist_set("mm.save_note", note);
     game::world_persist_flush();
     return nullptr;
@@ -1757,6 +1773,7 @@ void request_run(bool ngplus, double now_ms, bool set_seed = false) {
     if (!lib || !ex || !net_is_host()) return;
     g_run.active = true;
     g_run.ngplus = ngplus;
+    if (!ngplus) journal_unpack("");                         // (a new keeper's book is blank; a New Game Plus keeps it)
     g_run.set_seed = set_seed;
     // a set seed is the category's published one; a random seed is any number (recorded, not re-derived)
     g_run.seed = set_seed ? int(catalog().run_set_seed) : int(u32(now_ms * 1000.0) * 2654435761u | 1u);
@@ -1827,7 +1844,7 @@ bool title_ngplus_choose() {
 int title_ngplus_landed(double now_ms) {
     if (!g_ngplus_after_load) return -1;
     g_ngplus_after_load = false;
-    if (run_finished(library())) { request_run(true, now_ms); return 1; }
+    if (run_finished(library())) { request_run(true, now_ms); metrics::visit("ngplus"); return 1; }
     say(MSG_INFO, "endings.ngplus.after_ending", "New Game Plus opens once an ending has been tried.");
     return 0;
 }
@@ -2070,6 +2087,7 @@ bool mm_frame(double now_ms, float dt) {
             // in its scenes, so no one plays on in a half-laid save (game core, 2026-12-08)
             message(MSG_WARN, "Could not load: %s. The house is as it was built.", game::world_serial_error());
             g_load_watch = 0;
+            journal_unpack("");
             g_ngplus_after_load = false;
             if (g_title_loading) g_title_failed = "couldn't be loaded";
             g_title_loading = 0;                          // (the title, if it asked, stays: its house stands still again below)
@@ -2078,6 +2096,7 @@ bool mm_frame(double now_ms, float dt) {
         }
         else if (st > 0) {
             g_load_watch = 0;
+            journal_unpack(quick_book_read());
             save_after_load(quick_save_version());        // its version's migrations, then this build's house (mm_save_compat.cpp)
             // A SAVE MADE FROM THE PAUSE CARD (Save and quit, the usual one) HOLDS A PAUSED HOUSE: played on from, its clock
             // and its run timer stood still until the card was opened and closed again. It runs, unless a card is up here
@@ -2247,6 +2266,7 @@ bool mm_frame(double now_ms, float dt) {
             if (pressed(in, A.pause) || m_back || (click_kind == MROW_TITLE || (ui_click == -1 && in.pointer_pressed()))) g_title_card = false;
             else if (m_ok || clicked) {
                 game::world_cmd_game(OP_DIFFICULTY, pe, g_title_card_sel, 0, 0, 0);
+                metrics::visit("new");
                 g_behind_is_save = false;
                 // the house is there already, standing still behind the title; its room may not be (a fresh page)
                 g_title_card = false;
@@ -2266,8 +2286,8 @@ bool mm_frame(double now_ms, float dt) {
             if (take && title_row_enabled(s)) {
                 if (s == 0) {                      // Continue: an older save is refused here, the title kept open
                     if (const char* no = quick_load_refusal()) { message(MSG_WARN, "%s", no); g_title_failed = "couldn't be read"; }
-                    else if (g_behind_is_save) { g_title_failed = nullptr; close_title(); quick_load(); }
-                    else load_behind(0, [] { quick_load(); });
+                    else if (g_behind_is_save) { g_title_failed = nullptr; close_title(); quick_load(); metrics::visit("continue"); }
+                    else { load_behind(0, [] { quick_load(); }); metrics::visit("continue"); }
                 }
                 else if (s == 1) { g_title_card = true; g_title_card_sel = 1; }
                 else if (s == 2) {                 // New Game Plus: the save's own run, once it has finished (above)
@@ -2381,7 +2401,7 @@ bool mm_frame(double now_ms, float dt) {
     const bool typing = settings_keys || learned_keys || g_pause_open || g_title == 1 || g_passage.waiting || game::world_ui_focus() >= 0;
     const bool blind = typing || full_menu_open();        // (a menu over the whole screen: the keeper stands still under it)
     {   // the nav layer while a menu holds the screen (above); off in play, so the pad's buttons are the game's actions
-        const bool want_nav = g_title == 1 || g_pause_open || settings_keys || g_bag_open || g_craft_open || g_upgrade_open || g_run_panel;
+        const bool want_nav = g_title == 1 || g_pause_open || settings_keys || full_menu_open();
         if (want_nav != game::world_nav_active()) game::world_nav_set_active(want_nav);
     }
 
@@ -2691,89 +2711,9 @@ bool mm_frame(double now_ms, float dt) {
             if (lb && (lb->run_end || lb->turned || lb->ending)) request_run(true, now_ms);
             else say(MSG_INFO, "endings.ngplus.after_ending", "New Game Plus opens once an ending has been tried.");
         }
-        // the bag of holding: holding something puts it in; empty hands take the last out
-        // THE BAG (B) and CRAFTING (Y) PANELS (the director's HUD: the menu panels in its style): B opens the bag's list, Up/Down
-        // choose, Enter puts the held book in (holding) or takes the chosen one out; Y opens crafting, Enter refines
-        if (pressed(in, A.bag) || g_med_click == 1) { g_bag_open = !g_bag_open; g_craft_open = g_run_panel = g_upgrade_open = false; g_bag_sel = 0; }
+        // THE BAG (B, mm_menu_bag.cpp) and CRAFTING (Y, mm_menu_crafting.cpp): over the whole screen
+        if (pressed(in, A.bag) || g_med_click == 1) { g_bag_open = !g_bag_open; g_craft_open = g_run_panel = g_upgrade_open = false; }
         if (pressed(in, A.refine) || g_med_click == 5) { g_craft_open = !g_craft_open; g_bag_open = g_run_panel = g_upgrade_open = false; }
-        if (g_bag_open || g_craft_open || g_upgrade_open || g_run_panel) {   // the pad: LB / RB between the four, B closes
-            if (nav_now(game::NAV_TAB_PREV_V)) panel_tab(-1);
-            else if (nav_now(game::NAV_TAB_NEXT_V)) panel_tab(1);
-            else if (nav_now(game::NAV_BACK_V)) g_bag_open = g_craft_open = g_upgrade_open = g_run_panel = false;
-        }
-        if (g_bag_open) {
-            int items[MM_BAG_CAP], n = 0;
-            for (int k = 0; k < MM_BAG_CAP; ++k) if (p->bag_items[k] >= 0) items[n++] = k;
-            if ((pressed(in, A.menu_up) || nav_now(game::NAV_UP_V)) && g_bag_sel > 0) --g_bag_sel;
-            if ((pressed(in, A.menu_down) || nav_now(game::NAV_DOWN_V)) && g_bag_sel + 1 < n) ++g_bag_sel;
-            if (g_bag_sel >= n) g_bag_sel = n ? n - 1 : 0;
-            if (pressed(in, A.confirm) || nav_now(game::NAV_ACCEPT_V)) {
-                if (holding) game::world_cmd_game(OP_BAG_PUT, pe, -1, 0, 0, 0);
-                else if (n) game::world_cmd_game(OP_BAG_TAKE, pe, items[g_bag_sel], 0, 0, 0);
-            }
-            // (writing's panel-texts bag_panel: "The Satchel")
-            char a1[12], a2[12], t1[96], t2[128], act[48];
-            std::snprintf(a1, sizeof(a1), "%d", n);
-            std::snprintf(a2, sizeof(a2), "%d", int(p->bag_slots));
-            text_of(act, sizeof(act), holding ? "bag_panel.put_in" : "bag_panel.take_out", holding ? "put the held book in" : "take it out");
-            int len = std::snprintf(g_bag_text, sizeof(g_bag_text), "%s\n%s\n\n",
-                                    text_of(t1, sizeof(t1), "bag_panel.title", "The Satchel   {n} of {slots}", { "{n}", a1, "{slots}", a2 }),
-                                    pad_in_use() ? text_of(t2, sizeof(t2), "bag_panel.keys_pad", "[D-pad] choose   [A] {act}   [B] close   [LB] [RB] crafting, upgrades", { "{act}", act })
-                                                 : text_of(t2, sizeof(t2), "bag_panel.keys", "[Up] [Down] choose   [Enter] {act}   [B] close", { "{act}", act }));
-            if (p->bag_slots <= 0) len += std::snprintf(g_bag_text + len, sizeof(g_bag_text) - size_t(len), "  %s\n",
-                                                        text_of(t1, sizeof(t1), "bag_panel.no_bag", "You have no bag yet."));
-            else if (!n) len += std::snprintf(g_bag_text + len, sizeof(g_bag_text) - size_t(len), "  Empty.\n");
-            for (int r = 0; r < n && len < int(sizeof(g_bag_text)) - 120; ++r) {
-                const ItemState* it = state_of<ItemState>(T.item, p->bag_items[items[r]]);
-                const char* nm = (it && it->cat >= 0) ? catalog().items[it->cat].name : "?";
-                len += std::snprintf(g_bag_text + len, sizeof(g_bag_text) - size_t(len), "\x01%s\x02%s %s\n",
-                                     it && it->cat >= 0 ? bag_icon(catalog().items[it->cat], *it) : "item", r == g_bag_sel ? ">" : " ", nm);
-            }
-        }
-        if (g_craft_open) {
-            const Catalog& cat = catalog();
-            const bool desk = at_circulation_desk(pe);       // (design ruling, 2026-11-28: refining at the circulation desk only)
-            if (nav_now(game::NAV_UP_V) && g_craft_sel > 0) --g_craft_sel;
-            if (nav_now(game::NAV_DOWN_V) && g_craft_sel < 3) ++g_craft_sel;
-            const bool refine_now = pressed(in, A.confirm) || (nav_now(game::NAV_ACCEPT_V) && g_craft_sel == 0);
-            if (refine_now && cat.refine_rate > 0 && desk) {
-                game::world_cmd_game(OP_REFINE, pe, 1, 0, 0, 0);
-                char rate[12];
-                std::snprintf(rate, sizeof(rate), "%d", int(cat.refine_rate));
-                teach(TEACH_first_pamor, { "{rate}", rate });
-            }
-            const SpellBook& sb = cat.spellbook;
-            char keys[96], ref[200], rate[12], teja[12], pamor[12];
-            std::snprintf(rate, sizeof(rate), "%d", int(cat.refine_rate));
-            std::snprintf(teja, sizeof(teja), "%d", cat.refine_from >= 0 ? int(ledger_balance(cat.refine_from)) : 0);
-            std::snprintf(pamor, sizeof(pamor), "%d", cat.refine_to >= 0 ? int(ledger_balance(cat.refine_to)) : 0);
-            if (desk) {
-                text_of(keys, sizeof(keys), "crafting_panel.keys", "[Enter] refine   [Y] close");
-                text_of(ref, sizeof(ref), "crafting_panel.refine", "Refine: {rate} teja into 1 pamor   (you have {teja} teja, {pamor} pamor)",
-                        { "{rate}", rate, "{teja}", teja, "{pamor}", pamor });
-            } else {
-                text_of(keys, sizeof(keys), "crafting_panel.keys_away", "[Y] close");
-                text_of(ref, sizeof(ref), "crafting_panel.refine_away", "Teja is refined at the circulation desk, in the Vestibule.");
-            }
-            // (the icons: pamor for the refining, the chosen verb's motif for the composing; art/ui/icons.json. An icon
-            //  prefix starts its line (set_lines), so on a pad the row's marker comes after it)
-            char compose_icon[40] = "item";
-            if (g_sel_verb >= 0) std::snprintf(compose_icon, sizeof(compose_icon), "part.%s", sb.parts[g_sel_verb].id);
-            else if (g_sel_object >= 0) std::snprintf(compose_icon, sizeof(compose_icon), "part.%s", sb.parts[g_sel_object].id);
-            const char* verb = g_sel_verb >= 0 ? sb.parts[g_sel_verb].name : "a verb";
-            const char* matter = g_sel_object >= 0 ? sb.parts[g_sel_object].name : "a matter";
-            if (pad_in_use()) {                       // a row each, chosen with the D-pad (the keys' lines otherwise)
-                const char* m[4] = { "  ", "  ", "  ", "  " };
-                m[g_craft_sel] = "> ";
-                std::snprintf(g_craft_text, sizeof(g_craft_text),
-                              "Crafting\n[D-pad] choose   [A] take   [Left] [Right] pick   [B] close   [LB] [RB] bag, upgrades\n\n"
-                              "\x01res.pamor\x02%s%s\n\n%sVerb:   < %s >\n%sMatter: < %s >\n\x01%s\x02" "%sCompose %s + %s\n",
-                              m[0], ref, m[1], verb, m[2], matter, compose_icon, m[3], verb, matter);
-            } else
-                std::snprintf(g_craft_text, sizeof(g_craft_text),
-                              "Crafting\n%s\n\n\x01res.pamor\x02%s\n\n\x01%s\x02" "Compose: %s + %s\n  [7] a verb   [8] a matter   [6] compose\n", keys, ref,
-                              compose_icon, verb, matter);
-        }
         // (on a pad, Y is the Commonplace Book; while reading on Hard it is the pin, P's, which has no pad button of its own)
         if (pressed(in, A.journal) || g_med_click == 3) {
             const LibraryState* lb = library();
@@ -2787,12 +2727,7 @@ bool mm_frame(double now_ms, float dt) {
         // (the director's final wording, through the lead: the next step is asked for in the journal's section, [Enter] there; H is
         // the wider hint, the book that knows lit, anywhere)
         if (pressed(in, A.hint)) game::world_cmd_game(OP_HINT, pe, hint_puzzle_in(room_idx_at(world_pos(pe)), pe), 1, 0, 0);
-        if (g_journal && !g_bag_open && !g_craft_open && pressed(in, A.confirm)) {
-            const int hp = hint_puzzle_in(room_idx_at(world_pos(pe)), pe);
-            if (hp >= 0) game::world_cmd_game(OP_HINT, pe, hp, 0, 0, 0);
-        }
-        // (on a pad the run panel's A is K: watch the last finished run)
-        if ((pressed(in, A.replay) || (g_run_panel && nav_now(game::NAV_ACCEPT_V))) && !replay_playing()) {       // K: watch the last finished run (never over a run in play)
+        if (pressed(in, A.replay) && !replay_playing()) {       // K: watch the last finished run (never over a run in play)
             const LibraryState* lb = library();
             if (lb && lb->run_end) replay_play("mm/replay.mmr", true);
             else message(MSG_INFO, "Finish a run first: K plays its replay.");
@@ -2814,12 +2749,16 @@ bool mm_frame(double now_ms, float dt) {
     {   // THE FULL-SCREEN MENUS draw themselves, and say when their close button was pressed
         bool close = false;
         if (!full_menu_open()) menu::frame(menu::NONE, 0);
+        menu_bag(in, pe, p, g_bag_open, &close);
+        menu_run(in, g_run_panel, &close);
+        menu_journal(in, pe, p, g_journal, &close);
         // (a full-screen card that is not one of those menus -- the pause card, the New Game card, Settings and Controls, from the title
         //  too -- has the captions along the bottom under it as the menus do, or a voice's lines stand over its middle rows)
         // (and on a narrow screen in play: the prompt stands under the crosshair, where the captions would)
         if (!full_menu_open() && (g_pause_open || g_title_card || g_title_credits || g_controls_open || sound_panel_open() || play::narrow_now()))
             game::world_captions_band(0.995f);             // (lower than a menu's: a stack of two lines and a sound stays under the card)
         menu_upgrades(in, pe, p, g_upgrade_open, &close);
+        menu_crafting(in, pe, p, g_craft_open, &g_sel_verb, &g_sel_object, &close);
         if (close) full_menu_close();
     }
     // THE PANELS' BRASS CLICK (audio_cues ui.menu.open / ui.menu.close): a panel coming up plays the open, the last one
@@ -2997,9 +2936,8 @@ bool title_row_enabled(int k) {
 bool controls_open() { return g_controls_open; }
 int pause_card_sel() { return g_pause_sel; }
 bool bag_panel_open() { return g_bag_open; }
-const char* bag_panel_text() { return g_bag_text; }
+const char* item_bag_icon(const ItemDef& d, const ItemState& it) { return bag_icon(d, it); }
 bool craft_panel_open() { return g_craft_open; }
-const char* craft_panel_text() { return g_craft_text; }
 bool view_debug() { return g_debug; }
 
 // ---- simulation ----------------------------------------------------------------------------
@@ -3457,6 +3395,13 @@ extern "C" EMSCRIPTEN_KEEPALIVE int mm_debug_mark_home(int item, int whole_room)
     for (i32& u : p->upgrades) if (u == ids[0] || u == ids[1]) u = 0;
     if (whole_room) for (i32 id : ids) for (i32& u : p->upgrades) if (!u) { u = id; break; }
     return home;
+}
+// (e2e_save_transfer: the keeper's own words in the Vestibule, written (1 some, 2 others) and read back)
+extern "C" EMSCRIPTEN_KEEPALIVE const char* mm_debug_journal_note(int write) {
+    using namespace mm;
+    const int room = catalog().find_room("vestibule");
+    if (write) journal_note_set(room, write == 1 ? "The words exported,\non two lines." : "Other words.");
+    return journal_note(room);
 }
 // (every e2e that reads the HUD: the words of the text in play, as given, a line each -- its nodes hold them in pieces)
 extern "C" EMSCRIPTEN_KEEPALIVE const char* mm_debug_play_text() { return mm::play::debug_text(); }

@@ -62,6 +62,9 @@ const BOOT = { timeout: 240000 };
     if (await heldOf(H) === book) r.ok(`a book in hand to keep (${home.ids[0]}), the keeper at ${keptAt.map(x => x.toFixed(2)).join(' ')}`);
     else r.fail(`the book was not taken (held ${await heldOf(H)}, want ${book})`);
 
+    const note = (p, write) => p.evaluate(w => UTF8ToString(Module._mm_debug_journal_note(w)), write);
+    const words = await note(H, 1);                              // (the keeper's own words in the journal go with the save)
+
     // ---- EXPORT: Esc, V; the browser's download ----
     await H.keyboard.press('Escape'); await game.frames(H, 10);
     const dl = H.waitForEvent('download', { timeout: 60000 });
@@ -84,6 +87,7 @@ const BOOT = { timeout: 240000 };
     if (!file) throw new Error('no exported file: the rest cannot run');
 
     // ---- 2. THE HOUSE CHANGED, THEN THE FILE BROUGHT BACK ----
+    await note(H, 2);
     await game.cmd(H, OP.PLACE, pl, -1); await game.frames(H, 30);
     await game.cmd(H, OP.GOTO, pl, Math.round((keptAt[0] + 4) * 1000), Math.round(keptAt[1] * 1000), Math.round((keptAt[2] + 3) * 1000));
     await game.frames(H, 120);
@@ -136,6 +140,9 @@ const BOOT = { timeout: 240000 };
       }
       if (near(at, keptAt) < 0.5 && held === bk) r.ok(`${label}: the house as exported -- the keeper ${near(at, keptAt).toFixed(2)} m from where they stood, the book in hand`);
       else r.fail(`${label}: not the exported house (the keeper ${near(at, keptAt).toFixed(1)} m off, held ${held}, want ${bk})`);
+      const got = await note(p, 0);
+      if (got === words && words.includes('\n')) r.ok(`${label}: the keeper's own words in the journal came with it`);
+      else r.fail(`${label}: the journal's words are ${JSON.stringify(got)}, want ${JSON.stringify(words)}`);
     };
     await H.keyboard.press('Escape'); await game.frames(H, 10);
     if (await importFile(H, file, 'the pause card')) {

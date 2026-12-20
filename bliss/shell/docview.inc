@@ -298,6 +298,14 @@ void world_docview_goto(int page) {
     docview_show();
 }
 void world_docview_on_end(DocviewEndFn fn, void* user) { g_doc_end_fn = fn; g_doc_end_user = user; }
+bool world_docview_set_text(const char* markup) {
+    if (!g_doc.open) return false;
+    for (int p = 0; p < 2; ++p)
+        if (g_doc.text[p] >= 0) g_uisys.set_text(g_doc.text[p], markup ? markup : "");
+    g_uisys.solve(g_ui_vw, g_ui_vh);                                      // laid out now: the new page count is known
+    docview_show();                                                       // the same page, or the new text's last
+    return true;
+}
 void world_docview_page_mark(const char* fmt) {
     // (two %d at most, and nothing else with a %: the format is the game's text, not a printf of its choosing)
     std::string f = fmt ? fmt : "";
@@ -508,6 +516,7 @@ BLISS_EXPORT int bliss_docview_define(const char* name, int kind, const char* im
 static float g_doc_scratch[48];
 BLISS_EXPORT float* bliss_docview_scratch() { return g_doc_scratch; }
 BLISS_EXPORT int bliss_docview_open(const char* layout, const char* markup, int page) { return game::world_docview_open(layout, markup, page) ? 1 : 0; }
+BLISS_EXPORT int bliss_docview_set_text(const char* markup) { return game::world_docview_set_text(markup) ? 1 : 0; }
 BLISS_EXPORT void bliss_docview_close() { game::world_docview_close(); }
 BLISS_EXPORT int bliss_docview_is_open() { return game::world_docview_is_open() ? 1 : 0; }
 BLISS_EXPORT int bliss_docview_page() { return game::world_docview_page(); }

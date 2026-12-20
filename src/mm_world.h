@@ -93,6 +93,7 @@ bool at_circulation_desk(int body);                 // within 3 m of the Circula
 void refine_fold(int pamor);
 void item_mended(int item);                         // IF_MENDED; a page torn out ("tear") back in: "<id>.sewn" set                       // Normal's bought hints of a puzzle (LibraryState, 4 bits a puzzle)
 int hint_price(int bought);                         // the next one's teja: 5, 10, 20 (then 20)
+const char* fact_source(u32 fact);                  // the book a fact is read in: one read first, "" none (mm_hud.cpp)
 int hud_prompt_puzzle();                            // presentation: the puzzle whose prompt object the crosshair is on, -1
 // the walk intent: forward/back, strafe, crouch (16) and SPRINT (32: Shift held, design ruling 2026-11-27; a command bit, so
 // every peer moves the body alike)
@@ -195,6 +196,10 @@ void fx_burst(int entity, int count);
 void apply_effect_list(const Effect* list, int count);
 void sleep_to_dawn();
 void sleep_hours(int hours);                        // the keeper's bed: the clock `hours` on
+bool world_cond_of(int root, int body);              // the same, what is known asked of this body only
+struct ActionInput;
+bool station_takes(const ActionInput& in, const ItemState* it);   // would this do for a recipe's input
+const char* display_name(int e);                     // a thing's name to a player (mm_hud.cpp)
 bool world_cond(int root);
 RoomState* room_state_idx(int room_idx);               // a catalogue room's MMRoom in this scene, or null
 // THE OBJECTIVES (mm_library.cpp; project/data/objectives.json): the current one (a catalogue index, -1 all done), its
@@ -319,12 +324,13 @@ void moments_frame(float dt_ms);           // the endings' grade and the Turning
 int pause_card_sel();                      // its chosen button (0 Resume .. 3 Save and quit, 4 Export, 5 Import)
 int pause_row_count();                     // 6 when the scene has the Export and Import rows (hud_ops.py), else 4
 bool bag_panel_open();                     // the bag panel (B)
-const char* bag_panel_text();
+const char* item_bag_icon(const ItemDef& d, const ItemState& it);   // a thing's symbol: its curse's or boon's, else its kind's (mm_player.cpp)
+const char* item_title_of(const ItemDef& d);                       // its name to a player, the turned one after a Turning (mm_hud.cpp)
+int call_text_of(const ItemDef& d, const ItemState& it, char* out, int cap);   // what its spine says; "?" for a stratum not yet known
 bool craft_panel_open();                   // the crafting panel (Y)
 enum { MROW_NONE = 0, MROW_TITLE, MROW_TITLE_OPTION, MROW_PAUSE, MROW_CARD };
 int hud_menu_row_at(int ui_node, int* row); // mm_hud.cpp: which menu row a UI node is (a title row, a card option, a pause button)
 int hud_medallion_at(int ui_node);         // mm_hud.cpp: which HUD medallion a UI node is (0 Pause .. 5 Crafting), else -1
-const char* craft_panel_text();
 int row_frame_shown();                     // the row outline frame drawn now (presentation), -1 none
 // THE SHELF GLOW (FP-5/7): a warm light inside the compartment of a set of slots, `radius` m; a key per user (n = 0: off)
 constexpr int SHELF_GLOW_KEYS = 4;

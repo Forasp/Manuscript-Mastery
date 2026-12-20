@@ -409,6 +409,11 @@ void daylight_tick() {
     }
 }
 
+bool world_cond_of(int root, int body) {
+    WorldFacts f;
+    f.body = body;
+    return cond_eval(catalog().conds, root, f);
+}
 bool world_cond(int root) {
     if (root < 0) return true;
     BLISS_PROF_SCOPE("mm.cond");                          // (nested: the puzzles', the doors', the recipes' conditions)

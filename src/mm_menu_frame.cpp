@@ -25,6 +25,8 @@ std::vector<Node>& g_nodes = g_menu.nodes;
 int& g_stage = g_menu.stage;
 int g_canvas = -1, g_hud = -1, g_stamp = -1;
 int g_play_canvas = -1, g_play_stamp = -1;
+int g_over = -1, g_field = -1, g_field_key = -1;      // the field to write in, on a layer over the rest (the menus')
+bool g_field_drawn = false;
 Which g_which = NONE;
 uint32_t g_sig = 0;
 int g_hover = 0, g_hover_drawn = 0, g_click = 0, g_press_was = -1;
@@ -40,7 +42,7 @@ void shut() {
         game::world_ui_remove(g_canvas);
     }
     if (g_hud >= 0 && g_stamp == hud_stamp() && ents.is_object(g_hud)) set(g_hud, bliss::UIF_VISIBLE, 1.f);
-    g_canvas = g_stage = g_hud = -1;
+    g_canvas = g_stage = g_hud = g_over = g_field = g_field_key = -1;
     g_nodes.clear();
 }
 
@@ -63,6 +65,11 @@ bool build() {
     set(g_stage, bliss::UIF_OFFSET_L, -W / 2); set(g_stage, bliss::UIF_OFFSET_T, -H / 2);
     set(g_stage, bliss::UIF_OFFSET_R, -W / 2); set(g_stage, bliss::UIF_OFFSET_B, -H / 2);     // (measured inward)
     set(g_stage, bliss::UIF_BG_A, 0.f); set(g_stage, bliss::UIF_BORDER_W, 0.f); set(g_stage, bliss::UIF_BORDER_A, 0.f);
+    g_over = game::world_ui_add(g_canvas, bliss::UI_PANEL);      // (where the stage is, and over it: the field's)
+    for (int f : { bliss::UIF_ANCHOR_MIN_X, bliss::UIF_ANCHOR_MIN_Y, bliss::UIF_ANCHOR_MAX_X, bliss::UIF_ANCHOR_MAX_Y }) set(g_over, f, 0.5f);
+    set(g_over, bliss::UIF_OFFSET_L, -W / 2); set(g_over, bliss::UIF_OFFSET_T, -H / 2);
+    set(g_over, bliss::UIF_OFFSET_R, -W / 2); set(g_over, bliss::UIF_OFFSET_B, -H / 2);
+    for (int f : { bliss::UIF_BG_A, bliss::UIF_BORDER_W, bliss::UIF_BORDER_A, bliss::UIF_INTERACTIVE }) set(g_over, f, 0.f);
     // THE HUD STANDS ASIDE: it would show through nothing, and cost its drawing
     const int med = find_object("HUD Menu");
     g_hud = med >= 0 ? game::W_entities().parent(med) : -1;
@@ -110,7 +117,7 @@ bool frame(Which which, uint32_t signature) {
     g_click = 0;
     game::world_captions_band(which == NONE ? 0.f : 0.985f);      // (along the bottom, under what a menu shows)
     if (g_canvas >= 0 && (g_stamp != hud_stamp() || !game::W_entities().is_object(g_canvas))) {   // (a load took it)
-        g_canvas = g_stage = g_hud = -1;
+        g_canvas = g_stage = g_hud = g_over = g_field = g_field_key = -1;
         g_nodes.clear();
         g_which = NONE;
     }
@@ -124,6 +131,7 @@ bool frame(Which which, uint32_t signature) {
         g_hover = 0;
     }
     if (which == NONE) return false;
+    game::world_view_covered();                            // (the ground is opaque: the 3D view is not drawn this frame)
     const auto hit_of = [](int e) {
         for (int up = 0; up < 2 && e >= 0; ++up, e = game::W_entities().parent(e))
             for (size_t k = 0; k < g_nodes.size(); ++k) if (g_nodes[k].id == e && g_nodes[k].hit) return g_nodes[k].hit;
@@ -143,6 +151,7 @@ bool frame(Which which, uint32_t signature) {
 
 void begin(const char* title, const char* close_word, const char* close_key) {
     g_to->at = 0;
+    if (g_to == &g_menu) g_field_drawn = false;
     label(56.f, 36.f, 900.f, 60.f, title, 42.f, TEXT_HI, LEFT, DISPLAY, 1.f, 500, 0.08f);
     const float ww = width_of(close_word, 20.f), kw = width_of(close_key, 16.f, DISPLAY), w = 20.f + ww + 8.f + kw + 20.f;
     Box b;
@@ -155,7 +164,34 @@ void begin(const char* title, const char* close_word, const char* close_key) {
 
 void end() {
     for (size_t k = g_to->at; k < g_to->nodes.size(); ++k) { put(g_to->nodes[k], 0, bliss::UIF_VISIBLE, 0.f); g_to->nodes[k].hit = 0; }
+    if (g_to == &g_menu) {                                  // (the menus' field: shown while a menu draws it)
+        if (g_field >= 0) set(g_field, bliss::UIF_VISIBLE, g_field_drawn ? 1.f : 0.f);
+        if (!g_field_drawn) g_field_key = -1;
+    }
 }
+
+int field(float x, float y, float w, float h, int key, const char* value, int most, float size, float lh, Rgb ink, const char* hint) {
+    if (g_over < 0) return -1;
+    if (g_field < 0) {
+        g_field = game::world_ui_add(g_over, bliss::UI_TEXTAREA);
+        if (g_field < 0) return -1;
+        for (int f : { bliss::UIF_ANCHOR_MIN_X, bliss::UIF_ANCHOR_MIN_Y, bliss::UIF_ANCHOR_MAX_X, bliss::UIF_ANCHOR_MAX_Y, bliss::UIF_BG_A,
+                       bliss::UIF_BORDER_W, bliss::UIF_BORDER_A }) set(g_field, f, 0.f);
+        set(g_field, bliss::UIF_INTERACTIVE, 1.f); set(g_field, bliss::UIF_TA_WRAP, 1.f); set(g_field, bliss::UIF_TEXT_WEIGHT, 600.f);
+        set(g_field, bliss::UIF_SEL_R, 0.72f); set(g_field, bliss::UIF_SEL_G, 0.60f); set(g_field, bliss::UIF_SEL_B, 0.36f);
+        game::world_ui_set_font(g_field, "Cormorant Italic");
+    }
+    g_field_drawn = true;
+    set(g_field, bliss::UIF_OFFSET_L, x); set(g_field, bliss::UIF_OFFSET_T, y);
+    set(g_field, bliss::UIF_OFFSET_R, -(x + w)); set(g_field, bliss::UIF_OFFSET_B, -(y + h));
+    set(g_field, bliss::UIF_TEXT_SIZE, size); set(g_field, bliss::UIF_TA_LINE_HEIGHT, lh); set(g_field, bliss::UIF_MAX_LEN, float(most));
+    rgb(g_field, bliss::UIF_FG_R, ink, 1.f);
+    game::world_ui_set_placeholder(g_field, hint);
+    if (key != g_field_key) { g_field_key = key; game::world_ui_set_text(g_field, value); }
+    return g_field;
+}
+int field_node() { return g_field; }
+int field_key() { return g_field_key; }
 
 // THE TEXT IN PLAY (mm_play_text.cpp) is drawn with the same calls on a canvas of its own, under the menus and over the HUD, every frame:
 // a node is written only where it changes. *extra: how far the screen reaches past the design's 1920x1080 at each side, and above, and the scale
@@ -238,7 +274,7 @@ void label(float x, float y, float w, float h, const char* s, float size, Rgb c,
     put(*n, 10, bliss::UIF_ALIGN, float(a));
     put(*n, 11, bliss::UIF_TEXT_WEIGHT, float(weight));
     put(*n, 13, bliss::UIF_LETTER_SPACING, spacing);
-    if (n->a[12] != float(f)) { n->a[12] = float(f); game::world_ui_set_font(n->id, f == DISPLAY ? "Cinzel" : "Cormorant"); }
+    if (n->a[12] != float(f)) { n->a[12] = float(f); game::world_ui_set_font(n->id, f == DISPLAY ? "Cinzel" : f == ITALIC ? "Cormorant Italic" : "Cormorant"); }
     const char* was = game::world_ui_text(n->id);
     if (!was || std::strcmp(was, s)) game::world_ui_set_text(n->id, s);
 }
@@ -272,6 +308,7 @@ float text(float x, float y, float w, const char* s, float size, Rgb c, float lh
         styled = true;
         game::world_ui_text_style("menu_body", "drop=0 indent=0 after=0 font=Cormorant");
         game::world_ui_text_style("menu_display", "drop=0 indent=0 after=0 font=Cinzel");
+        game::world_ui_text_style("menu_italic", "drop=0 indent=0 after=0 font=\"Cormorant Italic\"");
     }
     place(*n, x, y, w, high + size * lh);                 // (a line to spare: the measure is an estimate, and a line cut off is worse)
     colour(*n, 5, bliss::UIF_RICH_R, c, 1.f);
@@ -282,7 +319,7 @@ float text(float x, float y, float w, const char* s, float size, Rgb c, float lh
     put(*n, 16, bliss::UIF_RICH_ITALIC, italic ? 1.f : 0.f);
     put(*n, 13, bliss::UIF_RICH_INDENT, 0.f); put(*n, 14, bliss::UIF_RICH_DROP, 0.f); put(*n, 15, bliss::UIF_RICH_PARA_SPACE, 0.f);
     static char rich[2048];
-    std::snprintf(rich, sizeof(rich), "<p=%s>%s", f == DISPLAY ? "menu_display" : "menu_body", s);
+    std::snprintf(rich, sizeof(rich), "<p=%s>%s", f == DISPLAY ? "menu_display" : f == ITALIC ? "menu_italic" : "menu_body", s);
     const char* was = game::world_ui_text(n->id);
     if (!was || std::strcmp(was, rich)) game::world_ui_set_text(n->id, rich);
     return high;

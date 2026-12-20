@@ -745,7 +745,7 @@ const char* choice_option(int e, const UseState* u, char* out, int cap) {
     return out;
 }
 
-static bool input_matches(const ActionInput& in, const ItemState* it) {
+bool station_takes(const ActionInput& in, const ItemState* it) {
     if (!it || it->cat < 0) return false;
     const ItemDef& d = catalog().items[it->cat];
     switch (in.what) {
@@ -774,7 +774,7 @@ static int station_inputs(int station, uint32_t station_hash, i32 radius, std::v
         for (int r = 0; r < cat.action_count && !wanted; ++r) {
             const ActionDef& a = cat.actions[r];
             if (a.kind != ACT_RECIPE || a.station != station_hash) continue;
-            for (int k = 0; k < a.input_count && !wanted; ++k) wanted = input_matches(a.inputs[k], it);
+            for (int k = 0; k < a.input_count && !wanted; ++k) wanted = station_takes(a.inputs[k], it);
         }
         if (!wanted || !in_world(ie) || bliss::fp_length(world_pos(ie) - c) > milli_fp(radius)) continue;
         out.push_back(ie);
@@ -858,7 +858,7 @@ bool use_object(PlayerState* p, int pe, int target) {
             for (int j = 0; j < nl; ++j) {
                 bool used = false;
                 for (int q = 0; q < k; ++q) used |= took[q] == lying[j];
-                if (used || !input_matches(a.inputs[k], state_of<ItemState>(T.item, lying[j]))) continue;
+                if (used || !station_takes(a.inputs[k], state_of<ItemState>(T.item, lying[j]))) continue;
                 took[k] = lying[j];
                 all = true;
                 break;
