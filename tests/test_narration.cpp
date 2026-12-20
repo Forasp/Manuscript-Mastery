@@ -541,11 +541,12 @@ void test_entrances(const Catalog& cat) {
     }
     NCHECK(entrances == 28);
     // EVERY ROOM SPEAKS AS THE KEEPER COMES IN. Not: the Vestibule, where the game begins and the letter's line is that speech;
-    // the keeper's own wing, silent on purpose; and two rooms that have no line for it yet
+    // the keeper's own wing, silent on purpose; two rooms that have no line for it yet; and Reaction Mass, the author's own
+    // novel, which has no recorded line (no new speeches are recorded for now)
     for (int r = 0; r < cat.room_count; ++r) {
         if (cat.rooms[r].test) continue;
         const std::string id = cat.rooms[r].id;
-        const bool silent = id == "vestibule" || id == "own-timeline-wing" || id == "loop-stack" || id == "returns";
+        const bool silent = id == "vestibule" || id == "own-timeline-wing" || id == "loop-stack" || id == "returns" || id == "reaction-mass";
         const bool speaks = std::any_of(cat.voice.groups.begin(), cat.voice.groups.end(), [&](const VoiceGroup& G) { return G.entrance && G.room == r; });
         if (speaks == silent) std::printf("  narration: %s %s\n", id.c_str(), silent ? "speaks, and is listed as silent" : "has no speech for coming in (voice_rules.json: a place with \"entrance\")");
         NCHECK(speaks != silent);
