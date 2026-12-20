@@ -96,7 +96,7 @@
           }
         ]
       },
-      "refuse": "The door in the drop wall has been sealed since the night. In its face, a slot the size of a register."
+      "refuse": "The drop-wall door is sealed shut.\nA slot in its face, a register's size."
     },
     {
       "id": "returns.slot-flap",
@@ -114,7 +114,7 @@
           }
         ]
       },
-      "refuse": "Iron filings on bare plaster, drawn in the outline of a door. It is a wall: it opens to one who can Quell what is behind it.",
+      "refuse": "Iron filings on bare plaster, drawn\nas a door. Something pulls behind it.",
       "text": "You say the stilling word to the wall, and the filings run aside along the outline.",
       "effects": [
         {
@@ -135,7 +135,7 @@
           }
         ]
       },
-      "refuse": "The ledger is not on its stand, or you have not read it.",
+      "refuse": "The ledger is not on its stand,\nor you have not read it.",
       "text": "You write your journal's last page out in green, to Flett, and lay it in the ledger at the open page.",
       "effects": [
         {

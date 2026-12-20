@@ -2,6 +2,7 @@
 // own code writes, and every line of writing's it says by key, is at most two lines of NOTE_CAP characters. A book's
 // title is never put in one (writing's titles run to 153 bytes); the note says what happened, the caption only the sound.
 // Story text (MSG_PUZZLE: what is looked at, a puzzle's own words) is the centre's, not a note, and is not held to this.
+// The rooms' refusals (project/data/rooms/*.json "refuse") are held to it too.
 // Called from tests/test_logic.cpp's main, with the shipped catalogue.
 #include "logic/catalog.h"
 
@@ -123,7 +124,30 @@ int test_note_lengths(int* checks, const mm::Catalog& cat) {
             }
         }
     }
-    std::printf("  notes: %d checked (%d by writing's key), cap %d characters a line, two lines\n", notes, keyed, NOTE_CAP);
+    // THE ROOMS' REFUSALS (project/data/rooms/*.json "refuse": a door, an action, a forbidden stack that will not answer
+    // yet) are notes too: what is seen, with the clue in it, held to the same two lines
+    int refusals = 0;
+    for (fs::directory_iterator it(std::string(MM_DATA_DIR) + "/rooms", ec), end; !ec && it != end; it.increment(ec)) {
+        if (it->path().extension() != ".json") continue;
+        const std::string s = read_all(it->path().string());
+        const std::string file = it->path().filename().string();
+        static const char KEY[] = "\"refuse\":";
+        for (size_t at = s.find(KEY); at != std::string::npos; at = s.find(KEY, at + 1)) {
+            size_t q = at + sizeof(KEY) - 1;
+            while (q < s.size() && (s[q] == ' ' || s[q] == '\t')) ++q;
+            if (q >= s.size() || s[q] != '"') continue;
+            ++refusals;
+            NCHECK(fits(file + " refuse", literal(s, q + 1, nullptr)));
+        }
+    }
+    // and writing's own door lines (look-texts.yaml messages "door.<id>", which a door says before its room's refusal)
+    int doors = 0;
+    for (int i = 0; i < cat.message_count; ++i)
+        if (!std::strncmp(cat.messages[i].key, "door.", 5)) { ++doors; NCHECK(fits(std::string(cat.messages[i].key), cat.messages[i].text)); }
+    std::printf("  notes: %d checked (%d by writing's key), %d rooms' refusals and %d door lines, cap %d characters a line, two lines\n",
+                notes, keyed, refusals, doors, NOTE_CAP);
+    NCHECK(refusals >= 40);                                 // the scan found the rooms' refusals
+    NCHECK(doors >= 10 || !cat.message_count);              // and writing's door lines (where writing is in the build)
     NCHECK(notes >= 100 && keyed >= 20);                    // the scan found the game's notes
     // the moment the report showed: a book set down where it came from
     const std::string hands = read_all(src + "/mm_hands.cpp");

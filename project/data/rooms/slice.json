@@ -178,7 +178,7 @@
       "needs": {
         "knows": "recipe-mended-book"
       },
-      "refuse": "Wen's board says how to mend at the press, but you have not read it yet.",
+      "refuse": "Wen's board tells how to mend here.\nYou have not read it yet.",
       "cost": {
         "binding_thread": 1,
         "paste": 1

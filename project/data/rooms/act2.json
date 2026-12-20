@@ -321,7 +321,7 @@
           }
         ]
       },
-      "refuse": "The globe-end door does not know you yet (renown 3).",
+      "refuse": "The globe-end door is shut.\nIt does not know you yet. Renown 3.",
       "cost": {
         "pamor": 4
       },
@@ -349,7 +349,7 @@
           }
         ]
       },
-      "refuse": "A panel with no handle. Something in this room would name it, and it wants a keeper of renown 4.",
+      "refuse": "A panel with no handle. Something here\nwould name it. Renown 4.",
       "text": "The cipher card names the panel. It swings in.",
       "effects": [
         {
@@ -370,7 +370,7 @@
           }
         ]
       },
-      "refuse": "The landing door is asleep (renown 4).",
+      "refuse": "The landing door is asleep. Renown 4.",
       "cost": {
         "pamor": 3
       },
@@ -427,7 +427,7 @@
       "needs": {
         "read": "of-seeds-and-their-oils"
       },
-      "refuse": "A press for seeds. Darby's book would say how much it wants.",
+      "refuse": "A press for seeds.\nDarby's book would say how much.",
       "text": "Two seeds pressed: a measure of lamp oil.",
       "effects": [
         {
@@ -443,7 +443,7 @@
       "needs": {
         "knows": "mend"
       },
-      "refuse": "The copper is cracked through. It would want mending.",
+      "refuse": "The copper is cracked through.\nIt would want mending.",
       "text": "You lay the Mend along the crack. The copper closes like a healed lip.",
       "effects": [
         {
@@ -479,7 +479,7 @@
           }
         ]
       },
-      "refuse": "The still wants Holt's recipe, a whole alembic, and a fire under it.",
+      "refuse": "The still is cold, its alembic missing.\nHolt's recipe would say the rest.",
       "cost": {
         "pressed_flower": 2,
         "salt": 1

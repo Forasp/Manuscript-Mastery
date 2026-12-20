@@ -123,7 +123,7 @@
           }
         ]
       },
-      "refuse": "The corridor beyond the east lobby is dark. Kindle its lamp first.",
+      "refuse": "The corridor beyond is dark.\nIts lamp is unlit.",
       "cost": {
         "pamor": 2
       },
@@ -147,7 +147,7 @@
           }
         ]
       },
-      "refuse": "A draught at the back door puts out every flame. Its cracks want sealing with wax, and the passage a light.",
+      "refuse": "A draught puts out every flame.\nAir pours through cracks; it is dark.",
       "cost": {
         "wax": 1
       },
@@ -172,7 +172,7 @@
           }
         ]
       },
-      "refuse": "The gallery's far door does not know you yet (renown 2).",
+      "refuse": "The gallery's far door is shut.\nIt does not know you yet. Renown 2.",
       "cost": {
         "pamor": 3
       },
@@ -217,7 +217,7 @@
           }
         ]
       },
-      "refuse": "The landing door is heavy with something like patience. Every room so far wants to be at least half itself again.",
+      "refuse": "The landing door is heavy with patience.\nThe rooms so far are not half mended.",
       "cost": {
         "pamor": 4
       },
@@ -269,7 +269,7 @@
           }
         ]
       },
-      "refuse": "EMPTY BEFORE MOVING, says the card nailed to it. It is crammed with books, and as heavy as a cart-horse.",
+      "refuse": "EMPTY BEFORE MOVING, says its card.\nIt is crammed, and as heavy as a horse.",
       "text": "Empty, it is only heavy. You lever the case back onto its feet, and the way up is clear.",
       "effects": [
         {
@@ -326,7 +326,7 @@
         "light": "Mould Shelf Brazier",
         "is": "on"
       },
-      "refuse": "The good spares are set fast in old wax. The mould would want warming.",
+      "refuse": "The good spares are set fast in wax.\nThe mould is cold.",
       "text": "The wax gives. Four keeper's candles come out of the mould whole.",
       "effects": [
         {
@@ -348,7 +348,7 @@
       "cost": {
         "candle": 1
       },
-      "refuse": "A holder for a candle of this world's wax. You have not dipped one yet.",
+      "refuse": "A holder for a candle of this world.\nYou have dipped none yet.",
       "text": "Beeswax: it burns the colour beeswax burns.",
       "effects": [
         {
@@ -372,7 +372,7 @@
       "cost": {
         "candle": 1
       },
-      "refuse": "The second holder is for a Legendary wax. Somebody wrote about it.",
+      "refuse": "The second holder: a Legendary wax.\nSomebody wrote about it.",
       "text": "The first bees' wax burns gold.",
       "effects": [
         {
@@ -403,7 +403,7 @@
       "cost": {
         "candle": 1
       },
-      "refuse": "The third holder is for a Divergent tallow, from a world that kept the sword.",
+      "refuse": "The third holder: a Divergent tallow,\nfrom a world that kept the sword.",
       "text": "Solingen tallow burns a steady blue-green.",
       "effects": [
         {
@@ -427,7 +427,7 @@
       "cost": {
         "candle": 1
       },
-      "refuse": "The fourth holder is for a wick from a Projected world. Its specification is somewhere here.",
+      "refuse": "The fourth holder: a Projected wick.\nIts specification is somewhere here.",
       "text": "Lampsilk burns cobalt.",
       "effects": [
         {
@@ -504,7 +504,7 @@
           }
         ]
       },
-      "refuse": "The vat is cold, or you do not know the dipping yet. The Chandler's Year would say.",
+      "refuse": "The vat is cold, or the dipping unknown.\nThe Chandler's Year would say.",
       "cost": {
         "wax": 1,
         "wick": 1
@@ -537,7 +537,7 @@
           }
         ]
       },
-      "refuse": "You have nothing to copy a key from. One of the copybooks has a plate of wards.",
+      "refuse": "You have nothing to copy a key from.\nA copybook has a plate of wards.",
       "cost": {
         "ink": 1,
         "key_card": 1
@@ -579,7 +579,7 @@
           }
         ]
       },
-      "refuse": "The Tuscan ink is named somewhere, in a grammar's colophon.",
+      "refuse": "The Tuscan ink is named somewhere,\nin a grammar's colophon.",
       "cost": {
         "ink": 1
       },
