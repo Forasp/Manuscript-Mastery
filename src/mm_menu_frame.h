@@ -42,6 +42,8 @@ bool open();                                      // a full-screen menu is up
 // The text in play (mm_play_text.cpp): the same calls on a layer of its own, between these two, every frame
 bool play_begin(float extra[3]);                  // how far the screen reaches past the design at each side and above, and the scale
 void play_end();
+// the play layer drawn over the held document's view too (which draws only its own canvas: world_ui_beside_exclusive), or not
+void play_beside(bool on);
 int play_canvas();                                 // the text in play's canvas, -1 none (e2e: its nodes hold its words in pieces)
 
 void panel(float x, float y, float w, float h, const Box& b);

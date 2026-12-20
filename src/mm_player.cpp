@@ -3377,6 +3377,9 @@ extern "C" EMSCRIPTEN_KEEPALIVE void mm_debug_hands_cast() { mm::g_hands_cast = 
 // (e2e_hands: the reader's page turn, as PageNext turns it -- world_docview_turn and the hands' read_turn; 1 when it turned)
 extern "C" EMSCRIPTEN_KEEPALIVE int mm_debug_page_next() { return mm::debug_page_next(); }
 extern "C" EMSCRIPTEN_KEEPALIVE const char* mm_debug_hands_text() { return mm::g_hands_dbg; }
+// (e2e: the reading view's key plate -- its keys as the HUD set them, and where it was last drawn: x y w h in the 1920x1080 design)
+extern "C" EMSCRIPTEN_KEEPALIVE const char* mm_debug_reading_keys() { return mm::play::reading_keys_now(); }
+extern "C" EMSCRIPTEN_KEEPALIVE int mm_debug_prompt_plate(int k) { return k >= 0 && k < 4 ? int(std::lround(mm::play::debug_plate()[k])) : 0; }
 // (e2e: the engine's UI band, [base, high): a scene whose HUD is marked ui="1" keeps it there, past bliss_high_index; the
 //  suites' name and HUD scans walk it too -- tests/lib/e2e_game.js)
 extern "C" EMSCRIPTEN_KEEPALIVE int mm_debug_ui_base() { return int(game::W_entities().ui_base()); }

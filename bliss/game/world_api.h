@@ -343,6 +343,9 @@ int  world_ui_pressed_since();
 // A UI node's rectangle as last solved, CSS px {x, y, w, h}. False if the
 // node is not a solved UI node.
 bool world_ui_rect(int entity, float* out4);
+// A CANVAS BESIDE AN EXCLUSIVE ONE (the document view lays out and draws only its own canvas): this canvas is drawn with it,
+// after it, while one is set (a key bar under a held document). -1 none
+void world_ui_beside_exclusive(int canvas);
 
 // ESCAPE, FIRST REFUSAL. A game with windows of its own wants Escape to close
 // the top one before the shell's pause menu opens — the rule every MMO keeps.

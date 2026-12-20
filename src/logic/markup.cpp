@@ -92,7 +92,12 @@ int convert(const char* src, char* out, int cap, bool rich) {
                 // paragraph: writing's proofread 2026-11-28 #4)
                 const bool headnote = !q && first_para && sl > 1 && (s[0] == '*' || s[0] == '_') && s[1] != s[0] &&
                                       (s[sl - 1] == '*' || s[sl - 1] == '_');
-                if (rich) o.put(q ? "<p=quote>" : headnote ? "<p=body>" : (first_para ? "<p=first>" : "<p=body>"));
+                // (a text that opens on a number, "8. Poems, chiefly...", takes no drop cap: the cap took the "8" alone and left ". Poems"
+                //  beside it -- the director's picture of Rintoul's Catalogue IV, 2026-12-20)
+                int lead = 0;
+                while (lead < sl && (s[lead] == '*' || s[lead] == '_')) ++lead;
+                const bool number = lead < sl && s[lead] >= '0' && s[lead] <= '9';
+                if (rich) o.put(q ? "<p=quote>" : headnote ? "<p=body>" : (first_para ? (number ? "<p=plain>" : "<p=first>") : "<p=body>"));
                 if (!q && !headnote) first_para = false;
                 para_open = true;
                 quote = q;

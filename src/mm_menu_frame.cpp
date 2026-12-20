@@ -197,6 +197,14 @@ int field_key() { return g_field_key; }
 
 // THE TEXT IN PLAY (mm_play_text.cpp) is drawn with the same calls on a canvas of its own, under the menus and over the HUD, every frame:
 // a node is written only where it changes. *extra: how far the screen reaches past the design's 1920x1080 at each side, and above, and the scale
+void play_beside(bool on) {
+    // (asked again every frame while on: the engine ties it to the exclusive canvas it was set with, and the next book along a shelf
+    //  opens a new one)
+    static bool was = false;
+    if (on && g_play_canvas >= 0) game::world_ui_beside_exclusive(g_play_canvas);
+    else if (was) game::world_ui_beside_exclusive(-1);
+    was = on && g_play_canvas >= 0;
+}
 bool play_begin(float extra[3]) {
     auto& ents = game::W_entities();
     if (g_play_canvas >= 0 && (g_play_stamp != hud_stamp() || !ents.is_object(g_play_canvas))) { g_play_canvas = g_play.stage = -1; g_play.nodes.clear(); }

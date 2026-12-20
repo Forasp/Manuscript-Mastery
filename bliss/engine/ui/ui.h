@@ -567,6 +567,11 @@ public:
     // a node that is not a canvas is refused. Focus in a hidden canvas is dropped.
     void set_exclusive(int canvas);
     int  exclusive() const { return exclusive_; }
+    // ONE MORE BESIDE IT (2026-12-20): a canvas laid out and drawn along with the exclusive one, drawn after (over) it (a game's
+    // key bar under its document view). Set it after set_exclusive: it ends when the exclusive canvas changes (or none is set). Its
+    // nodes are drawn only: never hit-tested, navigated, focused or scrolled. -1 none; a node that is not a canvas is refused
+    void set_beside_exclusive(int canvas);
+    int  beside_exclusive() const { return beside_; }
     // THE PLAYER'S UI SCALE (2026-11-28, accessibility): every canvas's scale is multiplied by it,
     // so offsets, sizes, text, borders and radii all grow together and hit-testing follows. The
     // player's, kept by the shell (world_ui_set_scale): never sim state, never saved or hashed
@@ -730,6 +735,7 @@ private:
     int nav_hot_ = -1;                       // hover set by navigation (nav_hover)
     int ta_focus_was_ = -1;                  // the text area focused at the last solve (its `commit`)
     int exclusive_ = -1;                     // set_exclusive: the one canvas laid out and drawn
+    int beside_ = -1, beside_for_ = -1;      // set_beside_exclusive: drawn with it, while the exclusive canvas is still beside_for_
     float player_scale_ = 1.f;               // set_player_scale
     float min_text_px_ = 0.f;                // set_min_text_px
     float text_floor_px_ = 0.f;              // set_text_floor_px
@@ -745,6 +751,7 @@ private:
     UiInputState* input_state(int e) const;
     UiTextState* text_state(int e) const;
     bool visible_chain(int e) const;
+    bool in_beside(int e) const;
     int  hit_test(float x, float y) const;
     void solve_subtree(i32 e, const float* parent_rect, float scale,
                        const float* clip, const float* parent_xf);
