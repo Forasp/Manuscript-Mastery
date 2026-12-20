@@ -78,7 +78,8 @@ const SCALES = [1, 1.6, 2];
     await H.keyboard.press('Enter');
     if (!(await until(async () => !(await shown('Title')), 900))) throw new Error('the game did not start');
     await H.waitForTimeout(3000); await game.frames(H, 30);
-    const band = await game.ids(H, ['HUD Difficulty Chip', 'HUD Run Line', 'HUD Resource 0', 'HUD Resource 1', 'HUD Resource 2', 'HUD Resource 3', 'HUD Resource 4']);
+    const band = await game.ids(H, ['HUD Difficulty Chip', 'HUD Run Line', 'HUD Resource 0', 'HUD Resource 1', 'HUD Resource 2', 'HUD Resource 3', 'HUD Resource 4',
+                                    'HUD Room Chip 0', 'HUD Room Chip 1', 'HUD Room Chip 2', 'HUD Room Chip 3']);
     const box = e => H.evaluate(e => [0, 1, 2, 3].map(k => Module._bliss_ui_rect(e, k)), e);
     const meet = (a, b) => a[0] < b[0] + b[2] && b[0] < a[0] + a[2] && a[1] < b[1] + b[3] && b[1] < a[1] + a[3];
     for (const s of [1, 1.6, 2]) {
@@ -87,9 +88,11 @@ const SCALES = [1, 1.6, 2];
         const tag = `in play, ${w}x${h} at UI scale ${s}`;
         await H.setViewportSize({ width: w, height: h }); await game.frames(H, 20); await H.waitForTimeout(300); await game.frames(H, 6);
         const hit = [];
-        for (const a of ['HUD Difficulty Chip', 'HUD Run Line'])
+        const above = ['HUD Difficulty Chip', 'HUD Run Line'];
+        for (let c = 0; c < 4; c++) if (await game.shown(H, band[`HUD Room Chip ${c}`])) above.push(`HUD Room Chip ${c}`);
+        for (const a of above)
           for (let k = 0; k < 5; k++) if (meet(await box(band[a]), await box(band[`HUD Resource ${k}`]))) hit.push(`${a} over HUD Resource ${k}`);
-        if (!hit.length) r.ok(`${tag}: the run line and its difficulty chip are clear of the counters`); else r.fail(`${tag}: ${hit.join('; ')}`);
+        if (!hit.length) r.ok(`${tag}: the run line, its difficulty chip and the room's chips are clear of the counters`); else r.fail(`${tag}: ${hit.join('; ')}`);
         if (s !== 1 || w === 844) await H.screenshot({ path: path.join(SHOTS, `play_${w}x${h}_scale${String(s).replace('.', '')}.png`) });
       }
     }
