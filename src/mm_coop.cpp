@@ -1,8 +1,9 @@
 // CO-OP BY ROOM CODE (First Playable, fp-engine 2026-12-08): the title's JOIN CO-OP and the pause card's HOST.
 // The engine's half is mm/coop-signal (bliss docs/signaling.md): world_net_request_host("") opens THIS running house
 // to joiners and the shell makes a six-character ROOM CODE (world_net_room_code(), once NET_HOSTING); a joiner types
-// it and world_net_request_join(code) replaces its world with the host's (NET_JOINING, then NET_PLAYING). Without a
-// project.json export.signal_url the dev server's own mailbox carries it (co-op is LAN only: the director, open-questions).
+// it and world_net_request_join(code) replaces its world with the host's (NET_JOINING, then NET_PLAYING). The room codes
+// come from project.json export.signal_url, the site Worker's /api/signal (docs/multiplayer.md), which also hands out the
+// STUN and TURN servers that let friends on different networks connect; a dev-server page falls back to its own mailbox.
 //
 //   * JOIN (Title > Join co-op): a small panel over the title -- the code field, a line saying where it stands, and
 //     the shell's own words for a failure (world_net_error_text). Keyboard: type the code (case, spaces and dashes do
@@ -187,13 +188,9 @@ void host_line() {
 
 } // namespace
 
-bool coop_offered() {
-#if defined(MM_PUBLIC_BUILD)
-    return false;
-#else
-    return true;
-#endif
-}
+// OFFERED EVERYWHERE (docs/multiplayer.md, the design 2026-12-19: friends anywhere, live for everyone at once): the room codes are
+// the site's own (manuscriptmastery.app/api/signal, project.json export.signal_url), the relay too
+bool coop_offered() { return true; }
 bool coop_join_open() { return g_open; }
 
 void coop_join_set_open(bool on) {
