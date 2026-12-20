@@ -106,6 +106,11 @@ function same(a, b) {           // compare two strings in time that does not dep
 
 // the ICE servers a peer should use: STUN always, the TURN relay when its key is set and answers
 export async function iceServers(env, fetcher = fetch) {
+  // ICE_SERVERS: a JSON list in place of all of this, for a local run (tests/e2e_coop_worker.js: nothing leaves the machine).
+  // The site sets none.
+  if (env && env.ICE_SERVERS) {
+    try { const l = JSON.parse(env.ICE_SERVERS); if (Array.isArray(l) && l.length) return l; } catch { /* the default */ }
+  }
   if (!env || !env.TURN_KEY_ID || !env.TURN_KEY_API_TOKEN) return [STUN];
   try {
     const r = await fetcher(`https://rtc.live.cloudflare.com/v1/turn/keys/${encodeURIComponent(env.TURN_KEY_ID)}/credentials/generate-ice-servers`, {

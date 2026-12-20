@@ -86,6 +86,13 @@ Both are dashboard settings, not files. A global "rooms opened per minute" count
 left out: it would not stop polling floods, would add a request to every room opened, and would let one
 script lock everyone out of hosting.
 
+## Tests
+
+- `tests/signal_api_test.mjs` (node, via `tests/test_metrics_api.py`): every route of the room codes.
+- `tests/e2e_coop_worker.js` (Edge): two players join by code through the Worker's real code, run in local
+  workerd with the exported bundle, on this machine only.
+- `tests/e2e_coop.js` (Edge): co-op in the game itself, through the dev server's mailbox.
+
 ## Build steps
 
 1. **Room codes in the site Worker** (this page's first change): `deploy/web/api.js`, the

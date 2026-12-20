@@ -269,6 +269,7 @@ function withQuery(url) {
 async function watchedPage(browser, base, query, tag, r, opts = {}) {
   const ctx = await browser.newContext({ viewport: { width: 1280, height: 720 } });
   if (opts.lock) await ctx.addInitScript(LOCK_STUB);
+  if (opts.init) await ctx.addInitScript(opts.init);   // (a script of the test's own, before the page's first: e2e_coop_worker.js)
   if (!opts.title) await ctx.addInitScript(() => { try { localStorage.setItem('bliss:persist:mm.title', 'skip'); } catch (e) {} });
   const page = await ctx.newPage();
   const t = tag ? tag + ': ' : '';
