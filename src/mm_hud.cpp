@@ -350,9 +350,9 @@ static float g_unwritten_ms = 0.f;
 // AN UNWRITTEN VOLUME (Reaction Mass, Tim 2026-12-19: "empty besides ... some fluctuating symbols representing the text that
 // will eventually fill the book"; the room's pedestal says the rest, so the pages carry no note of their own). Lines of
 // symbol-words, the same shape for the same volume; `step` changes a few of them (the view re-sets its text as time passes).
+// (every one in Space Grotesk's own cmap: game core's review read it; Greek capitals but Omega, and ʘ ○ ∴, are not)
 static const char* const UNWRITTEN_GLYPHS[] = { "Ø", "Þ", "Ð", "Æ", "Œ", "§", "¶", "¤", "±", "×", "÷", "¦", "µ", "ß", "ŋ", "ħ",
-                                                "Λ", "Ξ", "Π", "Σ", "Ψ", "Ω", "ʘ", "∆", "◊", "○", "∴", "≠", "≈", "∞", "V", "X",
-                                                "K", "R", "T", "H", "N", "M" };
+                                                "Ω", "∆", "◊", "≠", "≈", "∞", "V", "X", "K", "R", "T", "H", "N", "M" };
 static uint32_t unwritten_mix(uint32_t x) { x ^= x >> 16; x *= 0x7feb352du; x ^= x >> 15; x *= 0x846ca68bu; x ^= x >> 16; return x; }
 // A FIXED VOCABULARY (fp-engine, PR 244): the web shell caches each word's width, so the drifting words come from a few
 // hundred made once, never new strings: after the first second every change is a cache hit. 5 lengths x 48 words.

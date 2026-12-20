@@ -75,8 +75,8 @@ def build(S, R, bays, slots, books, special):
         rows = bays.lay_of(p)['rows']
         rows = [r for r in rows if r['form'] == 'o'] + [r for r in rows if r['form'] == 'q']   # octavo rows first, top down as laid
         places = [(r, sp) for r in rows for sp in r['slot_positions']]
-        if len(vols) > len(places):
-            print(f'  {ROOM}: {part} {n} has {len(vols)} volumes and {len(places)} places: {len(vols) - len(places)} without a home')
+        if len(vols) > len(places):                  # (game core's review: never lose a home quietly to a later re-split)
+            raise SystemExit(f'{ROOM}: {part} {n} has {len(vols)} volumes and {len(places)} places: {len(vols) - len(places)} without a home')
         for k, (b, (row, sp)) in enumerate(zip(vols, places)):
             S.obj(f'{part} {ROMAN[n]} {k + 1}', (sp[0], row['top'], sp[2]),
                   {'MMSlot': {'rule': f"id:{b['id']}", 'radius': round(row['slot_pitch'] * 0.6, 3)}}, parent=ref, yaw=0)
