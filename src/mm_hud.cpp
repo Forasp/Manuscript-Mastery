@@ -1801,11 +1801,43 @@ void hud_frame(int, HudState* h, float dt_ms) {
                 rgb(row_t[k], bliss::UIF_FG_R, opened ? ink : txt, en ? 1.f : 0.43f);
             }
             if (card >= 0) game::world_ui_set(card, bliss::UIF_VISIBLE, cs >= 0 ? 1.f : 0.f);
-            if (card >= 0 && cs >= 0) {
-                // (one save is kept, and only the player's own press writes it: a new game's first save takes the old one's place)
-                const bool kept = game::world_file_size("mm/quick.sav") > 0;
-                game::world_ui_set(card, bliss::UIF_OFFSET_B, -(490.f + (kept ? 432.f : 372.f)) / 1.2f);
+            // (one save is kept, and only the player's own press writes it: a new game's first save takes the old one's place)
+            const bool kept = card >= 0 && cs >= 0 && game::world_file_size("mm/quick.sav") > 0;
+            if (card >= 0 && cs >= 0)
                 for (const int e : card_warn) if (e >= 0) game::world_ui_set(e, bliss::UIF_VISIBLE, kept ? 1.f : 0.f);
+            // THE TITLE ON A SHORT SCREEN (a phone on its side, or a large UI scale): the canvas shows 900 reference px of height
+            // at UI scale 1, and 900 / scale above it, so at 1.6 the rows ran past the bottom and the difficulty card's options
+            // with them -- a new game could not be begun. What the screen shows is measured (New Game's row, 46.7 px tall, against
+            // the title's full-screen rect); the rows, the card and the credits keep their places while they fit, and else move
+            // up (and the rows close up) and in from the right, never past a 24 px margin
+            {
+                float rb[4] = {}, tb[4] = {};
+                constexpr float ROW_H = 46.7f, STEP = 58.33f, TOP = 358.3f, M = 24.f;
+                if (rows[1] >= 0 && game::world_ui_rect(rows[1], rb) && game::world_ui_rect(root, tb) && rb[3] > 1.f) {
+                    const float per = rb[3] / ROW_H, Hr = tb[3] / per, Wr = tb[2] / per;
+                    int vis[7], n = 0;
+                    for (int k = 0; k < 6; ++k) if (rows[k] >= 0 && (k != 3 || coop_offered())) vis[n++] = k;
+                    float top = TOP, step = STEP;
+                    if (n > 1 && top + step * float(n - 1) + ROW_H + M > Hr) {
+                        top = std::fmax(M, Hr - M - (step * float(n - 1) + ROW_H));
+                        if (top + step * float(n - 1) + ROW_H + M > Hr) step = std::fmax(ROW_H + 4.f, (Hr - 2.f * M - ROW_H) / float(n - 1));
+                    }
+                    for (int i = 0; i < n; ++i) {
+                        const float t = top + step * float(i);
+                        game::world_ui_set(rows[vis[i]], bliss::UIF_OFFSET_T, t);
+                        game::world_ui_set(rows[vis[i]], bliss::UIF_OFFSET_B, -(t + ROW_H));
+                    }
+                    // a panel at (x, y) w x h as authored, brought on screen: up, then in from the right
+                    auto place = [&](int e, float x, float y, float w, float h) {
+                        if (e < 0) return;
+                        x = std::fmax(M, std::fmin(x, Wr - M - w));
+                        y = std::fmax(M, std::fmin(y, Hr - M - h));
+                        game::world_ui_set(e, bliss::UIF_OFFSET_L, x); game::world_ui_set(e, bliss::UIF_OFFSET_R, -(x + w));
+                        game::world_ui_set(e, bliss::UIF_OFFSET_T, y); game::world_ui_set(e, bliss::UIF_OFFSET_B, -(y + h));
+                    };
+                    place(card, 600.f, 490.f / 1.2f, 720.f / 1.2f + 700.f / 1.2f - 600.f, (kept ? 432.f : 372.f) / 1.2f);
+                    place(cred, 600.f, 250.f, 633.3f, 533.3f);
+                }
             }
             for (int k = 0; k < 3; ++k) {
                 rgb(opt[k], bliss::UIF_BG_R, acc, k == cs ? 0.22f : 0.f);

@@ -1,0 +1,81 @@
+// THE TITLE ON A PHONE (src/mm_hud.cpp, "the title on a short screen"), in a browser: at a landscape phone's sizes and a
+// player's UI scale of 1, 1.6 and 2, every row of the title and every option of the New Game card is on the screen, so a new
+// game can be begun by touch. A picture of each, with the card open; and one held upright.
+//
+// Headless MICROSOFT EDGE (tests/lib).
+//
+//   node tests/e2e_title_phone.js [--web build/web/bliss] [--no-publish] [--shots <dir>]
+'use strict';
+const fs = require('fs');
+const path = require('path');
+const L = require('./lib/e2e_game.js');
+const { game } = L;
+
+const WEB = path.resolve(L.arg('web', path.join(L.ROOT, 'build', 'web', 'bliss')));
+const SHOTS = path.resolve(L.arg('shots', path.join(L.ROOT, 'build', 'review-shots', 'title_phone')));
+const r = L.reporter();
+const SIZES = [[844, 390], [740, 360], [932, 430], [1280, 720]];
+const SCALES = [1, 1.6, 2];
+
+(async () => {
+  fs.mkdirSync(SHOTS, { recursive: true });
+  if (!L.flag('no-publish')) L.publish(WEB, r);
+  const srv = await L.serve(WEB), browser = await L.launch(L.edge());
+  try {
+    const H = await L.watchedPage(browser, srv.base, '', '', r, { title: true });
+    await H.setViewportSize({ width: 1280, height: 720 });
+    const until = async (f, frames) => { for (let k = 0; k < frames; k += 2) { if (await f()) return true; await game.frames(H, 2); } return false; };
+    await H.waitForFunction(() => typeof inGame !== 'undefined' && inGame, null, { timeout: 240000 });
+    const names = ['Title', 'Title Row 0', 'Title Row 1', 'Title Row 2', 'Title Row 3', 'Title Row 4', 'Title Row 5',
+                   'Title Card', 'Title Card Option 0', 'Title Card Option 1', 'Title Card Option 2'];
+    const ids = await game.ids(H, names);
+    const shown = n => game.shown(H, ids[n]);
+    if (!(await until(() => shown('Title'), 3600))) throw new Error('the title never showed');
+    await game.frames(H, 20);
+    const rect = n => H.evaluate(e => [0, 1, 2, 3].map(k => Module._bliss_ui_rect(e, k)), ids[n]);
+    const clickOn = async n => {
+      const [x, y, w, h] = await rect(n);
+      await H.mouse.move(x + w / 2, y + h / 2); await game.frames(H, 4);
+      await H.mouse.down(); await game.frames(H, 2); await H.mouse.up(); await game.frames(H, 8);
+    };
+    // the shown ones of `list` that are not wholly on a w x h screen
+    const off = async (list, w, h) => {
+      const out = [];
+      for (const n of list) {
+        if (!(await shown(n))) continue;
+        const [x, y, bw, bh] = await rect(n);
+        if (x < 0 || y < 0 || x + bw > w + 0.5 || y + bh > h + 0.5) out.push(`${n} at [${[x, y, bw, bh].map(v => Math.round(v)).join(',')}]`);
+      }
+      return out;
+    };
+    const ROWS = names.filter(n => /^Title Row/.test(n)), OPTS = names.filter(n => /Option/.test(n));
+    for (const s of SCALES) {
+      await H.evaluate(v => Module._bliss_ui_set_player_scale(v), s);
+      for (const [w, h] of SIZES) {
+        const tag = `${w}x${h} at UI scale ${s}`;
+        await H.setViewportSize({ width: w, height: h }); await game.frames(H, 20); await H.waitForTimeout(300); await game.frames(H, 6);
+        const rows = await off(ROWS, w, h);
+        if (!rows.length) r.ok(`${tag}: every row of the title is on the screen`); else r.fail(`${tag}: off the screen: ${rows.join('; ')}`);
+        await clickOn('Title Row 1');
+        if (!(await until(() => shown('Title Card'), 60))) { r.fail(`${tag}: New Game did not open the card`); continue; }
+        await game.frames(H, 6);
+        const opts = await off(['Title Card', ...OPTS], w, h);
+        if (!opts.length) r.ok(`${tag}: the card and its three options are on the screen`); else r.fail(`${tag}: off the screen: ${opts.join('; ')}`);
+        await H.screenshot({ path: path.join(SHOTS, `${w}x${h}_scale${String(s).replace('.', '')}.png`) });
+        await H.keyboard.press('Escape');
+        if (!(await until(async () => !(await shown('Title Card')), 60))) r.fail(`${tag}: Escape did not close the card`);
+      }
+    }
+    // held upright: what it shows (a phone's own page puts the turn notice over it)
+    await H.evaluate(() => Module._bliss_ui_set_player_scale(1));
+    await H.setViewportSize({ width: 390, height: 844 }); await game.frames(H, 20); await H.waitForTimeout(300);
+    await H.screenshot({ path: path.join(SHOTS, '390x844_upright.png') });
+  } catch (e) {
+    r.fail('the run stopped: ' + (e && e.stack || e));
+  } finally {
+    await browser.close();
+    srv.stop();
+  }
+  console.log(r.failures.length ? `FAILED: ${r.failures.length}` : 'PASS');
+  process.exit(r.failures.length ? 1 : 0);
+})().catch(e => { console.error('FAIL:', e && e.stack || e); process.exit(1); });
