@@ -346,6 +346,28 @@ static int docview_test() {
         world_docview_on_end(nullptr, nullptr);
         world_docview_close();
 
+        // THE TEXT CHANGED IN PLACE: the same view (its nodes, its sway's clock), the same page; a shorter text, its last
+        world_docview_open("held", text.c_str(), 0);
+        for (int k = 0; k < 3; ++k) bliss_frame(16.0);
+        world_docview_turn(1);
+        const int st_canvas = bliss_docview_node(0), st_left = bliss_docview_node(4);
+        const double st_t = g_doc.t;
+        const u32 st_opens = g_doc_opens;
+        std::string text2 = text;
+        for (usize i = text2.find("survey"); i != std::string::npos; i = text2.find("survey", i + 1)) text2.replace(i, 6, "record");
+        E = EndLog{};
+        world_docview_on_end(hook, nullptr);
+        if (!world_docview_set_text(text2.c_str())) return fail("set_text refused an open view");
+        if (bliss_docview_node(0) != st_canvas || bliss_docview_node(4) != st_left || g_doc_opens != st_opens || g_doc.t != st_t || E.calls)
+            return fail("set_text opened the view again");
+        if (world_docview_page() != 2) return fail("set_text did not keep the page: " + std::to_string(world_docview_page()));
+        if (std::string(g_uisys.text_of(st_left)) != text2) return fail("set_text did not change the text");
+        world_docview_set_text("A short replacement.");
+        if (world_docview_page() != 0 || world_docview_page_count() != 1 || mark_shown()) return fail("a shorter text did not land on its last page");
+        world_docview_on_end(nullptr, nullptr);
+        world_docview_close();
+        if (world_docview_set_text("x")) return fail("set_text with no view open");
+
         // KEEP WITH THE NEXT: a heading that would end page 0 alone starts page 1 (ten lines of 10 px to a page)
         RichBase rb; rb.size = 10; rb.line_height = 1.f; rb.para_after = 0;
         auto page_of = [&](const char* markup, const char* word) {
@@ -387,7 +409,7 @@ static int docview_test() {
     std::printf("docview OK: a spread of %d pages (spreads, goto, the last right page), the HUD hidden and back, a scroll cut to its text "
                 "and stopped at its end, Right and Back, a game's own layout at its image pixels, cover, ruled pages, held (placed, "
                 "breathing, stilled, sized by form, grips), turning pages (the end hook both ways, the mark, opening at the last, "
-                "the drive, a scroll's ends, keep_next), hash %016llx\n",
+                "the drive, a scroll's ends, keep_next, the text changed in place), hash %016llx\n",
                 count, (unsigned long long)a);
     return 0;
 }
