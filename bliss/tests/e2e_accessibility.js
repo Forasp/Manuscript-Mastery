@@ -104,6 +104,51 @@ fs.writeFileSync(pjPath, JSON.stringify(pj, null, 2) + '\n');
   await until(() => { try { return JSON.parse(localStorage.getItem('bliss:a11y:' + location.pathname)).c === 2; } catch (e) { return false; } }, null, 'the captions setting kept');
   ok('a detail caption shows only with "every sound"; the setting is kept in the browser');
 
+  // ---- 1b. the captions' look per kind (project.json "captions": { "speech", "sound" }) ----
+  const today = { size: 20, font: '500 20px "Segoe UI", system-ui, sans-serif', plate: 'rgba(10,10,14,0.82)', plateA: 1, color: 'rgb(242,234,216)', borderW: 0, bottom: null };
+  const looks = await page.evaluate(() => [blissCaptions.look(0), blissCaptions.look(1), blissCaptions.look(2), Module._bliss_ui_player_scale ? Module._bliss_ui_player_scale() : 1,
+    document.getElementById('overlay').width]);
+  for (const [k, L] of looks.slice(0, 3).entries()) {
+    const sz = 20 * looks[3], pad = 0.45 * sz;
+    const want = { ...today, size: sz, font: `500 ${sz}px "Segoe UI", system-ui, sans-serif`, lineH: sz * 1.25,
+                   pad: [pad * 0.6, pad, pad * 0.6, pad], radius: 0.3 * sz, gap: 0.3 * sz, maxW: looks[4] * 0.7 };
+    if (JSON.stringify(L) !== JSON.stringify(want)) await fail(`with no style, kind ${k} is not drawn as before: ${JSON.stringify(L)}`);
+  }
+  await until(() => Module._bliss_captions_count() === 0, null, 'the first captions gone');
+  await page.evaluate(() => blissCaptions.style({
+    speech: { plate: 'rgb(40,90,160)', font: 'Georgia, serif', italic: true, size: 32, line_height: 1.28, color: 'rgb(255,255,255)', bottom: 176,
+              radius: 14, padding: [14, 34, 16, 34], max_w: 980, border: 'rgb(200,160,60)', border_width: 3, border_opacity: 1 },
+    sound: { size: 16, bottom: 40, radius: 16, padding: [5, 16, 6, 16], gap: 8 } }));
+  await frames(2);
+  await page.evaluate(() => { const c = document.getElementById('overlay'); window.__before = c.getContext('2d').getImageData(0, 0, c.width, c.height).data; });
+  await page.evaluate(() => { const c = (t, k) => Module.ccall('bliss_caption', 'number', ['string', 'number', 'number', 'number'], [t, k, 8000, -1]);
+    c('words a speaker says', 2); c('[a bell, low]', 0); });
+  const styled = await page.evaluate(() => [blissCaptions.look(2), blissCaptions.look(0), document.getElementById('overlay').height]);
+  const [sp, so, H] = styled;
+  if (!/^italic 500 /.test(sp.font) || !/Georgia/.test(sp.font) || Math.abs(sp.bottom - (H - 176 * H / 1080 * looks[3])) > 0.01 ||
+      Math.abs(sp.pad[0] - 14 * H / 1080 * looks[3]) > 0.01 || Math.abs(sp.pad[1] - 34 * H / 1080 * looks[3]) > 0.01 ||
+      Math.abs(sp.radius - 14 * H / 1080 * looks[3]) > 0.01 || Math.abs(sp.lineH - 1.28 * sp.size) > 0.01 || sp.plateA !== 1) await fail('the speech look: ' + JSON.stringify(sp));
+  // (the pixels: the speech plate's blue and the sound plate's ink, each stack's lower edge where its "bottom" says;
+  //  only what changed since the frame before they came)
+  await until(([spB, soB]) => {
+    const c = document.getElementById('overlay'), g = c.getContext('2d'), d = g.getImageData(0, 0, c.width, c.height).data, was = __before;
+    if (was.length !== d.length) return false;
+    let blue = 0, blueLow = -1, gold = 0, ink = 0, inkLow = -1;
+    for (let i = 0; i < d.length; i += 4) {
+      if (d[i] === was[i] && d[i + 1] === was[i + 1] && d[i + 2] === was[i + 2] && d[i + 3] === was[i + 3]) continue;   // (only what the captions drew)
+      const row = Math.floor((i / 4) / c.width);
+      if (Math.abs(d[i] - 40) < 8 && Math.abs(d[i + 1] - 90) < 8 && Math.abs(d[i + 2] - 160) < 8 && d[i + 3] > 240) { blue++; blueLow = Math.max(blueLow, row); }
+      if (Math.abs(d[i] - 200) < 10 && Math.abs(d[i + 1] - 160) < 10 && Math.abs(d[i + 2] - 60) < 10 && d[i + 3] > 200) gold++;
+      if (row > c.height * 0.85 && d[i] < 30 && d[i + 1] < 30 && d[i + 2] < 35 && d[i + 3] > 150) { ink++; inkLow = Math.max(inkLow, row); }
+    }
+    window.__styled = { blue, blueLow, gold, ink, inkLow };
+    return blue > 400 && gold > 50 && Math.abs(blueLow - spB) <= 3 && ink > 100 && Math.abs(inkLow - soB) <= 3;
+  }, [sp.bottom, so.bottom], 'the styled captions drawn: the speech plate (blue, a gold border) and the sound plate, each at its own height');
+  const px = await page.evaluate(() => __styled);
+  await page.evaluate(() => blissCaptions.style(null));
+  if (JSON.stringify(await page.evaluate(() => blissCaptions.look(2))) !== JSON.stringify(looks[2])) await fail('blissCaptions.style(null) did not give the project\'s look back');
+  ok(`a style per kind is read: speech italic ${sp.size.toFixed(1)} px on its blue plate (${px.blue} px, border ${px.gold} px), its lower edge at ${px.blueLow} (want ${sp.bottom.toFixed(0)}); sound ${so.size.toFixed(1)} px ending at ${px.inkLow} (want ${so.bottom.toFixed(0)}); with none, every kind is drawn as before`);
+
   // ---- 2. reduced motion follows the OS until the player chooses ----
   await page.evaluate(() => localStorage.removeItem('bliss:a11y:' + location.pathname));
   await page.emulateMedia({ reducedMotion: 'reduce' });

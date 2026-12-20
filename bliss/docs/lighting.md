@@ -23,14 +23,17 @@ This page is the reference: what a project sets, what each component carries, wh
 | `lighting.shaft_steps` | `16` | steps of the light-shaft and beam march (0..32). 0 turns shafts and beams off — `docs/atmosphere.md` ▸ Light shafts |
 | `lighting.lod_bias` | `1` | levels of detail (0.125..8): above 1 keeps the detailed level further out, below 1 drops it sooner |
 | `lighting.cull_pixels` | `1` | an object smaller than this on screen (px, 0..16) is not drawn; 0 never culls for size |
-| `lighting.room_fit` | `true` | the sun's last cascade covers the drawn room when the room is the smaller (Big rooms) |
+| `lighting.region_fit` | `true` | the sun's last cascade covers the drawn region when the region is the smaller (Big rooms). `room_fit`, its old name, is still read |
 | `lighting.texture_fetches` | `6` | material images fetched at once (1..32) — Texture streaming |
+| `lighting.asset_fetches` | `8` | meshes and materials fetched at once (1..32); `?assetfetches=N` for one run — Room-by-room streaming |
 | `lighting.texture_decodes` | `6` | material images decoded at once (1..32); a fetch slot is freed once the body is in — Texture streaming |
+| `lighting.decode_worker` | `true` | material images decoded in a worker, off the page's thread (`false`: on the page, as before; `?decodeworker=0` for one run) — Texture streaming |
+| `lighting.near_rooms` | `whole` | what a room near but not drawn gets: `whole`, or `first_sight` (meshes, materials and base maps) — Rooms ahead |
 | `lighting.mip_near` | `6` | metres: a material whose nearest drawn use is past 1.5× this keeps only its lower mips (0 = off, every material whole) — Mip residency |
 | `lighting.texture_budget_mb` | `1024` | MB of every texture resident at once, materials' and meshes' own; over it unused ones go first and the farthest step down (0 = no budget) — Mip residency |
 | `lighting.texture_release_s` | `30` | seconds: a material no drawn room (or room one portal away) has used for this long is let go (the editor's settings take 0..3600) |
 
-Editor: Project ▸ Settings ▸ LIGHTING edits every key but `shaft_steps` and `room_fit` (set
+Editor: Project ▸ Settings ▸ LIGHTING edits every key but `shaft_steps` and `region_fit` (set
 those in `project.json`); the server clamps each key to the ranges above. The viewport switches
 at once, so what you author is what ships. **WebGL2 always draws the simple
 model** (it logs once that it is doing so; What WebGL2 leaves out, below). Game code may ask `world_lighting_model()` (0 / 1);
@@ -102,9 +105,17 @@ A change takes effect on the next drawn frame and is saved at once.
 | `cascade_size` | -1, 256..4096 | the sun's cascades, px (`lighting.cascade_size`) |
 | `shafts` | -1, 0..32 | the shaft and beam march steps (`lighting.shaft_steps`); 0 is no shafts or beams |
 | `particles` | 0..2000 (milli) | particle density: every emitter's rate and every burst (a burst of one stays one; 0 is none) |
-| `frame_cap` | 0, 15..240 | frames a second; 0 is the display's own rate (the browser's vsync) |
+| `frame_cap` | 0, 15..240 | frames a second, as near as the display can keep evenly (below); 0 is the display's own rate (the browser's vsync) |
 | `shading` | 0 / 1 | 1 full: metals reflect the room, sheen, clearcoat (▸ The ambient's reflection, sheen and clearcoat). 0 simple: the ambient as it was before them, no sheen lobe, no clearcoat. The advanced model only |
 | `ssao` | 0 / 1 | screen-space ambient occlusion (▸ Ambient occlusion): creases and a prop's foot darken the ambient. The advanced model only |
+
+**A cap is kept in whole refreshes** (2026-12-16, `capPacer` in `shell/game.html`). Every picture stays up for the same
+number of the display's refreshes: the fewest whose rate is at most 1.26 times the cap. A cap of 60 is 55 a second at
+165 Hz (3 refreshes), 72 at 144, 60 at 120 and 240, 75 at 75; a cap of 90 is 82.5 at 165. Kept by the clock instead,
+60 at 165 Hz left a quarter of the pictures up for 12 ms and the rest for 18, which shows as a shake in every turn, and
+a 60.1 Hz display dropped a frame every ten seconds or so. The refresh is learnt from the callbacks, so a window moved to
+another display follows; with no rhythm to learn, the cap is a rate. `blissGraphics.pace` says what is in force.
+`tests/e2e_frame_pace.js` checks it on 20 simulated displays and on the real one.
 
 ### The presets
 
@@ -126,15 +137,31 @@ The first time a game runs on a device (nothing saved), the player page picks a 
 what it can see:
 - **Low:** no WebGPU (the WebGL2 fallback), a software adapter, a phone or tablet, or 2 GB of memory or less;
 - **Medium:** an integrated GPU (the adapter's vendor or description: Intel, Qualcomm, ARM, Adreno,
-  Mali), or 4 cores or fewer, or 4 GB of memory or less;
+  Mali; or a laptop's built-in Radeon, told by its model name), or 4 cores or fewer, or 4 GB of memory or less;
 - **High:** anything else (a discrete or Apple GPU). Ultra is never picked (it is left for tools and tests).
+
+**A built-in Radeon** (2026-12-17): WebGPU names an AMD GPU only by vendor and architecture ("amd",
+"rdna-2"), the same for a laptop's small built-in chip as for a desktop card, so such a laptop started on
+High at about 25 fps (a Radeon 610M: about 40 ms a frame) until the benchmark stepped it down. The page
+reads the GPU's model from the WebGL2 renderer string (`BlissWebGPU.adapterInfo.renderer`, kept only when
+it names the WebGPU adapter's vendor): "Radeon(TM) Graphics", "Radeon 610M" (a number and M) and "Radeon
+Vega 8 Graphics" are built in; "Radeon RX ..." and "Radeon Pro ..." are not.
+
+**The GPU in use** is `blissGraphics.adapter` (`{ vendor, architecture, name, builtIn }`). A laptop with
+two GPUs may run the browser on the built-in one whatever the page asks for (the WebGPU
+`powerPreference` changes nothing there, and which one it gets can change from one start of the browser
+to the next). A Settings screen can show the name, and on a built-in GPU the player's way out,
+`blissGraphics.twoGpusHint` (Windows' Graphics settings, the browser on High performance). The details
+report (▸ shipping.md, Copy details) has a **Graphics** line: the GPU, the tier and why it was picked, the
+benchmark's steps, the render scale, the cap and the display's step.
 
 Then, about 1.5 s into the game and once its frames have **settled** (two 30-frame windows in a
 row within 20% of each other, so the start room's waking spike is past; 4 s at most), it
 **benchmarks** the choice: 90 drawn frames. It steps one preset down, and measures again (at most
 twice), only when **both** of these hold:
 - the frames average more than 1.3 times the frame the cap or the display wants;
-- the **GPU's own time** (the renderer's pass timestamps, median per frame) is over 0.8 of that frame.
+- the **GPU's own time** (the renderer's pass timestamps, median per frame) is over 0.8 of that frame, and at least half of
+  the frames' own length (the GPU is what they wait for).
 
 Slow frames with the GPU under budget are the CPU's (the simulation, scripts, a busy machine): the
 preset stays, since fewer pixels or shadows would not make them faster. A strong GPU on a busy CPU therefore does not
@@ -152,9 +179,10 @@ GPU's time, for tests and debugging; `null` clears it.
 ### Dynamic resolution and the frame cap
 
 The **controller** watches the interval between drawn frames (an average over about 10 frames). It
-compares that with the display's frame (the fastest interval seen) or the cap's, every half second:
-- over 1.25 times the target **and** the GPU over 0.8 of it: the scale drops 15% (not below
-  `dyn_min`), and it waits 3 s before climbing;
+compares that with the display's frame (the fastest interval seen) or the cap's (as kept, in whole refreshes), every half second:
+- over 1.25 times the target **and** the GPU over 0.8 of it and over half of the frame: the scale drops 15% (not below
+  `dyn_min`), and it waits 3 s before climbing. After a climb that did not last 10 s it waits twice as long each time, up
+  to a minute: each step makes the render targets anew;
 - under 1.08 times the target, **or** the GPU under 0.55 of it: the scale climbs 8% (not above
   `render_scale`).
 
@@ -321,8 +349,8 @@ the look of each value and the measured cost are in `docs/atmosphere.md` ▸ Bea
 | `exposure` | 1000 | 50..8000 | scales the frame before tone mapping |
 | `shafts` | 0 | 0..4000 | the sun seen in the air (`docs/atmosphere.md` ▸ Light shafts) |
 
-An `Atmosphere` replaces the advanced fields with its keys' (`docs/atmosphere.md`); a room's
-`RoomMood` then grades them (below).
+An `Atmosphere` replaces the advanced fields with its keys' (`docs/atmosphere.md`); a region's
+`RegionGrade` then grades them (below).
 
 **MeshRenderer** gains `material` (string: a material asset's name; empty = the mesh's own,
 see below), `cast_shadows` (1000), `variant` (milli like every field: 1000 = variant 1, up to
@@ -331,14 +359,15 @@ see below), `cast_shadows` (1000), `variant` (milli like every field: 1000 = var
 `world_mesh_material(entity, name)` (`""` goes back to the authored one) — the authored field
 is the level data, as with tint.
 
-### A room's mood — `RoomMood`
+### A region's grade — `RegionGrade`
 A scene has one day: the `Atmosphere`'s keys (or the scene's Environment) give the ambient, the
-fog and the exposure. A room used to have no look of its own under that day except through its
-lamps. Its own Environment is ignored while an Atmosphere drives the day, so a warm room and a cold
-one shared the same light, and a room whose lamps were out went to black.
+fog and the exposure. A region's own Environment is ignored while an Atmosphere drives the day, so
+without a grade a warm region and a cold one share the same light, and a region whose lamps are out
+goes to black.
 
-A **`RoomMood`** on an object in a room **grades** whatever the day gives while the eye is in
-that room. "In a room" means under the room's Region in the tree, or inside its box. Its fields:
+A **`RegionGrade`** on an object in a region **grades** whatever the day gives while the eye is in
+that region. "In a region" means under the Region in the tree, or inside its box. (It was called
+`RoomMood` until 2026-12; scenes and saves that say so still load.) Its fields:
 
 | field | default | range | |
 |---|---|---|---|
@@ -349,22 +378,22 @@ that room. "In a room" means under the room's Region in the tree, or inside its 
 | `exposure` | 1000 | 50..8000 | multiplies the exposure |
 | `fog_r/g/b`, `fog_density` | 120 110 100, -1 | | replaces the fog when `fog_density` ≥ 0; -1 keeps the day's |
 
-- **The floor is what keeps a room from going black.** A floor of about
-  `40 30 20` (0.04, 0.03, 0.02), a deep warm brown, keeps an unlit room's wood and stone
+- **The floor is what keeps a region from going black.** A floor of about
+  `40 30 20` (0.04, 0.03, 0.02), a deep warm brown, keeps an unlit place's wood and stone
   readable at night, whatever the hour and the lamps. The grade colours
-  only the day's share; the floor adds its own colour, so a violet room stays violet at midnight.
-- **One mood in no room** (not under a Region, not inside any box) is the scene's: it applies
-  wherever no room's mood does. With none, nothing changes.
-- **The eye's room picks it**: the camera's position, by the smallest Region box that holds it.
+  only the day's share; the floor adds its own colour, so a violet region stays violet at midnight.
+- **One grade in no region** (not under a Region, not inside any box) is the scene's: it applies
+  wherever no region's grade does. With none, nothing changes.
+- **The eye's region picks it**: the camera's position, by the smallest Region box that holds it.
   A portal's fade covers the change, so the grade switches rather than blends.
 - It is presentation like every light: not hashed, never on the wire, and nothing the sim
   decides may read it. The **advanced model** reads it; the simple model has no ambient to grade.
-- Cost: one pass over the moods per frame (a few per scene).
+- Cost: one pass over the grades per frame (a few per scene).
 
-Verified by `bliss_smoke` ("mood OK": each room's grade, the scene's, none when off, on top of an
-Atmosphere's day, tick hash untouched) and `tests/e2e_mood.js` (Edge). The e2e checks that the
-mood turns a grey crate violet, that the room next door is untouched, the inspector, and the
-published player page.
+Verified by `bliss_smoke` ("grade OK": each region's grade, the scene's, none when off, on top of an
+Atmosphere's day, a scene and a save with the old name, tick hash untouched) and `tests/e2e_region_grade.js` (Edge). The e2e checks that the
+grade turns a grey crate violet, that the region next door is untouched, the inspector, and the
+published player page, from a scene written with the old name.
 
 Editor: the asset browser's Environment folder has light presets — **Candle** (a small warm
 flickering point light with a shadow), **Point Light**, **Spot Light**, **Lamp Beam** (a
@@ -408,7 +437,7 @@ A JSON file in the project's `assets/` beside the meshes and images it names:
 | `orm_map` | `""` | glTF packing: **R occlusion, G roughness, B metal** |
 | `roughness`, `metallic` | `0.85`, `0` | 0..1, multiplied by the map's G / B |
 | `occlusion_strength` | `1` | 0..1: how much the map's R darkens ambient (0 for a map with no occlusion in R) |
-| `emissive`, `emissive_strength`, `emissive_map` | `[0,0,0]`, `1`, `""` | added after lighting, before fog; above white it blooms |
+| `emissive`, `emissive_strength`, `emissive_map` | `[0,0,0]`, `1`, `""` | added after lighting, before fog; above white it blooms. A material that names a glow map does not glow until that map is in |
 | `emissive_sky` | `0` | 0..1: how much the glow follows **the sky's colour now** (an Atmosphere's hour, or the Environment's sky), multiplied in linear light. `1` for a translucent window pane lit by the sky: pale at noon, warm at dusk, a faint cool note at midnight. The sky's linear value at a pale noon is about 0.8, at midnight about 0.01, so author `emissive_strength` for noon. `0` (every material until now) glows the same at every hour |
 | `sheen` | unset | 0..1: cloth and leather's soft grazing glow, a lobe per light (Charlie) and the ambient rim. **Unset** keeps the old look: only the simple model's ambient rim, and none on a metal |
 | `sheen_tint` | `1` | 0..1: the sheen's colour, white (0) to the base colour (1) |
@@ -422,7 +451,7 @@ A JSON file in the project's `assets/` beside the meshes and images it names:
 | `emissive_variants` | `[]` | `[[r, g, b, strength], …]` by variant: that variant's emissive colour and strength, replacing `emissive` / `emissive_strength` (with an emissive map, it tints the map's glow; without one, the whole surface glows). Up to 4096 entries |
 | `atlas` | none | `[cols, rows]` (each 1..64): every layer of every map is a grid of tiles, one variant per tile — see **Atlases**. `[1, 1]` is none |
 | `atlas_pad` | `0` | texels of edge-extended padding around each tile; caps the mip level so tiles never bleed |
-| `cast_shadows` | `true` | `false`: never drawn into a shadow map (glass, a flame). On top of `MeshRenderer.cast_shadows` per object. The importer writes `false` for transparent and emissive-dominant glTF materials |
+| `cast_shadows` | `true` | `false`: never drawn into a shadow map (glass, a flame). On top of `MeshRenderer.cast_shadows` per object. A mesh casts until its `.bmat` is in; when the `.bmat` says otherwise the lamps' maps are drawn again (`bliss/tests/late_glass_shadow_test.js`). The importer writes `false` for transparent and emissive-dominant glTF materials |
 
 Images: PNG / JPEG / WebP in the project's `assets/` (base and emissive are read as sRGB,
 normal and ORM as data). Unknown keys are kept and ignored (the importer writes `source`).
@@ -789,7 +818,7 @@ occlusion** darkens the ambient where geometry crowds it:
 - **Ambient only.** It scales the hemisphere ambient, the bounce fill and the ambient's reflection
   (`envS`/`envC`). **Lamps, the sun and emissive are untouched**: a lamp's own light in a crease
   is the lamp's shadow's business, not the AO's.
-- **The floor is kept.** A room's mood sets an ambient floor (`RoomMood`, the darkest the player
+- **The floor is kept.** A region's grade sets an ambient floor (`RegionGrade`, the darkest the player
   ever sees): occlusion never takes the ambient under it, so a dark corner still reads.
 - **Presets.** Graphics key `ssao` (0/1): off on **Low**, on at Medium, High and Ultra. It is the
   engine's choice, by tier (▸ Graphics quality), not a player setting.
@@ -801,7 +830,7 @@ occlusion** darkens the ambient where geometry crowds it:
 Verified by `tests/e2e_ssao.js` (Edge, the published player page):
 - the floor at a box's foot is darker than open floor with AO on, and the same with it off;
 - a scene lit by a lamp alone reads the same on or off (the AO touches the ambient only);
-- under a mood's ambient floor the crease stays at or above the floor.
+- under a grade's ambient floor the crease stays at or above the floor.
 
 ### Specular anti-aliasing
 A glossy surface seen at a distance covers many bumps per pixel, and a highlight that lands on
@@ -1171,11 +1200,26 @@ and most objects drew without their images. It was intermittent, depending on ho
 requests drained. Both shells now stream:
 
 - **One queue for every image** (`rhi_lighting.js`). At most `texture_fetches` (6) are in flight
-  at a time. The rest wait their turn by priority: what is on screen this frame, then the awake
-  rooms, then the rooms one portal away; base maps go before the other maps. A refused, dropped
+  at a time. The rest wait their turn by priority: the base maps of what is on screen this frame,
+  then of everything else in the awake rooms; then those rooms' other maps, on screen first; then
+  the rooms one portal away, base maps first. So a drawn room has its colours all round before
+  anything in it gets its detail (2026-12-16). A refused, dropped
   or overloaded request (no status, 408, 429, 5xx) is retried with backoff, up to five times.
   A 404 is not retried. A layer that still fails keeps its place, filled from the first good
   image so later variants do not slide, and the warning names the file.
+- **Decoded in a worker** (2026-12-17, `decode_worker`). Entering a room, most of a slow frame's
+  extra time was the page's own tasks between frames while 20-37 MB of maps a frame landed: the
+  decoder's frames copied out as bytes, and the promise work around them. One worker now does the
+  decode and the copy (RGBA bytes, the YUV planes of a JPEG or lossy WebP, or an ImageBitmap where
+  the browser gives no bytes) and sends the result back by transfer; the page gets the same images
+  as before. What is decoded next is still the page's choice: the worker is handed one map per free
+  decode slot (`texture_decodes`), so a priority changed while bytes wait still counts. A closed
+  image's bytes go back to the worker's pool. A browser with no `ImageDecoder` in a worker, or a
+  worker that fails, leaves the page to decode as before. `BlissLighting.streamStats().imagePath.worker`
+  counts the maps done, failed and in flight.
+  The worker's memory is the app's: `BlissDiag.appMemory()` counts it among the caches
+  (`lighting.decodeWorker`). That is its buffer pool, up to 64 MB, as of its last reply plus what was given back since,
+  and the files sent to it and not yet answered. The page's own pool is `lighting.bufPool`.
 - **Only what a drawn room uses.** `bliss_render_material_wants` (C++, `shell/render_stream.inc`)
   lists the materials of every MeshRenderer (its `material`, else its mesh's own `.bmat`) and
   Decal:
@@ -1183,7 +1227,7 @@ requests drained. Both shells now stream:
   - priority 1: in a dormant room one engine `Portal` away, or a room the game names with
     `world_render_prefetch_region(region, on)` (for games whose doors are their own components).
 
-  A shell asks for the list every 8 frames. A material is fetched the first time it is wanted,
+  A shell asks for the list every 8 frames, or every 150 ms when frames are slow. A material is fetched the first time it is wanted,
   and released (its GPU textures destroyed) once nothing has wanted it for
   `texture_release_s` (30 s). Until its images arrive, a material draws with its colours and
   no maps.
@@ -1218,6 +1262,12 @@ requests drained. Both shells now stream:
   - Decals, sprites and particles are not counted.
   - Native shells, the editor and the WebGL2 fallback answer true.
   - `BLISS_VIEW.why` in the page names the first thing the last judging missed.
+- **Are the regions in?** `world_regions_ready(&done, &total)` asks the same of everything the drawn regions
+  want, whichever way the camera looks: a player let in will turn round. It counts meshes and
+  materials (a material is in with its base map, and those of its regions), so a game can show
+  progress. The counts are 0 until the first judging after a load. A file that failed, or that no
+  index names, is not waited for. Ask every frame, and give up after a while.
+  `BLISS_REGIONS` in the page has `why`, `done` and `total`.
 - **Presentation only.** It reads the regions' awake flags and writes nothing back, and each peer
   loads what its own camera needs.
 
@@ -1345,7 +1395,15 @@ rooms are predicted by the region boundary's own rule.
   - one that has just come one portal near, behind them;
   - clips go to the audio clip queue (`bliss_audio.js`). The scene prewarm also decodes only
     drawn and near rooms' clips; a clip further off loads when it is first played.
-- **Missing assets.** A mesh not loaded yet draws as nothing (`glMeshFor` gives -1). A material
+- **Within a priority, the biggest on screen first** (2026-12-18). `bliss_render_asset_dist` gives
+  each listed mesh its nearest use, in the mesh's own units (distance over scale). The page divides
+  that by the mesh's reach from the index's `mesh_info`, and the asset queue takes the meshes fewest
+  radii away first: a room's walls and bookcases before the books on them. Materials keep their
+  place ahead of the meshes. A mesh waiting in the queue moves when the player comes much nearer.
+  The export orders each room's meshes by reach too, the largest first, so a room's first pack
+  holds what fills the view.
+- **Missing assets.** A mesh not loaded yet draws as nothing and casts no shadow (`glMeshFor` gives
+  -1). The editor draws the placeholder cube for it instead, so an author sees what is missing. A material
   draws with its colours and no maps until its images stream in. A late mesh is drawn from the
   frame it arrives (the mesh cache, LODs and cube shadows are refreshed).
 - **`window.BLISS_STREAM`** has the counts (`stats`: requested, loaded, failed, late) and
@@ -1368,6 +1426,22 @@ player with `world_teleport`, has no Portals for the engine to read. It should n
 behind the player's doors with `world_render_prefetch_region(room, true)` and release them on
 leaving. Otherwise a room's assets start loading when the player walks into it.
 
+#### Rooms ahead
+
+`world_render_prefetch_region` names rooms, the likeliest first: the first named is fetched at priority 1,
+the next at 2, and so on, all behind what the drawn rooms want. A new scene forgets them.
+
+With `lighting.near_rooms: "first_sight"` (2026-12-17) a room near but not drawn gets only what it is
+first seen with: meshes, materials and base maps. Its finer maps and sounds are asked for when it is
+drawn, and a static bundle does not fetch its whole block. On one project that is 7 MB of a 33 MB room,
+so several rooms can be ready at once.
+- The base maps are kept small (the far tier, Mip residency) and sharpen on arrival from the same files.
+- A room left keeps its finer maps for `texture_release_s`, then only its base maps while it is near.
+- Over 85 % of the texture budget nothing new is started for a room ahead; over the budget its maps go
+  before anything drawn is made coarser, the last named first.
+- A mesh that comes for a room ahead does not redraw the lamps' shadows; they are drawn again once,
+  when the room is.
+
 **Eviction.**
 - Material images are released after `texture_release_s` (30 s) unused, as before.
 - Meshes stay loaded once fetched. They are small next to the images: 24 MB for a 30-room
@@ -1376,6 +1450,47 @@ leaving. Otherwise a room's assets start loading when the player walks into it.
   room).
 
 **Measured:** `docs/shipping.md` ▸ Room by room.
+
+#### Only what the wait is for
+
+The title and a door's black wait for the drawn rooms' meshes, materials and base maps (`world_regions_ready`). While
+such a wait is on, and any of those is queued or on its way (priority 0 or less), nothing else starts (`rhi_lighting.js` ▸
+`holdExtras`, 2026-12-18). A wait is the game asking whether the regions or the view are in (`bliss_regions_asked`,
+`bliss_view_asked`), or the boot until its first such set is in. In ordinary play nothing is held, so the rooms ahead keep
+coming while the player walks. While it holds:
+- not their detail maps, not the rooms ahead, not a room one door away (both queues: priority above 0 waits);
+- not a pack nobody reads from (`static_fetch.js`): on a host without Range, only a pack a waited-for file is read
+  from goes out; the room blocks, the first load's other packs and the detail-map packs wait their turn;
+- not a sound for a room not drawn (`bliss_audio.js`: clips of priority 1 and up).
+
+300 ms after the last of them lands the rest goes on (`bliss:extras-free`), which leaves time for the next look to ask
+for what it names. A wait held 15 s lets the rest go until the next wait begins, so a file that keeps failing holds
+nothing for good. Before this, the line carried the room's detail maps, the rooms ahead and the room blocks beside
+what the wait was for: 12 to 20 s of "Loading" at 25 Mbit/s for 3.7 to 12 MB of it.
+
+**What arrived, in order:** `BlissLighting.arrivals()` (each mesh, `.bmat` and map as it landed: ms, queue, name,
+bytes, priority, ms asked) and `BLISS_STATIC_API.lineLog()` (each pack or span the line carried: ms asked, ms in,
+pack, bytes, how), both on the page clock. `tests/wait_only_test.js` counts the bytes before a wait ends.
+
+#### The app's memory
+
+The memory a game is held to is its own: what this app's code made and holds, counted by that code. The
+browser's own figures are not the measure: not its process totals, and not the JS heap size
+(`performance.memory`), which holds the browser's own parts too. `BlissDiag.appMemory(capMb)` gives it:
+- **Categories, MB:** `wasm` (the memory reserved; it never shrinks), `gpu_textures` and `gpu_buffers`
+  (what the page created), `audio` (decoded clips and those decoding), `packs` (a static bundle's whole
+  packs and kept spans, `BLISS_STATIC_API.heldBytes()`), `caches` (the ArrayBuffers, pixels and images the
+  page's and the engine's caches hold). A cache whose memory the page cannot reach, such as a worker's, gives its
+  getter `{ offHeapBytes }` as its owner counts it.
+- **`total_mb` against `cap_mb`** (the argument, else `window.BLISS_APP_MEM_CAP_MB`), with `over_cap`. With
+  no cap there is no verdict. Each category's own budget (`texture_budget_mb`, the clip cache, the kept
+  spans) is listed under `budgets_mb`.
+- **Complete only with the hooks** (`?memdiag=1`): they count every GPU texture and buffer the page makes.
+  Without them, `gpu_textures` is the materials' and meshes' textures alone, `gpu_buffers` is 0,
+  `complete` is false, and `uncounted` says what is missing. A check of memory runs with the hooks.
+
+`BlissDiag.mem()` and `tools/diag/mem_walk.js` set this beside the browser's process figures, to find what
+the app does not account for. That is a diagnosis, not the measure.
 
 ### Mesh texture residency
 A streamed mesh's own texture (the one in its `.bmesh`, which the simple model draws and the advanced model
@@ -1503,9 +1618,9 @@ same beat, in ticks.
 
 ### Presets (the editor's asset browser ▸ Effects)
 
-- **Ink Lift:** dark motes lifting off a surface. A box of half-size `extent`; they rise
+- **Dark Motes:** dark motes lifting off a surface. A box of half-size `extent`; they rise
   (gravity +0.18), drift and fade over 5 s, 0.04 → 0.025 m.
-- **Green Points:** small green points (#2E6E46) that stay put with a faint glow of their own.
+- **Glow Points:** small points that stay put with a faint glow of their own (green as made: change the colour).
 
 ### ParticleEmitter capacity
 
@@ -1569,7 +1684,7 @@ hiding, showing through, touching objects, nothing left behind).
 
 ## Auto-exposure: the eye adapting
 An interior lit for mood is dark at dawn and in its windowless rooms. Exposure was a fixed number (the day's
-keys, a room's mood), so a dark room stayed dark. **Auto-exposure** meters the picture and brings
+keys, a region's grade), so a dark room stayed dark. **Auto-exposure** meters the picture and brings
 it toward a target, slowly, the way an eye adapts. It is off unless a project turns it on. It
 works under both lighting models and is presentation only.
 
@@ -1589,7 +1704,7 @@ GPU (a 16-byte buffer the composites read), so nothing waits on a readback. The 
 scene is display-referred, so it meters against 2.5 × the key.
 
 **Combining.** The composites multiply three exposures:
-- the scene's own: the day's keys, a RoomMood;
+- the scene's own: the day's keys, a `RegionGrade`;
 - auto-exposure;
 - the grade's (`world_grade "exposure"`).
 

@@ -4655,8 +4655,8 @@
   {
    "mesh": "SM_AtlasStand",
    "pos": [
-    -8.075,
-    5.025,
+    -8.089,
+    5.154,
     0.0
    ],
    "yaw": 70,
@@ -4665,8 +4665,8 @@
   {
    "mesh": "SM_Footstool",
    "pos": [
-    -7.675,
-    3.525,
+    -7.63,
+    3.436,
     0.0
    ],
    "yaw": 90,
@@ -4735,8 +4735,8 @@
   {
    "mesh": "SM_ReadingChair",
    "pos": [
-    -18.425,
-    9.875,
+    -18.348,
+    9.746,
     0.0
    ],
    "yaw": 285,
@@ -4745,8 +4745,8 @@
   {
    "mesh": "SM_ReadingChair",
    "pos": [
-    -18.375,
-    10.925,
+    -18.332,
+    10.992,
     0.0
    ],
    "yaw": 250,
@@ -4895,8 +4895,8 @@
   {
    "mesh": "SM_BayLamp_Shaded",
    "pos": [
-    -9.875,
-    13.125,
+    -9.954,
+    13.138,
     0.0
    ],
    "yaw": 0,
@@ -4915,8 +4915,8 @@
   {
    "mesh": "SM_Footstool",
    "pos": [
-    -9.225,
-    12.425,
+    -9.218,
+    12.345,
     0.0
    ],
    "yaw": 0,
@@ -5255,8 +5255,8 @@
   {
    "mesh": "SM_AtlasStand",
    "pos": [
-    18.075,
-    -8.025,
+    18.089,
+    -8.154,
     0.0
    ],
    "yaw": 250,
@@ -5265,8 +5265,8 @@
   {
    "mesh": "SM_Footstool",
    "pos": [
-    17.675,
-    -6.525,
+    17.63,
+    -6.436,
     0.0
    ],
    "yaw": 270,
@@ -5335,8 +5335,8 @@
   {
    "mesh": "SM_ReadingChair",
    "pos": [
-    -6.125,
-    9.675,
+    -6.254,
+    9.598,
     0.0
    ],
    "yaw": 195,
@@ -5345,8 +5345,8 @@
   {
    "mesh": "SM_ReadingChair",
    "pos": [
-    -5.075,
-    9.625,
+    -5.008,
+    9.582,
     0.0
    ],
    "yaw": 160,
@@ -5441,6 +5441,26 @@
    ],
    "yaw": 70,
    "note": "dressing (auto)"
+  },
+  {
+   "mesh": "SM_Stair_Spiral_Iron_Lip",
+   "pos": [
+    18.6,
+    -11.0,
+    3
+   ],
+   "yaw": 144,
+   "note": "the spiral's top tread to the 6 m deck: the 0.45 m between them closed"
+  },
+  {
+   "mesh": "SM_Stair_Spiral_Iron_Lip",
+   "pos": [
+    -18.6,
+    11.0,
+    3
+   ],
+   "yaw": -36,
+   "note": "the spiral's top tread to the 6 m deck: the 0.45 m between them closed"
   }
  ],
  "portals": [

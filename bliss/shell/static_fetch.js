@@ -41,6 +41,10 @@
   // every member read, in order: [path, pack, offset, length] (a host without Range fetches whole packs, so
   // which packs a first load needs is a function of this list and the layout; tests/static_boot.js --reads)
   stats.reads = [];
+  // WHAT THE LINE CARRIED, IN ORDER (2026-12-18; BLISS_STATIC_API.lineLog()): [ms asked, ms in (page clock), pack, bytes,
+  // 'whole' | 'range' | 'heal']: every pack or span fetched, whatever the page then read of it. The first 5,000.
+  const LINE = [];
+  const line = (t0, name, bytes, how) => { if (LINE.length < 5000) LINE.push([Math.round(t0), Math.round(performance.now()), name, bytes, how]); };
   window.BLISS_STATIC_STATS = stats;
   // THE BUILD IS GONE: what this page asks for is no longer on its host
   const GONE = { is: false, why: '' };
@@ -94,12 +98,14 @@
       let back = false;
       try {
         // (one byte, where the host answers ranges: its Content-Range gives the pack's size; else the pack itself)
+        const t0 = performance.now();
         const r = await realFetch(at(name), range ? { cache: 'no-store', headers: { Range: 'bytes=0-0' } } : { cache: 'no-store' });
         if (r.status === 206) { const t = /\/(\d+)\s*$/.exec(r.headers.get('Content-Range') || ''); await r.arrayBuffer(); back = !size || !t || +t[1] === size; }
         else if (r.ok) {
           const all = await r.arrayBuffer();
+          line(t0, name, all.byteLength, 'heal');
           back = size ? all.byteLength === size : all.byteLength > 0;
-          if (back) { stats.wholePacks++; whole.set(p, Promise.resolve(all)); }
+          if (back) { stats.wholePacks++; whole.set(p, Promise.resolve(all)); held.set(p, all.byteLength); }
         } else if (isMissing(r.status) && !(await buildServed())) { setGone(name); break; }
       } catch (e) { /* not reached: asked again */ }
       if (back) {
@@ -126,26 +132,84 @@
   let range = cfg.range === false ? false : null;
   let probe = null;
   const whole = new Map();                           // pack -> Promise<ArrayBuffer>
+  const held = new Map();                            // pack -> its bytes, once in (BLISS_STATIC_API.heldBytes: the app's memory)
 
-  // a whole pack, checked; `r`: an answer already on its way (a host that ignored Range)
-  function wholePack(p, r) {
+  // WHOLE PACKS, IN TURN (2026-12-16; docs/shipping.md ▸ Whole packs, in turn). A room's packs all asked for at once share
+  // the line, so the first one, which holds what is drawn first, comes no sooner than the last. At most PACKS_MAX are on
+  // their way; the rest wait, and the next one is, in this order:
+  //   0  a pack outside the first load that the page reads a file of now (these may be PACKS_URGENT on their way);
+  //   1  the first load's packs, in the order the export laid them out, whoever asks: a clip asked for early does not
+  //      bring the last of them before the meshes;
+  //   2  a pack of which the page reads only files it marked { priority: 'low' } (a material's detail maps);
+  //   3  a drawn room's pack that nothing reads yet, 4 a next room's;
+  //   5  the first load's, once a room that is no start room is drawn (a save continued elsewhere) and nothing reads them.
+  const PACKS_MAX = Math.max(1, +cfg.packs_at_once || 3), PACKS_URGENT = PACKS_MAX + 2;
+  const turns = new Map();                           // pack -> { go, seq, read, low, room }: waiting for its turn
+  let packsActive = 0, turnSeq = 0, elsewhere = false;
+  stats.packsAtOnce = 0;
+  function turnOf(p, w) {
+    const first = p < ((D && D.first_packs) || 0);
+    if (first && (w.read || !elsewhere)) return 1;
+    if (w.read) return 0;
+    if (w.low) return 2;
+    return first ? 5 : w.room > 0 ? 4 : 3;
+  }
+  // ONLY WHAT THE WAIT IS FOR (2026-12-18; rhi_lighting.js > holdExtras): while the drawn rooms' own files are still coming,
+  // a pack goes out only when a file in it is read (turns 0 and 1 asked by a read); the rest wait, then go on in their turn
+  const holding = () => { try { return !!(window.BLISS_HOLD_EXTRAS && window.BLISS_HOLD_EXTRAS()); } catch (e) { return false; } };
+  stats.packsHeld = 0;
+  function nextPacks() {
+    while (turns.size && packsActive < PACKS_URGENT) {
+      let best = -1, b = null, bt = 9;
+      const hold = holding();
+      for (const [p, w] of turns) {
+        if (hold && !w.read) { if (!w.heldOnce) { w.heldOnce = true; stats.packsHeld++; } continue; }
+        const t = turnOf(p, w);
+        if (t < bt || (t === bt && (t === 1 ? p < best : w.seq < b.seq))) { best = p; b = w; bt = t; }
+      }
+      if (best < 0) return;
+      if (bt > 0 && packsActive >= PACKS_MAX) return;
+      turns.delete(best);
+      packStarts();
+      b.go();
+    }
+  }
+  function packStarts() { packsActive++; if (packsActive > stats.packsAtOnce) stats.packsAtOnce = packsActive; }
+  function packEnds() { packsActive--; nextPacks(); }
+  // who wants a waiting pack: 'read', 'low', or a room's prefetch (its prio)
+  function wanted(p, how) {
+    const w = turns.get(p);
+    if (!w) return;
+    if (how === 'read') w.read = true; else if (how === 'low') w.low = true; else w.room = Math.min(w.room, how);
+  }
+  // a whole pack, checked; `r`: an answer already on its way (a host that ignored Range), which waits for no turn
+  function wholePack(p, r, how = 'read') {
     if (!whole.has(p)) {
-      stats.wholePacks++;
       const name = cfg.packs[p];
       const ask = async () => {
         if (missing.has(p)) return 'bad';
+        const t0 = performance.now();
         const q = r || await realFetch(at(name));
         r = null;
         if (isMissing(q.status)) return 'bad';
         if (!q.ok) throw new Error(name + ': HTTP ' + q.status);
         const b = await q.arrayBuffer();
+        line(t0, name, b.byteLength, 'whole');
         return sizeOf(p) && b.byteLength !== sizeOf(p) ? 'bad' : b;
       };
-      const got = insist(name, ask);
+      let turn = null;
+      if (r) packStarts();
+      else turn = new Promise(go => turns.set(p, { go, seq: turnSeq++, read: false, low: false, room: 9 }));
+      const fetched = () => { stats.wholePacks++; return insist(name, ask).finally(packEnds); };
+      const got = turn ? turn.then(fetched) : fetched();
       whole.set(p, got);
+      got.then(b => { if (whole.get(p) === got && b && b.byteLength) held.set(p, b.byteLength); }, () => {});
       // a failure is not kept: the next read asks again (a pack of a build that is gone: not asked for again)
-      got.catch(e => { if (e.buildGone) missing.add(p); if (whole.get(p) === got) whole.delete(p); });
+      got.catch(e => { if (e.buildGone) missing.add(p); if (whole.get(p) === got) { whole.delete(p); held.delete(p); } });
     }
+    wanted(p, how);
+    // (after this round of asking: a room's packs, or a frame's files, are all in line before the first is picked)
+    if (turns.size) Promise.resolve().then(nextPacks);
     return whole.get(p);
   }
   // [off, off + len) of a pack by Range: the bytes, or null when the host does not do ranges as asked (then
@@ -154,11 +218,13 @@
     const name = cfg.packs[p];
     return insist(name, async () => {
       if (missing.has(p)) return 'bad';
+      const t0 = performance.now();
       const r = await realFetch(at(name), { headers: { Range: 'bytes=' + off + '-' + (off + len - 1) } });
       if (r.status === 206) {
         const total = /\/(\d+)\s*$/.exec(r.headers.get('Content-Range') || '');
         if (total && sizeOf(p) && +total[1] !== sizeOf(p)) return 'bad';
         const b = await r.arrayBuffer();
+        line(t0, name + '@' + off, b.byteLength, 'range');
         if (b.byteLength === len) { range = true; return b; }
         range = false;                               // a 206 of another length: trust nothing partial
         return null;
@@ -212,6 +278,7 @@
   const PREFETCH_MAX = 2;
   let pinflight = 0;
   function pump() {
+    if (holding()) return;                           // (a read pulls its own piece meanwhile)
     while (now.length && pinflight < PREFETCH_MAX) { const [p, off, len] = now.shift(); fetchSpan(p, off, len, true); }
     while (!now.length && later.length && inflight === 0 && memberInflight === 0) {
       const [p, off, len] = later.shift();
@@ -258,9 +325,11 @@
     const list = d.rooms && d.rooms[room];
     if (!list) return false;
     stats.roomPrefetches++;
+    if (!(prio > 0) && !(cfg.boot_rooms || []).includes(room)) elsewhere = true;
     for (const [p, off, len] of list) {
+      if (whole.has(p)) wanted(p, prio > 0 ? prio : 0);
       if (whole.has(p) || bad.has(p) || spanOf(p, off, len)) continue;
-      if (range === false) { wholePack(p).catch(() => null); continue; }
+      if (range === false) { wholePack(p, null, prio > 0 ? prio : 0).catch(() => null); continue; }
       for (const [q, o, l] of pieces(d, p, off, len)) {
         if (spanOf(q, o, l)) continue;
         (prio > 0 ? later : now).push([q, o, l]);
@@ -269,7 +338,10 @@
     pump();
     return true;
   }
-  window.BLISS_STATIC_API = { prefetch, stats, get gone() { return GONE.is; } };
+  // what this script holds in memory: whole packs (a host without Range keeps them all) and the kept spans, against their budget
+  function heldBytes() { let packs = 0; for (const b of held.values()) packs += b; return { packs, spans: spanBytes, spanBudget: budget }; }
+  window.addEventListener('bliss:extras-free', () => { nextPacks(); pump(); });
+  window.BLISS_STATIC_API = { prefetch, stats, heldBytes, lineLog: () => LINE.slice(), get gone() { return GONE.is; } };
   // THE START ROOMS AT ONCE (2026-11-28; docs/shipping.md ▸ Boot): the export names them, so their
   // blocks are read now, while the wasm compiles and the engine starts, instead of once the start
   // scene is built and asks (game.html ▸ streamPrefetchRooms then finds them here)
@@ -283,9 +355,9 @@
     for (const room of rooms) { stats.bootRooms++; prefetch(room, 0).catch(() => {}); }
   })();
 
-  async function bytesOf(p, off, len) {
+  async function bytesOf(p, off, len, how) {
     if (bad.has(p) && !whole.has(p) && !spanOf(p, off, len)) throw new Error(cfg.packs[p] + ': not ready on the host yet');
-    if (whole.has(p)) return (await whole.get(p)).slice(off, off + len);
+    if (whole.has(p)) return (await wholePack(p, null, how)).slice(off, off + len);
     let s = spanOf(p, off, len);
     if (!s && range && pull(p, off, len)) { s = spanOf(p, off, len); stats.pulled = (stats.pulled || 0) + 1; }
     if (s) {
@@ -293,7 +365,7 @@
       if (b) { s.used = performance.now(); stats.spanReads++; return b.slice(off - s.off, off - s.off + len); }
     }
     if (range === null) {
-      if (probe) { await probe.catch(() => null); return bytesOf(p, off, len); }
+      if (probe) { await probe.catch(() => null); return bytesOf(p, off, len, how); }
       // the first request finds out alone; if it fails outright the next caller probes again
       probe = ranged(p, off, len);
       const b = await probe.finally(() => { if (range === null) probe = null; });
@@ -303,7 +375,7 @@
       const b = await ranged(p, off, len);
       if (b) { stats.ranged++; return b; }
     }
-    return (await wholePack(p)).slice(off, off + len);
+    return (await wholePack(p, null, how)).slice(off, off + len);
   }
   async function gunzip(buf) {
     if (typeof DecompressionStream === 'undefined')
@@ -325,7 +397,7 @@
     if (!m) return realFetch(input, init);           // not in a pack: the host answers (a 404 stays one)
     memberInflight++;
     let buf;
-    try { buf = await bytesOf(m[0], m[1], m[2]); }
+    try { buf = await bytesOf(m[0], m[1], m[2], init && init.priority === 'low' ? 'low' : 'read'); }
     catch (e) {
       if (!(e && e.buildGone)) { heal(m[0]); if (bad.has(m[0])) bad.get(m[0]).files.add(rel); }
       throw e;

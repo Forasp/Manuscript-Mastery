@@ -52,8 +52,8 @@ file, so no host re-encodes it.
 (`docs/lighting.md` ▸ Room-by-room streaming).
 
 **The layout.** The export asks the engine, scene by scene, which room uses each mesh, material
-(with its maps) and clip, and which rooms a Portal joins (`bliss_render_asset_rooms`,
-`bliss_render_room_links`, `bliss_render_room_will_wake`). Then:
+(with its maps) and clip, and which rooms a Portal joins (`bliss_render_asset_regions`,
+`bliss_render_region_links`, `bliss_render_region_will_wake`). Then:
 - every file goes with the nearest room that uses it, counted in portals from the start scene's
   awake rooms; what is under no room counts as the start;
 - among rooms equally far, or where a game joins its rooms by doors of its own and the scene has
@@ -68,7 +68,7 @@ file, so no host re-encodes it.
   rooms' own reads are done.
 - Fetched spans are kept under a budget (`export.cache_mb`, default 96 MB), least recently read
   dropped first.
-- A host without Range is read in whole packs, as before.
+- A host without Range is read in whole packs (▸ Whole packs, in turn).
 
 **Measured.** A real game's 30-room level (262 MB bundle), in Edge from
 `tools/static_server.js` throttled to 25 Mbps and 40 ms RTT (`tests/stream_measure.js`, CDP
@@ -119,7 +119,7 @@ the median of each step.
   - Reading every piece at once took all six connections Edge gives a host, and the start scene's
     own read queued behind them (8.5 s at 25 Mbps).
 - **The render stream's exports compose the world once per change.** `bliss_render_asset_wants`,
-  `bliss_render_room_wanted` and the export's queries each ran `update_world()` on every call. The
+  `bliss_render_region_wanted` and the export's queries each ran `update_world()` on every call. The
   audio prewarm called one per AudioSource, which cost 168 ms on the house. They now share one
   composition, keyed on the frame, the tick, the object count and the world's own compose count
   (`wants_compose`, `shell/render_stream.inc`).
@@ -275,12 +275,32 @@ one small file downloads its whole pack, so what a first load costs depends on w
 
 The export lays packs out in sections, and a pack never holds two:
 1. **the boot files:** the wasm, the data pack, the index, the start scene, the fonts;
-2. **the first load:** the files listed in project.json `export.first_load`, in the order a real boot read them, then
-   the sounds the export adds to them (below);
-3. **each room:** the files of one room not in the first two, nearest the start first;
+2. **the first load:** the files listed in project.json `export.first_load` and the sounds the export adds to them
+   (below), in this order: `export.first_load_early` (a title's music); meshes and materials; base maps;
+   `export.first_load_also`. Then, starting a new pack, the other maps and the other sounds. Within each kind, the order
+   a real boot read them;
+3. **each room:** the files of one room not in the first two, nearest the start first: its meshes, materials and base
+   maps, then, starting a new pack, its other maps and its sounds;
 4. **the rest:** what no scene names.
 
 The directory says how many packs the first two take (`first_packs`).
+
+**Why base maps go first (2026-12-16):** without its base map a thing draws as a plain pale shape; without its normal or
+roughness map it only looks flatter. So a room can be shown once the packs up to its base maps are in.
+
+### Whole packs, in turn
+
+On a host without Range, `static_fetch.js` fetches at most 3 packs at a time (2 more for a pack outside the first load
+that the page is reading a file of). Asked for all at once, they shared the line, and the first came no sooner than the
+last. The next one is, in this order:
+1. a pack outside the first load that the page is reading a file of;
+2. the first load's packs, in the order they are laid out, whoever asks;
+3. a pack read only for files fetched with `{ priority: 'low' }` (detail maps);
+4. a drawn room's other packs, then a next room's;
+5. what is left of the first load, once a room that is not a start room is drawn.
+
+`BLISS_STATIC_STATS.packsAtOnce` is the most there were at a time. `node tests/static_packs_test.js` checks the order
+(no browser, no build).
 
 **The list is recorded, never edited.** Export the project, then:
 
@@ -406,6 +426,7 @@ node bliss/tools/export_static.js --project <name> --engine-dir build/web-ship/b
 | `pack_mb` | the pack size, as `--pack-mb` (which wins over it) |
 | `pack_salt` | any text; empty by default. Changes every pack's name and bytes (▸ A page open across a release) |
 | `first_load` | a project file listing what a first load reads (▸ Packs and the first load) |
+| `first_load_early` | sounds that go before the first load's meshes, such as a title's music: `["audio/title.ogg"]`. Stems that start together must all be here. Needs `first_load` |
 | `first_load_also` | files to pack with the first load that a recorded boot does not read, such as footsteps: `["audio/step_01.ogg"]`. One take of a sound brings its whole numbered set. Needs `first_load` |
 | `cache_mb` | how many MB of fetched room blocks the page keeps (default 96) |
 
@@ -543,7 +564,15 @@ refused:
 - the game, and the build: the project and engine commits and the export time;
 - the time, the browser and its version, the screen;
 - the renderer and the WebGPU adapter (vendor, architecture, device), the WebGL2 renderer;
+- **Graphics**: the GPU in use (its model, and "built-in" for a laptop's integrated one), the tier and why
+  the auto-detect picked it, the first-run benchmark's steps, the render scale, the cap and the display's
+  step (▸ lighting.md, The auto-detect and the benchmark);
 - the JS and engine heaps, the tick, the recent errors and the last 300 log lines.
+
+**On demand** (2026-12-17): `?details=1` on the page shows the report over the running game, with Keep
+playing to close it (nothing is saved, the game goes on), so a player with a slow game can send the same
+report as one with an error. On a built-in GPU it adds the line for a laptop with two GPUs (Windows'
+Graphics settings). A game can open it too: `blissGraphics.details()`.
 
 It is **scrubbed**: query strings and fragments are dropped from every URL (room codes), e-mail
 addresses and long hex tokens are replaced, and lines are cut at 400 characters. It is never sent

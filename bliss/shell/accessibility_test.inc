@@ -4,6 +4,7 @@
 //   1. CAPTIONS: key events show by default and DETAIL ones only in "every sound"; off shows none;
 //      a repeat refreshes the line showing instead of stacking; at most max_lines, the oldest
 //      DETAIL dropped first; they expire on display time and world_caption_end fades one early;
+//      world_caption_next puts a speaker's next words in the place of the last, at full, no second line;
 //      a source to the left, the right, behind and ahead of the camera is marked so;
 //   2. REDUCED MOTION calms the engine's own motion: a flickering light's swing is a quarter as
 //      deep, a particle burst comes out over a third of a second at half speed;
@@ -57,7 +58,30 @@ static int accessibility_test() {
     world_caption_end(id);
     for (int k = 0; k < 30; ++k) bliss_frame(16.0);
     for (int i = 0; i < bliss_captions_count(); ++i) if (!std::strcmp(bliss_caption_text(i), "[a hum, steady]")) return fail("world_caption_end did not fade it");
+    {   // a speaker's next words: the same caption, the same place, no second line and no fading in again; a gone one afresh
+        world_captions_clear();
+        const int first = world_caption("the first words", CAPTION_KEY, 2000, -1);
+        for (int k = 0; k < 30; ++k) bliss_frame(16.0);
+        if (world_caption_next(first, "the next words", 1000) != first || bliss_captions_count() != 1 || std::strcmp(bliss_caption_text(0), "the next words") ||
+            bliss_caption_alpha(0) < 0.999f) return fail("world_caption_next did not take the first one's place");
+        for (int k = 0; k < 80; ++k) bliss_frame(16.0);
+        if (bliss_captions_count() != 0) return fail("world_caption_next kept the first one's time");
+        const int again = world_caption_next(first, "and later", 1000);
+        if (again <= 0 || again == first || bliss_captions_count() != 1) return fail("world_caption_next of a gone caption was not asked for afresh");
+        if (bliss_caption_kind(0) != CAPTION_SPEECH) return fail("a speaker's words are not a SPEECH caption");
+        world_captions_clear();
+        // SPEECH shows as KEY does (the default mode), and the shell may be told it by kind
+        if (world_caption("spoken words", CAPTION_SPEECH, 2000, -1) <= 0 || bliss_caption_kind(0) != CAPTION_SPEECH)
+            return fail("a SPEECH caption did not show in the default mode");
+        if (world_caption("[an odd kind]", 7, 2000, -1) <= 0 || bliss_caption_kind(1) != CAPTION_KEY) return fail("an unknown kind is not KEY");
+        world_captions_clear();
+        world_captions_band(0.98f);
+        if (!bliss_captions_band_held()) return fail("bliss_captions_band_held: the game's band not seen");
+        world_captions_band(0.f);
+        if (bliss_captions_band_held()) return fail("bliss_captions_band_held: still held after world_captions_band(0)");
+    }
     world_captions_set_mode(0);
+    if (world_caption_next(0, "nobody reads this", 1000) != 0) return fail("captions off still showed the next words");
     if (world_caption("[a bell, low]", CAPTION_KEY, 2000, -1) != 0 || bliss_captions_count() != 0) return fail("captions off still showed one");
     world_captions_set_mode(1);
     {   // where from: objects placed around the camera
@@ -194,6 +218,28 @@ static int accessibility_test() {
         r = rec(dim);
         if (std::fabs(r[19] - 19.5f) > 0.01f) return fail("the minimum did not grow with the UI scale");
         g_uisys.set_player_scale(1.f);
+        // the game's presentation floor: drawn under it never, the player's own minimum untouched and not saved
+        g_uisys.solve(1280, 720);
+        {
+            const int req0 = g_req_count;
+            world_ui_set_min_text_floor(15.f);
+            if (g_req_count != req0) return fail("the presentation floor asked the shell to save it");
+            r = rec(dim);
+            if (std::fabs(r[19] - 15.f) > 0.01f || world_ui_min_text_px() != 13.f || bliss_a11y_get(3) != 130)
+                return fail("the presentation floor: not drawn at 15 px, or it changed the player's minimum");
+            g_uisys.set_player_scale(1.5f);
+            g_uisys.solve(1280, 720);
+            r = rec(dim);
+            if (std::fabs(r[19] - 19.5f) > 0.01f) return fail("the player's grown minimum is not the larger floor");
+            g_uisys.set_player_scale(0.5f);
+            g_uisys.solve(1280, 720);
+            r = rec(dim);
+            if (std::fabs(r[19] - 15.f) > 0.01f) return fail("the presentation floor shrank with the UI scale");
+            g_uisys.set_player_scale(1.f);
+            g_uisys.solve(1280, 720);
+            world_ui_set_min_text_floor(0.f);
+            if (bliss_ui_text_floor() != 0.f) return fail("the presentation floor not cleared");
+        }
         world_ui_set_min_text_px(0.f);
         std::printf("accessibility: minimum text — a 9 px label drawn at 13 px, 19.5 px at UI scale 1.5\n");
     }

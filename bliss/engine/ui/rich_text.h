@@ -39,6 +39,7 @@
 // Paragraph attributes: align=left|center|right|justify  indent=N (first line, px)
 //   before=N after=N (px)  lh=1.35 (line height, x size)  drop=N (a DROP CAP N lines tall)
 //   dropcolor=#hex  dropfont=Family  keep=0|1 (widow/orphan control, default 1)
+//   keep_next (a heading: it starts the next page rather than end this one without two lines of what follows)
 // Inline attributes, usable in <p> and in named styles too: b i u size= color= font= w=
 //   ls=0.05 (LETTER SPACING, em of the size in force: -0.5 to 2; a title's, a heading's).
 //

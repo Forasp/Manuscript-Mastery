@@ -124,8 +124,11 @@ const r = L.reporter();
     if (s.requests === 0) r.ok('...and no lock asked for while it is up');
     else r.fail(`...${s.requests} lock request(s) with the card up`);
     await click('Title Card Option 1');
-    if (await until(async () => !(await shown('Title')), 120)) r.ok('click Normal: the title closes and the game begins');
-    else r.fail('click Normal: the title is still up');
+    // (the title stays, "Loading… n%" on the row, until the room behind it is in: 30 s at the most, then it goes anyway)
+    const pressedAt = Date.now(); let gone = false;
+    while (!(gone = !(await shown('Title'))) && Date.now() - pressedAt < 40000) await game.frames(page, 5);
+    if (gone) r.ok(`click Normal: the title closes and the game begins (held ${((Date.now() - pressedAt) / 1000).toFixed(1)} s for the room)`);
+    else r.fail('click Normal: the title is still up 40 s on (its wait gives up at 30 s)');
     if (await until(held, 120)) r.ok(`...and the pointer is locked for play (${(await pl()).requests} request(s))`);
     else r.fail(`...the pointer was never locked (${JSON.stringify(await pl())})`);
     const reqPlay = (await pl()).requests;

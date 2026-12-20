@@ -118,6 +118,7 @@ bool add_hash(i32* arr, int cap, u32 h) {
     return false;
 }
 
+} // namespace
 RoomState* room_state_idx(int room_idx) {
     if (room_idx < 0 || T.room < 0) return nullptr;
     auto& comps = game::W_comps();
@@ -127,6 +128,7 @@ RoomState* room_state_idx(int room_idx) {
     }
     return nullptr;
 }
+namespace {
 
 struct WorldFacts final : Facts {
     int body = -1;                 // >= 0: "knows" asks this body only (a margin note shows to its reader)
@@ -335,7 +337,7 @@ void sleep_to_dawn() {
     sfx(SFX_DAWN, -1, 1500);
     lib->clock_ticks = i32(clock_next_dawn(clock_rules(), lib->clock_ticks));
     const ClockNow now = clock_now_world();
-    message(MSG_INFO, "You sleep, and wake at dawn: day %d.", int(now.day) + 1);
+    message(MSG_PUZZLE, "You sleep, and wake at dawn: day %d.", int(now.day) + 1);
     pet_on_sleep();
 }
 
@@ -350,7 +352,7 @@ void sleep_hours(int hours) {
     if (clock_dawn_between(r, from, to)) sfx(SFX_DAWN, -1, 1500);
     lib->clock_ticks = i32(to);
     const ClockNow now = clock_now_world();
-    message(MSG_INFO, "You sleep %d hours and wake at %02d:%02d, day %d.", hours, int(now.hour), int(now.minute), int(now.day) + 1);
+    message(MSG_PUZZLE, "You sleep %d hours and wake at %02d:%02d, day %d.", hours, int(now.hour), int(now.minute), int(now.day) + 1);
     pet_on_sleep();
     pet_on_waking();
 }
@@ -479,7 +481,7 @@ void apply_effect_list(const Effect* list, int count) {
                 const i32 before = host->bag_slots;
                 bag_grow(bv, fx.target == 1 ? before + fx.amount : fx.amount);
                 if (host->bag_slots > before)
-                    message(MSG_BOON, before ? "Your satchel has room for %d now." : "The satchel holds: room for %d books.", int(host->bag_slots));
+                    message(MSG_GAIN, before ? "Your satchel has room for %d now." : "The satchel holds: room for %d books.", int(host->bag_slots));
                 if (!before && host->bag_slots > 0 && catalog().spellbook.find_spell_hash(fact_hash("satchel")) >= 0) {
                     SpellView sv = spell_view(host);           // its upgrade tree opens (U), quietly: it is no working
                     const i32 h = i32(fact_hash("satchel"));
@@ -702,7 +704,10 @@ void lay_out_mess(LibraryState* lib) {
                     const Vec3fp w = world_pos(ent[i]);
                     const Vec3fp off = bliss::q_rotate(turn, Vec3fp{ w.x - mid.x, fp::from_int(0), w.z - mid.z });
                     const auto* it = state_of<ItemState>(T.item, ent[i]);
-                    clear = room_for(g, fp_milli(to.x + off.x), fp_milli(to.z + off.z)) && !physics().overlaps_static(Vec3fp{ to.x + off.x, probe_y, to.z + off.z }, milli_fp(it ? it->radius : UM(150))) &&
+                    // (each thing of the pile, not its middle alone, 20 cm inside the room's box: a pile drawn by a wall turned one of its
+                    //  books out past the box, behind the Music Room's west wall -- the slice's reach on #236's scene)
+                    const i64 ox = fp_milli(to.x + off.x - c.x), oz = fp_milli(to.z + off.z - c.z);
+                    clear = ox >= -mx && ox <= mx && oz >= -mz && oz <= mz && room_for(g, fp_milli(to.x + off.x), fp_milli(to.z + off.z)) && !physics().overlaps_static(Vec3fp{ to.x + off.x, probe_y, to.z + off.z }, milli_fp(it ? it->radius : UM(150))) &&
                             !near_stair(Vec3fp{ to.x + off.x, probe_y, to.z + off.z }) &&
                             FloorWalk::floored(Vec3fp{ to.x + off.x, floor_walk.mid.y, to.z + off.z }) &&
                             floor_walk.in_reach(Vec3fp{ to.x + off.x, floor_walk.mid.y, to.z + off.z });
@@ -795,6 +800,8 @@ int mark_thrown() {
         auto* it = static_cast<ItemState*>(comps.instance_state(u32(T.item), i));
         // (never in a hand since the scene laid it: what the player has moved, slotted or holds is theirs)
         if (it->cat < 0 || (it->mode != IM_LOOSE && it->mode != IM_FALLING) || (it->flags & (IF_FOUND | IF_SPENT))) continue;
+        // (nor what has not come yet: no shuffle moves it, and a later scene may lay it elsewhere)
+        if (!game::W_entities().active_self(comps.instance_entity(u32(T.item), i))) continue;
         const Authored& a = g_authored[size_t(it->cat)];
         const RoomState* rs = a.known ? state_of<RoomState>(T.room, room_at(a.pos)) : nullptr;
         if (!rs || rs->mess < 500 || rs->mess_run != lib->run_seed) continue;        // (a room this run has not laid: laid by the new way)
@@ -860,7 +867,7 @@ void notes_refresh(int item, int body) {
     }
     if (d.musing && add_hash(lib->musings, MM_MUSING_CAP, fact_hash(d.id))) ++fresh;
     p->reading_notes = i32(mask);
-    if (fresh) { message(MSG_BOON, "A pencilled musing (%d of %d found).", musings_found_count(), cat.musings_total); sfx(SFX_MUSING); sfx(SFX_MUSING_STING, -1, 400); }
+    if (fresh) { message(MSG_GAIN, "A pencilled musing (%d of %d found).", musings_found_count(), cat.musings_total); sfx(SFX_MUSING); sfx(SFX_MUSING_STING, -1, 400); }
 }
 
 // An object's own particle emitter: its child named "<anything> FX" that has one. A child, never a
@@ -1008,7 +1015,7 @@ void refine_fold(int a) {
     Amounts cost;
     cost.add(cat.refine_from, a * cat.refine_rate);
     if (!ledger_try_spend(cost)) {
-        message(MSG_WARN, "Refining %d %s takes %d %s.", a, cat.ledger.name[cat.refine_to], a * cat.refine_rate, cat.ledger.name[cat.refine_from]);
+        message(MSG_WARN | MSG_IN_MENU, "Refining %d %s takes %d %s.", a, cat.ledger.name[cat.refine_to], a * cat.refine_rate, cat.ledger.name[cat.refine_from]);
         return;
     }
     ledger_earn(*reinterpret_cast<Ledger*>(lib->ledger), cat.refine_to, a);
@@ -1218,7 +1225,7 @@ void hint_cmd(int e, int a, int b) {
             set_nibble(lib->steps_paid, a, steps_paid(a) + 1);
         }
         set_nibble(lib->hints_bought, a, k + 1);
-        say(MSG_INFO, "journal.hint.noted", "The next step is noted in the Commonplace Book.");
+        say(MSG_INFO, "journal.hint.noted", "The next step is noted in your journal.");
         sfx_event("ui.click");
         return;
     }
@@ -1294,7 +1301,6 @@ void library_cmd(int op, int e, int a, int b, int c, int d) {
         break;
     case OP_NEW_RUN:                                   // b: bit 0 NG+, bit 1 a set seed
         run_begin(a, (b & 1) != 0, (b & 2) != 0);
-        message(MSG_INFO, "%s, %s seed %u.", (b & 1) ? "New Game Plus" : "A new run", (b & 2) ? "set" : "random", u32(a));
         break;
     case OP_CARRY: {                                   // NG+ carry-over into the exemplar
         PlayerState* h = state_of<PlayerState>(T.player, e);
@@ -1337,7 +1343,7 @@ void library_cmd(int op, int e, int a, int b, int c, int d) {
     case OP_REFINE: {                                  // teja refines into pamor (GDD §4.5)
         if (catalog().refine_rate <= 0 || a <= 0) break;
         if (!at_circulation_desk(e)) {   // AT THE CIRCULATION DESK ONLY (design ruling, 2026-11-28): there it is the desk's use, or Y's Enter
-            say(MSG_INFO, "crafting_panel.refine_away", "Teja is refined at the circulation desk, in the Vestibule.");
+            say(MSG_INFO | MSG_IN_MENU, "crafting_panel.refine_away", "Teja is refined at the circulation desk, in the Vestibule.");
             break;
         }
         refine_fold(a);
@@ -1545,6 +1551,8 @@ void library_sim_tick(u64) {
     ProfLap lap;
     season_ring_tick(lib);
     drop_lid_tick(lib);
+    glass_lid_tick(lib);
+    chair_drawer_tick(lib);
     MM_LAP(lap, "mm.lib.season_ring");
     if (!lib->started) {
         ledger_earn_all(*reinterpret_cast<Ledger*>(lib->ledger), cat.start);
@@ -1685,7 +1693,7 @@ void library_sim_tick(u64) {
             if (it->cat >= 0 && cat.items[it->cat].arrive >= 0 && !(it->flags & IF_ARRIVED)) {
                 if (cond_eval(cat.conds, cat.items[it->cat].arrive, arrivals)) {
                     it->flags |= IF_ARRIVED;
-                    if (cat.items[it->cat].is_book) message(MSG_INFO, "Something has come through the Book Drop: %s.", cat.items[it->cat].name);
+                    if (cat.items[it->cat].is_book) message(MSG_INFO, "Something has come through the Book Drop.");
                 } else if (it->mode == IM_LOOSE) shown = false;
             }
             if (shown && it->cat >= 0 && cat.items[it->cat].seasons && it->mode == IM_LOOSE && !(it->flags & IF_READ) &&
@@ -1843,9 +1851,6 @@ void library_sim_tick(u64) {
         if (r->room_idx >= 0 && r->unlocked && r->restoration >= 100 && r->slots_total > 0) {
             SplitView sv{ lib->split_room, lib->split_tick, MM_SPLIT_CAP };     // a split per room restored
             if (split_record(sv, name_hash(cat.rooms[r->room_idx].id), lib->run_ticks)) {
-                char t[32];
-                run_time_format(lib->run_ticks, game::world_sim_hz(), t, sizeof(t));
-                message(MSG_GAIN, "Split: %s  %s", cat.rooms[r->room_idx].name, t);
             }
         }
         if (r->room_idx >= 0 && r->unlocked) {
@@ -1854,7 +1859,8 @@ void library_sim_tick(u64) {
                 r->milestones |= i32(fresh);
                 const i32 renown = room_milestone_renown(cat.rooms[r->room_idx], fresh);
                 ledger_earn(*reinterpret_cast<Ledger*>(lib->ledger), LK_RENOWN, renown);
-                message(MSG_GAIN, "%s is %d%% restored.", cat.rooms[r->room_idx].name, int(r->restoration));
+                if (r->restoration < 100)              // (at 100 the room's own moment says it: mm_play_moments.cpp)
+                    message(MSG_GAIN, "%s is %d%% restored.", cat.rooms[r->room_idx].name, int(r->restoration));
                 sfx_event("renown.gain");
             }
         }

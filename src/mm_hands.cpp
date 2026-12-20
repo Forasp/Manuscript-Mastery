@@ -9,17 +9,20 @@
 #include "mm_world.h"
 #include "mm_physics.h"
 #include "logic/keepers_order.h"
+#include "logic/next_rooms.h"
 
 #include "../bliss/game/world_api.h"
 
 #include <algorithm>
 #include <chrono>
+#include <cmath>
 #include <cstdio>
 #include <cstring>
 #include <string>
 #include <unordered_map>
 #include <utility>
 #include <vector>
+#include "logic/hold.h"
 
 namespace mm {
 
@@ -545,6 +548,25 @@ void place_in_slot(PlayerState* p, int pe, int item, int slot_e) {
     (void)p;
 }
 
+// A CARD, A BOARD, A SHEET (made standing, its face to -Z, thin) let go lies on its back, its face up and its top away from the
+// keeper: let go as it was held, it stood balanced on its edge. The pose it is let go in, its middle where it was
+bool laid_flat(int item, u32 yaw, Vec3fp* at, Quatfp* rot) {
+    const ItemDef* d = def_of(item_of(item));
+    auto& ents = game::W_entities();
+    auto& comps = game::W_comps();
+    const int body = ents.first_child(item);
+    if (!d || d->is_book || body < 0 || T.collider < 0 || !comps.has(u32(T.collider), body)) return false;
+    const i32 hx = comps.get_field(u32(T.collider), body, 3), hy = comps.get_field(u32(T.collider), body, 4), hz = comps.get_field(u32(T.collider), body, 5);
+    if (hz > UM(10) || hy < hz * 2 || hx < hz * 2) return false;
+    const Vec3fp mid = ents.local(body).pos;
+    const Vec3fp c = *at + bliss::q_rotate(*rot, mid);
+    const Quatfp turn = bliss::q_from_axis_angle(Vec3fp{ fp::from_int(0), fp::from_int(1), fp::from_int(0) }, yaw);
+    const Quatfp back = bliss::q_from_axis_angle(Vec3fp{ fp::from_int(1), fp::from_int(0), fp::from_int(0) }, 1u << 30);   // (a quarter turn)
+    *rot = bliss::q_normalize(bliss::q_mul(turn, back));
+    *at = c - bliss::q_rotate(*rot, mid);
+    return true;
+}
+
 void drop_here(PlayerState* p, int pe, int item) {
     ItemState* it = item_of(item);
     const ItemDef* d = def_of(it);
@@ -612,18 +634,53 @@ void drop_here(PlayerState* p, int pe, int item) {
     // linear and angular velocity), wherever it is put
     // (moved only when it must be -- in a static, past a wall, over no floor: 3e45d575's gate, a book set down just
     //  through a door was not in the room after, with every set-down a teleport; else it is only stilled where it is)
-    if (!moved && at.x == w.pos.x && at.y == w.pos.y && at.z == w.pos.z) {
+    Quatfp rot = w.rot;
+    const bool flat = laid_flat(item, p ? u32(p->yaw) : 0u, &at, &rot);
+    if (!flat && !moved && at.x == w.pos.x && at.y == w.pos.y && at.z == w.pos.z) {
         const Vec3fp v = physics().velocity(item);
         physics().impulse(item, Vec3fp{ fp::from_int(0) - v.x, fp::from_int(0) - v.y, fp::from_int(0) - v.z });
         return;
     }
     item_to_room_at(item, at);
-    physics().teleport(item, at, w.rot);
+    physics().teleport(item, at, rot);
 }
 
 void grab_item(PlayerState* p, int pe, int target, bool ignore_reach);
 
 } // namespace
+
+// OLDER SAVES' BOARDS AND CARDS: a thin thing no hand has had, kept standing on its edge as an older scene laid it, is laid on
+// its back where it stands (mm_save_compat.cpp, after a load). How many
+int lay_boards() {
+    // (by what they are, not by their boxes: a sleeping room keeps none. mm, standing: the middle's height over the foot, the
+    //  foot's drop under the origin, half the thickness)
+    static const struct { const char* id; i32 middle, under, half; } BOARDS[] = {
+        { "memory-theatre.image-", 83, 0, 8 }, { "cipher-cabinet.card-", 38, 0, 4 }, { "map-gallery.tulls-map", 38, 0, 4 }, { "chapel-of-rites.flett-bookmark", 85, 30, 5 } };
+    auto& comps = game::W_comps();
+    auto& ents = game::W_entities();
+    const Quatfp back = bliss::q_from_axis_angle(Vec3fp{ fp::from_int(1), fp::from_int(0), fp::from_int(0) }, 1u << 30);
+    int laid = 0;
+    for (u32 i = 0, n = T.item >= 0 ? comps.instance_count(u32(T.item)) : 0; i < n; ++i) {
+        const auto* it = static_cast<const ItemState*>(comps.instance_state(u32(T.item), i));
+        if (it->cat < 0 || catalog().items[it->cat].is_book || (it->mode != IM_LOOSE && it->mode != IM_FALLING) || (it->flags & IF_FOUND)) continue;
+        for (const auto& b : BOARDS) {
+            if (std::strncmp(catalog().items[it->cat].id, b.id, std::strlen(b.id))) continue;
+            const int e = comps.instance_entity(u32(T.item), i);
+            const bool awake = in_world(e);
+            const Vec3fp at = awake ? world_pos(e) : ents.local(e).pos;
+            const Quatfp was = awake ? ents.world(e).rot : ents.local(e).rot;
+            if (bliss::q_rotate(was, Vec3fp{ fp::from_int(0), fp::from_int(1), fp::from_int(0) }).y < milli_fp(900)) break;   // (standing straight, as it was laid)
+            const Quatfp rot = bliss::q_normalize(bliss::q_mul(was, back));
+            const Vec3fp off = bliss::q_rotate(rot, Vec3fp{ fp::from_int(0), milli_fp(UM(b.middle)), fp::from_int(0) });
+            const Vec3fp to{ at.x - off.x, at.y - milli_fp(UM(b.under - b.half)), at.z - off.z };                              // (its middle over where it stood, on what it stood on)
+            if (awake) physics().teleport(e, to, rot);
+            else { ents.local(e).pos = to; ents.local(e).rot = rot; }
+            ++laid;
+            break;
+        }
+    }
+    return laid;
+}
 
 // (the slice's bulk shelving: a room's thousand volumes set in their slots as a keeper's place would, without the walk)
 void place_in_slot_now(int pe, int item, int slot_e) { place_in_slot(state_of<PlayerState>(T.player, pe), pe, item, slot_e); }
@@ -758,7 +815,6 @@ bool use_object(PlayerState* p, int pe, int target) {
             std::snprintf(ev, sizeof(ev), "bell.ring.%d", int(u->answer / 1000));
             sfx_event(catalog().audio.event(fact_hash(ev)) ? ev : "bell.ring", target);
         }
-        message(MSG_INFO, "%s sounds.", object_name(target));
         return true;
     }
     if (u->kind == UK_CHOICE) {                                 // the quilt, the curtains: the next option
@@ -766,14 +822,12 @@ bool use_object(PlayerState* p, int pe, int target) {
         u->face = (u->face + 1) % faces;
         choice_show(target, u);
         sfx_event("use.choice", target);                    // cloth and leather (the quilt, the curtains)
-        char opt[48];
-        message(MSG_INFO, "%s: %s.", object_name(target), choice_option(target, u, opt, sizeof(opt)));
         return true;
     }
     if (u->kind == UK_USE) {                                    // the cot, a drawer, the glue-pot
         if (u->act < 0) return true;
         const ActionDef& a = cat.actions[u->act];
-        if (use_spent(u)) { message(MSG_INFO, "There is nothing more here."); return true; }
+        if (use_spent(u)) return true;                 // (the prompt no longer offers it)
         if (!needs_hold(a)) { if (a.refuse[0]) message(MSG_WARN, "%s", a.refuse); return true; }
         if (!ledger_try_spend(a.cost)) { message(MSG_WARN, "You do not have what that takes."); return true; }
         ++u->count;
@@ -849,17 +903,110 @@ static int door_partner(int e, DoorState* d) {
     return d->partner;
 }
 
+// IS THIS DOOR SHUT TO THE KEEPER, and how: what the hover offers and what a press says both ask this. Nothing is spent or opened here
+DoorShut door_shut(int target, const Amounts** price) {
+    if (price) *price = nullptr;
+    DoorState* d = state_of<DoorState>(T.door, target);
+    if (!d || d->def < 0) return DOOR_OPEN;
+    const Catalog& cat = catalog();
+    const DoorDef& dd = cat.doors[d->def];
+    if (dd.kind == DK_SEALED && (dd.lock < 0 || !world_cond(dd.lock))) return DOOR_LOCKED;
+    if (dd.kind == DK_ONE_WAY && d->end > 500) return DOOR_LOCKED;
+    if (!world_cond(dd.lock)) {
+        char id[48];
+        std::snprintf(id, sizeof(id), "open:%s", dd.id);
+        const int ai = cat.find_action_hash(fact_hash(id));
+        if (ai < 0 || !needs_hold(cat.actions[ai])) return DOOR_LOCKED;
+        if (price) *price = &cat.actions[ai].cost;
+        return DOOR_PRICED;
+    }
+    const int other = door_partner(target, d);
+    const DoorState* od = other >= 0 ? state_of<DoorState>(T.door, other) : nullptr;
+    const int far_room = od ? dd.room[od->end > 500 ? 1 : 0] : -1;
+    if (far_room >= 0 && T.room >= 0 && !room_unlocked_idx(far_room)) {
+        const RoomDef& rd = cat.rooms[far_room];
+        if (rd.unlock < 0 || !world_cond(rd.unlock)) return DOOR_LOCKED;
+    }
+    return DOOR_OPEN;
+}
+// the book a condition wants shelved (every volume of it), -1 none
+static int wants_shelved(int root) {
+    const CondPool& pool = catalog().conds;
+    if (root < 0 || root >= pool.node_count) return -1;
+    const CondNode& n = pool.nodes[root];
+    if (n.op == C_SHELVED) return n.a;
+    if (n.op != C_ALL) return -1;
+    for (int k = 0; k < n.kid_count; ++k) if (const int a = wants_shelved(pool.kids[n.first_kid + k]); a >= 0) return a;
+    return -1;
+}
+// WHY IT IS SHUT ("Locked." told nobody anything), the first of: writing's own line for the door (messages `door.<id>`); what opening it
+// wants (the action's refusal); the puzzle whose place the door itself is -- with, off Hard, how many volumes of the book it waits for are
+// still missing. "Locked." only where nothing is written
+const char* door_reason(int target, char* out, size_t cap) {
+    out[0] = 0;
+    DoorState* d = state_of<DoorState>(T.door, target);
+    if (!d || d->def < 0) return out;
+    const Catalog& cat = catalog();
+    const DoorDef& dd = cat.doors[d->def];
+    if (dd.kind == DK_SEALED) { std::snprintf(out, cap, "The doors are barred, and will not open."); return out; }
+    if (dd.kind == DK_ONE_WAY && d->end > 500) { std::snprintf(out, cap, "It opens only from the other side."); return out; }
+    char id[64];
+    std::snprintf(id, sizeof(id), "door.%s", dd.id);
+    if (const char* own = cat.message_text(id, ""); *own) { std::snprintf(out, cap, "%s", own); return out; }
+    std::snprintf(id, sizeof(id), "open:%s", dd.id);
+    const int ai = cat.find_action_hash(fact_hash(id));
+    if (ai >= 0 && cat.actions[ai].refuse[0] && !needs_hold(cat.actions[ai])) { std::snprintf(out, cap, "%s", cat.actions[ai].refuse); return out; }
+    const LibraryState* lib = library();
+    for (int i = 0; i < cat.puzzle_count; ++i) {
+        const PuzzleDef& pz = cat.puzzles[i];
+        if (pz.prompt_object < 0 || std::strcmp(cat.names.at(pz.prompt_object), object_name(target))) continue;
+        if (lib && (u32(lib->solved_bits[i >> 5]) >> (i & 31) & 1u)) continue;
+        const Catalog::Look* L = cat.look_of(0, i);
+        std::snprintf(out, cap, "%s", L && L->examine[0] ? L->examine : pz.prompt);
+        const int book = wants_shelved(pz.when);
+        if (book < 0) return out;
+        int volumes = 0, home = 0;
+        const u32 h = fact_hash(cat.names.at(book));
+        auto& comps = game::W_comps();
+        for (u32 k = 0, n = comps.instance_count(u32(T.item)); k < n; ++k) {
+            const auto* it = static_cast<const ItemState*>(comps.instance_state(u32(T.item), k));
+            if (it->cat < 0 || cat.items[it->cat].book_hash != h) continue;
+            ++volumes;
+            home += (it->flags & IF_SHELVE_CLAIMED) != 0;     // (put right once counts, wherever it is now: the lock's own rule)
+        }
+        if (!volumes) return out;
+        const int missing = volumes - home;
+        if (!missing) {                                       // the book is all there: the room is what it waits for
+            if (const char* t = cat.message_text("teach.primer_waiting", ""); *t) std::snprintf(out, cap, "%s", t);
+            return out;
+        }
+        const RoomState* rs = state_of<RoomState>(T.room, room_at(world_pos(target)));
+        if (const char* t = cat.message_text("teach.key_waiting", ""); rs && rs->restoration >= 25 && *t) std::snprintf(out, cap, "%s", t);
+        if (difficulty_now() == DIFF_HARD) return out;
+        char nb[8], more[160];
+        std::snprintf(nb, sizeof(nb), "%d", missing);
+        text_of(more, sizeof(more), missing == 1 ? "door_volume_missing" : "door_volumes_missing",
+                missing == 1 ? "1 volume of A Short Key is not home yet." : "{n} volumes of A Short Key are not home yet.", { "{n}", nb });
+        const size_t len = std::strlen(out);
+        std::snprintf(out + len, cap - len, " %s", more);
+        return out;
+    }
+    std::snprintf(out, cap, "Locked.");
+    return out;
+}
+
 // A LOCKED DOOR'S OPENING (writing/rooms.md: "each flag:*-open is set when its unlock condition is met
 // and paid"): the data's use "open:<door id>" says what it needs and what it costs; taking the door
 // pays it and runs its effects (which set the door's flag). True when the door is now open.
-static bool open_door(const DoorDef& dd) {
+static bool open_door(const DoorDef& dd, int target) {
+    char why[480];
     char id[48];
     std::snprintf(id, sizeof(id), "open:%s", dd.id);
     const Catalog& cat = catalog();
     const int ai = cat.find_action_hash(fact_hash(id));
-    if (ai < 0) { message(MSG_WARN, "Locked."); return false; }
+    if (ai < 0) { message(MSG_WARN, "%s", door_reason(target, why, sizeof(why))); return false; }
     const ActionDef& a = cat.actions[ai];
-    if (!needs_hold(a)) { message(MSG_WARN, "%s", a.refuse[0] ? a.refuse : "Locked."); return false; }
+    if (!needs_hold(a)) { message(MSG_WARN, "%s", door_reason(target, why, sizeof(why))); return false; }
     if (!ledger_try_spend(a.cost)) {
         char line[96];
         int len = 0;
@@ -871,7 +1018,7 @@ static bool open_door(const DoorDef& dd) {
     }
     action_done(a);
     sfx(SFX_UNLOCK, -1);
-    if (!world_cond(dd.lock)) { message(MSG_WARN, "Locked."); return false; }
+    if (!world_cond(dd.lock)) { message(MSG_WARN, "%s", door_reason(target, why, sizeof(why))); return false; }
     return true;
 }
 
@@ -885,14 +1032,16 @@ bool use_door(PlayerState* p, int pe, int target) {
     if (dd.kind == DK_ONE_WAY && d->end > 500) { message(MSG_INFO, "It opens only from the other side."); return true; }
     const int other = door_partner(target, d);
     if (other < 0) { message(MSG_INFO, "The door opens onto somewhere the house has not finished yet."); return true; }
-    if (!world_cond(dd.lock) && !open_door(dd)) { sfx_event("door.locked", target); return true; }   // the handle rattles and will not give
+    if (!world_cond(dd.lock) && !open_door(dd, target)) { sfx_event("door.locked", target); return true; }   // the handle rattles and will not give
     // THE ROOM BEYOND KEEPS ITS OWN RULE (the lead, 2026-12-03: the Undercroft's lock was flag:bag, the Cellar Archive's
     // rule the bag AND the house at 45 %; the bot walked in at 28 %): no door lets a keeper into a room still locked
     {
         const DoorState* od0 = state_of<DoorState>(T.door, other);
         const int far_room = (od0 && od0->end > 500) ? dd.room[1] : (od0 ? dd.room[0] : -1);
         if (far_room >= 0 && !room_try_unlock(far_room)) {
-            message(MSG_WARN, "It will not open yet: %s is still shut.", catalog().rooms[far_room].name);
+            char why[480];                                 // (writing's line for the door, else whose room it is)
+            if (std::strcmp(door_reason(target, why, sizeof(why)), "Locked.")) message(MSG_WARN, "%s", why);
+            else message(MSG_WARN, "It will not open yet: %s is still shut.", catalog().rooms[far_room].name);
             sfx_event("door.locked", target);
             return true;
         }
@@ -929,6 +1078,75 @@ bool use_door(PlayerState* p, int pe, int target) {
     std::snprintf(ev, sizeof(ev), "portal.%s.close", door_class(od));
     sfx_event(ev, other, 900);
     return true;
+}
+
+// Would this door let the keeper through if it were tried now? As use_door decides it, changing nothing
+static bool door_would_open(const DoorDef& dd, int far_room) {
+    const Catalog& cat = catalog();
+    const LibraryState* lib = library();
+    if (!lib) return false;
+    const Ledger& purse = *reinterpret_cast<const Ledger*>(lib->ledger);
+    if (!world_cond(dd.lock)) {
+        char id[48];
+        std::snprintf(id, sizeof(id), "open:%s", dd.id);
+        const int ai = dd.kind == DK_SEALED ? -1 : cat.find_action_hash(fact_hash(id));
+        if (ai < 0 || !needs_hold(cat.actions[ai]) || !ledger_can_afford(purse, cat.actions[ai].cost)) return false;
+    }
+    const RoomState* r = room_state_idx(far_room);
+    if (!r || r->unlocked) return true;
+    const RoomDef& rd = cat.rooms[far_room];
+    return rd.unlock >= 0 && world_cond(rd.unlock) && ledger_can_afford(purse, rd.unlock_cost);
+}
+
+// THE ROOMS BEHIND THIS ROOM'S DOORS, FETCHED BEFORE THE KEEPER GETS THERE (logic/next_rooms.h): the engine is told which, at once
+// when the keeper comes into another room and twice a second while there. Until 2026-12-17 nobody told it, and a room began to load when the keeper was in it. epoch: which world this is (a
+// load's entities are others, and the engine has forgotten the rooms it was told). on: off under the title, where the first
+// load is still coming. Presentation only, for this screen's own player
+void next_rooms_frame(int pe, double now_ms, int epoch, bool on) {
+#if MM_HAVE_REGIONS
+    static NextRooms named;
+    static int told[NextRooms::CAP] = {}, told_n = 0, told_epoch = -1, told_in = -1;
+    static double next_ms = 0.0;
+    if (epoch != told_epoch) { told_epoch = epoch; told_n = 0; told_in = -1; named = NextRooms{}; next_ms = 0.0; }
+    if (!on || pe < 0 || T.door < 0) return;
+    const Vec3fp at = world_pos(pe);
+    const RoomState* here = state_of<RoomState>(T.room, room_at(at));
+    if (!here || here->room_idx < 0) return;                  // (between rooms: as it was)
+    if (here->room_idx == told_in && now_ms < next_ms) return;
+    told_in = here->room_idx;
+    next_ms = now_ms + 500.0;
+    const Catalog& cat = catalog();
+    auto& comps = game::W_comps();
+    DoorAhead d[64];
+    int n = 0;
+    for (u32 i = 0, m = comps.instance_count(u32(T.door)); i < m && n < 64; ++i) {
+        const auto* o = static_cast<const DoorState*>(comps.instance_state(u32(T.door), i));
+        if (o->def < 0) continue;
+        const DoorDef& dd = cat.doors[o->def];
+        const int end = o->end > 500 ? 1 : 0, far_room = dd.room[1 - end];
+        if (dd.room[end] != here->room_idx || far_room < 0 || far_room == here->room_idx) continue;
+        if (dd.kind == DK_ONE_WAY && end == 1) continue;      // (opens from the other side only)
+        if (dd.kind == DK_SEALED && !world_cond(dd.lock)) continue;
+        const Vec3fp to = world_pos(comps.instance_entity(u32(T.door), i)) - at;
+        const float x = to.x.to_float_presentation_only(), z = to.z.to_float_presentation_only();
+        d[n].room = far_room;
+        d[n].opens = door_would_open(dd, far_room);
+        d[n++].dist = std::sqrt(x * x + z * z) / float(UNITS_PER_METRE);
+    }
+    const NextRooms want = next_rooms(d, n, named);
+    if (want.same(named)) return;
+    named = want;
+    for (int k = 0; k < told_n; ++k) game::world_render_prefetch_region(told[k], false);
+    told_n = 0;
+    for (int k = 0; k < want.n; ++k) {
+        const RoomState* r = room_state_idx(want.room[k]);
+        if (!r || r->root < 0) continue;
+        game::world_render_prefetch_region(r->root, true);
+        told[told_n++] = r->root;
+    }
+#else
+    (void)pe; (void)now_ms; (void)epoch; (void)on;
+#endif
 }
 
 const char* door_class(const DoorState* d) {
@@ -974,6 +1192,27 @@ void bring_held_along(PlayerState* p, int pe) {
 #endif
 }
 
+int hold_kind(int item) {
+    const ItemState* it = state_of<ItemState>(T.item, item);
+    if (!it || it->cat < 0 || catalog().items[it->cat].is_book) return HOLD_AUTO;
+    const ItemDef& d = catalog().items[it->cat];
+    if (d.hold) return d.hold;
+    ItemBox b;
+    if (!item_box(item, &b)) return d.bulky ? HOLD_WIDE : HOLD_SMALL;
+    const auto mm = [](fp v) { return int(fp_milli(v)) * 2; };
+    return hold_of_size(mm(b.half.x), mm(b.half.y), mm(b.half.z), d.bulky);
+}
+int hold_stated(int item) {
+    const ItemState* it = state_of<ItemState>(T.item, item);
+    return it && it->cat >= 0 && !catalog().items[it->cat].is_book ? int(catalog().items[it->cat].hold) : 0;
+}
+// (a book, or a document: the letter you start with goes under the first book you take up. A teapot has words to read too, and does not)
+bool stacks_in_hands(int item) {
+    const ItemState* it = state_of<ItemState>(T.item, item);
+    if (!it || it->cat < 0) return false;
+    const ItemDef& d = catalog().items[it->cat];
+    return d.is_book ? !d.bulky : d.text >= 0 && hold_kind(item) == HOLD_FLAT;
+}
 namespace {
 
 // CARRY A STACK (design ruling, playtest 2026-11-27d #6: "I cannot hold a stack of books in my hand... they should stack into my
@@ -990,8 +1229,7 @@ bool stack_push_held(PlayerState* p, int pe) {
     const int item = p->held;
     ItemState* it = item_of(item);
     const ItemDef* d = def_of(it);
-    // (a book, or a document: the letter you start with goes under the first book you take up)
-    if (!it || !d || !(d->is_book || d->text >= 0) || d->bulky) return false;
+    if (!it || !d || !stacks_in_hands(item)) return false;
     const int cap = catalog().hand_stack < MM_STACK_CAP + 1 ? catalog().hand_stack : MM_STACK_CAP + 1;
     if (stack_count(p) + 1 >= cap) { char nb[8]; std::snprintf(nb, sizeof(nb), "%d", cap); say(MSG_WARN, "hands_stack_full", "You can carry {n} books at once.", "{n}", nb); return false; }
     int k = 0;
@@ -1051,7 +1289,7 @@ void grab(PlayerState* p, int pe, int target) {
         if (!in_reach(p, pe, target, l->radius)) return;
         char lamp[96];
         lamp_name(target, lamp, sizeof(lamp));
-        if (l->lit) { l->lit = 0; sfx(SFX_SNUFF, target); message(MSG_INFO, "You snuff %s.", lamp); return; }
+        if (l->lit) { l->lit = 0; sfx(SFX_SNUFF, target); return; }
         const char* fuel = game::W_table().get_str(u32(l->fuel));
         if (!std::strcmp(fuel, "kindle")) {                   // a hearth, a brazier under a vat: only the spell lights it
             message(MSG_INFO, "%s%s will not take from a match. It wants Kindle.", lamp[0] == 't' ? "T" : "", lamp[0] == 't' ? lamp + 1 : lamp);
@@ -1105,7 +1343,6 @@ void grab_item(PlayerState* p, int pe, int target, bool ignore_reach) {
         possession_end(hp, true);
         item_release_from(target, it->holder);
         it->mode = IM_LOOSE;
-        say(MSG_INFO, "copy_takes_from_fit", "You take the book out of your other hands, and the fit lets go.");
     }
     if (it->mode == IM_HELD || it->mode == IM_BAGGED) return;
     if (!ignore_reach && !item_in_reach(p, pe, target, it)) return;
@@ -1171,8 +1408,6 @@ void grab_item(PlayerState* p, int pe, int target, bool ignore_reach) {
     if (d && d->forbidden == FB_HOT && !forbidden_unlocked(d, nullptr, p, item_of(target))) { message(MSG_CURSE, "%s is hot to the touch.", d->name); sfx_event("closed.ash.too_hot", target); }
     if (d && d->forbidden == FB_HOT && !(it->flags & IF_DISPELLED)) sfx_event("closed.ash.held", target);   // the heat, carried with it until shelved
     if (d && d->curse >= 0 && catalog().curses[d->curse].kind == CK_HEAVY) sfx_event("curse.heavy", target);   // carried: the strain
-    else if (d && d->forbidden == FB_HOT && d->home_room >= 0 && catalog().rooms[d->home_room].has_ward)
-        message(MSG_INFO, "You take %s up in the tongs.", d->name);   // (no sound: writing cut the ash-tongs, 2026-11-28)
 }
 
 // A WHISPERS curse at work near this book: another item IN A HAND (design ruling: curses act only while held), whose
@@ -1266,19 +1501,28 @@ void auto_sort_around(int item, int count) {
         const bliss::Transform& w = game::W_entities().world(held_slots[j]);
         physics().place(books[j], w.pos, w.rot);
     }
-    if (moved) message(MSG_BOON, "The books beside it shuffle themselves into order.");
 }
 
 // (audio 47d1f9a3: a scroll's own open and close; the "reading" duck comes and goes with either pair by itself)
-static bool is_scroll(int item) {
+static char form_of(int item) {
     const ItemState* it = item_of(item);
     const ItemDef* d = it ? def_of(it) : nullptr;
-    return d && d->has_call && d->call.form == FORM_SCROLL;
+    return d && d->has_call ? d->call.form : char(FORM_OCTAVO);
 }
-void read(PlayerState* p, int pe, int a) {
+static bool is_scroll(int item) { return form_of(item) == FORM_SCROLL; }
+void read(PlayerState* p, int pe, int a, bool along) {
+    // ALONG (OP_READ b = 1, the reader's page keys past the last page): the book next to the one read, on the same row; it opens
+    // in place of it (the shelf book stays where it stands). Never a close: a second press that arrives late finds it open already
+    if (along) {
+        const ItemState* now = item_of(p->reading);
+        const ItemState* to = item_of(a);
+        if (a == p->reading || !now || !to || p->reading == p->held || now->slot < 0 || to->slot < 0 ||
+            !same_shelf_row(now->slot, to->slot))
+            return;
+    }
     if (p->reading >= 0 && (a < 0 || a == p->reading)) {                                                   // close
         if (is_scroll(p->reading)) sfx_event("read.scroll.close");
-        else sfx(SFX_CLOSE);
+        else sfx_book(false, form_of(p->reading));
         p->reading = -1;
         return;
     }
@@ -1288,7 +1532,7 @@ void read(PlayerState* p, int pe, int a) {
     if (item != p->held && !item_in_reach(p, pe, item, it)) return;
     p->reading = item;
     if (is_scroll(item)) sfx_event("read.scroll.open");
-    else sfx(SFX_OPEN);
+    else sfx_book(true, form_of(item));
     const ItemDef* d = def_of(it);
     if (!d) return;
     if (hushed(item)) {                                      // a whispering grammar nearby: nothing holds still
@@ -1303,7 +1547,7 @@ void read(PlayerState* p, int pe, int a) {
     KnowledgeView kv = knowledge_view(pe);                  // this body's own knowledge (co-op: nothing shared)
     if (kv.known && nf) {
         const int fresh = knowledge_read(kv, facts, nf, difficulty_now());
-        if (fresh && difficulty_now() != DIFF_HARD) message(MSG_INFO, "Noted in the Commonplace Book.");
+        if (fresh && difficulty_now() != DIFF_HARD) message(MSG_INFO, "Noted in your journal.");
     }
     notes_refresh(item, pe);                                 // the margins that show to this reader; musings, clues
     if (d->mystery[0]) {                                     // a book's own clue (writing's clues: C-26 opens Flett's shelves,
@@ -1336,7 +1580,7 @@ void pin(PlayerState* p, int pe, int a, int which) {
     if (!kv.journal || !nf) return;
     int k = which;
     if (k < 0) { k = 0; while (k < nf && knowledge_in_journal(kv, facts[k])) ++k; }
-    if (k >= nf) { message(MSG_INFO, "Everything in it is already in your Commonplace Book."); return; }
+    if (k >= nf) { message(MSG_INFO, "Everything in it is already in your journal."); return; }
     if (knowledge_pin(kv, facts[k])) {
         sfx_event("book.pin", pe);
         const int fi = catalog().find_fact_hash(facts[k]);
@@ -1524,7 +1768,7 @@ void hands_cmd(int op, int pe, int a, int b, int, int) {
         }
         SlotState* s = state_of<SlotState>(T.slot, a);
         if (!s || !in_world(a)) return;
-        if (!in_reach(p, pe, a, s->radius)) { say(MSG_WARN, "hands_out_of_reach", "That is out of reach."); return; }
+        if (!in_reach(p, pe, a, s->radius)) return;
         if (s->occupant >= 0 && s->occupant != item) { say(MSG_WARN, "hands_place_taken", "That place is taken."); return; }
         // TOO BIG FOR IT (FP-11): never offered by the aim; a command for it anyway (a peer's, an old build's) is refused
         if (!slot_fits(a, item)) { say(MSG_WARN, "hands_place_too_big", "It will not fit there."); return; }
@@ -1535,7 +1779,7 @@ void hands_cmd(int op, int pe, int a, int b, int, int) {
     case OP_ROTATE:
         if (p->held >= 0) p->hold_yaw += i32(u32(a) * (0x100000000ull / 24));
         break;
-    case OP_READ: read(p, pe, a); break;
+    case OP_READ: read(p, pe, a, b == 1); break;
     case OP_PIN: pin(p, pe, a, b); break;
     case OP_HOLD_DIST: {
         i32 v = p->hold_extra + a;
@@ -1588,19 +1832,57 @@ bool drop_hopper_part(int e) {
     for (int k = e; k > 0 && ents.is_object(k); k = ents.parent(k)) if (k == hopper || k == lid) return true;
     return false;
 }
+static bool glass_case_open(const LibraryState* lib) {
+    static const u32 open = name_hash("case-open");             // (dream-gallery.sleeping-lock)
+    for (int f = 0; f < MM_FLAG_CAP; ++f) if (u32(lib->flags[f]) == open) return true;
+    return false;
+}
+// the Glass Case, for a part of it or of its lid (an object of its own, so that it swings); else the thing itself
+int whole_of(int e) {
+    const int lid = find_object("Glass Case Lid");
+    auto& ents = game::W_entities();
+    for (int k = e, up = 0; lid >= 0 && k > 0 && ents.is_object(k) && up < 3; k = ents.parent(k), ++up)
+        if (k == lid) return find_object("The Glass Case");
+    return e;
+}
+// THE READING CHAIR'S DRAWER (the Chronicle Stacks): slid out to its mark, the empty object beside it, once it has been opened
+// (its use sets the flag "chair-drawer", saved; a save with it opened finds it out)
+void chair_drawer_tick(LibraryState* lib) {
+    static const u32 flag = name_hash("chair-drawer");
+    bool opened = false;
+    for (int f = 0; f < MM_FLAG_CAP && !opened; ++f) opened = u32(lib->flags[f]) == flag;
+    if (!opened) return;
+    const int drawer = find_object("chronicle-stacks.chair-drawer"), out = find_object("Chair Drawer (out)");
+    if (drawer < 0 || out < 0) return;
+    auto& ents = game::W_entities();
+    const Vec3fp d = ents.local(out).pos - ents.local(drawer).pos;
+    const i32 hz = game::world_sim_hz() > 0 ? game::world_sim_hz() : 10;
+    const i64 dx = fp_milli(d.x), dy = fp_milli(d.y), dz = fp_milli(d.z), step = UM(240) / hz;      // (24 cm a second)
+    if (!dx && !dy && !dz) return;
+    if (dx * dx + dy * dy + dz * dz <= step * step) { ents.local(drawer).pos = ents.local(out).pos; return; }
+    const i64 most = std::max(std::max(dx < 0 ? -dx : dx, dy < 0 ? -dy : dy), dz < 0 ? -dz : dz);
+    ents.local(drawer).pos = ents.local(drawer).pos + Vec3fp{ milli_fp(i32(dx * step / most)), milli_fp(i32(dy * step / most)), milli_fp(i32(dz * step / most)) };
+}
 int open_container(int e) {
     const LibraryState* lib = library();
     if (!lib || e < 0) return -1;
     if (lib->drop_lid > 0 && drop_hopper_part(e)) return drop_hopper();
-    const int glass = find_object("The Glass Case");
+    const int glass = find_object("The Glass Case"), lid = find_object("Glass Case Lid");
     auto& ents = game::W_entities();
     for (int k = e; glass >= 0 && k > 0 && ents.is_object(k); k = ents.parent(k))
-        if (k == glass) {
-            static const u32 open = name_hash("case-open");     // (dream-gallery.sleeping-lock: "the glass case stands open")
-            for (int f = 0; f < MM_FLAG_CAP; ++f) if (u32(lib->flags[f]) == open) return glass;
-            return -1;
-        }
+        if (k == glass || k == lid) return glass_case_open(lib) ? glass : -1;
     return -1;
+}
+// THE GLASS CASE'S LID (the Dream Gallery; a thing of its own, its origin on its hinge): thrown back 100 degrees about the
+// hinge, its collider with it, once the night is slept (the flag "case-open", saved). Nobody is there to see it swing, so
+// it is simply found open, and after a load too
+void glass_lid_tick(LibraryState* lib) {
+    const int lid = find_object("Glass Case Lid"), glass = find_object("The Glass Case");
+    if (lid < 0 || glass < 0 || !glass_case_open(lib)) return;
+    const u32 half = u32(i64(50) * 4294967296LL / 360LL);       // half of 100 degrees
+    const bliss::Quatfp want = bliss::q_mul(game::W_entities().local(glass).rot, bliss::Quatfp{ bliss::fp_sin(half), fp::from_int(0), fp::from_int(0), bliss::fp_cos(half) });
+    bliss::Quatfp& at = game::W_entities().local(lid).rot;
+    if (at.x.raw != want.x.raw || at.y.raw != want.y.raw || at.z.raw != want.z.raw || at.w.raw != want.w.raw) at = want;
 }
 void drop_lid_tick(LibraryState* lib) {
     if (lib->drop_lid <= 0) return;
@@ -1633,6 +1915,54 @@ bool same_shelf_row(int a, int b) {
     const i64 dy = fp_milli(ents.local(a).pos.y - ents.local(b).pos.y);
     return dy > -UM(30) && dy < UM(30);
 }
+
+// READING ALONG THE SHELF (the director, 2026-12-19: "the next page/previous page hotkeys ... will also navigate to the next and
+// previous book on the shelf if there are no more pages to turn in that direction"): the book standing next to `item` along its
+// shelf row, `dir` +1 to the right as one faces the case, -1 to the left, passing empty places and anything that is not a book;
+// -1 at the row's end, or when `item` is not standing in a slot. The row is same_shelf_row's (one case, one board); its order
+// left to right is the run's where two of its places share a run, else the case's -X (a case faces -Z: its right as one faces it)
+int shelf_row_step(int item, int dir) {
+    const ItemState* it = item_of(item);
+    if (!it || it->slot < 0 || !dir) return -1;
+    const SlotState* here = state_of<SlotState>(T.slot, it->slot);
+    if (!here || here->occupant != item) return -1;
+    auto& ents = game::W_entities();
+    const int cs = ents.parent(it->slot);
+    if (cs <= 0) return -1;
+    int row[256], n = 0;
+    for (int c = ents.first_child(cs); c >= 0 && ents.is_object(c) && n < 256; c = ents.next_sibling(c))
+        if (state_of<SlotState>(T.slot, c) && same_shelf_row(it->slot, c)) row[n++] = c;
+    const auto x_of = [&](int e) { return fp_milli(ents.local(e).pos.x); };
+    // the run's order, where it says: does it climb with x or against it?
+    int with = 0;
+    for (int a = 0; a < n; ++a)
+        for (int b = a + 1; b < n; ++b) {
+            const SlotState* sa = state_of<SlotState>(T.slot, row[a]);
+            const SlotState* sb = state_of<SlotState>(T.slot, row[b]);
+            const char* ra = game::W_table().get_str(u32(sa->run));
+            if (!ra || !*ra || sa->run_name != sb->run_name || sa->order == sb->order || x_of(row[a]) == x_of(row[b])) continue;
+            with += ((sa->order < sb->order) == (x_of(row[a]) < x_of(row[b]))) ? 1 : -1;
+        }
+    const bool right_is_up = with > 0;                       // (no run says: the case's right is its -X)
+    for (int a = 1; a < n; ++a)                              // left to right, as one faces the case
+        for (int b = a; b > 0; --b) {
+            const i64 xa = x_of(row[b - 1]), xb = x_of(row[b]);
+            if (right_is_up ? xa <= xb : xa >= xb) break;
+            const int t = row[b - 1]; row[b - 1] = row[b]; row[b] = t;
+        }
+    int at = -1;
+    for (int k = 0; k < n; ++k) if (row[k] == it->slot) at = k;
+    if (at < 0) return -1;
+    for (int k = at + (dir > 0 ? 1 : -1); k >= 0 && k < n; k += dir > 0 ? 1 : -1) {
+        const SlotState* s = state_of<SlotState>(T.slot, row[k]);
+        const ItemState* o = s ? item_of(s->occupant) : nullptr;
+        const ItemDef* od = o ? def_of(o) : nullptr;
+        if (!od || !od->is_book || o->slot != row[k] || o->mode == IM_HELD) continue;
+        return s->occupant;
+    }
+    return -1;
+}
+
 bool use_spent(const UseState* u) {
     if (!u || u->kind != UK_USE || u->act < 0) return false;
     const ActionDef& a = catalog().actions[u->act];

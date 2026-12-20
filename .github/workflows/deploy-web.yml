@@ -6,9 +6,10 @@
 #
 #   build  — no secrets. Pulls only the LFS files the web export reads (cached between runs), builds
 #            the web engine, exports the static bundle in packs under 25 MiB, checks it.
-#   deploy — the `production` environment (the Cloudflare token and account ID). Deploys the
-#            checked bundle as an assets-only Worker, smoke-checks the live site, and puts the
-#            previous version back if the smoke check fails.
+#   deploy — the `production` environment (the Cloudflare token and account ID). Uploads the
+#            checked bundle as a new version of the assets-only Worker and deploys it at 0% of the
+#            traffic, beside the old version at 100%. Smoke-checks the new one there, and only when
+#            every file is right gives it 100%. On a failure the old version is at 100%, alone.
 #   keep-lfs-cache — every 6 days, only restores the LFS cache, so GitHub does not evict it after
 #            7 unused days (a re-pull would spend the month's LFS bandwidth).
 #
@@ -144,7 +145,7 @@ jobs:
     if: github.event_name != 'schedule' && inputs.rollback_to_version == ''
     needs: build
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 45
     environment:
       name: production
       url: ${{ vars.WEB_URL }}
@@ -169,46 +170,93 @@ jobs:
         if: ${{ !inputs.smoke_only }}
         working-directory: deploy/web
         run: npx cf deploy "$RUNNER_TEMP/web/bundle" --dry-run
-      - name: Note the version now live (the rollback target)
+      - name: Note the version now live (it stays at 100% until the new one is checked)
         if: ${{ !inputs.smoke_only }}
         id: prev
         working-directory: deploy/web
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        # Only "no such Worker" means a first deploy. Any other failure stops here: taken for a first
+        # deploy, it would send the new version to every player unchecked.
         run: |
-          json=$(npx cf workers deployments list --worker "$WORKER_NAME" 2>/dev/null || echo '{}')
-          prev=$(printf '%s' "$json" | python3 -c '
+          if json=$(npx cf workers deployments list --worker "$WORKER_NAME" 2>"$RUNNER_TEMP/list.err"); then
+            prev=$(printf '%s' "$json" | python3 -c '
           import json, sys
-          try: d = json.load(sys.stdin)
-          except ValueError: d = {}
-          deps = d.get("deployments", d) if isinstance(d, dict) else d
-          vs = deps[0].get("versions", []) if isinstance(deps, list) and deps else []
-          print(max(vs, key=lambda v: v.get("percentage", 0)).get("version_id", "") if vs else "")')
+          d = json.load(sys.stdin)
+          deps = d["deployments"] if isinstance(d, dict) else d
+          print(max(deps[0]["versions"], key=lambda v: v["percentage"])["version_id"] if deps else "")')
+          elif grep -qE '10007|does not exist' "$RUNNER_TEMP/list.err"; then
+            prev=""
+          else
+            cat "$RUNNER_TEMP/list.err"; echo "::error::could not read which version is live"; exit 1
+          fi
           echo "version=$prev" >> "$GITHUB_OUTPUT"
-          echo "live before deploy: ${prev:-none (first deploy)}"
-      - name: Deploy
+          echo "live before: ${prev:-none (first deploy)}"
+      - name: Upload the new version (players notice nothing)
         if: ${{ !inputs.smoke_only }}
+        id: upload
         working-directory: deploy/web
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          PREV: ${{ steps.prev.outputs.version }}
+        # cf uploads a version only to a Worker that exists, so the very first deploy goes straight to 100%.
         run: |
-          npx cf deploy "$RUNNER_TEMP/web/bundle" \
-              --message "${GITHUB_REF_NAME} ${GITHUB_SHA::12}" --tag "${GITHUB_REF_NAME}"
-      - name: Smoke check the live site
-        id: smoke
-        run: bash tools/smoke_web.sh "${{ vars.WEB_URL }}" "$RUNNER_TEMP/web/bundle"
-      - name: Smoke failed — put the previous version back
-        if: ${{ failure() && steps.smoke.outcome == 'failure' && steps.prev.outputs.version != '' && !inputs.smoke_only }}
+          set -o pipefail   # (the default shell has no pipefail: tee would hide a failed upload)
+          if [ -n "$PREV" ]; then cmd=(workers versions create); else cmd=(deploy); fi
+          npx cf "${cmd[@]}" "$RUNNER_TEMP/web/bundle" \
+              --message "${GITHUB_REF_NAME} ${GITHUB_SHA::12}" --tag "${GITHUB_REF_NAME}" 2>&1 | tee "$RUNNER_TEMP/upload.log"
+          id=$(sed -nE 's/.*(Worker|Current) Version ID: *([0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}).*/\2/p' "$RUNNER_TEMP/upload.log" | tail -1)
+          [ -n "$id" ] || { echo "::error::cf printed no version id"; exit 1; }
+          echo "version=$id" >> "$GITHUB_OUTPUT"
+      - name: Deploy the new version at 0%, the old one at 100%
+        if: ${{ !inputs.smoke_only && steps.prev.outputs.version != '' }}
+        id: stage
         working-directory: deploy/web
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          PREV: ${{ steps.prev.outputs.version }}
+          NEW: ${{ steps.upload.outputs.version }}
         run: |
           npx cf workers deployments create --worker "$WORKER_NAME" --strategy percentage \
-              --versions "[{\"version_id\":\"${{ steps.prev.outputs.version }}\",\"percentage\":100}]"
-          echo "::error::smoke check failed; version ${{ steps.prev.outputs.version }} is live again"
+              --versions "[{\"version_id\":\"$PREV\",\"percentage\":100},{\"version_id\":\"$NEW\",\"percentage\":0}]"
+      - name: Smoke check the new version at 0% (every file; up to 15 minutes for fresh files)
+        if: ${{ !inputs.smoke_only && steps.prev.outputs.version != '' }}
+        run: bash tools/smoke_web.sh "${{ vars.WEB_URL }}" "$RUNNER_TEMP/web/bundle" --version "${{ steps.upload.outputs.version }}"
+      - name: Give the new version 100%
+        if: ${{ !inputs.smoke_only && steps.prev.outputs.version != '' }}
+        working-directory: deploy/web
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          NEW: ${{ steps.upload.outputs.version }}
+        run: |
+          npx cf workers deployments create --worker "$WORKER_NAME" --strategy percentage \
+              --versions "[{\"version_id\":\"$NEW\",\"percentage\":100}]"
+      - name: Short check of the live site, as a player gets it
+        if: ${{ !inputs.smoke_only && steps.prev.outputs.version != '' }}
+        # (10 minutes: the switch to 100% spreads like the upload did, and a stray answer must not undo it)
+        run: bash tools/smoke_web.sh "${{ vars.WEB_URL }}" "$RUNNER_TEMP/web/bundle" --first-load --wait 600
+      - name: Full check of the live site (the first ever deploy)
+        if: ${{ !inputs.smoke_only && steps.prev.outputs.version == '' }}
+        run: bash tools/smoke_web.sh "${{ vars.WEB_URL }}" "$RUNNER_TEMP/web/bundle"
+      - name: Full check of the live site (smoke_only; by size, since this bundle is a new build of the tag)
+        if: ${{ inputs.smoke_only }}
+        run: bash tools/smoke_web.sh "${{ vars.WEB_URL }}" "$RUNNER_TEMP/web/bundle" --sizes-only --wait 120
+      - name: Failed or cancelled — the old version at 100%, alone
+        # (once the 0% deployment was tried; before that nothing had changed)
+        if: ${{ (failure() || cancelled()) && contains(fromJSON('["success", "failure", "cancelled"]'), steps.stage.outcome) }}
+        working-directory: deploy/web
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          PREV: ${{ steps.prev.outputs.version }}
+        run: |
+          npx cf workers deployments create --worker "$WORKER_NAME" --strategy percentage \
+              --versions "[{\"version_id\":\"$PREV\",\"percentage\":100}]"
+          echo "::error::the new version was not accepted; version $PREV is live"
 
   rollback:
     if: github.event_name == 'workflow_dispatch' && inputs.rollback_to_version != ''

@@ -5,10 +5,10 @@
     1.0,
     1.0
   ],
-  "base_map": "KIT_MM_wood_dark_base.jpg",
-  "normal_map": "KIT_MM_wood_dark_normal.png",
+  "base_map": "KIT_MM_oak_shelf_base.jpg",
+  "normal_map": "KIT_MM_oak_shelf_normal.png",
   "normal_scale": 1.0,
-  "orm_map": "KIT_MM_wood_dark_orm_51f3eb02.png",
+  "orm_map": "KIT_MM_oak_shelf_orm.png",
   "roughness": 1.0,
   "metallic": 1.0,
   "occlusion_strength": 1.0,
@@ -24,7 +24,7 @@
     1
   ],
   "wrap": "repeat",
-  "source": "model.glb : MM_wood_dark",
+  "source": "model.glb : MM_oak_shelf",
   "cast_shadows": true,
   "clearcoat": 0.35,
   "clearcoat_roughness": 0.22

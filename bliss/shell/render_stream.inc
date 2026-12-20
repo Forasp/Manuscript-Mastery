@@ -14,7 +14,8 @@
 //   priority 0  in a room that is drawn: awake, or under no Region at all
 //   priority 1  in a dormant room one portal away from an awake one (a Portal in one, its
 //               target in the other, either way round), or one the game named with
-//               world_render_prefetch_region (its doors are its own components)
+//               world_render_prefetch_region (its doors are its own components): 1 for the
+//               first it named, 2 for the second, and so on
 //
 // Everything else — rooms further off — is not listed. PRESENTATION ONLY: it reads the regions'
 // awake flags (sim state) and writes nothing back; what a peer has loaded is its own business.
@@ -37,7 +38,10 @@ static int g_prefetch_n = 0;
 namespace game {
 void world_render_prefetch_region(int region, bool on) {
     for (int k = 0; k < g_prefetch_n; ++k)
-        if (g_prefetch_rooms[k] == region) { if (!on) g_prefetch_rooms[k] = g_prefetch_rooms[--g_prefetch_n]; return; }
+        if (g_prefetch_rooms[k] == region) {
+            if (!on) { for (int i = k + 1; i < g_prefetch_n; ++i) g_prefetch_rooms[i - 1] = g_prefetch_rooms[i]; --g_prefetch_n; }   // (the others keep their order)
+            return;
+        }
     if (on && region >= 0 && g_prefetch_n < 64) g_prefetch_rooms[g_prefetch_n++] = region;
 }
 }
@@ -162,6 +166,36 @@ BLISS_EXPORT void bliss_view_judge_set(int in) {
     for (int k = 0; k < 3; ++k) { g_view.eye[k] = e[k]; g_view.fwd[k] = f[k]; }
 }
 BLISS_EXPORT int bliss_view_ready() { return game::world_view_ready() ? 1 : 0; }
+// ---- ARE THE REGIONS IN? (2026-12-16; world_regions_ready) -----------------------------------------------------------------
+// The view's question without the camera: everything the drawn regions want (bliss_render_asset_wants, priority 0) has come. The same
+// page answers (game.html > regionsJudge, told by bliss_view_judged), only while the game asks, for one world (g_view_epoch).
+static struct { bool any = false; u64 asked = 0; u32 epoch = 0; int run = 0, done = 0, total = 0; } g_regin;
+static bool regions_asking() { return g_regin.any && g_frames_run - g_regin.asked <= VIEW_ASK_FRAMES; }
+namespace game {
+bool world_regions_ready(int* done, int* total) {
+    if (done) *done = 0;
+    if (total) *total = 0;
+    if (!g_view.judged) return true;
+    if (!regions_asking()) g_regin.run = g_regin.done = g_regin.total = 0;       // nobody was asking: old
+    g_regin.any = true;
+    g_regin.asked = g_frames_run;
+    if (view_load_waiting() || g_regin.epoch != g_view_epoch) return false;
+    if (done) *done = g_regin.done;
+    if (total) *total = g_regin.total;
+    return g_regin.run >= VIEW_RUN;
+}
+}
+BLISS_EXPORT int bliss_regions_asked() { return regions_asking() ? 1 : 0; }
+// which world is drawn: another number after a load or a restore
+BLISS_EXPORT int bliss_view_world() { return int(g_view_epoch & 0x7fffffffu); }
+// the frame just drawn: was all its regions want there? and how much of it
+BLISS_EXPORT void bliss_regions_judge_set(int in, int done, int total) {
+    if (g_regin.epoch != g_view_epoch) g_regin.run = 0;
+    g_regin.epoch = g_view_epoch;
+    g_regin.run = in ? (g_regin.run < VIEW_RUN ? g_regin.run + 1 : VIEW_RUN) : 0;
+    g_regin.done = done; g_regin.total = total;
+}
+BLISS_EXPORT int bliss_regions_ready() { return game::world_regions_ready(nullptr, nullptr) ? 1 : 0; }
 
 // IS THE WORLD COVERED? (2026-12-16; world_view_covered) The game said so in the frame just run (g_frames_run counts
 // the frame in progress), or it is not: nothing to clear, so no menu can leave the world undrawn.
@@ -180,6 +214,7 @@ BLISS_EXPORT int bliss_view_covered() { return g_view_covered == g_frames_run ? 
 static std::vector<u8> g_audio_dormant;     // entity -> 1 when dormant
 static bool audio_dormant(i32 e) { return e >= 0 && u32(e) < g_audio_dormant.size() && g_audio_dormant[u32(e)]; }
 static void audio_dormant_clear() { g_audio_dormant.clear(); }
+static void prefetch_rooms_clear() { g_prefetch_n = 0; }       // a new world: its entities are others
 namespace game {
 void world_audio_set_dormant(int entity, bool on) {
     if (entity < 0) return;
@@ -222,7 +257,7 @@ static i32 g_w_focus = -1;
 BLISS_EXPORT void bliss_render_focus_local(int on) { g_w_focus_on = on != 0; }
 BLISS_EXPORT int bliss_render_focus_region() { return g_w_focus_on ? g_w_focus : -1; }
 static i32 g_w_rid[512]; static u8 g_w_awake[512]; static int g_w_nr = 0;
-static i32 g_w_near[256]; static int g_w_nnear = 0;
+static i32 g_w_near[256]; static i32 g_w_npr[256]; static int g_w_nnear = 0;   // the rooms near, and each one's priority (1 and up)
 static bool wants_room_awake(i32 r) {
     for (int k = 0; k < g_w_nr; ++k) if (g_w_rid[k] == r) return g_w_awake[k] != 0;
     const bool a = region_will_wake(r);
@@ -256,12 +291,12 @@ static void wants_begin() {
             if (add < 0) continue;
             bool have = false;
             for (int k = 0; k < g_w_nnear; ++k) if (g_w_near[k] == add) { have = true; break; }
-            if (!have && g_w_nnear < 256) g_w_near[g_w_nnear++] = add;
+            if (!have && g_w_nnear < 256) { g_w_npr[g_w_nnear] = 1; g_w_near[g_w_nnear++] = add; }
         }
     }
     for (int k = 0; k < g_prefetch_n && g_w_nnear < 256; ++k)    // ...and the ones the game named
         if (T_REGION >= 0 && g_entities.is_object(g_prefetch_rooms[k]) && g_comps.has(u32(T_REGION), g_prefetch_rooms[k]))
-            g_w_near[g_w_nnear++] = g_prefetch_rooms[k];
+            { g_w_npr[g_w_nnear] = 1 + k; g_w_near[g_w_nnear++] = g_prefetch_rooms[k]; }       // in the order it named them
 }
 static i32 wants_prio(i32 e) {                                    // -1: not wanted
     if (!g_entities.active_world(e)) return -1;
@@ -278,7 +313,7 @@ static i32 wants_prio(i32 e) {                                    // -1: not wan
         return 1;
     }
     for (i32 r = region_of(e); r >= 0; r = region_of(g_entities.parent(r))) {
-        for (int k = 0; k < g_w_nnear; ++k) if (g_w_near[k] == r) return 1;
+        for (int k = 0; k < g_w_nnear; ++k) if (g_w_near[k] == r) return g_w_npr[k];
         if (g_entities.parent(r) == EntityPool::ROOT) break;
     }
     return -1;
@@ -376,6 +411,7 @@ BLISS_EXPORT float* bliss_render_material_dist() { return g_mdist; }
 // mesh's own .bmat; Decal.material), 1 a mesh (MeshRenderer.mesh), 2 an audio clip
 // (AudioSource.clip); prio 0 drawn, 1 one portal away. Rooms further off are not listed.
 static i32* g_awant = nullptr;
+static float* g_adist = nullptr;   // per entry: a mesh's nearest use in its own units (distance / scale); 0 for the rest
 static u32 g_awant_cap = 0;
 BLISS_EXPORT int* bliss_render_asset_wants() {
     // a loaded scene's poses before its first tick (as boot_wants); after it the sim keeps them
@@ -384,7 +420,8 @@ BLISS_EXPORT int* bliss_render_asset_wants() {
     static i32 hkey[8192], hpos[8192];                           // (name, kind) -> slot
     std::memset(hkey, 0xff, sizeof(hkey));
     u32 count = 0;
-    auto put = [&](i32 name, i32 prio, i32 kind) {
+    const float* eye = game::player_eye();
+    auto put = [&](i32 name, i32 prio, i32 kind, float dist = 0.f) {
         if (name <= 0) return;
         const i32 key = name * 4 + kind;
         u32 h = (u32(key) * 2654435761u) & 8191u;
@@ -393,6 +430,7 @@ BLISS_EXPORT int* bliss_render_asset_wants() {
             if (hkey[h] == key) {
                 i32& pr = g_awant[2 + 3 * hpos[h]];
                 if (prio < pr) pr = prio;
+                if (dist < g_adist[hpos[h]]) g_adist[hpos[h]] = dist;
                 return;
             }
             if (hkey[h] < 0) break;
@@ -400,11 +438,13 @@ BLISS_EXPORT int* bliss_render_asset_wants() {
         if (count + 1 >= g_awant_cap) {
             const u32 cap = g_awant_cap ? g_awant_cap * 2 : 1024;
             i32* nb = static_cast<i32*>(std::malloc(sizeof(i32) * (1 + 3 * cap)));
+            float* nd = static_cast<float*>(std::malloc(sizeof(float) * cap));
             if (g_awant) { std::memcpy(nb, g_awant, sizeof(i32) * (1 + 3 * count)); std::free(g_awant); }
-            g_awant = nb; g_awant_cap = cap;
+            if (g_adist) { std::memcpy(nd, g_adist, sizeof(float) * count); std::free(g_adist); }
+            g_awant = nb; g_adist = nd; g_awant_cap = cap;
         }
         if (probe < 8192) { hkey[h] = key; hpos[h] = i32(count); }   // a full table only loses dedup
-        g_awant[1 + 3 * count] = name; g_awant[2 + 3 * count] = prio; g_awant[3 + 3 * count] = kind;
+        g_awant[1 + 3 * count] = name; g_awant[2 + 3 * count] = prio; g_awant[3 + 3 * count] = kind; g_adist[count] = dist;
         ++count;
     };
     {
@@ -414,7 +454,14 @@ BLISS_EXPORT int* bliss_render_asset_wants() {
             const i32 pr = wants_prio(e);
             if (pr < 0) continue;
             const auto* mr = static_cast<const MeshRendererState*>(g_comps.instance_state(T, i));
-            put(mr->mesh_idx, pr, 1);
+            // how far, in the mesh's own units: the page divides by its radius (the index's), so the nearest in radii,
+            // the biggest on screen, is fetched first (2026-12-18)
+            const Transform& w = g_entities.world(e);
+            const float dx = w.pos.x.to_float_presentation_only() - eye[0], dy = w.pos.y.to_float_presentation_only() - eye[1],
+                        dz = w.pos.z.to_float_presentation_only() - eye[2];
+            const float sx = float(mr->scale_x) / 1000.f, sy = float(mr->scale_y) / 1000.f, sz = float(mr->scale_z) / 1000.f;
+            const float sc = w.scale.to_float_presentation_only() * std::fmax(std::fabs(sx), std::fmax(std::fabs(sy), std::fabs(sz)));
+            put(mr->mesh_idx, pr, 1, std::sqrt(dx * dx + dy * dy + dz * dz) / (sc > 1e-3f ? sc : 1e-3f));
             put(str_named(mr->rt_material) ? mr->rt_material : mr->mesh_idx, pr, 0);
         }
     }
@@ -439,12 +486,14 @@ BLISS_EXPORT int* bliss_render_asset_wants() {
         }
     }
     mat_prefetch_each([&](i32 n) { put(n, 0, 0); });            // asked for ahead (world_material_prefetch): its .bmat
-    if (!g_awant) { g_awant = static_cast<i32*>(std::malloc(sizeof(i32) * 4)); g_awant_cap = 1; }
+    if (!g_awant) { g_awant = static_cast<i32*>(std::malloc(sizeof(i32) * 4)); g_adist = static_cast<float*>(std::malloc(sizeof(float))); g_awant_cap = 1; }
     g_awant[0] = i32(count);
     return g_awant;
 }
+// The last asset list's distances, one per entry, in its order (see above): a mesh's nearest use in its own units.
+BLISS_EXPORT float* bliss_render_asset_dist() { return g_adist; }
 // One object: 0 drawn, 1 one portal away, -1 neither (the audio shell's clip prewarm asks this).
-BLISS_EXPORT int bliss_render_room_wanted(int e) {
+BLISS_EXPORT int bliss_render_region_wanted(int e) {
     if (!g_entities.is_object(e)) return -1;
     if (g_engine.current_tick() == 0) wants_compose();
     wants_begin();
@@ -454,11 +503,11 @@ BLISS_EXPORT int bliss_render_room_wanted(int e) {
 // ---- FOR TOOLS: which room each asset is used in, and which rooms touch (2026-11-28) ---------
 // tools/export_static.js packs a bundle room by room, nearest the start first, so a host's Range
 // reads fetch one room's files together. Out:
-//   bliss_render_asset_rooms(): [count, name_idx, kind, room, ...]: every MeshRenderer's mesh and
+//   bliss_render_asset_regions(): [count, name_idx, kind, room, ...]: every MeshRenderer's mesh and
 //     material, Decal material and AudioSource clip (kinds as above), with the outermost Region
 //     it is under (-1: none), active or not (a room's hidden props are still its own);
-//   bliss_render_room_links(): [count, room_a, room_b, ...]: the Region pairs an enabled Portal
-//     joins; bliss_render_room_will_wake(r): the boundary's prediction for one room (1/0).
+//   bliss_render_region_links(): [count, room_a, room_b, ...]: the Region pairs an enabled Portal
+//     joins; bliss_render_region_will_wake(r): the boundary's prediction for one room (1/0).
 static i32* g_arooms = nullptr;
 static u32 g_arooms_cap = 0;
 static i32 outer_room(i32 e) {
@@ -469,7 +518,7 @@ static i32 outer_room(i32 e) {
     }
     return out;
 }
-BLISS_EXPORT int* bliss_render_asset_rooms() {
+BLISS_EXPORT int* bliss_render_asset_regions() {
     wants_compose();
     u32 count = 0;
     auto put = [&](i32 name, i32 kind, i32 room) {
@@ -510,7 +559,7 @@ BLISS_EXPORT int* bliss_render_asset_rooms() {
     return g_arooms;
 }
 static i32 g_rlinks[1 + 2 * 1024];
-BLISS_EXPORT int* bliss_render_room_links() {
+BLISS_EXPORT int* bliss_render_region_links() {
     wants_compose();
     u32 count = 0;
     if (T_PORTAL >= 0) {
@@ -528,7 +577,7 @@ BLISS_EXPORT int* bliss_render_room_links() {
     g_rlinks[0] = i32(count);
     return g_rlinks;
 }
-BLISS_EXPORT int bliss_render_room_will_wake(int r) {
+BLISS_EXPORT int bliss_render_region_will_wake(int r) {
     if (T_REGION < 0 || !g_entities.is_object(r) || !g_comps.has(u32(T_REGION), r)) return 0;
     wants_compose();
     return region_will_wake(r) ? 1 : 0;

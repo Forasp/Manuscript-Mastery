@@ -107,7 +107,7 @@ Once a displayed frame, after `on_frame` (`render_anim.inc` ▸ `anim_frame`):
 - a **dormant region**'s animators stand still with the rest of the room and pick up where they
   were when it wakes. A sleeping room's animated objects are not drawn and cost nothing;
 - going through a **portal** (the `Follower` component brings a companion along with its
-  leader, `docs/rooms.md` ▸ Followers) moves the object; its Animator goes with it, playing on.
+  leader, `docs/portals.md` ▸ Followers) moves the object; its Animator goes with it, playing on.
 
 ## Rendering
 

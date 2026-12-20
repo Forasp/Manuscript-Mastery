@@ -26,11 +26,16 @@ struct FrameView {
 const FrameView& frame_view();
 bool shelving_taught();
 const char* examine_text(int entity);  // F on a prompt object: its examine line ("" none)              // a book has been shelved this run: the holding line stops teaching how
+const char* display_name(int entity);   // what the hover calls a thing
+const char* place_name(int slot, char* out, size_t cap);   // ...and a place for one
+bool is_authoring_id(const char* name); // a name the player should never see
+bool is_prompt_object(int entity);     // an unsolved puzzle's prompt object, or a part of one
 bool view_debug();
 void g_view_debug_toggle();
 void journal_set_open(bool on);      // tests and tools: the journal open or shut, as its key leaves it
 float look_yaw_now();                // tests: the local look's yaw, radians (it grows to the LEFT)
 void run_panel_set_open(bool on);    // tests and tools: the run panel open or shut, as L leaves it
+const char* display_name(int e);     // a thing's name to a player (mm_hud.cpp)
 bool text_quick();                   // the settings menu's Text: Quick, or Auto in NG+ (messages go sooner, the fade is short)
 
 } // namespace mm

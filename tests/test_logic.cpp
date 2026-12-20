@@ -11,15 +11,19 @@
 #include "logic/curses.h"
 #include "logic/gain_note.h"
 #include "logic/keepers_book.h"
+#include "logic/hold.h"
 #include "logic/json.h"
 #include "logic/keepers_order.h"
 #include "logic/ledger.h"
+#include "logic/next_rooms.h"
 #include "logic/markup.h"
 #include "logic/spells.h"
 #include "logic/calendar.h"
 #include "logic/save_version.h"
 #include "logic/slot_rules.h"
 #include "logic/spine_art.h"
+#include "logic/title_hold.h"
+#include "logic/passage_fade.h"
 
 #include <cstdio>
 #include <cstdlib>
@@ -68,6 +72,44 @@ static void test_keepers_book() {
     CHECK(KeepersBook::from_header(f, at) == b.pack());
     CHECK(KeepersBook::from_header(reinterpret_cast<const unsigned char*>(head), hn).empty());
 }
+// a thing's hold by its size, in mm, and where it sits (logic/hold.h)
+static void test_hold() {
+    const auto is = [](int x, int y, int z, HoldKind k) { return hold_of_size(x, y, z, false) == k; };
+    CHECK(is(100, 30, 40, HOLD_THIN) && is(40, 20, 300, HOLD_THIN));       // a key, a quill
+    CHECK(is(120, 140, 120, HOLD_SMALL) && is(70, 60, 70, HOLD_SMALL));    // a cup, an ink
+    CHECK(is(60, 240, 60, HOLD_FIST) && is(120, 200, 120, HOLD_FIST));     // a candle, a bottle
+    CHECK(is(126, 76, 8, HOLD_FLAT) && is(290, 8, 220, HOLD_FLAT) && is(260, 20, 260, HOLD_FLAT));   // a card, a letter, a record
+    CHECK(is(700, 150, 440, HOLD_WIDE) && is(200, 40, 720, HOLD_WIDE) && hold_of_size(100, 30, 40, true) == HOLD_WIDE);
+    uint8_t k = 9;
+    CHECK(hold_parse("flat", &k) && k == HOLD_FLAT && hold_parse("", &k) && k == HOLD_AUTO && !hold_parse("book", &k));
+    const Seat cup = hold_seat(HOLD_SMALL, 0.12f, 0.14f, 0.12f), quill = hold_seat(HOLD_THIN, 0.04f, 0.02f, 0.30f), candle = hold_seat(HOLD_FIST, 0.06f, 0.24f, 0.06f),
+               card = hold_seat(HOLD_FLAT, 0.126f, 0.076f, 0.008f);
+    CHECK(cup.y == 0 && cup.rx == 0);
+    CHECK(quill.z < -0.14f && quill.ry == 0);
+    CHECK(candle.y < -0.14f && candle.y > -0.15f);
+    CHECK(card.rx == 90 && card.z < -0.037f);                             // (its face to the eye, its top up)
+}
+static void test_next_rooms() {
+    NextRooms was;
+    DoorAhead d[4] = { { 1, false, 2.f }, { 2, true, 20.f }, { 3, true, 4.f }, { 4, false, 7.f } };
+    NextRooms r = next_rooms(d, 4, was);
+    CHECK_EQ(r.n, 3);
+    CHECK(r.room[0] == 3 && r.room[1] == 2 && r.room[2] == 1);   // those that open, the nearer first; then the shut one close by
+    DoorAhead shut[1] = { { 4, false, 7.f } };
+    was = NextRooms{}; was.room[was.n++] = 4;
+    CHECK_EQ(next_rooms(shut, 1, was).n, 1);                      // (kept a little further out than it was taken)
+    shut[0].dist = 8.5f;
+    CHECK_EQ(next_rooms(shut, 1, was).n, 0);
+    DoorAhead two[3] = { { 5, false, 1.f }, { 5, true, 9.f }, { -1, true, 0.f } };
+    r = next_rooms(two, 3, NextRooms{});
+    CHECK(r.n == 1 && r.room[0] == 5);                            // two doors to one room: once; a door to nowhere: not
+    DoorAhead many[12];
+    for (int k = 0; k < 12; ++k) many[k] = { k, true, float(12 - k) };
+    r = next_rooms(many, 12, NextRooms{});
+    CHECK(r.n == NextRooms::CAP && r.room[0] == 11);
+    CHECK(r.same(r) && !r.same(was));
+}
+
 static void test_gain_note() {
     GainNote g;
     g.step(40, 16.f);
@@ -922,7 +964,7 @@ static void test_shipped_data() {
         const int nid = g_cat.names.find("vestibule.register-gap");
         const int pz = nid >= 0 ? g_cat.find_puzzle_name(nid) : -1;
         const Catalog::Look* L = pz >= 0 ? g_cat.look_of(0, pz) : nullptr;
-        CHECK(L && !std::strcmp(L->name, "Register Case") && L->examine[0]);
+        CHECK(L && !std::strcmp(L->name, "Register Case") && L->examine[0] && L->done[0] && !std::strstr(L->examine, "every one empty"));
         const int it = g_cat.find_item("map-gallery.spyglass");
         CHECK(it >= 0 && g_cat.look_of(1, it) && !std::strcmp(g_cat.look_of(1, it)->name, "Spyglass"));
         CHECK(g_cat.look_count > 150);
@@ -1615,6 +1657,70 @@ static void test_save_version() {
     }
 }
 
+// the title waits for the room behind it, and not for ever (2026-12-16)
+static void test_title_hold() {
+    TitleHold h;
+    h.begin(1000.0);
+    CHECK_EQ(h.percent(), -1);
+    CHECK(!h.over(1016.0, false, 0, 0));                         // not counted yet
+    CHECK_EQ(h.percent(), -1);
+    CHECK(!h.over(1032.0, false, 30, 100));
+    CHECK_EQ(h.percent(), 30);
+    CHECK(!h.over(1048.0, false, 40, 400));                      // rooms wake, the total grows: the number does not go back
+    CHECK_EQ(h.percent(), 30);
+    CHECK(!h.over(1064.0, false, 400, 400));
+    CHECK_EQ(h.percent(), 99);                                   // (the engine has not said yes yet)
+    CHECK(h.over(1080.0, true, 400, 400));
+    // nothing new: 8 s from the last thing that came, not from the start
+    const auto run = [](double step, double every, double most) {   // one more thing in every `every` ms; when it goes
+        TitleHold t; t.begin(0.0);
+        for (double now = step; now <= most; now += step) if (t.over(now, false, every > 0.0 ? int(now / every) : 0, 1000)) return now;
+        return -1.0;
+    };
+    const double stalled = run(16.0, 0.0, 60000.0);
+    CHECK(stalled > 8000.0 && stalled < 8100.0);
+    const double slow = run(16.0, 5000.0, 60000.0);                 // always something, slowly: 30 s in all
+    CHECK(slow > 30000.0 && slow < 30100.0);
+    // a hidden tab draws nothing for a minute: that is not waiting
+    h.begin(0.0);
+    CHECK(!h.over(500.0, false, 1, 10));
+    CHECK(!h.over(60500.0, false, 1, 10));
+    CHECK(!h.over(61000.0, false, 2, 10));
+    CHECK(!h.over(61400.0, false, 2, 10));
+    const double crawl = run(1500.0, 0.0, 60000.0);              // a frame every 1.5 s: it still goes
+    CHECK(crawl > 8000.0 && crawl < 16000.0);
+}
+
+// through a door: black until the room is in, 4 s at the most, and hardly at all when it is in already (2026-12-17)
+static void test_passage_fade() {
+    PassageFade p;
+    CHECK(!p.waiting && p.step(0.0, 16.f, false, 450.f) == 0.f);
+    const auto black = [&](double step, double in_at) {           // ms of full black when the room is in from `in_at` on
+        p.begin(0.0);
+        double now = 0.0;
+        while (now < 20000.0) { now += step; if (p.step(now, float(step), p.asks() && now >= in_at, 450.f) < 1.f) break; }
+        return now;
+    };
+    CHECK(black(16.0, 0.0) <= 2 * 16.0);                           // in already: asked in the second frame, and gone
+    CHECK(black(16.0, 1000.0) >= 1000.0 && black(16.0, 1000.0) < 1032.0);
+    CHECK(black(16.0, 1e9) > 4000.0 && black(16.0, 1e9) < 4050.0);
+    CHECK(black(500.0, 1e9) > 4000.0 && black(500.0, 1e9) <= 4500.0);          // two frames a second: 4 s all the same
+    CHECK(black(1500.0, 1e9) <= 7500.0);                             // slower than one a second: still not for ever
+    p.begin(0.0);
+    CHECK(p.waiting && !p.asks());                                 // not asked in the first frame
+    p.step(16.0, 16.f, true, 450.f);
+    CHECK(p.waiting && p.asks());                                  // ...and an answer nobody asked for is not taken
+    CHECK(p.step(60000.0, 16.f, false, 450.f) == 1.f);             // a minute in a hidden tab
+    p.step(60016.0, 16.f, true, 450.f);
+    CHECK(!p.waiting);
+    int up = 0;
+    for (; up < 100 && p.fade > 0.f; ++up) p.step(60032.0 + 16.0 * up, 16.f, false, 450.f);
+    CHECK(up * 16 > 400 && up * 16 < 480);                         // then up from black as ever, not asked again
+    p.begin(0.0); p.step(16.0, 16.f, false, 450.f);
+    p.begin(32.0);                                                 // another door before it was done
+    CHECK(p.waiting && !p.asks() && p.waited == 0.0);
+}
+
 // ONE KEY, ONE ACTION (project.json "actions"): the engine keeps one action a code and the later one takes it, so a key given to
 // a second action is lost to the first, everywhere (a menu's own E took Grab's: nothing could be picked up with it). A pair may
 // share a code only by standing here, with the reason it is safe. None does today
@@ -1662,7 +1768,11 @@ int main() {
     return 2;
 #endif
     test_save_version();
+    test_title_hold();
+    test_passage_fade();
     test_gain_note();
+    test_hold();
+    test_next_rooms();
     test_keepers_book();
     test_spells_and_calendar();
     test_markup();

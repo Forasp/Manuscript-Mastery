@@ -7,6 +7,10 @@
     "entry": "index.html",
     "pack_mb": 5,
     "first_load": "export/first_load.json",
+    "first_load_early": [
+      "audio/mus_vestibule_l0_drone.ogg", "audio/mus_vestibule_l1_motif.ogg", "audio/mus_vestibule_l2_strings.ogg",
+      "audio/mus_vestibule_l3_melody.ogg", "audio/amb_vestibule_ruined_autumn.ogg", "audio/ir_tall_hall.ogg"
+    ],
     "first_load_also": [
       "audio/sfx_step_stone_01.ogg", "audio/sfx_carry_rustle_01.ogg", "audio/sfx_book_pickup_01.ogg", "audio/sfx_place_correct_01.ogg",
       "audio/sfx_place_wrong_01.ogg", "audio/sfx_shelve_slide_01.ogg", "audio/sfx_shelve_row_01.ogg", "audio/sfx_teja_gain_01.ogg",
@@ -33,6 +37,14 @@
   "sim_hz": 30,
   "net_input_delay_ticks": 3,
   "predict_local": true,
+  "captions": {
+    "speech": { "font": "Cormorant, Georgia, serif", "italic": true, "weight": 500, "size": 32, "line_height": 1.28, "color": "#F3ECDA",
+                "max_w": 1048, "plate": "rgba(10,10,14,0.78)", "radius": 14, "padding": [14, 34, 16, 34], "border": "#D4B26A",
+                "border_width": 1, "border_opacity": 0.38, "min_px": 15, "bottom": 176 },
+    "sound": { "font": "Cormorant, Georgia, serif", "weight": 400, "size": 21, "color": "#D9D1BE", "plate": "rgba(10,10,14,0.72)",
+               "radius": 16, "padding": [5, 16, 6, 16], "gap": 8, "border": "#D4B26A", "border_width": 1, "border_opacity": 0.38,
+               "min_px": 15, "bottom": 120 }
+  },
   "docview": {
     "forms": { "duodecimo": 0.75, "octavo": 0.88, "quarto": 0.95, "folio": 1.08, "ledger": 1.04, "scroll": 1.15, "tablet": 0.85 },
     "fonts": {
@@ -129,6 +141,8 @@
     "texture_budget_mb": 960,
     "texture_fetches": 24,
     "texture_decodes": 12,
+    "near_rooms": "first_sight",
+    "asset_fetches": 24,
     "mip_near": 3,
     "mip_detail_near": 2.5,
     "detail_cap": 512,
@@ -139,7 +153,7 @@
     "shadow_updates": 4,
     "lod_bias": 1,
     "cull_pixels": 2,
-    "room_fit": true,
+    "region_fit": true,
     "auto_exposure": true,
     "ae_key": 0.1,
     "ae_strength": 0.6,
@@ -167,7 +181,7 @@
       "MMLamp": 384,
       "MMReveal": 256,
       "AudioSource": 768,
-      "ConvexHull": 2048,
+      "ConvexHull": 4096,
       "PointLight": 768,
       "MMRoom": 64,
       "SpriteRenderer": 64
@@ -380,7 +394,7 @@
       "keys": [
         "KeyP"
       ],
-      "label": "Pin a passage to the Commonplace Book"
+      "label": "Pin a passage in your journal"
     },
     {
       "name": "NewRun",
@@ -503,7 +517,7 @@
         "KeyJ",
         "PadY"
       ],
-      "label": "The Commonplace Book"
+      "label": "The journal"
     },
     {
       "name": "NewRunSetSeed",
@@ -580,8 +594,12 @@
   "audio_boot": [
     "sfx_book_close_01",
     "sfx_book_close_02",
+    "sfx_book_close_03",
+    "sfx_book_close_04",
     "sfx_book_open_01",
     "sfx_book_open_02",
+    "sfx_book_open_03",
+    "sfx_book_open_04",
     "sfx_book_pickup_01",
     "sfx_book_pickup_02",
     "sfx_book_pickup_03",

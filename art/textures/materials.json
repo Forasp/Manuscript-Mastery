@@ -19,6 +19,7 @@
     "linen_weave": { "source": "T_Linen_proc.png",     "tile_m": 0.3, "roughness": [0.86, 0.97], "metal": 0, "make_tileable": false, "normal_strength": 3.0, "detail_radius": 0.6, "broad_radius": 16, "ao_amount": 0.2 },
     "limewash":    { "source": "@tone:plaster",        "tone": "#E8E4DA", "contrast": 0.06, "tile_m": 2.0, "roughness": [0.88, 0.97], "metal": 0, "normal_strength": 2.5 },
     "deal_pale":   { "source": "@tone:oak_shelf",      "tone": "#C9B48C", "contrast": 0.16, "tile_m": 1.0, "roughness": [0.62, 0.85], "metal": 0, "normal_strength": 3.0 },
-    "oak_weathered": { "source": "@desat:oak_shelf",   "saturation": 0.8, "value": 0.92, "tile_m": 1.0, "roughness": [0.6, 0.85], "metal": 0, "normal_strength": 3.5 }
+    "oak_weathered": { "source": "@desat:oak_shelf",   "saturation": 0.8, "value": 0.92, "tile_m": 1.0, "roughness": [0.6, 0.85], "metal": 0, "normal_strength": 3.5 },
+    "iron_worn":   { "source": "@tone:lead_sheet",     "tone": "#2C2A28", "contrast": 0.22, "tile_m": 1.0, "roughness": [0.45, 0.8], "metal": 0.85, "normal_strength": 3.5 }
   }
 }

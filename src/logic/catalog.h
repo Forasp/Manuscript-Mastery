@@ -79,6 +79,7 @@ struct ItemDef {
     bool needs_identify = true;  // the stratum is unknown until read (cataloguing puzzle)
     const char* mystery = "";       // a mystery-graph link, carried for the writing pipeline
     int32_t weight_milli = 1000; // 1000 = an ordinary book
+    uint8_t hold = 0;            // a HoldKind it states itself (data "hold": a HOLD_NAMES), 0: by its size (logic/hold.h)
     // ---- knowledge (GDD §4.12) ----
     static constexpr int TEACH_CAP = 12;
     int32_t teaches[TEACH_CAP] = {};   // fact indices its text teaches
@@ -173,6 +174,7 @@ struct PuzzleDef {
     PuzzleTier tier = TIER_EXPLICIT;
     int32_t when = -1;                 // condition root
     int32_t prompt_object = -1;        // explicit/hinted: the object whose look shows the prompt
+    int32_t prompt_within = 0;         // mm: how near that object the crosshair counts, when it is a place with nothing solid (0: a hand's breadth)
     char prompt[400] = {};             // explicit: shown from the start; hinted: on the hint object
     char solved_text[400] = {};        // shown when it solves (never for silent)
     Effect effects[8];
@@ -267,7 +269,7 @@ struct AudioEventDef {
     int32_t ref_mm = 1000, max_mm = 50000, rolloff = 1000;    // the preset, milli-METRES
     int32_t var[16] = {};              // variant clip names (offsets into AudioCues::text)
     int nvar = 0;
-    int32_t then_clip = -1, then_delay_ms = 0;               // a follow-up (the teja after a correct place)
+    int32_t then_clip = -1, then_delay_ms = 0, then_volume = 1000;   // a follow-up (the teja after a correct place)
     AudioDuck duck[2];
     int nduck = 0;
     int32_t cooldown_ms = 0;           // it does not play again within this (per event: Novel's meows, a locked door)
@@ -465,7 +467,7 @@ struct Catalog {
     // line (F), keyed by puzzle id (its prompt object) or item id. Data "looks": {"puzzles": {id: {name, examine}},
     // "items": {...}}; an id the data does not have is skipped (counted in looks_skipped)
     static constexpr int LOOK_CAP = 1024;                 // puzzles, items, and writing's props (137) and room props
-    struct Look { uint8_t kind; int32_t index; char name[160]; char examine[480]; };   // kind 0 puzzle, 1 item
+    struct Look { uint8_t kind; int32_t index; char name[160]; char examine[480]; char done[240]; };   // kind 0 puzzle, 1 item; done: examined once it is solved ("": examine still holds)
     Look looks[LOOK_CAP];
     int look_count = 0, looks_skipped = 0;
     int32_t label_blank[2] = { -1, -1 };       // case_labels.json "blank": a clean label, for a case with no row

@@ -162,7 +162,7 @@ docs/           the architecture and subsystem references
 |---|---|---|
 | Physics | Two models, chosen per project: **simple** (positional sphere/box separation, the default, pinned byte-identical) and **advanced** (fixed-point rigid bodies, joints, convex hulls, sleeping, a 100 m/s and 100 rad/s velocity cap, authored overlap pushed out at no more than 0.1 m/s when a resting body wakes) | docs/physics.md |
 | Scale | Resting bodies cost nothing, dormant rooms cost nothing per object, awake budgets (`physics_bodies`, `physics_colliders`, `physics_pairs`), a settle budget (`physics_awake_budget`, 120), a growable string table | docs/scale.md |
-| Regions and rooms | Rooms that sleep, portal doors, followers that come through doors, room reverb | docs/regions.md, docs/rooms.md |
+| Regions and rooms | Rooms that sleep, portal doors, followers that come through doors, room reverb | docs/regions.md, docs/portals.md |
 | Lighting | Two models: **simple** (one sun) and **advanced** (point and spot lights, shadows, fog, `.bmat` materials and atlases, spot `beam`), per-axis mesh scale (`MeshRenderer.scale_x/y/z`), texture streaming | docs/lighting.md |
 | Atmosphere | Time of day and season keys, particles, decals | docs/atmosphere.md |
 | Animation | Skinned meshes and the `Animator`; `Attach` to a joint or socket | docs/animation.md |

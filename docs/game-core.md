@@ -891,7 +891,8 @@ each a subtree under its root object. **Doors are portals**: an
 `MMDoor` end names writing's door graph (`writing/rooms.md` "Door graph", imported as
 `doors.json`); taking it (the take key) checks the graph's lock and puts the body at the other
 end with the engine's `world_teleport` (the hold carried across), facing into that room, what it
-carries with it; the frame turns the eyes and fades up from black (0.45 s). Audio's portal
+carries with it; the frame turns the eyes and fades up from black (0.45 s) once the room
+is in (4 s at most; `src/logic/passage_fade.h`). Audio's portal
 sequence plays (`portal.oak.open`, `portal.through` at 350 ms, `portal.oak.close` at the far door
 at 900 ms). Sealed doors and doors into rooms the slice does not have say so.
 
@@ -917,7 +918,7 @@ writing/seasons.md has seasonal content for rooms 1-3 only.
 | Room | Size | Floors and rooms within | Portals |
 |---|---|---|---|
 | The Vestibule | 20 × 16 m, 9 m | a U gallery at 3 m (west, north, south) up twin stairs either side of the outer doors; the drop room behind the west wall (the hopper); the porter's corner (the cot: the porter's armchair; the oilskin's peg); the east lobby (one lamp) | north arch → Reading Room; east lobby → Long Stair; gallery north door → Catalogue Hall; undercroft stair → Cellar Archive; drop-wall door → Returns (sealed); outer doors (sealed) |
-| The Reading Room | 36 × 14 m, 9 m | a gallery at 3 m round north, east and south (its bay holds the two thrown books; the broken ladder); six carrels on the south wall with the six lamps; the window bay at the west end (the desk's place, the soot writing, the oil cupboard); the inglenook; a 20 m dark passage off the east end (two lamps) | south arch → Vestibule; passage end → Bindery; gallery back stair → Scriptorium |
+| The Reading Room | 36 × 14 m, 9 m | a gallery at 3 m round north, east and south (its bay holds the two thrown books; the broken ladder); six carrels on the south wall with the six lamps; the window bay at the west end (the desk's place, the soot writing, the oil cupboard); the inglenook; a 20 m dark passage off the east end (two lamps) | south arch → Vestibule; passage end → Bindery; gallery far door → Scriptorium |
 | The Bindery | 18 × 14 m, 6 m | the drying loft at 3 m over the bays (its ladder a portal within the room, `bindery.loft-ladder` in `slice.json`); the long bench under three skylights; the press bay with the niche behind the press; the thread cabinet; Wen's corner; the paste bench; the drying lines (beeswax) | west door → Reading Room passage; back door → Chandlery |
 | The Long Stair | 16 × 16 m, 18 m | four landing rooms at 3, 6, 9, 12 m (north, south, north, south), each with its division's cases; the four flights of the spiral are portals within the room (`long-stair.flight-1..4`, act1.json; the second locked by the toppled case); the seventh step; the game's door landings under the landing-3, landing-4 and top doors | foot → Vestibule; landing 3 → Chronicle Stacks; top → Map Gallery; landing 4 → Dream Gallery (unbuilt) |
 | The Map Gallery | 50 × 12 m, 9 m | the globe rotunda (the globe and its three date wheels), the plan-chest alcove (drawer four stuck), the chart rail (five hooks), the folio stacks (oversize), the chart loft up a ladder (a portal) | east → Long Stair top; globe end → Orrery (unbuilt) |
@@ -1084,7 +1085,7 @@ ruined / restored tones.
 **Big rooms** (engine): per-instance culling, LODs, a shadow budget and
 room-fitted cascades are the renderer's; the game's part is `project.json` `lighting`
 (`shadow_lights` 8 at `cube_size` 256, `shadow_updates` 4, `cull_pixels` 2, `lod_bias` 1,
-`room_fit`) and only ever having one room awake (a dormant region is not emitted). **Frame cost
+`region_fit`) and only ever having one room awake (a dormant region is not emitted). **Frame cost
 with each room awake** (`docs/perf-rooms.json`, `tools/slice_tour.js --perf`: headless Edge,
 WebGPU, 1280 × 720, 60 frames simulated and rendered back to back then the GPU drained, best of
 three; RTX 5070 Ti laptop):

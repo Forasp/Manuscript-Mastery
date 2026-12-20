@@ -1181,7 +1181,7 @@
    "yaw": 90
   },
   {
-   "mesh": "SM_Wall_Plaster_4m_6",
+   "mesh": "SM_Wall_Plaster_4m_3",
    "pos": [
     -18.0,
     6.0,
@@ -1194,7 +1194,7 @@
    "pos": [
     -18.0,
     6.0,
-    6
+    3
    ],
    "yaw": 90
   },
@@ -1203,7 +1203,7 @@
    "pos": [
     -17.81,
     4.8,
-    6
+    3
    ],
    "yaw": 90
   },
@@ -1212,7 +1212,7 @@
    "pos": [
     -17.81,
     7.2,
-    6
+    3
    ],
    "yaw": 90
   },
@@ -1221,7 +1221,7 @@
    "pos": [
     -18.0,
     6.0,
-    6
+    3
    ],
    "yaw": 90
   },
@@ -1451,18 +1451,18 @@
    "yaw": 0
   },
   {
-   "mesh": "SM_Railing_4m",
+   "mesh": "SM_Railing_1p85m",
    "pos": [
-    -9.2,
+    -10.275,
     5.89,
     3
    ],
    "yaw": 0
   },
   {
-   "mesh": "SM_Railing_4m",
+   "mesh": "SM_Railing_2m",
    "pos": [
-    -5.2,
+    -4.2,
     5.89,
     3
    ],
@@ -1613,40 +1613,13 @@
    "yaw": 0
   },
   {
-   "mesh": "SM_Mezzanine_4m",
-   "pos": [
-    -16.0,
-    6.0,
-    6
-   ],
-   "yaw": 0.0
-  },
-  {
-   "mesh": "SM_Railing_4m",
-   "pos": [
-    -16.0,
-    3.96,
-    6
-   ],
-   "yaw": 0.0
-  },
-  {
-   "mesh": "SM_Stair_Straight",
-   "pos": [
-    -9.24,
-    6.85,
-    3
-   ],
-   "yaw": 90
-  },
-  {
    "mesh": "SM_RollingLadder_Broken",
    "pos": [
-    16.4,
-    -3.0,
+    7.75,
+    -7.43,
     0
    ],
-   "yaw": -90
+   "yaw": 90
   },
   {
    "mesh": "SM_Bookcase_Standard",
@@ -2203,7 +2176,7 @@
    "mesh": "SM_LibraryTable_4m",
    "pos": [
     13,
-    -0.4,
+    -2.8,
     0
    ],
    "yaw": 0.0
@@ -2212,7 +2185,7 @@
    "mesh": "SM_OilLamp_Desk",
    "pos": [
     12,
-    -0.4,
+    -2.8,
     0.76
    ],
    "yaw": 0.0
@@ -2221,7 +2194,7 @@
    "mesh": "SM_OilLamp_Desk",
    "pos": [
     14,
-    -0.4,
+    -2.8,
     0.76
    ],
    "yaw": 0.0
@@ -2365,7 +2338,7 @@
    "mesh": "SM_PortraitFrame",
    "pos": [
     0,
-    7.7,
+    7.845,
     4.2
    ],
    "yaw": 0
@@ -2687,7 +2660,7 @@
    "mesh": "SM_Chair",
    "pos": [
     12.1,
-    0.55,
+    -1.85,
     0
    ],
    "yaw": 8,
@@ -2697,7 +2670,7 @@
    "mesh": "SM_Chair",
    "pos": [
     14.2,
-    -1.35,
+    -3.75,
     0
    ],
    "yaw": 185,
@@ -2737,7 +2710,7 @@
    "mesh": "SM_Cup",
    "pos": [
     12.0,
-    -0.15,
+    -2.55,
     0.76
    ],
    "yaw": 0,
@@ -2747,7 +2720,7 @@
    "mesh": "SM_BookBundle_Tied_B",
    "pos": [
     13.3,
-    -0.72,
+    -3.12,
     0.76
    ],
    "yaw": 30,
@@ -2852,6 +2825,26 @@
    ],
    "yaw": 60,
    "note": "dressing"
+  },
+  {
+   "mesh": "SM_Wall_Plaster_4m_3",
+   "pos": [
+    -18.0,
+    6.0,
+    9
+   ],
+   "yaw": 90,
+   "note": "over the gallery door (it came down from 6 m: the back stair and its landing went, 2026-12-18)"
+  },
+  {
+   "mesh": "SM_Railing_4m",
+   "pos": [
+    -7.275,
+    5.89,
+    3
+   ],
+   "yaw": 0,
+   "note": "where the back stair's bay opened off the gallery (2026-12-18)"
   }
  ],
  "portals": [
@@ -2883,13 +2876,13 @@
    "pos": [
     -18.0,
     6.0,
-    6
+    3
    ],
    "yaw": 90,
    "spawn": [
     -16.25,
     6.0,
-    6
+    3
    ],
    "spawn_m": 1.6,
    "door_class": "oak",
@@ -3299,7 +3292,8 @@
   "slots": 5257
  },
  "notes": [
-  "writing: ~520 m2 (36 x 14.5); snapped to 36 x 16 (576 m2), 12 m tall so the gallery back stair can rise to its portal."
+  "writing: ~520 m2 (36 x 14.5); snapped to 36 x 16 (576 m2), 12 m tall.",
+  "2026-12-18 (design ruling): the Scriptorium door is in the west wall at the 3 m gallery; the back stair, its 6 m landing and the gallery bay at its foot are gone."
  ],
  "source": "art/blender/scripts/blockout.py"
 }

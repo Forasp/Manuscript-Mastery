@@ -1684,8 +1684,8 @@
   {
    "mesh": "SM_AtlasStand",
    "pos": [
-    -7.075,
-    5.525,
+    -7.089,
+    5.654,
     0.0
    ],
    "yaw": 70,
@@ -1694,8 +1694,8 @@
   {
    "mesh": "SM_Footstool",
    "pos": [
-    -6.675,
-    4.025,
+    -6.63,
+    3.936,
     0.0
    ],
    "yaw": 90,
@@ -1714,8 +1714,8 @@
   {
    "mesh": "SM_ReadingChair",
    "pos": [
-    8.425,
-    -2.375,
+    8.348,
+    -2.246,
     0.0
    ],
    "yaw": 105,
@@ -1724,8 +1724,8 @@
   {
    "mesh": "SM_ReadingChair",
    "pos": [
-    8.375,
-    -3.425,
+    8.332,
+    -3.492,
     0.0
    ],
    "yaw": 70,
@@ -1779,46 +1779,6 @@
     0.0
    ],
    "yaw": 25,
-   "note": "dressing (auto)"
-  },
-  {
-   "mesh": "SM_ReadingDesk",
-   "pos": [
-    -8.575,
-    -6.375,
-    0.0
-   ],
-   "yaw": 90,
-   "note": "dressing (auto)"
-  },
-  {
-   "mesh": "SM_LensStand",
-   "pos": [
-    -8.575,
-    -6.675,
-    0.762
-   ],
-   "yaw": 90,
-   "note": "dressing (auto)"
-  },
-  {
-   "mesh": "SM_Spectacles",
-   "pos": [
-    -8.475,
-    -6.125,
-    0.762
-   ],
-   "yaw": 130,
-   "note": "dressing (auto)"
-  },
-  {
-   "mesh": "SM_Stool",
-   "pos": [
-    -7.975,
-    -6.375,
-    0.0
-   ],
-   "yaw": 90,
    "note": "dressing (auto)"
   },
   {
@@ -2217,7 +2177,8 @@
  },
  "notes": [
   "writing: ~350 m2, a round domed room with an observing-gallery ring; here 20 x 18 (360 m2) square, gallery round all four walls at 3 m. A dome / curved-wall kit piece is a follow-up.",
-  "The great orrery (SM_Orrery) stands on its brass circle (SM_BrassCircle_6m) under the skylight."
+  "The great orrery (SM_Orrery) stands on its brass circle (SM_BrassCircle_6m) under the skylight.",
+  "2026-12-18 (the overlap check): the auto dressing's reading desk, stool, lens stand and spectacles at (-8.6, -6.4) went: the orrery is shoved aside there (rooms_act2.py)"
  ],
  "source": "art/blender/scripts/blockout.py"
 }

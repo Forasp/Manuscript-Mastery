@@ -112,6 +112,7 @@
       "kind": "feast",
       "name": "A Harvest Loaf",
       "weight": 0.5,
+      "hold": "wide",
       "text": "A loaf baked in the shape of a sheaf."
     },
     {
@@ -171,6 +172,7 @@
       "kind": "store",
       "name": "A Jug of Buttermilk",
       "weight": 0.6,
+      "hold": "wide",
       "text": "Buttermilk, still good, against all sense."
     },
     {
@@ -178,6 +180,7 @@
       "kind": "wax",
       "name": "A Block of Solingen Tallow",
       "weight": 0.6,
+      "hold": "small",
       "text": "Smiths' tallow from a Solingen that kept the sword. It burns blue-green."
     },
     {

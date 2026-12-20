@@ -124,7 +124,7 @@ bool load_voice_rules(Catalog& cat, const JDoc& d, const JVal* v, char* err) {
     if (const JVal* t = d.get(v, "timing")) {
         struct { const char* k; int32_t* p; } T[] = { { "follow_ms", &vd.t.follow_ms }, { "quiet_ms", &vd.t.quiet_ms }, { "calm_ms", &vd.t.calm_ms },
             { "read_ms", &vd.t.read_ms }, { "away_ms", &vd.t.away_ms }, { "hush_ms", &vd.t.hush_ms }, { "puzzle_ms", &vd.t.puzzle_ms },
-            { "held_max_ms", &vd.t.held_max_ms }, { "fade_ms", &vd.t.fade_ms } };
+            { "held_max_ms", &vd.t.held_max_ms }, { "fade_ms", &vd.t.fade_ms }, { "spot_gap_ms", &vd.t.spot_gap_ms } };
         for (auto& x : T) *x.p = int32_t(d.num(t, x.k, *x.p));
     }
     vd.queue = int32_t(d.num(v, "queue", vd.queue));
@@ -157,6 +157,7 @@ bool load_voice_rules(Catalog& cat, const JDoc& d, const JVal* v, char* err) {
                 if (g.room < 0) { std::snprintf(err, 256, "voice: %s: no room \"%s\"", g.id.c_str(), r); return false; }
             }
             strings(d, d.get(p, "near"), g.near_);
+            g.entrance = d.flag(p, "entrance", false);
             g.radius_mm = int32_t(d.num(p, "radius_mm", g.radius_mm));
             g.height_mm = int32_t(d.num(p, "height_mm", g.height_mm));
             g.from_above_mm = int32_t(d.num(p, "from_above_mm", 0));
@@ -177,8 +178,8 @@ bool load_voice_rules(Catalog& cat, const JDoc& d, const JVal* v, char* err) {
                 g.set_down = cat.find_item(it);
                 if (g.set_down < 0) { std::snprintf(err, 256, "voice: %s: no item \"%s\"", g.id.c_str(), it); return false; }
             }
-            if (k ? (g.when < 0 && g.use_of.empty() && g.set_down < 0) : (g.room < 0 || g.near_.empty())) {
-                std::snprintf(err, 256, "voice: %s: %s", g.id.c_str(), k ? "an event becomes, is a use_of or a set_down" : "a place has a room and something near");
+            if (k ? (g.when < 0 && g.use_of.empty() && g.set_down < 0) : (g.room < 0 || g.near_.empty() != g.entrance)) {
+                std::snprintf(err, 256, "voice: %s: %s", g.id.c_str(), k ? "an event becomes, is a use_of or a set_down" : "a place has a room, and something near or is its entrance");
                 return false;
             }
             for (const JVal* u = d.first(d.get(p, "lines")); u; u = d.next(u)) {
@@ -211,7 +212,7 @@ int Narration::pick(int group, int item, int visits, const NarrationWorld& w) co
     const VoiceGroup& g = d_.groups[size_t(group)];
     if (g.turn != TURN_ANY && g.turn != w.turn()) return -1;
     int plain = -1;
-    bool before = false;                               // an earlier line of it has been heard
+    bool before = begun(group, w);                     // an earlier line of it has been heard, or its room's own
     for (const VoiceUse& u : g.uses) {
         const VoiceLine& l = d_.lines[size_t(u.line)];
         if (was_heard(l, w)) { before = true; continue; }
@@ -225,6 +226,27 @@ int Narration::pick(int group, int item, int visits, const NarrationWorld& w) co
         if (plain < 0) plain = u.line;
     }
     return plain;
+}
+
+bool Narration::any_heard(const VoiceGroup& g, const NarrationWorld& w) const {
+    return std::any_of(g.uses.begin(), g.uses.end(), [&](const VoiceUse& u) { return was_heard(d_.lines[size_t(u.line)], w); });
+}
+int Narration::entrance_of(int group) const {
+    const VoiceGroup& g = d_.groups[size_t(group)];
+    if (g.kind == VOICE_PLACE && !g.entrance)
+        for (size_t e = 0; e < d_.groups.size(); ++e) if (d_.groups[e].entrance && d_.groups[e].room == g.room) return int(e);
+    return -1;
+}
+bool Narration::begun(int group, const NarrationWorld& w) const {
+    const int e = entrance_of(group);
+    return e >= 0 && any_heard(d_.groups[size_t(e)], w);
+}
+bool Narration::entrance_first(int e, const NarrationWorld& w) const {
+    if (line_ >= 0 && group_ == e) return true;
+    for (const Waiting& q : queue_) if (q.group == e) return true;
+    if (size_t(e) >= spots_.size()) return false;
+    const Spot& s = spots_[size_t(e)];
+    return s.said_ms < float(d_.t.spot_gap_ms) || (s.here && !s.used && pick(e, -1, s.visits, w) >= 0);
 }
 
 bool Narration::first_to_come(int group, const NarrationWorld& w) const {
@@ -253,7 +275,7 @@ void Narration::reset() {
     if (line_ >= 0) since_ = quiet_ = 0.f;             // (cut off with its world)
     line_ = base_ = cue_ = group_ = -1;
     handle_ = caption_ = 0;
-    paused_ = marked_ = ducked_ = turning_ = false;
+    paused_ = marked_ = ducked_ = turning_ = sounded_ = false;
 }
 bool Narration::offer(int group, int item, int visits, const NarrationWorld& w) {
     if (group < 0 || group >= int(d_.groups.size())) return false;
@@ -279,7 +301,7 @@ void Narration::book_shelved(int item, const NarrationWorld& w) {
 // a queued line, if it may still be said
 int Narration::pick_again(const Waiting& q, const NarrationWorld& w) const {
     const VoiceGroup& g = d_.groups[size_t(q.group)];
-    bool before = false;
+    bool before = begun(q.group, w);
     for (const VoiceUse& u : g.uses) {
         if (u.line != q.line) { before = before || was_heard(d_.lines[size_t(u.line)], w); continue; }
         return !was_heard(d_.lines[size_t(u.line)], w) && (g.turn == TURN_ANY || g.turn == w.turn()) && gates(u, q.visits, before, w) ? u.line : -1;
@@ -293,21 +315,31 @@ void Narration::place(int group, bool near_now, int above_mm, float dt, const Na
     const VoiceGroup& g = d_.groups[size_t(group)];
     Spot& s = spots_[size_t(group)];
     const bool holds = g.when < 0 || w.cond(g.when);
+    s.said_ms += dt;
     if (!s.seen) {
         s.seen = true;
         s.true_ms = holds ? 1e9f : 0.f;                // (held before we looked: settled long since)
-        if (near_now) { s.here = s.used = true; s.visits = 1; }          // (a world begun here: that is not coming to it)
+        if (near_now) {                                // a world begun here: that is not coming to it ...
+            s.here = s.used = true;
+            s.visits = 1;
+            if (g.entrance)                            // ... but a ROOM whose speech the keeper has not heard yet still says it
+                s.used = any_heard(g, w);
+        }
     }
     else s.true_ms = holds ? s.true_ms + dt : 0.f;
     s.above_ms = g.from_above_mm > 0 && above_mm >= g.from_above_mm ? 0.f : s.above_ms + dt;
     if (!near_now) {
         s.near_ms = 0.f;
+        s.put_off = false;
         s.away_ms += dt;
         if (s.away_ms >= float(d_.t.away_ms)) s.here = s.used = false;   // the next time is another arrival
         return;
     }
     s.away_ms = 0.f;
     if (!s.here) { s.here = true; ++s.visits; }
+    // A SPOT does not follow straight on from its room's own speech: it waits, and then for the next arrival at it
+    if (const int e = g.entrance ? -1 : entrance_of(group); e >= 0 && !s.used && entrance_first(e, w)) s.put_off = true;
+    if (s.put_off) return;
     s.near_ms += dt;
     if (s.used || s.near_ms < float(g.dwell_ms) || !holds || s.true_ms < float(g.settle_ms)) return;
     if (g.from_above_mm > 0 && s.above_ms > 20000.f) return;
@@ -333,11 +365,12 @@ void Narration::note_heard(NarrationOut& out) {
 }
 void Narration::end(NarrationOut& out, bool heard) {
     if (heard) note_heard(out);
+    if (heard && group_ >= 0 && d_.groups[size_t(group_)].entrance && size_t(group_) < spots_.size()) spots_[size_t(group_)].said_ms = 0.f;
     if (caption_) out.caption_end(caption_);
     if (ducked_) out.speaking(false);
     line_ = base_ = cue_ = group_ = -1;
     handle_ = caption_ = 0;
-    paused_ = marked_ = ducked_ = false;
+    paused_ = marked_ = ducked_ = sounded_ = false;
     since_ = quiet_ = 0.f;
 }
 bool Narration::stop(NarrationOut& out) {
@@ -360,6 +393,22 @@ void Narration::tick(const NarrationFrame& f, const NarrationWorld& w, Narration
         const VoiceGroup& g = d_.groups[size_t(queue_[k].group)];
         if ((g.kind == VOICE_PLACE && f.room >= 0 && f.room != g.room) || (turning_ && !g.ending)) let_go(k);
     }
+    // A PLACE'S LINE held over a book or a menu, or whose clip has not yet begun to sound, is the room's: the keeper gone to
+    // another, it stops there (heard if most of it was), and is not taken up again in the wrong room. One that has sounded
+    // aloud goes on to its end as the keeper walks on -- however its clip reports a moment (a stream running dry, its last
+    // frame) -- and the next follows it by follow_ms as ever.
+    if (line_ >= 0 && group_ >= 0 && f.room >= 0) {
+        const VoiceGroup& g = d_.groups[size_t(group_)];
+        const int st = out.state(handle_);
+        if (st == VS_SOUNDING) sounded_ = true;
+        if (g.kind == VOICE_PLACE && !g.ending && f.room != g.room && (paused_ || (!sounded_ && st == VS_WAITING))) {
+            const bool held = paused_;
+            out.stop(handle_, d_.t.fade_ms);
+            const float s = since_, q = quiet_;
+            end(out, marked_);
+            if (!held) { since_ = s; quiet_ = q; }                 // (never sounded: nothing to follow; one held was, and is followed as ended)
+        }
+    }
     const int speaks = line_ >= 0 ? group_ : waiting();
     const bool ending = speaks >= 0 && d_.groups[size_t(speaks)].ending;   // an ending is said at the puzzle that made it
     const bool busy = f.busy || !f.running || quiet_room || hush_ > 0.f || (puzzle_ > 0.f && !ending);
@@ -381,7 +430,7 @@ void Narration::tick(const NarrationFrame& f, const NarrationWorld& w, Narration
         const int h = out.play(d_.lines[size_t(l)]);
         if (h <= 0) return;
         line_ = l; base_ = q.line; group_ = q.group; handle_ = h;
-        cue_ = -1; caption_ = 0; paused_ = marked_ = false;
+        cue_ = -1; caption_ = 0; paused_ = marked_ = sounded_ = false;
         held_ = unheard_ms_ = 0.f;
         return;
     }
@@ -426,16 +475,16 @@ void Narration::tick(const NarrationFrame& f, const NarrationWorld& w, Narration
         return;
     }
     unheard_ms_ = 0.f;
+    sounded_ = true;
     const int at = out.ms(handle_);
     if (!ducked_) { out.speaking(true); ducked_ = true; }
     if (at * 2 >= l.ms) note_heard(out);
     int c = cue_;
     while (c + 1 < int(l.cues.size()) && l.cues[size_t(c + 1)].ms <= at) ++c;
     if (c != cue_ && c >= 0) {
-        if (caption_) out.caption_end(caption_);
         cue_ = c;
         const int until = c + 1 < int(l.cues.size()) ? l.cues[size_t(c + 1)].ms : l.ms + 600;
-        caption_ = out.caption(l.cues[size_t(c)].text.c_str(), std::max(400, until - at + 150));
+        caption_ = out.caption(caption_, l.cues[size_t(c)].text.c_str(), std::max(400, until - at + 150));
     }
 }
 

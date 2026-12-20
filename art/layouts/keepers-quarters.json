@@ -708,9 +708,9 @@
    "yaw": 0.0
   },
   {
-   "mesh": "SM_Railing_4m",
+   "mesh": "SM_Railing_2p65m",
    "pos": [
-    2.0,
+    2.675,
     -2.96,
     3
    ],
@@ -1107,8 +1107,8 @@
   {
    "mesh": "SM_SideTable",
    "pos": [
-    4.625,
-    -5.075,
+    4.577,
+    -5.089,
     0.0
    ],
    "yaw": 180,
@@ -1117,8 +1117,8 @@
   {
    "mesh": "SM_TeaTray",
    "pos": [
-    4.625,
-    -5.075,
+    4.577,
+    -5.089,
     0.65
    ],
    "yaw": 180,
@@ -1243,6 +1243,36 @@
    ],
    "yaw": 25,
    "note": "dressing (auto)"
+  },
+  {
+   "mesh": "SM_SideTable",
+   "pos": [
+    6.65,
+    2.6,
+    0.0
+   ],
+   "yaw": -90,
+   "note": "the kitchen table, by the range: the note \"For the Relief\" lies on it"
+  },
+  {
+   "mesh": "SM_Railing_4m",
+   "pos": [
+    0.04,
+    -5.0,
+    3
+   ],
+   "yaw": 90,
+   "note": "the loft's open west edge"
+  },
+  {
+   "mesh": "SM_Ladder_Head",
+   "pos": [
+    1.0,
+    -2.4,
+    0
+   ],
+   "yaw": 180,
+   "note": "the ladder's grab posts and bar"
   }
  ],
  "portals": [

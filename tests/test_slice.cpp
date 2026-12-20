@@ -27,6 +27,7 @@
 #include "../bliss/engine/core/prof.h"   // (the census's tick split: the engine profiler's zones)
 
 #include <cmath>
+#include <fstream>
 #include <cstdio>
 #include <cstdlib>
 #include <filesystem>
@@ -71,6 +72,7 @@ int bliss_snapshot_write();
 unsigned char* bliss_snapshot_buffer();
 int bliss_snapshot_restore(int byte_len);
 unsigned bliss_current_tick();
+int bliss_render_region_wanted(int e);
 }
 
 using namespace mm;
@@ -373,6 +375,11 @@ static void place(int slot) {
     ticks(1);
 }
 static void through(const char* door) { use(E(door)); ticks(2); }
+// how soon the page fetches a room: 0 it is drawn, 1 and up it is ahead (1 the likeliest), -1 not at all
+static int wanted(const char* room) {
+    const RoomState* r = room_state_idx(catalog().find_room(room));
+    return r ? bliss_render_region_wanted(r->root) : -2;
+}
 // every item in the scene by catalogue id
 static int item_named(const char* id) {
     // a book cut into VOLUMES: its id names its primary volume (catalogue find_item)
@@ -1693,6 +1700,7 @@ static int loop_stack_jump_in(const char* path) {
 // good for the build whose components wrote it
 static int slice_from_turning();
 static int old_saves_load();
+static void flett_gallery_reseat();
 // AN IDLE KEEPER FALLS WHEN THE FLOOR GOES (found by the trapdoor check): the keeper and a co-op
 // copy stand still on the closed Undercroft trapdoor, then it opens as its puzzle opens it (vestibule.trapdoor-opens:
 // the leaf deactivated, the open one activated) with no key pressed by either. Both must drop down the shaft -- gravity
@@ -1852,6 +1860,9 @@ static void idle_fall_check() {
 #include "slice_labels.inc"
 #include "slice_lid.inc"
 #include "slice_reach.inc"
+#include "slice_walk.inc"
+#include "slice_names.inc"
+#include "slice_prompts.inc"
 // WHAT THE CROSSHAIR IS ON IS WHAT IS PICKED, and a book is in the hands at its own size (the v0.1.2 playtest: a red book
 // lying on a case box was offered while the box was squarely under the crosshair; case boxes stood inside each other)
 static void pick_and_size_check() {
@@ -2020,6 +2031,7 @@ static void pick_and_size_check() {
     }
 }
 #include "slice_menus.inc"
+#include "slice_door.inc"
 #include "slice_flung.inc"
 static const char* turning_snap_path() {
     const char* e = std::getenv("MM_SLICE_SAVE_TURNING");
@@ -2054,7 +2066,13 @@ static void ending_try(const char* who, const char* id) {
 
 #include "slice_voice.inc"
 #include "slice_gains.inc"
+#include "slice_play.inc"
+#include "slice_hold.inc"
 #include "slice_mark.inc"
+#include "slice_read_along.inc"
+#include "slice_looks.inc"
+#include "slice_moving.inc"
+#include "slice_doors.inc"
 #include "slice_craft.inc"
 #include "slice_journal.inc"
 // ======================================================================================================== THE SECTION RUNNER
@@ -2211,6 +2229,12 @@ int main() {
         std::printf("mm_slice: %d checks, %d failed\n", g_checks, g_fail);
         return g_fail;
     }
+    if (const char* dh = std::getenv("MM_SLICE_DOOR"); dh && *dh == '1') {   // (a door's black, alone: seconds)
+        g_pl = E("Librarian");
+        door_hold_check();
+        std::printf("mm_slice: %d checks, %d failed\n", g_checks, g_fail);
+        return g_fail;
+    }
     if (const char* tr = std::getenv("MM_SLICE_TRAPS"); tr && *tr == '1') {   // (every low piece in the house, walked over)
         g_pl = E("Librarian");
         CHECK_EQ(house_traps(), 0);
@@ -2295,9 +2319,45 @@ int main() {
         std::printf("mm_slice: %d checks, %d failed\n", g_checks, g_fail);
         return g_fail;
     }
+    if (const char* wk = std::getenv("MM_SLICE_WALK_ONLY"); wk && (*wk == '1' || *wk == '2')) {   // (the house on foot, and the table moved since; 2: the table alone)
+        moved_table_check();
+        if (*wk == '1') house_walk();
+        std::printf("mm_slice: %d checks, %d failed\n", g_checks, g_fail);
+        return g_fail;
+    }
+    if (const char* py = std::getenv("MM_SLICE_PLAY_ONLY"); py && *py == '1') {   // (the text in play: seconds)
+        play_check();
+        std::printf("mm_slice: %d checks, %d failed\n", g_checks, g_fail);
+        return g_fail;
+    }
+    if (const char* ho = std::getenv("MM_SLICE_HOLD_ONLY"); ho && *ho == '1') {   // (the things that are no books, in the hands)
+        hold_check();
+        std::printf("mm_slice: %d checks, %d failed\n", g_checks, g_fail);
+        return g_fail;
+    }
+    if (const char* lk = std::getenv("MM_SLICE_LOOKS_ONLY"); lk && *lk == '1') {   // (what a puzzle's thing says, before and after)
+        looks_check();
+        std::printf("mm_slice: %d checks, %d failed\n", g_checks, g_fail);
+        return g_fail;
+    }
+    if (const char* mv = std::getenv("MM_SLICE_MOVING_ONLY"); mv && *mv == '1') {   // (a disturbed pile's books, taken with one in hand)
+        moving_check();
+        std::printf("mm_slice: %d checks, %d failed\n", g_checks, g_fail);
+        return g_fail;
+    }
+    if (const char* dr = std::getenv("MM_SLICE_DOORS_ONLY"); dr && *dr == '1') {   // (what a locked door offers and says)
+        doors_check();
+        std::printf("mm_slice: %d checks, %d failed\n", g_checks, g_fail);
+        return g_fail;
+    }
     if (const char* mk = std::getenv("MM_SLICE_MARK_ONLY"); mk && *mk == '1') {   // (Mark Shelf's steps: seconds)
         mark_check();
         spent_check();
+        std::printf("mm_slice: %d checks, %d failed\n", g_checks, g_fail);
+        return g_fail;
+    }
+    if (const char* ra = std::getenv("MM_SLICE_READ_ALONG_ONLY"); ra && *ra == '1') {   // (reading along a shelf's row: seconds)
+        read_along_check();
         std::printf("mm_slice: %d checks, %d failed\n", g_checks, g_fail);
         return g_fail;
     }
@@ -2313,9 +2373,27 @@ int main() {
         std::printf("mm_slice: %d checks, %d failed\n", g_checks, g_fail);
         return g_fail;
     }
+    if (const char* nm = std::getenv("MM_SLICE_NAMES_ONLY"); nm && *nm == '1') {   // (what the hover calls things, the chair's drawer, a board let go: seconds)
+        g_pl = E("Librarian");
+        names_check();
+        chair_drawer_check();
+        board_check();
+        std::printf("mm_slice: %d checks, %d failed\n", g_checks, g_fail);
+        return g_fail;
+    }
+    if (const char* pr = std::getenv("MM_SLICE_PROMPTS_ONLY"); pr && *pr == '1') {   // (what hung in older saves, and every prompt looked at: seconds)
+        strays_check();
+        wheels_check();
+        CHECK(load_scene());
+        g_pl = E("Librarian");
+        prompts_check();
+        std::printf("mm_slice: %d checks, %d failed\n", g_checks, g_fail);
+        return g_fail;
+    }
     if (const char* mn = std::getenv("MM_SLICE_MENUS_ONLY"); mn && *mn == '1') {   // (the menus before and after a load: seconds)
         g_pl = E("Librarian");
         menus_after_load_check();
+        unfound_names_check();
         std::printf("mm_slice: %d checks, %d failed\n", g_checks, g_fail);
         return g_fail;
     }
@@ -2344,6 +2422,7 @@ int main() {
     }
     if (const char* os = std::getenv("MM_SLICE_OLD_SAVES_ONLY"); os && *os == '1') {   // (old saves alone: seconds, not a run)
         old_saves_load();
+        flett_gallery_reseat();
         std::printf("mm_slice: %d checks, %d failed\n", g_checks, g_fail);
         return g_fail;
     }
@@ -3697,6 +3776,14 @@ int main() {
                 if (n > 0) { std::memcpy(bliss_snapshot_buffer(), was.data(), was.size()); CHECK(bliss_snapshot_restore(n)); }
                 g_pl = E("Librarian");
             }
+            {   // (through a door, black until the room is in: it loads, so the world is put back after)
+                const int n = bliss_snapshot_write();
+                CHECK(n > 0);
+                const std::vector<unsigned char> was(bliss_snapshot_buffer(), bliss_snapshot_buffer() + (n > 0 ? n : 0));
+                door_hold_check();
+                if (n > 0) { std::memcpy(bliss_snapshot_buffer(), was.data(), was.size()); CHECK(bliss_snapshot_restore(n)); }
+                g_pl = E("Librarian");
+            }
             {   // (the narration: it loads, so the world is put back after)
                 const int n = bliss_snapshot_write();
                 CHECK(n > 0);
@@ -3900,6 +3987,19 @@ int main() {
         CHECK(room_of(g_pl) == E("Room: Vestibule"));
         CHECK(!dormant("vestibule") && dormant("reading-room"));
         CHECK(game::world_rb_frozen(key));                    // still in its slot after the sleep
+        // THE ROOMS BEHIND THE DOORS ARE FETCHED AHEAD (next_rooms_frame), twice a second: those this room's doors open on
+        ticks(30);
+        CHECK_EQ(wanted("vestibule"), 0);
+        CHECK_EQ(wanted("reading-room"), 1);                  // (open, and the keeper stands at its door)
+        CHECK(wanted("keepers-bedroom") > 1);                 // (open too, further off)
+        CHECK_EQ(wanted("bindery"), -1);                      // (two doors away)
+        through("Reading Room Doors");
+        ticks(30);
+        CHECK_EQ(wanted("reading-room"), 0);
+        CHECK_EQ(wanted("vestibule"), 1);                     // (the way back)
+        CHECK_EQ(wanted("keepers-bedroom"), -1);              // (let go of: not behind a door of this room)
+        through("Vestibule Doors");
+        CHECK(room_of(g_pl) == E("Room: Vestibule"));
     }
     }   // (SECTION_BLOCK)
     SECTION_BLOCK(16, "PHYSICS RESIDENCY: a book carried through a door goes with the keep...") {
@@ -4657,14 +4757,14 @@ int main() {
 
     }   // (SECTION_BLOCK)
     SECTION_BLOCK(44, "the Scriptorium: back through the Bindery and the Reading Room, up...") {
-    // ---- the Scriptorium: back through the Bindery and the Reading Room, up the gallery's back stair ----
+    // ---- the Scriptorium: back through the Bindery and the Reading Room, along the gallery to its far door ----
     through("Bindery Back Door");
     through("Passage Door");
     CHECK(room_of(g_pl) == E("Room: Reading Room"));
     {
         if (bal("renown") < 2) grant("renown", 2);
         const i32 pamor = bal("pamor");
-        through("Gallery Back Stair");
+        through("Scriptorium Door");
         CHECK(flag("scriptorium-open"));
         CHECK_EQ(bal("pamor"), pamor - 3);
         CHECK(room_of(g_pl) == E("Room: Scriptorium"));
@@ -4862,7 +4962,7 @@ int main() {
     }   // (SECTION_BLOCK)
     SECTION_BLOCK(50, "the Chronicle Stacks: rooms 1-7 at least half restored, and 4 pamor...") {
     // ---- the Chronicle Stacks: rooms 1-7 at least half restored, and 4 pamor, at the Long Stair's landing 3 ----
-    through("Reading Room Back Stair Door");
+    through("Reading Room Gallery Door");
     CHECK(room_of(g_pl) == E("Room: Reading Room"));
     through("Vestibule Doors");
     through("Long Stair Door");
@@ -5494,7 +5594,11 @@ int main() {
         ticks(30);
         CHECK(room_is(pet, "bindery"));
         // (FETCH OF ITS OWN ACCORD, design ruling 2026-11-28: no cast; now and then it goes for the next volume of the set in hand)
-        for (int k = 0; k < 600 && nv->mode != PM_FETCH && nv->mode != PM_RETURN; ++k) ticks(1);
+        // (now and then: up to 150 s of the house, past a cooldown or a petting the run leaves it in)
+        for (int k = 0; k < 1500 && nv->mode != PM_FETCH && nv->mode != PM_RETURN; ++k) ticks(1);
+        if (!((nv->mode == PM_FETCH && nv->target == v2) || (nv->mode == PM_RETURN && nv->carrying == v2)))
+            std::printf("  (Novel's fetch: mode %d, target %d, carrying %d (v2 %d); v2 at %.2f %.2f %.2f, mode %d; the keeper at %.2f %.2f %.2f; Novel at %.2f %.2f %.2f)\n",
+                        int(nv->mode), nv->target, nv->carrying, v2, X(v2, 0), X(v2, 1), X(v2, 2), int(I(v2)->mode), X(g_pl, 0), X(g_pl, 1), X(g_pl, 2), X(pet, 0), X(pet, 1), X(pet, 2));
         CHECK((nv->mode == PM_FETCH && nv->target == v2) || (nv->mode == PM_RETURN && nv->carrying == v2));
         for (int k = 0; k < 400 && nv->mode != PM_FOLLOW && nv->mode != PM_SIT; ++k) ticks(1);
         CHECK(nv->carrying < 0 && nv->cool_fetch > 0);
@@ -6358,6 +6462,62 @@ int main() {
 // save_after_load (the save's version's migrations, the reconciliation). Each must load; come back at version
 // MM_SAVE_VERSION; give back the keeper, and the book in their hand held by them; leave no slot and no book disagreeing
 // about which holds which; every room's restoration in 0..100; and play on for 300 ticks with all of that still so
+// FLETT'S GALLERY CASES STOOD 0.2 M FURTHER IN (#198, the 1.2 m way, 2026-12-19): a save from before has the books shelved in them
+// where their slots were. Books seated on the galleries are put back 0.2 m toward the well, as such a save has them, and the load's
+// repair (save_after_load: reseat_shelved) must stand each on its slot again, as the old saves' "astray" check asks of every book
+static void flett_gallery_reseat() {
+    auto& comps = game::W_comps();
+    const int fr = catalog().find_room("flett-shelves");
+    std::vector<int> slots;
+    double cx = 0, cz = 0;
+    for (u32 i = 0, n = T.slot >= 0 ? comps.instance_count(u32(T.slot)) : 0; i < n; ++i) {
+        const int s = comps.instance_entity(u32(T.slot), i);
+        const Vec3fp p = world_pos(s);
+        if (room_idx_at(p) != fr || fp_milli(p.y) < 2900) continue;
+        slots.push_back(s);
+        cx += fp_milli(p.x); cz += fp_milli(p.z);
+    }
+    CHECK(slots.size() > 100);
+    if (slots.empty()) return;
+    cx /= double(slots.size()); cz /= double(slots.size());          // the ring's centre: the galleries' slots stand round it
+    std::vector<std::pair<int, int>> seated;                         // (book, slot)
+    size_t k = 0;
+    for (int b : books_of("flett-shelves")) {
+        if (seated.size() >= 12) break;
+        if (I(b)->mode == IM_SLOTTED) continue;
+        for (; k < slots.size(); k += 37) {                          // (spread round the three rings)
+            const auto* ss = state_of<SlotState>(T.slot, slots[k]);
+            if (!ss || ss->occupant >= 0) continue;
+            place_in_slot_now(g_pl, b, slots[k]);
+            if (I(b)->mode == IM_SLOTTED && I(b)->slot == slots[k]) { seated.push_back({ b, slots[k] }); k += 37; }
+            break;
+        }
+        if (k >= slots.size()) k = (k % 37) + 1;
+    }
+    CHECK(seated.size() >= 6);
+    ticks(2);                                                        // (a place is where it stands only after a tick)
+    for (auto [b, s] : seated) {                                     // back where a save from before has it: 0.2 m nearer the well
+        const bliss::Transform w = game::W_entities().world(b);
+        const double dx = fp_milli(w.pos.x) - cx, dz = fp_milli(w.pos.z) - cz, r = std::sqrt(dx * dx + dz * dz);
+        const Vec3fp to{ w.pos.x - milli_fp(i32(200.0 * dx / r)), w.pos.y, w.pos.z - milli_fp(i32(200.0 * dz / r)) };
+        if (in_world(b)) physics().teleport(b, to, w.rot); else game::W_entities().local(b).pos = to;
+    }
+    ticks(1);
+    const SaveLoadReport rep = save_after_load(MM_SAVE_VERSION);
+    ticks(2);
+    int home = 0;
+    for (auto [b, s] : seated) {
+        const Vec3fp d = world_pos(b) - world_pos(s);
+        const i64 mx = fp_milli(d.x), my = fp_milli(d.y), mz = fp_milli(d.z);
+        const bool at = I(b)->mode == IM_SLOTTED && I(b)->slot == s && mx * mx + my * my + mz * mz <= 30 * 30;
+        home += at;
+        if (!at) std::printf("  (flett: %s %lld mm from its slot %s)\n", object_name(b), (long long)std::sqrt(double(mx * mx + my * my + mz * mz)), object_name(s));
+    }
+    std::printf("flett's gallery cases moved since the save: %d of %zu books seated 0.2 m in from their slots stand on them again (%d re-seated)\n",
+                home, seated.size(), rep.reseated);
+    CHECK_EQ(home, int(seated.size()));
+}
+
 static int old_saves_load() {
     namespace fs = std::filesystem;
     const fs::path dir = fs::path(MM_PROJECT_DIR) / ".." / "tests" / "fixtures" / "saves";
@@ -6486,6 +6646,27 @@ static int old_saves_load() {
         CHECK(rep.correct_after >= rep.correct_before);             // (the lead: every book put right stays put right)
         CHECK(rep.shelved_after >= rep.shelved_before - 6);
         CHECK(rep.loosened <= 6);
+        // AND EACH STANDS WHERE ITS SLOT IS NOW, turned as it is (the registers' and Wen's slots moved: a save from before has
+        // their books at the old places, over the shelf's edge and across the bays)
+        int astray = 0, seated = 0;
+        for (u32 i = 0, n = comps.instance_count(u32(T.item)); i < n; ++i) {
+            const auto* it = static_cast<const ItemState*>(comps.instance_state(u32(T.item), i));
+            if (it->mode != IM_SLOTTED || it->slot < 0 || !comps.has(u32(T.slot), it->slot)) continue;
+            ++seated;
+            const bliss::Transform &a = game::W_entities().world(comps.instance_entity(u32(T.item), i)), &b = game::W_entities().world(it->slot);
+            const Vec3fp d = a.pos - b.pos;
+            const i64 mx = fp_milli(d.x), my = fp_milli(d.y), mz = fp_milli(d.z);
+            const i64 dot = (i64(fp_milli(a.rot.x)) * fp_milli(b.rot.x) + i64(fp_milli(a.rot.y)) * fp_milli(b.rot.y) +
+                             i64(fp_milli(a.rot.z)) * fp_milli(b.rot.z) + i64(fp_milli(a.rot.w)) * fp_milli(b.rot.w)) / 1000;
+            // (to the quaternions' own lengths: a pose kept to thousandths is not quite of length 1, as save_compat's reseat_shelved)
+            const i64 len = i64(std::sqrt(double(i64(fp_milli(a.rot.x)) * fp_milli(a.rot.x) + i64(fp_milli(a.rot.y)) * fp_milli(a.rot.y) + i64(fp_milli(a.rot.z)) * fp_milli(a.rot.z) + i64(fp_milli(a.rot.w)) * fp_milli(a.rot.w)) *
+                                          double(i64(fp_milli(b.rot.x)) * fp_milli(b.rot.x) + i64(fp_milli(b.rot.y)) * fp_milli(b.rot.y) + i64(fp_milli(b.rot.z)) * fp_milli(b.rot.z) + i64(fp_milli(b.rot.w)) * fp_milli(b.rot.w))) / 1000.0);
+            if (mx * mx + my * my + mz * mz <= 30 * 30 && (dot * 1000 >= 996 * len || dot * 1000 <= -996 * len)) continue;
+            if (++astray <= 5) std::printf("  (old save %s: %s is not at its slot, %s)\n", name.c_str(),
+                                           object_name(comps.instance_entity(u32(T.item), i)), object_name(it->slot));
+        }
+        std::printf("  (old save %s: %d shelved books at their slots, %d astray)\n", name.c_str(), seated - astray, astray);
+        CHECK_EQ(astray, 0);
         // THE OBJECTIVES CAUGHT UP (save version 4): a save from before them past the tutorial (checkpoint 40, the Chandlery,
         // and the one after the ending) has the tutorial done and Mark Shelf known; the start's has the first book still to do
         {

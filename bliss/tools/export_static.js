@@ -34,7 +34,7 @@
 // project.json "export" (all optional): { "title": "...", "icon": "<path in the project, .png
 //   or .svg, or a data: URI>", "entry": "index.html", "signal_url": "<co-op signaling URL>",
 //   "pack_mb": 24, "pack_salt": "", "cache_mb": 96, "first_load": "<path in the project>.json",
-//   "first_load_also": ["audio/step_01.ogg", ...] }. Title falls back to project.json "title", then the project name.
+//   "first_load_early": ["audio/title.ogg", ...], "first_load_also": ["audio/step_01.ogg", ...] }. Title falls back to project.json "title", then the project name.
 // THE HOST'S PER-FILE CAP (2026-12-14): the export fails when any file it wrote is 25 MiB or more
 // (tools/check_file_cap.js; Cloudflare's static assets refuse such a file). So the default pack is
 // 24 MB (it was 32, itself past the cap), and a member bigger than a pack, which gets a pack to itself,
@@ -196,17 +196,17 @@ async function exportStatic({ project, engineDir, out, zip = null, packMb = null
     // packs can be laid out room by room (an engine without these exports packs by type, as before)
     const sceneRooms = [];
     const onScene = (M, id) => {
-      if (!M._bliss_render_asset_rooms) return;
+      if (!M._bliss_render_asset_regions) return;
       const str = i => M.UTF8ToString(M._bliss_table_str(i));
       const nameOf = e => M.UTF8ToString(M._bliss_object_name(e));
       const uses = [], links = [], ids = new Set();
-      let p = M._bliss_render_asset_rooms() >> 2;
+      let p = M._bliss_render_asset_regions() >> 2;
       for (let k = 0, n = M.HEAP32[p]; k < n; k++) {
         const room = M.HEAP32[p + 3 + 3 * k];
         uses.push({ name: str(M.HEAP32[p + 1 + 3 * k]), kind: M.HEAP32[p + 2 + 3 * k], room });
         if (room >= 0) ids.add(room);
       }
-      p = M._bliss_render_room_links() >> 2;
+      p = M._bliss_render_region_links() >> 2;
       for (let k = 0, n = M.HEAP32[p]; k < n; k++) {
         const a = M.HEAP32[p + 1 + 2 * k], c = M.HEAP32[p + 2 + 2 * k];
         links.push([a, c]); ids.add(a); ids.add(c);
@@ -219,7 +219,7 @@ async function exportStatic({ project, engineDir, out, zip = null, packMb = null
       for (const r of ids) {
         names.set(r, nameOf(r));
         at.set(r, [0, 1, 2].map(a => M._bliss_object_get_pos_milli(r, a) / 1000));
-        if (M._bliss_render_room_will_wake(r)) awake.add(r);
+        if (M._bliss_render_region_will_wake(r)) awake.add(r);
       }
       sceneRooms.push({ id, uses, links, names, awake, at });
     };
@@ -311,6 +311,14 @@ async function exportStatic({ project, engineDir, out, zip = null, packMb = null
     // (the directory's "rooms": a room's spans; shell/static_fetch.js ▸ prefetch). Other scenes'
     // rooms come after the start scene's; files no scene names, last, by type.
     const staged = new Set(packable);
+    // every material's base map, from every .bmat there is: the materials a .bmat's regions draw with are named by no scene
+    const baseMaps = new Set();
+    for (const bm of staged) if (bm.endsWith('.bmat')) {
+      let def = {};
+      try { def = JSON.parse(fs.readFileSync(path.join(stage, bm), 'utf8')); } catch (e) { def = {}; }
+      for (const f of [def.base_map, ...(Array.isArray(def.base_maps) ? def.base_maps : [])])
+        if (typeof f === 'string' && f) baseMaps.add('published/assets/' + f);
+    }
     const filesOf = (name, kind) => {
       if (kind === 1) return [`published/assets/${name}.bmesh`, ...[...staged].filter(r => r.startsWith(`published/assets/${name}_LOD`) && r.endsWith('.bmesh'))];
       if (kind === 2) return idx.audio && idx.audio[name] ? ['audio/' + idx.audio[name]] : [];
@@ -354,35 +362,54 @@ async function exportStatic({ project, engineDir, out, zip = null, packMb = null
       const bsb = 'published/' + sc.id + '.bsb';
       if (bsb !== startBsb && staged.has(bsb)) home.set(bsb, { order: si * 1000 - 1, space: 0, room: '' });
     });
-    const typeTier = r => /\.(bsb|bmat|bmesh)$/.test(r) ? 1 : r.startsWith('audio/') ? 3 : 2;
+    // BASE MAPS BEFORE THE OTHERS (2026-12-16): without its base map a thing draws as a plain pale shape, without its normal
+    // or orm map only a little flatter. late: what a room can be shown without, in packs of its own, so the packs a room
+    // is first drawn from hold nothing else
+    const typeTier = r => /\.(bsb|bmat|bmesh)$/.test(r) ? 1 : r.startsWith('audio/') ? 4 : baseMaps.has(r) ? 2 : 3;
+    const late = r => typeTier(r) > 2;
     // within a room too: its meshes and materials first (the first frame waits for them), then its
     // textures, then its clips (2026-11-28: by path alone, a room's audio/ came before its
     // published/assets/, and one start room's 30 MB of clips stood in front of its meshes)
     // THE FIRST LOAD TOGETHER (2026-12-14, docs/shipping.md > Packs and the first load). A host that ignores Range
     // serves whole packs, so a first load cost every pack that held ONE of its files: 145 MB for 73 MB read. The
     // files a first load reads (project.json export.first_load: a list tests/static_boot.js records from a real
-    // boot) get the packs after the boot pack, in the order they were read; every room's other files start a
-    // pack of their own. A listed file that is gone is counted and named; one not listed still loads, from its
+    // boot) get the packs after the boot pack, by FIRST_ORDER and within it in the order they were read; every room's
+    // other files start a pack of their own. A listed file that is gone is counted and named; one not listed still loads, from its
     // room's pack. Without a list: as before, but room by room.
     const firstAt = new Map();
+    // FIRST_ORDER: 0 export.first_load_early (a title's music); 1 meshes and materials; 2 base maps; 3 first_load_also's
+    // sounds, and any other kind of file; then, in packs of their own, 4 the other maps; 5 the other sounds
+    const soon = new Map();                           // file -> 0 or 3, by the project's two lists
+    const firstTier = r => soon.has(r) ? soon.get(r) : r.startsWith('audio/') ? 5 : !/\.(bsb|bmat|bmesh|png|jpe?g|webp)$/i.test(r) ? 3
+      : typeTier(r) === 3 ? 4 : typeTier(r);
     if (ex.first_load) {
       const p = path.resolve(base, String(ex.first_load));
       let list = [];
       try { list = JSON.parse(fs.readFileSync(p, 'utf8')).files || []; }
       catch (e) { log(`warning: export first_load ${ex.first_load} cannot be read (${e.message}): no first-load packs`); }
       const also = list.length && Array.isArray(ex.first_load_also) ? ex.first_load_also.map(String) : [];
-      const { files: first, added, gone, alsoGone } = firstLoadFiles(list, also, staged);
+      const early = list.length && Array.isArray(ex.first_load_early) ? ex.first_load_early.map(String) : [];
+      const { files: first, added, gone, alsoGone } = firstLoadFiles(list, [...early, ...also], staged);
+      for (const f of firstLoadFiles([], also, staged).files) soon.set(f, 3);
+      for (const f of early) soon.set(f, 0);
       for (const f of first) if (!bootFile(f)) firstAt.set(f, firstAt.size);
-      if (alsoGone.length) log(`warning: export first_load_also names ${alsoGone.length} file(s) this export does not have: ${alsoGone.join(', ')}`);
+      if (alsoGone.length) log(`warning: export first_load_early or first_load_also names ${alsoGone.length} file(s) this export does not have: ${alsoGone.join(', ')}`);
       log(`  first load: ${list.length} files listed, ${added} added (other takes of their sounds, and first_load_also), ${gone.length} no longer exist` + (gone.length ? ` (${gone.slice(0, 5).join(', ')}${gone.length > 5 ? ', ...' : ''})` : ''));
       if (list.length && gone.length > list.length * 0.1)
         log(`warning: ${Math.round(gone.length / list.length * 100)} % of the first-load list no longer exists: record it again (docs/shipping.md > Packs and the first load)`);
     }
-    const key = r => bootFile(r) ? [0, 0, 0, '', 0, r] : firstAt.has(r) ? [1, firstAt.get(r), 0, '', 0, r]
-      : home.has(r) ? [2, home.get(r).order, home.get(r).space, home.get(r).room, typeTier(r), r]
+    // A ROOM'S BIG THINGS FIRST (2026-12-18): within a room, its meshes by reach (the index's mesh_info), the largest first,
+    // after its scenes and materials, so its first pack holds what fills the view and the loose books come last
+    const meshInfo = idx.mesh_info || {};
+    const within = r => {
+      const m = /^published\/assets\/(.+)\.bmesh$/.exec(r), info = m && meshInfo[m[1]];
+      return info ? '1' + String(9999999 - Math.min(9999999, Math.round(info[1] * 1000))).padStart(7, '0') + r : '0' + r;
+    };
+    const key = r => bootFile(r) ? [0, 0, 0, '', 0, r] : firstAt.has(r) ? [1, firstTier(r), firstAt.get(r), '', 0, r]
+      : home.has(r) ? [2, home.get(r).order, home.get(r).space, home.get(r).room, typeTier(r), within(r)]
       : [3, typeTier(r), 0, '', 0, r];
     // what a pack may hold: the boot files, the first load, one room's files, or the rest
-    const section = r => { const k = key(r); return k[0] === 2 ? '2 ' + k[3] : String(k[0]); };
+    const section = r => { const k = key(r); return k[0] === 2 ? (late(r) ? '2 late ' : '2 ') + k[3] : k[0] === 1 ? (k[1] > 3 ? '1 late' : '1') : String(k[0]); };
     const cmp = (x, y) => { for (let i = 0; i < 6; i++) if (x[i] !== y[i]) return x[i] < y[i] ? -1 : 1; return 0; };
     packable.sort((a, c) => cmp(key(a), key(c)));
     const files = {};
@@ -418,7 +445,7 @@ async function exportStatic({ project, engineDir, out, zip = null, packMb = null
         packs.push(tmp);                                // its name comes with its last byte (flush)
         cur = { fd: fs.openSync(tmp, 'w'), tmp, hash: require('crypto').createHash('sha256'), size: 0, n: packs.length - 1, sec };
       }
-      if (sec === '0' || sec === '1') firstPacks = packs.length;
+      if (sec === '0' || sec === '1' || sec === '1 late') firstPacks = packs.length;
       fs.writeSync(cur.fd, body);
       cur.hash.update(body);
       files[r] = [cur.n, cur.size, body.length, gz, TYPES[path.extname(r).toLowerCase()] || 'application/octet-stream'];

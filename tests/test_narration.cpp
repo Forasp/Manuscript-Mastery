@@ -49,7 +49,7 @@ struct Speakers final : NarrationOut {                  // a line sounds as long
     void stop(int, int) override { l = nullptr; ++stops; since_end = fails || silent ? 1e9f : 0.f; }
     int state(int) override { return !l ? VS_GONE : fails ? VS_FAILED : silent ? VS_WAITING : paused ? VS_PAUSED : VS_SOUNDING; }
     int ms(int) override { return int(at); }
-    int caption(const char* t, int) override { text = t; captions.push_back(t); return int(captions.size()); }
+    int caption(int, const char* t, int) override { text = t; captions.push_back(t); return int(captions.size()); }
     void caption_end(int) override { text.clear(); }
     void mark_heard(uint32_t h, int v) override { w.heard_.insert(h); if (v && !w.version_) { w.version_ = v; w.next_ = 3 - v; } }
     void speaking(bool on) override { under = on; }
@@ -104,7 +104,7 @@ void test_data(const Catalog& cat) {
         for (const VoiceCue& c : l.cues) if (int(c.text.size()) > longest) longest = int(c.text.size());
     }
     NCHECK(longest <= 160);                                              // the engine's caption
-    NCHECK(works == 87 && places == 25 && events == 7 && seconds == 11);
+    NCHECK(works == 87 && places == 45 && events == 7 && seconds == 11);
     std::vector<int> volumes(d.groups.size(), 0);
     for (int i = 0; i < cat.item_count; ++i) if (d.group_of_item(i) >= 0) ++volumes[size_t(d.group_of_item(i))];
     for (size_t g = 0; g < d.groups.size(); ++g)
@@ -125,7 +125,7 @@ void test_scene(const Catalog& cat) {
         want.insert(g.near_.begin(), g.near_.end());
         if (!g.use_of.empty()) want.insert(g.use_of);
     }
-    NCHECK(want.size() >= 26);
+    NCHECK(want.size() >= 18);
     const size_t named = want.size();
     FILE* f = std::fopen((std::string(MM_DATA_DIR) + "/../scenes/slice.bscene").c_str(), "rb");
     NCHECK(f != nullptr);
@@ -391,7 +391,7 @@ void test_gates(const Catalog& cat) {
             ++gated;
             NCHECK(g.kind == VOICE_WORK);
         }
-    NCHECK(gated == 36);
+    NCHECK(gated == 33);
     House h(cat);
     const int ash = h.item("my-mothers-dishes.v1");
     h.n.book_closed(ash, 8000, h.w);
@@ -405,12 +405,11 @@ void test_gates(const Catalog& cat) {
     h.n.book_closed(ash, 8000, h.w);
     h.run(5);
     NCHECK(h.out.started == 1 && h.out.said[0].find("ash_stack") != std::string::npos);
-    // one volume's own line: the fifth sheet of the coast; not on another sheet
+    // one volume's own line: the fifth sheet of the coast; another sheet has none (the work's other line is the room's own now)
     House s(cat);
     const int g = cat.voice.find_group("selvar-coast");
     NCHECK(cat.voice.lines[size_t(s.n.pick(g, s.item("selvar-coast-5"), 0, s.w))].id == "vo_flett_map_gallery_9");
-    const int other = s.n.pick(g, s.item("selvar-coast-1"), 0, s.w);
-    NCHECK(other >= 0 && cat.voice.lines[size_t(other)].id != "vo_flett_map_gallery_9");
+    NCHECK(s.n.pick(g, s.item("selvar-coast-1"), 0, s.w) < 0);
     // the spectacles: only while nobody has taken them up
     const int tull = cat.voice.find_group("tulls-stair-notes");
     const VoiceUse* spec = nullptr;
@@ -492,7 +491,7 @@ void test_places(const Catalog& cat) {
     House g(cat);
     g.n.book_closed(g.item("the-widows-wake.v1"), 8000, g.w);
     g.run(3);
-    g.stand("great-scale", 4);
+    g.stand("enter-counting-house", 4);
     g.n.book_closed(g.item("the-saltmarsh-romance.v1"), 8000, g.w);
     NCHECK(g.n.queued() == 2 && g.out.started == 1);
     g.f.room = cat.find_room("vestibule");
@@ -504,7 +503,7 @@ void test_places(const Catalog& cat) {
     g.finish();
     g.run(60);
     NCHECK(g.out.started == 2);
-    g.stand("great-scale", 5);
+    g.stand("enter-counting-house", 5);
     NCHECK(g.said("counting_house_1"));
     // a place whose moment is a thing done: not before, not at once, and at once again after a load
     House c(cat);
@@ -515,15 +514,197 @@ void test_places(const Catalog& cat) {
     c.stand("clocks", 3);
     NCHECK(c.out.started == 0);
     c.stand("clocks", 5);
-    NCHECK(c.said("automaton_workshop_1"));
-    // coming down: only after having been up
-    House r(cat);
-    r.stand("off-the-gallery", 30);
+    NCHECK(c.said("automaton_workshop_2"));
+    // coming down: only after having been up (no place of the house asks it now: the globe, asked so)
+    Catalog& up = *new Catalog(cat);
+    const int globe = up.voice.find_group("great-globe");
+    up.voice.groups[size_t(globe)].from_above_mm = 2000;
+    up.voice.groups[size_t(globe)].dwell_ms = 0;
+    House r(up);
+    r.stand("great-globe", 30);
     NCHECK(r.out.started == 0);
-    r.f.room = r.group("off-the-gallery").room;
-    for (int i = 0; i < 100; ++i) r.n.place(cat.voice.find_group("off-the-gallery"), false, 3000, 100.f, r.w);
-    r.stand("off-the-gallery", 3);
-    NCHECK(r.said("reading_room_3"));
+    for (int i = 0; i < 100; ++i) r.n.place(globe, false, 3000, 100.f, r.w);
+    r.stand("great-globe", 3);
+    NCHECK(r.said("map_gallery_2"));
+    delete &up;
+}
+
+// A ROOM'S ENTRANCE: wherever the keeper walks in it; a game taken up in the room; a speech the keeper left before
+void test_entrances(const Catalog& cat) {
+    int entrances = 0;
+    for (const VoiceGroup& G : cat.voice.groups) {
+        if (!G.entrance) continue;
+        ++entrances;
+        NCHECK(G.kind == VOICE_PLACE && G.room >= 0 && G.near_.empty() && G.dwell_ms >= 500 && G.dwell_ms + cat.voice.t.calm_ms <= 4000);
+        NCHECK(std::find(cat.voice.quiet_rooms.begin(), cat.voice.quiet_rooms.end(), G.room) == cat.voice.quiet_rooms.end());
+        for (const VoiceGroup& O : cat.voice.groups) NCHECK(&O == &G || !O.entrance || O.room != G.room);      // one a room
+    }
+    NCHECK(entrances == 28);
+    // EVERY ROOM SPEAKS AS THE KEEPER COMES IN. Not: the Vestibule, where the game begins and the letter's line is that speech;
+    // the keeper's own wing, silent on purpose; and two rooms that have no line for it yet
+    for (int r = 0; r < cat.room_count; ++r) {
+        if (cat.rooms[r].test) continue;
+        const std::string id = cat.rooms[r].id;
+        const bool silent = id == "vestibule" || id == "own-timeline-wing" || id == "loop-stack" || id == "returns";
+        const bool speaks = std::any_of(cat.voice.groups.begin(), cat.voice.groups.end(), [&](const VoiceGroup& G) { return G.entrance && G.room == r; });
+        if (speaks == silent) std::printf("  narration: %s %s\n", id.c_str(), silent ? "speaks, and is listed as silent" : "has no speech for coming in (voice_rules.json: a place with \"entrance\")");
+        NCHECK(speaks != silent);
+    }
+    const char* id = "enter-reading-room";
+    const int g = cat.voice.find_group(id);
+    NCHECK(g >= 0);
+    if (g < 0) return;
+    House h(cat);                                                        // walked into: 2 to 4 s, then its line; once
+    h.stand(id, 1.9f);
+    NCHECK(h.out.started == 0);
+    h.stand(id, 2.1f);
+    NCHECK(h.said("reading_room_3"));
+    h.finish();
+    h.stand(id, 300);
+    NCHECK(h.out.started == 1);
+    h.leave(id, 70);
+    h.stand(id, 5);
+    NCHECK(h.said("reading_room_4"));                                    // a later visit's
+    const auto here_from_the_start = [&](House& c, float seconds) {
+        c.f.room = cat.voice.groups[size_t(g)].room;
+        for (float t = 0.f; t < seconds * 1000.f; t += 100.f) { c.n.place(g, true, 0, 100.f, c.w); c.out.run(100.f); c.n.tick(c.f, c.w, c.out); }
+    };
+    House c(cat);                                                        // CONTINUED in the room, its line not heard: it comes
+    here_from_the_start(c, 5);
+    NCHECK(c.said("reading_room_3"));
+    House k(cat);                                                        // ...and heard before: no second one for loading the game
+    k.w.heard_.insert(cat.voice.lines[size_t(cat.voice.find_line("vo_flett_reading_room_3"))].hash);
+    here_from_the_start(k, 60);
+    NCHECK(k.out.started == 0);
+    k.leave(id, 70);
+    k.stand(id, 5);
+    NCHECK(k.said("reading_room_4"));
+    House b(cat);                                                        // it waits behind the one speaking; the keeper goes; back in
+    b.n.book_closed(b.item("the-widows-wake.v1"), 8000, b.w);
+    b.run(3);
+    b.stand(id, 5);
+    NCHECK(b.out.started == 1 && b.n.queued() == 1);
+    b.f.room = cat.find_room("vestibule");
+    b.leave(id, 5);
+    NCHECK(b.n.queued() == 0);
+    b.finish();
+    b.run(9);
+    b.stand(id, 5);
+    NCHECK(b.said("reading_room_3"));
+    House m(cat);                                                        // never over a book, a menu or a puzzle: after them
+    m.f.busy = true;
+    m.stand(id, 30);
+    m.f.busy = false;
+    m.f.puzzle = true;
+    m.stand(id, 10);
+    NCHECK(m.out.started == 0);
+    m.f.puzzle = false;
+    m.stand(id, 15);
+    NCHECK(m.said("reading_room_3"));
+    // A ROOM'S LINE STAYS IN ITS ROOM: held over a book and the keeper gone on, it stops and is not taken up in the next room,
+    // whose own speech comes; so does one whose clip was still coming. One sounding aloud is heard out on the way.
+    const char* bindery = "enter-bindery";
+    {
+        House r(cat);
+        r.stand(id, 4.5f);
+        NCHECK(r.said("reading_room_3") && r.n.speaking());
+        r.f.busy = true;                                                 // a book opened as the line began
+        r.run(5);
+        NCHECK(r.out.paused);
+        r.stand(bindery, 1);                                             // read, then on into the Bindery
+        r.f.busy = false;
+        NCHECK(!r.n.speaking() && r.out.stops == 1);
+        r.stand(bindery, 12);
+        NCHECK(r.said("bindery_2") && r.out.started == 2);
+        r.finish();
+        NCHECK(!r.w.heard(cat.voice.lines[size_t(cat.voice.find_line("vo_flett_reading_room_3"))].hash));
+        r.leave(id, 70);                                                 // (gone from the Reading Room all this while)
+        r.stand(id, 5);                                                  // and it is the Reading Room's again, next time in
+        NCHECK(r.said("reading_room_3"));
+    }
+    {
+        House r(cat);
+        r.out.silent = true;                                             // its clip slow to come ...
+        r.stand(id, 4.5f);
+        NCHECK(r.out.started == 1);
+        r.stand(bindery, 0.5f);                                          // ... and the keeper already elsewhere
+        r.out.silent = false;
+        NCHECK(!r.n.speaking() && r.out.stops == 1);
+        r.stand(bindery, 12);
+        NCHECK(r.said("bindery_2"));
+    }
+    {
+        House r(cat);
+        r.stand(id, 4.5f);
+        r.stand(bindery, 2);                                             // walking on as it speaks: it goes on
+        NCHECK(r.n.speaking() && r.said("reading_room_3") && r.out.stops == 0);
+        r.out.silent = true;                                             // its stream running dry a moment, in the other room
+        r.stand(bindery, 0.5f);
+        r.out.silent = false;
+        NCHECK(r.n.speaking() && r.out.stops == 0);                      // still the same line, not cut
+        while (r.n.speaking()) r.stand(bindery, 0.1f);                   // heard out in the Bindery ...
+        NCHECK(r.w.heard(cat.voice.lines[size_t(cat.voice.find_line("vo_flett_reading_room_3"))].hash));
+        r.stand(bindery, 12);
+        NCHECK(r.said("bindery_2") && r.out.hurried == 0);               // ... and the Bindery's follows it by 8 s, not at once
+    }
+    // A LINE BELONGS TO THE ROOM THE KEEPER IS IN (the door run): the Reading Room speaks, the keeper goes on through four
+    // rooms quickly and stops in the last. Those he only passed through say nothing (and speak on a later visit); the one he
+    // stands in speaks once the line playing has ended, and 8 s after it -- never silent for good because of earlier rooms
+    {
+        House r(cat);
+        std::vector<int> rooms_in;                                       // every room's entrance is looked at, as the game does
+        for (size_t g = 0; g < cat.voice.groups.size(); ++g) if (cat.voice.groups[g].entrance) { rooms_in.push_back(int(g)); r.n.place(int(g), false, 0, 0.f, r.w); }
+        const auto in = [&](const char* id_, float seconds) {
+            const int at = cat.voice.find_group(id_);
+            r.f.room = cat.voice.groups[size_t(at)].room;
+            for (float t = 0.f; t < seconds * 1000.f; t += r.f.dt_ms) {
+                for (int g : rooms_in) r.n.place(g, g == at, 0, r.f.dt_ms, r.w);
+                r.out.run(r.f.dt_ms);
+                r.n.tick(r.f, r.w, r.out);
+            }
+        };
+        in(id, 5);
+        NCHECK(r.said("reading_room_3"));
+        const char* through[] = { "enter-bindery", "enter-map-gallery", "enter-chandlery" };
+        for (const char* g : through) in(g, 4);
+        in("enter-long-stair", 120);
+        bool passed = false;
+        for (const std::string& s : r.out.said) passed = passed || s == "vo_flett_bindery_2" || s.rfind("vo_flett_map_gallery", 0) == 0 || s.rfind("vo_flett_chandlery", 0) == 0;
+        if (!r.said("long_stair_1")) std::printf("  narration: the door run: %d said, the last %s, %s\n", r.out.started, r.out.said.back().c_str(), r.n.waiting() >= 0 ? cat.voice.groups[size_t(r.n.waiting())].id.c_str() : "none waiting");
+        NCHECK(r.said("long_stair_1") && r.out.started == 2 && !passed && r.out.hurried == 0 && r.n.queued() == 0);
+        in("enter-chandlery", 70);                                       // and a room passed through speaks on the next visit
+        in("enter-bindery", 60);
+        NCHECK(r.said("bindery_2"));
+    }
+    // A SPOT IN THE ROOM waits three minutes after the room's own speech, and then for the next arrival; it never queues behind it
+    const int door = cat.voice.find_group("enter-map-gallery"), globe = cat.voice.find_group("great-globe");
+    const auto walk = [&](House& s, float seconds, bool at_globe) {
+        s.f.room = cat.voice.groups[size_t(door)].room;
+        for (float u = 0.f; u < seconds * 1000.f; u += 100.f) { s.n.place(door, true, 0, 100.f, s.w); s.n.place(globe, at_globe, 0, 100.f, s.w); s.out.run(100.f); s.n.tick(s.f, s.w, s.out); }
+    };
+    House s(cat);
+    s.n.place(door, false, 0, 0.f, s.w);
+    s.n.place(globe, false, 0, 0.f, s.w);
+    walk(s, 1, false);
+    walk(s, 10, true);                                                   // straight to the globe
+    NCHECK(s.said("map_gallery_10") && s.n.queued() == 0);
+    while (s.n.speaking()) walk(s, 1, true);
+    walk(s, 240, true);                                                  // still standing there: not an arrival
+    NCHECK(s.out.started == 1);
+    walk(s, 2, false);
+    walk(s, 5, true);
+    NCHECK(s.out.started == 2 && s.said("map_gallery_2"));
+    House early(cat);
+    early.n.place(door, false, 0, 0.f, early.w);
+    early.n.place(globe, false, 0, 0.f, early.w);
+    walk(early, 5, false);
+    while (early.n.speaking()) walk(early, 1, false);
+    walk(early, 170, false);
+    walk(early, 8, true);                                                // too soon, and gone again
+    walk(early, 10, false);
+    NCHECK(early.out.started == 1);
+    walk(early, 5, true);
+    NCHECK(early.said("map_gallery_2"));
 }
 
 void test_versions(const Catalog& cat) {
@@ -684,6 +865,7 @@ int test_narration(int* checks, const mm::Catalog& cat) {
     test_quiet(cat);
     test_gates(cat);
     test_places(cat);
+    test_entrances(cat);
     test_versions(cat);
     test_player(cat);
     test_endings(cat);

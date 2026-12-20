@@ -494,6 +494,18 @@
   ],
   "doors": [
     {
+      "id": "keepers-quarters.loft-ladder",
+      "kind": "portal",
+      "a": {
+        "room": "keepers-quarters",
+        "at": "loft-ladder-foot"
+      },
+      "b": {
+        "room": "keepers-quarters",
+        "at": "loft-ladder-top"
+      }
+    },
+    {
       "id": "still-room.loft-ladder",
       "kind": "portal",
       "a": {
@@ -963,7 +975,7 @@
       "room": "dream-gallery",
       "prompt_object": "The Glass Case",
       "prompt": "A locked glass case with one book in it.",
-      "solved_text": "In the morning the glass case is unlocked, as if for the sleeper, and the book in it can be taken.",
+      "solved_text": "In the morning the glass case stands open, as if to the sleeper.",
       "when": {
         "all": [
           {
@@ -1057,6 +1069,7 @@
       "tier": "explicit",
       "room": "memory-theatre",
       "prompt_object": "The Stage",
+      "prompt_within": 2.6,
       "prompt": "Seven tiers of loci, each door painted with a picture. Sarto's speech lists its images in the order of the tiers.",
       "solved_text": "The tiny stage lights. The lost speech is written across its front, as if recited.",
       "when": {

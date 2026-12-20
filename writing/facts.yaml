@@ -416,7 +416,7 @@ facts:
     serves: [curse:darkens, curse:whispers]
   - id: dream-gallery:sleeping-lock
     kind: puzzle
-    statement: "The glass case opens to a sleeper: sleep a night (in your bed), and in the morning it is unlocked."
+    statement: "The glass case opens to a sleeper: sleep a night (in your bed), and in the morning it stands open."
     hint: "The case opens to the sleeper. Sleep a night, then come back."
     needed_in: dream-gallery
     serves: [dream-gallery.sleeping-lock]
@@ -1370,7 +1370,7 @@ puzzles:
         needs: [dream-gallery:sleeping-lock]
         books: [the-locked-dream]
         done: "flag:slept-in-bed, with read:the-locked-dream"
-      - line: "Come back in the morning. The display case is unlocked: take The Book of the Still Hour."
+      - line: "Come back in the morning. The display case stands open: take The Book of the Still Hour."
         needs: [dream-gallery:sleeping-lock]
         books: [the-locked-dream]
         done: "flag:case-open"
@@ -1619,7 +1619,7 @@ puzzles:
       - line: "Read Of Empty Tombs: the Cenotaph in the Ancient World at the rite Flett marked."
         needs: []
         done: "read:rites-for-the-not-found"
-      - line: "Set Flett’s bookmark, the scorched length of lamp-wick, on the empty cenotaph plinth in the south chapel."
+      - line: "Set Flett’s bookmark, the strip of card cut from a chart, on the empty cenotaph plinth in the south chapel."
         needs: [chapel-of-rites:rite-for-the-missing]
         books: [rites-for-the-not-found.v4]
         done: "slot Cenotaph Plinth correct: flag:rite-for-the-missing"
@@ -2083,7 +2083,7 @@ puzzles:
       - line: "Read the Ledger of Returns through to its last entry, Flett’s."
         needs: []
         done: "read the-ledger-of-returns"
-      - line: "At the ledger stand, write your Commonplace Book’s last page to Flett in green and lay it in the ledger at the open page."
+      - line: "At the ledger stand, write your journal’s last page to Flett in green and lay it in the ledger at the open page."
         needs: [returns:write-back]
         books: [the-ledger-of-returns]
         done: "use returns.lay-last-page: flag:laid-last-page, then flag:wrote-back"
@@ -2112,7 +2112,7 @@ puzzles:
       - line: "Set the Ledger of Returns on its stand by the slot, if it is not there."
         needs: []
         done: "slot returns.ledger-stand holds the-ledger-of-returns"
-      - line: "Lay your whole Commonplace Book in the ledger, beside Flett’s entry, not its last page alone."
+      - line: "Lay your whole journal in the ledger, beside Flett’s entry, not its last page alone."
         needs: [returns:turn-together]
         books: [the-ledger-of-returns]
         done: "use returns.lay-whole-book: flag:laid-whole-book, then flag:turned-together"

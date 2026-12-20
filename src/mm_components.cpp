@@ -364,6 +364,15 @@ void message(int kind, const char* fmt, ...) {
     g_msg_kind[slot] = kind;
     ++g_msg_serial;
 }
+// WRONG DATA (an id nothing answers to) is a developer's to read: the console, never the screen
+void data_fault(const char* fmt, ...) {
+    char b[512];
+    va_list ap;
+    va_start(ap, fmt);
+    std::vsnprintf(b, sizeof(b), fmt, ap);
+    va_end(ap);
+    std::fprintf(stderr, "[data] %s\n", b);
+}
 // WRITING'S LINE BY KEY (look-texts.yaml messages; the C++ text the fallback), its one {token} filled with value
 void say(int kind, const char* key, const char* fallback, const char* token, const char* value) {
     const char* t = g_catalog.message_text(key, fallback);
@@ -536,7 +545,7 @@ static void case_label(int e, int cat) {
 static void item_start(i32 e, void* st) {
     auto* it = static_cast<ItemState*>(st);
     it->cat = g_catalog.find_item(str_field(it->item_id));
-    if (it->cat < 0) { it->cat = -2; message(MSG_WARN, "%s: unknown item id \"%s\"", object_name(e), str_field(it->item_id)); }
+    if (it->cat < 0) { it->cat = -2; data_fault("%s: unknown item id \"%s\"", object_name(e), str_field(it->item_id)); }
     item_flags_changed();                                 // (item_shelved's index: a catalogue entry set)
     case_label(e, it->cat);
     if (!it->inited) {
@@ -591,7 +600,7 @@ static void slot_start(i32 e, void* st) {
     {
         BootScope bs(BP_SLOT_RULE);
         slot_rule_intern(str_field(s->rule), err);
-        if (err[0]) message(MSG_WARN, "%s: %s", object_name(e), err);
+        if (err[0]) data_fault("%s: %s", object_name(e), err);
         s->rule_idx = s->rule >= 0 ? s->rule : 0;            // the rule text's string-table index (see slot_rule)
         s->run_name = stable_name(str_field(s->run));
     }
@@ -642,7 +651,7 @@ static void slot_start(i32 e, void* st) {
 static void room_start(i32 e, void* st) {
     auto* r = static_cast<RoomState*>(st);
     r->room_idx = g_catalog.find_room(str_field(r->room_id));
-    if (r->room_idx < 0) message(MSG_WARN, "%s: unknown room id \"%s\"", object_name(e), str_field(r->room_id));
+    if (r->room_idx < 0) data_fault("%s: unknown room id \"%s\"", object_name(e), str_field(r->room_id));
     else if (g_catalog.rooms[r->room_idx].unlock < 0) r->unlocked = 1;
 }
 
@@ -664,7 +673,7 @@ static void door_start(i32 e, void* st) {
     auto* d = static_cast<DoorState*>(st);
     const char* id = str_field(d->door);
     d->def = *id ? g_catalog.find_door_hash(fact_hash(id)) : -1;
-    if (d->def < 0) { d->def = -2; message(MSG_WARN, "%s: no door \"%s\" in the door graph", object_name(e), id); }
+    if (d->def < 0) { d->def = -2; data_fault("%s: no door \"%s\" in the door graph", object_name(e), id); }
     d->partner = -2;
     d->inited = 1;
 }
@@ -688,7 +697,7 @@ static void use_start(i32 e, void* st) {
         choice_show(e, u);
     } else if (u->kind == UK_USE) {
         u->act = *id ? g_catalog.find_action_hash(fact_hash(id)) : -1;
-        if (u->act < 0) message(MSG_WARN, "%s: no use \"%s\" in the data", object_name(e), id);
+        if (u->act < 0) data_fault("%s: no use \"%s\" in the data", object_name(e), id);
     }
     u->inited = 1;
 }

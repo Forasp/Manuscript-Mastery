@@ -10,6 +10,11 @@ books as rigid bodies (covers from project/assets/cover_variants.json), the room
 when the engine has it, its reverb. A repeatable recipe: it never writes a scene file itself.
 
   python tools/author_slice.py [--server URL] [--token-file F] [--dry-run]
+  python tools/author_slice.py --offline [--ops-file F] [--dry-run]
+
+--deal ROOM deals that room's floor afresh; else every loose thing stays where the last build had it (tools/floor_places.py).
+--offline needs no dev server: it applies the same ops with the engine's headless session (bliss/tools/scene_api.js,
+bliss/docs/agent-api.md) and the web build's engine, which must be built from these sources.
                                [--writing build/native/generated/writing_data]
 
 PLACEMENT (art-scale-portals.md / game-core-scale-reply.md in the notes folder): room n of the index
@@ -25,11 +30,14 @@ import math
 import os
 import random
 import re
+import subprocess
 import sys
+import tempfile
 import urllib.error
 import urllib.request
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import floor_places  # noqa: E402
 from hud_ops import hud_ops  # noqa: E402
 import kit_layout  # noqa: E402
 import kit_sockets  # noqa: E402
@@ -102,6 +110,9 @@ HAS_REVERB = False
 ops = []
 KIT = {}
 COVERS = {}
+# ONE PUZZLE'S BOOK ON ONE SHELF (the director, 2026-12-16; #188): the works a condition asks to have shelved (`"shelved": <work>` in the
+# rooms' data). Where such a work's volumes would break over a row's end, that row's gaps close up (4 mm down to 2 mm) so they stand together
+PUZZLE_SETS = set()
 BINDINGS = {}         # volume id -> its binding (art/books/BINDINGS.md: project/assets/binding_variants.json)
 DISPLAY = {}          # volume id -> the painted front board of a display work (binding_variants.json `display`, option B)
 FORMATS = {}          # binding format -> {height_m, width_m}
@@ -202,6 +213,13 @@ def door_style(door, end):
 # EVERY PLACE ON A ROOM'S ROOT, BY PARENT (a slot's catch: an item authored inside its radius starts in it, src slot_start):
 # the floor's mess keeps out of the low ones, or a strewn volume takes the place (the Catalogue Hall's case sockets, 0.9 m)
 SLOT_ZONES = {}
+
+
+def rest_of(ref, mesh, mr=None):
+    """The other parts of a kit piece whose first part is drawn by the object `ref`: without them only that part is seen (a
+    jar's lid, a drawer's knob)."""
+    for i, part in enumerate(KIT[mesh]['parts'][1:], 1):
+        obj(f'~{i}', (0, 0, 0), {'MeshRenderer': dict({'mesh': part}, **(mr or {}))}, parent=ref)
 
 
 def obj(name, pos, comps=None, parent=None, ref=None, rot=None, yaw=None, active=None):
@@ -411,7 +429,9 @@ class Room:
             mesh = relayout_apply.mesh_of(p)              # (a re-laid case: its themed design)
             arch = mesh.startswith(('SM_Wall', 'SM_Floor', 'SM_Ceiling', 'SM_Gallery', 'SM_Mezzanine', 'SM_Railing', 'SM_Stair',
                                     'SM_Portal', 'SM_Alcove', 'SM_Post', 'SM_Column', 'SM_Arch'))
-            colliders = not mesh.startswith(('SM_Ceiling', 'SM_Window', 'SM_Portal_Veil', 'SM_HangingLamp', 'SM_LampBracket',
+            # (a window's pane stops a body: without it a window beside a loft or a gallery was a hole to the outside. Its curtains stay
+            #  open to the walk)
+            colliders = not mesh.startswith(('SM_Ceiling', 'SM_WindowCurtains', 'SM_Portal_Veil', 'SM_HangingLamp', 'SM_LampBracket',
                                              'SM_OilLamp_Desk', 'SM_BookDrop_Plate'))
             if colliders and mesh.startswith('SM_Bookcase'):
                 colliders = 'box'                  # free capacity: its carcass, not its boards
@@ -466,7 +486,11 @@ class Room:
                 self.__dict__.setdefault('floor_squares', []).append((pos[0] - h, pos[2] - h, pos[0] + h, pos[2] + h))
             if mesh.startswith(('SM_DisplayCase', 'SM_GreatLectern', 'SM_Lectern')) and pos[1] < 0.5:
                 CLEAR_SPOTS.append((float(pos[0]), 1.5, float(pos[2])))
-            if mesh.startswith(('SM_Stair', 'SM_Alcove')) and pos[1] < 0.5:
+            if mesh.startswith('SM_Stair_Tier') and pos[1] < 0.5:
+                # a short flight up to a stage: only its own footprint (1.2 m wide, 2.4 m along its +Z), and a step before it
+                cs = [at(pos, p['yaw'], (sx * 0.8, 0, sz)) for sx in (-1, 1) for sz in (-0.4, 2.6)]
+                self.avoid.append((min(c[0] for c in cs), min(c[2] for c in cs), max(c[0] for c in cs), max(c[2] for c in cs)))
+            elif mesh.startswith(('SM_Stair', 'SM_Alcove')) and pos[1] < 0.5:
                 # a stair's solid ramp runs well past 3 m from its origin (physics, 2026-11-28: a Vestibule book 12 cm
                 # inside COL_Stair_Grand_Ramp at 3.3 m): the whole flight and its landing kept clear
                 r = 4.6 if mesh.startswith('SM_Stair_Grand') else 4.2   # a spiral's flight reaches past 3 m (art's review: 29 at the Long Stair's)
@@ -743,6 +767,7 @@ class Bays:
                 z_mid = r['slot_positions'][0][2]
                 packed = form_key != 's'
                 cursor, end = xs[0] + pitch / 2, xs[-1] - pitch / 2
+                gap = row_gap(these, k, cursor - end - (pitch if first else 0.0)) if packed else 0.004
                 for j, sp in enumerate(r['slot_positions']):
                     if not packed:
                         local = (sp[0], r['top'], sp[2])
@@ -770,7 +795,7 @@ class Bays:
                                                'radius': round(pitch * 0.6, 3), **slot_clear(r, lay, packed, pitch)}},
                         parent=ref, yaw=0)
                     if packed:
-                        cursor -= book_thickness(these[k]) + 0.004
+                        cursor -= book_thickness(these[k]) + gap
                     k += 1
                 if packed:                                    # more volumes than the row's own slot count could still fit
                     while k < len(these) and cursor - book_thickness(these[k]) >= end - 1e-6:
@@ -779,7 +804,7 @@ class Bays:
                         obj('Shelf Slot', (round(cursor - t / 2, 4), r['top'], z_mid),
                             {'MMSlot': {'rule': rule(slot_form(these[k], form_key)), 'run': runv, 'order': ordv,
                                         'radius': round(pitch * 0.6, 3), **slot_clear(r, lay, packed, pitch)}}, parent=ref, yaw=0)
-                        cursor -= t + 0.004
+                        cursor -= t + gap
                         k += 1
             for bf, c in cnt.items():
                 order[bf] = order.get(bf, 0) + c
@@ -1154,7 +1179,15 @@ EMBERS = {'on': 1, 'rate': 12, 'lifetime': 1.6, 'speed': 0.8, 'spread': 30, 'gra
           'emissive': 3, 'max': 96}
 
 
+# A LOOSE THING LIES ON WHAT HOLDS IT: its base this far over the floor, desk or shelf it is laid on (2 cm, it was seen to
+# hover: a body is authored asleep, so it does not drop until it is touched)
+FLOOR_LIFT = 0.002
+DESK_TOP = 1.02        # the circulation desk's top: a horseshoe 0.74 to 1.34 m from its middle, open at the back
+BASE_BELOW = {'SM_CandleBundle': 0.03}     # meshes whose lowest point lies under their origin
+
 LOOSE_BODIES = []     # (its object.create op, collider half, mass, item id): every strewn book, set-down book and loose thing
+DEALT = set()         # item ids whose place came from scatter: kept from one build to the next (tools/floor_places.py)
+SCATTERED = set()     # (the points it gave, x and z)
 LOOSE_TRACK = [False]  # (on from the things that are not books: place_extras and the slice's own)
 LOOSE_IDS = set()      # the strewn mess and the set-down specials, documents too (they carry no MESS_ROT)
 
@@ -1231,7 +1264,13 @@ def unoverlap():
     def kept_out(room, A):
         """Its footprint (centre and corners) in the room's furniture and fixtures (the mess's own avoid rects: the
         statics this pass cannot see -- b86061de's triage: a book slid under the Memory Theatre's reading chair)."""
-        if room is None or not getattr(room, 'avoid', None):
+        if room is None:
+            return False
+        x, z = A[0][0], A[0][2]                          # (and off its floor: into a wall, or out past a round one)
+        sq = getattr(room, 'floor_squares', None)
+        if sq and not any(q[0] <= x <= q[2] and q[1] <= z <= q[3] for q in sq) or math.hypot(x - room.ox, z) > getattr(room, 'round', 1e9):
+            return True
+        if not getattr(room, 'avoid', None):
             return False
         g = avoid_of.get(id(room))
         if g is None or g[0] != len(room.avoid):
@@ -1432,13 +1471,27 @@ def unoverlap():
           f'the middle of what they met, the rest lifted onto it; the most {worst:.3f} m)')
 
 
+def on_its_back(yaw):
+    """The turn of a card, a board or a sheet, made standing with its face to -Z, laid on its back: its face up."""
+    return q_mul(q_yaw(yaw), q_pitch(90))
+
+
+CARD = (0.0625, 0.0375, 0.004)        # the catalogue card's half sizes, standing (4 mm: thinner, a body falls through a floor)
+
+
 def rigid_item(room, name, item_id, mesh_name, mr, pos, yaw, half, mass, curse=False, radius=0.12, extra=None, parts=None,
-               mesh_yaw=0, cover=None):
+               mesh_yaw=0, cover=None, flat=False, middle=None):
     """An item as a RIGID BODY (advanced model): MMItem + RigidBody on the object (its origin at its
     base), its box collider on a child at half its height; a child per extra mesh part. `extra`: more
-    components (an MMReveal for a thing that appears when a puzzle gives it)."""
+    components (an MMReveal for a thing that appears when a puzzle gives it). `flat`: a thin thing made standing, laid on
+    its back at `pos` (`half` is as it stands; `middle`: the height of its middle over its origin, when not half[1])."""
     k = KIT.get(mesh_name)
     ref = newref(name)
+    if (round(pos[0], 4), round(pos[2], 4)) in SCATTERED:
+        DEALT.add(item_id)
+    pos = (pos[0], pos[1] + BASE_BELOW.get(mesh_name, 0.0), pos[2])
+    if flat:                                          # (its middle over the spot: its origin is its foot, half its height off)
+        pos = at((pos[0], pos[1] + half[2], pos[2]), yaw, (0, 0, -(half[1] if middle is None else middle)))
     comps = {'MeshRenderer': dict(mr, mesh=k['parts'][0] if k else mesh_name),
              'MMItem': dict({'item_id': item_id, 'radius': radius, 'half_h': 0},
                            **({'cover': cover + 1} if cover is not None else {})),
@@ -1446,7 +1499,9 @@ def rigid_item(room, name, item_id, mesh_name, mr, pos, yaw, half, mass, curse=F
                            'lin_damping': 0.2, 'ang_damping': 0.4, 'layer': 1, 'start_asleep': 1}}
     comps.update(extra or {})
     child_mr = comps.pop('MeshRenderer') if mesh_yaw else None   # a mesh off the book convention: on a child, turned
-    if item_id in MESS_ROT:
+    if flat:
+        o_ = obj(name, pos, comps, parent=room.root, ref=ref, rot=on_its_back(yaw))
+    elif item_id in MESS_ROT:
         o_ = obj(name, pos, comps, parent=room.root, ref=ref, rot=MESS_ROT[item_id])
     elif (SEAT_ROT.get(item_id) or SEAT_ROT.get(item_id.rsplit('.v', 1)[0])):    # (keyed by the work; the item is its volume)
         o_ = obj(name, pos, comps, parent=room.root, ref=ref, rot=SEAT_ROT.get(item_id) or SEAT_ROT[item_id.rsplit('.v', 1)[0]])
@@ -1456,7 +1511,7 @@ def rigid_item(room, name, item_id, mesh_name, mr, pos, yaw, half, mass, curse=F
         LOOSE_BODIES.append((o_, tuple(half), float(mass), item_id, room))
     if child_mr:
         obj('~0', (0, 0, 0), {'MeshRenderer': child_mr}, parent=ref, yaw=mesh_yaw)
-    obj('body', (0, half[1], 0), {'Collider': {'shape': 1, 'half_x': half[0], 'half_y': half[1], 'half_z': half[2]}},
+    obj('body', (0, half[1] if middle is None else middle, 0), {'Collider': {'shape': 1, 'half_x': half[0], 'half_y': half[1], 'half_z': half[2]}},
         parent=ref)
     for i, part in enumerate((k['parts'] if k else [])[1:], 1):
         obj(f'~{i}', (0, 0, 0), {'MeshRenderer': dict(mr, mesh=part)}, parent=ref, yaw=mesh_yaw)
@@ -1465,6 +1520,27 @@ def rigid_item(room, name, item_id, mesh_name, mr, pos, yaw, half, mass, curse=F
     if HAS_FX and curse:
         obj(f'{name} FX', (0, 0.12, 0), {'ParticleEmitter': dict(CURSE_WISPS)}, parent=ref)
     return ref
+
+
+def row_gap(books, k, width):
+    """The gap between a row's books, from books[k] on, in `width` metres: 4 mm, unless a puzzle's work (PUZZLE_SETS) would break over
+    the row's end with some of its volumes on it; then the widest of 3 and 2 mm at which all of them stand on this row."""
+    def fits(g):
+        used, n = 0.0, k
+        while n < len(books) and used + book_thickness(books[n]) <= width + 1e-6:
+            used += book_thickness(books[n]) + g
+            n += 1
+        return n
+    n = fits(0.004)
+    if not (k < n < len(books)) or books[n].get('book') not in PUZZLE_SETS or books[n - 1].get('book') != books[n].get('book'):
+        return 0.004
+    work, last = books[n].get('book'), n
+    while last + 1 < len(books) and books[last + 1].get('book') == work:
+        last += 1
+    for g in (0.003, 0.002):
+        if fits(g) > last:
+            return g
+    return 0.004
 
 
 def book_thickness(b):
@@ -1677,7 +1753,7 @@ def spiral_steps(mesh):
     signed turn a step, the number of steps)."""
     steps = []
     for c in COLLIDER_PROXIES(mesh):
-        m = re.match(r'COL_.*_(\d+)$', c['name'])
+        m = re.match(r'COL_(?!.*_Rail_).*_(\d+)$', c['name'])   # (a tread; never the iron spirals' rail slabs, COL_..._Rail_k)
         if not m or not c.get('hull'):
             continue
         n = [int(v) for v in c['hull'].split('|')[0].split()]
@@ -1704,7 +1780,7 @@ def spiral_steps(mesh):
 
 def spiral_colliders(mesh, ref):
     proxies = COLLIDER_PROXIES(mesh)
-    steps = [c for c in proxies if re.match(r'COL_.*_\d+$', c['name'])]
+    steps = [c for c in proxies if re.match(r'COL_(?!.*_Rail_).*_\d+$', c['name'])]   # (the rail slabs stay the world's, with the column)
     rest = [c for c in proxies if c not in steps]
     if rest:                                              # the iron spirals' column: the world's, for everyone
         op({'op': 'collider.from_mesh', 'id': ref, 'colliders': rest})
@@ -2005,7 +2081,7 @@ def place_book(room, b, pos, yaw, mesh=None, extra=None):
                       radius=0.15 if form in ('q', 'c', 'f') else 0.12, extra=extra, mesh_yaw=mesh_yaw, cover=cover_layer)
 
 
-def scatter(rng, room, rect, n, y=0.02):
+def scatter(rng, room, rect, n, y=FLOOR_LIFT):
     """n floor points in a local rect (x0, z0, x1, z1), clear of the room's furniture footprints."""
     # ONE DRAW FROM THE CALLER'S RNG A CALL (round 43, game core: the shared rng(1925) gave each try two draws, so a
     # dressing change in any room -- more or less free floor, more or fewer tries -- moved every item scattered after
@@ -2024,16 +2100,20 @@ def scatter(rng, room, rect, n, y=0.02):
     # Stair's opening, fell 8 m when touched): a point 15 cm inside one of the room's ground-floor squares, where it has them
     squares = room.__dict__.get('floor_squares') or []
     sq = _RectGrid(squares) if squares else None
-    on_floor = (lambda x, z: any(a[0] + 0.15 <= x <= a[2] - 0.15 and a[1] + 0.15 <= z <= a[3] - 0.15 for a in sq.at(x, z))) if sq else (lambda x, z: True)
+    round_ = room.__dict__.get('round')                  # (a round room: its floor's corners lie outside its wall)
+    in_wall = (lambda x, z: math.hypot(x - room.ox, z) <= round_) if round_ else (lambda x, z: True)
+    on_floor = (lambda x, z: in_wall(x, z) and any(a[0] + 0.15 <= x <= a[2] - 0.15 and a[1] + 0.15 <= z <= a[3] - 0.15 for a in sq.at(x, z))) if sq else in_wall
     for _ in range(n):
         # half a metre apart; where the floor runs out (the Long Stair's landings hold fewer than its volumes),
         # closer: 0.3 m, then 0.22 m (a book's footprint is under 0.2 m), and only then anywhere, reported
-        for gap2, tries in ((0.25, 300), (0.09, 300), (0.0484, 400), (0.0, 400), (None, 1)):   # (0: on the floor, any gap)
+        for gap2, tries in ((0.25, 300), (0.09, 300), (0.0484, 400), (0.0, 400), (None, 200)):   # (0: on the floor, any gap; None: out of the furniture itself)
             for _try in range(tries):
                 x = rng.uniform(rect[0], rect[2])
                 z = rng.uniform(rect[1], rect[3])
-                if gap2 is not None and (not on_floor(x, z) or not clear_of_doors(x, z)):
+                if not on_floor(x, z) or (gap2 is not None and not clear_of_doors(x, z)):
                     continue
+                if gap2 is None and any(a[0] <= x <= a[2] and a[1] <= z <= a[3] for a in avoid.at(x, z)):
+                    continue                         # never in or behind a case or a desk, where no keeper can reach it
                 if gap2 is None or (all(not (a[0] - 0.3 <= x <= a[2] + 0.3 and a[1] - 0.3 <= z <= a[3] + 0.3) for a in avoid.at(x, z)) and
                                     all((x - p[0]) ** 2 + (z - p[2]) ** 2 > gap2 for p in grid.near(x, z))):
                     break
@@ -2047,6 +2127,7 @@ def scatter(rng, room, rect, n, y=0.02):
         out.append((x, y, z))
         grid.add(out[-1])
     taken += out
+    SCATTERED.update((round(q[0], 4), round(q[2], 4)) for q in out)
     return out
 
 
@@ -2179,7 +2260,10 @@ def build(books_by_room, spec):
             x -= t + 0.005
     pitch = 1.418 / max(1, len(regs))
     for n, b in enumerate(regs):
-        local = place.get(b['id'], (round(0.709 - pitch * n, 4), 0.645, -0.18))
+        x, y, _ = place.get(b['id'], (round(0.709 - pitch * n, 4), 0.645, 0))
+        # WHOLLY ON ITS SHELF, SPINES IN ONE LINE: a book is centred on its slot, so the slot lies half the book's width
+        # behind a line 15 mm inside the shelf's front edge (z -0.21); at one depth for all, the widest hung 9 cm over it
+        local = (x, y, round(-0.195 + book_half(b)[2], 4))
         nm = 'Register Slot'                          # shared: its rule says which (the string budget)
         obj(nm, local, {'MMSlot': {'rule': f"id:{b['id']}", 'run': 'vestibule.registers',
                                    'order': n, 'radius': round(max(0.03, pitch * 0.5), 3)}}, parent=rcr, yaw=0)   # spine out
@@ -2187,7 +2271,7 @@ def build(books_by_room, spec):
     dkr, desk, dy = V.special('SM_CirculationDesk', 'Circulation Desk')
     # REFINING IS AT THE DESK (design ruling, 2026-11-28; writing c0ef92e4 crafting_panel.desk_hover): its use, "[LMB] refine"
     obj('Circulation Desk', (0, 0.95, 0), {'MMUse': {'use': 'vestibule.refine', 'kind': 0, 'radius': 0.7}}, parent=dkr)
-    rooms_act1.card(sys.modules[__name__], V, 'Spine First (green note)', at(desk, dy, (-0.3, 1.03, -0.4)), dy, False, tint=(0.45, 1.1, 0.5))
+    rooms_act1.card(sys.modules[__name__], V, 'Spine First (green note)', at(desk, dy, (-0.35, DESK_TOP, -0.98)), dy, False, tint=(0.45, 1.1, 0.5), flat=True)
     rkr, rack, ry = V.special('SM_LetterRack', 'Letter Rack', colliders=False)
     obj('Letter Rack slot', (0, 0.02, -0.08), {'MMSlot': {'rule': 'id:letter-of-appointment', 'radius': 0.15}}, parent=rkr)
     slots['Letter Rack slot'] = (at(rack, ry, (0, 0.02, -0.08)), ry)
@@ -2257,20 +2341,21 @@ def build(books_by_room, spec):
     decal('Soot Writing (one line)', (wall_x, 7.7, dpos[2]), soot_q, 'MM_Decals_Multiply', 5, (1.8, 0.5, 0.18),
           parent=RR.root, reveal=0)
     cup = at(dpos, dyaw, (1.6, 0, 0))
-    RR.piece('SM_MapChest', 'Oil Cupboard', (lan[0] + (into[0] - lan[0]) * 0.55, 0, cup[2]), lany + 180,
+    RR.piece('SM_MapChest', 'Oil Cupboard', (lan[0] + (into[0] - lan[0]) * 0.65, 0, cup[2]), lany + 180,
              comps={'MMUse': {'use': 'reading-room.oil', 'kind': 0, 'radius': 0.8}})
     RR.avoid += [(dpos[0] - 2, dpos[2] - 2.5, dpos[0] + 2, dpos[2] + 2.5)]
     RR.lights({'carrel 1 bracket': 'Reading Lamp 1', 'carrel 2 bracket': 'Reading Lamp 2', 'carrel 3 bracket': 'Reading Lamp 3',
                'carrel 4 bracket': 'Reading Lamp 4', 'carrel 5 bracket': 'Reading Lamp 5', 'carrel 6 bracket': 'Reading Lamp 6',
                'the hearth': 'Hearth', 'kindle 1': 'Passage Lamp 1', 'kindle 2': 'Passage Lamp 2'})
     RR.portals({'reading-room.south-arch': 'Vestibule Doors', 'reading-room.passage-end': 'Bindery Door',
-                'reading-room.gallery-back-stair': 'Gallery Back Stair'})
+                'reading-room.gallery-back-stair': 'Scriptorium Door'})
     bays.room(RR, shelf_books('reading-room'))
     # the gallery bay (the first case up on the gallery): the two thrown books on its top shelf
     gi = next(i for i, p in enumerate(RR.L['pieces']) if p['mesh'] == 'SM_Bookcase_Standard' and p['pos'][2] > 2)
     RR.used.add(gi)
     gal, galy = RR.E(*RR.L['pieces'][gi]['pos']), RR.L['pieces'][gi]['yaw']
-    RR.piece(relayout_apply.mesh_of(RR.L['pieces'][gi]), 'Gallery Bay', gal, galy)
+    # (no piece of its own: bays.room has laid this case as Reading Room Bay 0, with its shelves; a second copy stood in it -- the
+    #  overlap check, 2026-12-18)
     # (the re-layout: a themed case's top octavo row holds another count than the kit's 14; the same two spots by share)
     top = [r for r in bays.lay_of(RR.L['pieces'][gi])['rows'] if r['form'] == 'o'][-1]
     nt = len(top['slot_positions'])
@@ -2280,15 +2365,19 @@ def build(books_by_room, spec):
 
     # =========================================================== THE BINDERY
     pr, press, pry = B.special('SM_StandingPress', 'Standing Press', comps={'MMReveal': {'shown_at_start': 1}})
-    obj('Press Platen', (0, 0.9, 0), {'MeshRenderer': {'mesh': KIT['SM_PressPlaten']['parts'][0]}}, parent=pr)
+    platen = newref('Press Platen')
+    obj('Press Platen', (0, 0.9, 0), {'MeshRenderer': {'mesh': KIT['SM_PressPlaten']['parts'][0]}}, parent=pr, ref=platen)
+    rest_of(platen, 'SM_PressPlaten')
     obj('Press Bed', (0, 0.65, 0), {'MMUse': {'use': 'bindery-press', 'kind': 1, 'radius': 0.55}}, parent=pr)
     obj('Press Bed FX', (0, 0.75, 0), {'ParticleEmitter': dict(SPELL_SPARKS)}, parent=pr)
     obj('Press Handle', (0, 1.3, 0.35), {'MMUse': {'use': 'bindery.press-push', 'kind': 0, 'radius': 0.4}}, parent=pr)
     moved = at(press, pry, (1.3, 0, 0))
     pm = B.piece('SM_StandingPress', 'Standing Press (moved)', moved, pry, comps={'MMReveal': {'shown_at_start': 0}})
-    obj('Press Platen (moved)', (0, 0.9, 0), {'MeshRenderer': {'mesh': KIT['SM_PressPlaten']['parts'][0]}}, parent=pm)
+    platen = newref('Press Platen (moved)')
+    obj('Press Platen (moved)', (0, 0.9, 0), {'MeshRenderer': {'mesh': KIT['SM_PressPlaten']['parts'][0]}}, parent=pm, ref=platen)
+    rest_of(platen, 'SM_PressPlaten')
     obj('Press Bed (moved)', (0, 0.65, 0), {'MMUse': {'use': 'bindery-press', 'kind': 1, 'radius': 0.55}}, parent=pm)
-    niche = at(press, pry, (0, 0.02, 0.45))                 # the press's service hatch: the niche behind it
+    niche = at(press, pry, (0, FLOOR_LIFT, 0.45))                 # the press's service hatch: the niche behind it
     obj('Hidden Niche', niche, {'MMSlot': {'rule': 'id:bindery-offcut-list', 'radius': 0.25}}, parent=B.root)
     slots['Hidden Niche'] = (niche, 0)
     B.avoid += [(press[0] - 1.2, press[2] - 1.2, press[0] + 2.5, press[2] + 1.2)]
@@ -2299,11 +2388,15 @@ def build(books_by_room, spec):
     B.piece('SM_LeatherOffcut', 'Leather Offcut', (cut[0] - 0.7, cut[1] + 0.005, cut[2] + 0.15), 30, colliders=False,
             comps={'MMUse': {'use': 'bindery.leather', 'kind': 0, 'radius': 0.3}, 'MMReveal': {'shown_at_start': 1}})
     wsr, ws, wsy = B.special('SM_FiveSlotShelf', 'Five-Slot Shelf')
+    wens = {b['id']: b for bs in books_by_room.values() for b in bs if b['id'].startswith('wens-five-threads-')}
     for n, x in enumerate((0.16, 0.08, 0.0, -0.08, -0.16), 1):
+        # spine out between its uprights, as the registers stand (turned a quarter, the books crossed them): its spine 1 cm
+        # inside the shelf's front edge (z -0.24)
+        z = round(-0.23 + (book_half(wens[f'wens-five-threads-{n}'])[2] if f'wens-five-threads-{n}' in wens else 0.077), 4)
         nm = f'Wen {n}'
-        obj(nm, (x, 0.02, -0.12), {'MMSlot': {'rule': f'id:wens-five-threads-{n}', 'run': 'bindery.wen', 'order': n - 1,
-                                              'radius': 0.05}}, parent=wsr, yaw=-90)
-        slots[nm] = (at(ws, wsy, (x, 0.02, -0.12)), wsy - 90)
+        obj(nm, (x, 0.02, z), {'MMSlot': {'rule': f'id:wens-five-threads-{n}', 'run': 'bindery.wen', 'order': n - 1,
+                                              'radius': 0.05}}, parent=wsr, yaw=0)
+        slots[nm] = (at(ws, wsy, (x, 0.02, z)), wsy)
     # the loft ladder: a portal within the room (writing: a ladder; the keeper does not climb)
     _, lad, lady = B.find('SM_Ladder_Fixed_3m')
     foot = at(lad, lady, (0, 0, -0.9))
@@ -2314,7 +2407,7 @@ def build(books_by_room, spec):
                                                'face': lady % 360}}, parent=B.root, yaw=lady)
     _, door_w, _ = B.find('SM_Wall_Portal_P1_4m')
     satchel_at = at(door_w, 90, (1.6, 0, -1.4))
-    satchel_at = (satchel_at[0], 0.02, satchel_at[2])
+    satchel_at = (satchel_at[0], FLOOR_LIFT, satchel_at[2])
     _, sky, _ = B.find('SM_Ceiling_Skylight_4m')
     B.lamp('Skylight', (sky[0], sky[1] - 0.6, sky[2]), fuel='', flame_mesh=None,
            light={'intensity': 2.4, 'range': 10, 'col_r': 0.92, 'col_g': 0.92, 'col_b': 0.86, 'flicker': 0, 'shadows': 1})
@@ -2370,7 +2463,7 @@ def build(books_by_room, spec):
                 parent=rooms[rid].root)
     if HAS_MOOD:
         for rid, R_ in rooms.items():
-            obj('Room Mood', (0, 0, 0), {'RoomMood': dict(HOUSE_MOOD, **ROOM_MOODS.get(rid, {}))}, parent=R_.root)
+            obj('Room Mood', (0, 0, 0), {'RegionGrade': dict(HOUSE_MOOD, **ROOM_MOODS.get(rid, {}))}, parent=R_.root)
     if 'dream-gallery' in rooms:                         # the glass case: its nearest lamp is 15 m off; a spot from above
         obj('Glass Case Light', (2750.0, 2.2, 0.0),
             {'SpotLight': {'on': 1, 'intensity': 2.5, 'col_r': 1.0, 'col_g': 0.9, 'col_b': 0.75, 'range': 4, 'flicker': 0,
@@ -2379,12 +2472,13 @@ def build(books_by_room, spec):
 
     # ---- the books: the mess on the floors, and the few that are somewhere particular ----
     special = {
-        'register-of-keepers-seventh': ('vestibule', 'at', (hopper_in[0], 0.2, hopper_in[2] + 0.12), 90),
-        'goodnight-seawall': ('vestibule', 'at', (hopper_in[0], 0.2, hopper_in[2] - 0.12), 90),
+        # (on the hopper's floor; the Seventh's register at the far side, in view over the near one)
+        'register-of-keepers-seventh': ('vestibule', 'at', (hopper_in[0], 0.15, hopper_in[2] - 0.12), 90),
+        'goodnight-seawall': ('vestibule', 'at', (hopper_in[0], 0.15, hopper_in[2] + 0.12), 90),
         'loop-diary-of-a-june-snow': ('vestibule', 'at', at(hop, hopy, (0, 0.95, -0.15)), 90),
         # THE LETTER ON THE DESK (the lead's call, 2026-11-28, writing's onboarding gap 5): in view at New Game, read with F,
         # and its rack by the desk is the first "own place" lesson (its home stays the rack)
-        'letter-of-appointment': ('vestibule', 'at', at(desk, dy, (-0.05, 1.035, -0.25)), dy),
+        'letter-of-appointment': ('vestibule', 'at', at(desk, dy, (-0.05, DESK_TOP + FLOOR_LIFT, -1.04)), dy),
         'the-falconers-word': ('reading-room', 'at', case_bed, 90),
         'the-night-sonnets': ('reading-room', 'at', gallery_spots[0], galy - 90),
         'the-lay-of-the-drowned-bell': ('reading-room', 'at', gallery_spots[1], galy - 90),
@@ -2438,7 +2532,7 @@ def build(books_by_room, spec):
             print('  DEBUG', rid, 'rect', floors[rid], 'avoid', len(rooms[rid].avoid), [tuple(round(v, 1) for v in a) for a in rooms[rid].avoid][:60],
                   'squares', len(rooms[rid].__dict__.get('floor_squares') or []), 'scattered before', len(rooms[rid].__dict__.get('scattered', [])))
         spots = scatter(random.Random(f'mess:{rid}'), rooms[rid], floors[rid], len(drift))
-        floor_at = lambda q: (q[0], q[1] - 0.02, q[2])     # a book's underside exactly on the floor (scatter lifts its points 2 cm)
+        floor_at = lambda q: (q[0], q[1] - FLOOR_LIFT, q[2])     # a book's underside exactly on the floor (scatter lifts its points 2 mm)
         rect = floors[rid]
 
         avoid_grid = [_RectGrid(rooms[rid].avoid)]
@@ -2677,6 +2771,7 @@ def build(books_by_room, spec):
                     taken.append(footprint(b, (p[0], 0, p[2]), yaw))
                     p, MESS_ROT[b['id']] = flat_pose(b, floor_at(p), yaw, 1 if prng.random() < 0.5 else -1, 0.0)
             LOOSE_IDS.add(b['id'])
+            DEALT.add(b['id'])
             place_book(rooms[rid], b, p, yaw)
             placed += 1
         if rooms[rid].__dict__.get('piled'):
@@ -2714,12 +2809,13 @@ def build(books_by_room, spec):
     rooms_bedroom.place_extras(sys.modules[__name__], rooms, rng, floors)
 
     # ---- the slice's things that are not books ----
-    rigid_item(V, 'The Bindery Key', 'vestibule.bindery-key', 'gb_key', {'mesh': 'gb_key', 'tint_r': 0.9, 'tint_g': 0.72, 'tint_b': 0.35},
-               at(desk, dy, (0.25, 1.03, -0.55)), 0, (0.05, 0.015, 0.02), 0.2, radius=0.1)
+    # (art's own key since PR 222: a worn iron key on a loop of string, laid out as the Lamp-Room key; the item, its box and its place as before)
+    rigid_item(V, 'The Bindery Key', 'vestibule.bindery-key', 'SM_Key_Bindery', {'mesh': KIT['SM_Key_Bindery']['parts'][0]},
+               at(desk, dy, (0.42, DESK_TOP + 0.016, -0.95)), 0, (0.05, 0.015, 0.02), 0.2, radius=0.1)
     rigid_item(V, "A Porter's Coat", 'vestibule.porters-coat', 'SM_LeatherOffcut',
                # (round 41: dropped at the stand's foot its 0.66 m length reached 60 mm into the Vestibule's arch wall, 0.45 m off)
                {'mesh': 'SM_LeatherOffcut', 'tint_r': 0.45, 'tint_g': 0.32, 'tint_b': 0.22, 'vis_scale': 3.5},
-               (lambda p: (p[0] - 0.45, p[1], p[2]))(at(cs, csy, (0.35, 0.02, 0.35))), 20,
+               (lambda p: (p[0] - 0.45, p[1], p[2]))(at(cs, csy, (0.35, FLOOR_LIFT, 0.35))), 20,
                (0.33, 0.02, 0.19), 1.4, radius=0.3)
     oil = scatter(rng, V, floors['vestibule'], 1)[0]
     rigid_item(V, 'A Yellow Oilskin', 'vestibule.oilskin', 'SM_LeatherOffcut',
@@ -2728,7 +2824,7 @@ def build(books_by_room, spec):
     sat_mesh = 'SM_Satchel_Wen' if 'SM_Satchel_Wen' in KIT else 'SM_DocumentBox'   # art's satchel (art round 22: a pale box)
     rigid_item(B, "Wen's Satchel", 'bindery.satchel', sat_mesh,
                {'mesh': sat_mesh} if sat_mesh != 'SM_DocumentBox' else {'mesh': 'SM_DocumentBox', 'tint_r': 0.55, 'tint_g': 0.42, 'tint_b': 0.28},
-               satchel_at, 0, (0.18, 0.12, 0.12), 0.6, radius=0.25)
+               satchel_at, 0, (0.18, 0.145, 0.07), 0.6, radius=0.25)
     # (round 43: the floor rect is 1.2 m inside the room's box, but the Reading Room's north wall stands at 8.0, inside
     #  it; a point is only kept 0.15 m inside the floor squares, a book's margin, and the desk (half 0.61 x 0.36,
     #  turned) went 0.22 m into that wall: it is kept 0.75 m further in)
@@ -2776,8 +2872,12 @@ def build(books_by_room, spec):
         # book lying in place (src/mm_player.cpp hands_frame); the older hands keep the turned attach
         try:
             with open(os.path.join(ROOT, 'project', 'assets', 'SK_KeeperHands.bmesh'), 'rb') as hf:
-                if b'SOCKET_Letter' in hf.read():
+                sockets = hf.read()
+                if b'SOCKET_Letter' in sockets:
                     obj('Keeper Hands Contract', (0, -100, 0))
+                for hold in ('Thin', 'Small', 'Fist', 'Wide'):     # (the holds for things that are no books: src/logic/hold.h)
+                    if b'SOCKET_' + hold.encode() in sockets:
+                        obj(f'Keeper Hands {hold}', (0, -100, 0))
         except OSError:
             pass
         for k in range(1, 4):
@@ -2873,16 +2973,81 @@ def load_book_tables():
         pass
 
 
+def headless(engine, *args):
+    """One run of the engine's headless session on this project's scene; its JSON reply."""
+    env = dict(os.environ, BLISS_PROJECTS_DIR=os.path.join(ROOT, 'project'))
+    r = subprocess.run(['node', os.path.join(ROOT, 'bliss', 'tools', 'scene_api.js'), '--engine', os.path.abspath(engine),
+                        '--project', PROJECT, *args], env=env, capture_output=True, text=True, encoding='utf-8')
+    if r.returncode:
+        raise SystemExit('scene_api failed: ' + (r.stderr or r.stdout)[-2000:])
+    return json.loads(r.stdout[r.stdout.index('{'):])
+
+
+def keep_places(asked, deal=()):
+    """Every loose thing back where the last build had it, unless its spot is no longer free (tools/floor_places.py); what the two
+    files hold for this build."""
+    cm = lambda *v: tuple(int(round(c * 100)) for c in v)
+    _old, was = floor_places.load()
+    rooms, now, new = {}, {}, {}
+    for (o, half, _m, item, room), (pos, rot) in zip(LOOSE_BODIES, asked):
+        rooms[room.id] = room
+        dealt = item in DEALT
+        new[item] = floor_places.Place(room.id, dealt, floor_places.mm(o['pos']), floor_places.mm(o.get('rot') or (0, 0, 0, 1)),
+                                       floor_places.mm(half), None if dealt else (floor_places.mm(pos), floor_places.mm(rot)))
+    for rid in deal:
+        if rid not in rooms:
+            raise SystemExit(f'--deal {rid}: no such room')
+    for rid, room in rooms.items():
+        round_ = room.__dict__.get('round')
+        now[rid] = {'deal': was.get(rid, {}).get('deal', 1) + (1 if rid in deal else 0), 'round': list(cm(room.ox, round_)) if round_ else None,
+                    'avoid': sorted({cm(*r) for r in room.avoid}), 'squares': sorted({cm(*r) for r in room.__dict__.get('floor_squares') or []}),
+                    'doors': sorted({cm(*d) for d in CLEAR_SPOTS if abs(d[0] - room.ox) < 125})}
+    moved, final = floor_places.keep(new, now)
+    for o, _h, _m, item, _r in LOOSE_BODIES:
+        if item in moved:
+            o['pos'] = [c / 1000.0 for c in moved[item][0]]
+            o['rot'] = [c / 1000.0 for c in moved[item][1]]
+    return final, now
+
+
+def offline_call(a):
+    """The server's four answers this tool asks for, from the headless session."""
+    def call(method, path, body=None):
+        if path.startswith('/api/schema'):
+            return {'components': headless(a.engine, '--schema'), 'ui': {'types': ['rich']}}
+        if path.startswith('/api/scenes'):
+            return [f[:-7] for f in os.listdir(os.path.join(ROOT, 'project', 'scenes')) if f.endswith('.bscene')]
+        if path.startswith('/api/tree'):
+            return {'tree': headless(a.engine, '--scene', SCENE, '--tree')}
+        if path == '/api/author':
+            f = a.ops_file or os.path.join(tempfile.mkdtemp(prefix='mm-author-'), 'ops.json')
+            with open(f, 'w', encoding='utf-8') as out:
+                json.dump(body['ops'], out, separators=(',', ':'))
+            print('ops:', f)
+            return headless(a.engine, '--scene', SCENE, '--ops', f) if body['save'] else {'ok': True}
+        raise SystemExit(f'--offline has no {method} {path}')
+    return call
+
+
 def main():
     global HAS_FX, HAS_RICH, HAS_REGIONS, HAS_REVERB, HAS_FONTS
     ap = argparse.ArgumentParser()
     ap.add_argument('--server', default='http://127.0.0.1:8315')
     ap.add_argument('--token-file', default=os.environ.get('BLISS_TOKEN_FILE', ''))
     ap.add_argument('--dry-run', action='store_true')
+    ap.add_argument('--offline', action='store_true')
+    ap.add_argument('--engine', default=os.path.join(ROOT, 'build', 'web', 'bliss', 'bliss.js'))
+    ap.add_argument('--ops-file', default='')
+    ap.add_argument('--deal', action='append', default=[], metavar='ROOM', help='deal this room\'s floor afresh (tools/floor_places.py)')
     ap.add_argument('--writing', default=os.path.join(ROOT, 'build', 'native', 'generated', 'writing_data'))
     a = ap.parse_args()
     load_book_tables()
     LOOPS.update(json.load(open(os.path.join(ROOT, 'audio', 'tools', 'loop_points.json'), encoding='utf-8')))
+    rooms_dir = os.path.join(ROOT, 'project', 'data', 'rooms')
+    for fn in sorted(os.listdir(rooms_dir)):
+        if fn.endswith('.json'):
+            with open(os.path.join(rooms_dir, fn), encoding='utf-8') as f:
+                PUZZLE_SETS.update(re.findall(r'"shelved":\s*"([^"]+)"', f.read()))
     for rid in SLICE_ROOMS:
         LAYOUTS[rid] = rooms_bedroom.layout() if rid == rooms_bedroom.ROOM else             json.load(open(os.path.join(ROOT, 'art', 'layouts', rid + '.json'), encoding='utf-8'))
     doors_file = os.path.join(a.writing, 'doors.json')
@@ -2915,11 +3080,13 @@ def main():
         except urllib.error.HTTPError as e:
             return json.loads(e.read() or b'{}')
 
+    if a.offline:
+        call = offline_call(a)
     schema = call('GET', '/api/schema')
     comps_known = schema.get('components') or {}
     HAS_FX = 'ParticleEmitter' in comps_known and 'Decal' in comps_known
     global HAS_MOOD
-    HAS_MOOD = 'RoomMood' in comps_known
+    HAS_MOOD = 'RegionGrade' in comps_known
     HAS_RICH = 'rich' in ((schema.get('ui') or {}).get('types') or [])
     ui_text = ((schema.get('components') or {}).get('UiText') or {}).get('fields') or []
     HAS_FONTS = 'font' in [f.get('name') if isinstance(f, dict) else f for f in ui_text]   # UiText "font": mm/project-fonts
@@ -2929,7 +3096,9 @@ def main():
     print('regions:', 'yes' if HAS_REGIONS else 'no (the active flag)', '| reverb:', 'yes' if HAS_REVERB else 'no')
     print('particles and decals:', 'yes' if HAS_FX else 'no', '| rich text:', 'yes' if HAS_RICH else 'no')
     build(books, kit_layout.load_spec())
+    asked = [(list(o['pos']), list(o.get('rot') or (0, 0, 0, 1))) for o, *_ in LOOSE_BODIES]
     unoverlap()
+    kept = keep_places(asked, a.deal)
     one_rule_one_run()
     scenes = call('GET', f'/api/scenes?project={PROJECT}')
     names = [s if isinstance(s, str) else s.get('name', '') for s in (scenes.get('scenes', []) if isinstance(scenes, dict) else scenes)]
@@ -2946,6 +3115,8 @@ def main():
         print('author failed:', json.dumps(res)[:2000])
         sys.exit(1)
     print('saved:', res.get('saved'))
+    if not a.dry_run:
+        floor_places.save(*kept)
 
 
 if __name__ == '__main__':

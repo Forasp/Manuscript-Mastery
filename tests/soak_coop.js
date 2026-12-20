@@ -483,7 +483,7 @@ const RECORDER = () => {
       await game.cmd(Hh, OPS.PAUSE, Hh.body, 1);          // the house still while it is saved
       await game.frames(Hh, 30);
       await Hh.keyboard.press('Digit5');
-      const saved = await game.waitHud(Hh, /Saved \(/, 10);
+      const saved = await game.waitHud(Hh, /Saved\./, 10);
       await game.frames(Hh, 5);
       saveDigest = await itemDigest(Hh);
       savePlaces = await places(Hh);

@@ -17,7 +17,7 @@ Decisions locked in this document: C++ core via Emscripten · deterministic lock
 >   `Collider`) and advanced (fixed-point rigid bodies and joints, `engine/sim/rigid.*`).
 >   `docs/physics.md`.
 > - **Regions**: a scene's rooms sleep when nobody is in them, and a dormant room costs nothing
->   per object (§6.1, §6.2). `docs/regions.md`, `docs/rooms.md`, `docs/scale.md`.
+>   per object (§6.1, §6.2). `docs/regions.md`, `docs/portals.md`, `docs/scale.md`.
 > - **Multiplayer** has drop-in sessions: late join, leave and resync by snapshot plus command
 >   replay (§9). The input delay is a fixed project setting, not adaptive.
 > - **The component set** grew to 33 built-in types (§6.2), nine of them UI (§8).
@@ -130,6 +130,10 @@ The rules every sim system must obey — worth printing and taping to the monito
    - **Anything else** `world_render_pos` / `world_render_quat` is asked about is now blended too: an entity that
      draws nothing, like a first-person body whose mesh is hidden, is tracked from the first time it is asked
      for (up to 64, dropped after 4 s unasked).
+   - **What a frame hook moves** (what hangs at a first-person eye) is drawn where the hook put it, in the same frame.
+     Until 2026-12-16 a mesh was not: it was drawn between its places at the last two ticks, ~95 mm behind at a walk
+     and by an amount that changed with every frame's length. Place such a thing with `world_set_world_pose_frame`
+     (a micrometre, not a millimetre: near the eye a millimetre is two or three pixels). `bliss_smoke --frame-moved`.
    - **Shared rules:** a pose changed since the tick draws raw; a teleport, or a move faster than anything
      travels (90 m/s for a tracked entity, 400 m/s for sprites, lights, emitters and decals, at any tick rate),
      starts its blend where it landed.
@@ -191,7 +195,7 @@ Determinism: creation and destruction happen only in tick or load order, the fre
 
 `engine/scene/components.h` is the component machinery — and *only* the machinery. The engine registers its built-ins; everything the game means registers from game code through the same registry. Registration order is part of the serialized contract (a snapshot restores instances type by type in this order), so new types are always **appended**:
 
-1. `shell/main.cpp` ▸ `register_engine_components()`: `MeshRenderer`, `SpriteRenderer`, `AudioSource`, `AudioListener`, `Camera`, `Collider`; the advanced physics model's `RigidBody`, `Joint`, `ConvexHull`; `Region`, `RegionOccupant`; then `Portal`, `AudioReverb`, `Follower` (`shell/rooms.inc`), `Animator` (`shell/render_anim.inc`) and `Attach` (`shell/render_attach.inc`).
+1. `shell/main.cpp` ▸ `register_engine_components()`: `MeshRenderer`, `SpriteRenderer`, `AudioSource`, `AudioListener`, `Camera`, `Collider`; the advanced physics model's `RigidBody`, `Joint`, `ConvexHull`; `Region`, `RegionOccupant`; then `Portal`, `AudioReverb`, `Follower` (`shell/portals.inc`), `Animator` (`shell/render_anim.inc`) and `Attach` (`shell/render_attach.inc`).
 2. `engine/ui/ui.cpp`: the nine UI types of §8.
 3. `mark_engine_types()`.
 4. `game/game_env.cpp`, the presentation types every game gets: `Environment`, `Light`, `PointLight`, `SpotLight`, `Atmosphere`, `AtmosphereKey`, `ParticleEmitter`, `Decal`.

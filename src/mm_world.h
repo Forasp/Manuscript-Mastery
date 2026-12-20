@@ -48,7 +48,8 @@ enum : int {
     OP_GRAB = 101,       // e = player; a = target (an item to pick up, a lamp to kindle)
     OP_PLACE = 102,      // e = player; a = slot (-1: set it down where it floats)
     OP_ROTATE = 103,     // e = player; a = steps (+-), 15 degrees each
-    OP_READ = 104,       // e = player; a = item (-1: the held one); toggles reading
+    OP_READ = 104,       // e = player; a = item (-1: the held one); toggles reading; b = 1: along the shelf (the next book on
+                         //   the row of the one read, opened in its place; never closes)
     OP_HOLD_DIST = 105,  // e = player; a = milli units to add to the hold distance
     OP_PIN = 106,        // e = player; a = item being read; b = which of its facts (-1: the next unpinned)
     OP_DIFFICULTY = 107, // e = host; a = Difficulty
@@ -132,6 +133,13 @@ Vec3fp forward_of(u32 yaw_bam, u32 pitch_bam);      // unit, matches the engine 
 // A SHELF ROW (Mark Shelf, mm_hands.cpp): two slots on one shelf (the same case, the same height within 3 cm); the slot
 // nearest a ray (within 35 cm of it, out to `range`), -1 none
 bool same_shelf_row(int slot_a, int slot_b);
+// the book next to `item` along its shelf row (dir +1 right, -1 left, as one faces the case), passing empty places and
+// things that are not books; -1 at the row's end or when `item` stands in no slot (reading along the shelf, mm_hands.cpp)
+int shelf_row_step(int item, int dir);
+// (mm_hud.cpp) the page keys past the end of a book read off a shelf: OP_READ along to the next book of the row; false: none
+// (the row's end, a held book). g_open_last: the item that opens at its last page (going back)
+bool read_along(const PlayerState* p, int pe, int dir);
+extern int g_open_last;
 bool use_spent(const UseState* u);                             // a thing used as often as it gives: a drawer open, a jar empty
 bool same_bookcase(int slot_a, int slot_b);
 bool knows_mark_case(const PlayerState* p);                    // Mark Shelf's last upgrade
@@ -149,6 +157,10 @@ int room_idx_at(const Vec3fp& p);
 // ---- the library's view (mm_library.cpp) ----------------------------------------------------
 LibraryState* library();                             // nullptr when the scene has none
 bool room_unlocked_idx(int room_idx);
+// a door as the keeper finds it now: open; locked; or it opens for a price (*price: what it takes), paid on the press
+enum DoorShut : int { DOOR_OPEN = 0, DOOR_LOCKED, DOOR_PRICED };
+DoorShut door_shut(int door, const Amounts** price = nullptr);
+const char* door_reason(int door, char* out, size_t cap);   // why it is locked
 // the room's unlock rule tried now (and its cost paid): true when it is, or now is, unlocked -- every door into it asks
 bool room_try_unlock(int room_idx);
 // a ledger key's balance
@@ -189,6 +201,7 @@ struct ActionInput;
 bool station_takes(const ActionInput& in, const ItemState* it);   // would this do for a recipe's input
 const char* display_name(int e);                     // a thing's name to a player (mm_hud.cpp)
 bool world_cond(int root);
+RoomState* room_state_idx(int room_idx);               // a catalogue room's MMRoom in this scene, or null
 // THE OBJECTIVES (mm_library.cpp; project/data/objectives.json): the current one (a catalogue index, -1 all done), its
 // count now (books found or shelved, for "3 / 10"), and a step over them (quiet: no HUD note -- a save caught up on load).
 // objective_serial counts completions; objective_last is the last one done (an index, -1 none)
@@ -210,6 +223,7 @@ enum SfxId : int {
     SFX_COUNT
 };
 void sfx(int id, int entity = -1, int delay_ms = 0);
+void sfx_book(bool open, char form);               // a book opened or closed: a folio's is lower (logic/keepers_order.h FORM_*)
 void sfx_event(const char* event_id, int entity = -1, int delay_ms = 0);   // audio's event by its id (a door class's)
 // A loop event (audio_cues.json "loop": curse.active, possession.loop, ...) runs from its sfx_event until the event
 // whose "stop" names it plays, or until audio_stop(its id, the same entity; -1 any).
@@ -229,6 +243,8 @@ bool use_object(PlayerState* p, int pe, int target);
 void wheel_pose(int e, const UseState* u);           // a word wheel's turn from its face
 // PORTAL DOORS (mm_hands.cpp): through a door to its other end. True when target was a door.
 bool use_door(PlayerState* p, int pe, int target);
+// the rooms behind this room's doors, fetched before the keeper gets there (mm_hands.cpp): presentation, each frame
+void next_rooms_frame(int pe, double now_ms, int epoch, bool on);
 // an item belongs to the room its holder is in (a dormant room's subtree takes it out of the world)
 void item_to_room_of(int item, int body);
 // PHYSICS RESIDENCY (docs/game-core.md): an item goes into its room BEFORE it is moved or shown there, never after
@@ -248,12 +264,14 @@ void notes_refresh(int item, int body);    // which margin notes show to this bo
 int musings_found_count();
 int runs_overflowed();                     // slots the last tick's run table could not take (0: every run judged)
 int library_pct_now();                     // the house so far: every room's places put right, in percent
+bool upgrade_panel_set_open(bool on);      // tests: as U leaves it
 bool upgrade_panel_open();                 // the upgrade panel (U) is open on this screen (presentation)
 bool pause_card_open();                    // the pause card (Esc): presentation
 bool any_menu_open();                      // anything that takes the keys or the pointer: the title, a card, a panel, the journal, a text field
 // THE NARRATION (mm_voice.cpp; docs/narration.md): presentation, but for OP_HEARD
 void voice_frame(float dt_ms, bool message_up);
 void voice_scene_reset();
+bool voice_speaking();                     // a line of the narration is being said
 bool voice_on();                           // the player's switch (Settings; kept in the browser)
 void voice_set_on(bool on);
 bool voice_holds_turning();                // an ending's line is still to be said: the Turning holds its dark
@@ -264,6 +282,10 @@ bool voice_debug_offer(const char* group, int item);
 bool voice_at_place(const char* group);     // tests: the keeper is at this place now, as the narration reads it
 int voice_places_found(const char** missing);   // tests: the rules' places with something to stand by in this scene
 bool menu_holds_screen();                  // a menu or a panel holds the screen (not a page, the journal or a prompt)
+int hold_kind(int item);       // how a thing that is no book is held (logic/hold.h HoldKind); 0 a book
+int hold_stated(int item);     // the hold the item's own data gives it, 0 none
+bool hold_ready(int kind);      // the hands have that hold (its socket, its clip); without it a thing keeps a book's
+bool stacks_in_hands(int item);   // a book or a sheet: another book goes on top of it
 void held_size(int item, float* thick_m, float* tall_m);   // the size a book is drawn at in the hands (tests)
 bool title_open();                         // the title and main menu is up (presentation; once a page load)
 // WHICH HUD THIS IS: changes when a scene is loaded (a save, a new run), whose HUD is the authored one again: what was set
@@ -275,7 +297,9 @@ bool dev_mode();                           // the debug keys answer (native buil
 int title_sel();                           // its chosen row (0 Continue .. 6 Quit)
 int title_card();                          // the difficulty card's chosen option (0 Easy .. 2 Hard), -1 shut
 const char* title_load_failed();           // the last save asked from it did not load: why, in a word or two (nullptr: it did)
-bool title_loading();                      // a save asked from it is on its way: its Continue row says so
+bool title_loading();                      // a save asked from it is on its way, or the room of a new game: the row pressed says so
+int title_loading_row();                   // that row; -1 when it is not loading
+int title_loading_percent();               // how much of the room is in, 0 to 99; -1 not known yet
 bool title_credits();                      // the credits are open over it
 bool title_row_enabled(int row);           // a row that can be chosen now
 // THE BOOK DROP'S HOPPER (the drop room): its lid is shut over what has come in, and opens at a press, for good
@@ -283,6 +307,9 @@ int  open_container(int e);                // `e` is (a part of) the open Book D
 int  drop_hopper();                        // the hopper, or -1
 bool drop_lid_shut(int e);                 // `e` is the hopper or its lid (or a part of either), and the lid is shut
 bool drop_hopper_part(int e);              // `e` is the hopper, its lid, or a part of either
+int  whole_of(int e);                      // the Glass Case, for a part of its lid (an object of its own); else `e`
+void chair_drawer_tick(LibraryState* lib); // the reading chair's drawer, slid out once it has been opened
+void glass_lid_tick(LibraryState* lib);    // the Glass Case's lid, thrown back once its puzzle opens it
 void drop_lid_tick(LibraryState* lib);     // the swing, and its place after a load
 bool controls_open();                      // Pause > Controls
 // CO-OP BY ROOM CODE (mm_coop.cpp): the title's Join co-op panel and the pause card's host line (presentation)
@@ -329,6 +356,9 @@ void object_shown_set(int e, bool on);               // a puzzle's activate / de
 int body_for_slot(int slot);
 void copies_restore();                         // after a load, at its first tick: each saved copy's peer and is_host from copy_slot
 void quick_save_now();                          // the host's quick save to mm/quick.sav (+ mm/quick.scene)
+void quick_save_key();                            // the 5 key, anywhere: saves, or says why it cannot
+void quick_load_key();                            // the 9 key, anywhere: the developer's load; a player is told where it is
+const char* hands_debug_line();                   // the hands' own state line (the browser's mm_debug_hands_text)
 int quick_save_version_now();                     // mm/quick.ver as a version (logic/save_version.h; 0 none)
 const char* quick_load_refused();                 // why quick_load would refuse the save (nullptr: it loads)
 int quick_save_bytes(const unsigned char** data); // mm/quick.sav read whole (sized to it), as quick_load reads it: its bytes, 0 none
@@ -373,6 +403,11 @@ struct SaveLoadReport { int from = 0, hashes_renamed = 0, slots_emptied = 0, reh
 SaveLoadReport save_after_load(int file_version);
 // THINGS NOBODY COULD GET AT (mm_save_compat.cpp): those the scene lays behind a case, past a wall or on a landing no stair
 // climbs to are brought to a place a keeper walks, if they still lie where they were laid. At a game's start and after a load
+int  lay_boards();                         // after a load: thin things an older scene left standing on an edge, laid flat
+int  follow_moved_furniture();             // after a load: what lay on a piece moved since goes with it; a keeper standing where it is now steps clear
+int off_old_landing();                   // a keeper saved on the Reading Room's old 6 m landing, at the gallery door
+bool step_clear(int body);                // a body that does not fit where it stands, put at the nearest place it does (true: it moved)
+int  reseat_wheels();                      // after a load: a turned wheel whose stand has moved since, put where it is now
 int  bring_out_strays();
 // THE OLD SHUFFLE'S THROWN THINGS (mm_library.cpp): where the scene lays each loose thing is remembered as a game starts; a
 // seeded run from before the shuffle kept within reach has what it moved marked on loading, and what is out of reach sent home
@@ -437,8 +472,12 @@ void choice_show(int e, const UseState* u);
 const char* choice_option(int e, const UseState* u, char* out, int cap);   // "Indigo"
 
 // ---- messages: what the sim tells the HUD (presentation; never read back by the sim) ------------
-enum MsgKind : int { MSG_INFO = 0, MSG_CURSE, MSG_BOON, MSG_PUZZLE, MSG_WARN, MSG_GAIN };
+enum MsgKind : int { MSG_INFO = 0, MSG_CURSE, MSG_BOON, MSG_PUZZLE, MSG_WARN, MSG_GAIN,
+                     MSG_IN_MENU = 64 /* with a kind: what a full-screen menu shows by itself (a pair composed, an upgrade, refining, the bag). With one up it is not said */ };
+// the KIND of a message says its look (mm_play_text.cpp): MSG_GAIN found, MSG_INFO noted, MSG_PUZZLE story, MSG_WARN and MSG_CURSE a warning,
+// MSG_BOON a boon found. Its text may open with "\x01<icon id>\x02", and a second line follows a line end
 void message(int kind, const char* fmt, ...);
+void data_fault(const char* fmt, ...);              // wrong data: the console, never the screen
 // writing's line by key (catalog messages), else the fallback; its one {token} (e.g. "{n}", "{book}") filled with value
 void say(int kind, const char* key, const char* fallback, const char* token = nullptr, const char* value = nullptr);
 const char* text_of(char* out, size_t n, const char* key, const char* fallback, std::initializer_list<const char*> kv = {});

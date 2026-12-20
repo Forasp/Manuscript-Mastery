@@ -106,13 +106,14 @@ struct PlayerState {
     // ---- APPENDED: HOW MUCH OF IT IS MARKED: a MarkWhat. MARK_OLD in a save from before this (then the upgrade alone decided;
     //      settled on load, marks_after_load) ----
     SERIALIZED i32 mark_what = 0;
-    // ---- APPENDED: THE PAIRS THE HOUSE DID NOT ANSWER (the crafting menu remembers them), as hashes; a save from before has none ----
-    SERIALIZED i32 failed_pairs[MM_PAIR_CAP] = {};
     // ---- APPENDED: THE NARRATION (docs/narration.md; save version 5): the lines this body has heard this run (fact_hash of the
     //      line's id, 0 empty: kept by id, so lines may be added or reordered), and which versions the run plays of those
     //      that have two (0 not settled, 1 the first, 2 the second). OP_HEARD writes both ----
     SERIALIZED i32 voice_heard[MM_VOICE_CAP] = {};
     SERIALIZED i32 voice_version = 0;
+    // ---- APPENDED: THE PAIRS THE HOUSE DID NOT ANSWER (the crafting menu remembers them), as hashes; a save from before has none
+    //      (after the narration's fields, which live saves already carry) ----
+    SERIALIZED i32 failed_pairs[MM_PAIR_CAP] = {};
 };
 
 // ---- MMItem: anything that can be picked up (a book, a key, a candlestick) --------------

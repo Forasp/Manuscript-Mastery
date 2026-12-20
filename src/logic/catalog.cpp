@@ -1,4 +1,5 @@
 #include "catalog.h"
+#include "hold.h"
 
 #include "json.h"
 
@@ -544,6 +545,7 @@ bool load_items(Catalog& cat, const JDoc& d, const JVal* arr, bool books, char* 
         if (*d.str(c, "book")) { it.book_hash = fact_hash(d.str(c, "book")); it.primary = d.flag(c, "primary", false); }
         it.secret = d.flag(c, "secret", false);
         it.bulky = d.flag(c, "bulky", false);
+        if (!hold_parse(d.str(c, "hold"), &it.hold)) { std::snprintf(err, 256, "%s: hold is thin, small, fist, flat or wide", it.id); return false; }
         it.no_drop_cap = !d.flag(c, "drop_cap", true);
         it.torn = d.flag(c, "torn", false) || !std::strcmp(d.str(c, "condition"), "torn");
         for (const JVal* sv = d.first(d.get(c, "seasons")); sv; sv = d.next(sv)) {
@@ -767,6 +769,7 @@ bool load_puzzles(Catalog& cat, const JDoc& d, const JVal* arr, char* err) {
         if (!d.get(c, "when")) { std::snprintf(err, 256, "puzzle %s: needs a \"when\" condition", p.id); return false; }
         const char* po = d.str(c, "prompt_object", "");
         p.prompt_object = *po ? cat.names.intern(po) : -1;
+        p.prompt_within = int32_t(d.milli(c, "prompt_within", 0));
         copy(p.prompt, sizeof(p.prompt), d.str(c, "prompt"));
         copy(p.solved_text, sizeof(p.solved_text), d.str(c, "solved_text"));
         if (p.tier == TIER_SILENT && (p.prompt[0] || p.solved_text[0])) {
@@ -992,6 +995,7 @@ bool load_audio_cues(Catalog& cat, const JDoc& d, const JVal* root, char* err) {
         if (const JVal* th = d.first(d.get(e, "then"))) {
             ev.then_clip = audio_put(a, d.str(th, "clip"));
             ev.then_delay_ms = int32_t(d.num(th, "delay_ms", 0));
+            ev.then_volume = int32_t(d.num(th, "volume", 1000));
         }
         for (const JVal* du = d.first(d.get(e, "duck")); du && ev.nduck < 2; du = d.next(du)) {
             AudioDuck& k = ev.duck[ev.nduck++];
@@ -1393,6 +1397,7 @@ static bool load_looks(Catalog& cat, const JDoc& d, const JVal* v, char* err) {
             L.index = idx;
             copy(L.name, sizeof(L.name), d.str(e, "name"));
             copy(L.examine, sizeof(L.examine), d.str(e, "examine"));
+            copy(L.done, sizeof(L.done), d.str(e, "examine_done"));
         }
     }
     auto prop = [&](const JVal* e, int kind, const char* key) {      // writing's dressing looks (props, props_by_room)

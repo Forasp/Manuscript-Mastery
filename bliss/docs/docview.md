@@ -13,7 +13,8 @@ What kinds of document a game has, how large each is in the hand and what it is 
 - **Full screen:** contain or cover, for a background meant to fill the screen.
 
 Engine: `shell/docview.inc`. Game API: `game/world_api.h` ▸ THE DOCUMENT VIEW. Proved by
-`bliss_smoke --docview` (ctest `docview`) and `tests/e2e_docview.js`.
+`bliss_smoke --docview` (ctest `docview`; section 7 for turning pages, the end hook, the mark and
+`keep_next`) and `tests/e2e_docview.js`.
 
 ## Opening, turning, closing (game code)
 
@@ -33,6 +34,8 @@ int bookmark = world_docview_page();        // keep it; world_docview_goto(bookm
 - **A spread:** two facing pages. `world_docview_page()` is the left page's index;
   `world_docview_turn(±1)` moves a spread. An odd page count leaves the last right page blank.
 - **A single:** one page, turned by one.
+- **A long text:** it is laid out into as many pages as it needs, broken between lines, never
+  inside a word. A text that fits one spread (or one page) is shown as before: one view, no mark.
 - **A scroll:** one tall window. Its text is one long page, cut to the
   height it runs. The wheel scrolls it, and so does `world_docview_turn` (most of a window) or
   Up/Down in the drive (three lines). `world_docview_page()` is its scroll in reference px.
@@ -46,6 +49,39 @@ int bookmark = world_docview_page();        // keep it; world_docview_goto(bookm
   stick), so a game that lets the player walk with a held document reads its own page-turn keys
   instead of calling `world_docview_drive`, or calls it only for Back.
 - **Presentation only:** nothing is sim state, hashed or sent. Each peer reads on its own screen.
+
+## Turning pages, and past the last one
+
+```cpp
+if (!world_docview_turn(dir)) { /* nothing more that way */ }   // 1 when it turned
+world_docview_on_end([](int dir, void*) {                         // or a hook, which the drive calls too
+    // dir +1: past the last page; -1: before the first. Open another text, or close:
+    world_docview_open("spread", next_markup, 0);                 // the next, at its start
+    world_docview_open("spread", prev_markup, INT_MAX);           // or the one before, at its end
+}, nullptr);
+world_docview_page_mark("page %d of %d");                         // the mark's words ("" none)
+```
+
+- **`world_docview_turn(dir)`** returns 1 when the view turned and 0 when there is nothing more that
+  way: the first or last spread (or page), a scroll at its top or bottom, or no view open.
+- **The end hook** (`world_docview_on_end(fn, user)`): a turn asked past the first or last page calls
+  it with the direction, before the turn returns 0. The drive's turns (arrows, the D-pad, a click
+  on a page's half) go through it too. The hook may open another text in place or close the view. A
+  drive whose hook did either stops there and returns 1 when a view is open, else 0. One hook at a
+  time; `nullptr` takes it away.
+- **Opening at the end:** `world_docview_open` with a page past the last opens at the last spread.
+- **The page mark:** a line of small type (0.72 × the text's size) centred under the text rects, in
+  the layout's ink at 80%, multiplied as the text is. It shows only while the text runs to more than one
+  view: "1 / 3" by default, the spread (or page) now and the spreads in all. `world_docview_page_mark(fmt)`
+  gives the game's words: two `%d` at most, `""` for none, a stray `%` shown as itself. It holds for
+  the open view and every one after it. A scroll has none.
+- **Headings kept with their text:** the rich-text paragraph key `keep_next` (`<p keep_next>`, or in
+  a named style). A paragraph with it starts the next page rather than end this one without two
+  lines of the text that follows. A run of them (a title, then a byline) moves as one, each counted
+  as a line. A run taller than a whole page breaks where it falls.
+- **Keys:** the engine adds none. `world_docview_drive` turns on the nav directions; a game that
+  lets the player walk while reading turns on its own actions (see above) and calls
+  `world_docview_turn`.
 
 ## Layouts
 
@@ -177,8 +213,8 @@ flecks and fibres, browned edges, a spread's gutter shadow. It is the same every
 ## Under it
 
 - **The view is ordinary UI:** a canvas, a backdrop panel, the background (a UiImage), a UiRichText
-  per page rect, and for a scroll a UiScroll window. `bliss_docview_node(k)` names them for a
-  shell or a test.
+  per page rect, the page mark (a UiRichText, hidden while there is one view), and for a scroll a
+  UiScroll window. `bliss_docview_node(k)` names them for a shell or a test (6 is the mark).
 - **UiRichText `blend`** (field 15, appended; `UIF_RICH_BLEND`): 1 draws the node's ink with
   `multiply`, so the paper's grain shows through the letters. It does not re-lay anything out.
 - **`UiSystem::set_exclusive(canvas)`:** while set, `solve()` lays out only that canvas, so only
