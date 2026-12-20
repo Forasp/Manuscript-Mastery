@@ -1,10 +1,11 @@
 # SPDX-License-Identifier: CC-BY-NC-4.0
-"""The anonymous play counts' endpoint and its guard (docs/metrics.md).
+"""The site Worker's endpoints and its guard (docs/metrics.md, docs/multiplayer.md).
 
-  1. deploy/web/api.js takes a good batch and drops anything else (tests/metrics_api_test.mjs, under node;
-     skipped when node is not installed);
+  1. deploy/web/api.js takes a good batch and drops anything else (tests/metrics_api_test.mjs), and serves the
+     co-op room codes (tests/signal_api_test.mjs); both under node with tests/cf_workers_stub.mjs, skipped when
+     node is not installed;
   2. tools/check_web_bundle.py accepts deploy/web/cloudflare.config.ts as it is, and refuses it with any more
-     code: every path run first, a second binding, another entrypoint.
+     code: every path run first, a second binding, another entrypoint, a second export, another storage.
 Exit 0 = pass, 1 = fail.
 """
 import os
@@ -33,9 +34,11 @@ def main():
     fails = []
     node = shutil.which('node')
     if node:
-        r = subprocess.run([node, os.path.join(ROOT, 'tests', 'metrics_api_test.mjs')], capture_output=True, text=True)
-        if r.returncode != 0:
-            fails.append('api.js: ' + (r.stdout + r.stderr).strip())
+        for test in ('metrics_api_test.mjs', 'signal_api_test.mjs'):
+            r = subprocess.run([node, '--import', './tests/cf_workers_stub.mjs', os.path.join('tests', test)],
+                               cwd=ROOT, capture_output=True, text=True)
+            if r.returncode != 0:
+                fails.append(f'api.js ({test}): ' + (r.stdout + r.stderr).strip())
     else:
         print('note: node not found, api.js not run')
 
@@ -50,6 +53,10 @@ def main():
                                          'PLAY: bindings.analyticsEngineDataset({ name: "mm_play" }),\n      DB: bindings.d1({ name: "x" }),'),
         'another entrypoint': good.replace('entrypoint: "./api.js"', 'entrypoint: "./other.js"'),
         'a kv namespace': good.replace('workersDev: false,', 'workersDev: false,\n    kv: [],'),
+        'a second export': good.replace('SignalRoom: exports.durableObject({ storage: "sqlite" }),',
+                                        'SignalRoom: exports.durableObject({ storage: "sqlite" }),\n      Other: exports.durableObject({ storage: "sqlite" }),'),
+        'a workflow export': good.replace('SignalRoom: exports.durableObject({ storage: "sqlite" }),',
+                                          'SignalRoom: exports.workflow({ name: "x" }),'),
     }
     for what, text in bad.items():
         if text == good:
