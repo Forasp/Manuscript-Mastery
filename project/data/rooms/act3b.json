@@ -383,7 +383,7 @@
           }
         ]
       },
-      "refuse": "The alcove door smells of wax. It does not know you yet (renown 7).",
+      "refuse": "The alcove door smells of wax.\nIt does not know you yet. Renown 7.",
       "text": "The alcove door gives onto a nave of candles.",
       "effects": [
         {
@@ -404,7 +404,7 @@
           }
         ]
       },
-      "refuse": "The green-room door is painted shut, or nearly. It does not know you yet (renown 8).",
+      "refuse": "The green-room door is painted shut.\nIt does not know you yet. Renown 8.",
       "text": "The green-room door opens on the wings.",
       "effects": [
         {
@@ -445,7 +445,7 @@
           }
         ]
       },
-      "refuse": "The gallery door will not open until the house is half itself again (renown 9, every Act II room half restored).",
+      "refuse": "The house is not half itself again.\nIt does not know you yet. Renown 9.",
       "text": "The gallery's north door opens on the Catalogue Hall.",
       "effects": [
         {
@@ -459,7 +459,7 @@
       "needs": {
         "read": "the-returns-model-card"
       },
-      "refuse": "The model's latch is small and very particular. The card under the bell would say how.",
+      "refuse": "The model's latch is small and fussy.\nThe card under the bell would say how.",
       "text": "You lift the bell and turn the little latch as the pencil says. The model's door opens a crack.",
       "effects": [
         {
@@ -482,7 +482,7 @@
       "needs": {
         "flag": "ropes-untied"
       },
-      "refuse": "The bell ropes are knotted together. Ropes first."
+      "refuse": "The bell ropes are knotted together."
     },
     {
       "id": "music-room.gramophone",
@@ -491,7 +491,7 @@
         "slot": "Gramophone Turntable",
         "is": "correct"
       },
-      "refuse": "You wind the motor; the needle finds a record, but not that one.",
+      "refuse": "You wind the motor; the needle finds\na record, but not that one.",
       "text": "You wind it fully and set the needle. A fiddle, slow, in a small room a long way north.",
       "effects": [
         {

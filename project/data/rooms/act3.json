@@ -221,7 +221,7 @@
           }
         ]
       },
-      "refuse": "The north door smells of old smoke. It does not know you yet (renown 5).",
+      "refuse": "The north door smells of old smoke.\nIt does not know you yet. Renown 5.",
       "text": "The north door opens into a kitchen.",
       "effects": [
         {
@@ -246,7 +246,7 @@
           }
         ]
       },
-      "refuse": "The dome stair is roped off with a grey-blue ribbon. The Ninth's register is not home, and the stair wants a keeper of renown 6.",
+      "refuse": "A grey-blue ribbon ropes off the stair.\nThe Ninth's register is away. Renown 6.",
       "text": "The ribbon slips. The stair goes up under the dome to a bench under a north light.",
       "effects": [
         {
@@ -303,7 +303,7 @@
           }
         ]
       },
-      "refuse": "The girdle wants a lit hearth under it, and a recipe somebody wrote down.",
+      "refuse": "The girdle is cold, the hearth unlit.\nSomebody wrote down a recipe.",
       "cost": {
         "salt": 1
       },
@@ -342,7 +342,7 @@
           }
         ]
       },
-      "refuse": "A blank and the lap: it wants Doesburg's prescription, and lens-spirit from the Still Room to clean it.",
+      "refuse": "A blank on the lap, uncut and dull.\nDoesburg's prescription; lens-spirit.",
       "text": "Ground to the curve that shows a thing's true country, and cleaned in lens-spirit: a stratum lens.",
       "effects": [
         {

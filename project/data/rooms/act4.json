@@ -57,7 +57,7 @@
         "when": {
           "knows": "levitate"
         },
-        "refuse": "It will not lift. Not until you know Levitate."
+        "refuse": "It will not lift, not by hand."
       }
     },
     {
@@ -181,7 +181,7 @@
           }
         ]
       },
-      "refuse": "The vault arch is past the flooded aisle, and it does not know you yet (renown 10, the aisle pumped).",
+      "refuse": "The vault arch lies past the flood.\nIt does not know you yet. Renown 10.",
       "text": "The vault arch's gate swings in on dry stone.",
       "effects": [
         {
@@ -205,7 +205,7 @@
           }
         ]
       },
-      "refuse": "The first iron door is warm to the palm. It opens to one who can Douse what is behind it (renown 11, the aisle pumped).",
+      "refuse": "The first iron door is warm to the palm.\nSomething smoulders behind. Renown 11.",
       "text": "The iron door opens on warm air and the red glow of the trenches.",
       "effects": [
         {
@@ -229,7 +229,7 @@
           }
         ]
       },
-      "refuse": "The second iron door will not move for anyone who cannot lift what is behind it: Levitate (renown 11, the aisle pumped).",
+      "refuse": "The second iron door will not move.\nSomething too heavy behind. Renown 11.",
       "text": "The iron door opens, very heavily.",
       "effects": [
         {
@@ -253,7 +253,7 @@
           }
         ]
       },
-      "refuse": "Frost on the third door's plate says LOOP. It opens to one who can Fasten what will not be set down (renown 12, the aisle pumped).",
+      "refuse": "Frost on the third door's plate: LOOP.\nNothing stays put behind it. Renown 12.",
       "text": "The iron door opens on snow, indoors.",
       "effects": [
         {
@@ -279,7 +279,7 @@
           }
         ]
       },
-      "refuse": "The housing is empty, or the pump is dry. Mekhitar's card says how: pump in the housing, one can of water to prime it.",
+      "refuse": "The housing is empty, or the pump dry.\nMekhitar's card says how.",
       "text": "You work the handle. It coughs, catches, and the black water begins to go down the sump.",
       "effects": [
         {
@@ -301,7 +301,7 @@
       "needs": {
         "read": "the-clerks-release"
       },
-      "refuse": "Three lines, and a charter you have not read. Read it first.",
+      "refuse": "Three lines, and an unread charter.",
       "text": "You sign on the line for the Keeper of the Records. What comes out of the pen is not quite your name, and it takes.",
       "effects": [
         {
@@ -315,7 +315,7 @@
       "needs": {
         "read": "the-index-of-places"
       },
-      "refuse": "The last volume of the Survey, a thousand folios. Without the index you would be here a year.",
+      "refuse": "The Survey's last volume: a thousand\nfolios. There is no index to hand.",
       "text": "Folio 1 of the last volume, as the index says. A leaf lifts out of it as if it weighed nothing.",
       "effects": [
         {
@@ -330,7 +330,7 @@
         "slot": "Diary Desk",
         "is": "correct"
       },
-      "refuse": "The New Year's page of which diary? The later copy, open on the desk.",
+      "refuse": "The New Year's page of which diary?\nThe later copy is open on the desk.",
       "text": "You tear out the New Year's page. The diary stays open where it lies, at a December it has never reached.",
       "effects": [
         {
