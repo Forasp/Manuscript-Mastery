@@ -168,9 +168,12 @@ static void play_check() {
                 clear_of("the held thing's pill", 580.f, 32.f, 760.f, 62.f);
                 clear_of("a message card", 1450.f, 272.f, 430.f, 300.f);
                 CHECK(q[0] >= 0.f && q[0] + q[2] <= 1920.f);
+                CHECK(q[1] >= 720.f);                       // (the bottom third: never over the middle of the screen -- the director, 2026-12-20)
+                CHECK(q[1] + q[3] >= 1080.f - 40.f);        // (and at its bottom edge: "that bar should sit at the actual bottom")
+                CHECK(play::captions_band() * 1080.f <= q[1]);   // (the captions above it, never over it)
             }
-        std::printf("play: the prompt's plate in %d places, %d beside the counters, %d touching something\n", looked, moved, touched);
-        CHECK(looked > 100 && moved > 0);
+        std::printf("play: the prompt's plate in %d places, %d off the middle, %d touching something\n", looked, moved, touched);
+        CHECK(looked > 100 && moved == 0 && touched == 0);   // (centred low, wherever the pale book stands, and clear of everything)
         // ---- the keys drawn, as a finger finds them: on the plate, in screen pixels, named as they were written ----
         play::prompt("Shelf      [LMB] shelve it here   [RMB] unmark it", -1.f);
         play::frame(16.f, false, false);
@@ -233,8 +236,8 @@ static void play_check() {
         game::world_cmd_game(OP_PAUSE, g_pl, 0, 0, 0, 0);
         ticks(2);
     }
-    // ---- A NARROW SCREEN (844 x 390 at a UI scale of 1.6, fp-touch's picture): the held pill drops under the top band, centred, and the
-    //      prompt stands below it, or under the crosshair when the pale book would push it up past it; a wide screen is as before ----
+    // ---- A NARROW SCREEN (844 x 390 at a UI scale of 1.6, fp-touch's picture): the held pill drops under the top band, centred; the
+    //      prompt stands low, above the captions, as on every screen (2026-12-20) ----
     {
         bliss_set_viewport(844.f, 390.f, 1.f);
         bliss_ui_set_player_scale(1.6f);
@@ -250,6 +253,8 @@ static void play_check() {
             CHECK(pill > 200.f);
             CHECK(q[1] >= pill + 15.f);
             CHECK(q[1] >= 540.f + 10.f || q[1] + q[3] <= 540.f - 15.f);   // (clear of the crosshair, the design's middle)
+            std::printf("play, narrow: the captions' foot at %.3f of the screen\n", play::captions_band());
+            CHECK(play::captions_band() > 0.6f && play::captions_band() < 0.95f);   // (above the plate, below the middle)
         }
         (void)foot_band;
         bliss_ui_set_player_scale(1.f);

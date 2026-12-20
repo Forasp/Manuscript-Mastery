@@ -51,7 +51,6 @@ using namespace menu;
 constexpr float MIDDLE = 960.f;
 constexpr Rgb CAP = hex(0x121114);
 std::string g_prompt, g_held, g_tip, g_said;
-float g_marker_top = -1.f;
 std::vector<Cap> g_caps;                          // (caps)
 float g_screen[3] = { 0.f, 0.f, 1.f };            // the design's left and top edge on the screen, and its scale, this frame
 float g_plate[4] = {};                            // the prompt's plate, as last drawn (tests)
@@ -262,22 +261,12 @@ void draw_chips(const float extra[2]) {
     }
 }
 
-// THE COUNTERS at the top right, where the HUD really has them (design coordinates): their left end, their top, and their foot with the "+1" under it
-struct Edge { float left = 1e9f, top = 0.f, foot = 0.f; };
-Edge counters(const float extra[3]) {
-    static int node = -1, stamp = -1;
-    if (stamp != hud_stamp()) { stamp = hud_stamp(); node = find_object("HUD Resource 0"); }
-    Edge e;
-    float r[4];
-    if (node < 0 || !game::world_ui_rect(node, r) || r[2] <= 0.f) return e;
-    e.left = r[0] / extra[2] - extra[0];
-    e.top = r[1] / extra[2] - extra[1];
-    e.foot = (r[1] + r[3]) / extra[2] - extra[1] + 30.f;
-    return e;
-}
 // QUIET: while something has the middle of the screen to itself (a room's name, large), the prompt fades out; its keys still work
 bool g_quiet = false;
 float g_prompt_a = 1.f;
+// THE AIM'S PROMPT PLATE: its type and size (draw_prompt), and how tall the tallest one stands -- the captions stand above that
+constexpr float P_SIZE = 24.f, P_LINE = 29.f, P_KEYS = 19.f, P_GAP = 22.f, P_PAD = 22.f, P_MOST = 720.f, P_EDGE = 14.f;
+float plate_h(int lines, bool keys) { return 12.f + float(lines) * P_LINE + (keys ? (lines ? 8.f : 0.f) + CAP_H : 0.f) + 14.f; }
 void draw_prompt(const float extra[3]) {
     const float a = g_prompt_a;
     if (a < 0.01f) return;
@@ -285,52 +274,35 @@ void draw_prompt(const float extra[3]) {
     split(g_prompt.c_str(), &l);
     for_touch(l);
     say(g_prompt);
-    constexpr float SIZE = 28.f, LINE = 33.6f, KEYS = 21.f, GAP = 26.f, PAD = 28.f, MOST = 820.f, APART = 16.f, ROOM_NAME = 490.f;
-    const Edge c = counters(extra);
+    // AT THE VERY BOTTOM (the director, 2026-12-20: "WTF is this nonsense blocking my view. Maybe appropriate for the bottom of the
+    // screen, but certainly not in the middle of the screen"; then: "that bar should sit at the actual bottom, captions can be closer to
+    // the center of the screen"): a compact plate along the screen's bottom edge, centred, the thing's name and its keys. The captions
+    // stand above it (captions_band: as high as the tallest plate, so they never meet it and do not jump), on a phone too
     std::string t[2];
-    int n = 0;
-    float kw = 0.f, w = 0.f, h = 0.f, x = 0.f, y = 0.f;
-    for (int i = 0; i < l.key_count; ++i) kw += (i ? GAP : 0.f) + key_width(l.keys[i], KEYS);
-    // (aimed high, the plate rises to stand clear of the pale book, level with the counters: there it is no wider than what lies between them
-    //  and the room's name, and stands that much to the left)
-    const float beside = c.left - APART - ROOM_NAME;
-    const bool low = narrow(extra);
-    const float floor_ = (g_pill_foot >= 0.f ? g_pill_foot : band_foot(extra)) + 16.f;
-    for (const float most : { MOST, std::fmax(beside, 420.f) }) {
-        t[0].clear(); t[1].clear();
-        n = in_lines(l.title, SIZE, most - 2 * PAD, 2, t);
-        float tw = 0.f;
-        for (int i = 0; i < n; ++i) tw = std::fmax(tw, width_of(t[i].c_str(), SIZE));
-        w = std::fmin(most, std::fmax(tw, kw) + 2 * PAD);
-        h = 16.f + float(n) * LINE + (l.key_count ? (n ? 12.f : 0.f) + CAP_H : 0.f) + 18.f;
-        y = 344.f;
-        if (g_marker_top >= 0.f) y = std::fmin(y, g_marker_top * (1080.f + 2.f * extra[1]) - extra[1] - 24.f - h);   // clear of the pale book in the gap
-        if (y < 104.f - extra[1]) y = 104.f - extra[1];                                 // (and of the pill)
-        if (low && y < floor_) {                                  // (a narrow screen: never over the pill or the band; pushed up past them, under the crosshair)
-            // (and never over the crosshair itself: just under it, so a caption stack along the bottom clears it on a short screen)
-            y = g_marker_top < 0.f && floor_ + h <= 540.f - 16.f ? floor_ : 552.f;
-            x = MIDDLE - w / 2.f;
-            break;
-        }
-        x = MIDDLE - w / 2.f;
-        const bool level = y < c.foot + APART && y + h > c.top - APART && x + w > c.left - APART;
-        if (!level) break;
-        x = c.left - APART - w;
-        if (w <= beside) break;
-    }
+    float kw = 0.f;
+    for (int i = 0; i < l.key_count; ++i) kw += (i ? P_GAP : 0.f) + key_width(l.keys[i], P_KEYS);
+    const int n = in_lines(l.title, P_SIZE, P_MOST - 2 * P_PAD, 2, t);
+    float tw = 0.f;
+    for (int i = 0; i < n; ++i) tw = std::fmax(tw, width_of(t[i].c_str(), P_SIZE));
+    const float w = std::fmin(P_MOST, std::fmax(tw, kw) + 2 * P_PAD);
+    const float h = plate_h(n, l.key_count > 0);
+    const float bottom = 1080.f + extra[1];
+    const float y = bottom - P_EDGE - h;
+    const float x = MIDDLE - w / 2.f;
+    constexpr float SIZE = P_SIZE, LINE = P_LINE, KEYS = P_KEYS, GAP = P_GAP;
     g_plate[0] = x; g_plate[1] = y; g_plate[2] = w; g_plate[3] = h;
     Box pb = plate(16.f);
     pb.bg_a *= a; pb.border_a *= a;
     panel(x, y, w, h, pb);
-    for (int i = 0; i < n; ++i) label(x, y + 16.f + float(i) * LINE, w, LINE, t[i].c_str(), SIZE, TEXT_HI, CENTER, BODY, a, 600);
+    for (int i = 0; i < n; ++i) label(x, y + 12.f + float(i) * LINE, w, LINE, t[i].c_str(), SIZE, TEXT_HI, CENTER, BODY, a, 600);
     float at = x + w / 2.f - kw / 2.f;
-    const float cy = y + h - 18.f - CAP_H / 2.f;
+    const float cy = y + h - 14.f - CAP_H / 2.f;
     for (int i = 0; i < l.key_count; ++i) { if (i) at += GAP; key(l.keys[i], at, cy, KEYS, a); at += key_width(l.keys[i], KEYS); }
 }
 
 } // namespace
 
-void prompt(const char* line, float marker_top) { g_prompt = line ? line : ""; g_marker_top = marker_top; }
+void prompt(const char* line, float) { g_prompt = line ? line : ""; }   // (where the pale book stands no longer moves it: it stands low)
 void quiet(bool on) { g_quiet = on; }
 bool quieted() { return g_quiet; }
 void held(const char* line) { g_held = line ? line : ""; }
@@ -425,6 +397,11 @@ void frame(float dt_ms, bool page, bool menu) {
 const char* debug_text() { return g_said.c_str(); }
 const float* debug_plate() { return g_plate; }
 bool narrow_now() { return narrow(g_screen); }
+float captions_band() {          // the captions' foot, as a part of the screen's height: just above the tallest prompt plate
+    const float top = -g_screen[1], bottom = 1080.f + g_screen[1], plate_top = bottom - P_EDGE - plate_h(2, true) - 10.f;
+    const float f = (plate_top - top) / (bottom - top);
+    return f > 0.6f && f < 1.f ? f : 0.86f;
+}
 float debug_pill_foot() { return g_pill_foot; }
 int caps(const Cap** out) { *out = g_caps.data(); return int(g_caps.size()); }
 
