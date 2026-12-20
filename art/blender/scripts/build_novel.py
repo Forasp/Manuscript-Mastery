@@ -636,18 +636,51 @@ def tag_uv(ob):
         return
     lo = [min(v[k] for v in vs) for k in range(3)]
     hi = [max(v[k] for v in vs) for k in range(3)]
+    up = 2 if hi[2] - lo[2] >= hi[1] - lo[1] else 1          # a standing tag reads over X/Z, one lying flat over X/Y
     for p in me.polygons:
         if p.material_index != TAG:
             continue
         for li in p.loop_indices:
             v = me.vertices[me.loops[li].vertex_index].co
-            uvl.data[li].uv = ((v.x - lo[0]) / max(1e-6, hi[0] - lo[0]), (v.z - lo[2]) / max(1e-6, hi[2] - lo[2]))
+            uvl.data[li].uv = ((v.x - lo[0]) / max(1e-6, hi[0] - lo[0]), (v[up] - lo[up]) / max(1e-6, hi[up] - lo[up]))
+
+
+def lay_down(bm, verts, centre, radius, angle):
+    """Roll a collar's band over, about the circle it runs round, by `angle` (radians): its woven face turns up toward the
+    eye, as a collar dropped on the floor lies. The band keeps its size, and comes to rest on z = 0."""
+    c = Vector(centre)
+    ca, sa = math.cos(angle), math.sin(angle)
+    for v in verts:
+        d = v.co - c
+        r = math.hypot(d.x, d.y)
+        u = Vector((d.x / r, d.y / r, 0)) if r > 1e-9 else Vector((1, 0, 0))
+        dr, dz = r - radius, d.z
+        r2, z2 = radius + dr * ca + dz * sa, -dr * sa + dz * ca
+        v.co = c + u * r2 + Vector((0, 0, z2))
+    low = min(v.co.z for v in verts)
+    for v in verts:
+        v.co.z -= low
 
 
 def build_collar(coll):
-    """The wakeful collar as an item: the woven ribbon, its buckle, the bell and the NOVEL tag (the art pass)."""
+    """The wakeful collar as an item: the woven ribbon, its buckle, the bell and the NOVEL tag (the art pass). Lying on the
+    floor the band is rolled 70 degrees over, so its three colours face up rather than only its thin edge (issue 159); the bell
+    and tag lie beside it in the open, where they catch the light."""
     bm = bmesh.new()
-    ribbon_collar(bm, (0, 0, 0.0065), 0.038)
+    r = 0.038 + 0.00125                                        # the middle of the band's thickness
+    ribbon_collar(bm, (0, 0, 0.0065), 0.038, bell=False)
+    lay_down(bm, list(bm.verts), (0, 0, 0.0065), r, math.radians(70))
+    out = max(math.hypot(v.co.x, v.co.y) for v in bm.verts)
+    bpos = Vector((0, -out - 0.0035, 0.0048))                  # the bell rests on the floor in front of the band
+    vs, b2 = _sphere_verts(bm, (12, 8))
+    for v in vs:
+        v.co = bpos + v.co * 0.0048
+    _faces_of(bm, b2, BRASS)
+    mm.add_cylinder_between(bm, bpos + Vector((0, 0.003, 0.002)), bpos + Vector((0, 0.0075, 0.0015)), 0.0011, 4, BRASS)
+    mm.add_box(bm, (bpos.x - 0.0035, bpos.y - 0.0049, bpos.z - 0.0012), (bpos.x + 0.0035, bpos.y - 0.0044, bpos.z - 0.0006), BUTTON)
+    t = Vector((0.0145, -out - 0.002, 0.0007))                 # the NOVEL tag, lying flat, face up
+    mm.add_box(bm, (t.x - 0.0075, t.y - 0.0048, 0.0001), (t.x + 0.0075, t.y + 0.0048, 0.0013), TAG)
+    mm.add_cylinder_between(bm, t + Vector((-0.004, 0.0048, 0.0007)), t + Vector((-0.006, 0.0085, 0.0012)), 0.0008, 4, BRASS)
     ob = mm.new_object('SM_WakefulCollar', bm, coll, materials())
     box_uv_keep(ob)
     tag_uv(ob)

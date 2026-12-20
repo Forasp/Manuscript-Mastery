@@ -722,15 +722,6 @@
   {
    "mesh": "SM_Railing_4m",
    "pos": [
-    -2,
-    -2.96,
-    3
-   ],
-   "yaw": 0.0
-  },
-  {
-   "mesh": "SM_Railing_4m",
-   "pos": [
     -0.04,
     -5.0,
     3
@@ -1176,6 +1167,36 @@
    ],
    "yaw": 70,
    "note": "dressing (auto)"
+  },
+  {
+   "mesh": "SM_Ladder_Head",
+   "pos": [
+    -1.0,
+    -2.4,
+    0
+   ],
+   "yaw": 180,
+   "note": "the ladder's grab posts and bar"
+  },
+  {
+   "mesh": "SM_Railing_2p65m",
+   "pos": [
+    -2.675,
+    -2.96,
+    3
+   ],
+   "yaw": 0.0,
+   "note": "open over the ladder head (the overlap check, 2026-12-18)"
+  },
+  {
+   "mesh": "SM_Railing_0p45m",
+   "pos": [
+    -0.305,
+    -2.96,
+    3
+   ],
+   "yaw": 0.0,
+   "note": "open over the ladder head (the overlap check, 2026-12-18)"
   }
  ],
  "portals": [

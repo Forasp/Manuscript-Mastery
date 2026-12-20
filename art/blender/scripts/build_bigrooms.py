@@ -38,7 +38,7 @@ from mathutils import Matrix, Vector
 import mm_common as mm
 import build_architecture as ba
 
-PLASTER, WOOD, OAK, STONE, MARBLE, BRASS, IRON, GLASS, VEIL, INLAY, PLATE = range(11)
+PLASTER, WOOD, OAK, STONE, MARBLE, BRASS, IRON, GLASS, VEIL, INLAY, PLATE, IRON_WORN = range(12)   # IRON_WORN: finish() adds it
 
 
 def materials():
@@ -62,7 +62,7 @@ def big():
 def finish(name, bm, coll, smooth_angle=35):
     bmesh.ops.remove_doubles(bm, verts=bm.verts[:], dist=1e-5)
     bmesh.ops.recalc_face_normals(bm, faces=bm.faces[:])
-    ob = mm.new_object(name, bm, coll, materials() + [plate_material()])
+    ob = mm.new_object(name, bm, coll, materials() + [plate_material(), mm.tiling_material('iron_worn')])
     mm.box_uv(ob, grain={WOOD: 'long', OAK: 'long'})
     with bpy.context.temp_override(object=ob, active_object=ob, selected_objects=[ob], selected_editable_objects=[ob]):
         bpy.ops.object.shade_smooth_by_angle(angle=math.radians(smooth_angle))
@@ -377,21 +377,22 @@ def build_spiral_iron(coll, hatch=False, name='SM_Stair_Spiral_Iron'):
     s = big()['spiral_stair']
     R, H, n = s['radius'], s['rise'], s['steps']
     rise = H / n
+    OPEN = 2                    # the top treads with no rail (below)
     bm = bmesh.new()
-    mm.add_cylinder_between(bm, (0, 0, 0), (0, 0, H - 0.11 if hatch else H + 1.0), 0.07, 10, IRON)
+    mm.add_cylinder_between(bm, (0, 0, 0), (0, 0, H - 0.11 if hatch else H + 1.0), 0.07, 10, IRON_WORN)
     rail = []
     for i in range(n - 1 if hatch else n):
         a0, a1 = 2 * math.pi * 0.85 * i / n, 2 * math.pi * 0.85 * (i + 1.1) / n
         z = (i + 1) * rise
-        hull(bm, [Vector((rr * math.cos(a), rr * math.sin(a), zz)) for rr in (0.07, R) for a in (a0, a1) for zz in (z - 0.04, z)], IRON)
+        hull(bm, [Vector((rr * math.cos(a), rr * math.sin(a), zz)) for rr in (0.07, R) for a in (a0, a1) for zz in (z - 0.04, z)], IRON_WORN)
         am = (a0 + a1) / 2
         base = Vector(((R - 0.04) * math.cos(am), (R - 0.04) * math.sin(am), z))
         post = min(0.95, H - 0.11 - z) if hatch else 0.95                                 # under the hatch: cut short
-        if post > 0.05:
-            mm.add_cylinder_between(bm, base, base + Vector((0, 0, post)), 0.012, 5, IRON, caps=False)
+        if post > 0.05 and (hatch or i < n - OPEN):                       # the rail ends where the top treads are stepped off
+            mm.add_cylinder_between(bm, base, base + Vector((0, 0, post)), 0.012, 5, IRON_WORN, caps=False)
             rail.append(base + Vector((0, 0, post)))
     for a, b in zip(rail, rail[1:]):
-        mm.add_cylinder_between(bm, a, b, 0.022, 6, IRON, caps=False)
+        mm.add_cylinder_between(bm, a, b, 0.022, 6, IRON_WORN, caps=False)
     ob = finish(name, bm, coll, smooth_angle=30)
     # one collider per tread, cut to its own share of the turn and solid down to the tread below's top, and the column
     # (physics' walk audit, 2026-11-28: a single solid column the full height can't be walked by the advanced
@@ -401,9 +402,42 @@ def build_spiral_iron(coll, hatch=False, name='SM_Stair_Spiral_Iron'):
         pts = [Vector((rr * math.cos(t), rr * math.sin(t), z)) for rr in (0.0, R) for t in a for z in (i * rise, (i + 1) * rise)]
         mm.collider_hull(f'COL_{name[3:]}_{i}', pts, coll)
     mm.collider_box(f'COL_{name[3:]}_Column', (-0.07, -0.07, 0), (0.07, 0.07, H - 0.11 if hatch else H + 1.0), coll)
+    # the rail stops a body (it was only to look at, and where the treads stand out over a gallery's edge, as in Flett's
+    # Shelves, their outer side dropped 4 to 10 m): a slab along each tread's outer edge, from its top to the rail's;
+    # the way on at the first tread's front and off over the last's back stays open. The slab stands just outside the
+    # treads (R to R + 0.06), not on them: on them it left 0.76 m between it and the column for a 0.6 m body, and the
+    # walk pinched. The top OPEN treads have none: there the treads are
+    # within 0.45 m of the floor they reach, and a body steps off them sideways (the Catalogue Hall's spirals face their
+    # decks with the top treads' outer side; Flett's wells leave their rail open there, WELL_RAIL_OPEN)
+    for i in range(n - 1 if hatch else n - OPEN):
+        z = (i + 1) * rise
+        post = min(0.95, H - 0.11 - z) if hatch else 0.95
+        if post <= 0.05:
+            continue
+        a = [2 * math.pi * 0.85 * (i + f) / n for f in (0.0, 0.5, 1.0)]
+        mm.collider_hull(f'COL_{name[3:]}_Rail_{i}', [Vector((rr * math.cos(t) / math.cos(math.pi * 0.85 / (2 * n)), rr * math.sin(t) / math.cos(math.pi * 0.85 / (2 * n)), zz))
+                                                        for rr in (R, R + 0.06) for t in a for zz in (z, z + post + 0.02)], coll)
     ta = 2 * math.pi * 0.85
     mm.socket('SOCKET_StairTop', (R * 0.6 * math.cos(ta), R * 0.6 * math.sin(ta), H), coll, rise=H,
               note='walkable: one collider per tread (a climb volume is no longer needed)')
+    return ob
+
+
+def build_spiral_iron_lip(coll, name='SM_Stair_Spiral_Iron_Lip', edge=1.35):
+    """An iron landing plate from SM_Stair_Spiral_Iron's top tread to a deck whose edge runs square to the top tread's end,
+    `edge` m from the column (the Catalogue Hall's 6 m decks: 1.35, where the top tread stops 0.45 m short and a walk
+    dropped through). Placed with the spiral's own position and yaw; its top flush with the deck (the spiral's H), 4 cm
+    thick, from 0.75 m out to 5 cm under the deck, 1.6 m across (0.6 back past the column's line, 1.0 forward)."""
+    s = big()['spiral_stair']
+    H = s['rise']
+    ta = math.radians(0.85 * 360)                                     # the top tread's end: the deck lies this way
+    u = Vector((math.cos(ta), math.sin(ta), 0.0))
+    v = Vector((math.cos(ta - math.pi / 2), math.sin(ta - math.pi / 2), 0.0))   # across, toward the climb's start
+    pts = [u * a + v * b + Vector((0, 0, z)) for a in (0.75, edge + 0.05) for b in (-0.6, 1.0) for z in (H - 0.04, H)]
+    bm = bmesh.new()
+    hull(bm, pts, IRON_WORN)
+    ob = finish(name, bm, coll, smooth_angle=10)
+    mm.collider_hull('COL_' + name[3:], pts, coll)
     return ob
 
 
@@ -422,6 +456,26 @@ def build_ladder_fixed(coll, H=3.0, name='SM_Ladder_Fixed_3m'):
     ob = finish(name, bm, coll)
     mm.collider_hull('COL_' + name[3:], [Vector((x, y, z)) for x in (-W / 2, W / 2) for y, z in ((0, 0), (lean, H + 0.9), (0.1, 0), (lean + 0.1, H + 0.9))], coll)
     mm.socket('SOCKET_Climb', (0, lean * 0.5, H * 0.5), coll, climb=True, top=[0, lean, H])
+    return ob
+
+
+def build_ladder_head(coll, H=3.0, name='SM_Ladder_Head'):
+    """The head of SM_Ladder_Fixed_3m at a loft: its stiles (which already stand 0.9 m over the loft floor) carried on to
+    1.05 m as grab posts, a bar across between them at 1.0 m, and a collision slab over the ladder's width from the loft
+    floor to the bar, so nobody walks off the loft into the ladder's hole. Origin and yaw as the ladder's own (its foot);
+    the loft floor is at z = H. The ladder is still aimed at over it (a portal: the keeper does not climb)."""
+    W = 0.55
+    lean = math.tan(math.radians(10)) * H
+    yt = lambda z: lean * z / (H + 0.9)                     # the stiles' line (they lean on to H + 0.9)
+    bm = bmesh.new()
+    top = H + 1.05
+    for sx in (-1, 1):
+        mm.add_cylinder_between(bm, (sx * W / 2, lean, H + 0.9), (sx * W / 2, lean, top), 0.035, 6, OAK)
+        mm.add_box(bm, (sx * W / 2 - 0.045, lean - 0.045, top), (sx * W / 2 + 0.045, lean + 0.045, top + 0.03), OAK)   # caps
+    mm.add_cylinder_between(bm, (-W / 2, lean, H + 1.0), (W / 2, lean, H + 1.0), 0.028, 6, OAK, caps=False)  # the bar
+    ob = finish(name, bm, coll)
+    mm.collider_hull('COL_' + name[3:], [Vector((x, y, z)) for x in (-W / 2 - 0.035, W / 2 + 0.035)
+                                          for y, z in ((yt(H) - 0.035, H), (yt(H) + 0.035, H), (lean - 0.035, top), (lean + 0.035, top))], coll)
     return ob
 
 
@@ -681,7 +735,9 @@ def modules():
         ('SM_Stair_Spiral_Iron_Hatch', lambda c: build_spiral_iron(c, hatch=True, name='SM_Stair_Spiral_Iron_Hatch')),
         ('SM_Stair_Grand_3m', build_grand_stair),
         ('SM_Stair_Spiral_Iron', build_spiral_iron),
+        ('SM_Stair_Spiral_Iron_Lip', build_spiral_iron_lip),
         ('SM_Ladder_Fixed_3m', build_ladder_fixed),
+        ('SM_Ladder_Head', build_ladder_head),
         ('SM_Ladder_Fixed_2p6m', lambda c: build_ladder_fixed(c, H=2.6, name='SM_Ladder_Fixed_2p6m')),
         ('SM_Column_6m', build_column),
         ('SM_Arch_Span_4m', build_arch_span),

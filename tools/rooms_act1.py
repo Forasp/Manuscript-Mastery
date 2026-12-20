@@ -158,7 +158,9 @@ def long_stair(S, R, bays, slots, books, special):
     R.used.add(ti)
     tp = R.L['pieces'][ti]
     tpos = R.E(*tp['pos'])
-    trot = q_mul(q_axis((0, 1, 0), tp['yaw']), q_axis((0, 0, 1), 78))
+    # (on its side on landing 1, across flight 2's foot, its books facing the landing: art's pose; at 78 degrees it was propped across
+    #  the spiral, its books seen only from a 6 cm band at the 6 m deck's edge)
+    trot = q_mul(q_axis((0, 1, 0), tp['yaw']), q_axis((0, 0, 1), 90))
     tref = S.newref('Toppled Case')
     S.obj('Toppled Case', tpos, {'MeshRenderer': {'mesh': S.KIT['SM_Bookcase_Standard']['parts'][0]},
                                  'MMUse': {'use': 'long-stair.case-upright', 'kind': 0, 'radius': 1.6},
@@ -343,7 +345,7 @@ def scriptorium(S, R, bays, slots, books, special):
                                                   'MMUse': {'use': 'scriptorium.card-box', 'kind': 0, 'radius': 0.6}}, parent=R.root, ref=box)
     S.rest_of(box, 'SM_DocumentBox', {'vis_scale': 0.6})
     R.lights({})
-    R.portals({'scriptorium.stair-head': 'Reading Room Back Stair Door', 'scriptorium.press-door': 'Cipher Cabinet Door'})
+    R.portals({'scriptorium.stair-head': 'Reading Room Gallery Door', 'scriptorium.press-door': 'Cipher Cabinet Door'})
     bays.room(R, books)
     R.build_rest()
 

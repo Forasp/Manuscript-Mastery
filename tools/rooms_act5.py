@@ -47,6 +47,8 @@ def returns(S, R, bays, slots, books, special):
     # the ledger stand by the slot: the ledger's place, and where the endings that are pages are laid
     stand = S.at(ppos, pyaw, (-1.1, -1.0, -0.6))
     stand_mesh = 'SM_LedgerStand' if 'SM_LedgerStand' in S.KIT else 'SM_Lectern'
+    if stand_mesh == 'SM_LedgerStand':                  # (art's own stand by the slot is this one: not a second in it, the overlap check 2026-12-18)
+        R.used.add(R.find('SM_LedgerStand')[0])
     lr = R.piece(stand_mesh, 'The Ledger Stand', stand, pyaw + 180)
     rest = sock('SM_LedgerStand', 'SOCKET_Ledger') if stand_mesh == 'SM_LedgerStand' else (0, 1.12, 0)
     slot(S, R, slots, 'returns.ledger-stand', S.at(stand, pyaw + 180, rest), pyaw + 180, 'id:the-ledger-of-returns', radius=0.15)

@@ -520,7 +520,7 @@ def build_round_wall(coll, R=9.0, H=6.0, arc=45.0, name='SM_Wall_Round_R9_6'):
 
 def build_round_gallery(coll, R=9.0, D=2.0, arc=45.0, name='SM_Gallery_Round_R9'):
     """A 45 deg segment of gallery walkway round the inside of the round wall
-    (outer edge at R, inner at R - D) with its railing. Origin at the room
+    (outer edge at R, inner at R - D); its railing is SM_Gallery_Round_R9_Rail. Origin at the room
     centre, walk surface at z = 0 (place it at the gallery height)."""
     bm = bmesh.new()
     seg, th = 12, 0.2
@@ -531,11 +531,7 @@ def build_round_gallery(coll, R=9.0, D=2.0, arc=45.0, name='SM_Gallery_Round_R9'
         for k in range(seg):
             f = bm.faces.new((vs[a][k], vs[b][k], vs[b][k + 1], vs[a][k + 1]))
             f.material_index = mat
-    rail = _arc(R - D + 0.05, 1.0, a0, a1, seg)
-    for k in range(seg):
-        mm.add_cylinder_between(bm, rail[k], rail[k + 1], 0.03, 6, WOOD, caps=False)
-    for p in _arc(R - D + 0.05, 0, a0, a1, seg)[::2]:
-        mm.add_cylinder_between(bm, p, p + Vector((0, 0, 1.0)), 0.018, 6, WOOD, caps=False)
+    # its rail is SM_Gallery_Round_R9_Rail, laid on it, which stops a body
     ob = finish(name, bm, coll, smooth_angle=25)
     # ROUND COLLISION (one hull between the segment's ends left the walkway's outer 0.69 m mid-segment with no floor and
     # overhung its inner edge by 0.53 m): six hulls, each 7.5 deg of the walkway, within 2 cm of its curves
@@ -544,6 +540,54 @@ def build_round_gallery(coll, R=9.0, D=2.0, arc=45.0, name='SM_Gallery_Round_R9'
         ai, aj = a0 + (a1 - a0) * i / n, a0 + (a1 - a0) * (i + 1) / n
         mm.collider_hull(f'COL_{name[3:]}_{i}', [Vector((math.sin(a) * r, math.cos(a) * r, z)) for a in (ai, aj) for r in (R - D, R)
                                                   for z in (-th, 0)], coll)
+    return ob
+
+
+GALLERY_RAIL_R, GALLERY_RAIL_H = 0.05, 1.0     # the rail's line: 0.05 m in from the walkway's inner edge, its top 1 m up
+
+
+def build_round_gallery_rail(coll, R=9.0, D=2.0, arc=45.0, name='SM_Gallery_Round_R9_Rail'):
+    """The rail along one SM_Gallery_Round_R9 segment's inner edge, with collision (the segment's own rail was only to look
+    at, and the edge dropped 3 to 9 m). Placed like the segment: origin at the room centre, walk surface at z = 0, the
+    same yaw; laid on each plain segment, not on the _Well pieces (their own rail keeps the spiral's arrival open)."""
+    bm = bmesh.new()
+    seg = 12
+    a0, a1 = math.radians(-arc / 2), math.radians(arc / 2)
+    rr = R - D + GALLERY_RAIL_R
+    rail = _arc(rr, GALLERY_RAIL_H, a0, a1, seg)
+    for k in range(seg):
+        mm.add_cylinder_between(bm, rail[k], rail[k + 1], 0.03, 6, WOOD, caps=False)
+    for p in _arc(rr, 0, a0, a1, seg)[::2]:
+        mm.add_cylinder_between(bm, p, p + Vector((0, 0, GALLERY_RAIL_H)), 0.018, 6, WOOD, caps=False)
+    ob = finish(name, bm, coll, smooth_angle=25)
+    n = 6                                                   # six slabs, each 7.5 deg, within 1 cm of the curve
+    for i in range(n):
+        ai, aj = a0 + (a1 - a0) * i / n, a0 + (a1 - a0) * (i + 1) / n
+        mm.collider_hull(f'COL_{name[3:]}_{i}', [Vector((math.sin(a) * r, math.cos(a) * r, z)) for a in (ai, aj)
+                                                  for r in (rr - 0.03, rr + 0.03) for z in (0.0, GALLERY_RAIL_H + 0.03)], coll)
+    return ob
+
+
+def build_round_gallery_end(coll, R=9.0, D=2.0, arc=45.0, name='SM_Gallery_Round_R9_End'):
+    """A rail across a segment's cut end, where the ring stops (at +3 over the entrance): radial, from the inner rail to the
+    wall, 0.05 m in from the end. Placed like the segment whose end it closes: SM_Gallery_Round_R9_End on the segment's
+    +22.5 deg end (a = +arc/2, measured from +Y toward +X), SM_Gallery_Round_R9_End_B on its -22.5 deg end."""
+    sgn = -1 if name.endswith('_B') else 1
+    bm = bmesh.new()
+    rr0, rr1 = R - D + GALLERY_RAIL_R, R - 0.05
+    a = sgn * (math.radians(arc / 2) - GALLERY_RAIL_R / (R - D / 2))
+    at = lambda r, z: Vector((math.sin(a) * r, math.cos(a) * r, z))
+    n = 4
+    for k in range(n):
+        mm.add_cylinder_between(bm, at(rr0 + (rr1 - rr0) * k / n, GALLERY_RAIL_H), at(rr0 + (rr1 - rr0) * (k + 1) / n, GALLERY_RAIL_H),
+                                0.03, 6, WOOD, caps=False)
+    for k in range(n + 1):
+        r = rr0 + (rr1 - rr0) * k / n
+        mm.add_cylinder_between(bm, at(r, 0), at(r, GALLERY_RAIL_H), 0.018, 6, WOOD, caps=False)
+    ob = finish(name, bm, coll, smooth_angle=25)
+    side = Vector((math.cos(a), -math.sin(a), 0.0)) * 0.03
+    mm.collider_hull(f'COL_{name[3:]}_0', [at(r, z) + side * s2 for r in (rr0, rr1) for z in (0.0, GALLERY_RAIL_H + 0.03)
+                                            for s2 in (-1, 1)], coll)
     return ob
 
 
@@ -648,6 +692,13 @@ def build_round_gallery_well(coll, R=9.0, D=2.0, arc=45.0, name='SM_Gallery_Roun
     for p in _arc(R - D + 0.05, 0, a0, a1, seg)[::2]:
         if not in_well(p):
             mm.add_cylinder_between(bm, p, p + Vector((0, 0, 1.0)), 0.018, 6, WOOD, caps=False)
+    kept = [k for k in range(seg) if not (in_well(rail[k]) or in_well(rail[k + 1]))]   # the inner rail's drawn pieces
+    inner_cols = []
+    for k in kept:                                          # in pairs (7.5 deg), never across the well's gap
+        if inner_cols and inner_cols[-1][-1] == k - 1 and len(inner_cols[-1]) < 2:
+            inner_cols[-1].append(k)
+        else:
+            inner_cols.append([k])
     # THE WELL'S RAIL (so the walkway can't be walked off into it): the gallery's rail, 0.05 m in from the edge, along the
     # wedge's side over the low treads and round the well's edges, open only where the top step meets the floor
     at = lambda r, t: Vector((r * math.cos(math.radians(t)), WELL_R + r * math.sin(math.radians(t)), 0.0))
@@ -663,15 +714,23 @@ def build_round_gallery_well(coll, R=9.0, D=2.0, arc=45.0, name='SM_Gallery_Roun
         for p in run[::2] + ([run[-1]] if len(run) % 2 == 0 else []):
             mm.add_cylinder_between(bm, p, p + up, 0.018, 6, WOOD, caps=False)
     ob = finish(name, bm, coll, smooth_angle=25)
-    for j, run in enumerate(runs):                              # the rail's colliders: thin slabs, a few points each
-        for i in range(0, len(run) - 1, 4):
-            seg = run[i:i + 5]
+    # the rail's colliders: a thin slab per piece. (They were in fours: a hull over four pieces that turn a corner, as the
+    # wedge's side does into the well's edge, fills the corner -- in _Well_B, whose edge is in 24 deg pieces, a slab 1 m
+    # tall across the hole from the column out, under which the third spiral's climb met it at its fifth tread)
+    for j, run in enumerate(runs):
+        for i in range(len(run) - 1):
+            seg = run[i:i + 2]
             pts = []
             for a, b in zip(seg, seg[1:]):
                 d = (b - a).normalized()
                 side = Vector((-d.y, d.x, 0.0)) * 0.03
                 pts += [q + side * sgn + Vector((0, 0, z)) for q in (a, b) for sgn in (-1, 1) for z in (0.0, 1.03)]
-            mm.collider_hull(f'COL_{name[3:]}_Rail_{j}_{i // 4}', pts, coll)
+            mm.collider_hull(f'COL_{name[3:]}_Rail_{j}_{i}', pts, coll)
+    for j, ks in enumerate(inner_cols):                     # the inner edge's rail stops a body as well
+        ai, aj = a0 + (a1 - a0) * ks[0] / 12, a0 + (a1 - a0) * (ks[-1] + 1) / 12      # 12: the rail's pieces (seg is reused above)
+        rr = R - D + 0.05
+        mm.collider_hull(f'COL_{name[3:]}_Edge_{j}', [Vector((math.sin(a) * r, math.cos(a) * r, z)) for a in (ai, aj)
+                                                       for r in (rr - 0.03, rr + 0.03) for z in (0.0, 1.03)], coll)
     # the colliders: fans round the well's centre c. Over the kept wedge each fan runs from the column; round the well
     # from its edge; the void between t_in[0] and t_in[1] (inside the inner edge) has none
     c = (0.0, WELL_R)
@@ -799,7 +858,8 @@ def modules():
         ('SM_BellFrame', build_bell_frame), ('SM_Bell_Drowned', build_bell), ('SM_Gramophone', build_gramophone),
         ('SM_DrawerCabinet_1m', build_drawer_cabinet), ('SM_Stair_Tier_1_5m', build_tier_stair),
         ('SM_ReturnsDoorModel', build_returns_model), ('SM_Wall_Round_R9_6', build_round_wall),
-        ('SM_Gallery_Round_R9', build_round_gallery), ('SM_Gallery_Round_R9_Well', build_round_gallery_well),
+        ('SM_Gallery_Round_R9', build_round_gallery), ('SM_Gallery_Round_R9_Rail', build_round_gallery_rail), ('SM_Gallery_Round_R9_End', build_round_gallery_end),
+        ('SM_Gallery_Round_R9_End_B', lambda c: build_round_gallery_end(c, name='SM_Gallery_Round_R9_End_B')), ('SM_Gallery_Round_R9_Well', build_round_gallery_well),
         ('SM_Gallery_Round_R9_Well_B', lambda coll: build_round_gallery_well(coll, name='SM_Gallery_Round_R9_Well_B')),
         ('SM_Backdrop_8m', build_backdrop),
         ('SM_HouseDial', build_house_dial),

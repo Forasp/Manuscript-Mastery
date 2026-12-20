@@ -248,7 +248,14 @@ void world_ui_text_style(const char* name, const char* attrs);
 // and "scroll" (one tall window), on a procedural paper until a project's own arrive.
 //   * world_docview_open(layout, markup, page): rich markup (rich_text.h: <i>, <b>, <p ...>, a blank
 //     line a paragraph); `page` where to open (a spread: any page of it). false: no such layout.
-//   * world_docview_turn(+1 / -1): a spread two pages, a single one, a scroll most of a window.
+//   * world_docview_turn(+1 / -1): a spread two pages, a single one, a scroll most of a window. Returns 1 when it
+//     turned, 0 when there is nothing more that way (a closed view, the first or last spread, a scroll at an end).
+//   * PAST THE END: world_docview_on_end(fn, user) is called by a turn (and so by world_docview_drive) that asks for
+//     a page past the first or last, with the direction (-1 / +1), before the turn returns 0. It may open another
+//     text (world_docview_open, with a page past the end to open at the last: INT_MAX) or close the view.
+//   * THE PAGE MARK: a small "n / m" under the page, in the layout's ink, while the text runs to more than one
+//     spread (a single: page); a text that fits shows none. world_docview_page_mark(fmt) sets its two %d (the
+//     view now and the views in all), "" for none; it holds for every view opened after it, and the one open.
 //   * world_docview_drive(), once a frame while open: Left/Right/LB/RB turn (keys, D-pad), Up/Down
 //     scroll a scroll, a click on the left / right half of the page turns (unless the pointer is
 //     locked). Returns 1 when it turned, -1 when the player pressed Back (close if you agree), 0.
@@ -302,7 +309,10 @@ bool world_docview_define(const DocviewLayoutDef& layout);
 bool world_docview_open(const char* layout, const char* markup, int page);
 void world_docview_close();
 bool world_docview_is_open();
-void world_docview_turn(int dir);
+int  world_docview_turn(int dir);
+using DocviewEndFn = void (*)(int dir, void* user);
+void world_docview_on_end(DocviewEndFn fn, void* user);
+void world_docview_page_mark(const char* fmt);
 int  world_docview_drive();
 int  world_docview_page();
 int  world_docview_page_count();
@@ -375,6 +385,12 @@ bool world_material_published(const char* name);
 // after a few seconds: a file that failed is not waited for, a slow one is. It answers under a full-screen UI too.
 // A shell that loads everything first (native, the editor) and the WebGL2 fallback: true. Presentation only.
 bool world_view_ready();
+// ARE THE REGIONS IN? (2026-12-16; docs/lighting.md > Are the regions in?) The same, for ALL of the regions that are drawn, whichever way the
+// camera looks: every mesh in them, and every material's base map. For a player about to be let into a place, who will turn
+// round. Asked the same way: every frame while waiting, false at first and while a load waits, and give up after a while.
+// done and total (either may be null): how many of the meshes and materials wanted are in, for a progress line; 0 and 0 until
+// they have been counted, and the total can change as regions wake. A shell that does not judge: true, 0 and 0.
+bool world_regions_ready(int* done, int* total);
 // NOTHING OF THE WORLD SHOWS (2026-12-16): a full-screen, opaque UI covers it. Call it EVERY FRAME while that is so,
 // from the game's frame hook; the page then leaves out drawing the 3D view for that frame. The UI is drawn, ticks run and
 // textures go on arriving. The first frame without the call draws the world again, so a menu that is fading out must
@@ -679,8 +695,8 @@ bool world_region_resident(int region);
 // TEXTURE STREAMING HINT (presentation only: never hashed, per peer). The renderer fetches the
 // materials of awake rooms, and of rooms one engine `Portal` away. A game whose doors are its
 // own components names the rooms worth having ready instead (the room behind the door the
-// player is near): `on` keeps the region's materials streamed in at low priority. Docs:
-// docs/lighting.md > Texture streaming.
+// player is near): `on` keeps the region's materials streamed in at low priority, the first named
+// before the second. A new scene forgets them all. Docs: docs/lighting.md > Rooms ahead.
 void world_render_prefetch_region(int region, bool on);
 // SKELETAL ANIMATION (docs/animation.md). An object whose MeshRenderer names a skinned mesh plays
 // the mesh's clips by name through an Animator (attached by world_anim_play if it has none).
@@ -951,7 +967,7 @@ int  world_sim_hz();
 // player's chosen name; the name is not part of the sim hash.
 void world_set_object_name(int entity, const char* name);
 
-// ---- ROOMS: portals (shell/rooms.inc, docs/rooms.md; regions are above, docs/regions.md) ----
+// ---- ROOMS: portals (shell/portals.inc, docs/portals.md; regions are above, docs/regions.md) ----
 // The room an object is IN: its Region in the tree, else the Region whose box holds it (an
 // avatar at the scene root standing in a room), else -1.
 int  world_region_containing(int entity);
@@ -1403,7 +1419,9 @@ void  world_ui_set_scale(float s);
 // oldest first, in a band ABOVE the bottom edge (its lower edge at "y": 0.72 of the height).
 // Returns the caption's id (world_caption_end fades it early: a loop that stopped), 0 when the
 // player's mode does not show it. Up to 160 bytes; ms 0 = 3.5 s.
-enum : int { CAPTION_KEY = 0, CAPTION_DETAIL = 1 };
+// SPEECH is a speaker's words (world_caption_next makes them): shown as KEY is, drawn in the project's
+// speech style ("captions": { "speech": {...} }; docs/accessibility.md).
+enum : int { CAPTION_KEY = 0, CAPTION_DETAIL = 1, CAPTION_SPEECH = 2 };
 int  world_caption(const char* text, int kind, int ms, int source);
 void world_caption_end(int id);
 // The next words of one speaker: caption `id` says `text` now, where it stood, for `ms` -- no second line over a fading first.
@@ -1427,6 +1445,12 @@ void world_set_reduced_motion(bool on);
 // plate gets one, and its colour moves toward white or black until the ratio holds.
 float world_ui_min_text_px();
 void  world_ui_set_min_text_px(float px);
+// A PRESENTATION FLOOR, the game's (not the player's): no label, button, text field or caption is drawn
+// under `px` CSS px on screen (not grown by the UI scale; 0..48, 0 = none, the default). Never saved, never
+// shown as a setting, and it never changes world_ui_min_text_px: the drawn floor is the larger of the two
+// (the player's grown by the UI scale). For a small screen: 15 below 900 px tall, 0 otherwise.
+float world_ui_min_text_floor();
+void  world_ui_set_min_text_floor(float px);
 int   world_ui_text_contrast();
 void  world_ui_set_text_contrast(int mode);
 void world_ui_scroll_into_view(int entity);

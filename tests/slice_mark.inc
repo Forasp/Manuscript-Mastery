@@ -116,6 +116,10 @@ static void spent_check() {
         const float dx = X(e, 0) - ex, dy = X(e, 1) + 0.05f - ey, dz = X(e, 2) - ez;
         look_set(int(std::atan2(dx, dz) * 1000.f), int(std::atan2(-dy, std::sqrt(dx * dx + dz * dz)) * 1000.f));
         ticks(3);
+        // (a room come into for the first time has its name in the middle of the screen, and the prompt fades out while it is up: wait it
+        //  out, and the quarter second the prompt takes to come back -- as slice_play does since #223's room moments)
+        for (int k = 0; k < 300 && play::quieted(); ++k) ticks(1);
+        ticks(10);
         if (frame_view().target != e || frame_view().what != Q_USE) continue;   // (something before it, or a lamp, whose own line it is)
         const std::string before = play::debug_text();
         u->count = catalog().actions[u->act].limit;

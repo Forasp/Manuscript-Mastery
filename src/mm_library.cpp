@@ -118,6 +118,7 @@ bool add_hash(i32* arr, int cap, u32 h) {
     return false;
 }
 
+} // namespace
 RoomState* room_state_idx(int room_idx) {
     if (room_idx < 0 || T.room < 0) return nullptr;
     auto& comps = game::W_comps();
@@ -127,6 +128,7 @@ RoomState* room_state_idx(int room_idx) {
     }
     return nullptr;
 }
+namespace {
 
 struct WorldFacts final : Facts {
     int body = -1;                 // >= 0: "knows" asks this body only (a margin note shows to its reader)
@@ -697,7 +699,10 @@ void lay_out_mess(LibraryState* lib) {
                     const Vec3fp w = world_pos(ent[i]);
                     const Vec3fp off = bliss::q_rotate(turn, Vec3fp{ w.x - mid.x, fp::from_int(0), w.z - mid.z });
                     const auto* it = state_of<ItemState>(T.item, ent[i]);
-                    clear = room_for(g, fp_milli(to.x + off.x), fp_milli(to.z + off.z)) && !physics().overlaps_static(Vec3fp{ to.x + off.x, probe_y, to.z + off.z }, milli_fp(it ? it->radius : UM(150))) &&
+                    // (each thing of the pile, not its middle alone, 20 cm inside the room's box: a pile drawn by a wall turned one of its
+                    //  books out past the box, behind the Music Room's west wall -- the slice's reach on #236's scene)
+                    const i64 ox = fp_milli(to.x + off.x - c.x), oz = fp_milli(to.z + off.z - c.z);
+                    clear = ox >= -mx && ox <= mx && oz >= -mz && oz <= mz && room_for(g, fp_milli(to.x + off.x), fp_milli(to.z + off.z)) && !physics().overlaps_static(Vec3fp{ to.x + off.x, probe_y, to.z + off.z }, milli_fp(it ? it->radius : UM(150))) &&
                             !near_stair(Vec3fp{ to.x + off.x, probe_y, to.z + off.z }) &&
                             FloorWalk::floored(Vec3fp{ to.x + off.x, floor_walk.mid.y, to.z + off.z }) &&
                             floor_walk.in_reach(Vec3fp{ to.x + off.x, floor_walk.mid.y, to.z + off.z });
@@ -1849,7 +1854,8 @@ void library_sim_tick(u64) {
                 r->milestones |= i32(fresh);
                 const i32 renown = room_milestone_renown(cat.rooms[r->room_idx], fresh);
                 ledger_earn(*reinterpret_cast<Ledger*>(lib->ledger), LK_RENOWN, renown);
-                message(MSG_GAIN, "%s is %d%% restored.", cat.rooms[r->room_idx].name, int(r->restoration));
+                if (r->restoration < 100)              // (at 100 the room's own moment says it: mm_play_moments.cpp)
+                    message(MSG_GAIN, "%s is %d%% restored.", cat.rooms[r->room_idx].name, int(r->restoration));
                 sfx_event("renown.gain");
             }
         }

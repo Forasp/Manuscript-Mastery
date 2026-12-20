@@ -48,7 +48,8 @@ enum : int {
     OP_GRAB = 101,       // e = player; a = target (an item to pick up, a lamp to kindle)
     OP_PLACE = 102,      // e = player; a = slot (-1: set it down where it floats)
     OP_ROTATE = 103,     // e = player; a = steps (+-), 15 degrees each
-    OP_READ = 104,       // e = player; a = item (-1: the held one); toggles reading
+    OP_READ = 104,       // e = player; a = item (-1: the held one); toggles reading; b = 1: along the shelf (the next book on
+                         //   the row of the one read, opened in its place; never closes)
     OP_HOLD_DIST = 105,  // e = player; a = milli units to add to the hold distance
     OP_PIN = 106,        // e = player; a = item being read; b = which of its facts (-1: the next unpinned)
     OP_DIFFICULTY = 107, // e = host; a = Difficulty
@@ -131,6 +132,13 @@ Vec3fp forward_of(u32 yaw_bam, u32 pitch_bam);      // unit, matches the engine 
 // A SHELF ROW (Mark Shelf, mm_hands.cpp): two slots on one shelf (the same case, the same height within 3 cm); the slot
 // nearest a ray (within 35 cm of it, out to `range`), -1 none
 bool same_shelf_row(int slot_a, int slot_b);
+// the book next to `item` along its shelf row (dir +1 right, -1 left, as one faces the case), passing empty places and
+// things that are not books; -1 at the row's end or when `item` stands in no slot (reading along the shelf, mm_hands.cpp)
+int shelf_row_step(int item, int dir);
+// (mm_hud.cpp) the page keys past the end of a book read off a shelf: OP_READ along to the next book of the row; false: none
+// (the row's end, a held book). g_open_last: the item that opens at its last page (going back)
+bool read_along(const PlayerState* p, int pe, int dir);
+extern int g_open_last;
 bool use_spent(const UseState* u);                             // a thing used as often as it gives: a drawer open, a jar empty
 bool same_bookcase(int slot_a, int slot_b);
 bool knows_mark_case(const PlayerState* p);                    // Mark Shelf's last upgrade
@@ -188,6 +196,7 @@ void apply_effect_list(const Effect* list, int count);
 void sleep_to_dawn();
 void sleep_hours(int hours);                        // the keeper's bed: the clock `hours` on
 bool world_cond(int root);
+RoomState* room_state_idx(int room_idx);               // a catalogue room's MMRoom in this scene, or null
 // THE OBJECTIVES (mm_library.cpp; project/data/objectives.json): the current one (a catalogue index, -1 all done), its
 // count now (books found or shelved, for "3 / 10"), and a step over them (quiet: no HUD note -- a save caught up on load).
 // objective_serial counts completions; objective_last is the last one done (an index, -1 none)
@@ -229,6 +238,8 @@ bool use_object(PlayerState* p, int pe, int target);
 void wheel_pose(int e, const UseState* u);           // a word wheel's turn from its face
 // PORTAL DOORS (mm_hands.cpp): through a door to its other end. True when target was a door.
 bool use_door(PlayerState* p, int pe, int target);
+// the rooms behind this room's doors, fetched before the keeper gets there (mm_hands.cpp): presentation, each frame
+void next_rooms_frame(int pe, double now_ms, int epoch, bool on);
 // an item belongs to the room its holder is in (a dormant room's subtree takes it out of the world)
 void item_to_room_of(int item, int body);
 // PHYSICS RESIDENCY (docs/game-core.md): an item goes into its room BEFORE it is moved or shown there, never after
@@ -266,6 +277,10 @@ bool voice_debug_offer(const char* group, int item);
 bool voice_at_place(const char* group);     // tests: the keeper is at this place now, as the narration reads it
 int voice_places_found(const char** missing);   // tests: the rules' places with something to stand by in this scene
 bool menu_holds_screen();                  // a menu or a panel holds the screen (not a page, the journal or a prompt)
+int hold_kind(int item);       // how a thing that is no book is held (logic/hold.h HoldKind); 0 a book
+int hold_stated(int item);     // the hold the item's own data gives it, 0 none
+bool hold_ready(int kind);      // the hands have that hold (its socket, its clip); without it a thing keeps a book's
+bool stacks_in_hands(int item);   // a book or a sheet: another book goes on top of it
 void held_size(int item, float* thick_m, float* tall_m);   // the size a book is drawn at in the hands (tests)
 bool title_open();                         // the title and main menu is up (presentation; once a page load)
 // WHICH HUD THIS IS: changes when a scene is loaded (a save, a new run), whose HUD is the authored one again: what was set
@@ -277,7 +292,9 @@ bool dev_mode();                           // the debug keys answer (native buil
 int title_sel();                           // its chosen row (0 Continue .. 6 Quit)
 int title_card();                          // the difficulty card's chosen option (0 Easy .. 2 Hard), -1 shut
 const char* title_load_failed();           // the last save asked from it did not load: why, in a word or two (nullptr: it did)
-bool title_loading();                      // a save asked from it is on its way: its Continue row says so
+bool title_loading();                      // a save asked from it is on its way, or the room of a new game: the row pressed says so
+int title_loading_row();                   // that row; -1 when it is not loading
+int title_loading_percent();               // how much of the room is in, 0 to 99; -1 not known yet
 bool title_credits();                      // the credits are open over it
 bool title_row_enabled(int row);           // a row that can be chosen now
 // THE BOOK DROP'S HOPPER (the drop room): its lid is shut over what has come in, and opens at a press, for good
@@ -332,9 +349,10 @@ void simulacrum_leave(int slot);
 void object_shown_set(int e, bool on);               // a puzzle's activate / deactivate effect on an object (tests drive it)                     // its curses merge back into the host, the body goes
 int body_for_slot(int slot);
 void copies_restore();                         // after a load, at its first tick: each saved copy's peer and is_host from copy_slot
-void quick_save_now();
+void quick_save_now();                          // the host's quick save to mm/quick.sav (+ mm/quick.scene)
 void quick_save_key();                            // the 5 key, anywhere: saves, or says why it cannot
-void quick_load_key();                            // the 9 key, anywhere: the developer's load; a player is told where it is                          // the host's quick save to mm/quick.sav (+ mm/quick.scene)
+void quick_load_key();                            // the 9 key, anywhere: the developer's load; a player is told where it is
+const char* hands_debug_line();                   // the hands' own state line (the browser's mm_debug_hands_text)
 int quick_save_version_now();                     // mm/quick.ver as a version (logic/save_version.h; 0 none)
 const char* quick_load_refused();                 // why quick_load would refuse the save (nullptr: it loads)
 int quick_save_bytes(const unsigned char** data); // mm/quick.sav read whole (sized to it), as quick_load reads it: its bytes, 0 none
@@ -380,6 +398,9 @@ SaveLoadReport save_after_load(int file_version);
 // THINGS NOBODY COULD GET AT (mm_save_compat.cpp): those the scene lays behind a case, past a wall or on a landing no stair
 // climbs to are brought to a place a keeper walks, if they still lie where they were laid. At a game's start and after a load
 int  lay_boards();                         // after a load: thin things an older scene left standing on an edge, laid flat
+int  follow_moved_furniture();             // after a load: what lay on a piece moved since goes with it; a keeper standing where it is now steps clear
+int off_old_landing();                   // a keeper saved on the Reading Room's old 6 m landing, at the gallery door
+bool step_clear(int body);                // a body that does not fit where it stands, put at the nearest place it does (true: it moved)
 int  reseat_wheels();                      // after a load: a turned wheel whose stand has moved since, put where it is now
 int  bring_out_strays();
 // THE OLD SHUFFLE'S THROWN THINGS (mm_library.cpp): where the scene lays each loose thing is remembered as a game starts; a

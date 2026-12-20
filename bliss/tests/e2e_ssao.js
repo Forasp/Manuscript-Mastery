@@ -4,7 +4,7 @@
 //   1. AMBIENT ONLY: with the occlusion on, the floor at the box's foot reads darker than the open floor;
 //      with it off (the graphics settings' ssao 0, as on Low) the two read alike;
 //   2. A LAMP ONLY (no ambient): the occlusion changes nothing (the lamps are never occluded);
-//   3. A ROOM'S FLOOR ONLY (RoomMood floor, no ambient): the occlusion changes nothing (never below the floor);
+//   3. A ROOM'S FLOOR ONLY (RegionGrade floor, no ambient): the occlusion changes nothing (never below the floor);
 //   4. THE DEPTH PREPASS ALONE (lighting.depth_prepass true, the occlusion off): the same picture as without it,
 //      and the renderer says it ran (each pixel shaded once; the scene pass loads the prepass's depth);
 //   5. no WebGPU error, no page error.
@@ -59,7 +59,7 @@ const SCENES = {
     <c n="PointLight" on="1000" intensity="6000" col_r="1000" col_g="1000" col_b="1000" range="12000" flicker="0" flicker_speed="6000" shadows="0" bounce="0"/>
   </o>`),
   floor: scene(0, `  <o name="Mood" pos="0 0 0" rot="0 0 0 1000" scale="1000">
-    <c n="RoomMood" on="1000" grade_r="1000" grade_g="1000" grade_b="1000" ambient="1000" floor_r="250" floor_g="250" floor_b="250" exposure="1000" fog_r="120" fog_g="110" fog_b="100" fog_density="-1000"/>
+    <c n="RegionGrade" on="1000" grade_r="1000" grade_g="1000" grade_b="1000" ambient="1000" floor_r="250" floor_g="250" floor_b="250" exposure="1000" fog_r="120" fog_g="110" fog_b="100" fog_density="-1000"/>
   </o>`),
 };
 // the floor right at the box's foot, and the open floor away from it

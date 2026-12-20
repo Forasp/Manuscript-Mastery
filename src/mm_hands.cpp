@@ -9,17 +9,20 @@
 #include "mm_world.h"
 #include "mm_physics.h"
 #include "logic/keepers_order.h"
+#include "logic/next_rooms.h"
 
 #include "../bliss/game/world_api.h"
 
 #include <algorithm>
 #include <chrono>
+#include <cmath>
 #include <cstdio>
 #include <cstring>
 #include <string>
 #include <unordered_map>
 #include <utility>
 #include <vector>
+#include "logic/hold.h"
 
 namespace mm {
 
@@ -1084,6 +1087,75 @@ bool use_door(PlayerState* p, int pe, int target) {
     return true;
 }
 
+// Would this door let the keeper through if it were tried now? As use_door decides it, changing nothing
+static bool door_would_open(const DoorDef& dd, int far_room) {
+    const Catalog& cat = catalog();
+    const LibraryState* lib = library();
+    if (!lib) return false;
+    const Ledger& purse = *reinterpret_cast<const Ledger*>(lib->ledger);
+    if (!world_cond(dd.lock)) {
+        char id[48];
+        std::snprintf(id, sizeof(id), "open:%s", dd.id);
+        const int ai = dd.kind == DK_SEALED ? -1 : cat.find_action_hash(fact_hash(id));
+        if (ai < 0 || !needs_hold(cat.actions[ai]) || !ledger_can_afford(purse, cat.actions[ai].cost)) return false;
+    }
+    const RoomState* r = room_state_idx(far_room);
+    if (!r || r->unlocked) return true;
+    const RoomDef& rd = cat.rooms[far_room];
+    return rd.unlock >= 0 && world_cond(rd.unlock) && ledger_can_afford(purse, rd.unlock_cost);
+}
+
+// THE ROOMS BEHIND THIS ROOM'S DOORS, FETCHED BEFORE THE KEEPER GETS THERE (logic/next_rooms.h): the engine is told which, at once
+// when the keeper comes into another room and twice a second while there. Until 2026-12-17 nobody told it, and a room began to load when the keeper was in it. epoch: which world this is (a
+// load's entities are others, and the engine has forgotten the rooms it was told). on: off under the title, where the first
+// load is still coming. Presentation only, for this screen's own player
+void next_rooms_frame(int pe, double now_ms, int epoch, bool on) {
+#if MM_HAVE_REGIONS
+    static NextRooms named;
+    static int told[NextRooms::CAP] = {}, told_n = 0, told_epoch = -1, told_in = -1;
+    static double next_ms = 0.0;
+    if (epoch != told_epoch) { told_epoch = epoch; told_n = 0; told_in = -1; named = NextRooms{}; next_ms = 0.0; }
+    if (!on || pe < 0 || T.door < 0) return;
+    const Vec3fp at = world_pos(pe);
+    const RoomState* here = state_of<RoomState>(T.room, room_at(at));
+    if (!here || here->room_idx < 0) return;                  // (between rooms: as it was)
+    if (here->room_idx == told_in && now_ms < next_ms) return;
+    told_in = here->room_idx;
+    next_ms = now_ms + 500.0;
+    const Catalog& cat = catalog();
+    auto& comps = game::W_comps();
+    DoorAhead d[64];
+    int n = 0;
+    for (u32 i = 0, m = comps.instance_count(u32(T.door)); i < m && n < 64; ++i) {
+        const auto* o = static_cast<const DoorState*>(comps.instance_state(u32(T.door), i));
+        if (o->def < 0) continue;
+        const DoorDef& dd = cat.doors[o->def];
+        const int end = o->end > 500 ? 1 : 0, far_room = dd.room[1 - end];
+        if (dd.room[end] != here->room_idx || far_room < 0 || far_room == here->room_idx) continue;
+        if (dd.kind == DK_ONE_WAY && end == 1) continue;      // (opens from the other side only)
+        if (dd.kind == DK_SEALED && !world_cond(dd.lock)) continue;
+        const Vec3fp to = world_pos(comps.instance_entity(u32(T.door), i)) - at;
+        const float x = to.x.to_float_presentation_only(), z = to.z.to_float_presentation_only();
+        d[n].room = far_room;
+        d[n].opens = door_would_open(dd, far_room);
+        d[n++].dist = std::sqrt(x * x + z * z) / float(UNITS_PER_METRE);
+    }
+    const NextRooms want = next_rooms(d, n, named);
+    if (want.same(named)) return;
+    named = want;
+    for (int k = 0; k < told_n; ++k) game::world_render_prefetch_region(told[k], false);
+    told_n = 0;
+    for (int k = 0; k < want.n; ++k) {
+        const RoomState* r = room_state_idx(want.room[k]);
+        if (!r || r->root < 0) continue;
+        game::world_render_prefetch_region(r->root, true);
+        told[told_n++] = r->root;
+    }
+#else
+    (void)pe; (void)now_ms; (void)epoch; (void)on;
+#endif
+}
+
 const char* door_class(const DoorState* d) {
     static const char* const K[] = { "oak", "hidden", "iron", "curtain", "trapdoor" };
     const char* s = d ? game::W_table().get_str(u32(d->audio_class)) : "";
@@ -1127,6 +1199,27 @@ void bring_held_along(PlayerState* p, int pe) {
 #endif
 }
 
+int hold_kind(int item) {
+    const ItemState* it = state_of<ItemState>(T.item, item);
+    if (!it || it->cat < 0 || catalog().items[it->cat].is_book) return HOLD_AUTO;
+    const ItemDef& d = catalog().items[it->cat];
+    if (d.hold) return d.hold;
+    ItemBox b;
+    if (!item_box(item, &b)) return d.bulky ? HOLD_WIDE : HOLD_SMALL;
+    const auto mm = [](fp v) { return int(fp_milli(v)) * 2; };
+    return hold_of_size(mm(b.half.x), mm(b.half.y), mm(b.half.z), d.bulky);
+}
+int hold_stated(int item) {
+    const ItemState* it = state_of<ItemState>(T.item, item);
+    return it && it->cat >= 0 && !catalog().items[it->cat].is_book ? int(catalog().items[it->cat].hold) : 0;
+}
+// (a book, or a document: the letter you start with goes under the first book you take up. A teapot has words to read too, and does not)
+bool stacks_in_hands(int item) {
+    const ItemState* it = state_of<ItemState>(T.item, item);
+    if (!it || it->cat < 0) return false;
+    const ItemDef& d = catalog().items[it->cat];
+    return d.is_book ? !d.bulky : d.text >= 0 && hold_kind(item) == HOLD_FLAT;
+}
 namespace {
 
 // CARRY A STACK (design ruling, playtest 2026-11-27d #6: "I cannot hold a stack of books in my hand... they should stack into my
@@ -1143,8 +1236,7 @@ bool stack_push_held(PlayerState* p, int pe) {
     const int item = p->held;
     ItemState* it = item_of(item);
     const ItemDef* d = def_of(it);
-    // (a book, or a document: the letter you start with goes under the first book you take up)
-    if (!it || !d || !(d->is_book || d->text >= 0) || d->bulky) return false;
+    if (!it || !d || !stacks_in_hands(item)) return false;
     const int cap = catalog().hand_stack < MM_STACK_CAP + 1 ? catalog().hand_stack : MM_STACK_CAP + 1;
     if (stack_count(p) + 1 >= cap) { char nb[8]; std::snprintf(nb, sizeof(nb), "%d", cap); say(MSG_WARN, "hands_stack_full", "You can carry {n} books at once.", "{n}", nb); return false; }
     int k = 0;
@@ -1425,7 +1517,16 @@ static char form_of(int item) {
     return d && d->has_call ? d->call.form : char(FORM_OCTAVO);
 }
 static bool is_scroll(int item) { return form_of(item) == FORM_SCROLL; }
-void read(PlayerState* p, int pe, int a) {
+void read(PlayerState* p, int pe, int a, bool along) {
+    // ALONG (OP_READ b = 1, the reader's page keys past the last page): the book next to the one read, on the same row; it opens
+    // in place of it (the shelf book stays where it stands). Never a close: a second press that arrives late finds it open already
+    if (along) {
+        const ItemState* now = item_of(p->reading);
+        const ItemState* to = item_of(a);
+        if (a == p->reading || !now || !to || p->reading == p->held || now->slot < 0 || to->slot < 0 ||
+            !same_shelf_row(now->slot, to->slot))
+            return;
+    }
     if (p->reading >= 0 && (a < 0 || a == p->reading)) {                                                   // close
         if (is_scroll(p->reading)) sfx_event("read.scroll.close");
         else sfx_book(false, form_of(p->reading));
@@ -1685,7 +1786,7 @@ void hands_cmd(int op, int pe, int a, int b, int c, int d) {
     case OP_ROTATE:
         if (p->held >= 0) p->hold_yaw += i32(u32(a) * (0x100000000ull / 24));
         break;
-    case OP_READ: read(p, pe, a); break;
+    case OP_READ: read(p, pe, a, b == 1); break;
     case OP_PIN: pin(p, pe, a, b); break;
     case OP_HOLD_DIST: {
         i32 v = p->hold_extra + a;
@@ -1821,6 +1922,54 @@ bool same_shelf_row(int a, int b) {
     const i64 dy = fp_milli(ents.local(a).pos.y - ents.local(b).pos.y);
     return dy > -UM(30) && dy < UM(30);
 }
+
+// READING ALONG THE SHELF (the director, 2026-12-19: "the next page/previous page hotkeys ... will also navigate to the next and
+// previous book on the shelf if there are no more pages to turn in that direction"): the book standing next to `item` along its
+// shelf row, `dir` +1 to the right as one faces the case, -1 to the left, passing empty places and anything that is not a book;
+// -1 at the row's end, or when `item` is not standing in a slot. The row is same_shelf_row's (one case, one board); its order
+// left to right is the run's where two of its places share a run, else the case's -X (a case faces -Z: its right as one faces it)
+int shelf_row_step(int item, int dir) {
+    const ItemState* it = item_of(item);
+    if (!it || it->slot < 0 || !dir) return -1;
+    const SlotState* here = state_of<SlotState>(T.slot, it->slot);
+    if (!here || here->occupant != item) return -1;
+    auto& ents = game::W_entities();
+    const int cs = ents.parent(it->slot);
+    if (cs <= 0) return -1;
+    int row[256], n = 0;
+    for (int c = ents.first_child(cs); c >= 0 && ents.is_object(c) && n < 256; c = ents.next_sibling(c))
+        if (state_of<SlotState>(T.slot, c) && same_shelf_row(it->slot, c)) row[n++] = c;
+    const auto x_of = [&](int e) { return fp_milli(ents.local(e).pos.x); };
+    // the run's order, where it says: does it climb with x or against it?
+    int with = 0;
+    for (int a = 0; a < n; ++a)
+        for (int b = a + 1; b < n; ++b) {
+            const SlotState* sa = state_of<SlotState>(T.slot, row[a]);
+            const SlotState* sb = state_of<SlotState>(T.slot, row[b]);
+            const char* ra = game::W_table().get_str(u32(sa->run));
+            if (!ra || !*ra || sa->run_name != sb->run_name || sa->order == sb->order || x_of(row[a]) == x_of(row[b])) continue;
+            with += ((sa->order < sb->order) == (x_of(row[a]) < x_of(row[b]))) ? 1 : -1;
+        }
+    const bool right_is_up = with > 0;                       // (no run says: the case's right is its -X)
+    for (int a = 1; a < n; ++a)                              // left to right, as one faces the case
+        for (int b = a; b > 0; --b) {
+            const i64 xa = x_of(row[b - 1]), xb = x_of(row[b]);
+            if (right_is_up ? xa <= xb : xa >= xb) break;
+            const int t = row[b - 1]; row[b - 1] = row[b]; row[b] = t;
+        }
+    int at = -1;
+    for (int k = 0; k < n; ++k) if (row[k] == it->slot) at = k;
+    if (at < 0) return -1;
+    for (int k = at + (dir > 0 ? 1 : -1); k >= 0 && k < n; k += dir > 0 ? 1 : -1) {
+        const SlotState* s = state_of<SlotState>(T.slot, row[k]);
+        const ItemState* o = s ? item_of(s->occupant) : nullptr;
+        const ItemDef* od = o ? def_of(o) : nullptr;
+        if (!od || !od->is_book || o->slot != row[k] || o->mode == IM_HELD) continue;
+        return s->occupant;
+    }
+    return -1;
+}
+
 bool use_spent(const UseState* u) {
     if (!u || u->kind != UK_USE || u->act < 0) return false;
     const ActionDef& a = catalog().actions[u->act];

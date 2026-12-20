@@ -1359,7 +1359,7 @@ RichFont UiSystem::ta_font(int e, std::string& family) const {
     float size = t ? float(t->text_size) / 1000.f : 14.f;
     // the player's floor on drawn text (accessibility), in reference px at this scale
     const float sc = rt && rt->scale > 0.f ? rt->scale : 1.f;
-    const float floor_ref = min_text_px_ * player_scale_ / sc;
+    const float floor_ref = text_floor() / sc;
     if (size < floor_ref) size = floor_ref;
     RichFont f{ family.c_str(), size, t ? t->text_weight / 1000 : 400, false };
     return f;
@@ -1924,7 +1924,7 @@ float UiSystem::text_width(int e) const {
     float size = float(t->text_size) / 1000.f;
     const RectTransformState* n = rect_state(e);
     if (n && n->scale > 0.f) {                              // the floor build_draw_list puts under it
-        const float floor_px = min_text_px_ * player_scale_ / n->scale;
+        const float floor_px = text_floor() / n->scale;
         if (size < floor_px) size = floor_px;
     }
     const RichFont f{ table_ ? table_->get_str(u32(t->font_idx)) : "", size, t->text_weight / 1000, false,
@@ -1993,7 +1993,7 @@ int UiSystem::build_draw_list(float* out, int max_nodes) const {
         }
         // READABLE TEXT: the player's floor on the drawn size, and the contrast they asked for
         if (txt && (type == UI_TEXT || type == UI_BUTTON || type == UI_INPUT || type == UI_TEXTAREA)) {
-            const float floor_px = min_text_px_ * player_scale_;
+            const float floor_px = text_floor();          // (the player's minimum, or the game's floor)
             if (o[19] < floor_px) o[19] = floor_px;
             if (text_contrast_ > 0) {
                 const float target = text_contrast_ >= 2 ? 7.f : 4.5f;

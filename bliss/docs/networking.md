@@ -417,7 +417,7 @@ name the differing types the moment any tripwire latches.
 | `world_net_request_host(room)` / `_join(room)` / `_leave()` | ask the shell; performed after the frame (`room`: letters, digits, `-` and `_`, at most 20) |
 | `world_set_sim_paused(on)` / `world_sim_hold_allowed()` | a real pause only alone; refused while anyone else is in the session |
 
-**Co-op across portal doors** (docs/rooms.md). Peers may be in different rooms at once: every
+**Co-op across portal doors** (docs/portals.md). Peers may be in different rooms at once: every
 room that holds an occupant is awake, on every peer, decided at one tick. A portal teleport is a
 command like any other — the engine's own `CMD_PORTAL` (type 6, `world_cmd_portal`, laid out on
 the wire like a game command: the portal and up to six carried objects) or a game command whose
@@ -425,7 +425,7 @@ handler calls `world_portal_traverse`. A late joiner's package carries dormant r
 (their awake flags, digests, and everything under them where it stopped). A **follower** (a pet,
 a companion) is game simulation like any avatar — its own on_tick in fixed point, so it is the same
 on every peer and in every package — and a `Follower` component brings it through every door its
-leader takes (docs/rooms.md ▸ Followers). `bliss_smoke` ▸ rooms x drop-in and
+leader takes (docs/portals.md ▸ Followers). `bliss_smoke` ▸ rooms x drop-in and
 `tests/e2e_rooms_coop.js`.
 
 Everything a game keeps across a join must live in component state — the

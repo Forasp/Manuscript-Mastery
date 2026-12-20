@@ -19,7 +19,7 @@
 //   * bus mix gain: the PLAYER's mix (sound settings), saved per page
 //   * bus duck gain: the GAME's ducking (world_audio_duck_bus), ramped, never saved
 //
-// ROOMS (2026-11-26; docs/rooms.md). Rooms are separate places joined by portal doors, and
+// ROOMS (2026-11-26; docs/portals.md). Rooms are separate places joined by portal doors, and
 // only occupied ones are awake. Two more pieces:
 //
 //     voice -> ... -> voice gain -> ROOM GATE -> bus ...
@@ -267,6 +267,9 @@ function audioFetchPump() {
   const Q = AQ_AUDIO;
   while (Q.active < AUDIO_FETCHES && Q.queue.length) {
     if (!Q.sorted) { Q.queue.sort((x, y) => x.prio - y.prio || x.seq - y.seq); Q.sorted = true; }
+    // ONLY WHAT THE WAIT IS FOR (rhi_lighting.js > holdExtras): a clip not wanted now (1: the rest of the drawn rooms, 2: the
+    // rest) waits while the drawn rooms' own files are coming; 'bliss:extras-free' starts it (sorted: all after it wait too)
+    if (Q.queue[0].prio >= 1 && typeof window !== 'undefined' && window.BLISS_HOLD_EXTRAS && window.BLISS_HOLD_EXTRAS()) break;
     const it = Q.queue.shift();
     Q.active++;
     if (Q.active > Q.stats.maxInFlight) Q.stats.maxInFlight = Q.active;
@@ -303,6 +306,7 @@ function audioFetchQueued(name, urls, prio) {
   if (!AQ_AUDIO.scheduled) { AQ_AUDIO.scheduled = true; Promise.resolve().then(audioFetchPump); }
   return it;
 }
+if (typeof window !== 'undefined' && window.addEventListener) window.addEventListener('bliss:extras-free', () => audioFetchPump());
 function audioFetchStats() { return { ...AQ_AUDIO.stats, inFlight: AQ_AUDIO.active, queued: AQ_AUDIO.queue.length, fetches: AUDIO_FETCHES }; }
 
 // Fetch + decode once per clip name; returns the in-flight promise. Nobody awaits this
@@ -1055,9 +1059,9 @@ function audioPrewarmScene() {
     // ROOM BY ROOM (2026-11-28): a drawn room's clips first, a room one portal away's behind them,
     // and none from rooms further off: those load when they come near (game.html ▸ streamTick)
     // or when first played. An engine without the room list: drawn first, then everything.
-    const pr = Module._bliss_render_room_wanted ? Module._bliss_render_room_wanted(e)
+    const pr = Module._bliss_render_region_wanted ? Module._bliss_render_region_wanted(e)
       : (Module._bliss_render_predicted_drawn && Module._bliss_render_predicted_drawn(e) !== 1 ? 1 : 0);
-    if (pr < 0) continue;
+    if (pr < 0 || (pr >= 1 && typeof nearFirstSight === 'function' && nearFirstSight())) continue;
     const starts = def[1].play_on_start !== undefined && Module._bliss_comp_get(t, e, def[1].play_on_start) > 500;
     audioLoad(name, pr === 0 ? (starts ? 0 : 1) : 2);
   }
@@ -1464,7 +1468,7 @@ function audioStartVoice(req, buf, when) {
   try { src.start(t0); AUDIO.voices++; } catch (e) { /* context died under us */ }
 }
 
-// ---- ROOMS: who hears what, and the room's reverb (docs/rooms.md) -----------------------------
+// ---- ROOMS: who hears what, and the room's reverb (docs/portals.md) -----------------------------
 // Is a voice in room `r` heard from where the listener is? No room (-1): always. Otherwise the
 // room must be awake and, when the listener is in a room, be that room.
 function audioHeard(r, L) {

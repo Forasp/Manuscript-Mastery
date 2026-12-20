@@ -11,7 +11,7 @@ scenery: no automaton-workshop.reader), #12 the calling (the circle's cases are 
 """
 import math
 
-from rooms_act1 import sock, mark_used, card, hidden_item, strata_by_floor
+from rooms_act1 import sock, mark_used, card, hidden_item, strata_by_floor, ladder
 
 ROOMS = ('automaton-workshop', 'chapel-of-rites', 'music-room', 'little-theatre', 'catalogue-hall', 'keepers-quarters')
 CLOCKS_START = (3, 7, 0, 11, 5)            # each wall clock's hour at the start; the answer is the thirteenth (face 12 of 13)
@@ -176,17 +176,21 @@ def music_room(S, R, bays, slots, books, special):
 # ============================================================================ 20. THE LITTLE THEATRE
 def little_theatre(S, R, bays, slots, books, special):
     # the stage set for the Widow's Wake: the dresser, the table, the mantel clock (a dial at a quarter past four)
-    dresser = R.E(-4.0, 8.4, 1.0)
-    R.piece('SM_DrawerCabinet_1m', 'Stage Dresser', dresser, 180)
-    slot(S, R, slots, 'Stage: Dresser', S.at(dresser, 180, (0, 0.92, 0)), 180, 'id:little-theatre.delft', radius=0.14)
+    # (issue 142: the dresser and the range faced the back wall and showed the stalls their plain backs. Both now face the
+    # audience on the same footprint: each one's back face, its origin, moves to where its front was, 0.672 and 0.95 m
+    # further up the stage. The dresser's slot keeps its place in the world, on the side toward the stalls.)
+    dresser = R.E(-4.0, 8.4 + 0.672, 1.0)
+    R.piece('SM_DrawerCabinet_1m', 'Stage Dresser', dresser, 0)
+    slot(S, R, slots, 'Stage: Dresser', S.at(dresser, 0, (0, 0.92, -0.672)), 180, 'id:little-theatre.delft', radius=0.14)
     table = R.E(0.0, 7.4, 1.0)
     R.piece('SM_ReadingDesk', 'Stage Table', table, 180)
     for k, what in enumerate(('bread', 'whiskey', 'port'), 1):
         slot(S, R, slots, f'Stage: Table {k}', S.at(table, 180, (-0.35 + 0.35 * (k - 1), 0.764, 0)), 180, f'id:little-theatre.{what}',
              radius=0.12)
-    rng_ = R.E(4.0, 8.6, 1.0)
-    R.piece('SM_Fireplace', 'Stage Range', rng_, 180, colliders=False)
-    hand_wheel(S, R.root, (rng_[0], rng_[1] + 1.4, rng_[2] - 0.017), 'Stage Clock', 'little-theatre.clock', 12, 4, 9)
+    rng_ = R.E(4.0, 8.6 + 0.95, 1.0)
+    R.piece('SM_Fireplace', 'Stage Range', rng_, 0, colliders=False)
+    # the clock on the range's front, on the chimney breast (0.5 m out from its back at that height), under the mantel shelf
+    hand_wheel(S, R.root, (rng_[0], rng_[1] + 1.4, rng_[2] - 0.5 - 0.017), 'Stage Clock', 'little-theatre.clock', 12, 4, 9)
     # the prompt desk in the wings
     wi, wpos, wyaw = by_note(R, 'SM_Screen_Lattice_2m', 'the wings')
     # (beside the screen, on the boards: 1.2 m in front of its middle, it stood half over the stage's edge)
@@ -327,6 +331,7 @@ def keepers_quarters(S, R, bays, slots, books, special):
     card(S, R, 'Lamp lit (on the glass)', (wpos[0], 1.6, wpos[2] + (-0.15 if wpos[2] > 0 else 0.15)), 0, False, tint=(0.85, 0.9, 1.0))
     R.lights({'study lamp': 'Study Lamp', 'the range': 'Quarters Range'})
     R.portals({'keepers-quarters.front-door': 'Catalogue Hall Door (front)', 'keepers-quarters.study-door': "Flett's Shelves Door (study)"})
+    ladder(S, R, 'keepers-quarters.loft-ladder')                   # (the upper floor's ladder is taken, as in the Bindery)
     cases = {i: '0' for i, p in enumerate(R.L['pieces']) if p['mesh'] == 'SM_Bookcase_Standard'}   # Flett's papers: house works, bay 0
     bays.room(R, books, strata=cases)
     R.build_rest()
