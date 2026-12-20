@@ -110,8 +110,13 @@ const SCALES = [1, 1.6, 2];
           for (let k = 0; k < 5; k++) {
             const b = rs[2 * k], l = rs[2 * k + 1];
             if (b == null || l == null || M._bliss_ui_get(l, 0) < 0.5) continue;
+            // (drawn at the authored 14.2 reference px, or the floor where that is larger; Cinzel draws its lower case as small
+            //  capitals, so measured in capitals, which is no narrower)
             const bx = [0, 1, 2, 3].map(j => M._bliss_ui_rect(b, j)), lx = M._bliss_ui_rect(l, 0), per = bx[2] / 116;
-            const end = lx + 8 + M._bliss_ui_text_width(l) * per;
+            const floor = M._bliss_ui_text_floor ? M._bliss_ui_text_floor() : 0, size = Math.max(900 / 1080 * 17 * per, floor);
+            const ctx = document.createElement('canvas').getContext('2d');
+            ctx.font = `600 ${size}px "${UTF8ToString(M._bliss_ui_font(l))}"`;
+            const end = lx + 8 + ctx.measureText(UTF8ToString(M._bliss_ui_text(l)).toUpperCase()).width;
             if (end > bx[0] + bx[2] + 1) o.push(`HUD Resource ${k}'s word ends at ${Math.round(end)}, its box at ${Math.round(bx[0] + bx[2])}`);
           } return o; }, words);
         if (!spill.length) r.ok(`${tag}: every counter's words inside its box`); else r.fail(`${tag}: ${spill.join('; ')}`);

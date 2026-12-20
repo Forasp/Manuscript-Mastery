@@ -1393,12 +1393,19 @@ void hud_frame(int, HudState* h, float dt_ms) {
                 const bool begun = rlib && rlib->tick_count > game::world_sim_hz() / 2;      // (a new game's first stores are no gain)
                 // (a small screen's text floor draws the counters larger than their boxes were made for, and "1 CANDLE" ran into
                 //  "1 LAMP OIL": where any count and its word no longer fit in its box, every word goes, and the icons say which is which)
-                // (measured as the engine draws them, the floor included: world_ui_text_width; the last frame's words, the same but for a count's new digit)
+                // (measuring the words did not hold: the page draws them in small capitals, wider than they measure. So the rule is
+                //  the floor's: where it draws the counters' words larger than authored -- a phone, or a large UI scale on a short
+                //  screen -- the words go)
                 bool words = true;
-                for (int k = 0; k < 5 && words; ++k) if (res[k] >= 0 && res_l[k] >= 0 && res_t[k] >= 0) {
-                    const float need = 24.f + game::world_ui_text_width(res_t[k]) + 6.f + game::world_ui_text_width(res_l[k]) + 14.f;
-                    words = need <= -game::world_ui_get(res[k], bliss::UIF_OFFSET_R) - game::world_ui_get(res[k], bliss::UIF_OFFSET_L);
+#if defined(MM_HAVE_TEXT_FLOOR)
+                {
+                    const float fl = std::fmax(game::world_ui_min_text_floor(), game::world_ui_min_text_px());
+                    float rr[4];
+                    const int cv = N(N_MENU) >= 0 ? game::W_entities().parent(N(N_MENU)) : -1;
+                    const float s = game::world_ui_scale() > 0.f ? game::world_ui_scale() : 1.f;
+                    if (fl > 0.f && cv >= 0 && game::world_ui_rect(cv, rr) && rr[3] > 0.f) words = 900.f / 1080.f * 17.f * rr[3] / 900.f * s >= fl * 0.98f;
                 }
+#endif
                 for (int k = 0; k < 5; ++k) {
                     const int key = ledger_key(cat.ledger, RESOURCES[k]);
                     const i32 have = key >= 0 ? ledger_balance(key) : 0;
