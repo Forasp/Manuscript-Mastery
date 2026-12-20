@@ -713,6 +713,9 @@ def modules():
         # under a 3 m gallery (playtest 2026-11-27b: the 3.4 m arch came up through the deck): crown at 2.75
         ('SM_Wall_Arch_A2G_4m_6', lambda c: build_wall('SM_Wall_Arch_A2G_4m_6', 4.0, 6.0, [(A2G, 0)], True, c)),
         ('SM_Wall_Door_D1_4m_6', lambda c: build_wall('SM_Wall_Door_D1_4m_6', 4.0, 6.0, [(D1, 0)], True, c)),
+        # a 9 m panelled bay with a D1 door through it (#251: the bedroom's door from the Vestibule, its leaf had stood in a
+        # solid wall); its bands as its neighbours' until the trim is the room's own (#252)
+        ('SM_Wall_Door_D1_Panelled_4m_9', lambda c: build_wall('SM_Wall_Door_D1_Panelled_4m_9', 4.0, 9.0, [(D1, 0)], True, c)),
         ('SM_Window_W3', lambda c: ba.build_window('SM_Window_W3', 'W3', c)),
         ('SM_Window_W4', lambda c: ba.build_window('SM_Window_W4', 'W4', c)),
         ('SM_Floor_Stone_4m', lambda c: _floor('SM_Floor_Stone_4m', STONE, c)),
