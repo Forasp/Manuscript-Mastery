@@ -473,7 +473,7 @@ bool learned_popup_frame(const bliss::InputSystem& in, int body, bool blocked) {
     // ANY CLICK dismisses it, not only one on Continue (in play the pointer is locked and cannot reach a button; and a card
     // that went wrong must still let go) -- but not in its first half second, when a click is still the shelving's
     ++g_lp_up;
-    const bool clicked = g_lp_up > 30 && ((pr >= 0 && pr != g_lp_press_was) || in.button_pressed(0) || in.button_pressed(1) || in.button_pressed(2));
+    const bool clicked = g_lp_up > 30 && ((pr >= 0 && pr != g_lp_press_was) || in.pointer_pressed() || in.button_pressed(1) || in.button_pressed(2));
     g_lp_press_was = live;
     if (pressed(in, A_SKIP) || pressed(in, A_PAUSE) || pressed(in, A_JUMP) || clicked || nav(game::NAV_ACCEPT_V) || nav(game::NAV_BACK_V)) {
         game::world_cmd_game(OP_TAUGHT, body, int(LEARNED[g_learned].seen), 0, 0, 0);
@@ -549,7 +549,7 @@ bool sound_panel_frame(const bliss::InputSystem& in, float) {
         }
         g_press_was = live;
         float pr[4];
-        if (in.button_pressed(0) && g_panel >= 0 && game::world_ui_rect(g_panel, pr)) {   // (the game's press: off every node)
+        if (in.pointer_pressed() && g_panel >= 0 && game::world_ui_rect(g_panel, pr)) {   // (the game's press: off every node)
             const float x = in.cursor_x(), y = in.cursor_y();
             if (x < pr[0] || y < pr[1] || x > pr[0] + pr[2] || y > pr[1] + pr[3]) { g_open = false; draw(); return false; }
         }

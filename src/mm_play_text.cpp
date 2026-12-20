@@ -9,6 +9,7 @@
 
 #include "../bliss/game/world_api.h"
 #include "mm_menu_frame.h"
+#include "mm_touch.h"
 #include "mm_view.h"
 
 namespace mm {
@@ -118,6 +119,14 @@ void say(const std::string& line) {                       // (as it was given, f
     g_said += line;
 }
 
+// (by touch there is no mouse: its buttons are named for what a finger does with the cap, which is a button too, mm_touch.cpp)
+void for_touch(Line& l) {
+    if (!touch_mode()) return;
+    for (int i = 0; i < l.key_count; ++i)
+        if (!std::strcmp(l.keys[i].key, "LMB")) std::snprintf(l.keys[i].cap, sizeof(l.keys[i].cap), "Tap");
+        else if (!std::strcmp(l.keys[i].key, "RMB")) std::snprintf(l.keys[i].cap, sizeof(l.keys[i].cap), "Cast");
+}
+
 // A NARROW SCREEN (a phone, or a large UI scale): under about 1500 design px across, the top band cannot hold the medallions, the held
 // pill and the almanac side by side. The corners keep their places and the pill drops under them, centred; the prompt keeps below it
 bool narrow(const float extra[3]) { return 1920.f + 2.f * extra[0] < 1500.f; }
@@ -132,6 +141,7 @@ float g_pill_foot = -1.f;                                 // the held pill's bot
 void draw_held(const float extra[3]) {
     Line l;
     split(g_held.c_str(), &l);
+    for_touch(l);
     say(g_held);
     constexpr float SIZE = 23.f, KEYS = 20.f, GAP = 24.f, PAD = 26.f, HIGH = 62.f, MOST = 760.f;
     const bool low = narrow(extra);
@@ -273,6 +283,7 @@ void draw_prompt(const float extra[3]) {
     if (a < 0.01f) return;
     Line l;
     split(g_prompt.c_str(), &l);
+    for_touch(l);
     say(g_prompt);
     constexpr float SIZE = 28.f, LINE = 33.6f, KEYS = 21.f, GAP = 26.f, PAD = 28.f, MOST = 820.f, APART = 16.f, ROOM_NAME = 490.f;
     const Edge c = counters(extra);
@@ -406,6 +417,7 @@ void frame(float dt_ms, bool page, bool menu) {
         if (!g_prompt.empty()) draw_prompt(extra);
         if (!g_examine.body.empty()) draw_centre(g_examine);
         else if (g_story.left_ms > 0.f) draw_centre(g_story);
+        touch_draw(extra);
     }
     draw_cards(page, menu, extra);
     play_end();

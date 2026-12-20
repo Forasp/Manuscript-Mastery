@@ -1294,6 +1294,32 @@ int main() {
         bd.curse = was;
     }
 
+    // ---- SET DOWN WHERE IT WAS POINTED (a tap on the floor): the command's last two, a look of its own; without them, as ever ----
+    {
+        load_scene();
+        ticks(2);
+        g_pl = E("Librarian");
+        const int book = E("Sunward Almanac, Year 9");
+        const double to_bam = 4294967296.0 / 6.283185307179586;
+        for (double off : { 1.0, -1.0 }) {
+            fetch(book);
+            ticks(10);
+            CHECK_EQ(P(g_pl)->held, book);
+            const double yaw = double(u32(P(g_pl)->yaw)) / to_bam + off;
+            game::world_cmd_game(OP_PLACE, g_pl, -1, 0, int(u32(i64(std::llround(yaw * to_bam)))), int(std::llround(0.95 * to_bam)) | 1);
+            ticks(1);
+            CHECK_EQ(P(g_pl)->held, -1);
+            const double dx = X(book, 0) - X(g_pl, 0), dz = X(book, 2) - X(g_pl, 2);
+            double turned = std::atan2(dx, dz) - yaw;
+            while (turned > 3.14159265) turned -= 6.283185307;
+            while (turned < -3.14159265) turned += 6.283185307;
+            std::printf("  set down by a tap: %.2f m off, %.2f rad from the way pointed\n", std::hypot(dx, dz) / 10.0, turned);
+            CHECK(std::fabs(turned) < 0.2);
+            CHECK(std::hypot(dx, dz) > 8.0 && std::hypot(dx, dz) < 13.0);       // (decimetres: an arm and a bit, where the way meets the floor)
+            ticks(30);
+        }
+    }
+
     // ---- WORKINGS (writing/spells.md, ruled): the found ones, a dud, and a few of the fourteen ----
     {
         load_scene();

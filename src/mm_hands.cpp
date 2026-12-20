@@ -567,7 +567,9 @@ bool laid_flat(int item, u32 yaw, Vec3fp* at, Quatfp* rot) {
     return true;
 }
 
-void drop_here(PlayerState* p, int pe, int item) {
+// `yaw`, `pitch` (not both 0): a way pointed, as a body's look. What it meets in reach is where the thing is set down; meeting
+// nothing there, it is let go from the hand as ever
+void drop_here(PlayerState* p, int pe, int item, u32 yaw = 0, u32 pitch = 0) {
     ItemState* it = item_of(item);
     const ItemDef* d = def_of(it);
     int froom = -1;
@@ -605,6 +607,11 @@ void drop_here(PlayerState* p, int pe, int item) {
     if (p && bliss::fp_length(Vec3fp{ at.x - me.x, fp::from_int(0), at.z - me.z }) > fp::from_int(3)) {
         at = me + forward_of(u32(p->yaw), 0) * milli_fp(UM(600)) + Vec3fp{ fp::from_int(0), milli_fp(UM(1200)), fp::from_int(0) };
         moved = true;
+    }
+    if (p && (yaw || pitch)) {
+        const Vec3fp eye = player_eye(p, pe), dir = forward_of(yaw, pitch);
+        const fp far_ = milli_fp(p->reach + reach_bonus(p)), hit = physics().cast_static(eye, dir, far_), clear = milli_fp(UM(150));
+        if (hit < far_) { at = eye + dir * (hit > clear ? hit - clear : fp::from_int(0)); moved = true; }
     }
     // THIS SIDE OF THE WALL, OVER A FLOOR (late-join's set-down trace on 541ddb57: the keeper 0.9 m from a Hearth Hall
     // slot, the hands at hold distance reached through the case and the wall: the letter was let go 0.5 m past the wall
@@ -1743,7 +1750,7 @@ void hands_take(int pe, int item) {
     if (p && p->held < 0) grab_item(p, pe, item, true);
 }
 
-void hands_cmd(int op, int pe, int a, int b, int, int) {
+void hands_cmd(int op, int pe, int a, int b, int c, int d) {
     PlayerState* p = state_of<PlayerState>(T.player, pe);
     if (!p || !in_world(pe)) return;
     if (p->fit && !p->gentle && !(op == OP_PLACE && a < 0 && b == 1)) {   // possessed: the hands are not yours,
@@ -1757,7 +1764,7 @@ void hands_cmd(int op, int pe, int a, int b, int, int) {
         const int item = p->held;
         if (item < 0) return;
         if (a < 0) {
-            drop_here(p, pe, item); sfx_event("item.land", item, 250);
+            drop_here(p, pe, item, u32(c), u32(d)); sfx_event("item.land", item, 250);
             {   // set down loose and still hot: it scorches where it lands (an Ash book; the Ash Stack's shelves take it)
                 const ItemState* di = item_of(item);
                 const ItemDef* dd = def_of(di);

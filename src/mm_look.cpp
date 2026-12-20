@@ -1,5 +1,6 @@
 // The look adapter (mm_look.h).
 #include "mm_look.h"
+#include "mm_touch.h"
 #if defined(__EMSCRIPTEN__)
 #include <emscripten.h>
 #endif
@@ -103,7 +104,7 @@ static bool lock_allowed() {
 
 bool look_click_takes_lock(bool clicked) {
 #if MM_HAVE_POINTER_LOCK
-    if (clicked && !game::world_pointer_locked() && lock_allowed()) { game::world_pointer_lock(true); return true; }
+    if (clicked && !game::world_pointer_locked() && !touch_mode() && lock_allowed()) { game::world_pointer_lock(true); return true; }
 #endif
     (void)clicked;
     return false;
@@ -118,13 +119,13 @@ void look_release_lock() {
 
 void look_request_lock() {
 #if MM_HAVE_POINTER_LOCK
-    if (!game::world_pointer_locked() && lock_allowed()) game::world_pointer_lock(true);
+    if (!game::world_pointer_locked() && !touch_mode() && lock_allowed()) game::world_pointer_lock(true);   // (a finger needs no pointer)
 #endif
 }
 
 bool look_captured() {
 #if MM_HAVE_POINTER_LOCK && defined(__EMSCRIPTEN__)
-    return game::world_pointer_locked();
+    return game::world_pointer_locked() || touch_mode();
 #else
     return true;
 #endif
@@ -147,9 +148,13 @@ LookDelta look_sample(const bliss::InputSystem& in, float dt) {
         g_mode = g_axis.name();
         LookDelta k;                                // the look keys still work beside the axes
         g_fallback.sample(in, dt, &k);
-        if (a.captured) { a.yaw += k.yaw; a.pitch += k.pitch; return a; }
         a.yaw += k.yaw;                             // unlocked: keys, the stick and right-drag
         a.pitch += k.pitch;
+        float ty, tp;                               // a finger dragging (zero without one)
+        touch_look(in, &ty, &tp);
+        a.yaw += ty;
+        a.pitch += tp;
+        if (touch_mode() && game::world_pointer_locked()) look_release_lock();
         return a;
     }
 #endif

@@ -25,6 +25,12 @@
   #safeprobe { position: fixed; left: 0; top: 0; width: 0; height: 0; visibility: hidden; pointer-events: none;
                padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
   .hidden { display: none !important; }
+  /* A GAME PLAYED ON ITS SIDE (project.json "web": { "turn_notice": the words }): over everything while a phone is held
+     upright, and taking its touches. A phone: a finger for a pointer, and a narrow side under 600 px */
+  #turnnote { display: none; position: fixed; inset: 0; z-index: 70; background: #100e0f; color: #f3ecda; touch-action: none;
+              flex-direction: column; align-items: center; justify-content: center; gap: 28px; padding: 32px; text-align: center; font-size: 20px; }
+  #turnnote i { display: block; width: 84px; height: 46px; border: 3px solid currentColor; border-radius: 9px; }
+  @media (orientation: portrait) and (pointer: coarse) and (max-width: 599px) { #turnnote.on { display: flex; } }
   #toast { position: fixed; top: 76px; left: 50%; transform: translateX(-50%); z-index: 50;
            pointer-events: none; text-align: center; }
   #toast div { display: inline-block; background: #101c31ee; border: 1px solid #3b5d94;
@@ -42,6 +48,7 @@
 <div id="selrect" style="position:fixed;border:1px solid #34d399;background:#34d39918;display:none;pointer-events:none;z-index:12"></div>
 <div id="toast"></div>
 <div id="safeprobe"></div>
+<div id="turnnote"><i></i><span></span></div>
 <div id="loadnote">LOADING…</div>
 <script>
 // A SHIPPED GAME NAMES THE GAME, NOT THE ENGINE. tools/build_game.py writes BLISS_SHIPPED and
@@ -55,6 +62,13 @@
   // the project's look for the shell's messages (project.json "web": { "theme" }), when the page
   // carries it; a dev-server page applies it once the published index is read
   if (typeof BlissDiag !== 'undefined' && window.BLISS_WEB) BlissDiag.theme(window.BLISS_WEB.theme);
+  // the turn notice: in a shipped page from the first moment, on a dev server once the index is read (bootSprites)
+  window.turnNotice = web => {
+    const words = web && typeof web.turn_notice === 'string' ? web.turn_notice : '', n = document.getElementById('turnnote');
+    n.querySelector('span').textContent = words;
+    n.classList.toggle('on', !!words);
+  };
+  turnNotice(window.BLISS_WEB);
 })();
 </script>
 
@@ -2244,7 +2258,7 @@ function renderBlissUI() {
       for (const k of Object.keys(uiFontCache)) delete uiFontCache[k];   // (a label's family too: a node given another one, or its id reused, kept the old)
     }
   }
-  uiSyncKeyboardFocus();
+  if (!uiTouchHeld) uiSyncKeyboardFocus();
   const ptr = Module._bliss_ui_draw_list() >> 2;
   const count = Module._bliss_ui_draw_count();
   if (!count) { drawCaptions(ctx); return; }          // captions with no UI at all, too
@@ -2617,15 +2631,27 @@ canvas.addEventListener('contextmenu', e => e.preventDefault());
 // the phone's keyboard), else a virtual control laid out UNDER the UI (TouchZone.under_ui), else
 // it is the POINTER ("TouchPoint", never a click-to-fire). Further
 // free contacts are kept for the game's gestures (a pinch).
-const touchOwner = new Map();          // pointerId -> 'zone' | 'ui' | 'ptr' | 'free'
+// A LIST IS DRAGGED BY WHAT LIES IN IT: a finger that lands on a scroll viewport with more than it shows presses nothing
+// yet ('list'). Moved, it scrolls it; lifted where it landed, it is the press and the release there.
+// THE PHONE'S KEYBOARD opens only for a field focused as a finger LIFTS, so a touch gives the field the focus then.
+const touchOwner = new Map();          // pointerId -> 'zone' | 'ui' | 'list' | 'ptr' | 'free'
+const touchList = new Map();           // pointerId -> { x, y: where it landed; lx, ly: last; moved }
+const TOUCH_SLOP = 10;                 // CSS px, as the zones' (input.h TAP_SLOP_PX)
+let uiTouchHeld = 0;                   // fingers the UI holds: no focus from the frame meanwhile
 let touchPtrId = null;
 function touchDown(e) {
   try { canvas.setPointerCapture(e.pointerId); } catch (err) {}
   const id = e.pointerId >>> 0, x = e.offsetX, y = e.offsetY;
   if (Module._bliss_input_touch(id, 0, x, y) >= 0) { touchOwner.set(e.pointerId, 'zone'); return; }
+  if (Module._bliss_ui_pan && Module._bliss_ui_pan(x, y, 0, 0)) {
+    Module._bliss_input_touch(id, 3, x, y);
+    touchOwner.set(e.pointerId, 'list'); touchList.set(e.pointerId, { x, y, lx: x, ly: y, moved: false }); uiTouchHeld++;
+    return;
+  }
+  if (Module._bliss_input_touch_cursor) Module._bliss_input_touch_cursor(x, y);
   const took = Module._bliss_ui_pointer_button(1, x, y);
-  uiTextPointerDown(x, y);
-  if (took) { Module._bliss_input_touch(id, 3, x, y); touchOwner.set(e.pointerId, 'ui'); return; }
+  if (took) { Module._bliss_input_touch(id, 3, x, y); touchOwner.set(e.pointerId, 'ui'); uiTouchHeld++; return; }
+  uiSyncKeyboardFocus();                 // (a touch beside the field puts the keyboard away)
   if (inGame && Module._bliss_input_touch_under && Module._bliss_input_touch_under(id, x, y) >= 0) { touchOwner.set(e.pointerId, 'zone'); return; }
   if (touchPtrId === null && inGame) { touchPtrId = e.pointerId; Module._bliss_input_touch_pointer(0, x, y); touchOwner.set(e.pointerId, 'ptr'); }
   else touchOwner.set(e.pointerId, 'free');
@@ -2633,7 +2659,19 @@ function touchDown(e) {
 function touchMove(e) {
   const o = touchOwner.get(e.pointerId), id = e.pointerId >>> 0, x = e.offsetX, y = e.offsetY;
   if (!o) return;
-  if (o === 'ui') { Module._bliss_ui_pointer_move(x, y); uiTextPointerMove(x, y); return; }
+  if (o === 'ui') {
+    if (Module._bliss_input_touch_cursor) Module._bliss_input_touch_cursor(x, y);
+    Module._bliss_ui_pointer_move(x, y);
+    uiTextPointerMove(x, y);
+    return;
+  }
+  if (o === 'list') {
+    const l = touchList.get(e.pointerId);
+    if (!l.moved && Math.hypot(x - l.x, y - l.y) < TOUCH_SLOP) return;
+    if (l.moved) Module._bliss_ui_pan(l.x, l.y, x - l.lx, y - l.ly);
+    l.moved = true; l.lx = x; l.ly = y;
+    return;
+  }
   Module._bliss_input_touch(id, 1, x, y);
   if (o === 'ptr') Module._bliss_input_touch_pointer(1, x, y);
 }
@@ -2645,6 +2683,19 @@ function touchUp(e, cancel) {
     // a cancelled touch (the OS took it) is no click: let go somewhere nothing is
     if (cancel) { Module._bliss_ui_pointer_move(-1e5, -1e5); Module._bliss_ui_pointer_button(0, -1e5, -1e5); }
     else Module._bliss_ui_pointer_button(0, x, y);
+    uiTouchHeld--;
+    if (!cancel) uiTextPointerDown(x, y);          // the focus and the caret
+    uiTextPointerUp();
+    return;
+  }
+  if (o === 'list') {
+    const l = touchList.get(e.pointerId);
+    touchList.delete(e.pointerId); uiTouchHeld--;
+    if (cancel || l.moved) return;
+    if (Module._bliss_input_touch_cursor) Module._bliss_input_touch_cursor(l.x, l.y);
+    Module._bliss_ui_pointer_button(1, l.x, l.y);
+    uiTextPointerDown(l.x, l.y);
+    Module._bliss_ui_pointer_button(0, l.x, l.y);
     uiTextPointerUp();
     return;
   }
@@ -4697,6 +4748,7 @@ function bootCoverFrame() {
 // engine's init, so what the first screen shows (a title's key art) is here when it is first drawn, not asked for then
 function bootSprites() {
   const web = (window.BLISS_PROJECT && BLISS_PROJECT.web) || (INDEX_BOOT && INDEX_BOOT.web) || {};
+  turnNotice(web);
   const names = (Array.isArray(web.boot_sprites) ? web.boot_sprites : []).filter(n => typeof n === 'string' && n);
   if (!names.length) return;
   bootMark('boot_sprites');
