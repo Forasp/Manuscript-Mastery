@@ -312,6 +312,67 @@ static void moved_table_check() {
         put_player3(242.f, 0.f, -5.f);                         // (back to the Reading Room)
         ticks(10);
     }
+    // ---- THE UNDERCROFT'S STAIR, COMING UP (#209, 2026-12-20: "coming back up from the Undercroft is hard"). The hatch spiral stands in a
+    //      2 x 2 m shaft walled on every side below the floor; its last tread used to point at the Vestibule's south wall, so a keeper came
+    //      up facing it. Turned 45 degrees with its landing (art/layouts/vestibule.json), it comes up facing the hall. A keeper climbs it as a
+    //      player does, turning with it from its foot, and at its head holds W a little either way: every one is out on the Vestibule's
+    //      floor. (The fixed headings from half a metre down are counted as well: into two walls, most of them cannot be) ----
+    {
+        // (the trapdoor open, as vestibule.trapdoor-opens does once the Cellar Archive is unlocked: the leaf away, the open one shown)
+        object_shown_set(E("Undercroft Trapdoor"), false);
+        object_shown_set(E("Undercroft Trapdoor (open)"), true);
+        ticks(5);
+        const float cx = -9.f, cy = -7.f;                       // (the column, the layout's x and y; the Vestibule's x is mirrored)
+        const auto lx = [] { return -X(g_pl, 0); };
+        const auto ly = [] { return X(g_pl, 2); };
+        const auto yaw_of = [](float dlx, float dly) {          // a layout direction as the intent's yaw: forward is (sin, cos) in the engine
+            const double a = std::atan2(double(-dlx), double(dly));
+            return int(u32(int64_t((a < 0 ? a + 6.283185307 : a) / 6.283185307 * 4294967296.0)));
+        };
+        const auto out_on_floor = [&] { return X(g_pl, 1) > -0.05f && std::hypot(lx() - cx, ly() - cy) > 1.0f; };
+        int climbs = 0, out = 0;
+        for (int k = 0; k < 16; ++k) {
+            const float a0 = 35.f * 3.14159265f / 180.f;        // (on the shaft's floor, just before the stair's foot)
+            put_player3(-(cx + 0.55f * std::cos(a0)), -3.f + 0.05f, cy + 0.55f * std::sin(a0));
+            ticks(3);
+            int yaw = 0;
+            bool up = false;
+            for (int t = 0; t < 900 && !up; ++t) {             // up it, turning with it
+                const float px = lx() - cx, py = ly() - cy, r = std::hypot(px, py), ph = std::atan2(py, px);
+                const float tx = -std::sin(ph), ty = std::cos(ph);                 // (anticlockwise, as its treads climb)
+                const float in = (r - 0.55f) * 2.f;
+                yaw = yaw_of(tx - in * px / (r > 1e-3f ? r : 1.f), ty - in * py / (r > 1e-3f ? r : 1.f));
+                game::world_cmd_game(OP_INTENT, g_pl, pack_intent(1, 0, false), yaw, 0, 0);
+                ticks(1);
+                up = X(g_pl, 1) > -0.3f;
+            }
+            ++climbs;
+            // (then on, a little either way of where it was going: up to 40 degrees. At 45 to the left a keeper turns back over the open shaft and
+            //  steps down onto the stair again, which is a stair's way; on main's stair three of sixteen stuck in the south wall's corner)
+            const int turn = int((float(k) - 7.5f) / 7.5f * 40.f / 360.f * 4294967296.0);
+            for (int t = 0; t < 60; ++t) { game::world_cmd_game(OP_INTENT, g_pl, pack_intent(1, 0, false), yaw + turn, 0, 0); ticks(1); }
+            game::world_cmd_game(OP_INTENT, g_pl, pack_intent(0, 0, false), yaw + turn, 0, 0);
+            ticks(20);
+            const bool ok = out_on_floor();
+            out += ok;
+            if (!ok) std::printf("  NOT OUT OF THE UNDERCROFT'S SHAFT: climb %d (%.0f deg off), at %.2f %.2f %.2f\n", k, (float(k) - 7.5f) / 7.5f * 40.f, X(g_pl, 0), X(g_pl, 1), X(g_pl, 2));
+        }
+        int fixed = 0;                                          // (fp-tests' runs: from half a metre down, set off in sixteen ways)
+        for (int k = 0; k < 16; ++k) {
+            const float a = 296.f * 3.14159265f / 180.f;
+            put_player3(-(cx + 0.55f * std::cos(a)), -0.43f + 0.05f, cy + 0.55f * std::sin(a));
+            ticks(3);
+            const int yaw = int(u32(double(k) * 22.5 / 360.0 * 4294967296.0));
+            for (int t = 0; t < 60; ++t) { game::world_cmd_game(OP_INTENT, g_pl, pack_intent(1, 0, false), yaw, 0, 0); ticks(1); }
+            game::world_cmd_game(OP_INTENT, g_pl, pack_intent(0, 0, false), yaw, 0, 0);
+            ticks(20);
+            fixed += out_on_floor();
+        }
+        std::printf("the Undercroft's stair: %d of %d climbs out onto the Vestibule's floor; from half a metre down, %d of 16 headings\n", out, climbs, fixed);
+        CHECK_EQ(out, climbs);
+        put_player3(242.f, 0.f, -5.f);
+        ticks(10);
+    }
     // ---- FLETT'S THIRD SPIRAL'S HEAD (fp-tests 2026-12-19, v0.1.16: a keeper pushing on round its top treads stepped off over the room's
     //      well at 8.2 m and fell to the 6 m gallery's underside, and on toward 3 m). Its last two treads are open, to step off onto the 9 m
     //      ring, but this spiral stands across the ring's inner edge and their open side hangs over the well; a rail stands along it now
