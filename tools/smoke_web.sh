@@ -29,6 +29,8 @@
 #     engine loads whole packs; 206 is fine too; any other code fails;
 #   - the _headers rules are in effect (X-Content-Type-Options: nosniff);
 #   - no COOP/COEP header is sent (the engine uses no threads and needs none);
+#   - /api/m (the anonymous play counts, docs/metrics.md) answers a POST with 204; the body sent is
+#     "{}", which api.js refuses, so the check writes nothing;
 #   - on the custom domain: www.<domain> answers a permanent redirect to the apex (a warning only).
 # Page text is matched with here-strings, not `printf | grep -q`: with pipefail, grep -q quitting
 # early kills printf with SIGPIPE and the check fails on a page that does match.
@@ -116,6 +118,8 @@ check_pages() {
   headers=$(get -fL -D - -o /dev/null "$base/" || true)
   grep -qi '^x-content-type-options: *nosniff' <<<"$headers" || bad "_headers not in effect (no X-Content-Type-Options)"
   grep -qiE '^cross-origin-(opener|embedder)-policy:' <<<"$headers" && bad "a COOP/COEP header is sent"
+  code=$(get -o /dev/null -w '%{http_code}' -X POST -H 'Content-Type: text/plain' --data '{}' "$base/api/m" || true)
+  [ "$code" = "204" ] || bad "/api/m answered a POST with $code (want 204: docs/metrics.md)"
 
   local f first=""
   for f in "$bundle"/data/*.pack; do [ ! -f "$f" ] || first="data/$(basename "$f")"; break; done

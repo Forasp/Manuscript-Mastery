@@ -13,8 +13,10 @@ Fails (exit 1) on any of:
     (BLISS_SHIPPED, the static packs, the title); no other page (editor.html, game.html, a dev
     page) ships; no _headers; a data/dir-<hash>.json that is missing or does not parse, names a pack the bundle
     lacks, or puts a member past the end of its pack;
-  - a config that names an entrypoint or any binding (the host must stay assets-only: no code,
-    nothing metered);
+  - a config with any code or binding beyond the one allowed (docs/metrics.md): entrypoint "./api.js",
+    run first for "/api/*" only, and one binding, PLAY, an Analytics Engine dataset. Anything else
+    (another entrypoint, path or binding, R2/KV/D1/Durable Objects/...) fails: every game file stays
+    a static asset that runs no code;
   - any finding of tools/prepush_scan.py over the bundle (personal data, local paths, secrets);
   - a test hook in the shipped code: any mm_debug_ name in a .wasm or .js (the test build's probes: set a flag, open a door's
     lock, ... are compiled out of the public build, MM_PUBLIC_BUILD; one found here means a test build is being shipped).
@@ -42,10 +44,17 @@ PAGES = {
 MAX_FILE = 25 * 1024 * 1024   # Cloudflare: 25 MiB a file; a file of exactly 25 MiB is refused too
 MAX_FILES = 90_000            # under the 100,000 cap, with room to spare
 FORBIDDEN_EXT = {'.map', '.blend', '.blend1', '.psd', '.kra', '.xcf'}
-# keys that would give the Worker code or a metered resource
-FORBIDDEN_CONFIG = ['entrypoint', 'env', 'exports', 'triggers', 'domains', 'routes', 'bindings',
+# keys that would give the Worker more code or a metered resource
+FORBIDDEN_CONFIG = ['exports', 'triggers', 'domains', 'routes',
                     'r2', 'kv', 'd1', 'durableObjects', 'queues', 'ai', 'hyperdrive', 'containers',
                     'logpush', 'tailConsumers', 'placement', 'unsafe']
+# the one piece of code the site Worker may run (docs/metrics.md), exactly as the config must say it
+ALLOWED_CODE = [
+    (r'entrypoint\s*:\s*"\./api\.js"\s*,', 'entrypoint must be "./api.js"'),
+    (r'env\s*:\s*\{\s*PLAY\s*:\s*bindings\.analyticsEngineDataset\(\s*\{\s*name\s*:\s*"mm_play"\s*\}\s*\)\s*,?\s*\}',
+     'env must hold only PLAY: bindings.analyticsEngineDataset({ name: "mm_play" })'),
+    (r'runWorkerFirst\s*:\s*\[\s*"/api/\*"\s*\]', 'runWorkerFirst must be ["/api/*"]'),
+]
 
 
 def main(argv):
@@ -151,9 +160,16 @@ def main(argv):
         code = re.sub(r'//[^\n]*', '', src)
         for key in FORBIDDEN_CONFIG:
             if re.search(r'\b' + re.escape(key) + r'\s*:', code):
-                problems.append(f'{config}: "{key}" is set (the host must stay assets-only)')
-        if not re.search(r'runWorkerFirst\s*:\s*false', code):
-            problems.append(f'{config}: runWorkerFirst must be false')
+                problems.append(f'{config}: "{key}" is set (only api.js and its one binding may run)')
+        for pattern, why in ALLOWED_CODE:
+            if not re.search(pattern, code):
+                problems.append(f'{config}: {why}')
+        # exactly one entrypoint, one env and one binding
+        for key, n in (('entrypoint', 1), ('env', 1), ('runWorkerFirst', 1)):
+            if len(re.findall(r'\b' + key + r'\s*:', code)) != n:
+                problems.append(f'{config}: "{key}" must appear exactly once')
+        if len(re.findall(r'\bbindings\.\w+\(', code)) != 1:
+            problems.append(f'{config}: exactly one binding is allowed (PLAY)')
 
     scanner = os.environ.get('MM_PREPUSH_SCANNER') or \
         os.path.join(os.path.dirname(os.path.abspath(__file__)), 'prepush_scan.py')
@@ -168,7 +184,7 @@ def main(argv):
         for p in problems:
             print('FAIL', p)
         return 1
-    print(f'ok: {len(files)} files, {total / 1048576:.1f} MiB, largest under 25 MiB, config assets-only')
+    print(f'ok: {len(files)} files, {total / 1048576:.1f} MiB, largest under 25 MiB, config: assets + api.js only')
     return 0
 
 

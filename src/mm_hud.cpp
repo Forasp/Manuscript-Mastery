@@ -6,8 +6,10 @@
 // panel moves onto it when it lands (docs/game-core.md).
 #include <algorithm>
 #include "mm_world.h"
+#include "mm_menu_data.h"
 #include "mm_menu_frame.h"
 #include "mm_play_text.h"
+#include "mm_metrics.h"
 #include "mm_play_moments.h"
 #include "mm_view.h"
 #include "mm_teach.h"
@@ -741,6 +743,7 @@ void hud_frame(int, HudState* h, float dt_ms) {
     }
     audio_frame(v.player, dt_ms);              // cues the sim named, the room's music and tone, footsteps
     pet_audio_frame();                         // Novel's paws
+    journal_frame(v.player, dt_ms);            // what this keeper has come across (mm_journal.cpp; the prompt is the last frame's)
     voice_frame(dt_ms, g_toast_up);           // the narration (mm_voice.cpp)
     moments_frame(dt_ms);                      // the endings' grade and the Turning's lamps (mm_moments.cpp)
     g_linked = 0;
@@ -1891,95 +1894,12 @@ void hud_frame(int, HudState* h, float dt_ms) {
         }
         play::frame(dt_ms, has_floor, menu_holds_screen());
         moments::frame(dt_ms, v.player, has_floor || menu_holds_screen() || voice_speaking() || hud_prompt_puzzle() >= 0);   // a room's name (art-ui's)
+        metrics::frame(dt_ms, v.player);                      // anonymous play counts (docs/metrics.md)
         g_toast_up = play::messages_up();
     }
 
     bl.mark("hud.6_messages");
-    // ---- THE RUN PANEL (L; GDD §4.13's categories and splits overlay): what this run is playing for, how far
-    // it has got toward each category, and every split so far. Found by name ("Run Panel", tools/hud_ops.py),
-    // its lines word-wrapped into the panel's text children like the plain reader
-    {
-        static int panel = -2, stamp = -1;
-        static bool shown = false;
-        const int st = hud_stamp();
-        if (panel == -2 || st != stamp) { stamp = st; panel = find_object("Run Panel"); shown = false; }
-        const LibraryState* lib = library();
-        // the bag (B) and crafting (Y) panels share the run panel's node (one is open at a time)
-        const char* other = bag_panel_open() ? bag_panel_text() : craft_panel_open() ? craft_panel_text() : nullptr;
-        const bool up = other && panel >= 0;
-        const bool want = (v.run_open && lib && panel >= 0) || up;
-        if (panel >= 0 && want != shown) { game::world_ui_set(panel, bliss::UIF_VISIBLE, want ? 1.f : 0.f); shown = want; }
-        if (up) set_lines(panel, other, 60);
-        else if (want) {
-            static char txt[4096];
-            const RunRecord rr = run_record();
-            const int hz = game::world_sim_hz();
-            char t[32], lab[128];
-            int n = 0;
-            run_time_format(rr.ticks, hz, t, sizeof(t));
-            // (writing's panel-texts run_info: its words, the HUD's numbers)
-            char sd[64], num[16], ln[160], fin[32];
-            std::snprintf(num, sizeof(num), "%u", rr.seed);
-            if (!rr.seed) text_of(sd, sizeof(sd), "run_info.seed_none", "No seed: the house as built");
-            else if (rr.set_seed) text_of(sd, sizeof(sd), "run_info.seed_set", "Set seed {seed}", { "{seed}", num });
-            else text_of(sd, sizeof(sd), "run_info.seed_random", "Random seed {seed}", { "{seed}", num });
-            text_of(fin, sizeof(fin), rr.finished ? "run_info.finished" : nullptr, rr.finished ? "   (finished)" : "");
-            if (game::world_input_device() == game::INPUT_PAD)   // (the pad's way round: the panels' ring, and K's replay)
-                n += std::snprintf(txt + n, sizeof(txt) - size_t(n), "%s\n",
-                                   lib && lib->run_end ? "[A] watch the last run   [B] close   [LB] [RB] bag, crafting, upgrades"
-                                                       : "[B] close   [LB] [RB] bag, crafting, upgrades");
-            // THE RUN PANEL'S ICONS (the lead, 2026-12-11, Run Info design B/C: art/tools/run_icons.py, project/sprites/
-            // icon_run_*.png): the run's line the hourglass, each record its own (Any% the hourglass, All Books the stack,
-            // All Rooms the door, an ending the closed book), the pencil notes the pencil, each split a flag
-            n += std::snprintf(txt + n, sizeof(txt) - size_t(n), "\x01run.hourglass\x02%s\n",
-                               text_of(ln, sizeof(ln), "run_info.line", "The Run   {time}   {seed}{finished}",
-                                       { "{time}", t, "{seed}", sd, "{finished}", fin }));
-            const int ei = rr.ending ? catalog().find_ending_hash(rr.ending) : -1;
-            const char* ending_name = ei >= 0 ? catalog().endings[ei].name : "";
-            const uint32_t cats = rr.finished ? run_categories(rr) : 0;
-            const uint32_t order[4] = { CAT_ANY, CAT_ALL_BOOKS, CAT_ALL_ROOMS, CAT_ENDING };
-            for (uint32_t c : order) {
-                run_category_label(rr, c, ending_name, lab, sizeof(lab));
-                char prog[64] = "";
-                if (c == CAT_ALL_BOOKS) std::snprintf(prog, sizeof(prog), "   %d / %d books", int(rr.books_catalogued), int(rr.books_total));
-                else if (c == CAT_ALL_ROOMS) std::snprintf(prog, sizeof(prog), "   %d / %d rooms", int(rr.rooms_restored), int(rr.rooms_total));
-                else if (c == CAT_ENDING && !rr.ending) text_of(lab, sizeof(lab), "run_info.categories.ending_none", "An ending: none tried yet");
-                const char* ic = c == CAT_ALL_BOOKS ? "run.books" : c == CAT_ALL_ROOMS ? "run.door" : c == CAT_ENDING ? "run.ending" : "run.hourglass";
-                // (design C: each record's ring before its icon, a gold disc with the tick knocked out once a finished run
-                // achieved it, else a faint ring, in place of the '+ / -' marks; All Books and All Rooms a progress bar
-                // on the line below)
-                const char* ring = rr.finished && (cats & c) ? "run.done" : "run.open";
-                n += std::snprintf(txt + n, sizeof(txt) - size_t(n), "\x05%s\x02\x01%s\x02%s%s\n", ring, ic, lab, prog);
-                const int of = c == CAT_ALL_BOOKS ? int(rr.books_total) : c == CAT_ALL_ROOMS ? int(rr.rooms_total) : 0;
-                const int got = c == CAT_ALL_BOOKS ? int(rr.books_catalogued) : c == CAT_ALL_ROOMS ? int(rr.rooms_restored) : 0;
-                if (of > 0) n += std::snprintf(txt + n, sizeof(txt) - size_t(n), "\x06%d\x02\n", int(int64_t(got) * 1000 / of));
-            }
-            {   // (G21: "beloved" is ruled to the Keepers' Study; the pencil notes are what the panel counts)
-                char a1[12], a2[12], sl[32];
-                std::snprintf(a1, sizeof(a1), "%d", int(rr.musings_found));
-                std::snprintf(a2, sizeof(a2), "%d", int(rr.musings_total));
-                n += std::snprintf(txt + n, sizeof(txt) - size_t(n), "\x05-\x02\x01run.pencil\x02%s\n\n%s\n",
-                                   text_of(ln, sizeof(ln), "run_info.musings", "Pencil notes found: {n} / {total}",
-                                           { "{n}", a1, "{total}", a2 }),
-                                   text_of(sl, sizeof(sl), "run_info.splits", "Splits"));
-            }
-            int shown_splits = 0;
-            for (int i = 0; i < MM_SPLIT_CAP && n < int(sizeof(txt)) - 96; ++i) {
-                if (!lib->split_room[i]) continue;
-                char sp[32];
-                run_time_format(lib->split_tick[i], hz, sp, sizeof(sp));
-                const char* nm = "The ending";
-                for (int r = 0; r < catalog().room_count; ++r)
-                    if (name_hash(catalog().rooms[r].id) == u32(lib->split_room[i])) nm = catalog().rooms[r].name;
-                n += std::snprintf(txt + n, sizeof(txt) - size_t(n), "\x01run.flag\x02%s   %s\n", nm, sp);
-                ++shown_splits;
-            }
-            if (!shown_splits) n += std::snprintf(txt + n, sizeof(txt) - size_t(n), "  %s\n",
-                                                  text_of(ln, sizeof(ln), "run_info.splits_none", "None yet. Each room restored is a split."));
-            set_lines(panel, txt, 60);
-        }
-    }
-
+    // (Run Info, L, is a menu over the whole screen: mm_menu_run.cpp)
     bl.mark("hud.7_run_panel");
     // ---- THE HANDS' STACK (design ruling, playtest 2026-11-27d #6): the books carried, the held one first, at the lower right ----
     {
@@ -2007,243 +1927,7 @@ void hud_frame(int, HudState* h, float dt_ms) {
     }
 
     bl.mark("hud.8_hands_stack");
-    // ---- THE COMMONPLACE BOOK (J): this body's journal; the passage the Green Hand points at glows ----
-    if (v.journal_open && p->reading < 0) {
-        const KnowledgeView kv = knowledge_view(v.player);
-        static char book[24 * 1024];
-        int n = 0;
-#if MM_HAVE_RICH_TEXT
-        const bool rich = h->reader_rich >= 0;
-#else
-        const bool rich = false;
-#endif
-        char jt[96], jl[200];
-        const bool rebuild = (g_journal_age++ % 10) == 0;   // (rebuilt every tenth frame: its lines are looked up by key)
-        if (!rebuild) goto journal_shown;
-        text_of(jt, sizeof(jt), "journal.title", "Journal");
-        n += std::snprintf(book + n, sizeof(book) - size_t(n), rich ? "<p=j_title>%s\n\n" : "%s\n\n", jt);
-        // THE JOURNAL BY ROOM (design ruling, 2026-11-28: "No hints on hard. No automatic journal entries on hard. Automatic journal
-        // entries are automatic on easy and normal"; writing/journal.yaml, c0ef92e4): a section for the room you are in,
-        // then each room entered, in the house's order. Each holds your notes (kept in the browser, mm.notes.<room>; the
-        // typing field comes with the engine's text area), then on Easy and Normal what is noted for you: the room's
-        // details, the knowledge read that the room needs (with its book), and the next steps asked for (form A). On Hard,
-        // the notes and the passages pinned. The section you stand in offers the hint ([H]): the next step when what it
-        // rests on is read or sorted away, else the book that holds it, marked. Rebuilt every tenth frame (the lines are
-        // looked up by key)
-        {
-            const Catalog& cat = catalog();
-            const int diff = difficulty_now();
-            const int here = room_idx_at(world_pos(v.player));
-            int order[Catalog::ROOM_CAP], no = 0;
-            if (here >= 0) order[no++] = here;
-            for (int r = 0; r < cat.room_count && no < Catalog::ROOM_CAP; ++r)
-                if (r != here && !cat.rooms[r].test && room_seen(r)) order[no++] = r;
-            const LibraryState* lib = library();
-            // THE JOURNAL'S ICONS (art's journal.note / .lore / .lead, project/sprites/icon_journal_*.png; engine round 19's
-            // inline <icon=NAME>): a line starts with its kind's icon, in the line's own colour (the gold of a step to take)
-            enum { J_NONE, J_NOTE, J_LORE, J_LEAD };
-            auto note = [&](char* body, int& bl, size_t cap, const char* t, bool gold, int kind = J_NONE) {
-                if (bl >= int(cap) - 8) return;
-                char ic[48] = "";
-#if MM_HAVE_RICH_ICON
-                static const char* const ICON[4] = { "", "icon_journal_note", "icon_journal_lore", "icon_journal_lead" };
-                if (rich && kind > J_NONE) std::snprintf(ic, sizeof(ic), "<icon=%s> ", ICON[kind]);
-#else
-                (void)kind;
-#endif
-                bl += std::snprintf(body + bl, cap - size_t(bl),
-                                    rich ? (gold ? "<p=j_note><color=#D4B26A>%s%s</color>\n\n" : "<p=j_note>%s%s\n\n") : "%s%s\n", ic, t);
-                if (bl > int(cap) - 1) bl = int(cap) - 1;
-            };
-            for (int oi = 0; oi < no && n < int(sizeof(book)) - 600; ++oi) {
-                const int ri = order[oi];
-                const RoomDef& rd = cat.rooms[ri];
-                char body[5120];
-                int bl = 0;
-                body[0] = 0;
-                {   // the notes
-                    char key[96], notes[1200] = "";
-                    std::snprintf(key, sizeof(key), "mm.notes.%s", rd.id);
-                    if (game::world_persist_get(key, notes, int(sizeof(notes))) > 0 && notes[0]) note(body, bl, sizeof(body), notes, false, J_NOTE);
-                }
-                bool any_auto = false;
-                if (diff != DIFF_HARD) {
-                    if (room_seen(ri) || ri == here)            // the room's details, once entered
-                        for (int k = 0; k < 8; ++k) {
-                            char key[64];
-                            std::snprintf(key, sizeof(key), "jy.d.%s.%d", rd.id, k);
-                            const char* t = cat.message_text(key, nullptr);
-                            if (!t) break;
-                            note(body, bl, sizeof(body), t, false, J_NOTE);
-                            any_auto = true;
-                        }
-                }
-                // the knowledge read that the room needs (Hard: the passages pinned)
-                for (int i = 0; kv.journal && i < kv.journal_cap && bl < int(sizeof(body)) - 600; ++i) {
-                    if (!kv.journal[i]) continue;
-                    const int fi = cat.find_fact_hash(u32(kv.journal[i]));
-                    if (fi < 0 || cat.facts[fi].needed_in != ri) continue;
-                    char key[72], ln[640];
-                    std::snprintf(key, sizeof(key), "jy.r.%s", cat.facts[fi].id);
-                    const char* t = cat.message_text(key, nullptr);
-                    const char* src = source_of(u32(kv.journal[i]));
-                    std::snprintf(ln, sizeof(ln), *src ? "%s (%s)" : "%s", t ? t : cat.facts[fi].hint, src);
-                    note(body, bl, sizeof(body), ln, false, J_LORE);
-                    any_auto = true;
-                }
-                // THE NEXT STEPS GIVEN (form A; writing's facts.yaml `puzzles:`), under each puzzle's name; a step done says so
-                if (diff != DIFF_HARD) {
-                    bool headed = false;
-                    for (int pi = 0; pi < cat.puzzle_count && bl < int(sizeof(body)) - 600; ++pi) {
-                        const PuzzleDef& pz = cat.puzzles[pi];
-                        if (!pz.step_count || pz.room < 0 || std::strcmp(cat.names.at(pz.room), rd.id)) continue;
-                        const int upto = hints_bought(pi) < pz.step_count ? hints_bought(pi) : pz.step_count;
-                        if (!upto) continue;
-                        if (!headed) {
-                            text_of(jl, sizeof(jl), "journal.steps_heading", "Next steps");
-                            note(body, bl, sizeof(body), jl, false);
-                            headed = true;
-                        }
-                        const bool solved_now = lib && bit_get(reinterpret_cast<const uint32_t*>(lib->solved_bits), pi);
-                        const Catalog::Look* pl = cat.look_of(0, pi);
-                        const char* pname = pl && pl->name[0] ? pl->name : pz.prompt_object >= 0 ? cat.names.at(pz.prompt_object) : pz.id;
-                        note(body, bl, sizeof(body), pname, false);
-                        char dn[48];
-                        text_of(dn, sizeof(dn), "journal.step_done", "Done.");
-                        for (int k = 0; k < upto; ++k) {
-                            char ln[520];
-                            const bool dk = solved_now || step_done(pi, k, v.player);
-                            std::snprintf(ln, sizeof(ln), dk ? "%s   %s" : "%s", pz.step_line[k] >= 0 ? cat.text.data() + pz.step_line[k] : "", dn);
-                            note(body, bl, sizeof(body), ln, !dk, J_LEAD);
-                        }
-                        any_auto = true;
-                    }
-                }
-                if (!bl) {
-                    text_of(jl, sizeof(jl), diff == DIFF_HARD ? "journal.room_empty_hard" : "journal.room_empty",
-                            diff == DIFF_HARD ? "Nothing pinned here yet." : "Nothing noted here yet.");
-                    note(body, bl, sizeof(body), jl, false);
-                }
-                (void)any_auto;
-                // THE NEXT STEP ON OFFER, in the section you stand in ([Enter]; Easy free, Normal 5/10/20 teja; Hard none): when
-                // what it needs is not yet read, it waits, and H lights the book that knows
-                if (ri == here && diff != DIFF_HARD) {
-                    const int hp = hint_puzzle_in(here, v.player);
-                    if (hp >= 0) {
-                        char price[12], ask[120], ln[200];
-                        std::snprintf(price, sizeof(price), "%d", hint_price(steps_paid(hp)));
-                        if (hint_step_ready(hp, v.player)) {
-                            if (diff == DIFF_EASY) text_of(ask, sizeof(ask), "journal.hint.offer_step", "[Enter] note the next step");
-                            else text_of(ask, sizeof(ask), "journal.hint.offer_step_cost", "[Enter] note the next step ({n} teja)", { "{n}", price });
-                        } else text_of(ask, sizeof(ask), "journal.hint.read_first", "The next step rests on a book not yet read. [H] marks it.");
-                        std::snprintf(ln, sizeof(ln), "%s", ask);
-                        note(body, bl, sizeof(body), ln, true, J_LEAD);
-                    }
-                }
-                char head[96];
-                text_of(head, sizeof(head), "journal.room_heading", "{room}", { "{room}", rd.name });
-                n += std::snprintf(book + n, sizeof(book) - size_t(n), rich ? "<p=subheading>%s\n\n%s" : "%s\n%s", head, body);
-                if (n > int(sizeof(book)) - 1) n = int(sizeof(book)) - 1;
-            }
-            // what was read that no room needs (Lore), or that a room not yet entered does
-            {
-                char body[4096];
-                int bl = 0;
-                body[0] = 0;
-                for (int i = 0; kv.journal && i < kv.journal_cap && bl < int(sizeof(body)) - 600; ++i) {
-                    if (!kv.journal[i]) continue;
-                    const int fi = cat.find_fact_hash(u32(kv.journal[i]));
-                    if (fi < 0) continue;
-                    const int nr = cat.facts[fi].needed_in;
-                    bool listed = false;
-                    for (int k = 0; k < no && !listed; ++k) listed = order[k] == nr;
-                    if (listed) continue;
-                    char key[72], ln[640];
-                    std::snprintf(key, sizeof(key), "jy.r.%s", cat.facts[fi].id);
-                    const char* t = cat.message_text(key, nullptr);
-                    const char* src = source_of(u32(kv.journal[i]));
-                    std::snprintf(ln, sizeof(ln), *src ? "%s (%s)" : "%s", t ? t : cat.facts[fi].hint, src);
-                    note(body, bl, sizeof(body), ln, false, J_LORE);
-                }
-                if (bl) {
-                    text_of(jl, sizeof(jl), "journal.lore", "Lore");
-                    n += std::snprintf(book + n, sizeof(book) - size_t(n), rich ? "<p=subheading>%s\n\n%s" : "%s\n%s", jl, body);
-                    if (n > int(sizeof(book)) - 1) n = int(sizeof(book)) - 1;
-                }
-            }
-            if (!no) n += std::snprintf(book + n, sizeof(book) - size_t(n), "%s%s\n\n", rich ? "<p=j_note>" : "",
-                                        diff == DIFF_HARD
-                                            ? text_of(jl, sizeof(jl), "journal.empty_hard", "Blank pages. Pin passages here while you read ([P]).")
-                                            : text_of(jl, sizeof(jl), "journal.empty", "Nothing yet. Read, and it fills."));
-        }
-        // THE WORKINGS PAGE (spells.md 1; writing's onboarding gap 17): the verbs and matters known, the workings found
-        {
-            const SpellBook& sb = catalog().spellbook;
-            text_of(jt, sizeof(jt), "journal.workings", "Workings");
-            n += std::snprintf(book + n, sizeof(book) - size_t(n), rich ? "<p=j_title>%s\n\n" : "%s\n\n", jt);
-            char verbs[400] = "", matters[400] = "", works[600] = "";
-            size_t lv = 0, lm = 0, lw = 0;
-            for (i32 x : p->parts) {
-                if (!x) continue;
-                const int pi = sb.find_part_hash(u32(x));
-                if (pi < 0) continue;
-                char* dst = sb.parts[pi].kind == PART_VERB ? verbs : matters;
-                size_t& l = sb.parts[pi].kind == PART_VERB ? lv : lm;
-                l += size_t(std::snprintf(dst + l, 400 - l, "%s%s", l ? ", " : "", sb.parts[pi].name));
-                if (l >= 400) l = 399;
-            }
-            for (i32 x : p->spells) {
-                if (!x || x == i32(fact_hash("satchel"))) continue;   // (the satchel is no working)
-                for (int si = 0; si < sb.spell_count; ++si)
-                    if (sb.spells[si].hash == u32(x)) {
-                        lw += size_t(std::snprintf(works + lw, sizeof(works) - lw, "%s%s", lw ? ", " : "", sb.spells[si].name));
-                        if (lw >= sizeof(works)) lw = sizeof(works) - 1;
-                        break;
-                    }
-            }
-            if (!lv && !lm && !lw)
-                n += std::snprintf(book + n, sizeof(book) - size_t(n), "%s%s\n", rich ? "<p=j_note>" : "",
-                                   text_of(jl, sizeof(jl), "journal.workings_empty", "No parts yet. Books teach them."));
-            else
-                n += std::snprintf(book + n, sizeof(book) - size_t(n), rich ? "<p=j_note>Verbs: %s\n<p=j_note>Matters: %s\n<p=j_note>Workings: %s\n"
-                                                                            : "Verbs: %s\nMatters: %s\nWorkings: %s\n",
-                                   lv ? verbs : "none yet", lm ? matters : "none yet", lw ? works : "none yet");
-        }
-    journal_shown:
-        if (h->reader >= 0) {                                  // the HUD's panel: ink, translucent, a brass edge
-            game::world_ui_set(h->reader, bliss::UIF_BG_R, 0.039f);
-            game::world_ui_set(h->reader, bliss::UIF_BG_G, 0.039f);
-            game::world_ui_set(h->reader, bliss::UIF_BG_B, 0.055f);
-            game::world_ui_set(h->reader, bliss::UIF_BG_A, 0.86f);
-            game::world_ui_set(h->reader, bliss::UIF_BORDER_R, 0.831f);
-            game::world_ui_set(h->reader, bliss::UIF_BORDER_G, 0.698f);
-            game::world_ui_set(h->reader, bliss::UIF_BORDER_B, 0.416f);
-            game::world_ui_set(h->reader, bliss::UIF_BORDER_A, 0.38f);
-        }
-#if MM_HAVE_RICH_TEXT
-        if (rich) {
-            define_book_styles(); set_text(h->reader_rich, book); g_reader_item = -2;
-            // THE BOOK'S PAGES (fp-engine, 2026-12-08): the page keys turn the Commonplace Book as they turn a book read
-            // (X / Z; a pad's RT / LT), so a long book is all reachable; the page is kept across its rebuilds
-            static int jpage = 0;
-            static unsigned short a_next = 0xFFFF, a_prev = 0xFFFF;
-            if (a_next == 0xFFFF) { a_next = game::game_action_id("PageNext"); a_prev = game::game_action_id("PagePrev"); }
-            const int pages = game::world_ui_rich_page_count(h->reader_rich);
-            if (const bliss::InputSystem* in = game::player_input())
-                for (u32 k = 0; k < in->event_count(); ++k) {
-                    if (in->events()[k].type != bliss::EV_PRESSED) continue;
-                    if (in->events()[k].action == a_next && jpage + 1 < pages) { ++jpage; sfx(SFX_PAGE); }
-                    if (in->events()[k].action == a_prev && jpage > 0) { --jpage; sfx(SFX_PAGE); }
-                }
-            if (jpage >= pages) jpage = pages > 0 ? pages - 1 : 0;
-            game::world_ui_rich_set_page(h->reader_rich, jpage);
-            return;
-        }
-#endif
-        set_lines(h->reader, book, 64);
-        return;
-    }
-    g_journal_age = 0;                                         // (closed: rebuilt at once when it opens)
+    // (the journal, J, is a menu over the whole screen: mm_menu_journal.cpp)
 #if MM_HAVE_RICH_TEXT
     if (g_reader_item == -2 && h->reader_rich >= 0) { set_text(h->reader_rich, ""); g_reader_item = -1; }
 #endif
@@ -2500,7 +2184,10 @@ void hud_frame(int, HudState* h, float dt_ms) {
 }
 
 void hud_accent(float out[3]) { std::memcpy(out, g_icon_tint, sizeof(g_icon_tint)); }     // (the full-screen menus wear it: mm_menu_frame.cpp)
+const char* fact_source(u32 fact) { return source_of(fact); }
 int hud_prompt_puzzle() { return g_prompt_puzzle; }
+const char* item_title_of(const ItemDef& d) { return item_title(d); }                     // (mm_menu_bag.cpp)
+int call_text_of(const ItemDef& d, const ItemState& it, char* out, int cap) { return call_text(d, it, out, cap); }
 
 // WHICH MEDALLION a UI node is (0 Pause .. 5 Crafting), -1 for none: mm_player.cpp takes a press on one as its key
 int hud_medallion_at(int node) {

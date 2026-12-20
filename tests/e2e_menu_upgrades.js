@@ -119,6 +119,9 @@ const PAD = () => {
     await H.evaluate(() => Module.ccall('bliss_caption', 'number', ['string', 'number', 'number', 'number'], ['[a bell, low]', 0, 3000, -1]));
     await game.frames(H, 20);
     await shot('04_bought');
+    // ("Now" stands only on a step that can be taken next)
+    const says = async re => !!(await find(re));
+    check(await says(/^Before$/) && await says(/^With this$/) && !(await says(/^Now$/)), 'the step just taken says "Before", not "Now"');
     // ---- the keyboard ----
     const name = async () => { const n = (await nodes(false)).filter(x => x.r[0] > 1390 && x.s); return n.map(x => x.s).join(' / '); };
     const a = await name(); await key('ArrowRight'); const c = await name(); await key('ArrowUp'); const d = await name();
@@ -138,7 +141,7 @@ const PAD = () => {
     check(!(await open()) && !(await game.shown(H, ids['HUD Pause Card'])), 'Esc closes it, and no pause card comes up');
     check(await game.shown(H, ids['HUD Menu']), 'the HUD is back');
     await key('KeyU', 15); await key('KeyB', 15);
-    check(!(await open()) && !!(await find(/Satchel/)), 'B, from it, opens the bag instead'); await key('KeyB', 15);
+    check(!(await open()) && !!(await find(/^In your hands$/)), 'B, from it, opens the bag instead'); await key('KeyB', 15);
     await key('KeyU', 15); await clickOn(/^Close$/);
     check(!(await open()), 'its close button closes it');
     // ---- NO GAME ACTION BEHIND IT, and each key its own again once it is closed (a key the menu had taken was lost to the game) ----

@@ -65,6 +65,14 @@
       ]
     },
     {
+      "family": "Cormorant Italic",
+      "src": "assets/fonts/cormorant/Cormorant-Italic[wght].ttf",
+      "features": [
+        "lnum"
+      ],
+      "after_boot": true
+    },
+    {
       "family": "EB Garamond",
       "src": "assets/fonts/ebgaramond/EBGaramond[wght].ttf",
       "weight": "400 800",
@@ -189,7 +197,8 @@
     "physics_solver_colliders": 4096
   },
   "web": {
-    "boot_sprites": ["title_keyart", "title_lockup"]
+    "boot_sprites": ["title_keyart", "title_lockup"],
+    "turn_notice": "Turn your phone on its side to play."
   },
   "heaps": {
     "persistent": 8,

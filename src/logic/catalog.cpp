@@ -838,7 +838,7 @@ bool load_objectives(Catalog& cat, const JDoc& d, const JVal* arr, char* err) {
 }
 
 // "uses": [{id, text?, refuse?, needs?, limit?, cost?, effects}]
-// "recipes": [{id, station, inputs: [{item}|{kind}|{torn: true}], text?, refuse?, needs?, cost?,
+// "recipes": [{id, name, station, inputs: [{item}|{kind}|{torn: true}], text?, refuse?, needs?, cost?,
 //              mend?, consume?, effects}]
 bool load_actions(Catalog& cat, const JDoc& d, const JVal* arr, ActionKind kind, char* err) {
     if (!arr) return true;
@@ -854,6 +854,8 @@ bool load_actions(Catalog& cat, const JDoc& d, const JVal* arr, ActionKind kind,
         if (kind == ACT_RECIPE) {
             if (!*d.str(c, "station")) { std::snprintf(err, 256, "recipe %s: names its station", a.id); return false; }
             a.station = fact_hash(d.str(c, "station"));
+            copy(a.name, sizeof(a.name), d.str(c, "name"));
+            if (!a.name[0]) { std::snprintf(err, 256, "recipe %s: has a name for the crafting menu", a.id); return false; }
         }
         copy(a.text, sizeof(a.text), d.str(c, "text"));
         copy(a.refuse, sizeof(a.refuse), d.str(c, "refuse"));

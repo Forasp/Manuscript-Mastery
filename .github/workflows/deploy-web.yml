@@ -7,7 +7,7 @@
 #   build  — no secrets. Pulls only the LFS files the web export reads (cached between runs), builds
 #            the web engine, exports the static bundle in packs under 25 MiB, checks it.
 #   deploy — the `production` environment (the Cloudflare token and account ID). Uploads the
-#            checked bundle as a new version of the assets-only Worker and deploys it at 0% of the
+#            checked bundle as a new version of the site Worker (assets, plus api.js for /api/*) and deploys it at 0% of the
 #            traffic, beside the old version at 100%. Smoke-checks the new one there, and only when
 #            every file is right gives it 100%. On a failure the old version is at 100%, alone.
 #   keep-lfs-cache — every 6 days, only restores the LFS cache, so GitHub does not evict it after
@@ -130,7 +130,7 @@ jobs:
                --out build/web-export/bundle --report build/web-export/report.json
           rm -f build/web-export/bundle/.bliss-export
           cp deploy/web/_headers build/web-export/bundle/_headers
-      - name: Check the bundle (file sizes, count, sources, dir.json, assets-only config, scan)
+      - name: 'Check the bundle (file sizes, count, sources, dir.json, config: assets + api.js only, scan)'
         run: python3 -I tools/check_web_bundle.py build/web-export/bundle --config deploy/web/cloudflare.config.ts
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
@@ -166,10 +166,14 @@ jobs:
       - name: The cf CLI (pinned)
         working-directory: deploy/web
         run: npm install --no-save --no-audit --no-fund --ignore-scripts "cf@${CF_VERSION}"
+      - name: Build output (the bundle as assets, api.js as the one module; docs/metrics.md)
+        if: ${{ !inputs.smoke_only }}
+        working-directory: deploy/web
+        run: node build_output.mjs "$RUNNER_TEMP/web/bundle"
       - name: Dry run (validates the config and the 25 MiB cap; sends nothing)
         if: ${{ !inputs.smoke_only }}
         working-directory: deploy/web
-        run: npx cf deploy "$RUNNER_TEMP/web/bundle" --dry-run
+        run: npx cf deploy --prebuilt --dry-run
       - name: Note the version now live (it stays at 100% until the new one is checked)
         if: ${{ !inputs.smoke_only }}
         id: prev
@@ -205,7 +209,7 @@ jobs:
         run: |
           set -o pipefail   # (the default shell has no pipefail: tee would hide a failed upload)
           if [ -n "$PREV" ]; then cmd=(workers versions create); else cmd=(deploy); fi
-          npx cf "${cmd[@]}" "$RUNNER_TEMP/web/bundle" \
+          npx cf "${cmd[@]}" --prebuilt \
               --message "${GITHUB_REF_NAME} ${GITHUB_SHA::12}" --tag "${GITHUB_REF_NAME}" 2>&1 | tee "$RUNNER_TEMP/upload.log"
           id=$(sed -nE 's/.*(Worker|Current) Version ID: *([0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}).*/\2/p' "$RUNNER_TEMP/upload.log" | tail -1)
           [ -n "$id" ] || { echo "::error::cf printed no version id"; exit 1; }

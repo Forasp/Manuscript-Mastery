@@ -22,6 +22,12 @@ playing** closes it. On a laptop with two graphics cards the browser may use the
 slower, built-in one: in Windows, Settings > System > Display > Graphics, choose
 your browser, set it to High performance, and restart the browser.
 
+**Anonymous play counts.** The web game sends a few anonymous counts (books
+shelved and read, rooms unlocked, hints, endings, how a game began, the game
+version and a rough play-time bucket) so we can see how it is played. No IDs,
+no cookies, no stored IP addresses, nothing about your device. Exactly what is
+sent: [docs/metrics.md](docs/metrics.md).
+
 ## Repository layout
 
 | Path | What |

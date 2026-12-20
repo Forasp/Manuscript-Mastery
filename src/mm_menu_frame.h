@@ -18,7 +18,7 @@ struct Rgb { float r, g, b; };
 constexpr Rgb hex(unsigned c) { return { float(c >> 16 & 255) / 255.f, float(c >> 8 & 255) / 255.f, float(c & 255) / 255.f }; }
 inline constexpr Rgb TEXT_HI = hex(0xF3ECDA), TEXT = hex(0xEFE8D6), TEXT_MID = hex(0xE6DFCC), TEXT_LOW = hex(0xC9C1AE), TEXT_DIM = hex(0xB9B09D),
                      INK = hex(0x15130F), PANEL = hex(0x0A0A0E), WELL = hex(0x15120F), EDGE = hex(0x5B5347), GAP = hex(0x0D0C0E);
-enum Font { BODY = 0, DISPLAY = 1 };             // Cormorant, Cinzel
+enum Font { BODY = 0, DISPLAY = 1, ITALIC = 2 };     // Cormorant, Cinzel, Cormorant's own italic
 enum Align { LEFT = 0, CENTER = 1, RIGHT = 2 };
 
 struct Box {                                      // a panel's look; the border lies inside its rectangle, as a CSS box's
@@ -54,6 +54,12 @@ void icon(const char* id, float cx, float cy, float size, Rgb c, float alpha = 1
 float width_of(const char* s, float size, Font f = BODY, float spacing = 0.f);          // about how wide a label is
 void line(float x0, float y0, float x1, float y1, float w, Rgb c);
 
+// THE ONE FIELD a menu may have to write in: over everything else it draws, kept from one drawing to the next (the caret and the
+// keys stay in it), hidden when a drawing leaves it out. `value` is given to it when `key` changes. Its node, -1 none
+int field(float x, float y, float w, float h, int key, const char* value, int most, float size, float lh, Rgb ink, const char* hint);
+int field_node();
+int field_key();
+
 inline constexpr int HIT_CLOSE = 1, HIT_FIRST = 16;
 int  clicked();                                   // the hit pressed this frame (0 none)
 int  hovered();                                   // the hit under the pointer (0 none, or the pointer is not free)
@@ -64,4 +70,9 @@ bool pad();                                       // a pad is in use: say its bu
 
 // the menus, each called every frame by the keeper's frame hook (mm_player.cpp) with whether it is up
 void menu_upgrades(const bliss::InputSystem& in, int body, PlayerState* p, bool up, bool* close);
+void menu_journal(const bliss::InputSystem& in, int body, PlayerState* p, bool up, bool* close);
+void menu_run(const bliss::InputSystem& in, bool up, bool* close);
+void menu_bag(const bliss::InputSystem& in, int body, PlayerState* p, bool up, bool* close);
+// `verb` and `matter` are the keeper's chosen words (catalog().spellbook.parts), the HUD's too
+void menu_crafting(const bliss::InputSystem& in, int body, PlayerState* p, bool up, int* verb, int* matter, bool* close);
 } // namespace mm

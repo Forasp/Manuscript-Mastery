@@ -6252,7 +6252,10 @@ BLISS_EXPORT void bliss_input_pad_axes(int pad, float lx, float ly, float rx, fl
 BLISS_EXPORT void bliss_input_pad_connected(int pad, int on, int family) { g_engine.input().feed_pad_connected(pad, on != 0, family); }
 // a contact: the zone that took it (>= 0) or -1 (free: the shell offers it to the UI next)
 BLISS_EXPORT int bliss_input_touch(unsigned id, int phase, float x, float y) { return g_engine.input().feed_touch(id, u8(phase), x, y); }
+// ...and one the UI declined, to the zones under it (-1: none took it, it stays free)
+BLISS_EXPORT int bliss_input_touch_under(unsigned id, float x, float y) { return g_engine.input().feed_touch_under(id, x, y); }
 BLISS_EXPORT void bliss_input_touch_pointer(int phase, float x, float y) { g_engine.input().feed_touch_pointer(u8(phase), x, y); }
+BLISS_EXPORT void bliss_input_touch_cursor(float x, float y) { g_engine.input().feed_touch_cursor(x, y); }   // one the UI holds
 BLISS_EXPORT int bliss_input_device() { return int(g_engine.input().device()); }
 BLISS_EXPORT void bliss_set_safe_area(float l, float t, float r, float b) { g_safe[0] = l; g_safe[1] = t; g_safe[2] = r; g_safe[3] = b; }
 // THE NAVIGATION LAYER's table, by code NAME (the shell hands over the project's "nav" table,
@@ -7627,6 +7630,8 @@ BLISS_EXPORT void bliss_capture_done() { g_capturing = false; }
 // A wheel over a scroll viewport. 1 = consumed, so the shell knows not to hand
 // the same gesture to the camera. Offered to the UI FIRST, exactly as the
 // pointer is.
+// a finger dragging a list: the scroll viewport under (x, y) moves with it; 0, 0 asks whether there is one
+BLISS_EXPORT int bliss_ui_pan(float x, float y, float dx, float dy) { return g_uisys.pan(x, y, dx, dy) ? 1 : 0; }
 BLISS_EXPORT int bliss_ui_wheel(float x, float y, float dx, float dy) {
     return g_uisys.wheel(x, y, dx, dy) ? 1 : 0;
 }

@@ -243,9 +243,11 @@ void InputSystem::release_all() {
     }
     released_ |= buttons_; buttons_ = 0;
     for (Pad& p : pads_) { for (bool& d : p.down) d = false; p.stick[0][0] = p.stick[0][1] = p.stick[1][0] = p.stick[1][1] = 0.f; }
-    for (Zone& z : zones_) { z.held = false; z.kx = z.ky = z.ex = z.ey = 0.f; }
+    for (Zone& z : zones_) { z.held = z.moved = false; z.kx = z.ky = z.ex = z.ey = 0.f; }
+    dragx_ = dragy_ = 0.f;
+    tap_n_ = 0;
     free_n_ = 0;
-    touch_ptr_down_ = false;
+    touch_ptr_down_ = touch_pressed_ = false;
     for (u32& n : nav_down_) n = 0;
     mdx_ = mdy_ = 0.f;                   // motion from before the focus left is not this frame's
 }
@@ -350,30 +352,60 @@ void InputSystem::stick(int which, float* x, float* y) const {
 }
 
 // ---- touch -------------------------------------------------------------------------
+void InputSystem::zone_let_go(int slot) {
+    Zone& z = zones_[slot];
+    if (z.held) release_src(u8(SRC_ZONE0 + slot));
+    z.held = z.moved = false;
+    z.kx = z.ky = z.ex = z.ey = 0.f;
+}
+// the first zone that wants a contact landing here, taken (-1 none)
+int InputSystem::zone_take(u32 id, float x, float y, bool under) {
+    for (u32 s = 0; s < MAX_TOUCH_ZONES; ++s) {
+        Zone& z = zones_[s];
+        const float* r = z.z.rect;
+        if (!z.live || z.held || z.z.under_ui != under || x < r[0] || y < r[1] || x > r[0] + r[2] || y > r[1] + r[3]) continue;
+        z.held = true; z.contact = id;
+        z.x0 = z.lx = x; z.y0 = z.ly = y; z.t0 = now_ms_; z.order = ++touch_order_;
+        z.moved = !z.z.taps;
+        z.kx = z.ky = z.ex = z.ey = 0.f;
+        if (z.z.kind == ZONE_BUTTON) press_direct(z.z.action, u8(SRC_ZONE0 + s));
+        else if (z.z.kind == ZONE_STICK) {
+            if (z.z.floating) { z.cx = x; z.cy = y; }
+            else { z.cx = r[0] + r[2] * 0.5f; z.cy = r[1] + r[3] * 0.5f; feed_touch(id, TOUCH_MOVE, x, y); }
+        }
+        return int(s);
+    }
+    return -1;
+}
+int InputSystem::feed_touch_under(u32 id, float x, float y) {
+    const int s = zone_take(id, x, y, true);
+    if (s < 0) return -1;
+    for (u32 i = 0; i < free_n_; ++i) if (free_[i].id == id) { free_[i] = free_[--free_n_]; break; }
+    return s;
+}
 int InputSystem::feed_touch(u32 id, u8 phase, float x, float y) {
     if (phase == TOUCH_DOWN) {
         note_device(DEV_TOUCH);
-        for (u32 s = 0; s < MAX_TOUCH_ZONES; ++s) {
-            Zone& z = zones_[s];
-            const float* r = z.z.rect;
-            if (!z.live || z.held || x < r[0] || y < r[1] || x > r[0] + r[2] || y > r[1] + r[3]) continue;
-            z.held = true; z.contact = id;
-            if (z.z.kind == ZONE_BUTTON) { press_direct(z.z.action, u8(SRC_ZONE0 + s)); return int(s); }
-            if (z.z.floating) { z.cx = x; z.cy = y; }
-            else { z.cx = r[0] + r[2] * 0.5f; z.cy = r[1] + r[3] * 0.5f; }
-            z.kx = z.ky = z.ex = z.ey = 0.f;
-            if (!z.z.floating) feed_touch(id, TOUCH_MOVE, x, y);
-            return int(s);
-        }
+        if (const int s = zone_take(id, x, y, false); s >= 0) return s;
         if (free_n_ < MAX_FREE_TOUCHES) free_[free_n_++] = { id, x, y };
         return -1;
     }
     for (u32 s = 0; s < MAX_TOUCH_ZONES; ++s) {
         Zone& z = zones_[s];
         if (!z.live || !z.held || z.contact != id) continue;
-        const u8 src = u8(SRC_ZONE0 + s);
         if (phase == TOUCH_MOVE) {
-            if (z.z.kind != ZONE_STICK) return int(s);      // a button stays pressed while the finger is on it
+            if (z.z.kind == ZONE_BUTTON) return int(s);     // a button stays pressed while the finger is on it
+            if (!z.moved) {
+                const float dx = x - z.x0, dy = y - z.y0;
+                if (dx * dx + dy * dy < TAP_SLOP_PX * TAP_SLOP_PX) return int(s);
+                z.moved = true;
+                z.lx = x; z.ly = y;                         // (a drag starts here: no jump by the slop)
+            }
+            if (z.z.kind == ZONE_DRAG) {
+                dragx_ += x - z.lx; dragy_ += y - z.ly;
+                z.lx = x; z.ly = y;
+                return int(s);
+            }
             const float t = z.z.travel > 1.f ? z.z.travel : 1.f;
             float kx = (x - z.cx) / t, ky = (y - z.cy) / t;
             const float m = std::sqrt(kx * kx + ky * ky);
@@ -382,12 +414,13 @@ int InputSystem::feed_touch(u32 id, u8 phase, float x, float y) {
             float ex = kx, ey = ky;
             deadzone(0.15f, ex, ey);                          // a thumb's tremor is not a push
             z.ex = ex; z.ey = ey;
-            stick_codes(z.z.codes, src, ex, ey);
+            stick_codes(z.z.codes, u8(SRC_ZONE0 + s), ex, ey);
             return int(s);
         }
-        // up or cancel: let go
-        z.held = false; z.kx = z.ky = z.ex = z.ey = 0.f;
-        release_src(src);
+        // up or cancel: let go (one the OS took is no tap)
+        if (phase == TOUCH_UP && z.z.taps && z.z.kind != ZONE_BUTTON && !z.moved && tap_n_ < MAX_TAPS)
+            taps_[tap_n_++] = { z.x0, z.y0, float(now_ms_ - z.t0) };
+        zone_let_go(int(s));
         return int(s);
     }
     for (u32 i = 0; i < free_n_; ++i) {
@@ -403,7 +436,7 @@ void InputSystem::feed_touch_pointer(u8 phase, float x, float y) {
     static const u32 POINT = input_hash("TouchPoint");
     note_device(DEV_TOUCH);
     cx_ = x; cy_ = y;
-    if (phase == TOUCH_DOWN && !touch_ptr_down_) { touch_ptr_down_ = true; press_code(POINT, SRC_TOUCH_PTR, 1.f); }
+    if (phase == TOUCH_DOWN && !touch_ptr_down_) { touch_ptr_down_ = touch_pressed_ = true; press_code(POINT, SRC_TOUCH_PTR, 1.f); }
     else if ((phase == TOUCH_UP || phase == TOUCH_CANCEL) && touch_ptr_down_) { touch_ptr_down_ = false; release_code(POINT, SRC_TOUCH_PTR); }
 }
 
@@ -411,10 +444,8 @@ void InputSystem::touch_zone_set(int slot, const TouchZone& nz) {
     if (slot < 0 || slot >= int(MAX_TOUCH_ZONES)) return;
     Zone& z = zones_[slot];
     // a zone that changes what it IS lets go of its contact; one that only moves keeps it
-    if (z.live && z.held && (z.z.kind != nz.kind || z.z.action != nz.action || std::memcmp(z.z.codes, nz.codes, sizeof(nz.codes)) != 0)) {
-        release_src(u8(SRC_ZONE0 + slot));
-        z.held = false; z.kx = z.ky = z.ex = z.ey = 0.f;
-    }
+    if (z.live && z.held && (z.z.kind != nz.kind || z.z.action != nz.action || std::memcmp(z.z.codes, nz.codes, sizeof(nz.codes)) != 0))
+        zone_let_go(slot);
     z.z = nz;
     z.live = true;
 }
@@ -434,6 +465,13 @@ bool InputSystem::touch_zone_state(int slot, float* cx, float* cy, float* kx, fl
     if (ky) *ky = z.ky;
     if (down) *down = z.held;
     return true;
+}
+bool InputSystem::touch_resting(TouchTap* out) const {
+    const Zone* best = nullptr;
+    for (const Zone& z : zones_)
+        if (z.live && z.held && z.z.taps && z.z.kind != ZONE_BUTTON && !z.moved && (!best || z.order > best->order)) best = &z;
+    if (best && out) *out = { best->x0, best->y0, float(now_ms_ - best->t0) };
+    return best != nullptr;
 }
 bool InputSystem::touch_at(u32 i, u32* id, float* x, float* y) const {
     if (i >= free_n_) return false;
@@ -481,6 +519,9 @@ void InputSystem::swap_frame(double now_ms) {
         last_swap_ms_ = now_ms;
     }
     fmdx_ = mdx_; fmdy_ = mdy_; mdx_ = mdy_ = 0.f;
+    fdragx_ = dragx_; fdragy_ = dragy_; dragx_ = dragy_ = 0.f;
+    for (u32 i = 0; i < tap_n_; ++i) ftaps_[i] = taps_[i];
+    ftap_n_ = tap_n_; tap_n_ = 0;
     lock_lost_ = lock_lost_pending_; lock_lost_pending_ = false;
     InputEvent* t = current_;
     current_ = pending_;
@@ -492,6 +533,7 @@ void InputSystem::swap_frame(double now_ms) {
     px_ = cx_; py_ = cy_;
     fpressed_ = pressed_; freleased_ = released_; pressed_ = released_ = 0;
     fwheel_ = wheel_; wheel_ = 0;
+    ftouch_pressed_ = touch_pressed_; touch_pressed_ = false;
     // the nav verbs: what went down since the last frame, and the directions' AUTO-REPEAT
     // (first after nav_first_, then every nav_every_, while held)
     nav_pressed_ = nav_pending_;

@@ -49,6 +49,9 @@
 //     virtual button presses its action. Any other contact is a FREE touch: the
 //     shell offers it to the UI, and if the UI declines, it is the pointer
 //     (code "TouchPoint", never "MouseLeft", so a tap is not a click-to-fire).
+//     A DRAG ZONE reads relative motion (touch_drag_x/y: turning a view); a zone with
+//     `taps` tells a finger that stayed where it landed from one that moved, and a
+//     zone `under_ui` is offered only what the UI declined, so it may fill the screen.
 //   - the DEVICE IN USE: the last device that did something real (a key, a mouse
 //     that travelled, a touch, a pad past its drift). A game switches what it
 //     shows on it.
@@ -125,7 +128,7 @@ using InputContext = u32;
 
 enum InputDevice : u8 { DEV_KBM = 0, DEV_TOUCH = 1, DEV_PAD = 2 };
 enum : u8 { TOUCH_DOWN = 0, TOUCH_MOVE = 1, TOUCH_UP = 2, TOUCH_CANCEL = 3 };
-enum : u8 { ZONE_STICK = 0, ZONE_BUTTON = 1 };
+enum : u8 { ZONE_STICK = 0, ZONE_BUTTON = 1, ZONE_DRAG = 2 };
 
 // The nav layer's verbs (see the header).
 enum NavVerb : u8 {
@@ -147,7 +150,13 @@ struct TouchZone {
     bool  floating = true;       // stick: the centre is where the thumb lands, not the rect's centre
     u32   codes[4] = {};         // stick: the up, down, left, right codes it emits (e.g. PadLStickUp..)
     u16   action = 0xFFFF;       // button: the ACTION it presses
+    bool  under_ui = false;      // offered a contact only once the UI has declined it (feed_touch_under)
+    bool  taps = false;          // stick, drag: nothing moves until the finger has travelled TAP_SLOP_PX; one
+                                 // that lifts before that is a touch_tap
 };
+// A finger that lifted where it landed, and how long it rested there: the game says what is a tap
+// and what is a hold. Milliseconds by the frames' clock (swap_frame), so 0 within one frame.
+struct TouchTap { float x = 0.f, y = 0.f, ms = 0.f; };
 
 class InputSystem {
 public:
@@ -161,6 +170,8 @@ public:
     static constexpr u32 MAX_PADS = 4;
     static constexpr u32 MAX_TOUCH_ZONES = 24;
     static constexpr u32 MAX_FREE_TOUCHES = 10;
+    static constexpr u32 MAX_TAPS = 8;
+    static constexpr float TAP_SLOP_PX = 10.f;   // a finger is not still: less than this is no drag
     static constexpr u32 MAX_NAV_BINDINGS = 64;
     // the stick deadzone (radial, of the full throw) and the direction codes' hysteresis
     static constexpr float STICK_DEADZONE = 0.20f;
@@ -193,9 +204,15 @@ public:
     int  pad_family() const { return pad_family_; }          // 0 generic/Xbox, 1 PlayStation, 2 Nintendo
     // TOUCH. Returns the zone that took the contact (>= 0), or -1: a free touch.
     int  feed_touch(u32 id, u8 phase, float x, float y);
+    // A free touch the UI declined, offered to the zones `under_ui`: the zone that took it, or -1
+    // (it stays free). Its moves and its end then go through feed_touch like any other's.
+    int  feed_touch_under(u32 id, float x, float y);
     // A free touch the UI declined is the POINTER: it moves the cursor and presses
     // the code "TouchPoint" (phase TOUCH_DOWN / MOVE / UP).
     void feed_touch_pointer(u8 phase, float x, float y);
+    // A touch the UI holds: the cursor is where the finger is (a game that reads a slider under it),
+    // and nothing is pressed.
+    void feed_touch_cursor(float x, float y) { cx_ = x; cy_ = y; }
 
     // ---- per-frame (engine) ----
     void swap_frame(double now_ms = -1.0);   // publish events; latch cursor delta; nav repeat
@@ -217,6 +234,8 @@ public:
     bool button_down(int b) const { return b >= 0 && b < 3 && (buttons_ >> b & 1u); }
     bool button_pressed(int b) const { return b >= 0 && b < 3 && (fpressed_ >> b & 1u); }
     bool button_released(int b) const { return b >= 0 && b < 3 && (freleased_ >> b & 1u); }
+    // the pointer went down in the world during the last frame: the left button, or a finger no zone and no UI took
+    bool pointer_pressed() const { return button_pressed(0) || ftouch_pressed_; }
     float wheel() const { return fwheel_; }
     bool code_held(u32 code) const;
     // The raw stick vector after the deadzone, -1..1 (y down): `which` 0 left, 1 right. The
@@ -283,6 +302,15 @@ public:
     void touch_zones_clear();
     // for drawing: the stick's centre and knob offset (-1..1), whether a contact holds it
     bool touch_zone_state(int slot, float* cx, float* cy, float* kx, float* ky, bool* down) const;
+    // the drag zones' motion over the last frame, CSS px, all of them together
+    float touch_drag_x() const { return fdragx_; }
+    float touch_drag_y() const { return fdragy_; }
+    // the fingers that lifted where they landed during the last frame (zones with `taps`)
+    u32  touch_tap_count() const { return ftap_n_; }
+    const TouchTap& touch_tap(u32 i) const { return ftaps_[i < ftap_n_ ? i : 0]; }
+    // a finger resting on a zone with `taps`, not yet a drag: where, and for how long (a preview
+    // of what a tap there would do). The newest one; false when there is none
+    bool touch_resting(TouchTap* out) const;
     // free contacts (not a zone's): for a game's gestures (pinch, drag)
     u32  touch_count() const { return free_n_; }
     bool touch_at(u32 i, u32* id, float* x, float* y) const;
@@ -388,12 +416,20 @@ private:
     Pad pads_[MAX_PADS];
     // touch
     struct Zone { TouchZone z; bool live = false; bool held = false; u32 contact = 0;
-                  float cx = 0, cy = 0, kx = 0, ky = 0, ex = 0, ey = 0; };   // ex/ey: after the deadzone
+                  float cx = 0, cy = 0, kx = 0, ky = 0, ex = 0, ey = 0;      // ex/ey: after the deadzone
+                  float x0 = 0, y0 = 0, lx = 0, ly = 0; double t0 = 0; u32 order = 0; bool moved = false; };   // where it landed, where it was last
+    int  zone_take(u32 id, float x, float y, bool under);
+    void zone_let_go(int slot);                             // and its codes or its action with it
     Zone zones_[MAX_TOUCH_ZONES];
     struct Free { u32 id; float x, y; };
     Free free_[MAX_FREE_TOUCHES] = {};
     u32 free_n_ = 0;
     bool touch_ptr_down_ = false;
+    bool touch_pressed_ = false, ftouch_pressed_ = false;
+    u32 touch_order_ = 0;
+    float dragx_ = 0.f, dragy_ = 0.f, fdragx_ = 0.f, fdragy_ = 0.f;
+    TouchTap taps_[MAX_TAPS], ftaps_[MAX_TAPS];
+    u32 tap_n_ = 0, ftap_n_ = 0;
 
     // axes and the pointer
     struct AxisRec { float per_count = 1.f, per_second = 1.f, sensitivity = 1.f; bool invert = false, scaled = false; };

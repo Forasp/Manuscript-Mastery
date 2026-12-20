@@ -1700,6 +1700,7 @@ static int loop_stack_jump_in(const char* path) {
 // good for the build whose components wrote it
 static int slice_from_turning();
 static int old_saves_load();
+static void flett_gallery_reseat();
 // AN IDLE KEEPER FALLS WHEN THE FLOOR GOES (found by the trapdoor check): the keeper and a co-op
 // copy stand still on the closed Undercroft trapdoor, then it opens as its puzzle opens it (vestibule.trapdoor-opens:
 // the leaf deactivated, the open one activated) with no key pressed by either. Both must drop down the shaft -- gravity
@@ -2072,6 +2073,8 @@ static void ending_try(const char* who, const char* id) {
 #include "slice_looks.inc"
 #include "slice_moving.inc"
 #include "slice_doors.inc"
+#include "slice_craft.inc"
+#include "slice_journal.inc"
 // ======================================================================================================== THE SECTION RUNNER
 // (design ruling, 2026-12-10: most changes need a few sections, not 3 hours.) Each top-level section of main is a SECTION_BLOCK(N, label),
 // N counted from 1 in file order. A FULL run writes a checkpoint at each section's start -- the world as a SAVE
@@ -2306,6 +2309,16 @@ int main() {
         std::printf("mm_slice: %d checks, %d failed\n", g_checks, g_fail);
         return g_fail;
     }
+    if (const char* jr = std::getenv("MM_SLICE_JOURNAL_ONLY"); jr && *jr == '1') {   // (the journal's contents: seconds)
+        journal_check();
+        std::printf("mm_slice: %d checks, %d failed\n", g_checks, g_fail);
+        return g_fail;
+    }
+    if (const char* cr = std::getenv("MM_SLICE_CRAFT_ONLY"); cr && *cr == '1') {   // (the crafting menu's data: seconds)
+        craft_check();
+        std::printf("mm_slice: %d checks, %d failed\n", g_checks, g_fail);
+        return g_fail;
+    }
     if (const char* wk = std::getenv("MM_SLICE_WALK_ONLY"); wk && (*wk == '1' || *wk == '2')) {   // (the house on foot, and the table moved since; 2: the table alone)
         moved_table_check();
         if (*wk == '1') house_walk();
@@ -2409,6 +2422,7 @@ int main() {
     }
     if (const char* os = std::getenv("MM_SLICE_OLD_SAVES_ONLY"); os && *os == '1') {   // (old saves alone: seconds, not a run)
         old_saves_load();
+        flett_gallery_reseat();
         std::printf("mm_slice: %d checks, %d failed\n", g_checks, g_fail);
         return g_fail;
     }
@@ -6448,6 +6462,62 @@ int main() {
 // save_after_load (the save's version's migrations, the reconciliation). Each must load; come back at version
 // MM_SAVE_VERSION; give back the keeper, and the book in their hand held by them; leave no slot and no book disagreeing
 // about which holds which; every room's restoration in 0..100; and play on for 300 ticks with all of that still so
+// FLETT'S GALLERY CASES STOOD 0.2 M FURTHER IN (#198, the 1.2 m way, 2026-12-19): a save from before has the books shelved in them
+// where their slots were. Books seated on the galleries are put back 0.2 m toward the well, as such a save has them, and the load's
+// repair (save_after_load: reseat_shelved) must stand each on its slot again, as the old saves' "astray" check asks of every book
+static void flett_gallery_reseat() {
+    auto& comps = game::W_comps();
+    const int fr = catalog().find_room("flett-shelves");
+    std::vector<int> slots;
+    double cx = 0, cz = 0;
+    for (u32 i = 0, n = T.slot >= 0 ? comps.instance_count(u32(T.slot)) : 0; i < n; ++i) {
+        const int s = comps.instance_entity(u32(T.slot), i);
+        const Vec3fp p = world_pos(s);
+        if (room_idx_at(p) != fr || fp_milli(p.y) < 2900) continue;
+        slots.push_back(s);
+        cx += fp_milli(p.x); cz += fp_milli(p.z);
+    }
+    CHECK(slots.size() > 100);
+    if (slots.empty()) return;
+    cx /= double(slots.size()); cz /= double(slots.size());          // the ring's centre: the galleries' slots stand round it
+    std::vector<std::pair<int, int>> seated;                         // (book, slot)
+    size_t k = 0;
+    for (int b : books_of("flett-shelves")) {
+        if (seated.size() >= 12) break;
+        if (I(b)->mode == IM_SLOTTED) continue;
+        for (; k < slots.size(); k += 37) {                          // (spread round the three rings)
+            const auto* ss = state_of<SlotState>(T.slot, slots[k]);
+            if (!ss || ss->occupant >= 0) continue;
+            place_in_slot_now(g_pl, b, slots[k]);
+            if (I(b)->mode == IM_SLOTTED && I(b)->slot == slots[k]) { seated.push_back({ b, slots[k] }); k += 37; }
+            break;
+        }
+        if (k >= slots.size()) k = (k % 37) + 1;
+    }
+    CHECK(seated.size() >= 6);
+    ticks(2);                                                        // (a place is where it stands only after a tick)
+    for (auto [b, s] : seated) {                                     // back where a save from before has it: 0.2 m nearer the well
+        const bliss::Transform w = game::W_entities().world(b);
+        const double dx = fp_milli(w.pos.x) - cx, dz = fp_milli(w.pos.z) - cz, r = std::sqrt(dx * dx + dz * dz);
+        const Vec3fp to{ w.pos.x - milli_fp(i32(200.0 * dx / r)), w.pos.y, w.pos.z - milli_fp(i32(200.0 * dz / r)) };
+        if (in_world(b)) physics().teleport(b, to, w.rot); else game::W_entities().local(b).pos = to;
+    }
+    ticks(1);
+    const SaveLoadReport rep = save_after_load(MM_SAVE_VERSION);
+    ticks(2);
+    int home = 0;
+    for (auto [b, s] : seated) {
+        const Vec3fp d = world_pos(b) - world_pos(s);
+        const i64 mx = fp_milli(d.x), my = fp_milli(d.y), mz = fp_milli(d.z);
+        const bool at = I(b)->mode == IM_SLOTTED && I(b)->slot == s && mx * mx + my * my + mz * mz <= 30 * 30;
+        home += at;
+        if (!at) std::printf("  (flett: %s %lld mm from its slot %s)\n", object_name(b), (long long)std::sqrt(double(mx * mx + my * my + mz * mz)), object_name(s));
+    }
+    std::printf("flett's gallery cases moved since the save: %d of %zu books seated 0.2 m in from their slots stand on them again (%d re-seated)\n",
+                home, seated.size(), rep.reseated);
+    CHECK_EQ(home, int(seated.size()));
+}
+
 static int old_saves_load() {
     namespace fs = std::filesystem;
     const fs::path dir = fs::path(MM_PROJECT_DIR) / ".." / "tests" / "fixtures" / "saves";
