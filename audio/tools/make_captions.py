@@ -8,8 +8,9 @@ import json
 import re
 import sys
 
-# words that tell what a sound means, not how it sounds (mm_tests checks the same list)
-MEANING = r"\b(you|your|held|place|right|wrong|learned|given|found|will not|not yet)\b"
+# words that tell what a sound means, not how it sounds: what happened, or the game's own nouns for it (mm_tests checks
+# the same list, tests/test_audio.cpp)
+MEANING = r"\b(you|your|held|place|right|wrong|home|learned|given|found|will not|not yet|boon|curse|cursed|spell|renown|teja|pamor|unlock|unlocked|granted|grant|restored|solved|puzzle|working|reward|gain|gained|clue|hint|keeper)s?\b"
 
 K, D = "key", "detail"
 E = {}
@@ -53,7 +54,7 @@ put(K, "[a magnetic snap, a book falls]", "closed.lodestone.seize")
 # shelving
 put(K, "[a book slides in snugly]", "item.place_correct")
 put(K, "[a hollow clunk]", "item.place_wrong")
-put(K, "[a book slides home]", "shelve.right_slot")
+put(K, "[a book slides in and settles]", "shelve.right_slot")
 put(K, "[a short slide, a muffled touch]", "shelve.right_row")
 # the bells (a puzzle: the pitch is the point)
 put(K, "[a bell]", "bell.ring")

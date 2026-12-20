@@ -356,7 +356,7 @@ struct AudioPuzzleDef {
 // loop's (keep it up while the loop sounds); `ends` names the loop whose caption this event ends.
 struct AudioCaption {
     uint32_t event = 0;                // fact_hash of the event id
-    int32_t text = -1;                 // "[the held book hums]" (an offset into AudioCues::text)
+    int32_t text = -1;                 // "[breathy whispers over a hum]" (an offset into AudioCues::text)
     int8_t kind = -1;
     bool hold = false;
     uint32_t ends = 0;
