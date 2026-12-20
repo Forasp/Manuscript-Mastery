@@ -307,6 +307,9 @@ struct DocviewPlacement {
 bool world_docview_placement(DocviewPlacement& out);
 bool world_docview_define(const DocviewLayoutDef& layout);
 bool world_docview_open(const char* layout, const char* markup, int page);
+// THE TEXT CHANGED IN PLACE: the open view's text replaced, its layout, page (clamped to the new text's last), place,
+// sway and blur kept, nothing closed or opened again (the end hook does not fire). false when no view is open
+bool world_docview_set_text(const char* markup);
 void world_docview_close();
 bool world_docview_is_open();
 int  world_docview_turn(int dir);
