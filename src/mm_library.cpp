@@ -153,14 +153,16 @@ struct WorldFacts final : Facts {
         const LampState* l = state_of<LampState>(T.lamp, entity_named(lamp));
         return l && l->effective;
     }
-    // THE LIBRARY COMPLETE: every room of the index at 100 % (and unlocked), the Lodestone Stack included (design ruling,
+    // (A BONUS ROOM, Reaction Mass, 2026-12-20: off the porter's alcove, the author's own novel still being written; it keeps its
+    //  own % but is in neither sum below, so it never holds up the ending or a threshold)
+// THE LIBRARY COMPLETE: every room of the index at 100 % (and unlocked), the Lodestone Stack included (design ruling,
     // 2026-11-27, writing #14: always required; nothing is optional); test rooms never. A room the scene has no MMRoom for is not complete (the slice is not the house).
     // THE HOUSE SO FAR (design ruling, 2026-11-27): every room of the index (test rooms never), its places put right / its places
     int library_pct() const override {
         const Catalog& cat = catalog();
         i64 right = 0, total = 0;
         for (int i = 0; i < cat.room_count; ++i) {
-            if (cat.rooms[i].test) continue;
+            if (cat.rooms[i].test || cat.rooms[i].bonus) continue;   // (a bonus room counts for itself alone)
             if (const RoomState* rs = room_state_idx(i)) { right += rs->slots_correct; total += rs->slots_total; }
         }
         return total > 0 ? int(right * 100 / total) : 0;
@@ -170,7 +172,7 @@ struct WorldFacts final : Facts {
         int counted = 0;
         for (int i = 0; i < cat.room_count; ++i) {
             const RoomDef& r = cat.rooms[i];
-            if (r.test) continue;
+            if (r.test || r.bonus) continue;
             const RoomState* rs = room_state_idx(i);
             if (!rs || !rs->unlocked || rs->restoration < 100) return false;
             ++counted;

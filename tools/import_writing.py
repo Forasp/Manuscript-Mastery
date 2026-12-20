@@ -271,6 +271,8 @@ def main():
             room['special_storage_for'] = list(r['special_storage_for'])   # keepers-order rule 2: their scrolls and tablets
         if r.get('roles'):
             room['roles'] = r['roles']
+        if r.get('bonus'):
+            room['bonus'] = True         # a room off the house's count: its own %, never the house's or the ending's
         if r.get('post_game'):
             room['unlock'] = {'ending': 'any'}   # the epilogue wing (GDD 6.1): it opens after any ending
         rooms.append(room)

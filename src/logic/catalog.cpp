@@ -701,6 +701,7 @@ bool load_rooms(Catalog& cat, const JDoc& d, const JVal* arr, char* err) {
         r.name_id = cat.names.intern(r.id);
         if (d.get(c, "optional")) { std::snprintf(err, 256, "room %s: no room is optional (design ruling, 2026-11-27: the Lodestone Stack is required)", r.id); return false; }
         r.test = d.flag(c, "test", false);
+        r.bonus = d.flag(c, "bonus", false);
         // special storage (keepers-order rule 2): the rooms it serves send it their scrolls and tablets;
         // the index lists rooms in order, so the rooms it serves are already loaded
         for (const JVal* k = d.first(d.get(c, "special_storage_for")); k; k = d.next(k)) {

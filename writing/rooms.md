@@ -35,7 +35,7 @@ rooms:
   - { n: 29, id: lodestone-stack,    act: 4, holds: [],  strata: [4], closed_stack: lodestone }
   - { n: 30, id: flett-shelves,   act: 3, holds: ["0.00-9.99"], strata: [0], keepers_timeline: flett }
   - { n: 31, id: own-timeline-wing,  act: 5, holds: ["0.00-9.99"], strata: [0], keepers_timeline: you, post_game: true }
-  - { n: 32, id: reaction-mass,      act: 1, holds: ["8.41-8.41"],               strata: [0], from_start: true }
+  - { n: 32, id: reaction-mass,      act: 1, holds: ["8.41-8.41"],               strata: [0], from_start: true, bonus: true }
 ```
 
 ### Door graph (machine-readable)
