@@ -313,11 +313,19 @@ bool draw_chosen(const Tree& t, const SpellView& v) {
                        : s.verb >= 0 ? word(b, sizeof(b), "unknown_root", "A working you have not found yet. Its name and its branch appear once you compose it.")
                                      : word(b, sizeof(b), "unknown_ability", "Something you have not found yet. Its name and its branch appear once you find it.");
     else { std::snprintf(sk, sizeof(sk), root ? "spells.%s.line" : "upgrades.%s.effect", root ? s.id : u->id); says = catalog().message_text(sk, root ? "" : u->name); }
-    y += text(IX, y, IW, says, 25.f, TEXT);
+    // (a number keeps its unit: "50 ft" is never broken over two lines)
+    char kept[480];
+    size_t at = 0;
+    for (const char* c = says; *c && at + 3 < sizeof(kept); ++c)
+        if (c > says && c[0] == ' ' && c[-1] >= '0' && c[-1] <= '9' && c[1] == 'f' && c[2] == 't') { kept[at++] = '\xC2'; kept[at++] = '\xA0'; }
+        else kept[at++] = *c;
+    kept[at] = 0;
+    y += text(IX, y, IW, kept, 25.f, TEXT);
     if (card.part[2][0]) {                                // now, against with this
         y += 26.f;
-        // (once it is taken, what it gives is what there is now; a long cost, "2 teja + 1 lamp oil", takes width from the other half)
-        const bool has = shown == TAKEN;
+        // ("now" is true of the next step only: one taken, or still locked, says "before". A long cost, "2 teja + 1 lamp oil",
+        //  takes width from the other half)
+        const bool next = shown == READY || shown == SHORT;
         const float need0 = width_of(card.part[2], 21.f, DISPLAY) + 40.f, need1 = std::max(width_of(card.part[3], 21.f, DISPLAY) + 40.f, 116.f);
         const float left = std::max(IW / 2.f, std::min(need0, IW - need1));
         Box o;
@@ -331,8 +339,8 @@ bool draw_chosen(const Tree& t, const SpellView& v) {
             label(x + 18.f, y + 14.f, room, 24.f, head, 18.f, hc);
             label(x + 18.f, y + 38.f, room, 28.f, value, vw > room ? 21.f * room / vw : 21.f, vc, LEFT, DISPLAY);
         };
-        half_of(IX, left, has ? word(b, sizeof(b), "before", "Before") : word(b, sizeof(b), "now", "Now"), card.part[2], TEXT_LOW, TEXT_MID);
-        half_of(IX + left, IW - left, has ? word(b, sizeof(b), "now", "Now") : word(b, sizeof(b), "with_this", "With this"), card.part[3], TEXT_MID, TEXT_HI);
+        half_of(IX, left, next ? word(b, sizeof(b), "now", "Now") : word(b, sizeof(b), "before", "Before"), card.part[2], TEXT_LOW, TEXT_MID);
+        half_of(IX + left, IW - left, word(b, sizeof(b), "with_this", "With this"), card.part[3], TEXT_MID, TEXT_HI);
         y += 80.f;
     }
     auto fact = [&](const char* head, const char* body) {

@@ -491,6 +491,7 @@
   "recipes": [
     {
       "id": "chandlery.candle",
+      "name": "A candle",
       "station": "chandlery",
       "needs": {
         "all": [
@@ -522,6 +523,7 @@
     },
     {
       "id": "scriptorium.copy-key",
+      "name": "A key, copied",
       "station": "scriptorium",
       "needs": {
         "all": [
@@ -563,6 +565,7 @@
     },
     {
       "id": "scriptorium.oak-copper",
+      "name": "Oak-and-copper ink",
       "station": "scriptorium",
       "needs": {
         "all": [
