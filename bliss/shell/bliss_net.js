@@ -98,10 +98,13 @@
     let remote = !!configured;
     let resolved = !configured;
     // [] = LAN only (host candidates). A project's server may hand out its own (STUN, a TURN relay with short-lived
-    // credentials) in its /open and /room answers (`ice_servers`, docs/signaling.md): those win, for every connection
-    // made after them, so a relay's credentials can expire without a new build.
+    // credentials) in its /open, /room and /state answers (`ice_servers`, docs/signaling.md): those replace the page's
+    // list (BLISS_ICE_SERVERS) for every connection made after them, so a relay's credentials are renewed without a new
+    // build -- the host's on every /state, i.e. as each joiner comes or goes. A list the caller passed (opts.iceServers:
+    // a tool, a test) is kept: the server's never replaces it.
     let iceServers = opts.iceServers || global.BLISS_ICE_SERVERS || [];
     function adoptIce(j) {
+      if (opts.iceServers) return;
       const list = j && j.ice_servers;
       if (Array.isArray(list) && list.length && list.every(x => x && typeof x === 'object' && (typeof x.urls === 'string' || Array.isArray(x.urls))))
         iceServers = list;
@@ -274,7 +277,8 @@
       const n = Math.min(MAX_SLOTS, 1 + [...S.conns.values()].filter(c => c.state !== 'gone').length);
       if (n === S.players) return;
       S.players = n;
-      fetch(signalUrl + '/state', { method: 'POST', body: JSON.stringify({ code: S.code, token: S.token, players: n }) }).catch(() => {});
+      fetch(signalUrl + '/state', { method: 'POST', body: JSON.stringify({ code: S.code, token: S.token, players: n }) })
+        .then(res => res.json()).then(adoptIce).catch(() => {});   // (fresh relay credentials, for the next joiner)
     }
     function sigListen(room, handler) {
       S.polls.set(room, { seen: 0, handler });
@@ -352,7 +356,7 @@
     //   * the host ignores an answer it already has, and both ends ignore an ICE candidate they already have
     //     (and keep one heard before the description it needs, for after it).
     // Bound: a join that loses any one signaling message completes within HANDSHAKE_MS (+ one poll) of when it
-    // would have. A throw while answering is said loudly ('[net] answering the host's offer failed') and starts
+    // would have. (A host alone reads its main box every IDLE_POLL_MS, so its first hello may wait up to 1.2 s more.) A throw while answering is said loudly ('[net] answering the host's offer failed') and starts
     // over, so a lost post and a failed answer are told apart in the console.
     const HANDSHAKE_MS = 6000, HANDSHAKE_REOFFERS = 5, HANDSHAKE_RESENDS = 2, HANDSHAKE_RESTARTS = 4;
     // side: a host conn or the joiner's up — { sub, ice: [] (ours), said: false (our description posted),

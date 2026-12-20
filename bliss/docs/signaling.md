@@ -83,9 +83,11 @@ anywhere; only the peers must share a network.
 **ICE servers from the signaling server.** A server may name its own in `/open`'s and `/room`'s answers
 (`ice_servers`, the same RTCIceServer objects; `server/signal_server.py --ice-servers '<json list>'`). The
 shell then uses that list, in place of the page's, for every connection it makes after the answer: the
-host's from `/open` (and again when it reopens a room), a joiner's from `/room`. So a server can hand out
-STUN for players on different networks and a TURN relay with short-lived credentials, which can expire
-without a new build. A server that names none leaves the page's own list (`tests/net_signal_client.js`).
+host's from `/open` (again when it reopens a room, and on every `/state`, which it posts as each joiner
+comes or goes), a joiner's from `/room`. So a server can hand out STUN for players on different networks
+and a TURN relay whose short-lived credentials are renewed without a new build: they need outlive one join,
+not a whole room. A server that names none leaves the page's own list, and a list the caller passed
+(`opts.iceServers`) is never replaced (`tests/net_signal_client.js`).
 
 ## The server (`server/signal_server.py`)
 
@@ -108,7 +110,7 @@ browser logs every 4xx a page fetches as a console error. 4xx is for misuse.
 | `GET /health` | | `{ok, protocol, rooms}` |
 | `POST /open` | `{build}` | `{ok, code, token, protocol, max_players[, ice_servers]}`: the token is the host's alone |
 | `GET /room` | `?code=&build=` | `{ok, code[, ice_servers]}` or `{ok: false, error: "no such room" \| "full" \| "version"}` |
-| `POST /state` | `{code, token, players}` | the host saying how many are in (for "full") |
+| `POST /state` | `{code, token, players}` | `{ok[, ice_servers]}`: the host saying how many are in (for "full") |
 | `POST /close` | `{code, token}` | the host leaving: the room is gone at once |
 | `GET /` | `?room=&since=` | a mailbox `{msgs, n}` (`gone: true` when its room isn't there) |
 | `POST /` | `{room, msg, token?}` | `{ok, n}`. On the main box, an `offer` (a new session) needs the token |

@@ -508,8 +508,8 @@ forensics: `bliss_hash_parts_enable(on, focus_type)`, `bliss_hash_parts_json(tic
 - **LAN by default.** With no ICE servers, candidates are host candidates, so peers must reach each other
   directly. Signaling is the dev server's `/api/signal`, or a static page's own signaling server
   (`docs/signaling.md`). For peers on different networks a project names STUN and TURN servers: in the
-  page (`export.ice_servers`) or in its signaling server's answers (`ice_servers`), whose credentials
-  can then expire.
+  page (`export.ice_servers`) or in its signaling server's answers (`ice_servers`), so a TURN relay's
+  short-lived credentials can be renewed without a new build.
 - **The dev server listens on this machine only by default** (127.0.0.1). Peers on other machines reach its signaling only when it is
   started for the LAN: `python3 server/serve.py ... --bind 0.0.0.0` (or
   `--bind ::` for both families). Peers on one machine (the suites) need

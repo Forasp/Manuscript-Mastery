@@ -34,7 +34,9 @@ those are not errors of the page. 4xx is for misuse (400 malformed, 403 not the 
     GET  {p}/room?code=&build=              {ok, code[, ice_servers]} | {ok: false, error: "no such room" | "full" | "version", ...}
 ice_servers (--ice-servers, a JSON list of RTCIceServer objects) is handed to every host and joiner, whose
 connections then use it in place of the page's own list: STUN for players on different networks, a TURN relay.
-    POST {p}/state   {code, token, players} {ok}           (the host: how many are in, for "full")
+A host gets it again with every /state (as each joiner comes or goes), so a relay's credentials need outlive one
+join, not a whole room.
+    POST {p}/state   {code, token, players} {ok[, ice_servers]}  (the host: how many are in, for "full")
     POST {p}/close   {code, token}          {ok}           (the host leaving)
     GET  {p}?room=&since=                   {msgs, n}      (a mailbox; + gone: true when its room is not there)
     POST {p}         {room, msg, token?}    {ok, n}        (ok false, gone true: no such room)
@@ -199,7 +201,7 @@ class Signal:
         except (TypeError, ValueError):
             return 400, {"error": "bad players"}
         r.touched = now
-        return 200, {"ok": True}
+        return 200, {"ok": True, **({"ice_servers": self.ice} if self.ice else {})}
 
     def close(self, req):
         r, err = self.host_room(req)

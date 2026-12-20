@@ -41,7 +41,7 @@ class FakePC {
 FakePC.configs = [];
 
 // one page: its own globals (BLISS_SIGNAL_URL, BLISS_STATIC) and its own fake engine
-function page({ signalUrl, staticBundle, build = 'aaaaaaaaaaaaaaaa', devMailbox, polls }) {
+function page({ signalUrl, staticBundle, build = 'aaaaaaaaaaaaaaaa', devMailbox, polls, iceServers }) {
   const strings = { 1: build, 2: '' };
   const M = {
     HEAPU8: new Uint8Array(1024),
@@ -70,7 +70,7 @@ function page({ signalUrl, staticBundle, build = 'aaaaaaaaaaaaaaaa', devMailbox,
   vm.createContext(g);
   vm.runInContext(NET, g);
   const logs = [];
-  const net = g.BlissNet.create({ Module: M, log: t => logs.push(t), status: t => logs.push(t), noAnswerMs: 1500 });
+  const net = g.BlissNet.create({ Module: M, log: t => logs.push(t), status: t => logs.push(t), noAnswerMs: 1500, ...(iceServers ? { iceServers } : {}) });
   return { net, M, code: () => str(100), text: () => str(200), logs };
 }
 
@@ -203,6 +203,17 @@ iceSrv.stdout.on('data', d => { const m = String(d).match(/(http:\/\/127\.0\.0\.
     check(FakePC.configs.length >= 2 && FakePC.configs.every(same),
           `the host's and the joiner's connections use the server's ICE servers (${FakePC.configs.length} made: ${JSON.stringify(FakePC.configs.map(c => c && c.iceServers && c.iceServers.length))})`);
     Ji.net.leave(); Hi.net.leave();
+    // a list the caller passed is its own: the server's never replaces it
+    const OWN = [{ urls: 'stun:own.example.org:3478' }];
+    FakePC.configs.length = 0;
+    const Ho = page({ signalUrl: iceBase, staticBundle: true, iceServers: OWN });
+    await Ho.net.host('');
+    const Jo = page({ signalUrl: iceBase, staticBundle: true, iceServers: OWN });
+    await Jo.net.join(Ho.code());
+    for (let i = 0; i < 40 && FakePC.configs.length < 2; i++) await sleep(100);
+    check(FakePC.configs.length >= 2 && FakePC.configs.every(c => c && JSON.stringify(c.iceServers) === JSON.stringify(OWN)),
+          'opts.iceServers given: kept, whatever the server names');
+    Jo.net.leave(); Ho.net.leave();
   }
   const Hl = page({ signalUrl: base, staticBundle: true });
   FakePC.configs.length = 0;
