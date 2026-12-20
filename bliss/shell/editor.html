@@ -6260,6 +6260,12 @@ function drawOverlay() {
     ctx.font = `${10 * d}px ui-monospace, monospace`;
     ctx.fillText(names[i] || 'Camera', p0[0] + s + 3 * d, p0[1]);
   }
+  // WHICH MESH-LESS OBJECTS GET A RING (design ruling, 2026-12-20): one level, never a whole subtree. With nothing
+  // selected, those at the scene's top level; with a selection, each selected object (if it is mesh-less) and its
+  // DIRECT children, not theirs. A parent with thousands of mesh-less descendants drew a ring for every one of them.
+  // Decided per object in O(1) (its parent, the selection), so a big scene pays nothing more for it
+  const noneSelected = selection.size === 0;
+  let rings = 0;
   // group markers + selection brackets
   for (let i = 0; i < COUNT; i++) {
     const o = i * 10;
@@ -6273,6 +6279,8 @@ function drawOverlay() {
     // product. Nothing else in this loop needed the gate because drawn objects and
     // selections are already play-relevant.
     if (kinds[i] === 0 && authoring) {
+      if (!(noneSelected ? parents[i] < 0 : sel || selection.has(parents[i]))) continue;
+      rings++;
       if (!project(null, v[o], v[o+1], v[o+2], p0)) continue;
       const r = Math.max(4, (parents[i] < 0 ? 2600 : 1500) / p0[2]) * d;
       ctx.strokeStyle = sel ? '#34d399' : '#f0c67488';
@@ -6287,6 +6295,7 @@ function drawOverlay() {
       ctx.strokeRect(p0[0] - k, p0[1] - k, k * 2, k * 2);
     }
   }
+  window.__emptyRings = rings;     // (for tests: the mesh-less objects ringed this frame, before the off-screen cut)
   if (authoring) drawColliders(v);
   if (authoring) drawRegionBoxes(v);
   if (authoring) drawLights(v);
