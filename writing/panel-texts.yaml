@@ -439,13 +439,13 @@ journal:
     offer_book: "{key:Hint} mark the book that knows"
     offer_book_cost: "{key:Hint} mark the book that knows ({n} teja)"
     noted: "The next step is noted in your journal."
-    read_first: "The next step rests on a book not yet read. {key:Hint} marks it."
+    read_first: "The next step rests on an unread book.\n{key:Hint} marks it."
     marked: "Marked: {book}, in {room}."
     cost: "The next step costs {n} teja."
     cost_book: "Marking the book costs {n} teja."
     none: "Every step of this one is noted."
-    all_read: "You have read all this one rests on. Its next step can be noted."
-    no_book: "No book in the house holds what this one needs, yet."
+    all_read: "You have read all it rests on.\nIts next step can be noted."
+    no_book: "No book here holds what it needs, yet."
     nothing: "Nothing here waits on a hint."
     hard: "No hints on Hard."
   leads: "Leads"
@@ -735,7 +735,7 @@ upgrade_panel:
   msg_bought: "{spell}: {upgrade}."
 
 crafting_panel:
-  refine_away: "Teja is refined at the circulation desk, in the Vestibule."
+  refine_away: "Teja is refined at the Vestibule’s desk."
   desk_hover: "refine"
   refine_short: "Refining {n} pamor takes {cost} teja."
   refined: "You fold {cost} teja into {n} pamor."
@@ -855,7 +855,7 @@ endings:
       text: "Spine first. Always spine first."
   ngplus:
     name: "New Game Plus"
-    after_ending: "New Game Plus opens once an ending has been tried."
+    after_ending: "New Game Plus opens after an ending."
     new_run: "New Game Plus, {seed_kind} seed {seed}."
     new_run_plain: "A new game, {seed_kind} seed {seed}."
 

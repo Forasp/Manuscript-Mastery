@@ -1215,7 +1215,7 @@ void hint_cmd(int e, int a, int b) {
         if (lib->difficulty == DIFF_HARD) { say(MSG_INFO, "journal.hint.hard", "No hints on Hard."); return; }
         const int k = next_step(a, e);
         if (k < 0) { say(MSG_INFO, "journal.hint.none", "Nothing more to note for this one."); return; }
-        if (!hint_step_ready(a, e)) { say(MSG_INFO, "journal.hint.read_first", "The next step rests on a book not yet read. [H] marks it."); return; }
+        if (!hint_step_ready(a, e)) { say(MSG_INFO, "journal.hint.read_first", "The next step rests on an unread book.\n[H] marks it."); return; }
         if (!easy) {
             const int price = hint_price(steps_paid(a));
             Amounts cost;
@@ -1233,7 +1233,7 @@ void hint_cmd(int e, int a, int b) {
     if (lib->difficulty == DIFF_HARD) { say(MSG_INFO, "journal.hint.hard", "No hints on Hard."); return; }
     if (next_step(a, e) < 0) { say(MSG_INFO, "journal.hint.nothing", "Nothing here waits on a hint."); return; }
     const int fi = hint_book_fact(a, e);
-    if (fi < 0) { say(MSG_INFO, "journal.hint.all_read", "You have read all this one rests on. Its next step can be noted."); return; }
+    if (fi < 0) { say(MSG_INFO, "journal.hint.all_read", "You have read all it rests on.\nIts next step can be noted."); return; }
     int book = -1;
     {   // (writing 1cf7e036: each step names its books, the ones that teach what it needs: those are what H lights)
         const int k = next_step(a, e);
@@ -1254,7 +1254,7 @@ void hint_cmd(int e, int a, int b) {
         }
     }
     if (book < 0) book = book_teaching(fi, e);
-    if (book < 0) { say(MSG_INFO, "journal.hint.no_book", "No book in the house holds what this one needs, yet."); return; }
+    if (book < 0) { say(MSG_INFO, "journal.hint.no_book", "No book here holds what it needs, yet."); return; }
     if (!easy) {
         Amounts cost;
         cost.add(teja, 3);
@@ -1343,7 +1343,7 @@ void library_cmd(int op, int e, int a, int b, int c, int d) {
     case OP_REFINE: {                                  // teja refines into pamor (GDD §4.5)
         if (catalog().refine_rate <= 0 || a <= 0) break;
         if (!at_circulation_desk(e)) {   // AT THE CIRCULATION DESK ONLY (design ruling, 2026-11-28): there it is the desk's use, or Y's Enter
-            say(MSG_INFO | MSG_IN_MENU, "crafting_panel.refine_away", "Teja is refined at the circulation desk, in the Vestibule.");
+            say(MSG_INFO | MSG_IN_MENU, "crafting_panel.refine_away", "Teja is refined at the Vestibule's desk.");
             break;
         }
         refine_fold(a);
@@ -1693,7 +1693,7 @@ void library_sim_tick(u64) {
             if (it->cat >= 0 && cat.items[it->cat].arrive >= 0 && !(it->flags & IF_ARRIVED)) {
                 if (cond_eval(cat.conds, cat.items[it->cat].arrive, arrivals)) {
                     it->flags |= IF_ARRIVED;
-                    if (cat.items[it->cat].is_book) message(MSG_INFO, "Something has come through the Book Drop.");
+                    if (cat.items[it->cat].is_book) message(MSG_INFO, "Something came through the Book Drop.");
                 } else if (it->mode == IM_LOOSE) shown = false;
             }
             if (shown && it->cat >= 0 && cat.items[it->cat].seasons && it->mode == IM_LOOSE && !(it->flags & IF_READ) &&
