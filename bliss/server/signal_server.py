@@ -34,7 +34,7 @@ those are not errors of the page. 4xx is for misuse (400 malformed, 403 not the 
     GET  {p}/room?code=&build=              {ok, code[, ice_servers]} | {ok: false, error: "no such room" | "full" | "version", ...}
 ice_servers (--ice-servers, a JSON list of RTCIceServer objects) is handed to every host and joiner, whose
 connections then use it in place of the page's own list: STUN for players on different networks, a TURN relay.
-A host gets it again with every /state (as each joiner comes or goes), so a relay's credentials need outlive one
+A host gets it again with every /state (as each joiner comes or goes), so a relay's credentials need to outlive one
 join, not a whole room.
     POST {p}/state   {code, token, players} {ok[, ice_servers]}  (the host: how many are in, for "full")
     POST {p}/close   {code, token}          {ok}           (the host leaving)

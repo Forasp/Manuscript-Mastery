@@ -85,7 +85,7 @@ anywhere; only the peers must share a network.
 shell then uses that list, in place of the page's, for every connection it makes after the answer: the
 host's from `/open` (again when it reopens a room, and on every `/state`, which it posts as each joiner
 comes or goes), a joiner's from `/room`. So a server can hand out STUN for players on different networks
-and a TURN relay whose short-lived credentials are renewed without a new build: they need outlive one join,
+and a TURN relay whose short-lived credentials are renewed without a new build: they need to outlive one join,
 not a whole room. A server that names none leaves the page's own list, and a list the caller passed
 (`opts.iceServers`) is never replaced (`tests/net_signal_client.js`).
 
