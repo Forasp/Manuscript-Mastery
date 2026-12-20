@@ -6252,6 +6252,8 @@ BLISS_EXPORT void bliss_input_pad_axes(int pad, float lx, float ly, float rx, fl
 BLISS_EXPORT void bliss_input_pad_connected(int pad, int on, int family) { g_engine.input().feed_pad_connected(pad, on != 0, family); }
 // a contact: the zone that took it (>= 0) or -1 (free: the shell offers it to the UI next)
 BLISS_EXPORT int bliss_input_touch(unsigned id, int phase, float x, float y) { return g_engine.input().feed_touch(id, u8(phase), x, y); }
+// ...and one the UI declined, to the zones under it (-1: none took it, it stays free)
+BLISS_EXPORT int bliss_input_touch_under(unsigned id, float x, float y) { return g_engine.input().feed_touch_under(id, x, y); }
 BLISS_EXPORT void bliss_input_touch_pointer(int phase, float x, float y) { g_engine.input().feed_touch_pointer(u8(phase), x, y); }
 BLISS_EXPORT int bliss_input_device() { return int(g_engine.input().device()); }
 BLISS_EXPORT void bliss_set_safe_area(float l, float t, float r, float b) { g_safe[0] = l; g_safe[1] = t; g_safe[2] = r; g_safe[3] = b; }

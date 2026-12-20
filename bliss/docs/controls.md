@@ -128,7 +128,13 @@ pressed a button; a game switches its PRESENTATION on `device()` (`world_input_d
 |---|---|---|
 | Gamepad (W3C standard mapping, polled by the shell each frame) | `PadA` `PadB` `PadX` `PadY` `PadLB` `PadRB` `PadLT` `PadRT` `PadView` `PadMenu` `PadLS` `PadRS` `PadUp` `PadDown` `PadLeft` `PadRight`; sticks as `PadLStickUp/Down/Left/Right`, `PadRStick*` | radial deadzone 0.2 (the player may tune it: below), direction codes down past 0.35 and up below 0.25; triggers analog; `PadMenu` takes the Escape path in the shell |
 | Touch, on a game's virtual control | a stick zone emits the codes it names (normally the pad's stick codes); a button zone presses its ACTION | `touch_zone_set` (input.h); a contact belongs to the zone it started in until it lifts |
+| Touch, dragged | none: `touch_drag_x/y`, CSS px over the last frame | a `ZONE_DRAG`; turning a view |
+| Touch, tapped | none: `touch_tap(i)`, where and how many ms it rested | a stick or drag zone with `taps`: nothing moves until the finger has travelled 10 px, and one that lifts before that is a tap. `touch_resting` is a finger still down there: preview what a tap would do |
 | Touch, free | `TouchPoint` (never `MouseLeft`) | offered to the UI first by the shell; free contacts are listed for a game's gestures (`touch_count`, `touch_at`) |
+
+**A zone and the UI.** A contact goes to a zone first, then to the UI. A zone that fills a part of the screen sets `under_ui`:
+it is offered only what the UI declined (`feed_touch_under`), so buttons drawn over it still work. Lay the same drag zone out
+twice and a second finger can tap while the first one drags.
 
 **Analog values.** `value(action)` / `value_in(ctx, action)` is how far the action is pushed
 (a key is 1). `stick(0|1, &x, &y)` is a stick's raw vector after the deadzone, the largest of
