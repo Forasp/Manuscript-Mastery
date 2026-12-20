@@ -57,7 +57,7 @@
         "when": {
           "knows": "levitate"
         },
-        "refuse": "It will not lift, not by hand."
+        "refuse": "It will not lift by hand.\nIt would want Levitate."
       }
     },
     {
@@ -205,7 +205,7 @@
           }
         ]
       },
-      "refuse": "The first iron door is warm to the palm.\nSomething smoulders behind. Renown 11.",
+      "refuse": "The first iron door's plate reads DOUSE.\nWarm; the aisle floods. Renown 11.",
       "text": "The iron door opens on warm air and the red glow of the trenches.",
       "effects": [
         {
@@ -229,7 +229,7 @@
           }
         ]
       },
-      "refuse": "The second iron door will not move.\nSomething too heavy behind. Renown 11.",
+      "refuse": "The second iron door's plate: LEVITATE.\nUnmoving; the aisle floods. Renown 11.",
       "text": "The iron door opens, very heavily.",
       "effects": [
         {
@@ -253,7 +253,7 @@
           }
         ]
       },
-      "refuse": "Frost on the third door's plate: LOOP.\nNothing stays put behind it. Renown 12.",
+      "refuse": "Frost on the third door's plate: LOOP.\nScratched under it: FASTEN. Renown 12.",
       "text": "The iron door opens on snow, indoors.",
       "effects": [
         {

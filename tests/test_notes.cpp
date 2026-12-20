@@ -140,9 +140,14 @@ int test_note_lengths(int* checks, const mm::Catalog& cat) {
             NCHECK(fits(file + " refuse", literal(s, q + 1, nullptr)));
         }
     }
-    std::printf("  notes: %d checked (%d by writing's key) and %d rooms' refusals, cap %d characters a line, two lines\n", notes,
-                keyed, refusals, NOTE_CAP);
+    // and writing's own door lines (look-texts.yaml messages "door.<id>", which a door says before its room's refusal)
+    int doors = 0;
+    for (int i = 0; i < cat.message_count; ++i)
+        if (!std::strncmp(cat.messages[i].key, "door.", 5)) { ++doors; NCHECK(fits(std::string(cat.messages[i].key), cat.messages[i].text)); }
+    std::printf("  notes: %d checked (%d by writing's key), %d rooms' refusals and %d door lines, cap %d characters a line, two lines\n",
+                notes, keyed, refusals, doors, NOTE_CAP);
     NCHECK(refusals >= 40);                                 // the scan found the rooms' refusals
+    NCHECK(doors >= 10 || !cat.message_count);              // and writing's door lines (where writing is in the build)
     NCHECK(notes >= 100 && keyed >= 20);                    // the scan found the game's notes
     // the moment the report showed: a book set down where it came from
     const std::string hands = read_all(src + "/mm_hands.cpp");
