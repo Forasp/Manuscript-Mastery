@@ -347,7 +347,7 @@ static uint32_t g_unwritten_seed = 0, g_unwritten_step = 0;   // the open unwrit
 static int g_unwritten_head = 0, g_unwritten_split = -1;     // its heading's length in g_rich; where a <pagebreak> went in (-1 none)
 static float g_unwritten_ms = 0.f;
 
-// AN UNWRITTEN VOLUME (Reaction Mass, Tim 2026-12-19: "empty besides ... some fluctuating symbols representing the text that
+// AN UNWRITTEN VOLUME (Reaction Mass, the author 2026-12-19: "empty besides ... some fluctuating symbols representing the text that
 // will eventually fill the book"; the room's pedestal says the rest, so the pages carry no note of their own). Lines of
 // symbol-words, the same shape for the same volume; `step` changes a few of them (the view re-sets its text as time passes).
 // (every one in Space Grotesk's own cmap: game core's review read it; Greek capitals but Omega, and ʘ ○ ∴, are not)
