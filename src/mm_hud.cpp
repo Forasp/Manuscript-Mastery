@@ -1171,6 +1171,7 @@ void hud_frame(int, HudState* h, float dt_ms) {
         enum { N_MENU, N_ALM, N_DIAL, N_HAND, N_MARK, N_RNAME, N_RFILL, N_RPROG, N_PERIOD, N_CLOCK, N_DATE, N_RUN, N_PAUSED,
                N_DIFF, N_DIFF_T, N_PAUSE, N_PCARD, N_PTITLE, N_CONTROLS, N_DIV, N_COUNT };
         static int med[6], med_g[6], chip[4], chip_t[4], res[5], res_i[5], res_t[5], res_g[5], pbtn[7], pbtn_t[7];
+        static float res_top[5], res_high[5];                       // the counters' authored tops and heights
         static int res_l[5], alm_edge = -1, med_ring[6];          // round 2 (art-ui's): the counters' words, the almanac's edge, the rings
         static int stamp = -1;
         const int st = hud_stamp();
@@ -1358,7 +1359,6 @@ void hud_frame(int, HudState* h, float dt_ms) {
                     ui(N(N_PAUSED), bliss::UIF_OFFSET_B, -(top + 18.f * gc));
                     // THE COUNTERS UNDER THE RUN LINE (a phone on its side at a large UI scale): grown, the difficulty chip ran down over
                     // the counters' row. The row keeps its authored place while the chip ends above it, and else stands 6 px under it
-                    static float res_top[5], res_high[5];
                     static int res_stamp = -1;
                     if (res_stamp != stamp) {
                         res_stamp = stamp;
@@ -1400,10 +1400,10 @@ void hud_frame(int, HudState* h, float dt_ms) {
 #if defined(MM_HAVE_TEXT_FLOOR)
                 {
                     const float fl = std::fmax(game::world_ui_min_text_floor(), game::world_ui_min_text_px());
+                    // (CSS px per reference px from a counter's own box, 26 tall as authored: the HUD's parent is no UI node to measure)
                     float rr[4];
-                    const int cv = N(N_MENU) >= 0 ? game::W_entities().parent(N(N_MENU)) : -1;
-                    const float s = game::world_ui_scale() > 0.f ? game::world_ui_scale() : 1.f;
-                    if (fl > 0.f && cv >= 0 && game::world_ui_rect(cv, rr) && rr[3] > 0.f) words = 900.f / 1080.f * 17.f * rr[3] / 900.f * s >= fl * 0.98f;
+                    if (fl > 0.f && res[0] >= 0 && res_high[0] > 0.f && game::world_ui_rect(res[0], rr) && rr[3] > 0.f)
+                        words = 900.f / 1080.f * 17.f * rr[3] / res_high[0] >= fl * 0.98f;
                 }
 #endif
                 for (int k = 0; k < 5; ++k) {

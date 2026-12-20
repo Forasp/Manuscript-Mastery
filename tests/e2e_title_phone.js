@@ -114,6 +114,7 @@ const SCALES = [1, 1.6, 2];
             //  capitals, so measured in capitals, which is no narrower)
             const bx = [0, 1, 2, 3].map(j => M._bliss_ui_rect(b, j)), lx = M._bliss_ui_rect(l, 0), per = bx[2] / 116;
             const floor = M._bliss_ui_text_floor ? M._bliss_ui_text_floor() : 0, size = Math.max(900 / 1080 * 17 * per, floor);
+            if (floor > 900 / 1080 * 17 * per * 1.02) { o.push(`HUD Resource ${k}'s word is shown though the floor (${floor} px) draws it larger than authored (${(900 / 1080 * 17 * per).toFixed(1)} px)`); continue; }
             const ctx = document.createElement('canvas').getContext('2d');
             ctx.font = `600 ${size}px "${UTF8ToString(M._bliss_ui_font(l))}"`;
             const end = lx + 8 + ctx.measureText(UTF8ToString(M._bliss_ui_text(l)).toUpperCase()).width;
