@@ -1431,12 +1431,12 @@
   {
    "mesh": "SM_Trapdoor_Shaft",
    "pos": [
-    -8.91,
-    -7.8,
+    -9.81,
+    -6.9,
     0
    ],
-   "yaw": 0,
-   "note": "the undercroft hatch: closed; open = +90 about its hinge X (flag:bag)"
+   "yaw": -90,
+   "note": "the undercroft hatch: closed; open = +90 about its hinge X (flag:bag). Its hinge on the shaft's west edge (#209, art 2026-12-20): open, its leaf stands against the west wall, behind a keeper coming up the turned stair"
   },
   {
    "mesh": "SM_Floor_Stone_2m",
