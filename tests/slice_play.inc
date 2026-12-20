@@ -141,7 +141,8 @@ static void play_check() {
         const float k = 720.f / 1080.f;
         const char* const LINES[] = { "Shelf      [LMB] shelve it here   [RMB] unmark this bookcase", "Shelf      [LMB] shelve it here   [RMB] mark the whole bookcase",
             "The Statistical Account of the Parish of Kilcolm, in the Stewartry of Kirkcudbright, Drawn Up by the Minister from the Answers of the Parishioners, III.15      [LMB] take   [F] read   [RMB] mark the whole bookcase",
-            "Shelf      [X] shelve it here   [D-pad Left] unmark this bookcase" };
+            "Shelf      [X] shelve it here   [D-pad Left] unmark this bookcase",
+            "Click to look around." };                       // (the hint before the first click: on the edge too, the held pill stays at the top)
         int looked = 0, touched = 0, moved = 0;
         for (const char* line : LINES)
             for (float top = -1.f; top < 0.62f; top += top < 0.f ? 1.02f : 0.02f) {
@@ -244,15 +245,23 @@ static void play_check() {
         ticks(3);
         play::held("A Catalogue of the Book-Treasures of the Abbey, XIX      [G] drop   [F] read");
         float foot_band = 0.f;
-        for (const float top : { -1.f, 0.30f, 0.10f }) {
-            play::prompt("Shelf      [LMB] shelve it here", top);
+        for (const float top : { -1.f, 0.30f, 0.10f, -2.f }) {
+            play::prompt(top < -1.5f ? "Click to look around." : "Shelf      [LMB] shelve it here", top < -1.5f ? -1.f : top);
             play::frame(16.f, false, false);
-            const float pill = play::debug_pill_foot(), * q = play::debug_plate();
+            // (the held pill on the bottom edge, the prompt -- "Click to look around." -- just above it, both below the screen's middle
+            //  third: fp-tests at 844x390, UI scale 1.6 and 2, found the pill under the top band, in the middle)
+            const float* pill = play::debug_pill(), * q = play::debug_plate();
             if (const int e = find_object("HUD Resource 0"); e >= 0) foot_band = bliss_ui_rect(e, 1) + bliss_ui_rect(e, 3);
-            std::printf("play, narrow: the pill's foot %.0f, the prompt at %.0f %.0f %.0f %.0f (the marker's top %.2f)\n", pill, q[0], q[1], q[2], q[3], top);
-            CHECK(pill > 200.f);
-            CHECK(q[1] >= pill + 15.f);
-            CHECK(q[1] >= 540.f + 10.f || q[1] + q[3] <= 540.f - 15.f);   // (clear of the crosshair, the design's middle)
+            float ex[3];
+            menu::play_begin(ex); menu::play_end();
+            const float vis_top = -ex[1], vis_bottom = 1080.f + ex[1], third = vis_top + (vis_bottom - vis_top) * 2.f / 3.f;
+            std::printf("play, narrow: the pill at %.0f %.0f %.0f %.0f, the prompt at %.0f %.0f %.0f %.0f, the screen %.0f..%.0f (lower third from %.0f) (the marker's top %.2f)\n",
+                        pill[0], pill[1], pill[2], pill[3], q[0], q[1], q[2], q[3], vis_top, vis_bottom, third, top);
+            CHECK(play::debug_pill_foot() < 0.f);                     // (the chips and cards keep their places under the band)
+            CHECK(pill[1] + pill[3] >= vis_bottom - 20.f);            // the pill on the bottom edge
+            CHECK(q[1] + q[3] <= pill[1] - 4.f && q[1] + q[3] >= pill[1] - 20.f);   // the prompt just above it
+            CHECK(q[1] >= third);                                     // both in the lower third, never the middle
+            CHECK(play::captions_band() * (vis_bottom - vis_top) + vis_top <= q[1] + 1.f);   // the captions above both
             std::printf("play, narrow: the captions' foot at %.3f of the screen\n", play::captions_band());
             CHECK(play::captions_band() > 0.6f && play::captions_band() < 0.95f);   // (above the plate, below the middle)
         }
