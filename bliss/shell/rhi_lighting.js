@@ -106,6 +106,12 @@ const BlissLighting = (() => {
                                // normal, z slope: extra offset texels × tan(light angle), w depth bias (NDC)
       shd2: vec4<f32>,         // x terminator fade (0 off: the face's n·l under which its own shadow fades out),
                                // y 1: the normal maps' cotangent frame with WGSL's y-down sign (0: the old, inverted)
+      // CAMERA-RELATIVE PROJECTION (▸ Far from the origin): vpo = vp × translate(org), made in float64 on the CPU, and
+      // org a point near the eye (snapped). A vertex is projected as vpo × (iPos − org + its offset), never vp × its
+      // world position: float32 loses a world position's last millimetres kilometres out, and the depth order of two
+      // faces a centimetre apart flickered there. Shading (o.w, the lights, fog) stays in world space
+      vpo: mat4x4<f32>,
+      org: vec4<f32>,
     };
     struct Light { posRange: vec4<f32>, color: vec4<f32>, dir: vec4<f32>, misc: vec4<f32> };`;
 
@@ -148,13 +154,12 @@ const BlissLighting = (() => {
 
   // depth only: the sun's cascades and the cube faces
   const WGSL_SHADOW = WGSL_COMMON + /* wgsl */`
-    struct SU { vp: mat4x4<f32> };
+    struct SU { vp: mat4x4<f32>, org: vec4<f32> };   // vp: the light's matrix × translate(org) (▸ Far from the origin)
     @group(0) @binding(0) var<uniform> U: SU;
     @vertex fn vs(@location(0) aPos: vec3<f32>, @location(3) iPos: vec3<f32>, @location(4) iQuat: vec4<f32>,
                   @location(5) iScale: f32, @location(7) iCast: f32, @location(10) iAxis: vec3<f32>) -> @builtin(position) vec4<f32> {
       if ((u32(iCast) & 1u) == 0u) { return vec4<f32>(0.0, 0.0, -2.0, 1.0); }   // bit 0: not a caster, clipped away
-      let w = iPos + qrot(iQuat, aPos * iScale * iAxis);
-      return U.vp * vec4<f32>(w, 1.0);
+      return U.vp * vec4<f32>((iPos - U.org.xyz) + qrot(iQuat, aPos * iScale * iAxis), 1.0);
     }`;
   // ---- SKINNING (2026-11-26, docs/animation.md) --------------------------------------------
   // A skinned mesh carries a second vertex stream: four joints (uint8x4) and four weights
@@ -174,7 +179,7 @@ const BlissLighting = (() => {
       return (PAL[b + j.x] * w.x + PAL[b + j.y] * w.y + PAL[b + j.z] * w.z + PAL[b + j.w] * w.w) * (1.0 / ws);
     }`;
   const WGSL_SHADOW_SKIN = WGSL_COMMON + /* wgsl */`
-    struct SU { vp: mat4x4<f32> };
+    struct SU { vp: mat4x4<f32>, org: vec4<f32> };   // vp: the light's matrix × translate(org) (▸ Far from the origin)
     @group(0) @binding(0) var<uniform> U: SU;
     @group(1) @binding(0) var<storage, read> PAL: array<mat4x4<f32>>;
     ` + WGSL_SKIN_FN + /* wgsl */`
@@ -184,8 +189,7 @@ const BlissLighting = (() => {
       let packed = u32(iCast);
       if ((packed & 1u) == 0u) { return vec4<f32>(0.0, 0.0, -2.0, 1.0); }
       let p = (skinMat(packed, aJ, aW) * vec4<f32>(aPos, 1.0)).xyz;
-      let w = iPos + qrot(iQuat, p * iScale * iAxis);
-      return U.vp * vec4<f32>(w, 1.0);
+      return U.vp * vec4<f32>((iPos - U.org.xyz) + qrot(iQuat, p * iScale * iAxis), 1.0);
     }`;
 
   // one tap of the sun's cascades (no normal offset): the ray march and the particles use it
@@ -195,7 +199,7 @@ const BlissLighting = (() => {
       if (depth > F.split.x) { ci = 1; }
       if (depth > F.split.y) { ci = 2; }
       if (depth > F.split.z) { return 1.0; }
-      let lp = F.casc[ci] * vec4<f32>(wp, 1.0);
+      let lp = F.casc[ci] * vec4<f32>(wp - F.org.xyz, 1.0);
       let uv = vec2<f32>(lp.x * 0.5 + 0.5, 0.5 - lp.y * 0.5);
       if (uv.x < 0.0 || uv.x > 1.0 || uv.y < 0.0 || uv.y > 1.0 || lp.z > 1.0) { return 1.0; }
       return textureSampleCompareLevel(sunShadow, cmp, uv, ci, lp.z - 0.002);
@@ -290,8 +294,11 @@ const BlissLighting = (() => {
       /*SKIN_VS*/
       // per-axis scale (MeshRenderer.scale_x/y/z) on top of the uniform one; the normal takes the
       // inverse transpose of that scale (n / axis), so a box drawn 1 x 3 x 0.2 lights as that box
-      let w = iPos + qrot(iQuat, aPos * iScale * iAxis);
-      o.pos = F.vp * vec4<f32>(w, 1.0);
+      let lw = qrot(iQuat, aPos * iScale * iAxis);
+      // camera-relative (▸ Far from the origin): the position and the varying both, so its screen derivatives (the
+      // face's normal, the normal map's frame) are not of a position rounded to half a millimetre
+      let w = (iPos - F.org.xyz) + lw;
+      o.pos = F.vpo * vec4<f32>(w, 1.0);
       o.n = qrot(iQuat, normalize(aNrm / iAxis));
       o.c = pow(max(iCol, vec3<f32>(0.0)), vec3<f32>(2.2));     // the tint is authored in display space
       o.w = w; o.uv = aUV;
@@ -342,7 +349,7 @@ const BlissLighting = (() => {
       }
       return c;
     }
-    fn sunShadowAt(wp: vec3<f32>, ng: vec3<f32>, depth: f32) -> f32 {
+    fn sunShadowAt(wp: vec3<f32>, ng: vec3<f32>, depth: f32) -> f32 {   // wp: relative to F.org
       var ci = 0;
       if (depth > F.split.x) { ci = 1; }
       if (depth > F.split.y) { ci = 2; }
@@ -506,9 +513,11 @@ const BlissLighting = (() => {
       let sheenC = select(vec3<f32>(0.0), sheenTint * sheenAmt, sheenSet);
       let sheenR = mix(0.3, 0.7, rough);
       let cc = select(0.0, ccV, full); let ccR = clamp(M.extra2.x, 0.03, 1.0);
-      let toEye = F.eye.xyz - i.w;
+      // (i.w is relative to F.org: ▸ Far from the origin)
+      let eyeR = F.eye.xyz - F.org.xyz;
+      let toEye = eyeR - i.w;
       let v = normalize(toEye);
-      let depth = dot(i.w - F.eye.xyz, F.fwd.xyz);
+      let depth = dot(i.w - eyeR, F.fwd.xyz);
       var col = vec3<f32>(0.0);
       var fill = vec3<f32>(0.0);
       var lit = vec3<f32>(0.0);       // the light arriving here, direction-less: what the room around it is lit by
@@ -527,7 +536,7 @@ const BlissLighting = (() => {
       let cnt = min(clusters[ci * ${CL_STRIDE}u], ${CL_STRIDE - 1}u);
       for (var k = 0u; k < cnt; k++) {
         let L = lights[clusters[ci * ${CL_STRIDE}u + 1u + k]];
-        let toL = L.posRange.xyz - i.w;
+        let toL = (L.posRange.xyz - F.org.xyz) - i.w;
         let d = length(toL);
         let r = L.posRange.w;
         if (d >= r) { continue; }
@@ -707,8 +716,9 @@ const BlissLighting = (() => {
       var corners = array<vec2<f32>, 6>(vec2(-1.0,-1.0), vec2(1.0,-1.0), vec2(-1.0,1.0), vec2(-1.0,1.0), vec2(1.0,-1.0), vec2(1.0,1.0));
       let k = corners[vi];
       let size = mix(E[3].z, E[3].w, t) * 0.5;
-      let w = p.pos.xyz + (F.right.xyz * k.x + F.up.xyz * k.y) * size;
-      o.pos = F.vp * vec4<f32>(w, 1.0);
+      let lw = (F.right.xyz * k.x + F.up.xyz * k.y) * size;
+      let w = p.pos.xyz + lw;
+      o.pos = F.vpo * vec4<f32>((p.pos.xyz - F.org.xyz) + lw, 1.0);
       o.uv = k;
       var c = pow(max(mix(E[4].rgb, E[5].rgb, t), vec3<f32>(0.0)), vec3<f32>(2.2));
       let a = mix(E[4].w, E[5].w, t);
@@ -802,8 +812,7 @@ const BlissLighting = (() => {
       let corner = vec3<f32>(select(-0.5, 0.5, ((c & 1u) ^ ((c & 2u) >> 1u)) != 0u), select(-0.5, 0.5, (c & 2u) != 0u),
                              select(-0.5, 0.5, (c & 4u) != 0u));
       let d = decals[ii];
-      let w = d.a.xyz + qrot(d.q, corner * d.b.xyz);
-      var o: VOut; o.pos = F.vp * vec4<f32>(w, 1.0); o.id = ii;
+      var o: VOut; o.pos = F.vpo * vec4<f32>((d.a.xyz - F.org.xyz) + qrot(d.q, corner * d.b.xyz), 1.0); o.id = ii;
       return o;
     }
     @fragment fn fs(i: VOut) -> @location(0) vec4<f32> {
@@ -1285,7 +1294,7 @@ const BlissLighting = (() => {
       A.clusterSB = dev.createBuffer({ size: CL_N * CL_STRIDE * 4, usage: GPUBufferUsage.STORAGE | GPUBufferUsage.COPY_SRC });
       A.shadowUB = dev.createBuffer({ size: 256 * (CASCADES + 6 * SHADOW_SLOTS_MAX), usage: GPUBufferUsage.UNIFORM | GPUBufferUsage.COPY_DST });
       A.shadowBG = dev.createBindGroup({ layout: A.shadowBGL, entries: [
-        { binding: 0, resource: { buffer: A.shadowUB, size: 64 } } ] });
+        { binding: 0, resource: { buffer: A.shadowUB, size: 80 } } ] });
       A.compUB = dev.createBuffer({ size: 240, usage: GPUBufferUsage.UNIFORM | GPUBufferUsage.COPY_DST });
       A.skyUB = dev.createBuffer({ size: 96, usage: GPUBufferUsage.UNIFORM | GPUBufferUsage.COPY_DST });
       A.blurUB = [0, 1].map(() => dev.createBuffer({ size: 16, usage: GPUBufferUsage.UNIFORM | GPUBufferUsage.COPY_DST }));
@@ -2064,6 +2073,25 @@ const BlissLighting = (() => {
   // X: { lights, lightCount, lightStride, env, drawMats, material(c), basis, fovY, time }
   const _vp = m4(), _inv = m4(), _cub = m4(), _cv = m4(), _tmp = m4();
   const _casc = [m4(), m4(), m4()], _splits = [0, 0, 0], _texels = [0, 0, 0];
+  // ---- FAR FROM THE ORIGIN (2026-12-20: a bedroom 7.75 km out flickered, wall panels through their plaster) ----
+  // A vertex's world position is float32: 7.75 km out it is rounded to half a millimetre, and vp × it (a sum of
+  // kilometre-sized products that cancel to a few metres) loses the centimetres two faces' depth order turns on. So
+  // every pass projects RELATIVE to a point near the eye, ORG (the eye snapped to ORG_SNAP m, so it moves seldom):
+  // the CPU makes vp × translate(ORG) in float64 (vpo), the shader projects (iPos − org) + the vertex's offset, which
+  // is exact to a few micrometres. The shadow passes do the same with their own matrices; the mesh pass's position
+  // varying is relative too (its screen derivatives are the face's normal). Lights, fog and the rest stay world.
+  const ORG_SNAP = 64;
+  const ORG = [0, 0, 0], _vpo = m4(), _cascO = [m4(), m4(), m4()], _shO = new Float32Array(20);
+  // out = M × translate(O), in float64 (M column-major, as the engine's matrices are)
+  function shiftM(M, O, out) {
+    for (let r = 0; r < 4; r++) {
+      out[r] = M[r]; out[4 + r] = M[4 + r]; out[8 + r] = M[8 + r];
+      out[12 + r] = M[r] * O[0] + M[4 + r] * O[1] + M[8 + r] * O[2] + M[12 + r];
+    }
+    return out;
+  }
+  // a shadow pass's uniform: its matrix shifted, and the origin (SU)
+  function shadowU(M) { shiftM(M, ORG, _shO); _shO[16] = ORG[0]; _shO[17] = ORG[1]; _shO[18] = ORG[2]; _shO[19] = 1; return _shO; }
   // the mesh (its level) the view drew this frame for an instance, or null: for the outlines
   function drawnMesh(slot) {
     if (slot >= A.nInst || !A.inView[slot]) return null;
@@ -2082,6 +2110,8 @@ const BlissLighting = (() => {
       _vp[c * 4 + 2] = 0.5 * VP[c * 4 + 2] + 0.5 * VP[c * 4 + 3];
     }
     X.vp01 = _vp; X.invert4 = invert4;
+    // (▸ Far from the origin: the shell's, so the outlines it draws over this land on this depth; else the same rule)
+    for (let k = 0; k < 3; k++) ORG[k] = S.org ? S.org[k] : Math.round(EYE[k] / ORG_SNAP) * ORG_SNAP;
     const basis = X.basis, aspect = S.width / Math.max(1, S.height);
     const pf = 1 / Math.tan(X.fovY / 2);
     // ---- 0. every instance: its sphere, its level, whether the view sees it; the room ----
@@ -2168,7 +2198,7 @@ const BlissLighting = (() => {
     } else { _splits[0] = _splits[1] = _splits[2] = -1; A.cascN = 0; }
     fu[64] = sunShadows ? _splits[0] : -1; fu[65] = sunShadows ? _splits[1] : -1; fu[66] = sunShadows ? _splits[2] : -1;
     fu[67] = CFG.cubeSize;
-    for (let i = 0; i < CASCADES; i++) fu.set(_casc[i], 68 + 16 * i);
+    for (let i = 0; i < CASCADES; i++) fu.set(shiftM(_casc[i], ORG, _cascO[i]), 68 + 16 * i);   // (looked up relative)
     fu[116] = _texels[0]; fu[117] = _texels[1]; fu[118] = _texels[2];
     // atmo.w: how far a light shaft is marched — to the room's far side, not past it
     fu[120] = E[19] || 0; fu[121] = X.time; fu[122] = CFG.shaftSteps; fu[123] = room ? roomFar : 1e5;
@@ -2180,7 +2210,9 @@ const BlissLighting = (() => {
     fu[132] = CFG.specAA === 0 ? 0 : 1;                                // specular anti-aliasing
     const SD = A.shadowDiag;                                           // the cube shadow receiver (▸ Shadow acne)
     fu[136] = SD.noff; fu[137] = SD.geo; fu[138] = SD.slopeOff; fu[139] = SD.zbias; fu[140] = SD.fade; fu[141] = SD.tanFix;
-    dev.queue.writeBuffer(A.frameUB, 0, fu, 0, 144);              // to F.shd2
+    fu.set(shiftM(_vp, ORG, _vpo), 144);                               // F.vpo, F.org (▸ Far from the origin)
+    fu[160] = ORG[0]; fu[161] = ORG[1]; fu[162] = ORG[2]; fu[163] = 1;
+    dev.queue.writeBuffer(A.frameUB, 0, fu, 0, 164);              // to F.org
     // the composite: the exposure, and the heat shimmers projected onto the screen
     {
       const cu = A.compU || (A.compU = new Float32Array(60));
@@ -2334,7 +2366,7 @@ const BlissLighting = (() => {
     };
     // ---- 1a. the sun's cascades ----
     if (nCasc) {
-      for (let i = 0; i < nCasc; i++) dev.queue.writeBuffer(A.shadowUB, 256 * i, _casc[i]);
+      for (let i = 0; i < nCasc; i++) dev.queue.writeBuffer(A.shadowUB, 256 * i, shadowU(_casc[i]));
       for (let i = 0; i < nCasc; i++) {
         const p = enc.beginRenderPass({ colorAttachments: [],
           depthStencilAttachment: { view: A.sunLayers[i], depthClearValue: 1, depthLoadOp: 'clear', depthStoreOp: 'store' },
@@ -2346,7 +2378,7 @@ const BlissLighting = (() => {
     } else markEmpty(0);
     // ---- 1b. the cube shadows that are dirty ----
     if (faces.length && cmds) {
-      faces.forEach((fc, k) => dev.queue.writeBuffer(A.shadowUB, 256 * (CASCADES + k), fc.M));
+      faces.forEach((fc, k) => dev.queue.writeBuffer(A.shadowUB, 256 * (CASCADES + k), shadowU(fc.M)));
       faces.forEach((fc, k) => {
         const p = enc.beginRenderPass({ colorAttachments: [],
           depthStencilAttachment: { view: A.cubeLayers[fc.layer], depthClearValue: 1, depthLoadOp: 'clear', depthStoreOp: 'store' },

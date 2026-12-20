@@ -930,6 +930,29 @@ preset and the median kept. The same machine as ▸ What the new shading costs (
   lamp-lit interiors.
 
 
+### Far from the origin: camera-relative projection
+
+A world position is float32 on the GPU. Kilometres from the origin it is rounded to half a millimetre, and
+the view-projection times it (a sum of kilometre-sized products that cancel to a few metres) loses the
+centimetres two faces' depth order turns on. A wall panel 12 mm proud of its plaster flickered through it in a
+room 7.75 km out. So every pass projects relative to a point near the eye:
+
+- **The origin:** the eye snapped to 64 m (`ORG_SNAP`), so it seldom moves. The shell's `S.org`, the same for
+  both lighting models and the outlines drawn over them.
+- **The matrices:** the CPU makes view-projection × translate(origin) in float64 (`shiftM`), and the same for
+  each sun cascade and each cube-shadow face.
+- **The shaders** project `(iPos − org) + the vertex's offset`, never the world position whole: the mesh pass
+  and its depth prepass, the shadow passes, particles, decals, the outlines' mask and the WebGL2 fallback.
+- **The mesh pass's position varying** is relative too, so its screen derivatives (a face's own normal, the
+  normal map's frame) are not those of a position rounded to half a millimetre. Shading adds the origin back
+  where it needs a world position (the eye, the lights).
+- **Everything else stays in world space:** the lights, fog, the regions and the CPU's culling.
+- **Measured** by `tests/probe_far_depth.js` (node, float32 emulated, with and without fused multiply-add, a
+  24-bit depth buffer). With a panel 12 mm proud of a wall, the old projection flips the depth order in 14.5% of
+  samples at 7.75 km and none here. With a 1 mm gap it flipped in 0.9% at 250 m and 16% at 1 km; the
+  camera-relative projection still never flips.
+- **No save or scene changes:** rooms stay where they are; only the drawing changed.
+
 ### Bloom
 
 Both models bloom, with no project setting: a bright pass, a 9-tap blur across and then down
