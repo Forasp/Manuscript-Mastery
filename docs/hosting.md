@@ -5,8 +5,8 @@ The browser version of Manuscript Mastery is played at **https://manuscriptmaste
 only; `www.manuscriptmastery.app` redirects there). It is a static site: the engine's static bundle
 (`bliss/docs/shipping.md`), served by a Cloudflare Worker from static assets: no code runs for any
 game file. The one exception is `/api/*`: `deploy/web/api.js`, which takes the game's anonymous
-play counts and writes them to Workers Analytics Engine (`docs/metrics.md`). Play is single-player
-in the browser.
+play counts and writes them to Workers Analytics Engine (`docs/metrics.md`), and hands out co-op
+room codes (`/api/signal`, `docs/multiplayer.md`).
 
 **"/" is the browser gate, then the game.** The bundle's `index.html` is the engine's browser gate
 (`bliss/shell/gate.html`): a small page that checks the browser can run the engine (WebGPU and
@@ -99,8 +99,11 @@ again, so files are compared by size, not by content, and it deploys nothing.
   they are (cf changes custom domains or routes only when the file lists some). The `workers.dev`
   address is off (`workersDev: false`); the `production` environment's `WEB_URL`, which the smoke
   check reads, is `https://manuscriptmastery.app`. One entrypoint, `api.js`, run first for
-  `/api/*` only, and one binding, `PLAY`, the Analytics Engine dataset `mm_play` (`docs/metrics.md`);
-  no storage, database or other binding, and `tools/check_web_bundle.py` refuses any other.
+  `/api/*` only; one binding, `PLAY`, the Analytics Engine dataset `mm_play` (`docs/metrics.md`);
+  and one export, `SignalRoom`, the Durable Object class that holds one co-op room in memory
+  (`docs/multiplayer.md`). No other storage, database or binding, and `tools/check_web_bundle.py`
+  refuses any other. Two optional Worker secrets, `TURN_KEY_ID` and `TURN_KEY_API_TOKEN` (a
+  Cloudflare Realtime TURN key), turn on the co-op relay; they are set in the dashboard, not in the file.
   Observability off, preview URLs off. It holds no account details:
   those are the `production` environment's secrets.
 - **The deploy token** (`CLOUDFLARE_API_TOKEN`, with `CLOUDFLARE_ACCOUNT_ID`, both secrets of the
@@ -117,4 +120,9 @@ again, so files are compared by size, not by content, and it deploys nothing.
 The host is Workers Paid. Requests for static assets are free and unmetered, and run no code. The
 anonymous play counts (`/api/m`, `docs/metrics.md`) are a few small requests per player an hour,
 far inside the plan's 10 million Worker requests and 10 million Analytics Engine data points a
-month, so the hosting adds nothing beyond the plan's monthly fee. The domain is a yearly registration.
+month, so the hosting adds nothing beyond the plan's monthly fee. Co-op room codes cost a host about
+three small requests a second while its house is open (the engine polls its mailbox every 300 ms),
+each also a Durable Object request; the plan includes a million of those a month (about 80 hours of
+open houses), then $0.15 a million. A room's object stays awake while it is polled, billed as
+duration: the plan's 400,000 GB-seconds are about 880 hours of open houses a month. The TURN relay's first 1,000 GB a month are free, then
+$0.05/GB; a join sends a few MB once, and play itself is tiny. The domain is a yearly registration.
