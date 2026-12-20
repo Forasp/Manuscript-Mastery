@@ -3,8 +3,10 @@
 
 The browser version of Manuscript Mastery is played at **https://manuscriptmastery.app** (HTTPS
 only; `www.manuscriptmastery.app` redirects there). It is a static site: the engine's static bundle
-(`bliss/docs/shipping.md`), served by a Cloudflare Worker that has **no code**, only static assets.
-Nothing runs on the server. Play is single-player in the browser.
+(`bliss/docs/shipping.md`), served by a Cloudflare Worker from static assets: no code runs for any
+game file. The one exception is `/api/*`: `deploy/web/api.js`, which takes the game's anonymous
+play counts and writes them to Workers Analytics Engine (`docs/metrics.md`). Play is single-player
+in the browser.
 
 **"/" is the browser gate, then the game.** The bundle's `index.html` is the engine's browser gate
 (`bliss/shell/gate.html`): a small page that checks the browser can run the engine (WebGPU and
@@ -96,8 +98,10 @@ again, so files are compared by size, not by content, and it deploys nothing.
   this file, so the deploy token needs no permission on the domain, and a deploy leaves them as
   they are (cf changes custom domains or routes only when the file lists some). The `workers.dev`
   address is off (`workersDev: false`); the `production` environment's `WEB_URL`, which the smoke
-  check reads, is `https://manuscriptmastery.app`. No entrypoint, no bindings (no storage,
-  database or anything metered), observability off, preview URLs off. It holds no account details:
+  check reads, is `https://manuscriptmastery.app`. One entrypoint, `api.js`, run first for
+  `/api/*` only, and one binding, `PLAY`, the Analytics Engine dataset `mm_play` (`docs/metrics.md`);
+  no storage, database or other binding, and `tools/check_web_bundle.py` refuses any other.
+  Observability off, preview URLs off. It holds no account details:
   those are the `production` environment's secrets.
 - **The deploy token** (`CLOUDFLARE_API_TOKEN`, with `CLOUDFLARE_ACCOUNT_ID`, both secrets of the
   `production` environment, which admits only `v*` tags) is an account API token with the
@@ -110,5 +114,7 @@ again, so files are compared by size, not by content, and it deploys nothing.
 
 ## Costs
 
-The host is Workers Paid. Requests for static assets are free and unmetered, and no code runs, so
-the hosting adds nothing beyond the plan's monthly fee. The domain is a yearly registration.
+The host is Workers Paid. Requests for static assets are free and unmetered, and run no code. The
+anonymous play counts (`/api/m`, `docs/metrics.md`) are a few small requests per player an hour,
+far inside the plan's 10 million Worker requests and 10 million Analytics Engine data points a
+month, so the hosting adds nothing beyond the plan's monthly fee. The domain is a yearly registration.

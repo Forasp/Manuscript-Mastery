@@ -8,6 +8,7 @@
 #include "mm_world.h"
 #include "mm_menu_frame.h"
 #include "mm_play_text.h"
+#include "mm_metrics.h"
 #include "mm_play_moments.h"
 #include "mm_view.h"
 #include "mm_teach.h"
@@ -1842,6 +1843,7 @@ void hud_frame(int, HudState* h, float dt_ms) {
         }
         play::frame(dt_ms, has_floor, menu_holds_screen());
         moments::frame(dt_ms, v.player, has_floor || menu_holds_screen() || voice_speaking() || hud_prompt_puzzle() >= 0);   // a room's name (art-ui's)
+        metrics::frame(dt_ms, v.player);                      // anonymous play counts (docs/metrics.md)
         g_toast_up = play::messages_up();
     }
 
