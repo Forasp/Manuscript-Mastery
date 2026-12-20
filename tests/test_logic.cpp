@@ -1261,6 +1261,16 @@ static void test_markup() {
     CHECK(std::strstr(rich, "<p=first>Intro <i>it</i> and <b>bold</b>\nline two") != nullptr);   // verse keeps its line
     CHECK(std::strstr(rich, "<p=heading>Head") != nullptr);
     CHECK(std::strstr(rich, "<p=quote>quoted") != nullptr);
+    {   // a text that opens on a number takes no drop cap (Rintoul's Catalogue IV: the cap took the "8" of "8. Poems, chiefly...")
+        char r2[256];
+        markup_to_rich("8. Poems, chiefly in the Scottish dialect\n\n9. Another\n", r2, sizeof(r2));
+        CHECK(std::strstr(r2, "<p=plain>8. Poems") != nullptr && !std::strstr(r2, "<p=first>"));
+        CHECK(std::strstr(r2, "<p=body>9. Another") != nullptr);
+        markup_to_rich("*12* volumes, bound\n", r2, sizeof(r2));
+        CHECK(std::strstr(r2, "<p=plain>") != nullptr && !std::strstr(r2, "<p=first>"));
+        markup_to_rich("Eight poems\n", r2, sizeof(r2));
+        CHECK(std::strstr(r2, "<p=first>Eight") != nullptr);
+    }
     CHECK(std::strstr(rich, "<pagebreak>") != nullptr);
     CHECK(std::strstr(rich, "<p=body>After") != nullptr);
     CHECK(std::strstr(rich, "x &lt; y &amp; z") != nullptr);

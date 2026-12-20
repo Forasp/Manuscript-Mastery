@@ -139,6 +139,10 @@ int shelf_row_step(int item, int dir);
 // (mm_hud.cpp) the page keys past the end of a book read off a shelf: OP_READ along to the next book of the row; false: none
 // (the row's end, a held book). g_open_last: the item that opens at its last page (going back)
 bool read_along(const PlayerState* p, int pe, int dir);
+// THE READING VIEW'S KEYS (mm_play_text's plate along the bottom while a book is held open): what Z and X do now -- a page while there is
+// a spread that way (page: the shown left page, step: 2 a spread, else 1), else the book before/after along the row, else nothing --
+// then [F] close, and [P] pin on Hard. Returns its length
+int reading_keys_line(char* out, int cap, int page, int pages, int step, bool prev_book, bool next_book, bool hard);
 extern int g_open_last;
 bool use_spent(const UseState* u);                             // a thing used as often as it gives: a drawer open, a jar empty
 bool same_bookcase(int slot_a, int slot_b);

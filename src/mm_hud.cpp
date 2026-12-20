@@ -424,6 +424,21 @@ int g_journal_age = 0;                 // frames the journal has been open (its 
 // row of a book read where it stands (mm_hands.cpp shelf_row_step; OP_READ b = 1). The book in the hands never moves on.
 // Going back, the book before opens at its last page: g_open_last is the item to open there
 int g_open_last = -1;
+int reading_keys_line(char* out, int cap, int page, int pages, int step, bool prev_book, bool next_book, bool hard) {
+    int n = 0;
+    out[0] = 0;
+    const auto add = [&](const char* s) {
+        if (n < cap - 1) n += std::snprintf(out + n, size_t(cap - n), "%s%s", n ? "   " : "", s);
+        if (n > cap - 1) n = cap - 1;
+    };
+    if (page > 0) add("[Z] previous page");
+    else if (prev_book) add("[Z] previous book");
+    if (page + step < pages) add("[X] next page");
+    else if (next_book) add("[X] next book");
+    add("[F] close");
+    if (hard) add("[P] pin a passage");
+    return n;
+}
 bool read_along(const PlayerState* p, int pe, int dir) {
     if (!p || p->reading < 0 || p->reading == p->held) return false;
     const int to = shelf_row_step(p->reading, dir);
@@ -820,6 +835,7 @@ void hud_frame(int, HudState* h, float dt_ms) {
     const bool menu_up = menu_holds_screen();
     // (the prompt stands over the crosshair on its plate, clear of the pale marker in the gap aimed at: mm_play_text.cpp)
     const bool has_floor = p->reading >= 0 || v.journal_open || menu_up;
+    if (p->reading < 0) play::reading_keys("");
     set_text(h->target, "");
     // (the view not yet captured, and nothing aimed at: the word to click)
     play::prompt(has_floor ? "" : line[0] ? on_pad(line) : !look_captured() ? "Click to look around." : "", p->held >= 0 ? v.mark_top : -1.f);
@@ -1885,6 +1901,7 @@ void hud_frame(int, HudState* h, float dt_ms) {
 
     bl.mark("hud.9_commonplace");
     // ---- reading ----
+    play::reading_keys("");                                    // (set again below while a book is held open)
     {
         const ItemState* it = state_of<ItemState>(T.item, p->reading);
         const ItemDef* d = (it && it->cat >= 0) ? &catalog().items[it->cat] : nullptr;
@@ -2045,6 +2062,15 @@ void hud_frame(int, HudState* h, float dt_ms) {
                             else sfx(SFX_PAGE);
                             teach(TEACH_first_pages);
                         } else read_along(p, v.player, dir);   // no page left that way: the next book along the shelf
+                    }
+                    {   // THE KEYS ON THE PLATE, as they are after this frame's turns: a page while there are spreads that way, else the book
+                        // along the row (a book read where it stands), else none; then close, and pin on Hard
+                        const bool along = p->reading != p->held;
+                        char keys[192];
+                        reading_keys_line(keys, int(sizeof(keys)), game::world_docview_page(), game::world_docview_page_count(),
+                                          g_reading_spread ? 2 : 1, along && shelf_row_step(p->reading, -1) >= 0,
+                                          along && shelf_row_step(p->reading, 1) >= 0, difficulty_now() == DIFF_HARD);
+                        play::reading_keys(on_pad(keys));
                     }
                     return;
                 }

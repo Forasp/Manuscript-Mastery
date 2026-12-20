@@ -50,7 +50,7 @@ namespace {
 using namespace menu;
 constexpr float MIDDLE = 960.f;
 constexpr Rgb CAP = hex(0x121114);
-std::string g_prompt, g_held, g_tip, g_said;
+std::string g_prompt, g_held, g_tip, g_said, g_read_keys;
 std::vector<Cap> g_caps;                          // (caps)
 float g_screen[3] = { 0.f, 0.f, 1.f };            // the design's left and top edge on the screen, and its scale, this frame
 float g_plate[4] = {};                            // the prompt's plate, as last drawn (tests)
@@ -267,13 +267,12 @@ float g_prompt_a = 1.f;
 // THE AIM'S PROMPT PLATE: its type and size (draw_prompt), and how tall the tallest one stands -- the captions stand above that
 constexpr float P_SIZE = 24.f, P_LINE = 29.f, P_KEYS = 19.f, P_GAP = 22.f, P_PAD = 22.f, P_MOST = 720.f, P_EDGE = 14.f;
 float plate_h(int lines, bool keys) { return 12.f + float(lines) * P_LINE + (keys ? (lines ? 8.f : 0.f) + CAP_H : 0.f) + 14.f; }
-void draw_prompt(const float extra[3]) {
-    const float a = g_prompt_a;
+void draw_prompt(const float extra[3], const std::string& text, float a) {
     if (a < 0.01f) return;
     Line l;
-    split(g_prompt.c_str(), &l);
+    split(text.c_str(), &l);
     for_touch(l);
-    say(g_prompt);
+    say(text);
     // AT THE VERY BOTTOM (the director, 2026-12-20: "WTF is this nonsense blocking my view. Maybe appropriate for the bottom of the
     // screen, but certainly not in the middle of the screen"; then: "that bar should sit at the actual bottom, captions can be closer to
     // the center of the screen"): a compact plate along the screen's bottom edge, centred, the thing's name and its keys. The captions
@@ -307,6 +306,8 @@ void quiet(bool on) { g_quiet = on; }
 bool quieted() { return g_quiet; }
 void held(const char* line) { g_held = line ? line : ""; }
 void tip(const char* line) { g_tip = line ? line : ""; }
+void reading_keys(const char* line) { g_read_keys = line ? line : ""; }
+const char* reading_keys_now() { return g_read_keys.c_str(); }
 void objective(const char* text, const char* count) { g_goal = text ? text : ""; g_goal_count = count ? count : ""; }
 void spell(const char* icon, const char* name, const char* cost, const char* key) {
     g_spell_icon = icon ? icon : ""; g_spell = name ? name : ""; g_spell_cost = cost ? cost : ""; g_spell_key = key ? key : "";
@@ -386,10 +387,14 @@ void frame(float dt_ms, bool page, bool menu) {
     if (!page) {
         if (!g_held.empty()) draw_held(extra);             // (first: on a narrow screen the chips and the cards stand under it)
         draw_chips(extra);
-        if (!g_prompt.empty()) draw_prompt(extra);
+        if (!g_prompt.empty()) draw_prompt(extra, g_prompt, g_prompt_a);
         if (!g_examine.body.empty()) draw_centre(g_examine);
         else if (g_story.left_ms > 0.f) draw_centre(g_story);
         touch_draw(extra);
+    } else if (!menu && !g_read_keys.empty()) {
+        // A BOOK HELD OPEN keeps the plate along the bottom edge, below the book, with the keys that apply now (the same plate, its
+        // captions above it as in play); a full-screen menu over the book has its own keys
+        draw_prompt(extra, g_read_keys, 1.f);
     }
     draw_cards(page, menu, extra);
     play_end();

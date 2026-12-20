@@ -25,6 +25,11 @@ bool messages_up();
 void examine(const char* name, const char* text, int entity);
 // a line of teaching ("" none): a card of the noted kind, alone. tip_waits: not now, something else is up
 void tip(const char* line);
+// THE READING VIEW'S KEYS (the director, 2026-12-20: "while a book is open, we should keep it visible, and have it include the hotkeys for
+// next/previous page/book"): the keys that apply now, "[Z] previous page   [X] next page   [F] close", drawn on the bottom-edge plate while
+// a book is held open; "" for none
+void reading_keys(const char* line);
+const char* reading_keys_now();       // (tests)
 bool tip_waits();
 // the two chips under the room's name: the objective with its count, the spell chosen with its symbol, its cost and its key ("" none)
 void objective(const char* text, const char* count);
