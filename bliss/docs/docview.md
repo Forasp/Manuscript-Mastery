@@ -69,6 +69,10 @@ world_docview_page_mark("page %d of %d");                         // the mark's 
   on a page's half) go through it too. The hook may open another text in place or close the view. A
   drive whose hook did either stops there and returns 1 when a view is open, else 0. One hook at a
   time; `nullptr` takes it away.
+- **The text changed in place:** `world_docview_set_text(markup)` replaces the open view's text and
+  keeps everything else: the layout, the page (or the new text's last, if it is shorter), the place,
+  the sway and the blur. Nothing closes or opens again, and the end hook does not fire. It returns false when no
+  view is open.
 - **Opening at the end:** `world_docview_open` with a page past the last opens at the last spread.
 - **The page mark:** a line of small type (0.72 × the text's size) centred under the text rects, in
   the layout's ink at 80%, multiplied as the text is. It shows only while the text runs to more than one
