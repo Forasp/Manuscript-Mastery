@@ -302,8 +302,8 @@ void voice_frame(float dt_ms, bool message_up) {
         char b[4] = "";
         if (game::world_persist_get("mm.narration.told", b, int(sizeof(b))) <= 0) {
             game::world_persist_set("mm.narration.told", "1");
-            if (game::world_input_device() == game::INPUT_PAD) say(MSG_INFO, "narration.how.pad", "A voice. [View] hushes it; Settings, altogether.");
-            else say(MSG_INFO, "narration.how", "A voice. [Backspace] hushes it; Settings, altogether.");
+            if (game::world_input_device() == game::INPUT_PAD) say(MSG_INFO, "narration.how.pad", "A voice. [View] hushes it.\nSettings turns it off.");
+            else say(MSG_INFO, "narration.how", "A voice. [Backspace] hushes it.\nSettings turns it off.");
         }
     }
 }

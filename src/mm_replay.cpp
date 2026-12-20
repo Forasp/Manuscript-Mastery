@@ -184,7 +184,7 @@ bool replay_save(const char* path) {
 bool replay_play(const char* path, bool load) {
     if (game::world_net_active()) { message(MSG_WARN, "A replay plays alone, not in a session."); return false; }
     const int n = game::world_file_size(path);
-    if (n < int(sizeof(Header))) { message(MSG_WARN, "No replay yet: finish a run and it is kept."); return false; }
+    if (n < int(sizeof(Header))) { message(MSG_WARN, "No replay yet: finish a run first."); return false; }
     g_buf.resize(size_t(n));
     game::world_file_read(path, g_buf.data(), n);
     Header hd;
@@ -194,7 +194,7 @@ bool replay_play(const char* path, bool load) {
         message(MSG_WARN, "That replay cannot be read.");
         return false;
     }
-    if (hd.hz != hz()) { message(MSG_WARN, "That replay ran at %d Hz; this game runs at %d.", int(hd.hz), hz()); return false; }
+    if (hd.hz != hz()) { message(MSG_WARN, "That replay ran at %d Hz, not %d.", int(hd.hz), hz()); return false; }
     g_play.resize(size_t(hd.entries));
     g_play_checks.resize(size_t(hd.checks));
     const unsigned char* r = g_buf.data() + sizeof(Header);

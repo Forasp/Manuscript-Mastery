@@ -61,8 +61,8 @@ void bag_put_held(PlayerState* p, int pe) {
     if (!item_can_bag(item, pe)) {
         // writing's lines (look-texts.yaml messages; "{book}": the held volume's short title, its numeral dropped)
         const bool flees = d && d->curse >= 0 && catalog().curses[d->curse].kind == CK_FLEE;
-        const char* line = flees ? catalog().message_text("bag_refuses_flees", "{book} won't go in the bag.")
-                                 : catalog().message_text("bag_refuses_recursive", "{book} won't go in the bag.");
+        const char* line = flees ? catalog().message_text("bag_refuses_flees", "It slips out of the bag.")
+                                 : catalog().message_text("bag_refuses_recursive", "It won't go in the bag.");
         char title[160];
         std::snprintf(title, sizeof(title), "%s", d ? d->name : "It");
         if (d && d->book_hash) if (char* cut = std::strrchr(title, ',')) *cut = 0;    // "<title>, II" -> "<title>"
@@ -243,7 +243,7 @@ void cast_effect(PlayerState* p, int pe, const SpellDef* s, int target) {
         }
         ItemState* it = item_of(target);
         if (!it || it->mode == IM_HELD || it->mode == IM_BAGGED || !within(target)) { message(MSG_WARN, "Recall finds nothing to send."); return; }
-        if (!(it->flags & IF_IDENTIFIED)) { message(MSG_WARN, "You must know a book before you can send it home."); return; }
+        if (!(it->flags & IF_IDENTIFIED)) { message(MSG_WARN, "It does not answer Recall."); return; }
         const ItemDef* d = it->cat >= 0 ? &catalog().items[it->cat] : nullptr;
         auto& comps = game::W_comps();
         int home = -1;
@@ -256,7 +256,7 @@ void cast_effect(PlayerState* p, int pe, const SpellDef* s, int target) {
                 const SlotRule* rule = slot_rule(ss->rule_idx);
                 if (ss->occupant < 0 && d && rule && slot_rule_accepts(*rule, catalog(), *d) && in_world(se) && slot_fits(se, target)) home = se;
             }
-        if (home < 0) { message(MSG_WARN, "It has no empty place to go home to."); return; }
+        if (home < 0) { message(MSG_WARN, "It has nowhere to go."); return; }
         if (!spend_cast(pr.cost)) { message(MSG_WARN, "Recall needs more %s.", pr.cost.n ? catalog().ledger.name[pr.cost.key[0]] : ""); return; }
         hands_shelve(pe, target, home);
         return;
@@ -319,10 +319,7 @@ void cast_effect(PlayerState* p, int pe, const SpellDef* s, int target) {
                             const ItemDef* od = def_of_item(ot);
                             if (od && od->book_hash == d->book_hash) ot->flags |= IF_DISPELLED;
                         }
-                    char work[160];
-                    std::snprintf(work, sizeof(work), "%s", d->name);
-                    if (d->book_hash) if (char* cut = std::strrchr(work, ',')) *cut = 0;
-                    message(MSG_INFO, "%s cools, for good.", work);
+                    message(MSG_INFO, "The heat goes out of it.");
                 }
                 return;
             }
@@ -360,10 +357,7 @@ void cast_effect(PlayerState* p, int pe, const SpellDef* s, int target) {
                         item_quiet(comps.instance_entity(u32(T.item), j), 0);
                     }
                 }
-                char work[160];                            // the work's title ("<title>, II" -> "<title>")
-                std::snprintf(work, sizeof(work), "%s", d->name);
-                if (d->book_hash) if (char* cut = std::strrchr(work, ',')) *cut = 0;
-                message(MSG_INFO, "%s is quiet for good.", work);
+                message(MSG_INFO, "It goes quiet.");
             }
         }
         message(MSG_INFO, s->effect == SE_FASTEN ? "It is fastened where it lies (%ds)." : s->effect == SE_WARD ? "The curse sleeps under your ward (%ds)." : "It cools (%ds).",
@@ -434,7 +428,7 @@ void cast_effect(PlayerState* p, int pe, const SpellDef* s, int target) {
         if (slot < 0 || !in_world(slot) || !within(slot)) { message(MSG_WARN, "Mark Shelf finds no shelf."); return; }
         // (a case with a place for each thing, the Register Case's numbered slots: its order is the puzzle's to find, so nothing is marked)
         if (const SlotRule* r = slot_rule(state_of<SlotState>(T.slot, slot)->rule_idx); !r || r->kind != RULE_SHELF) {
-            say(MSG_WARN, "mark_not_a_shelf", "Each place here is kept for one thing. Mark Shelf works on the library's shelves.");
+            say(MSG_WARN, "mark_not_a_shelf", "Mark Shelf finds no shelf.");
             return;
         }
         const int next = mark_next(p, slot);
@@ -467,7 +461,7 @@ void cast_effect(PlayerState* p, int pe, const SpellDef* s, int target) {
         p->hoist_slots = extra;
         p->bag_slots += extra;
         p->hoist = T10(pr.duration > 0 ? pr.duration : 1200);
-        message(MSG_INFO, "Room for %d more, floating at your shoulder (%ds).", extra, int(p->hoist / game::world_sim_hz()));
+        message(MSG_INFO, "Room for %d more, floating (%ds).", extra, int(p->hoist / game::world_sim_hz()));
         return;
     }
     default: return;
@@ -686,7 +680,7 @@ void possession_tick(PlayerState* p, int pe) {
         p->drive_s = walk && !c->toward[0] ? i32(possess_rng(p, pe, 2) % 1001u) - 500 : 0;
         p->drive_turn = walk ? i32(possess_rng(p, pe, 3) % 0x02000000u) - 0x01000000 : 0;
         if (p->gentle) { p->drive_f = p->drive_s = p->drive_turn = 0; message(MSG_CURSE, "The book tugs in your hand."); }
-        else message(MSG_CURSE, "The book walks you off on an errand of its own.");   // (writing 7cf9d16f: the book's, not yours)
+        else message(MSG_CURSE, "The book pulls you along.");   // (writing 7cf9d16f: the book's, not yours)
         sfx(SFX_POSSESS);
         sfx_event("possession.loop");                    // held under the episode; possession.end stops it
         if (c->phased)                                   // the Lodestone's own flavour of the phase (audio_cues closed.lodestone.*)
@@ -789,10 +783,10 @@ void collate_into(PlayerState* ex, int ex_e, PlayerState* copy, int copy_e) {
         char gains[320] = "";
         int g = 0;
         const char* parts[2] = { learned ? cat.message_text("copy_gain_learned", "what it learned") : nullptr,
-                                 n_over ? cat.message_text("copy_gain_spilled", "and what your bag could not hold, at your feet") : nullptr };
+                                 n_over ? cat.message_text("copy_gain_spilled", "the overflow at your feet") : nullptr };
         for (const char* part : parts)
             if (part) g += std::snprintf(gains + g, sizeof(gains) - size_t(g), "%s%s", g ? ", " : ": ", part);
-        say(MSG_INFO, "copy_collated", "The fair copy is collated into you{gains}.", "{gains}", gains);
+        say(MSG_INFO, "copy_collated", "The copy folds back into you{gains}.", "{gains}", gains);
     }
 }
 
