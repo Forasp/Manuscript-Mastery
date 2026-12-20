@@ -70,6 +70,16 @@ const SCALES = [1, 1.6, 2];
     await H.evaluate(() => Module._bliss_ui_set_player_scale(1));
     await H.setViewportSize({ width: 390, height: 844 }); await game.frames(H, 20); await H.waitForTimeout(300);
     await H.screenshot({ path: path.join(SHOTS, '390x844_upright.png') });
+    {
+      const nids = await game.ids(H, [0, 1, 2, 3, 4, 5].map(k => `Title Row ${k} Note`));
+      const cut = await off(ROWS, 390, 844);
+      for (const [n, e] of Object.entries(nids)) {
+        if (e == null || !(await game.shown(H, e))) continue;
+        const [x, y, bw, bh] = await H.evaluate(e => [0, 1, 2, 3].map(k => Module._bliss_ui_rect(e, k)), e);
+        if (x < 0 || x + bw > 390.5) cut.push(`${n} at [${[x, y, bw, bh].map(v => Math.round(v)).join(',')}]`);
+      }
+      if (!cut.length) r.ok('390x844 upright: the rows and their notes are on the screen'); else r.fail(`390x844 upright: off the screen: ${cut.join('; ')}`);
+    }
     // IN PLAY, THE TOP BAND: a new game begun, and at each size and scale the run line's difficulty chip clear of the counters'
     // row (the task line under the room's chips is drawn, not a node: the pictures show it)
     await H.setViewportSize({ width: 1280, height: 720 }); await game.frames(H, 10);
@@ -80,6 +90,8 @@ const SCALES = [1, 1.6, 2];
     await H.waitForTimeout(3000); await game.frames(H, 30);
     const band = await game.ids(H, ['HUD Difficulty Chip', 'HUD Run Line', 'HUD Resource 0', 'HUD Resource 1', 'HUD Resource 2', 'HUD Resource 3', 'HUD Resource 4',
                                     'HUD Room Chip 0', 'HUD Room Chip 1', 'HUD Room Chip 2', 'HUD Room Chip 3']);
+    const wids = await game.ids(H, [0, 1, 2, 3, 4].flatMap(k => [`HUD Resource ${k}`, `HUD Resource ${k} Label`]));
+    const words = [0, 1, 2, 3, 4].flatMap(k => [wids[`HUD Resource ${k}`], wids[`HUD Resource ${k} Label`]]);
     const box = e => H.evaluate(e => [0, 1, 2, 3].map(k => Module._bliss_ui_rect(e, k)), e);
     const meet = (a, b) => a[0] < b[0] + b[2] && b[0] < a[0] + a[2] && a[1] < b[1] + b[3] && b[1] < a[1] + a[3];
     for (const s of [1, 1.6, 2]) {
@@ -93,6 +105,16 @@ const SCALES = [1, 1.6, 2];
         for (const a of above)
           for (let k = 0; k < 5; k++) if (meet(await box(band[a]), await box(band[`HUD Resource ${k}`]))) hit.push(`${a} over HUD Resource ${k}`);
         if (!hit.length) r.ok(`${tag}: the run line, its difficulty chip and the room's chips are clear of the counters`); else r.fail(`${tag}: ${hit.join('; ')}`);
+        // each counter's count and word inside its own box (the boxes are 116 reference px wide; a word that would not fit is not shown)
+        const spill = await H.evaluate(rs => { const M = Module, o = [];
+          for (let k = 0; k < 5; k++) {
+            const b = rs[2 * k], l = rs[2 * k + 1];
+            if (b == null || l == null || M._bliss_ui_get(l, 0) < 0.5) continue;
+            const bx = [0, 1, 2, 3].map(j => M._bliss_ui_rect(b, j)), lx = M._bliss_ui_rect(l, 0), per = bx[2] / 116;
+            const end = lx + 8 + M._bliss_ui_text_width(l) * per;
+            if (end > bx[0] + bx[2] + 1) o.push(`HUD Resource ${k}'s word ends at ${Math.round(end)}, its box at ${Math.round(bx[0] + bx[2])}`);
+          } return o; }, words);
+        if (!spill.length) r.ok(`${tag}: every counter's words inside its box`); else r.fail(`${tag}: ${spill.join('; ')}`);
         if (s !== 1 || w === 844) await H.screenshot({ path: path.join(SHOTS, `play_${w}x${h}_scale${String(s).replace('.', '')}.png`) });
       }
     }

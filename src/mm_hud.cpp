@@ -1393,13 +1393,10 @@ void hud_frame(int, HudState* h, float dt_ms) {
                 const bool begun = rlib && rlib->tick_count > game::world_sim_hz() / 2;      // (a new game's first stores are no gain)
                 // (a small screen's text floor draws the counters larger than their boxes were made for, and "1 CANDLE" ran into
                 //  "1 LAMP OIL": where any count and its word no longer fit in its box, every word goes, and the icons say which is which)
-                const float fs = 900.f / 1080.f * 17.f, grow = hud_text_grow(N(N_MENU), fs);
+                // (measured as the engine draws them, the floor included: world_ui_text_width; the last frame's words, the same but for a count's new digit)
                 bool words = true;
-                for (int k = 0; k < 5 && words; ++k) if (res[k] >= 0 && res_l[k] >= 0) {
-                    const int key = ledger_key(cat.ledger, RESOURCES[k]);
-                    char t[24];
-                    std::snprintf(t, sizeof(t), "%d", int(key >= 0 ? ledger_balance(key) : 0));
-                    const float need = 24.f + (menu::width_of(t, fs, menu::DISPLAY) + menu::width_of(k == 3 ? "lamp oil" : RESOURCES[k], fs, menu::DISPLAY)) * grow + 12.f;
+                for (int k = 0; k < 5 && words; ++k) if (res[k] >= 0 && res_l[k] >= 0 && res_t[k] >= 0) {
+                    const float need = 24.f + game::world_ui_text_width(res_t[k]) + 6.f + game::world_ui_text_width(res_l[k]) + 14.f;
                     words = need <= -game::world_ui_get(res[k], bliss::UIF_OFFSET_R) - game::world_ui_get(res[k], bliss::UIF_OFFSET_L);
                 }
                 for (int k = 0; k < 5; ++k) {
@@ -1411,7 +1408,7 @@ void hud_frame(int, HudState* h, float dt_ms) {
                         set_text(res_t[k], t);
                         const char* word = k == 3 ? "lamp oil" : RESOURCES[k];
                         set_text(res_l[k], word);
-                        game::world_ui_set(res_l[k], bliss::UIF_OFFSET_L, 24.f + menu::width_of(t, fs, menu::DISPLAY) * grow + 6.f);
+                        game::world_ui_set(res_l[k], bliss::UIF_OFFSET_L, 24.f + std::fmax(game::world_ui_text_width(res_t[k]), menu::width_of(t, 900.f / 1080.f * 17.f, menu::DISPLAY)) + 6.f);
                         game::world_ui_set(res_l[k], bliss::UIF_VISIBLE, words ? 1.f : 0.f);
                     } else {
                         std::snprintf(t, sizeof(t), "%d  %s", int(have), k == 3 ? "lamp oil" : RESOURCES[k]);
@@ -1889,6 +1886,13 @@ void hud_frame(int, HudState* h, float dt_ms) {
                         const float t = top + step * float(i);
                         game::world_ui_set(rows[vis[i]], bliss::UIF_OFFSET_T, t);
                         game::world_ui_set(rows[vis[i]], bliss::UIF_OFFSET_B, -(t + ROW_H));
+                    }
+                    // (a window held upright, narrower than a row: the rows end at the margin, and the notes beside them -- "after an
+                    //  ending is tried", "Day 3 · Autumn" -- would run off the edge or over the row's name, so they are not shown)
+                    const bool room = Wr - M >= 566.7f;
+                    for (int k = 0; k < 7; ++k) {
+                        if (rows[k] >= 0) game::world_ui_set(rows[k], bliss::UIF_OFFSET_R, -(room ? 566.7f : std::fmax(300.f, Wr - M)));
+                        if (row_n[k] >= 0) game::world_ui_set(row_n[k], bliss::UIF_VISIBLE, room ? 1.f : 0.f);
                     }
                     // a panel at (x, y) w x h as authored, brought on screen: up, then in from the right
                     auto place = [&](int e, float x, float y, float w, float h) {
