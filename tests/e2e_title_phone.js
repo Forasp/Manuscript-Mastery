@@ -70,6 +70,30 @@ const SCALES = [1, 1.6, 2];
     await H.evaluate(() => Module._bliss_ui_set_player_scale(1));
     await H.setViewportSize({ width: 390, height: 844 }); await game.frames(H, 20); await H.waitForTimeout(300);
     await H.screenshot({ path: path.join(SHOTS, '390x844_upright.png') });
+    // IN PLAY, THE TOP BAND: a new game begun, and at each size and scale the run line's difficulty chip clear of the counters'
+    // row (the task line under the room's chips is drawn, not a node: the pictures show it)
+    await H.setViewportSize({ width: 1280, height: 720 }); await game.frames(H, 10);
+    await clickOn('Title Row 1');
+    if (!(await until(() => shown('Title Card'), 60))) throw new Error('New Game did not open the card');
+    await H.keyboard.press('Enter');
+    if (!(await until(async () => !(await shown('Title')), 900))) throw new Error('the game did not start');
+    await H.waitForTimeout(3000); await game.frames(H, 30);
+    const band = await game.ids(H, ['HUD Difficulty Chip', 'HUD Run Line', 'HUD Resource 0', 'HUD Resource 1', 'HUD Resource 2', 'HUD Resource 3', 'HUD Resource 4']);
+    const box = e => H.evaluate(e => [0, 1, 2, 3].map(k => Module._bliss_ui_rect(e, k)), e);
+    const meet = (a, b) => a[0] < b[0] + b[2] && b[0] < a[0] + a[2] && a[1] < b[1] + b[3] && b[1] < a[1] + a[3];
+    for (const s of [1, 1.6, 2]) {
+      await H.evaluate(v => Module._bliss_ui_set_player_scale(v), s);
+      for (const [w, h] of SIZES) {
+        const tag = `in play, ${w}x${h} at UI scale ${s}`;
+        await H.setViewportSize({ width: w, height: h }); await game.frames(H, 20); await H.waitForTimeout(300); await game.frames(H, 6);
+        const hit = [];
+        for (const a of ['HUD Difficulty Chip', 'HUD Run Line'])
+          for (let k = 0; k < 5; k++) if (meet(await box(band[a]), await box(band[`HUD Resource ${k}`]))) hit.push(`${a} over HUD Resource ${k}`);
+        if (!hit.length) r.ok(`${tag}: the run line and its difficulty chip are clear of the counters`); else r.fail(`${tag}: ${hit.join('; ')}`);
+        if (s !== 1 || w === 844) await H.screenshot({ path: path.join(SHOTS, `play_${w}x${h}_scale${String(s).replace('.', '')}.png`) });
+      }
+    }
+    await H.evaluate(() => Module._bliss_ui_set_player_scale(1));
   } catch (e) {
     r.fail('the run stopped: ' + (e && e.stack || e));
   } finally {

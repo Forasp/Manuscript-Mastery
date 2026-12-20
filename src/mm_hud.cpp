@@ -1356,6 +1356,22 @@ void hud_frame(int, HudState* h, float dt_ms) {
                     ui(N(N_RUN), bliss::UIF_OFFSET_R, edge + dw + 6.f); ui(N(N_RUN), bliss::UIF_OFFSET_L, -edge - dw - 6.f - rw);
                     ui(N(N_PAUSED), bliss::UIF_OFFSET_R, edge + dw + 10.f + rw); ui(N(N_PAUSED), bliss::UIF_OFFSET_L, -edge - dw - 10.f - rw - pw);
                     ui(N(N_PAUSED), bliss::UIF_OFFSET_B, -(top + 18.f * gc));
+                    // THE COUNTERS UNDER THE RUN LINE (a phone on its side at a large UI scale): grown, the difficulty chip ran down over
+                    // the counters' row. The row keeps its authored place while the chip ends above it, and else stands 6 px under it
+                    static float res_top[5], res_high[5];
+                    static int res_stamp = -1;
+                    if (res_stamp != stamp) {
+                        res_stamp = stamp;
+                        for (int k = 0; k < 5; ++k) if (res[k] >= 0) {
+                            res_top[k] = game::world_ui_get(res[k], bliss::UIF_OFFSET_T);
+                            res_high[k] = -game::world_ui_get(res[k], bliss::UIF_OFFSET_B) - res_top[k];   // (the bottom is measured inward)
+                        }
+                    }
+                    const float under = top + 18.f * gc + 6.f;
+                    for (int k = 0; k < 5; ++k) if (res[k] >= 0) {
+                        const float t = std::fmax(res_top[k], under);
+                        ui(res[k], bliss::UIF_OFFSET_T, t); ui(res[k], bliss::UIF_OFFSET_B, -(t + res_high[k]));
+                    }
                 }
             }
             // the resources: teja, pamor, candle, lamp oil, renown
