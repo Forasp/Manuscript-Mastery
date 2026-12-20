@@ -127,7 +127,7 @@ void for_touch(Line& l) {
 }
 
 // A NARROW SCREEN (a phone, or a large UI scale): under about 1500 design px across, the top band cannot hold the medallions, the held
-// pill and the almanac side by side. The corners keep their places and the pill drops under them, centred; the prompt keeps below it
+// pill and the almanac side by side. The corners keep their places (the held pill and the prompt are on the bottom edge on every screen)
 bool narrow(const float extra[3]) { return 1920.f + 2.f * extra[0] < 1500.f; }
 // THE AIM'S PROMPT PLATE: its type and size (draw_prompt), and how tall the tallest one stands -- the captions stand above that
 constexpr float P_SIZE = 24.f, P_LINE = 29.f, P_KEYS = 19.f, P_GAP = 22.f, P_PAD = 22.f, P_MOST = 720.f, P_EDGE = 14.f;
@@ -142,11 +142,10 @@ void draw_held(const float extra[3]) {
     for_touch(l);
     say(g_held);
     constexpr float SIZE = 23.f, KEYS = 20.f, GAP = 24.f, PAD = 26.f, HIGH = P_PILL, MOST = 760.f;
-    // A NARROW SCREEN (a phone, a large UI scale): on the bottom edge, and the aim's prompt ("Click to look around.") stacks just above it
-    // (fp-tests at 844x390, UI scale 1.6 and 2: under the top band it stood at 165-195 and 245-285 of 390, in the middle -- the
-    // director's "certainly not in the middle of the screen"). Else at the top, between the corners
-    const bool low = narrow(extra);
-    const float TOP = low ? 1080.f + extra[1] - P_EDGE - HIGH : 32.f - extra[1];   // (from the screen's edge, wherever the layer's scale puts it)
+    // ON THE BOTTOM EDGE, every screen (the director: "this awkward controls bar ... moved to the bottom"; the held pill is a key bar too):
+    // the aim's prompt ("Click to look around.") stacks just above it, the captions above both. (On a phone it had stood under the top
+    // band, in the middle of the screen: fp-tests at 844x390, 165-195 and 245-285 of 390 at UI scale 1.6 and 2)
+    const float TOP = 1080.f + extra[1] - P_EDGE - HIGH;   // (from the screen's edge, wherever the layer's scale puts it)
     g_pill_foot = -1.f;                                   // (the chips and cards keep their places under the band)
     float keys = 0.f;
     for (int i = 0; i < l.key_count; ++i) keys += GAP + key_width(l.keys[i], KEYS);
@@ -285,8 +284,8 @@ void draw_prompt(const float extra[3], const std::string& text, float a, bool ov
     for (int i = 0; i < n; ++i) tw = std::fmax(tw, width_of(t[i].c_str(), P_SIZE));
     const float w = std::fmin(P_MOST, std::fmax(tw, kw) + 2 * P_PAD);
     const float h = plate_h(n, l.key_count > 0);
-    // (a narrow screen with something in the hands: the held pill has the bottom edge, and this stands just above it)
-    const float bottom = 1080.f + extra[1] - (over_pill && narrow(extra) ? P_PILL + P_STACK : 0.f);
+    // (something in the hands, its pill drawn: it has the bottom edge, and this stands just above it)
+    const float bottom = 1080.f + extra[1] - (over_pill ? P_PILL + P_STACK : 0.f);
     const float y = bottom - P_EDGE - h;
     const float x = MIDDLE - w / 2.f;
     constexpr float SIZE = P_SIZE, LINE = P_LINE, KEYS = P_KEYS, GAP = P_GAP;
@@ -407,9 +406,9 @@ const char* debug_text() { return g_said.c_str(); }
 const float* debug_plate() { return g_plate; }
 bool narrow_now() { return narrow(g_screen); }
 float captions_band() {          // the captions' foot, as a part of the screen's height: just above the tallest prompt plate
-    // (a narrow screen: the prompt may stand above the held pill on the edge, and the captions above both)
+    // (the prompt may stand above the held pill on the edge: the captions above both, held or not, so they never jump)
     const float top = -g_screen[1], bottom = 1080.f + g_screen[1],
-                plate_top = bottom - P_EDGE - plate_h(2, true) - (narrow(g_screen) ? P_STACK + P_PILL : 0.f) - 10.f;
+                plate_top = bottom - P_EDGE - plate_h(2, true) - P_STACK - P_PILL - 10.f;
     const float f = (plate_top - top) / (bottom - top);
     return f > 0.6f && f < 1.f ? f : 0.86f;
 }

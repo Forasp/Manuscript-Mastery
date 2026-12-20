@@ -166,7 +166,6 @@ static void play_check() {
                         clear_of(nm, bliss_ui_rect(e, 0) / k, bliss_ui_rect(e, 1) / k, 10.f + wide, bliss_ui_rect(e, 3) / k);
                     }
                 clear_of("the +1", bliss_ui_rect(E("HUD Resource 0"), 0) / k, bliss_ui_rect(E("HUD Resource 0"), 1) / k, 60.f, 56.f);
-                clear_of("the held thing's pill", 580.f, 32.f, 760.f, 62.f);
                 clear_of("a message card", 1450.f, 272.f, 430.f, 300.f);
                 CHECK(q[0] >= 0.f && q[0] + q[2] <= 1920.f);
                 CHECK(q[1] >= 720.f);                       // (the bottom third: never over the middle of the screen -- the director, 2026-12-20)
@@ -175,6 +174,22 @@ static void play_check() {
             }
         std::printf("play: the prompt's plate in %d places, %d off the middle, %d touching something\n", looked, moved, touched);
         CHECK(looked > 100 && moved == 0 && touched == 0);   // (centred low, wherever the pale book stands, and clear of everything)
+        // ---- SOMETHING IN THE HANDS, on a wide screen too (the director: the controls bars at the bottom; the held pill is one): its pill on
+        //      the bottom edge, the prompt -- or the hint -- just above it, the captions above both, nothing with keys at the top ----
+        play::held("A Letter of Appointment      [LMB] set down   [G] drop   [F] read");
+        for (const char* line : { "Click to look around.", LINES[0], LINES[2] }) {
+            play::prompt(line, -1.f);
+            play::frame(16.f, false, false);
+            const float* pl = play::debug_pill(), * q = play::debug_plate();
+            std::printf("play, held: the pill at %.0f %.0f %.0f %.0f, the prompt at %.0f %.0f %.0f %.0f, the captions' foot %.0f\n",
+                        pl[0], pl[1], pl[2], pl[3], q[0], q[1], q[2], q[3], play::captions_band() * 1080.f);
+            CHECK(pl[1] + pl[3] >= 1080.f - 20.f && pl[1] >= 720.f);           // the pill on the bottom edge
+            CHECK(q[1] + q[3] <= pl[1] - 4.f && q[1] + q[3] >= pl[1] - 20.f);   // the prompt just above it
+            CHECK(q[1] >= 720.f);                                              // both in the bottom third
+            CHECK(play::captions_band() * 1080.f <= q[1]);                     // the captions above both
+            CHECK(std::fabs(pl[0] + pl[2] / 2.f - 960.f) < 1.f && std::fabs(q[0] + q[2] / 2.f - 960.f) < 1.f);
+        }
+        play::held("");
         // ---- the keys drawn, as a finger finds them: on the plate, in screen pixels, named as they were written ----
         play::prompt("Shelf      [LMB] shelve it here   [RMB] unmark it", -1.f);
         play::frame(16.f, false, false);
