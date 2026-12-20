@@ -371,7 +371,7 @@ void UiSystem::init(EntityPool* entities, ComponentSystem* comps, DataTable* tab
     g_ta = ta_;
     ta_focus_was_ = -1;
     exclusive_ = -1;
-    beside_ = -1;
+    beside_ = beside_for_ = -1;
     g_ui_table = table;
     ents_ = entities;
     comps_ = comps;
@@ -557,7 +557,7 @@ void UiSystem::clear() {
     press_latch_ = fpress_ = -1;
     ta_focus_was_ = -1;
     exclusive_ = -1;
-    beside_ = -1;
+    beside_ = beside_for_ = -1;
     ev_head_ = ev_tail_ = 0;
     n_solved_ = 0;
 }
@@ -766,7 +766,7 @@ void UiSystem::set_focus(int e) {
     // Only a UiInput can hold focus, and only while it is actually reachable:
     // focusing a hidden or deactivated field would swallow every keystroke
     // with nothing on screen to show for it.
-    if (!valid(e) || !focusable(e) || !visible_chain(e)) return;
+    if (!valid(e) || !focusable(e) || !visible_chain(e) || in_beside(e)) return;
     if (UiTextAreaState* ta = ta_state(e)) {
         // a text area keeps its caret when focus comes back (the shell places it from a click),
         // brought into view
@@ -1285,7 +1285,7 @@ void UiSystem::solve(float vw, float vh) {
     if (!comps_) return;
     const float viewport[4] = { 0, 0, vw, vh };
     if (exclusive_ >= 0 && !(valid(exclusive_) && comps_->has(u32(t_canvas_), exclusive_))) exclusive_ = -1;
-    if (beside_ >= 0 && !(valid(beside_) && comps_->has(u32(t_canvas_), beside_))) beside_ = -1;
+    if (beside_ >= 0 && (!(valid(beside_) && comps_->has(u32(t_canvas_), beside_)) || exclusive_ != beside_for_)) beside_ = -1;   // (it ends with its exclusive canvas)
     // one canvas only (set_exclusive), and the one beside it after it, so it is drawn over it; else every canvas in order
     const u32 count = exclusive_ >= 0 ? (beside_ >= 0 && beside_ != exclusive_ ? 2u : 1u) : comps_->instance_count(u32(t_canvas_));
     for (u32 i = 0; i < count; ++i) {
@@ -1643,6 +1643,13 @@ void UiSystem::text_area_hit(int e, float x_, float y_, bool extend) {
 // A UI node is live only if it and every UI ancestor are visible AND the
 // objects themselves are effectively active — deactivating the object hides
 // its interface, like any other scene content.
+// a node of the canvas drawn beside the exclusive one (set_beside_exclusive): drawn, never hit, navigated, focused or scrolled
+bool UiSystem::in_beside(int e) const {
+    if (beside_ < 0) return false;
+    for (i32 a = e; a != EntityPool::ROOT && ents_->is_object(a); a = ents_->parent(a))
+        if (comps_->has(u32(t_canvas_), a)) return a == beside_;
+    return false;
+}
 bool UiSystem::visible_chain(int e) const {
     for (i32 a = e; a != EntityPool::ROOT && ents_->is_object(a); a = ents_->parent(a)) {
         const RectTransformState* n = rect_state(a);
@@ -1658,7 +1665,7 @@ int UiSystem::hit_test(float sx_, float sy_) const {
         i32 e = solved_[i];
         const RectTransformState* n = rect_state(e);
         if (!n || n->interactive < 500) continue;
-        if (!visible_chain(e)) continue;
+        if (!visible_chain(e) || in_beside(e)) continue;
         // a turned node is hit where it is DRAWN: undo its transform first
         float x = sx_, y = sy_;
         if (!xf_identity(n->xf)) xf_unapply(n->xf, sx_, sy_, &x, &y);
@@ -1698,7 +1705,7 @@ bool UiSystem::pointer_move(float x, float y) {
 bool UiSystem::navigable(int e) const {
     if (!valid(e)) return false;
     const RectTransformState* n = rect_state(e);
-    if (!n || n->interactive < 500 || !visible_chain(e)) return false;
+    if (!n || n->interactive < 500 || !visible_chain(e) || in_beside(e)) return false;
     const int t = type_of(e);
     if (t != UI_BUTTON && t != UI_INPUT && t != UI_TEXT && t != UI_TEXTAREA) return false;
     float r[4];
@@ -1728,7 +1735,8 @@ bool UiSystem::visible_rect(int e, float out[4]) const {
 
 void UiSystem::set_beside_exclusive(int e) {
     if (e >= 0 && !(valid(e) && comps_ && comps_->has(u32(t_canvas_), e))) return;
-    beside_ = e;
+    beside_ = exclusive_ >= 0 ? e : -1;
+    beside_for_ = exclusive_;
 }
 
 void UiSystem::set_exclusive(int e) {
@@ -1838,7 +1846,7 @@ bool UiSystem::scroll_at(float x_, float y_, float dx, float dy, bool pixels) {
         if (UiTextAreaState* ta = ta_state(e)) {
             // A TEXT AREA scrolls its own lines: three a notch
             const RectTransformState* n = rect_state(e);
-            if (!n || !visible_chain(e)) continue;
+            if (!n || !visible_chain(e) || in_beside(e)) continue;
             float x = x_, y = y_;
             if (!xf_identity(n->xf)) xf_unapply(n->xf, x_, y_, &x, &y);
             if (x < n->rect[0] || x > n->rect[0] + n->rect[2] ||
@@ -1856,7 +1864,7 @@ bool UiSystem::scroll_at(float x_, float y_, float dx, float dy, bool pixels) {
         auto* sc = static_cast<UiScrollState*>(comps_->state(u32(t_scroll_), e));
         if (!sc) continue;
         const RectTransformState* n = rect_state(e);
-        if (!n || !visible_chain(e)) continue;
+        if (!n || !visible_chain(e) || in_beside(e)) continue;
         float x = x_, y = y_;
         if (!xf_identity(n->xf)) xf_unapply(n->xf, x_, y_, &x, &y);
         if (x < n->rect[0] || x > n->rect[0] + n->rect[2] ||

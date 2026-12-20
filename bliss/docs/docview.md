@@ -41,6 +41,8 @@ int bookmark = world_docview_page();        // keep it; world_docview_goto(bookm
   Up/Down in the drive (three lines). `world_docview_page()` is its scroll in reference px.
 - **While it is open,** no other UI canvas is laid out or drawn (`UiSystem::set_exclusive`). The
   HUD is hidden, untouched, and comes back as it was. Focus, hover and a press in it are dropped.
+  The exception is one canvas the game sets beside it (`world_ui_beside_exclusive`, e.g. a key bar): drawn over it, never hit,
+  navigated or focused, and it ends when the exclusive canvas changes.
 - **The pointer lock is the game's.** The view neither takes nor releases it. A game whose pages
   should take clicks calls `world_pointer_lock(false)` when it opens; under a lock the drive
   ignores clicks.
