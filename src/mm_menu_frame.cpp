@@ -1,5 +1,6 @@
 // THE FULL-SCREEN MENUS' FRAME: see mm_menu_frame.h.
 #include "mm_menu_frame.h"
+#include "mm_play_text.h"
 #include "mm_view.h"
 
 #include "../bliss/engine/ui/ui.h"
@@ -115,8 +116,8 @@ void colour(Node& n, int slot, int field, Rgb c, float a) {
 
 bool frame(Which which, uint32_t signature) {
     g_click = 0;
-    // (along the very bottom: under what a menu shows, and in play under the aim's prompt, which stands just above them -- mm_play_text.cpp)
-    game::world_captions_band(which == NONE ? 0.995f : 0.985f);
+    // (under what a menu shows, along the bottom; in play just above the aim's prompt, which has the screen's bottom edge -- mm_play_text.cpp)
+    game::world_captions_band(which == NONE ? play::captions_band() : 0.985f);
     if (g_canvas >= 0 && (g_stamp != hud_stamp() || !game::W_entities().is_object(g_canvas))) {   // (a load took it)
         g_canvas = g_stage = g_hud = g_over = g_field = g_field_key = -1;
         g_nodes.clear();

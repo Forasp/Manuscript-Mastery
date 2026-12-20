@@ -254,30 +254,31 @@ void draw_chips(const float extra[2]) {
 // QUIET: while something has the middle of the screen to itself (a room's name, large), the prompt fades out; its keys still work
 bool g_quiet = false;
 float g_prompt_a = 1.f;
+// THE AIM'S PROMPT PLATE: its type and size (draw_prompt), and how tall the tallest one stands -- the captions stand above that
+constexpr float P_SIZE = 24.f, P_LINE = 29.f, P_KEYS = 19.f, P_GAP = 22.f, P_PAD = 22.f, P_MOST = 720.f, P_EDGE = 14.f;
+float plate_h(int lines, bool keys) { return 12.f + float(lines) * P_LINE + (keys ? (lines ? 8.f : 0.f) + CAP_H : 0.f) + 14.f; }
 void draw_prompt(const float extra[3]) {
     const float a = g_prompt_a;
     if (a < 0.01f) return;
     Line l;
     split(g_prompt.c_str(), &l);
     say(g_prompt);
-    // AT THE BOTTOM, NEVER IN THE MIDDLE (the director, 2026-12-20: "WTF is this nonsense blocking my view. Maybe appropriate for the bottom
-    // of the screen, but certainly not in the middle of the screen"): a compact plate centred low, the thing's name and its keys, just above
-    // the captions, which stand along the very bottom in play (mm_menu_frame.cpp: world_captions_band), so the two never meet. Never higher
-    // than the bottom third, on a phone too (this replaces the placement over the crosshair and, on narrow screens, under it)
-    constexpr float SIZE = 24.f, LINE = 29.f, KEYS = 19.f, GAP = 22.f, PAD = 22.f, MOST = 720.f, CAPTIONS = 150.f;
+    // AT THE VERY BOTTOM (the director, 2026-12-20: "WTF is this nonsense blocking my view. Maybe appropriate for the bottom of the
+    // screen, but certainly not in the middle of the screen"; then: "that bar should sit at the actual bottom, captions can be closer to
+    // the center of the screen"): a compact plate along the screen's bottom edge, centred, the thing's name and its keys. The captions
+    // stand above it (captions_band: as high as the tallest plate, so they never meet it and do not jump), on a phone too
     std::string t[2];
     float kw = 0.f;
-    for (int i = 0; i < l.key_count; ++i) kw += (i ? GAP : 0.f) + key_width(l.keys[i], KEYS);
-    const int n = in_lines(l.title, SIZE, MOST - 2 * PAD, 2, t);
+    for (int i = 0; i < l.key_count; ++i) kw += (i ? P_GAP : 0.f) + key_width(l.keys[i], P_KEYS);
+    const int n = in_lines(l.title, P_SIZE, P_MOST - 2 * P_PAD, 2, t);
     float tw = 0.f;
-    for (int i = 0; i < n; ++i) tw = std::fmax(tw, width_of(t[i].c_str(), SIZE));
-    const float w = std::fmin(MOST, std::fmax(tw, kw) + 2 * PAD);
-    const float h = 12.f + float(n) * LINE + (l.key_count ? (n ? 8.f : 0.f) + CAP_H : 0.f) + 14.f;
-    const float top = -extra[1], bottom = 1080.f + extra[1];
-    float y = bottom - CAPTIONS - h;
-    const float low_third = top + (bottom - top) * 2.f / 3.f;        // (the middle third's foot)
-    if (y < low_third) y = low_third;
+    for (int i = 0; i < n; ++i) tw = std::fmax(tw, width_of(t[i].c_str(), P_SIZE));
+    const float w = std::fmin(P_MOST, std::fmax(tw, kw) + 2 * P_PAD);
+    const float h = plate_h(n, l.key_count > 0);
+    const float bottom = 1080.f + extra[1];
+    const float y = bottom - P_EDGE - h;
     const float x = MIDDLE - w / 2.f;
+    constexpr float SIZE = P_SIZE, LINE = P_LINE, KEYS = P_KEYS, GAP = P_GAP;
     g_plate[0] = x; g_plate[1] = y; g_plate[2] = w; g_plate[3] = h;
     Box pb = plate(16.f);
     pb.bg_a *= a; pb.border_a *= a;
@@ -384,6 +385,11 @@ void frame(float dt_ms, bool page, bool menu) {
 const char* debug_text() { return g_said.c_str(); }
 const float* debug_plate() { return g_plate; }
 bool narrow_now() { return narrow(g_screen); }
+float captions_band() {          // the captions' foot, as a part of the screen's height: just above the tallest prompt plate
+    const float top = -g_screen[1], bottom = 1080.f + g_screen[1], plate_top = bottom - P_EDGE - plate_h(2, true) - 10.f;
+    const float f = (plate_top - top) / (bottom - top);
+    return f > 0.6f && f < 1.f ? f : 0.86f;
+}
 float debug_pill_foot() { return g_pill_foot; }
 int caps(const Cap** out) { *out = g_caps.data(); return int(g_caps.size()); }
 

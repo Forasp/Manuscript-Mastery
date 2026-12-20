@@ -2741,7 +2741,8 @@ bool mm_frame(double now_ms, float dt) {
         // (a full-screen card that is not one of those menus -- the pause card, the New Game card, Settings and Controls, from the title
         //  too -- has the captions along the bottom under it as the menus do, or a voice's lines stand over its middle rows)
         // (and on a narrow screen in play: the prompt stands under the crosshair, where the captions would)
-        if (!full_menu_open() && (g_pause_open || g_title_card || g_title_credits || g_controls_open || sound_panel_open() || play::narrow_now()))
+        // (a narrow screen no longer: the captions stand above the aim's prompt there too -- mm_play_text.cpp captions_band)
+        if (!full_menu_open() && (g_pause_open || g_title_card || g_title_credits || g_controls_open || sound_panel_open()))
             game::world_captions_band(0.995f);             // (lower than a menu's: a stack of two lines and a sound stays under the card)
         menu_upgrades(in, pe, p, g_upgrade_open, &close);
         menu_crafting(in, pe, p, g_craft_open, &g_sel_verb, &g_sel_object, &close);
