@@ -381,7 +381,10 @@ void frame(float dt_ms, bool page, bool menu) {
     }
     g_prompt_a = g_quiet ? std::fmax(0.f, g_prompt_a - dt_ms / 250.f) : std::fmin(1.f, g_prompt_a + dt_ms / 250.f);   // (a quarter second each way)
     float extra[3];
-    if (!play_begin(extra)) return;
+    // A BOOK HELD OPEN: the engine's document view draws only its own canvas; the play layer is drawn beside it for the key plate
+    const bool beside = page && !menu && !g_read_keys.empty();
+    if (!play_begin(extra)) { play_beside(false); return; }
+    play_beside(beside);
     for (int k = 0; k < 3; ++k) g_screen[k] = extra[k];
     g_pill_foot = -1.f;
     if (!page) {
@@ -396,7 +399,7 @@ void frame(float dt_ms, bool page, bool menu) {
         // captions above it as in play); a full-screen menu over the book has its own keys
         draw_prompt(extra, g_read_keys, 1.f);
     }
-    draw_cards(page, menu, extra);
+    if (!beside) draw_cards(page, menu, extra);           // (over a held book: the keys only, as before the plate the cards waited)
     play_end();
 }
 const char* debug_text() { return g_said.c_str(); }

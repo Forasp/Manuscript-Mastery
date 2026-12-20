@@ -8159,6 +8159,7 @@ void world_ui_set_focus(int e) { g_uisys.set_focus(e); }
 int world_ui_hover() { return g_uisys.hovered(); }
 int world_ui_pressed() { return g_uisys.pressed(); }
 int world_ui_pressed_since() { return g_uisys.pressed_since(); }
+void world_ui_beside_exclusive(int canvas) { g_uisys.set_beside_exclusive(canvas); }
 bool world_ui_rect(int e, float* out4) {
     const float* r = g_uisys.rect_of(e);
     if (!r || !out4) return false;

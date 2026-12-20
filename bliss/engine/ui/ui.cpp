@@ -371,6 +371,7 @@ void UiSystem::init(EntityPool* entities, ComponentSystem* comps, DataTable* tab
     g_ta = ta_;
     ta_focus_was_ = -1;
     exclusive_ = -1;
+    beside_ = -1;
     g_ui_table = table;
     ents_ = entities;
     comps_ = comps;
@@ -556,6 +557,7 @@ void UiSystem::clear() {
     press_latch_ = fpress_ = -1;
     ta_focus_was_ = -1;
     exclusive_ = -1;
+    beside_ = -1;
     ev_head_ = ev_tail_ = 0;
     n_solved_ = 0;
 }
@@ -1283,9 +1285,11 @@ void UiSystem::solve(float vw, float vh) {
     if (!comps_) return;
     const float viewport[4] = { 0, 0, vw, vh };
     if (exclusive_ >= 0 && !(valid(exclusive_) && comps_->has(u32(t_canvas_), exclusive_))) exclusive_ = -1;
-    for (u32 i = 0; i < comps_->instance_count(u32(t_canvas_)); ++i) {
-        i32 e = comps_->instance_entity(u32(t_canvas_), i);
-        if (exclusive_ >= 0 && e != exclusive_) continue;  // one canvas only (set_exclusive)
+    if (beside_ >= 0 && !(valid(beside_) && comps_->has(u32(t_canvas_), beside_))) beside_ = -1;
+    // one canvas only (set_exclusive), and the one beside it after it, so it is drawn over it; else every canvas in order
+    const u32 count = exclusive_ >= 0 ? (beside_ >= 0 && beside_ != exclusive_ ? 2u : 1u) : comps_->instance_count(u32(t_canvas_));
+    for (u32 i = 0; i < count; ++i) {
+        const i32 e = exclusive_ >= 0 ? (i == 0 ? exclusive_ : beside_) : comps_->instance_entity(u32(t_canvas_), i);
         RectTransformState* n = rect_state(e);
         if (!n) continue;
         const auto* cv = static_cast<const CanvasState*>(
@@ -1720,6 +1724,11 @@ bool UiSystem::visible_rect(int e, float out[4]) const {
     }
     for (int k = 0; k < 4; ++k) out[k] = r[k];
     return true;
+}
+
+void UiSystem::set_beside_exclusive(int e) {
+    if (e >= 0 && !(valid(e) && comps_ && comps_->has(u32(t_canvas_), e))) return;
+    beside_ = e;
 }
 
 void UiSystem::set_exclusive(int e) {
