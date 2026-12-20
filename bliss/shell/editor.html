@@ -2231,9 +2231,16 @@ function bindInspectorDrop() {
 }
 
 let treeBlankBound = false;
+// the Scene Graph row under the pointer (-1 none): its empty descendants show their rings (drawOverlay ▸ EMPTY RINGS)
+let treeHover = -1;
 function bindTreeBlankClick(tree) {
   if (treeBlankBound) return;
   treeBlankBound = true;
+  tree.addEventListener('pointerover', e => {
+    const n = e.target.closest && e.target.closest('.node');
+    treeHover = n ? +n.dataset.i : -1;
+  });
+  tree.addEventListener('pointerleave', () => { treeHover = -1; });
   tree.addEventListener('pointerdown', e => {
     // Anything that is not a node means "nothing". Testing e.target === tree
     // was too strict: the gap below the last row often belongs to a .kids
@@ -6260,6 +6267,12 @@ function drawOverlay() {
     ctx.font = `${10 * d}px ui-monospace, monospace`;
     ctx.fillText(names[i] || 'Camera', p0[0] + s + 3 * d, p0[1]);
   }
+  // EMPTY RINGS (the director's ruling, 2026-12-20): an empty object's ring shows only when it is selected or
+  // hovered in the Scene Graph, or under one that is. A shelf wall's thousands of empty slots were a dotted fog;
+  // select the shelf and its slots appear. Walked DOWN from the selection (and the hovered row), not up from
+  // every object, so a big scene pays for the selected subtree only.
+  const ringed = emptyRingSet(authoring);
+  let rings = 0;
   // group markers + selection brackets
   for (let i = 0; i < COUNT; i++) {
     const o = i * 10;
@@ -6273,6 +6286,8 @@ function drawOverlay() {
     // product. Nothing else in this loop needed the gate because drawn objects and
     // selections are already play-relevant.
     if (kinds[i] === 0 && authoring) {
+      if (!ringed.has(i)) continue;
+      rings++;
       if (!project(null, v[o], v[o+1], v[o+2], p0)) continue;
       const r = Math.max(4, (parents[i] < 0 ? 2600 : 1500) / p0[2]) * d;
       ctx.strokeStyle = sel ? '#34d399' : '#f0c67488';
@@ -6287,11 +6302,30 @@ function drawOverlay() {
       ctx.strokeRect(p0[0] - k, p0[1] - k, k * 2, k * 2);
     }
   }
+  window.__emptyRings = rings;              // (for tests: the empty objects that may show a ring this frame)
   if (authoring) drawColliders(v);
   if (authoring) drawRegionBoxes(v);
   if (authoring) drawLights(v);
   drawGizmo(v);
   fphase('js.editor_ui', renderEditorUi);
+}
+
+// the objects whose empty ring is drawn: the selected ones and the Scene Graph's hovered row, and everything under
+// them (drawOverlay ▸ EMPTY RINGS). One set, reused every frame
+const RINGED = new Set();
+function emptyRingSet(authoring) {
+  RINGED.clear();
+  if (!authoring) return RINGED;
+  const stack = [...selection];
+  if (treeHover >= 0 && treeHover < COUNT) stack.push(treeHover);
+  while (stack.length) {
+    const i = stack.pop();
+    if (RINGED.has(i)) continue;
+    RINGED.add(i);
+    const kids = childrenOf[i];
+    if (kids) for (const c of kids) stack.push(c);
+  }
+  return RINGED;
 }
 
 // ---- collider wire spheres -------------------------------------------------
