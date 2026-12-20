@@ -26,6 +26,7 @@ std::vector<Node>& g_nodes = g_menu.nodes;
 int& g_stage = g_menu.stage;
 int g_canvas = -1, g_hud = -1, g_stamp = -1;
 int g_play_canvas = -1, g_play_stamp = -1;
+float g_least = 0.f;                                      // while the play layer draws: the smallest size a word is drawn at, in its units
 int g_over = -1, g_field = -1, g_field_key = -1;      // the field to write in, on a layer over the rest (the menus')
 bool g_field_drawn = false;
 Which g_which = NONE;
@@ -235,12 +236,19 @@ bool play_begin(float extra[3]) {
         extra[0] = (r[2] / k - W) / 2.f;
         extra[1] = (r[3] / k - H) / 2.f;
         extra[2] = k;
+#if defined(MM_HAVE_TEXT_FLOOR)
+        // THE DRAWN FLOOR, in this layer's units (fp-tests at 844x390, UI scale 1.6: the held pill's name ran under its CLICK key): the
+        // engine draws no word under the game's small-screen floor or the player's minimum (grown by the UI scale), so a word is
+        // measured at least that large here too, and its plate and the keys beside it make room (width_of)
+        const float fl = std::fmax(game::world_ui_min_text_floor(), game::world_ui_min_text_px() * (s > 0.f ? s : 1.f));
+        g_least = fl > 0.f && k > 0.f ? fl / k : 0.f;
+#endif
     }
     g_to = &g_play;
     g_play.at = 0;
     return true;
 }
-void play_end() { end(); g_to = &g_menu; }
+void play_end() { end(); g_to = &g_menu; g_least = 0.f; }
 int play_canvas() { return g_play_canvas; }
 
 bool open() { return g_which != NONE && g_canvas >= 0; }
@@ -347,6 +355,7 @@ void line(float x0, float y0, float x1, float y1, float w, Rgb c) {
 // Anything past ASCII is taken as an 'o': a dash, a curly quote, an accent
 #include "mm_menu_widths.inc"
 float width_of(const char* s, float size, Font f, float spacing) {
+    if (size < g_least) size = g_least;                   // (drawn no smaller than the floor: play_begin)
     const short* t = f == DISPLAY ? WIDTHS_CINZEL : WIDTHS_CORMORANT;
     int sum = 0;
     const int gap = int(spacing * 1000.f);
