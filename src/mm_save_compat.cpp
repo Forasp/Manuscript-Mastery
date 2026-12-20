@@ -22,6 +22,7 @@
 #include "logic/knowledge.h"
 #include "logic/save_version.h"
 #include "../bliss/game/world_api.h"
+#include <algorithm>
 #include <cmath>
 
 #include <cstdio>
@@ -351,27 +352,53 @@ i32 save_layout_hash() {
 namespace {
 // THE SLOTS RE-LAID (the lead, 2026-12-11: "a re-laid run never leaves a book recorded 'in' a slot key that now names a
 // different place: reconciliation must win over the stale slot record"): only when the save's layout is not this build's,
-// a book shelved right before (IF_SHELVE_CLAIMED) that stands on a slot which is not its home now goes home when home is
-// free -- three passes, so a chain of books each on the next one's home settles
+// every book shelved right before (IF_SHELVE_CLAIMED) that is not on its home now -- on another slot, or set loose by the load --
+// goes home, all at once: each leaves its slot first, so a chain of books each on the next one's home, or two on each other's,
+// settles whatever its length (#250: a save from before the slot keys finds its slots by their place among the case's
+// "Shelf Slot"s, and a re-laid case moved thousands of books onto others' homes; three passes left 28 and 139 loose). A book
+// on that home that was not put right there gives way, and is shelved again after (settle_displaced)
 void relaid_rehome(SaveLoadReport& r) {
     auto& comps = game::W_comps();
-    for (int pass = 0; pass < 3; ++pass) {
-        int moved = 0;
-        for (u32 i = 0, n = comps.instance_count(u32(T.item)); i < n; ++i) {
-            auto* it = static_cast<ItemState*>(comps.instance_state(u32(T.item), i));
-            if (it->mode != IM_SLOTTED || !(it->flags & IF_SHELVE_CLAIMED)) continue;
-            const int ie = comps.instance_entity(u32(T.item), i);
-            const int home = shelf_home_slot(ie);
-            if (home < 0 || home == it->slot) continue;
-            auto* hs = state_of<SlotState>(T.slot, home);
-            if (!hs || hs->occupant >= 0) continue;
-            if (auto* old = it->slot >= 0 ? state_of<SlotState>(T.slot, it->slot) : nullptr; old && old->occupant == ie) old->occupant = -1;
-            seat_quiet(ie, home);
-            ++moved;
-        }
-        r.rehomed += moved;
-        if (!moved) break;
+    std::vector<std::pair<int, int>> mv;                       // (book, its home)
+    std::vector<char> moving;
+    const auto mark = [&](int ie) { if (ie >= int(moving.size())) moving.resize(size_t(ie) + 1, 0); moving[size_t(ie)] = 1; };
+    const auto is_moving = [&](int ie) { return ie >= 0 && ie < int(moving.size()) && moving[size_t(ie)]; };
+    for (u32 i = 0, n = comps.instance_count(u32(T.item)); i < n; ++i) {
+        const auto* it = static_cast<const ItemState*>(comps.instance_state(u32(T.item), i));
+        if (!(it->flags & IF_SHELVE_CLAIMED)) continue;
+        const int ie = comps.instance_entity(u32(T.item), i);
+        const bool loose = it->mode != IM_SLOTTED && std::find(g_displaced.begin(), g_displaced.end(), ie) != g_displaced.end();
+        if (it->mode != IM_SLOTTED && !loose) continue;
+        const int home = shelf_home_slot(ie);
+        if (home < 0 || home == it->slot || !state_of<SlotState>(T.slot, home) || !slot_fits(home, ie)) continue;
+        mv.push_back({ ie, home });
+        mark(ie);
     }
+    for (const auto& [ie, home] : mv) {                         // each leaves where it stands
+        auto* it = state_of<ItemState>(T.item, ie);
+        if (auto* old = it->slot >= 0 ? state_of<SlotState>(T.slot, it->slot) : nullptr; old && old->occupant == ie) old->occupant = -1;
+    }
+    for (const auto& [ie, home] : mv) {
+        auto* hs = state_of<SlotState>(T.slot, home);
+        if (const int occ = hs->occupant; occ >= 0 && !is_moving(occ)) {
+            const auto* oi = state_of<ItemState>(T.item, occ);
+            if (oi && (oi->flags & IF_SHELVE_CLAIMED) && shelf_home_slot(occ) == home) {   // (its home too: two books, one home)
+                loose_here(ie);
+                g_displaced.push_back(ie);
+                continue;
+            }
+            hs->occupant = -1;                                  // not put right there: it gives way
+            loose_here(occ);
+            g_displaced.push_back(occ);
+        }
+        seat_quiet(ie, home);
+        ++r.rehomed;
+    }
+    // (a book moved home that the load had set loose is no longer displaced)
+    g_displaced.erase(std::remove_if(g_displaced.begin(), g_displaced.end(), [&](int ie) {
+        const auto* it = state_of<ItemState>(T.item, ie);
+        return !it || it->mode == IM_SLOTTED;
+    }), g_displaced.end());
 }
 // THE DISPLACED SHELVED AGAIN (the lead, 2026-12-14: after an update a player's shelved books stay shelved; fp-tests on
 // e2007d8a: two old saves set 39 books loose, FP-15's bare arched row and FP-11's moved folios). Once the re-laid runs have
