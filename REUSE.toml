@@ -141,7 +141,7 @@ SPDX-License-Identifier = "OFL-1.1"
 # ---- Reaction Mass: a novel by Timothy Powell, all rights reserved (NOT CC BY-NC) ----------------
 # The text of the Reaction Mass room's books. Last, so it wins over the default above.
 [[annotations]]
-path = ["writing/books/reaction-mass/**"]
+path = ["writing/books/reaction-mass/reaction-mass-*.yaml", "writing/books/reaction-mass/NOTICE.md"]
 precedence = "override"
 SPDX-FileCopyrightText = "2024-2026 Timothy Powell"
 SPDX-License-Identifier = "LicenseRef-AllRightsReserved"

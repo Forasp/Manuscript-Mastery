@@ -343,6 +343,36 @@ int g_reader_item = -1;
 int g_reader_mask = 0;
 char g_rich[48 * 1024];
 char g_withnotes[40 * 1024];               // the text with the margin notes that show (logic/markup.h)
+static uint32_t g_unwritten_seed = 0, g_unwritten_step = 0;   // the open unwritten volume's page (unwritten_page)
+
+// AN UNWRITTEN VOLUME (Reaction Mass, Tim 2026-12-19: "empty besides ... some fluctuating symbols representing the text that
+// will eventually fill the book"; the room's pedestal says the rest, so the pages carry no note of their own). Lines of
+// symbol-words, the same shape for the same volume; `step` changes a few of them (the view re-sets its text as time passes).
+static const char* const UNWRITTEN_GLYPHS[] = { "Ø", "Þ", "Ð", "Æ", "Œ", "§", "¶", "¤", "±", "×", "÷", "¦", "µ", "ß", "ŋ", "ħ",
+                                                "Λ", "Ξ", "Π", "Σ", "Ψ", "Ω", "ʘ", "∆", "◊", "○", "∴", "≠", "≈", "∞", "V", "X",
+                                                "K", "R", "T", "H", "N", "M" };
+static uint32_t unwritten_mix(uint32_t x) { x ^= x >> 16; x *= 0x7feb352du; x ^= x >> 15; x *= 0x846ca68bu; x ^= x >> 16; return x; }
+static int unwritten_page(uint32_t seed, uint32_t step, char* out, int cap) {
+    const int NG = int(sizeof(UNWRITTEN_GLYPHS) / sizeof(UNWRITTEN_GLYPHS[0]));
+    int n = 0;
+    for (int para = 0; para < 4 && n < cap - 64; ++para) {
+        n += std::snprintf(out + n, size_t(cap - n), "<p=unwritten>");
+        const int words = 9 + int(unwritten_mix(seed + 977u * uint32_t(para)) % 8u);
+        for (int w = 0; w < words && n < cap - 48; ++w) {
+            const uint32_t ws = unwritten_mix(seed ^ (uint32_t(para) * 131u + uint32_t(w) * 7919u));
+            const int len = 2 + int(ws % 5u);
+            for (int k = 0; k < len && n < cap - 16; ++k) {
+                // one glyph in five drifts: it follows `step`, the rest keep the volume's own shape
+                const uint32_t gs = unwritten_mix(ws + uint32_t(k) * 104729u);
+                const uint32_t drift = (gs % 5u == 0u) ? step : 0u;
+                n += std::snprintf(out + n, size_t(cap - n), "%s", UNWRITTEN_GLYPHS[unwritten_mix(gs + drift * 2654435761u) % uint32_t(NG)]);
+            }
+            if (w + 1 < words) n += std::snprintf(out + n, size_t(cap - n), " ");
+        }
+        n += std::snprintf(out + n, size_t(cap - n), "\n\n");
+    }
+    return n;
+}
 void define_book_styles() {
 #if MM_HAVE_RICH_TEXT
     static bool done = false;
@@ -359,6 +389,8 @@ void define_book_styles() {
     game::world_ui_text_style("body", "align=justify indent=18 lh=1.35 after=4");
     game::world_ui_text_style("first", "align=justify lh=1.35 after=4 drop=3 dropcolor=#8a1c1c");
     game::world_ui_text_style("plain", "align=justify lh=1.35 after=4 drop=0");   // the first paragraph of a text with no drop cap
+    // an UNWRITTEN volume's page (Reaction Mass): lines of symbols that will not settle into words (unwritten_page)
+    game::world_ui_text_style("unwritten", "align=center lh=1.7 after=10 drop=0 color=#3d6f8e font=Space Grotesk");
     // each hand writes in its own face and ink (project/data/wheel.json "hands"). The Commonplace Book is NOT written
     // in the green hand: who writes green is inference only, never engineered (the lead, 2026-11-28)
     const Catalog& cat = catalog();
@@ -2257,9 +2289,15 @@ void hud_frame(int, HudState* h, float dt_ms) {
                             st = catalog().message_text("state_flees", "It edges away from your hand, as if it would rather be somewhere else.");
                         if (st) n += std::snprintf(g_rich + n, sizeof(g_rich) - size_t(n), "<p=byline>%s\n\n", st);
                     }
-                    if (tv) std::snprintf(g_withnotes, sizeof(g_withnotes), "%s", catalog().text.data() + d->turned_text);
-                    else text_with_notes(catalog(), it->cat, u32(p->reading_notes), g_withnotes, int(sizeof(g_withnotes)), true);
-                    markup_to_rich(g_withnotes, g_rich + n, int(sizeof(g_rich)) - n);
+                    if (d->unwritten && !tv) {                    // not yet written: symbols, no words (unwritten_page)
+                        g_unwritten_seed = 0x5eedu ^ uint32_t(it->cat) * 2246822519u;
+                        g_unwritten_step = 0;
+                        unwritten_page(g_unwritten_seed, g_unwritten_step, g_rich + n, int(sizeof(g_rich)) - n);
+                    } else {
+                        if (tv) std::snprintf(g_withnotes, sizeof(g_withnotes), "%s", catalog().text.data() + d->turned_text);
+                        else text_with_notes(catalog(), it->cat, u32(p->reading_notes), g_withnotes, int(sizeof(g_withnotes)), true);
+                        markup_to_rich(g_withnotes, g_rich + n, int(sizeof(g_rich)) - n);
+                    }
                     if (d->no_drop_cap)                              // (the tags are the same length: changed in place)
                         if (char* f = std::strstr(g_rich + n, "<p=first>")) std::memcpy(f, "<p=plain>", 9);
                     const int keep = held_open ? game::world_docview_page() : 0;     // a margin note shown: the same page

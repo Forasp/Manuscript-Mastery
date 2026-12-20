@@ -1,0 +1,31 @@
+schema: 2
+id: the-unfinished-shelves
+kind: document
+status: draft
+title: "The Unfinished Shelves"
+spine: ""
+author: "Unknown"
+date: { year: null, display: "engraved on the pedestal of the Reaction Mass room" }
+home_slot: reaction-mass.pedestal
+
+language: english
+physical:
+  dimensions_cm: [30, 22, 0.6]
+  mass_kg: 2.4
+  binding: "none: a plate of brushed steel, its corners worn round, engraved in square capitals and bolted at a slant to the top of the pedestal; the engraving filled with a faint amber that glows when a hand is near"
+  cover: "A slanted steel plate on a squat concrete pedestal, its brushed face dulled by handling, the engraved lines filled with a faint amber glow. Scratches cross it where things have been set down on it."
+  condition: worn
+  colour: "steel"
+
+length: fragment
+drop_cap: false
+yield: { read: 1, shelve: 0 }
+room: reaction-mass
+notes: "The pedestal's engraved note (Tim, 2026-12-19): one note for the room, so no unwritten volume carries its own. Not the novel's text: CC BY-NC like the rest of the house, not under the folder's rights reservation."
+
+text: |
+  Every book in this room is one book, and its author is not finished with it.
+
+  Some volumes are written. Open them and read. The rest are not written yet: their pages shift and will not settle, because what they hold has not happened. The future is still unfolding.
+
+  Shelve them all the same, each in its chapter's case. A story does not need to be finished to have a place.

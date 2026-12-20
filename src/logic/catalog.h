@@ -93,6 +93,9 @@ struct ItemDef {
     // (fact_hash), so a condition, rule or puzzle naming the book finds its PRIMARY volume (find_item); 0 = not a volume
     uint32_t book_hash = 0;
     bool primary = false;
+    // data "unwritten" (writing SCHEMA `unwritten`: Reaction Mass's chapters not yet written): a volume with no text; the
+    // reading view shows shifting symbols in its place
+    bool unwritten = false;
     uint32_t set_id = 0;               // which set (fact_hash of data "set": {id}), 0 none: Novel fetches the next
     bool secret = false;               // data "secret": a hidden thing Novel's nose finds (musings are, always)
     // data "turned" (writing SCHEMA): what it is in a turn begun at a Turning (flag turned): the letter in the rack is
