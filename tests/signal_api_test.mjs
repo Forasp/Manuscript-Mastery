@@ -82,7 +82,7 @@ now += 60_000;
 
 // the host says how many are in: four is full; the token is the host's alone
 assert.equal((await post("/state", { code, token: "nope", players: 4 })).status, 403);
-assert.deepEqual((await post("/state", { code, token, players: 4 })).j, { ok: true });
+assert.deepEqual((await post("/state", { code, token, players: 4 })).j, { ok: true, ice_servers: [{ urls: ["stun:test"] }] });   // (fresh for the host's next joiner)
 assert.deepEqual((await get(`/room?code=${code}&build=fp.abc`)).j, { ok: false, error: "full", max_players: 4 });
 assert.equal((await post("/state", { code, token, players: "x" })).status, 400);
 await post("/state", { code, token, players: 2 });

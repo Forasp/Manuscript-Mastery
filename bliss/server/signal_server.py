@@ -30,9 +30,13 @@ a 200 with ok false and the reason: a browser logs every 4xx a page fetches as a
 those are not errors of the page. 4xx is for misuse (400 malformed, 403 not the host, 413 too large,
 429 too many) and 503 for a server at its room limit.
     GET  {p}/health                         {ok, protocol, rooms}
-    POST {p}/open    {build}                {ok, code, token, protocol, max_players}
-    GET  {p}/room?code=&build=              {ok, code} | {ok: false, error: "no such room" | "full" | "version", ...}
-    POST {p}/state   {code, token, players} {ok}           (the host: how many are in, for "full")
+    POST {p}/open    {build}                {ok, code, token, protocol, max_players[, ice_servers]}
+    GET  {p}/room?code=&build=              {ok, code[, ice_servers]} | {ok: false, error: "no such room" | "full" | "version", ...}
+ice_servers (--ice-servers, a JSON list of RTCIceServer objects) is handed to every host and joiner, whose
+connections then use it in place of the page's own list: STUN for players on different networks, a TURN relay.
+A host gets it again with every /state (as each joiner comes or goes), so a relay's credentials need to outlive one
+join, not a whole room.
+    POST {p}/state   {code, token, players} {ok[, ice_servers]}  (the host: how many are in, for "full")
     POST {p}/close   {code, token}          {ok}           (the host leaving)
     GET  {p}?room=&since=                   {msgs, n}      (a mailbox; + gone: true when its room is not there)
     POST {p}         {room, msg, token?}    {ok, n}        (ok false, gone true: no such room)
@@ -115,8 +119,9 @@ class Bucket:
 class Signal:
     """All state, behind one lock. `clock` is injectable (tests)."""
 
-    def __init__(self, clock=time.monotonic):
+    def __init__(self, clock=time.monotonic, ice_servers=None):
         self.clock = clock
+        self.ice = list(ice_servers) if ice_servers else None
         self.lock = threading.Lock()
         self.rooms = {}
         self.rate = {}
@@ -162,7 +167,10 @@ class Signal:
             return 503, {"error": "busy"}
         token = secrets.token_urlsafe(18)
         self.rooms[code] = Room(code, token, build, now)
-        return 200, {"ok": True, "code": code, "token": token, "protocol": PROTOCOL, "max_players": MAX_PLAYERS}
+        body = {"ok": True, "code": code, "token": token, "protocol": PROTOCOL, "max_players": MAX_PLAYERS}
+        if self.ice:
+            body["ice_servers"] = self.ice
+        return 200, body
 
     def room(self, q, now):
         code = q.get("code", "").upper()
@@ -174,7 +182,7 @@ class Signal:
         if r.players >= MAX_PLAYERS:
             return 200, {"ok": False, "error": "full", "max_players": MAX_PLAYERS}
         r.touched = now
-        return 200, {"ok": True, "code": code}
+        return 200, {"ok": True, "code": code, **({"ice_servers": self.ice} if self.ice else {})}
 
     def host_room(self, req):
         r = self.rooms.get(str(req.get("code", "")).upper())
@@ -193,7 +201,7 @@ class Signal:
         except (TypeError, ValueError):
             return 400, {"error": "bad players"}
         r.touched = now
-        return 200, {"ok": True}
+        return 200, {"ok": True, **({"ice_servers": self.ice} if self.ice else {})}
 
     def close(self, req):
         r, err = self.host_room(req)
@@ -367,8 +375,8 @@ def make_handler(sig, prefix, origins, trust_proxy, quiet):
 
 
 def make_server(bind="127.0.0.1", port=8787, prefix="/api/signal", allow_origin="*",
-                trust_proxy=False, quiet=True, clock=time.monotonic):
-    sig = Signal(clock)
+                trust_proxy=False, quiet=True, clock=time.monotonic, ice_servers=None):
+    sig = Signal(clock, ice_servers)
     origins = {o.strip() for o in allow_origin.split(",") if o.strip()} or {"*"}
     httpd = ThreadingHTTPServer((bind, port), make_handler(sig, "/" + prefix.strip("/"), origins, trust_proxy, quiet))
     httpd.daemon_threads = True
@@ -383,8 +391,14 @@ def main():
     ap.add_argument("--allow-origin", default="*", help="comma-separated origins allowed by CORS, or *")
     ap.add_argument("--trust-proxy", action="store_true", help="rate-limit by X-Forwarded-For (behind a reverse proxy)")
     ap.add_argument("--quiet", action="store_true")
+    ap.add_argument("--ice-servers", default="", help='a JSON list of RTCIceServer objects for every peer, e.g. [{"urls": "stun:stun.example.org:3478"}]')
     a = ap.parse_args()
-    httpd, _ = make_server(a.bind, a.port, a.prefix, a.allow_origin, a.trust_proxy, a.quiet)
+    ice = None
+    if a.ice_servers:
+        ice = json.loads(a.ice_servers)
+        if not isinstance(ice, list) or not all(isinstance(x, dict) and "urls" in x for x in ice):
+            ap.error("--ice-servers: a JSON list of objects, each with urls")
+    httpd, _ = make_server(a.bind, a.port, a.prefix, a.allow_origin, a.trust_proxy, a.quiet, ice_servers=ice)
     print("bliss signal server: http://%s:%d%s (protocol %d)" % (a.bind, httpd.server_address[1], "/" + a.prefix.strip("/"), PROTOCOL),
           flush=True)
     try:

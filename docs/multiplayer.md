@@ -46,14 +46,54 @@ Three things, all from the game's own host:
 Once a channel is open the game runs peer to peer; the Worker never sees play. Costs are in
 `docs/hosting.md` ("Costs").
 
+## What a room costs
+
+The engine polls the room's mailboxes (`bliss/shell/bliss_net.js`):
+
+- a host's main box every 1.2 s while no joiner is being connected, every 300 ms while one is (a few
+  seconds a join);
+- each joiner being connected: its own box every 300 ms, read by the host at the same pace, until the
+  channel opens. Then joiners stop polling altogether.
+
+So an hour with a house open is about 3,000 reads, plus about 50 requests a join: some 3,150 Worker
+requests, each also a Durable Object request. The plan (Workers Paid, prices of December 2026) includes
+each month:
+
+- 1,000,000 Durable Object requests: about 320 open-house hours; then $0.15 a million.
+- 400,000 GB-seconds of Durable Object duration. A room's object stays awake while it is polled
+  (128 MB for 3,600 s is 450 GB-s an hour), so about 890 open-house hours; then $12.50 a million
+  GB-s, about $0.0056 an hour. Duration, not requests, is what a room costs.
+- 10,000,000 Worker requests, shared with the play counts: about 3,000 open-house hours.
+- The TURN relay's first 1,000 GB: a join sends a few MB once, and play a few KB a second.
+
+About 890 open-house hours a month cost nothing beyond the plan; past that an hour costs about $0.006,
+so $5 buys about 800 more. An open-house hour is an hour a host's code is open, however many play. If
+that ever matters, the next step is hibernating WebSockets: an idle room then bills no duration.
+
+## Abuse
+
+The Worker never reads a client's address, so it has no per-address limits; each room has its own
+(above). Against a script opening rooms or polling flat out, including made-up codes (each of which
+wakes an object), the site has:
+
+- **A Cloudflare rate-limiting rule** on the zone (the free plan has one): path starts with
+  `/api/signal/`, 300 requests per 10 seconds per address, blocked for 10 seconds. It runs before the
+  Worker, so a blocked request costs nothing. The busiest real client sends under 15 requests a second,
+  four players behind one router under 40.
+- **A billing notification** for usage past a set amount, as a backstop.
+
+Both are dashboard settings, not files. A global "rooms opened per minute" counter was considered and
+left out: it would not stop polling floods, would add a request to every room opened, and would let one
+script lock everyone out of hosting.
+
 ## Build steps
 
 1. **Room codes in the site Worker** (this page's first change): `deploy/web/api.js`, the
    `SignalRoom` export in `deploy/web/cloudflare.config.ts`, the guard in `tools/check_web_bundle.py`,
    and `tests/signal_api_test.mjs` (run by `tests/test_metrics_api.py`).
 2. **Engine (game-agnostic):** take the ICE servers from the signaling server's `/open` and `/room`
-   answers instead of a fixed list, so relay credentials can expire; poll more slowly while a host
-   waits with nobody arriving. The project's `export.signal_url` names `/api/signal`.
+   and `/state` answers instead of a fixed list, so relay credentials can be renewed (the host's as
+   each joiner comes or goes); poll more slowly while a host waits with nobody arriving. The project's `export.signal_url` names `/api/signal`.
 3. **Game:** co-op on in the public build; the "local network only" lines reworded.
 4. **Game: Flett for the whole house,** with the house's heard speeches in the save and a migration,
    so older saves still load.

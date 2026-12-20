@@ -63,7 +63,7 @@ const done = () => new Response(null, { status: 204, headers: { "cache-control":
 //    (16 joiner boxes, 256 messages a box, 16 KB a request), and requests a second per room.
 //  * same origin as the game (manuscriptmastery.app/api/signal), so no CORS headers: another site's page cannot
 //    read the answers.
-//  * /open and /room answers carry ice_servers: Cloudflare's STUN, and its TURN relay when the TURN key is set
+//  * /open, /room and /state answers carry ice_servers: Cloudflare's STUN, and its TURN relay when the TURN key is set
 //    (env.TURN_KEY_ID + env.TURN_KEY_API_TOKEN, Worker secrets); short-lived credentials made per request.
 const SIGNAL = "/api/signal";
 const PROTOCOL = 1;
@@ -289,6 +289,8 @@ export async function signal(request, env, rooms, ice = iceServers) {
     const code = String(req.code ?? "").toUpperCase();
     if (!CODE_RE.test(code)) return json(200, { ok: false, error: "no such room" });
     const [st, body] = await ask(rooms, code, sub, { token: String(req.token ?? ""), players: req.players });
+    // the host's relay credentials, renewed as each joiner comes or goes (bliss/docs/signaling.md)
+    if (sub === "state" && st === 200 && body.ok) body.ice_servers = await ice(env);
     return json(st, body);
   }
   if (sub === "") {
