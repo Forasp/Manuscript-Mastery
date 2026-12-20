@@ -120,9 +120,9 @@ again, so files are compared by size, not by content, and it deploys nothing.
 The host is Workers Paid. Requests for static assets are free and unmetered, and run no code. The
 anonymous play counts (`/api/m`, `docs/metrics.md`) are a few small requests per player an hour,
 far inside the plan's 10 million Worker requests and 10 million Analytics Engine data points a
-month, so the hosting adds nothing beyond the plan's monthly fee. Co-op room codes cost a host about
-three small requests a second while its house is open (the engine polls its mailbox every 300 ms),
-each also a Durable Object request; the plan includes a million of those a month (about 80 hours of
-open houses), then $0.15 a million. A room's object stays awake while it is polled, billed as
-duration: the plan's 400,000 GB-seconds are about 880 hours of open houses a month. The TURN relay's first 1,000 GB a month are free, then
+month, so the hosting adds nothing beyond the plan's monthly fee. Co-op room codes cost about 3,150
+requests an hour while a house is open (a host alone polls its mailbox every 1.2 s), each also a
+Durable Object request, and the room's object stays awake meanwhile: the plan's million requests and
+400,000 GB-seconds cover about 320 and 890 open-house hours a month, and $5 buys about 800 hours more
+(`docs/multiplayer.md`, "What a room costs"). The TURN relay's first 1,000 GB a month are free, then
 $0.05/GB; a join sends a few MB once, and play itself is tiny. The domain is a yearly registration.
