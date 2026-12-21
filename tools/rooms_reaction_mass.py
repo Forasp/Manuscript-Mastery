@@ -163,6 +163,7 @@ def build(S, R, bays, slots, books, special):
         px, py, _ = R.L['pieces'][li]['pos']
         R.piece('SM_RM_RingLight', 'Ring of Light', R.E(px, py, CEILING), 0, colliders=False)
     print(f'  {ROOM}: {len(cases)} cases, {ribs} buttresses, {len(wings)} portraits, {2 * len(wings)} light bars')
+    R.own_light_colours = True                         # (its lamps in the layout's cold colours, not the house's amber)
     R.lights({})
     R.restyle = RESTYLE
     R.portals({f'{ROOM}.entrance': 'The Door to the Vestibule (Reaction Mass)'})
