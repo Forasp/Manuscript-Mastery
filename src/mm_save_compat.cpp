@@ -76,6 +76,21 @@ const char* mm_uid_alias(int e, int* old_count) {
 }
 }  // namespace
 bool g_hook_uid_alias = (game::world_set_uid_alias_fn(&mm_uid_alias), true);
+// A ROOM IS ITS OWN GROUP (2026-12-21): its MMRoom stood on a "Room: <title>" marker beside the group, and a save from then has the room's
+// state (unlocked, milestones, mess_run) on that marker's id. The group took it over (not a rename: the marker's own place is not the
+// group's). Without this it is lost: the milestones are paid again (renown 267 -> 508 on the after-ending fixture) and a New Game Plus's
+// rooms are shuffled a second time, some of it through their floors
+namespace {
+const char* mm_uid_takeover(int e, int* old_count) {
+    const RoomState* r = T.room >= 0 ? state_of<RoomState>(T.room, e) : nullptr;
+    if (!r || !r->centred) return nullptr;
+    static char was[160];
+    std::snprintf(was, sizeof(was), "Room: %s", object_name(e));
+    *old_count = 0;
+    return was;
+}
+}  // namespace
+bool g_hook_uid_takeover = (game::world_set_uid_takeover_fn(&mm_uid_takeover), true);
 
 // ---- 2. MIGRATIONS ----------------------------------------------------------------------------------------------------
 namespace {

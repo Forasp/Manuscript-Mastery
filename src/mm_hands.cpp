@@ -894,8 +894,10 @@ void item_to_room_of(int item, int body) {
 }
 void item_to_room_at(int item, const Vec3fp& at) {
     const RoomState* rs = state_of<RoomState>(T.room, room_at(at));
-    if (!rs || rs->root < 0 || item < 0) return;
-    if (game::W_entities().parent(item) != rs->root) game::world_reparent_keep_world(item, rs->root);
+    if (!rs || item < 0) return;
+    const int root = room_root(room_at(at));
+    if (root < 0) return;
+    if (game::W_entities().parent(item) != root) game::world_reparent_keep_world(item, root);
 }
 
 static int door_partner(int e, DoorState* d) {
@@ -1146,10 +1148,11 @@ void next_rooms_frame(int pe, double now_ms, int epoch, bool on) {
     for (int k = 0; k < told_n; ++k) game::world_render_prefetch_region(told[k], false);
     told_n = 0;
     for (int k = 0; k < want.n; ++k) {
-        const RoomState* r = room_state_idx(want.room[k]);
-        if (!r || r->root < 0) continue;
-        game::world_render_prefetch_region(r->root, true);
-        told[told_n++] = r->root;
+        const int re = room_entity_idx(want.room[k]);
+        if (re < 0) continue;
+        if (room_root(re) < 0) continue;
+        game::world_render_prefetch_region(room_root(re), true);
+        told[told_n++] = room_root(re);
     }
 #else
     (void)pe; (void)now_ms; (void)epoch; (void)on;
@@ -1185,8 +1188,8 @@ void bring_held_along(PlayerState* p, int pe) {
     const i32 mode = it ? it->mode : IM_HELD;
 #if MM_HAVE_REGIONS
     // the engine carries the hold across (world_teleport): into the room the holder is in
-    const RoomState* rs = state_of<RoomState>(T.room, room_at(world_pos(pe)));
-    game::world_teleport(held, rs && rs->root >= 0 ? rs->root : game::W_entities().parent(held), hand,
+    const int hr = room_at(world_pos(pe));
+    game::world_teleport(held, hr >= 0 && room_root(hr) >= 0 ? room_root(hr) : game::W_entities().parent(held), hand,
                          game::W_entities().world(held).rot, false);
     if (it) { it->mode = mode; it->holder = pe; }
     if (!(T.rigid >= 0 && game::world_physics_model() == 1 && game::W_comps().has(u32(T.rigid), held)))

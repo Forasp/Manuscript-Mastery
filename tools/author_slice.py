@@ -290,14 +290,19 @@ class Room:
         (x0, x1), (y0, y1), (z0, z1) = self.box
         self.centre = ((x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2)
         self.half = ((x1 - x0) / 2, (y1 - y0) / 2, (z1 - z0) / 2)
-        comps = {}
+        # THE ROOM IS ONE OBJECT (the director, 2026-12-20: "We should make them one object, it's easier for a human to navigate the
+        # scene in editor when there aren't arbitrary things floating around not in their respective heirarchies"): its MMRoom on
+        # this group, its box's middle authored (the group stands at the world origin); no "Room: <title>" marker beside it
+        comps = {'MMRoom': {'room_id': room_id, 'half_x': round(self.half[0], 3), 'half_y': round(self.half[1], 3),
+                            'half_z': round(self.half[2], 3), 'mess': 1, 'centred': 1,
+                            'centre_x': round(self.centre[0], 3), 'centre_y': round(self.centre[1], 3), 'centre_z': round(self.centre[2], 3)}}
         if HAS_REGIONS:
             comps['Region'] = {'control': 0}         # its occupancy box: region.fit once the room is built (build())
         if HAS_REVERB:
             rv = REVERB.get(room_id)
             if rv:
                 comps['AudioReverb'] = rv
-        obj(title, (0, 0, 0), comps or None, ref=self.root)
+        obj(title, (0, 0, 0), comps, ref=self.root)
 
     def E(self, bx, by, bz=0.0):
         """Blender (x, y, z) in this room's frame -> engine world."""
@@ -2206,6 +2211,11 @@ def build(books_by_room, spec):
                                                    'ambient_r': 0.55, 'ambient_g': 0.5, 'ambient_b': 0.48,
                                                    'ground_r': 0.25, 'ground_g': 0.2, 'ground_b': 0.16, 'exposure': 1.15}})
     obj('Library', (0, 0, 0), {'MMLibrary': {}})
+    # THE TOP LEVEL READS AS THE ROOMS AND A FEW NAMED GLOBALS (the director, 2026-12-20: "easier for a human to navigate the scene in
+    # editor when there aren't arbitrary things floating around not in their respective heirarchies"): the shown-on-demand meshes and
+    # markers under "Templates", the first-person hands under "Player Hands". Both stand at the origin unturned, and the
+    # game finds each by its name (find_object), so nothing moves; a copy is instantiated at the root (world_instantiate(tmpl, 0))
+    obj('Templates', (0, 0, 0), ref='$templates')
     # SHELVING, SHOWN (the playtest): a pale book the hands stand in the gap they are aimed at (src/mm_player.cpp
     # show_marker); at the scene root, so no room's sleep hides it
     # THE ROW OUTLINE (design ruling, playtest 2026-11-27b: the "Shelf Row Light" glow looked bad): one of art's emissive frames
@@ -2215,7 +2225,7 @@ def build(books_by_room, spec):
                        ('R', 'SM_ShelfRowFrame_Register'), ('L', 'SM_ShelfRowFrame_LedgerBay'),    # art 5a3ba098
                        ('F', 'SM_ShelfRowFrame_FiveSlot'), ('r', 'SM_ShelfRowFrame_RegisterLow')):  # art 3979ab5a, fd0fd78e
         if mesh in KIT:
-            obj(f'Shelf Row Frame {form}', (0, -100, 0), {'MeshRenderer': {'mesh': KIT[mesh]['parts'][0], 'cast_shadows': 0}})
+            obj(f'Shelf Row Frame {form}', (0, -100, 0), {'MeshRenderer': {'mesh': KIT[mesh]['parts'][0], 'cast_shadows': 0}}, parent='$templates')
     # the pale book that shows where the held one will stand: a volume, spine out like the shelved ones (design ruling 27b)
     # ...one a form (design ruling 27d #3: a held scroll showed an octavo): src/mm_player.cpp shows the one for the held item's mesh
     # art's pale markers a form (b3f1ab3e: SM_BookMarker_*, in the book convention at each blank's size)
@@ -2223,7 +2233,7 @@ def build(books_by_room, spec):
                        ('Scroll', 'SM_BookMarker_Scroll'), ('Tablet', 'SM_BookMarker_Tablet'), ('CaseBox', 'SM_BookMarker_CaseBox'),
                        ('CaseRound', 'SM_BookMarker_CaseRound')):
         if mesh in KIT:
-            obj(f'Shelf Marker {form}', (0, -100, 0), {'MeshRenderer': {'mesh': KIT[mesh]['parts'][0], 'cast_shadows': 0}})
+            obj(f'Shelf Marker {form}', (0, -100, 0), {'MeshRenderer': {'mesh': KIT[mesh]['parts'][0], 'cast_shadows': 0}}, parent='$templates')
     atmosphere()
 
     def shelf_books(room_id):
@@ -2239,9 +2249,6 @@ def build(books_by_room, spec):
         relayout_apply.apply(rid, LAYOUTS[rid], CARCASS)     # (a room the recipe switches on: its themed cases)
         R_ = Room(rid, TITLES[rid], LAYOUTS[rid])
         rooms[rid] = R_
-        title = TITLES[rid]
-        obj(f'Room: {title}', R_.centre, {'MMRoom': {'room_id': rid, 'half_x': round(R_.half[0], 3), 'half_y': round(R_.half[1], 3),
-                                                    'half_z': round(R_.half[2], 3), 'mess': 1, 'root': R_.root}})
     V, RR, B = rooms['vestibule'], rooms['reading-room'], rooms['bindery']
 
     # =========================================================== THE VESTIBULE
@@ -2873,7 +2880,7 @@ def build(books_by_room, spec):
     obj('Librarian', at(od, ody, (0, 0, -3.0)), dict({'MMPlayer': {}, 'AudioListener': {}}, **occ), ref='$librarian')
     if HAS_FX:
         obj('Librarian FX', (0.25, 1.3, 0.4), {'ParticleEmitter': dict(SPELL_SPARKS)}, parent='$librarian')
-    obj('Simulacrum Template', at(od, ody, (1.0, 0, -3.0)), dict({'MMPlayer': {'is_host': 0, 'peer': 0}}, **occ), ref='$sim', active=False)
+    obj('Simulacrum Template', at(od, ody, (1.0, 0, -3.0)), dict({'MMPlayer': {'is_host': 0, 'peer': 0}}, **occ), ref='$sim', active=False)   # (at the root: a saved copy is made again from this object's id)
     # THE KEEPER'S BODY (the director approved art's Tripo keeper, 2026-11-30; "simulacra are literal clones of the keeper"): every
     # player's body is SK_Keeper (its LOD1 at a distance, the engine's), seen by the others and hidden from its own player
     # (src/mm_player.cpp bodies_frame); before the mesh is imported, the old stand-in
@@ -2887,24 +2894,25 @@ def build(books_by_room, spec):
     # (src/mm_player.cpp hands_frame), the held book on SOCKET_Stack; three plain volumes stand in for the books beneath it
     # (stacked books are out of the world: the sim's)
     if 'SK_KeeperHands' in KIT:
+        obj('Player Hands', (0, 0, 0), ref='$player_hands')
         obj('Keeper Hands', (0, -100, 0), {'MeshRenderer': {'mesh': KIT['SK_KeeperHands']['parts'][0], 'cast_shadows': 0},
-                                           'Animator': {'clip': 'idle_empty', 'loop': 1, 'crossfade': 150}})
+                                           'Animator': {'clip': 'idle_empty', 'loop': 1, 'crossfade': 150}}, parent='$player_hands')
         # ART'S HELD-ITEM CONTRACT (2026-11-30): hands whose mesh has SOCKET_Letter attach with zero rotation, each socket a
         # book lying in place (src/mm_player.cpp hands_frame); the older hands keep the turned attach
         try:
             with open(os.path.join(ROOT, 'project', 'assets', 'SK_KeeperHands.bmesh'), 'rb') as hf:
                 sockets = hf.read()
                 if b'SOCKET_Letter' in sockets:
-                    obj('Keeper Hands Contract', (0, -100, 0))
+                    obj('Keeper Hands Contract', (0, -100, 0), parent='$player_hands')
                 for hold in ('Thin', 'Small', 'Fist', 'Wide'):     # (the holds for things that are no books: src/logic/hold.h)
                     if b'SOCKET_' + hold.encode() in sockets:
-                        obj(f'Keeper Hands {hold}', (0, -100, 0))
+                        obj(f'Keeper Hands {hold}', (0, -100, 0), parent='$player_hands')
         except OSError:
             pass
         for k in range(1, 4):
             obj(f'Hand Stack Book {k}', (0, -100, 0), {'MeshRenderer': {'mesh': KIT['SM_Vol_Octavo_28']['parts'][0] if 'SM_Vol_Octavo_28' in KIT
                                                                         else KIT['SM_Book_Octavo']['parts'][0],
-                                                                        'cast_shadows': 0, 'visible': 0}})
+                                                                        'cast_shadows': 0, 'visible': 0}}, parent='$player_hands')
 
     # EVERY ROOM'S OCCUPANCY BOX fitted to its colliders (engine region.fit, mm/region-authoring): the galleries and upper
     # storeys inside it, so a body standing there wakes the room; pad 0.25 m

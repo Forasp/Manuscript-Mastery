@@ -146,7 +146,9 @@ const RECORDER = () => {
       each('MMRoom', (e, t) => {
         const fi = COMPID.MMRoom[1];
         const half = ['half_x', 'half_y', 'half_z'].map(k => Module._bliss_comp_get(t, e, fi[k]) / 1000);
-        rooms.push({ e, id: str(t, e, fi.room_id), c: pos(e), half });
+        const c = fi.centred !== undefined && Module._bliss_comp_get(t, e, fi.centred) > 0 ?     // (the room's group: its box's middle authored)
+          ['centre_x', 'centre_y', 'centre_z'].map(k => Module._bliss_comp_get(t, e, fi[k]) / 1000) : pos(e);
+        rooms.push({ e, id: str(t, e, fi.room_id), c, half });
       });
       const items = [], slots = [], doors = [], uses = [];
       each('MMItem', (e, t) => items.push({ e, id: str(t, e, 0) }));

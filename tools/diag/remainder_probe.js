@@ -212,7 +212,7 @@ async function infra(bc, file) {
     };
     const timer = setInterval(() => sample('').catch(() => {}), 10000);
     await sleep(20000);
-    const rooms = await ev(`(() => { const out = []; for (let e = 0; e <= Module._bliss_high_index(); e++) { const n = UTF8ToString(Module._bliss_object_name(e)); if (n.startsWith('Room: ')) out.push({ e, name: n.slice(6) }); } return out; })()`);
+    const rooms = await ev(`(() => { const out = []; const c = COMPID.MMRoom; for (let i = 0, k = Module._bliss_comp_count(c[0]); i < k; i++) { const e = Module._bliss_comp_instance_entity(c[0], i); out.push({ e, name: UTF8ToString(Module._bliss_object_name(e)).replace(/^Room: /, '') }); } return out.sort((a, b) => a.e - b.e); })()`);
     const pl = await ev(`(() => { for (let e = 0; e <= Module._bliss_high_index(); e++) if (UTF8ToString(Module._bliss_object_name(e)) === 'Librarian') return e; return -1; })()`);
     if (pl < 0 || !rooms.length) throw new Error(`no Librarian (${pl}) or no rooms (${rooms.length})`);
     const CHECK = new Set([2, 5, Math.min(ROOMS, rooms.length) - 1]);
@@ -226,7 +226,9 @@ async function infra(bc, file) {
         (v.private_by_size ? '; vmmap private by size: ' + Object.entries(v.private_by_size).map(([b2, x]) => `${b2} ${x.mb} (${x.n})`).join(', ') : '')); }
     for (let k = 0; k < Math.min(ROOMS, rooms.length); k++) {
       const room = rooms[k];
-      await ev(`(() => { const H = typeof HEAPF32 !== 'undefined' ? HEAPF32 : Module.HEAPF32; const v = H.subarray(Module._bliss_entity_view() / 4 + ${room.e} * 10);
+      await ev(`(() => { const H = typeof HEAPF32 !== 'undefined' ? HEAPF32 : Module.HEAPF32; let v = H.subarray(Module._bliss_entity_view() / 4 + ${room.e} * 10);
+        const c = COMPID.MMRoom;   // (the room's group: its box's middle authored)
+        if (c[1].centred !== undefined && Module._bliss_comp_get(c[0], ${room.e}, c[1].centred) > 0) v = ['centre_x', 'centre_y', 'centre_z'].map(k => Module._bliss_comp_get(c[0], ${room.e}, c[1][k]) / 1000);
         const y = v[1] > 2.6 ? 3 * Math.floor((v[1] + 0.4) / 3) : 0;
         return Module._bliss_cmd_game(${L.OP.GOTO}, ${pl}, Math.round(v[0] * 1000), Math.round(y * 1000), Math.round(v[2] * 1000), 0); })()`);
       console.log(`  ${(now() / 1000).toFixed(0)} s  room ${k + 1}: ${room.name}`);

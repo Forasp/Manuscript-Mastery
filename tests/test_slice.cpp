@@ -232,7 +232,14 @@ static bool snapshot_agrees(int ahead, const char* when) {
 }
 
 static int E(const char* name) {
-    const int e = find_object(name);
+    int e = find_object(name);
+    // THE ROOM IS ITS OWN GROUP (MMRoom on the room's group; no "Room: <title>" marker): "Room: <title>" is the group of that title
+    // with an MMRoom (X gives its box's middle)
+    if (e < 0 && !std::strncmp(name, "Room: ", 6) && T.room >= 0) {
+        auto& comps = game::W_comps();
+        for (u32 i = 0, n = comps.instance_count(u32(T.room)); i < n && e < 0; ++i)
+            if (const int re = comps.instance_entity(u32(T.room), i); !std::strcmp(object_name(re), name + 6)) e = re;
+    }
     if (e < 0) std::printf("  (no object \"%s\")\n", name);
     return e;
 }
@@ -242,7 +249,10 @@ static SlotState* S(int e) { return state_of<SlotState>(T.slot, e); }
 static UseState* U(int e) { return state_of<UseState>(T.use, e); }
 static LampState* L(int e) { return state_of<LampState>(T.lamp, e); }
 // METRES (the slice is authored in them; the world scale is mm_units.h's)
-static float X(int e, int axis) { return game::world_get_world_pos_milli(e, axis) / 1000.f / float(UNITS_PER_METRE); }
+static float X(int e, int axis) {          // (a room: its box's middle, room_centre)
+    if (T.room >= 0 && state_of<RoomState>(T.room, e)) { const Vec3fp c = room_centre(e); return fp_milli(axis == 0 ? c.x : axis == 1 ? c.y : c.z) / 1000.f / float(UNITS_PER_METRE); }
+    return game::world_get_world_pos_milli(e, axis) / 1000.f / float(UNITS_PER_METRE);
+}
 static int mu(float metres) { return int(metres * float(UNITS_PER_METRE) * 1000.f + (metres >= 0 ? 0.5f : -0.5f)); }
 static bool active(int e) { return e >= 0 && game::W_entities().active_world(e); }
 static i32 bal(const char* key) { return ledger_balance(ledger_key(catalog().ledger, key)); }
@@ -1701,6 +1711,7 @@ static int loop_stack_jump_in(const char* path) {
 // good for the build whose components wrote it
 static int slice_from_turning();
 static int old_saves_load();
+static void rooms_started_far();
 static void flett_gallery_reseat();
 // AN IDLE KEEPER FALLS WHEN THE FLOOR GOES (found by the trapdoor check): the keeper and a co-op
 // copy stand still on the closed Undercroft trapdoor, then it opens as its puzzle opens it (vestibule.trapdoor-opens:
@@ -2476,6 +2487,7 @@ int main() {
     }
     if (const char* os = std::getenv("MM_SLICE_OLD_SAVES_ONLY"); os && *os == '1') {   // (old saves alone: seconds, not a run)
         old_saves_load();
+        rooms_started_far();
         flett_gallery_reseat();
         reaction_mass_old_places();
         std::printf("mm_slice: %d checks, %d failed\n", g_checks, g_fail);
@@ -6608,6 +6620,37 @@ static void flett_gallery_reseat() {
     CHECK_EQ(home, int(seated.size()));
 }
 
+// A SAVE MADE IN A FAR ROOM, LOADED (the room is its own group: a dormant region's MMRoom gets no on_start, so the library's tick starts
+// it, rooms_start_unstarted): the keeper stood in Reaction Mass, every other room asleep, saved, loaded fresh -- after one tick every
+// room is started (its room_idx) and the keeper is still in Reaction Mass
+static void rooms_started_far() {
+    CHECK(load_scene());
+    g_pl = E("Librarian");
+    const int rm = E("Room: Reaction Mass");
+    CHECK(rm >= 0);
+    if (rm < 0) return;
+    put_player(X(rm, 0), X(rm, 2));
+    ticks(20);
+    CHECK_EQ(room_of(g_pl), rm);
+    const int len = game::world_serialize();
+    CHECK(len > 0);
+    std::vector<unsigned char> blob(game::world_serialized(), game::world_serialized() + (len > 0 ? len : 0));
+    CHECK(load_scene() && bliss_deserialize_now(blob.data(), int(blob.size())) != 0);
+    g_pl = E("Librarian");
+    save_after_load(1);
+    ticks(1);
+    auto& comps = game::W_comps();
+    int unstarted = 0, rooms = 0;
+    for (u32 i = 0, n = comps.instance_count(u32(T.room)); i < n; ++i) {
+        ++rooms;
+        if (static_cast<const RoomState*>(comps.instance_state(u32(T.room), i))->room_idx < 0) ++unstarted;
+    }
+    std::printf("a save made in Reaction Mass, loaded: %d rooms, %d not started; the keeper in %s\n", rooms, unstarted,
+                room_of(g_pl) >= 0 ? object_name(room_of(g_pl)) : "-");
+    CHECK(rooms > 30);
+    CHECK_EQ(unstarted, 0);
+    CHECK_EQ(room_of(g_pl), E("Room: Reaction Mass"));
+}
 static int old_saves_load() {
     namespace fs = std::filesystem;
     const fs::path dir = fs::path(MM_PROJECT_DIR) / ".." / "tests" / "fixtures" / "saves";
@@ -6696,6 +6739,12 @@ static int old_saves_load() {
         CHECK_EQ(bad0, 0);
         // (rooms are started by their tick -- room_idx, then the restoration it counts: read after one, as a player's first
         //  frame after a load would show them; -1 before it, fp-tests' save-compat run on 2c0b6961)
+        const int renown0 = int(bal("renown"));
+        int miles0 = 0, laid0 = 0;
+        for (u32 i = 0, n = comps.instance_count(u32(T.room)); i < n; ++i) {
+            const auto* rs = static_cast<const RoomState*>(comps.instance_state(u32(T.room), i));
+            miles0 += rs->milestones != 0; laid0 += rs->mess_run != 0;
+        }
         ticks(1);
         // (the rooms the HOUSE has -- its MMRoom objects, not the catalogue's list, which names rooms no scene builds: those
         //  read -1, "no such room", b6c5fce9's run); each started (its room_idx) and its restoration in 0..100
@@ -6708,6 +6757,23 @@ static int old_saves_load() {
             if (pc > hi) hi = pc;
             sum += pc;
             ++nrooms;
+        }
+        // THE ROOMS' OWN SAVED STATE CAME BACK (it was on the "Room: <title>" markers a save from before 2026-12-21 names: mm_uid_takeover):
+        // a load pays nothing -- milestones lost with the marker were reached again and paid twice, renown 267 -> 508 -- and the rooms
+        // a New Game Plus has laid stay laid (lost, they were shuffled again, books through the floor)
+        {
+            int miles1 = 0, laid1 = 0;
+            for (u32 i = 0, n = comps.instance_count(u32(T.room)); i < n; ++i) {
+                const auto* rs = static_cast<const RoomState*>(comps.instance_state(u32(T.room), i));
+                miles1 += rs->milestones != 0; laid1 += rs->mess_run != 0;
+            }
+            std::printf("  (old save %s: renown %d as loaded, %d a tick on; %d rooms with milestones as loaded, %d a tick on; %d rooms laid as loaded, %d a tick on)\n",
+                        name.c_str(), renown0, int(bal("renown")), miles0, miles1, laid0, laid1);
+            CHECK_EQ(int(bal("renown")), renown0);
+            CHECK_EQ(miles1, miles0);
+            CHECK(laid1 >= laid0);                         // (every fixture: a room laid stays laid)
+            if (name.find("ngplus_thrown") != std::string::npos) CHECK(laid0 >= 5);
+            if (name.find("after-ending") != std::string::npos) CHECK(miles0 >= 31);
         }
         // (every room the build makes is there after the load, started: the catalogue's graybox test rooms -- gb.annex,
         //  gb.hall, gb.vault -- are no scene's of the house and are not counted)

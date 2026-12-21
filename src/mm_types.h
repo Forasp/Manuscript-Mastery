@@ -179,7 +179,13 @@ struct RoomState {
     i32 room_id = 0;             // FIELD_STRING: the catalogue room id
     i32 half_x = UM(4000), half_y = UM(2000), half_z = UM(4000);   // milli units: the room's extent
     i32 mess = 0;                // 0/1000: a seeded run scatters the loose items in this room (GDD §4.13)
-    i32 root = -1;               // FIELD_ENTITY: the room's subtree (walls, props, lights, items), dormant while empty
+    i32 root = -1;               // FIELD_ENTITY: the room's subtree (walls, props, lights, items), dormant while empty; -1: the room's own
+                                 // object is its subtree (room_root)
+    // THE ROOM IS ITS OWN GROUP (the director, 2026-12-20: "We should make them one object, it's easier for a human to navigate the scene
+    // in editor"): MMRoom sits on the room's group, whose origin is the world's, so its box's middle is authored (centred 1000); a scene
+    // from before, its "Room: <title>" marker standing at the middle, has none, and the object's place is the middle (room_centre)
+    i32 centred = 0;             // 0/1000
+    i32 centre_x = 0, centre_y = 0, centre_z = 0;    // milli units
     // ---- RUNTIME ----
     SERIALIZED i32 unlocked = 0;
     SERIALIZED i32 milestones = 0;       // bits: 25 / 50 / 75 / 100 %

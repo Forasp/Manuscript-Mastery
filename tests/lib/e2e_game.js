@@ -437,6 +437,16 @@ const game = {
       const n = UTF8ToString(Module._bliss_object_name(e));
       if (names.includes(n) && out[n] === undefined) out[n] = e;
     }
+    // THE ROOM IS ITS OWN GROUP (MMRoom on the room's group, no "Room: <title>" marker): "Room: <title>" names the group of that title
+    // with an MMRoom (game.where gives its box's middle)
+    const c = typeof COMPID !== 'undefined' ? COMPID.MMRoom : null;
+    for (const want of names) {
+      if (out[want] !== undefined || !want.startsWith('Room: ') || !c) continue;
+      for (let i = 0, k = Module._bliss_comp_count(c[0]); i < k; i++) {
+        const e = Module._bliss_comp_instance_entity(c[0], i);
+        if (UTF8ToString(Module._bliss_object_name(e)) === want.slice(6)) { out[want] = e; break; }
+      }
+    }
     return out;
   }, names),
   // the first entity whose component `type` has string field 0 equal to `value` (an MMItem's id, an
@@ -486,6 +496,10 @@ const game = {
     return out;
   }, name),
   where: (page, e) => page.evaluate(e => {
+    // (a room: its box's middle, authored on its group -- MMRoom centred, centre_x..z -- or, in a scene from before, its marker's place)
+    const c = typeof COMPID !== 'undefined' ? COMPID.MMRoom : null;
+    if (c && c[1].centred !== undefined && Module._bliss_comp_has(c[0], e) && Module._bliss_comp_get(c[0], e, c[1].centred) > 0)
+      return ['centre_x', 'centre_y', 'centre_z'].map(k => Module._bliss_comp_get(c[0], e, c[1][k]) / 1000);
     const H = typeof HEAPF32 !== 'undefined' ? HEAPF32 : Module.HEAPF32;
     const v = H.subarray(Module._bliss_entity_view() / 4 + e * 10);
     return [v[0], v[1], v[2]];

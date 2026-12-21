@@ -1170,6 +1170,15 @@ void world_set_uid_key_fn(const char* (*key_of)(int e));
 // applied (either format), that old id -- under the object's parent's id now -- is entered too, unless another object
 // has it. Set it once, before the first load; the renames it knows are the game's own table.
 void world_set_uid_alias_fn(const char* (*old_name_of)(int e, int* old_count));
+// A TAKEOVER, NOT A RENAME (2026-12-21): an object that now carries the components of a SIBLING a later build no longer has. The function
+// returns, for such an object, the gone sibling's name and its count among its same-named siblings, or nullptr; it is asked about every
+// object, a scene's roots too. While a save is applied, the gone sibling's component records are laid on this object, and a saved
+// reference to it finds this object. Nothing else of it is: not its placement, name or active flag, nor its removal, its copies or a type
+// taken off it. This object's own record of a type wins, and a type it does not have is not attached. But a save
+// writes a component only once it has changed: for a type BOTH objects had, a survivor whose own was unchanged has no record, and takes
+// the gone one's. So use this for types that moved, not for shared ones. Like a rename, it does not reach
+// descendants: what stood UNDER the gone object has ids made from its id, and is not found. Set it once, before the first load.
+void world_set_uid_takeover_fn(const char* (*took_over)(int e, int* old_count));
 
 // SNAPSHOTS: an EXACT copy of this running world — every object, every byte of every component,
 // the UI, the tick — for debugging: capture the state a bug happened in, rewind to it, compare
