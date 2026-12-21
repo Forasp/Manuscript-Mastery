@@ -227,6 +227,26 @@ static int docview_test() {
         world_docview_placement(P);
         world_set_reduced_motion(false);
         if (std::fabs(P.rect[1] - y0) > 0.01f || std::fabs(P.rect[1] + P.rect[3] / 2 - (H / 2 + 0.04f * H)) > 1.f) return fail("held: reduced motion did not still the document");
+        // RAISED (world_docview_lift): 0.1 of the screen higher; a lift past the top stops at it; kept by an open over the open, 0 after a close
+        world_set_reduced_motion(true);
+        world_docview_lift(0.1f);
+        for (int k = 0; k < 2; ++k) bliss_frame(33.0);
+        world_docview_placement(P);
+        if (std::fabs((y0 - P.rect[1]) - 0.1f * H) > 1.f) return fail("held: a lift of 0.1 raised it " + std::to_string((y0 - P.rect[1]) / H));
+        world_docview_lift(0.2f);
+        for (int k = 0; k < 2; ++k) bliss_frame(33.0);
+        world_docview_placement(P);
+        if (P.rect[1] < -0.5f) return fail("held: lifted past the screen's top (" + std::to_string(P.rect[1]) + ")");
+        world_docview_open("held", "Another.", 0);
+        for (int k = 0; k < 2; ++k) bliss_frame(33.0);
+        world_docview_placement(P);
+        if (P.rect[1] > y0 - 0.05f * H) return fail("held: an open over the open dropped the lift");
+        world_docview_close();
+        world_docview_open("held", "Again.", 0);
+        for (int k = 0; k < 2; ++k) bliss_frame(33.0);
+        world_docview_placement(P);
+        world_set_reduced_motion(false);
+        if (std::fabs(P.rect[1] - y0) > 1.f) return fail("held: the lift outlived the close");
         world_docview_close();
         // one at 0.75 of the other's 0.88 is smaller; a large one on a 4:3 screen is held no wider than 96% of it
         h.name = "small"; h.scale = 0.75f; h.sway = 0;

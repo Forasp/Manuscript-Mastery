@@ -306,7 +306,8 @@ struct DocviewPlacement {
 };
 bool world_docview_placement(DocviewPlacement& out);
 // HELD, RAISED: the held document stands this fraction of the screen's height higher than its layout's hold_y puts it (0..0.2,
-// 0 = as laid out): room under it for a key bar and a caption. Presentation only; it stays until set again
+// 0 = as laid out; never past the screen's top): room under it for a key bar and a caption. Presentation only; kept while one view
+// replaces another (an open over an open), 0 again when the view closes
 void world_docview_lift(float frac);
 bool world_docview_define(const DocviewLayoutDef& layout);
 bool world_docview_open(const char* layout, const char* markup, int page);

@@ -172,6 +172,8 @@ One cut-out per form: a PNG with alpha round the document, its rects fractions o
   screen's height (0.8 × 1 by default), its aspect kept. It is never wider than 96% of the screen.
   Its centre sits `hold_y` of the screen's height below the middle (0.04), a little low, as a document is
   held. The text rects are children of the image, so they go with it.
+  `world_docview_lift(frac)` raises it by frac of the screen's height (0..0.2, never past the top of the screen); 0 again
+  when the view closes (an open over an open keeps it).
 - **Sized by form:** the project's `forms` table gives the scale. A `"scale"` in the sidecar wins.
 - **The world behind:**
   - dimmed by the backdrop, 18% by default (`"dim"` in a sidecar, or `"backdrop"`);
