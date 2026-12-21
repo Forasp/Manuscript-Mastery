@@ -305,6 +305,9 @@ struct DocviewPlacement {
     float grip[2][2] = {};
 };
 bool world_docview_placement(DocviewPlacement& out);
+// HELD, RAISED: the held document stands this fraction of the screen's height higher than its layout's hold_y puts it (0..0.2,
+// 0 = as laid out): room under it for a key bar and a caption. Presentation only; it stays until set again
+void world_docview_lift(float frac);
 bool world_docview_define(const DocviewLayoutDef& layout);
 bool world_docview_open(const char* layout, const char* markup, int page);
 // THE TEXT CHANGED IN PLACE: the open view's text replaced, its layout, page (clamped to the new text's last), place,

@@ -30,6 +30,7 @@ void tip(const char* line);
 // a book is held open; "" for none
 void reading_keys(const char* line);
 const char* reading_keys_now();       // (tests)
+float reading_lift();                 // how far the held book is raised for a caption under it (tests)
 bool tip_waits();
 // the two chips under the room's name: the objective with its count, the spell chosen with its symbol, its cost and its key ("" none)
 void objective(const char* text, const char* count);

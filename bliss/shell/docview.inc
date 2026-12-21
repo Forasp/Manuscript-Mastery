@@ -54,6 +54,7 @@ struct DocviewView {
     u32 rev[2] = { 0, 0 };              // each page's layout as docview_show last placed the spread on it
 };
 static DocviewView g_doc;
+static float g_doc_lift = 0.f;            // world_docview_lift: the held document raised, a fraction of the screen's height
 static std::string g_doc_mark_fmt = "%d / %d";              // world_docview_page_mark
 static u32 g_doc_opens = 0;                                  // views opened, so a drive sees its hook open another
 static game::DocviewEndFn g_doc_end_fn = nullptr;            // world_docview_on_end
@@ -378,6 +379,7 @@ int world_docview_drive() {
 }
 
 // THE HANDS' HOOK: the image's rect as last laid out (UI px) and its grips on it
+void world_docview_lift(float frac) { g_doc_lift = frac < 0.f ? 0.f : frac > 0.2f ? 0.2f : frac; }
 bool world_docview_placement(DocviewPlacement& out) {
     out = DocviewPlacement{};
     if (!g_doc.open) return false;
@@ -431,7 +433,7 @@ static void docview_frame(double dt_ms) {
         const float a = game::world_reduced_motion() ? 0.f : L.sway;
         const float bob = a * 0.006f * vh * float(std::sin(tau * g_doc.t / 4.6));          // breathing, ~4.6 s
         const float sway = a * 0.004f * vh * float(std::sin(tau * g_doc.t / 7.3 + 1.0));   // a slow drift, ~7.3 s
-        const float dx = sway / s, dy = (L.hold_y * vh + bob) / s;                          // screen px to the image's
+        const float dx = sway / s, dy = ((L.hold_y - g_doc_lift) * vh + bob) / s;           // screen px to the image's (raised: world_docview_lift)
         const float ox[4] = { -L.iw / 2 + dx, -L.ih / 2 + dy, -L.iw / 2 - dx, -L.ih / 2 - dy };
         const int f[4] = { UIF_OFFSET_L, UIF_OFFSET_T, UIF_OFFSET_R, UIF_OFFSET_B };
         for (int k = 0; k < 4; ++k)
