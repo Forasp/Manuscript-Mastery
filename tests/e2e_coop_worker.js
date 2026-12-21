@@ -9,7 +9,7 @@
 // a file of the bundle. Each room is api.js's real Durable Object (SignalRoom, in memory), reached as ctx.exports.SignalRoom.
 // Its ICE servers are set to a local address (ICE_SERVERS): nothing leaves the machine, and peers connect by host candidates.
 //
-//   1. the host's page (game.html?host=new) opens a room: its code comes from the Worker's /api/signal/open, whose answer
+//   1. the host's page (the bundle's play page, play.html?host=new) opens a room: its code comes from the Worker's /api/signal/open, whose answer
 //      carries the ICE servers;
 //   2. a second player, its own Edge, joins by the code typed in lower case, and plays: both pages agree on 16 ticks of
 //      hashes, the desync tripwire silent; the Worker knows the room (another build is told "version");
@@ -66,7 +66,9 @@ export default {
 
 (async () => {
   const t0 = Date.now();
-  if (!fs.existsSync(path.join(BUNDLE, 'game.html'))) { r.fail(`no exported bundle at ${BUNDLE} (--bundle)`); process.exit(1); }
+  // the page that plays: an export with the browser gate has it as play.html (index.html is the gate), one without as index.html
+  const PAGE = ['play.html', 'index.html'].find(f => fs.existsSync(path.join(BUNDLE, f)));
+  if (!PAGE) { r.fail(`no exported bundle at ${BUNDLE} (--bundle): neither play.html nor index.html`); process.exit(1); }
   const bin = workerd();
   if (!bin) { r.fail('workerd not found: run `npm install --no-save --no-audit --no-fund --ignore-scripts cf@<CF_VERSION of .github/workflows/deploy-web.yml>` in deploy/web, or set BLISS_WORKERD'); process.exit(1); }
   const cfg = fs.readFileSync(path.join(WEB, 'cloudflare.config.ts'), 'utf8');
@@ -115,7 +117,7 @@ const api :Workerd.Worker = (
     if (!(health && health.ok && health.protocol === 1)) throw new Error('workerd did not answer /api/signal/health: ' + wdLog.slice(0, 600));
     r.ok(`workerd ${path.basename(path.dirname(path.dirname(bin)))} serves the bundle and api.js on ${base} (compatibility ${compat})`);
 
-    const named = fs.readFileSync(path.join(BUNDLE, 'game.html'), 'utf8').includes('BLISS_SIGNAL_URL');
+    const named = fs.readFileSync(path.join(BUNDLE, PAGE), 'utf8').includes('BLISS_SIGNAL_URL');
     const init = () => { if (!window.BLISS_SIGNAL_URL) window.BLISS_SIGNAL_URL = '/api/signal'; };
     const signals = { host: [], joiner: [] };
     const watchSignals = (p, tag) => {
@@ -129,7 +131,7 @@ const api :Workerd.Worker = (
     // ---- 1. the host: a room code from the Worker ----
     const b1 = await L.launch(EDGE); browsers.push(b1);
     let opened = null;
-    const H = await L.watchedPage(b1, base, '?host=new', 'host', r, { init });
+    const H = await L.watchedPage(b1, base, '?host=new', 'host', r, { init, page: PAGE });
     H.tag = 'host';
     watchSignals(H, 'host');
     H.on('response', async res => { if (/\/api\/signal\/open$/.test(res.url())) opened = await res.json().catch(() => null); });
@@ -145,7 +147,7 @@ const api :Workerd.Worker = (
 
     // ---- 2. a second player, by code ----
     const b2 = await L.launch(EDGE); browsers.push(b2);
-    const J = await L.watchedPage(b2, base, '?join=' + code.slice(0, 3).toLowerCase() + '-' + code.slice(3).toLowerCase(), 'joiner', r, { init });
+    const J = await L.watchedPage(b2, base, '?join=' + code.slice(0, 3).toLowerCase() + '-' + code.slice(3).toLowerCase(), 'joiner', r, { init, page: PAGE });
     J.tag = 'joiner';
     watchSignals(J, 'joiner');
     if (await waitFor(J, () => window.netInfo && netInfo().phase === 'playing' && netInfo().status === 4, null, 'join by code')) {
