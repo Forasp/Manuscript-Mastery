@@ -667,8 +667,9 @@ def book_mesh(b):
 def book_size(b):
     """(height, depth) in metres, standing on a shelf."""
     m = book_mesh(b)
-    if m.startswith('SM_Vol_X_'):                       # Reaction Mass's volumes (art's SM_Vol_X_<Style>_<mm>): the game's book_fit_size
-        return (0.30, 0.22)
+    if m.startswith('SM_Vol_X_'):                       # Reaction Mass's volumes (art's SM_Vol_X_<Style>_<cm>_<mm>): the game's book_fit_size
+        p = m.split('_')
+        return (int(p[-2]) / 100.0 if len(p) >= 6 and p[-2].isdigit() else 0.30, 0.22)
     for k, v in FORM_SIZE.items():
         if k in m:
             return v
@@ -1573,11 +1574,18 @@ def book_thickness(b):
     return book_axes(BLANK.get(form, 'SM_Book_Octavo'))[0][0] * 2
 
 
+def x_form(mesh):
+    """Reaction Mass's volumes (SM_Vol_X_<Style>_<cm>_<mm>): their height from the name, 0.22 m deep; None for any other."""
+    if not mesh.startswith('SM_Vol_X_'):
+        return None
+    return {'height_m': int(mesh.split('_')[-2]) / 100.0, 'width_m': 0.22}
+
+
 def book_half(b):
     """A book's half sizes as place_book builds its body: (thickness, height, width) / 2, its origin at its base."""
     if b['id'] in BINDINGS and BINDINGS[b['id']]['mesh'] in KIT and not (b['id'] in DISPLAY and DISPLAY[b['id']]['mesh'] in KIT):
         bd = BINDINGS[b['id']]
-        fm = FORMATS.get(bd['format'], {'height_m': 0.23, 'width_m': 0.15})
+        fm = x_form(bd['mesh']) or FORMATS.get(bd['format'], {'height_m': 0.23, 'width_m': 0.15})
         return (book_thickness(b) / 2, fm['height_m'] / 2, fm['width_m'] / 2)
     cv = DISPLAY.get(b['id']) or COVERS.get(b['id'])
     form = call_parts(b['call'])[3] if b.get('call') else ''
@@ -2068,7 +2076,9 @@ def place_book(room, b, pos, yaw, mesh=None, extra=None):
         mr = {'mesh': KIT[mesh]['parts'][0], 'material': bd['material'], 'variant': bd['variant'], 'cast_shadows': 0,
               'variant2': 0 if bd.get('band_mesh') else -1,
               'variant3': bd['numeral_variant'] if bd.get('numeral_variant') is not None else -1}
-        fm = FORMATS.get(bd['format'], {'height_m': 0.23, 'width_m': 0.15})
+        if mesh.startswith('SM_Vol_X_'):                # (Reaction Mass's volumes: art's own textured style, a spine plate of its own)
+            mr = {'mesh': KIT[mesh]['parts'][0], 'cast_shadows': 0}
+        fm = x_form(mesh) or FORMATS.get(bd['format'], {'height_m': 0.23, 'width_m': 0.15})
         t = int(mesh.rsplit('_', 1)[1]) / 1000.0
         half = (round(t / 2, 4), round(fm['height_m'] / 2, 4), round(fm['width_m'] / 2, 4))
         parts = []

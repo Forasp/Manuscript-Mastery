@@ -1,0 +1,29 @@
+{
+  "bmat": 1,
+  "base_color": [
+    0.62,
+    0.1,
+    0.08
+  ],
+  "base_map": "KIT_MM_rm_deckplate_red_base.jpg",
+  "normal_map": "KIT_MM_rm_deckplate_red_normal.png",
+  "normal_scale": 1.0,
+  "orm_map": "KIT_MM_rm_deckplate_red_orm.png",
+  "roughness": 0.45,
+  "metallic": 0.6,
+  "occlusion_strength": 1.0,
+  "emissive": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "emissive_strength": 1.0,
+  "emissive_map": "",
+  "uv_scale": [
+    0.06,
+    3.5
+  ],
+  "wrap": "repeat",
+  "source": "Reaction Mass: the worn red runners down each aisle",
+  "cast_shadows": false
+}

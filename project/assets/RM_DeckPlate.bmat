@@ -9,7 +9,7 @@
   "normal_map": "KIT_MM_rm_deckplate_red_normal.png",
   "normal_scale": 1.0,
   "orm_map": "KIT_MM_rm_deckplate_red_orm.png",
-  "roughness": 1.0,
+  "roughness": 0.3,
   "metallic": 1.0,
   "occlusion_strength": 1.0,
   "emissive": [
@@ -24,6 +24,6 @@
     1
   ],
   "wrap": "repeat",
-  "source": "Reaction Mass: worn wet deck plates with the red inlay (art rm_textures.py)",
+  "source": "Reaction Mass: worn wet deck plates with the red inlay (art rm_textures.py); wet: low roughness (the concepts)",
   "cast_shadows": true
 }
