@@ -61,6 +61,25 @@ def carve(shell, D):
         bpy.data.objects.remove(c, do_unlink=True)
 
 
+def trim_opening(shell):
+    """The opening cut again once the shell is simplified: simplifying spans the first cut's corners with slivers, which
+    stuck through the side boards in among the books (a pale wedge in B, spikes in C and D). 4 mm wider than the opening,
+    so what the cut leaves ends inside the kit's boards, never level with their faces."""
+    bc = mm.spec()['bookcase']
+    ix, pl, Hc = bc['inner_width'] / 2 + 0.004, bc['plinth_height'] + 0.004, bc['carcass_height'] - 0.004
+    bm = bmesh.new(); bm.from_mesh(shell.data)
+    bmesh.ops.remove_doubles(bm, verts=bm.verts[:], dist=1e-5)
+    bmesh.ops.dissolve_degenerate(bm, edges=bm.edges[:], dist=1e-5)
+    bm.to_mesh(shell.data); bm.free()
+    c = F.box_cutter('CUT_Again', (-ix, -4.0, pl), (ix, 1.0, Hc))
+    mod = shell.modifiers.new('again', 'BOOLEAN'); mod.operation = 'DIFFERENCE'; mod.solver = 'EXACT'; mod.object = c
+    bpy.context.view_layer.objects.active = shell
+    bpy.ops.object.modifier_apply(modifier='again')
+    bpy.data.objects.remove(c, do_unlink=True)
+    left = [v.co for v in shell.data.vertices if abs(v.co.x) < ix - 1e-3 and pl + 1e-3 < v.co.z < Hc - 1e-3]
+    print('RM_TRIM', NAME, 'vertices left in the opening', len(left), flush=True)
+
+
 def plaque(vis):
     """The chapter plaque on the front of the top housing, its own material and part, UV 0-1 over its face."""
     bc = mm.spec()['bookcase']
@@ -134,6 +153,7 @@ def main():
         for o in [o for o in coll.objects if o.name.startswith('SOCKET_Row')]:
             bpy.data.objects.remove(o, do_unlink=True)
     F.decimate(shell, max(TRIS - mm.tri_count(interior), 800))
+    trim_opening(shell)
     shell.data.materials.clear()
     shell.data.materials.append(bpy.data.materials['_ShellSlot'])
     for p in shell.data.polygons:
