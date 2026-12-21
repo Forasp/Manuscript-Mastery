@@ -6684,7 +6684,7 @@ static void flett_gallery_reseat() {
     CHECK_EQ(home, int(seated.size()));
 }
 
-// EVERY SLOT A SAVE ID OF ITS OWN, AND EVERY SHELF SLOT A RUN (the lead, 2026-12-20: live v0.1.22's Reaction Mass had 953 slots rule
+// EVERY SLOT A SAVE ID OF ITS OWN, AND EVERY SHELF SLOT A RUN (2026-12-20: live v0.1.22's Reaction Mass had 953 slots rule
 // "id:<volume>", run "", order 0 -- Mark Shelf found no shelf, the row being the run). A slot is saved as "slot:<run>#<order>", else
 // "slot:<rule>" (mm_save_compat.cpp mm_uid_key), under its parent's id: two siblings of one key fall back, both, to the path of names
 // (world_serial.inc uid_children): stable while their names differ (Toppled Case 1..6), a count among same-named ones if not, which a
