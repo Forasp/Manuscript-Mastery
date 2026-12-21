@@ -2188,9 +2188,10 @@ static std::vector<std::string> flett_fixture_books() {
     return out;
 }
 // FLETT'S OLD PLACES, LOADED: a save from before its rows (each book a named place, "slot:id:<book>"): the ten put right are home on
-// their year's row and still put right, the two shelved wrong are shelved again in the room, none set loose
-static void flett_old_places() {
-    const std::vector<unsigned char> old = stuck_file(MM_PROJECT_DIR "/../tests/fixtures/saves/v0123_flett_places.sav");
+// their year's row and still put right, the two shelved wrong are shelved again in the room, none set loose. And a save from the rows'
+// first order (v0123_flett_rows.sav, cases in the layout's order, rings mixed): the climb re-laid ring by ring, the same
+static void flett_old_places(const char* file = MM_PROJECT_DIR "/../tests/fixtures/saves/v0123_flett_places.sav") {
+    const std::vector<unsigned char> old = stuck_file(file);
     CHECK(old.size() > 1000);
     if (old.size() <= 1000) return;
     CHECK(load_scene() && bliss_deserialize_now(old.data(), int(old.size())) != 0);
@@ -2214,8 +2215,8 @@ static void flett_old_places() {
         if (in) ++shelved;
         if (it->mode == IM_LOOSE || it->mode == IM_FALLING) ++loose;
     }
-    std::printf("flett's old places: %d of 10 home on their row, %d of 12 shelved, %d loose; the load set %d loose, put right %d -> %d\n", home,
-                shelved, loose, r.loosened, r.correct_before, r.correct_after);
+    std::printf("flett's old places (%s): %d of 10 home on their row, %d of 12 shelved, %d loose; the load set %d loose, re-homed %d, put right %d -> %d\n",
+                std::strrchr(file, '/') + 1, home, shelved, loose, r.loosened, r.rehomed, r.correct_before, r.correct_after);
     CHECK_EQ(home, 10);
     CHECK_EQ(loose, 0);
     CHECK_EQ(r.loosened, 0);
@@ -2554,6 +2555,7 @@ int main() {
         reaction_mass_old_places();
         reaction_mass_old_places(MM_PROJECT_DIR "/../tests/fixtures/saves/v0123_reaction_mass.sav");
         flett_old_places();
+        flett_old_places(MM_PROJECT_DIR "/../tests/fixtures/saves/v0123_flett_rows.sav");
         std::printf("mm_slice: %d checks, %d failed\n", g_checks, g_fail);
         return g_fail;
     }

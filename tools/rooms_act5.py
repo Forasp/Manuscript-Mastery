@@ -10,6 +10,7 @@ project/data/rooms/act5.json's.
 """
 from rooms_act1 import sock, card
 from rooms_act3b import slot, by_note
+import math
 import relayout_apply
 
 ROOMS = ('returns', 'lodestone-stack', 'flett-shelves', 'own-timeline-wing')
@@ -123,28 +124,45 @@ def flett_shelves(S, R, bays, slots, books, special):
     R.used.add(li)
     R.piece('SM_Lectern', 'The Logbook Lectern', lpos, lyaw)
     slot(S, R, slots, 'flett-shelves.lectern', S.at(lpos, lyaw, (0, 1.12, 0)), lyaw, 'id:the-record-of-the-eleventh-world', radius=0.15)
-    # the spiral: 22 cases in three rings, 1901 at the floor's ring to 1937 at the top, each year on its case
+    # the spiral: 22 cases in three rings, the earliest year at the floor's ring to the last at the top, each year on its case
     # SHELF IDS (the director, 2026-12-21: "manually specify which book goes into which spot on the shelf"): each case is one shelf row,
     # flett-shelves.<n> (n its place in the climb), its books in year order and call order within a year, each a spot of its own
     # (Bays.shelf_row: rule id:<book>, the row's run and order). Mark Shelf, the row's outline and reading along work as on any
     # shelf; nothing reads the books' call numbers to place them. The list is made here from each book's shelf_year
+    # THE CLIMB'S ORDER (the director's "1901 to 1937 climb", ruled 2026-12-21): round the floor's ring, then ring 2, then ring 3,
+    # each ring in the turn the spiral stairs climb, from where its stair comes up. (The case list was the layout's order, which after the
+    # relayout mixed the rings.)
     cases = [i for i, p in enumerate(R.L['pieces']) if p['mesh'] == 'SM_Bookcase_Standard']
+    ang = lambda p: math.atan2(p['pos'][1], p['pos'][0])
+    steps = sorted((p for p in R.L['pieces'] if 'Stair' in p['mesh'] or 'Spiral' in p['mesh']), key=lambda p: p['pos'][2])
+    turn = sum(math.remainder(ang(b) - ang(a), math.tau) for a, b in zip(steps, steps[1:]))
+    sgn = 1.0 if turn >= 0 else -1.0
+    rings = sorted({round(R.L['pieces'][i]['pos'][2]) for i in cases})
+    up = lambda r: ang(max((s for s in steps if s['pos'][2] < r), key=lambda s: s['pos'][2], default=steps[0]))
+    cases.sort(key=lambda i: (round(R.L['pieces'][i]['pos'][2]),
+                              (sgn * (ang(R.L['pieces'][i]) - up(round(R.L['pieces'][i]['pos'][2])))) % math.tau))
+    # each year on its mark between the room's FIRST and LAST years (from a fixed 1901 the first case took 1901 alone, and held nothing)
+    years = [b.get('shelf_year') or 1937 for b in books]
+    y_lo, y_hi = min(years), max(years)
     by_case = {}
     for b in books:
         y = b.get('shelf_year') or 1937
-        by_case.setdefault(min(len(cases) - 1, max(0, round((y - 1901) / 36.0 * (len(cases) - 1)))), []).append(b)
+        by_case.setdefault(min(len(cases) - 1, max(0, round((y - y_lo) / max(1, y_hi - y_lo) * (len(cases) - 1)))), []).append(b)
     # (a case its years overfill passes the rest on to the next case up, before that case's own: the climb's order kept)
     carry = []
     for n in range(len(cases)):
         mine = carry + sorted(by_case.get(n, []), key=lambda b: (b.get('shelf_year') or 1937, S.call_key(b), b['id']))
-        if not mine:
-            continue
+        if not mine:                                  # the director dislikes an empty case: none is left so
+            raise SystemExit(f"author_slice: flett-shelves: case {n} of {len(cases)} has no books; nothing saved")
         i = cases[n]
         p = R.L['pieces'][i]
         y0 = mine[0].get('shelf_year') or 1937
         ref = R.piece(relayout_apply.mesh_of(p), f"Flett's Shelves: {y0}s", R.E(*p['pos']), p['yaw'])
         R.used.add(i)
         carry = bays.shelf_row(ref, bays.lay_of(p), mine, f'flett-shelves.{n}')
+        held = len(mine) - len(carry)
+        print(f"  flett-shelves.{n}: ring {rings.index(round(p['pos'][2])) + 1}, {math.degrees(ang(p)):.0f} deg, "
+              f"{y0}-{mine[held - 1].get('shelf_year') or 1937 if held else '-'}, {held} books" + (f", {len(carry)} passed on" if carry else ''))
     if carry:
         raise SystemExit(f"author_slice: flett-shelves: {len(carry)} books past the top case; nothing saved")
     for i in cases:
