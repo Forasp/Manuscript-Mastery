@@ -229,9 +229,14 @@ static void house_walk() {
                     }
                     std::string by_;
                     for (const std::string& n : round) if (by_.size() < 150) by_ += (by_.empty() ? "" : ", ") + n;
-                    std::printf("  %s: %s | under %.1f m wide near %.1f %.1f %.1f, between %s; behind it %d places, x %.1f to %.1f, z %.1f to %.1f\n", wide == 800 ? "NARROW" : "TIGHT", room,
-                                float(wide) / 1000.f, stuck_f(q.x), stuck_f(q.y), stuck_f(q.z), by_.c_str(), int(patch.size()), x0, x1, z0, z1);
-                    narrow |= wide == 800;
+                    // AN IRON SPIRAL'S FOOT (FP-66: Flett's upper rings, behind spiral 1): its treads run from the post to 0.9 m, so the 0.8 m body
+                    // never climbs one, while a keeper does (the walk itself, and the hatch's and Flett's climbs, go up every spiral). It is said,
+                    // and not failed: a stair, not a way
+                    bool spiral = false;
+                    for (const std::string& n : round) spiral |= n.find("Stair_Spiral") != std::string::npos || n.find("Spiral Ramp") != std::string::npos;
+                    std::printf("  %s: %s | under %.1f m wide near %.1f %.1f %.1f, between %s; behind it %d places, x %.1f to %.1f, z %.1f to %.1f%s\n", wide == 800 ? "NARROW" : "TIGHT", room,
+                                float(wide) / 1000.f, stuck_f(q.x), stuck_f(q.y), stuck_f(q.z), by_.c_str(), int(patch.size()), x0, x1, z0, z1, spiral ? " (an iron spiral: a stair)" : "");
+                    narrow |= wide == 800 && !spiral;
                 }
             }
         }
