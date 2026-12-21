@@ -42,6 +42,8 @@ static void house_walk() {
         { "Room: Little Theatre", 2, "the stage's clock and dresser" },
         { "Room: Counting House", 0, "the west wing: under 0.8 m by the strongroom grille" },
         { "Room: Cellar Archive", 0, "a nook 0.9 m up, on a piece of furniture" },
+        // (FP-66, until fp-bugs moves cases 112 and 113 onto ring 2's walked arc -- that PR takes this line out)
+        { "Room: Flett's Shelves", 43, "ring 2's west arc between spiral 3's foot and spiral 2's well: the 1906s case cannot be walked to" },
     };
     auto& comps = game::W_comps();
     auto& ents = game::W_entities();
