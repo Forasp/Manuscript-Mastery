@@ -234,6 +234,7 @@ def main():
     mm.reset_scene()
     src = F.import_src(); W.place(src)
     low = W.low_of()
+    W.match_depth(src, low)
     if BAKE:
         F.bake_from(src, low, NAME, keep_uv=True)
         nrm_png = os.path.join(mm.BAKED, f'{NAME}_normal.png')      # (its normal map with it: the same UVs)
