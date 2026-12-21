@@ -1670,6 +1670,225 @@
       0.0
      ],
      "yaw": 100.0
+    },
+    {
+     "mesh": "SM_Lectern",
+     "name": "a lectern on the gallery",
+     "pos": [
+      -10.923,
+      7.53,
+      3.0
+     ],
+     "yaw": 0.0,
+     "for": "#250 cut"
+    },
+    {
+     "mesh": "SM_ReadingDesk",
+     "name": "a reading desk where a bookcase stood",
+     "pos": [
+      3.854,
+      -7.38,
+      0.0
+     ],
+     "yaw": 180.0,
+     "for": "#250 cut"
+    },
+    {
+     "mesh": "SM_MapChest",
+     "name": "a map chest where a bookcase stood",
+     "pos": [
+      -8.941,
+      7.26,
+      0.0
+     ],
+     "yaw": 0.0,
+     "for": "#250 cut"
+    }
+   ],
+   "cut": [
+    {
+     "pos": [
+      -16.1,
+      7.79,
+      3.0
+     ],
+     "was": "SM_Bookcase_Standard"
+    },
+    {
+     "pos": [
+      -13.318,
+      7.79,
+      3.0
+     ],
+     "was": "SM_Bookcase_ReadingRoom_3_Gallery"
+    },
+    {
+     "pos": [
+      -12.065,
+      7.79,
+      3.0
+     ],
+     "was": "SM_Bookcase_Family_B1_Gallery"
+    },
+    {
+     "pos": [
+      -10.923,
+      7.79,
+      3.0
+     ],
+     "was": "SM_Bookcase_Family_B2_Gallery"
+    },
+    {
+     "pos": [
+      5.271,
+      -7.79,
+      0.0
+     ],
+     "was": "SM_Bookcase_ReadingRoom_1"
+    },
+    {
+     "pos": [
+      3.854,
+      -7.79,
+      0.0
+     ],
+     "was": "SM_Bookcase_ReadingRoom_3"
+    },
+    {
+     "pos": [
+      2.535,
+      -7.79,
+      0.0
+     ],
+     "was": "SM_Bookcase_ReadingRoom_3"
+    },
+    {
+     "pos": [
+      -2.681,
+      -7.79,
+      0.0
+     ],
+     "was": "SM_Bookcase_ReadingRoom_1"
+    },
+    {
+     "pos": [
+      -4.5,
+      -7.79,
+      0.0
+     ],
+     "was": "SM_Bookcase_ReadingRoom_2"
+    },
+    {
+     "pos": [
+      -6.319,
+      -7.79,
+      0.0
+     ],
+     "was": "SM_Bookcase_ReadingRoom_1"
+    },
+    {
+     "pos": [
+      10.954,
+      7.79,
+      3.0
+     ],
+     "was": "SM_Bookcase_ReadingRoom_2_Gallery"
+    },
+    {
+     "pos": [
+      12.675,
+      7.79,
+      3.0
+     ],
+     "was": "SM_Bookcase_ReadingRoom_3_Gallery"
+    },
+    {
+     "pos": [
+      13.928,
+      7.79,
+      3.0
+     ],
+     "was": "SM_Bookcase_Family_B1_Gallery"
+    },
+    {
+     "pos": [
+      15.278,
+      7.79,
+      3.0
+     ],
+     "was": "SM_Bookcase_ReadingRoom_1_Gallery"
+    },
+    {
+     "pos": [
+      16.793,
+      7.79,
+      3.0
+     ],
+     "was": "SM_Bookcase_ReadingRoom_1_Gallery"
+    },
+    {
+     "pos": [
+      -11.335,
+      7.79,
+      0.0
+     ],
+     "was": "SM_Bookcase_ReadingRoom_3"
+    },
+    {
+     "pos": [
+      -10.082,
+      7.79,
+      0.0
+     ],
+     "was": "SM_Bookcase_Family_B1"
+    },
+    {
+     "pos": [
+      -8.941,
+      7.79,
+      0.0
+     ],
+     "was": "SM_Bookcase_Family_B2"
+    },
+    {
+     "pos": [
+      -7.798,
+      7.79,
+      0.0
+     ],
+     "was": "SM_Bookcase_Family_B1"
+    },
+    {
+     "pos": [
+      7.779,
+      7.79,
+      0.0
+     ],
+     "was": "SM_Bookcase_Family_B1"
+    },
+    {
+     "pos": [
+      9.434,
+      7.79,
+      0.0
+     ],
+     "was": "SM_Bookcase_ReadingRoom_2"
+    },
+    {
+     "pos": [
+      11.155,
+      7.79,
+      0.0
+     ],
+     "was": "SM_Bookcase_ReadingRoom_3"
+    },
+    {
+     "pos": [
+      6.576,
+      -7.79,
+      0.0
+     ],
+     "was": "SM_Bookcase_Family_B2"
     }
    ]
   },
@@ -7163,6 +7382,982 @@
       0.0
      ],
      "yaw": 238.5
+    },
+    {
+     "mesh": "SM_Lectern",
+     "name": "a lectern on the gallery",
+     "pos": [
+      -8.787,
+      14.53,
+      6.0
+     ],
+     "yaw": 0.0,
+     "for": "#250 cut"
+    },
+    {
+     "mesh": "SM_AtlasStand",
+     "name": "an atlas stand on the gallery",
+     "pos": [
+      -8.777,
+      14.42,
+      3.0
+     ],
+     "yaw": 0.0,
+     "for": "#250 cut"
+    },
+    {
+     "mesh": "SM_ReadingDesk",
+     "name": "a reading desk where a bookcase stood",
+     "pos": [
+      -8.223,
+      -0.025,
+      0.0
+     ],
+     "yaw": 0.0,
+     "for": "#250 cut"
+    },
+    {
+     "mesh": "SM_AtlasStand",
+     "name": "an atlas stand on the gallery",
+     "pos": [
+      -14.42,
+      -1.422,
+      6.0
+     ],
+     "yaw": 90.0,
+     "for": "#250 cut"
+    },
+    {
+     "mesh": "SM_Lectern",
+     "name": "a lectern on the gallery",
+     "pos": [
+      -14.53,
+      -1.633,
+      3.0
+     ],
+     "yaw": 90.0,
+     "for": "#250 cut"
+    },
+    {
+     "mesh": "SM_MapChest",
+     "name": "a map chest where a bookcase stood",
+     "pos": [
+      -8.223,
+      0.895,
+      0.0
+     ],
+     "yaw": 180.0,
+     "for": "#250 cut"
+    },
+    {
+     "mesh": "SM_Lectern",
+     "name": "a lectern on the gallery",
+     "pos": [
+      14.53,
+      -7.423,
+      3.0
+     ],
+     "yaw": -90.0,
+     "for": "#250 cut"
+    },
+    {
+     "mesh": "SM_AtlasStand",
+     "name": "an atlas stand on the gallery",
+     "pos": [
+      -8.363,
+      -14.42,
+      6.0
+     ],
+     "yaw": 180.0,
+     "for": "#250 cut"
+    },
+    {
+     "mesh": "SM_Lectern",
+     "name": "a lectern on the gallery",
+     "pos": [
+      -8.463,
+      -14.53,
+      3.0
+     ],
+     "yaw": 180.0,
+     "for": "#250 cut"
+    },
+    {
+     "mesh": "SM_AtlasStand",
+     "name": "an atlas stand on the gallery",
+     "pos": [
+      14.42,
+      -8.129,
+      6.0
+     ],
+     "yaw": -90.0,
+     "for": "#250 cut"
+    }
+   ],
+   "cut": [
+    {
+     "pos": [
+      -14.081,
+      14.79,
+      6.0
+     ],
+     "was": "SM_Bookcase_Family_A1_Gallery"
+    },
+    {
+     "pos": [
+      -14.071,
+      14.79,
+      3.0
+     ],
+     "was": "SM_Bookcase_ChronicleStacks_3_Gallery"
+    },
+    {
+     "pos": [
+      -13.055,
+      14.79,
+      3.0
+     ],
+     "was": "SM_Bookcase_Family_A1_Gallery"
+    },
+    {
+     "pos": [
+      -13.014,
+      14.79,
+      6.0
+     ],
+     "was": "SM_Bookcase_Family_A2_Gallery"
+    },
+    {
+     "pos": [
+      -12.049,
+      14.79,
+      6.0
+     ],
+     "was": "SM_Bookcase_ChronicleStacks_1_Gallery"
+    },
+    {
+     "pos": [
+      -11.988,
+      14.79,
+      3.0
+     ],
+     "was": "SM_Bookcase_Family_A2_Gallery"
+    },
+    {
+     "pos": [
+      -11.023,
+      14.79,
+      3.0
+     ],
+     "was": "SM_Bookcase_ChronicleStacks_1_Gallery"
+    },
+    {
+     "pos": [
+      -10.956,
+      14.79,
+      6.0
+     ],
+     "was": "SM_Bookcase_ChronicleStacks_2_Gallery"
+    },
+    {
+     "pos": [
+      -10.505,
+      -7.615,
+      0.0
+     ],
+     "was": "SM_Bookcase_Family_A1"
+    },
+    {
+     "pos": [
+      -10.255,
+      0.385,
+      0.0
+     ],
+     "was": "SM_Bookcase_Family_A1"
+    },
+    {
+     "pos": [
+      -9.93,
+      14.79,
+      3.0
+     ],
+     "was": "SM_Bookcase_ChronicleStacks_2_Gallery"
+    },
+    {
+     "pos": [
+      -9.803,
+      14.79,
+      6.0
+     ],
+     "was": "SM_Bookcase_ChronicleStacks_3_Gallery"
+    },
+    {
+     "pos": [
+      -9.439,
+      -7.615,
+      0.0
+     ],
+     "was": "SM_Bookcase_Family_A2"
+    },
+    {
+     "pos": [
+      -9.189,
+      0.385,
+      0.0
+     ],
+     "was": "SM_Bookcase_Family_A2"
+    },
+    {
+     "pos": [
+      -8.787,
+      14.79,
+      6.0
+     ],
+     "was": "SM_Bookcase_Family_A1_Gallery"
+    },
+    {
+     "pos": [
+      -8.777,
+      14.79,
+      3.0
+     ],
+     "was": "SM_Bookcase_ChronicleStacks_3_Gallery"
+    },
+    {
+     "pos": [
+      -8.223,
+      0.385,
+      0.0
+     ],
+     "was": "SM_Bookcase_ChronicleStacks_1"
+    },
+    {
+     "pos": [
+      -7.761,
+      14.79,
+      3.0
+     ],
+     "was": "SM_Bookcase_Family_A1_Gallery"
+    },
+    {
+     "pos": [
+      -7.72,
+      14.79,
+      6.0
+     ],
+     "was": "SM_Bookcase_Family_A2_Gallery"
+    },
+    {
+     "pos": [
+      -7.131,
+      0.385,
+      0.0
+     ],
+     "was": "SM_Bookcase_ChronicleStacks_2"
+    },
+    {
+     "pos": [
+      -6.755,
+      14.79,
+      6.0
+     ],
+     "was": "SM_Bookcase_ChronicleStacks_1_Gallery"
+    },
+    {
+     "pos": [
+      -6.694,
+      14.79,
+      3.0
+     ],
+     "was": "SM_Bookcase_Family_A2_Gallery"
+    },
+    {
+     "pos": [
+      -14.79,
+      -9.952,
+      6.0
+     ],
+     "was": "SM_Bookcase_ChronicleStacks_2_Gallery"
+    },
+    {
+     "pos": [
+      -14.79,
+      -8.799,
+      6.0
+     ],
+     "was": "SM_Bookcase_ChronicleStacks_3_Gallery"
+    },
+    {
+     "pos": [
+      -14.79,
+      -7.782,
+      6.0
+     ],
+     "was": "SM_Bookcase_Family_A1_Gallery"
+    },
+    {
+     "pos": [
+      -14.79,
+      -6.716,
+      6.0
+     ],
+     "was": "SM_Bookcase_Family_A2_Gallery"
+    },
+    {
+     "pos": [
+      -14.79,
+      -5.75,
+      6.0
+     ],
+     "was": "SM_Bookcase_ChronicleStacks_1_Gallery"
+    },
+    {
+     "pos": [
+      -14.79,
+      -4.658,
+      6.0
+     ],
+     "was": "SM_Bookcase_ChronicleStacks_2_Gallery"
+    },
+    {
+     "pos": [
+      -14.79,
+      -3.505,
+      6.0
+     ],
+     "was": "SM_Bookcase_ChronicleStacks_3_Gallery"
+    },
+    {
+     "pos": [
+      -14.79,
+      -2.489,
+      6.0
+     ],
+     "was": "SM_Bookcase_Family_A1_Gallery"
+    },
+    {
+     "pos": [
+      -14.79,
+      -1.422,
+      6.0
+     ],
+     "was": "SM_Bookcase_Family_A2_Gallery"
+    },
+    {
+     "pos": [
+      -14.79,
+      -0.457,
+      6.0
+     ],
+     "was": "SM_Bookcase_ChronicleStacks_1_Gallery"
+    },
+    {
+     "pos": [
+      -14.79,
+      0.636,
+      6.0
+     ],
+     "was": "SM_Bookcase_ChronicleStacks_2_Gallery"
+    },
+    {
+     "pos": [
+      -14.79,
+      4.838,
+      6.0
+     ],
+     "was": "SM_Bookcase_ChronicleStacks_1_Gallery"
+    },
+    {
+     "pos": [
+      -14.79,
+      5.803,
+      6.0
+     ],
+     "was": "SM_Bookcase_Family_A2_Gallery"
+    },
+    {
+     "pos": [
+      -14.79,
+      6.879,
+      6.0
+     ],
+     "was": "SM_Bookcase_Family_A2_Gallery"
+    },
+    {
+     "pos": [
+      -5.729,
+      14.79,
+      3.0
+     ],
+     "was": "SM_Bookcase_ChronicleStacks_1_Gallery"
+    },
+    {
+     "pos": [
+      -5.662,
+      14.79,
+      6.0
+     ],
+     "was": "SM_Bookcase_ChronicleStacks_2_Gallery"
+    },
+    {
+     "pos": [
+      -4.636,
+      14.79,
+      3.0
+     ],
+     "was": "SM_Bookcase_ChronicleStacks_2_Gallery"
+    },
+    {
+     "pos": [
+      -4.332,
+      14.79,
+      6.0
+     ],
+     "was": "SM_Bookcase_ChronicleStacks_2_Gallery"
+    },
+    {
+     "pos": [
+      -3.306,
+      14.79,
+      3.0
+     ],
+     "was": "SM_Bookcase_ChronicleStacks_2_Gallery"
+    },
+    {
+     "pos": [
+      -3.29,
+      -7.365,
+      0.0
+     ],
+     "was": "SM_Bookcase_ChronicleStacks_1"
+    },
+    {
+     "pos": [
+      -3.129,
+      14.79,
+      6.0
+     ],
+     "was": "SM_Bookcase_Family_A2_Gallery"
+    },
+    {
+     "pos": [
+      -14.79,
+      -10.19,
+      3.0
+     ],
+     "was": "SM_Bookcase_ChronicleStacks_1_Gallery"
+    },
+    {
+     "pos": [
+      -14.79,
+      -9.097,
+      3.0
+     ],
+     "was": "SM_Bookcase_ChronicleStacks_2_Gallery"
+    },
+    {
+     "pos": [
+      -14.79,
+      -7.944,
+      3.0
+     ],
+     "was": "SM_Bookcase_ChronicleStacks_3_Gallery"
+    },
+    {
+     "pos": [
+      -14.79,
+      -6.928,
+      3.0
+     ],
+     "was": "SM_Bookcase_Family_A1_Gallery"
+    },
+    {
+     "pos": [
+      -14.79,
+      -5.861,
+      3.0
+     ],
+     "was": "SM_Bookcase_Family_A2_Gallery"
+    },
+    {
+     "pos": [
+      -14.79,
+      -4.896,
+      3.0
+     ],
+     "was": "SM_Bookcase_ChronicleStacks_1_Gallery"
+    },
+    {
+     "pos": [
+      -14.79,
+      -3.803,
+      3.0
+     ],
+     "was": "SM_Bookcase_ChronicleStacks_2_Gallery"
+    },
+    {
+     "pos": [
+      -14.79,
+      -2.65,
+      3.0
+     ],
+     "was": "SM_Bookcase_ChronicleStacks_3_Gallery"
+    },
+    {
+     "pos": [
+      -14.79,
+      -1.633,
+      3.0
+     ],
+     "was": "SM_Bookcase_Family_A1_Gallery"
+    },
+    {
+     "pos": [
+      -14.79,
+      -0.567,
+      3.0
+     ],
+     "was": "SM_Bookcase_Family_A2_Gallery"
+    },
+    {
+     "pos": [
+      -14.79,
+      0.399,
+      3.0
+     ],
+     "was": "SM_Bookcase_ChronicleStacks_1_Gallery"
+    },
+    {
+     "pos": [
+      -14.79,
+      4.727,
+      3.0
+     ],
+     "was": "SM_Bookcase_Family_A2_Gallery"
+    },
+    {
+     "pos": [
+      -14.79,
+      5.803,
+      3.0
+     ],
+     "was": "SM_Bookcase_Family_A2_Gallery"
+    },
+    {
+     "pos": [
+      -14.79,
+      6.879,
+      3.0
+     ],
+     "was": "SM_Bookcase_Family_A2_Gallery"
+    },
+    {
+     "pos": [
+      -2.197,
+      -7.365,
+      0.0
+     ],
+     "was": "SM_Bookcase_ChronicleStacks_2"
+    },
+    {
+     "pos": [
+      -2.125,
+      -3.865,
+      0.0
+     ],
+     "was": "SM_Bookcase_ChronicleStacks_1"
+    },
+    {
+     "pos": [
+      -14.79,
+      2.5,
+      0.0
+     ],
+     "was": "SM_Bookcase_ChronicleStacks_2"
+    },
+    {
+     "pos": [
+      -2.125,
+      -3.885,
+      0.0
+     ],
+     "was": "SM_Bookcase_ChronicleStacks_1"
+    },
+    {
+     "pos": [
+      -2.197,
+      -7.385,
+      0.0
+     ],
+     "was": "SM_Bookcase_ChronicleStacks_2"
+    },
+    {
+     "pos": [
+      14.79,
+      -5.253,
+      3.0
+     ],
+     "was": "SM_Bookcase_ChronicleStacks_2_Gallery"
+    },
+    {
+     "pos": [
+      14.79,
+      -6.407,
+      3.0
+     ],
+     "was": "SM_Bookcase_ChronicleStacks_3_Gallery"
+    },
+    {
+     "pos": [
+      14.79,
+      -7.423,
+      3.0
+     ],
+     "was": "SM_Bookcase_Family_A1_Gallery"
+    },
+    {
+     "pos": [
+      14.79,
+      -8.617,
+      3.0
+     ],
+     "was": "SM_Bookcase_ChronicleStacks_2_Gallery"
+    },
+    {
+     "pos": [
+      14.79,
+      -9.947,
+      3.0
+     ],
+     "was": "SM_Bookcase_ChronicleStacks_2_Gallery"
+    },
+    {
+     "pos": [
+      -3.068,
+      -14.79,
+      6.0
+     ],
+     "was": "SM_Bookcase_ChronicleStacks_1_Gallery"
+    },
+    {
+     "pos": [
+      -3.17,
+      -14.79,
+      3.0
+     ],
+     "was": "SM_Bookcase_Family_A2_Gallery"
+    },
+    {
+     "pos": [
+      -3.29,
+      -7.385,
+      0.0
+     ],
+     "was": "SM_Bookcase_ChronicleStacks_1"
+    },
+    {
+     "pos": [
+      -4.135,
+      -14.79,
+      3.0
+     ],
+     "was": "SM_Bookcase_ChronicleStacks_1_Gallery"
+    },
+    {
+     "pos": [
+      -4.161,
+      -14.79,
+      6.0
+     ],
+     "was": "SM_Bookcase_ChronicleStacks_2_Gallery"
+    },
+    {
+     "pos": [
+      -5.228,
+      -14.79,
+      3.0
+     ],
+     "was": "SM_Bookcase_ChronicleStacks_2_Gallery"
+    },
+    {
+     "pos": [
+      -5.314,
+      -14.79,
+      6.0
+     ],
+     "was": "SM_Bookcase_ChronicleStacks_3_Gallery"
+    },
+    {
+     "pos": [
+      14.79,
+      -5.08,
+      6.0
+     ],
+     "was": "SM_Bookcase_ChronicleStacks_3_Gallery"
+    },
+    {
+     "pos": [
+      14.79,
+      -6.096,
+      6.0
+     ],
+     "was": "SM_Bookcase_Family_A1_Gallery"
+    },
+    {
+     "pos": [
+      14.79,
+      -7.163,
+      6.0
+     ],
+     "was": "SM_Bookcase_Family_A2_Gallery"
+    },
+    {
+     "pos": [
+      14.79,
+      -8.129,
+      6.0
+     ],
+     "was": "SM_Bookcase_ChronicleStacks_1_Gallery"
+    },
+    {
+     "pos": [
+      14.79,
+      -9.044,
+      6.0
+     ],
+     "was": "SM_Bookcase_ChronicleStacks_3_Gallery"
+    },
+    {
+     "pos": [
+      14.79,
+      -10.07,
+      6.0
+     ],
+     "was": "SM_Bookcase_Family_A2_Gallery"
+    },
+    {
+     "pos": [
+      -6.33,
+      -14.79,
+      6.0
+     ],
+     "was": "SM_Bookcase_Family_A1_Gallery"
+    },
+    {
+     "pos": [
+      -6.38,
+      -14.79,
+      3.0
+     ],
+     "was": "SM_Bookcase_ChronicleStacks_3_Gallery"
+    },
+    {
+     "pos": [
+      -7.131,
+      0.365,
+      0.0
+     ],
+     "was": "SM_Bookcase_ChronicleStacks_2"
+    },
+    {
+     "pos": [
+      -7.397,
+      -14.79,
+      3.0
+     ],
+     "was": "SM_Bookcase_Family_A1_Gallery"
+    },
+    {
+     "pos": [
+      -7.397,
+      -14.79,
+      6.0
+     ],
+     "was": "SM_Bookcase_Family_A2_Gallery"
+    },
+    {
+     "pos": [
+      -8.223,
+      0.365,
+      0.0
+     ],
+     "was": "SM_Bookcase_ChronicleStacks_1"
+    },
+    {
+     "pos": [
+      -8.363,
+      -14.79,
+      6.0
+     ],
+     "was": "SM_Bookcase_ChronicleStacks_1_Gallery"
+    },
+    {
+     "pos": [
+      -8.463,
+      -14.79,
+      3.0
+     ],
+     "was": "SM_Bookcase_Family_A2_Gallery"
+    },
+    {
+     "pos": [
+      -9.189,
+      0.365,
+      0.0
+     ],
+     "was": "SM_Bookcase_Family_A2"
+    },
+    {
+     "pos": [
+      -9.429,
+      -14.79,
+      3.0
+     ],
+     "was": "SM_Bookcase_ChronicleStacks_1_Gallery"
+    },
+    {
+     "pos": [
+      -9.439,
+      -7.635,
+      0.0
+     ],
+     "was": "SM_Bookcase_Family_A2"
+    },
+    {
+     "pos": [
+      -9.455,
+      -14.79,
+      6.0
+     ],
+     "was": "SM_Bookcase_ChronicleStacks_2_Gallery"
+    },
+    {
+     "pos": [
+      -10.255,
+      0.365,
+      0.0
+     ],
+     "was": "SM_Bookcase_Family_A1"
+    },
+    {
+     "pos": [
+      -10.505,
+      -7.635,
+      0.0
+     ],
+     "was": "SM_Bookcase_Family_A1"
+    },
+    {
+     "pos": [
+      -10.521,
+      -14.79,
+      3.0
+     ],
+     "was": "SM_Bookcase_ChronicleStacks_2_Gallery"
+    },
+    {
+     "pos": [
+      -10.608,
+      -14.79,
+      6.0
+     ],
+     "was": "SM_Bookcase_ChronicleStacks_3_Gallery"
+    },
+    {
+     "pos": [
+      -11.624,
+      -14.79,
+      6.0
+     ],
+     "was": "SM_Bookcase_Family_A1_Gallery"
+    },
+    {
+     "pos": [
+      -11.675,
+      -14.79,
+      3.0
+     ],
+     "was": "SM_Bookcase_ChronicleStacks_3_Gallery"
+    },
+    {
+     "pos": [
+      -12.691,
+      -14.79,
+      6.0
+     ],
+     "was": "SM_Bookcase_Family_A2_Gallery"
+    },
+    {
+     "pos": [
+      -12.828,
+      -14.79,
+      3.0
+     ],
+     "was": "SM_Bookcase_ChronicleStacks_2_Gallery"
+    },
+    {
+     "pos": [
+      -13.894,
+      -14.79,
+      6.0
+     ],
+     "was": "SM_Bookcase_ChronicleStacks_2_Gallery"
+    },
+    {
+     "pos": [
+      -14.03,
+      -14.79,
+      3.0
+     ],
+     "was": "SM_Bookcase_Family_A2_Gallery"
+    },
+    {
+     "pos": [
+      -14.79,
+      1.491,
+      3.0
+     ],
+     "was": "SM_Bookcase_ChronicleStacks_2_Gallery"
+    },
+    {
+     "pos": [
+      -14.79,
+      2.644,
+      3.0
+     ],
+     "was": "SM_Bookcase_ChronicleStacks_3_Gallery"
+    },
+    {
+     "pos": [
+      -14.79,
+      3.66,
+      3.0
+     ],
+     "was": "SM_Bookcase_Family_A1_Gallery"
+    },
+    {
+     "pos": [
+      -14.79,
+      1.789,
+      6.0
+     ],
+     "was": "SM_Bookcase_ChronicleStacks_3_Gallery"
+    },
+    {
+     "pos": [
+      -14.79,
+      2.805,
+      6.0
+     ],
+     "was": "SM_Bookcase_Family_A1_Gallery"
+    },
+    {
+     "pos": [
+      -14.79,
+      3.872,
+      6.0
+     ],
+     "was": "SM_Bookcase_Family_A2_Gallery"
     }
    ]
   },
@@ -13706,6 +14901,406 @@
       0.0
      ],
      "yaw": 235.2
+    },
+    {
+     "mesh": "SM_Lectern",
+     "name": "a lectern on the gallery",
+     "pos": [
+      -11.29,
+      14.53,
+      3.0
+     ],
+     "yaw": 0.0,
+     "for": "#250 cut"
+    },
+    {
+     "mesh": "SM_AtlasStand",
+     "name": "an atlas stand on the gallery",
+     "pos": [
+      -11.335,
+      14.42,
+      6.0
+     ],
+     "yaw": 0.0,
+     "for": "#250 cut"
+    },
+    {
+     "mesh": "SM_Lectern",
+     "name": "a lectern on the gallery",
+     "pos": [
+      -11.389,
+      -14.53,
+      6.0
+     ],
+     "yaw": 180.0,
+     "for": "#250 cut"
+    },
+    {
+     "mesh": "SM_AtlasStand",
+     "name": "an atlas stand on the gallery",
+     "pos": [
+      -11.591,
+      -14.42,
+      3.0
+     ],
+     "yaw": 180.0,
+     "for": "#250 cut"
+    }
+   ],
+   "cut": [
+    {
+     "pos": [
+      -18.859,
+      14.79,
+      3.0
+     ],
+     "was": "SM_Bookcase_CatalogueHall_1_Gallery"
+    },
+    {
+     "pos": [
+      -18.859,
+      14.79,
+      6.0
+     ],
+     "was": "SM_Bookcase_CatalogueHall_2_Gallery"
+    },
+    {
+     "pos": [
+      -17.517,
+      14.79,
+      6.0
+     ],
+     "was": "SM_Bookcase_CatalogueHall_3_Gallery"
+    },
+    {
+     "pos": [
+      -16.35,
+      14.79,
+      6.0
+     ],
+     "was": "SM_Bookcase_Family_A1_Gallery"
+    },
+    {
+     "pos": [
+      -16.131,
+      14.79,
+      3.0
+     ],
+     "was": "SM_Bookcase_CatalogueHall_3_Gallery"
+    },
+    {
+     "pos": [
+      -15.284,
+      14.79,
+      6.0
+     ],
+     "was": "SM_Bookcase_Family_A2_Gallery"
+    },
+    {
+     "pos": [
+      -14.964,
+      14.79,
+      3.0
+     ],
+     "was": "SM_Bookcase_Family_A1_Gallery"
+    },
+    {
+     "pos": [
+      -14.062,
+      14.79,
+      6.0
+     ],
+     "was": "SM_Bookcase_CatalogueHall_1_Gallery"
+    },
+    {
+     "pos": [
+      -13.898,
+      14.79,
+      3.0
+     ],
+     "was": "SM_Bookcase_Family_A2_Gallery"
+    },
+    {
+     "pos": [
+      -12.676,
+      14.79,
+      3.0
+     ],
+     "was": "SM_Bookcase_CatalogueHall_1_Gallery"
+    },
+    {
+     "pos": [
+      -12.676,
+      14.79,
+      6.0
+     ],
+     "was": "SM_Bookcase_CatalogueHall_2_Gallery"
+    },
+    {
+     "pos": [
+      -11.335,
+      14.79,
+      6.0
+     ],
+     "was": "SM_Bookcase_CatalogueHall_3_Gallery"
+    },
+    {
+     "pos": [
+      -11.29,
+      14.79,
+      3.0
+     ],
+     "was": "SM_Bookcase_CatalogueHall_2_Gallery"
+    },
+    {
+     "pos": [
+      -10.167,
+      14.79,
+      6.0
+     ],
+     "was": "SM_Bookcase_Family_A1_Gallery"
+    },
+    {
+     "pos": [
+      -9.101,
+      14.79,
+      6.0
+     ],
+     "was": "SM_Bookcase_Family_A2_Gallery"
+    },
+    {
+     "pos": [
+      -8.781,
+      14.79,
+      3.0
+     ],
+     "was": "SM_Bookcase_Family_A1_Gallery"
+    },
+    {
+     "pos": [
+      -7.879,
+      14.79,
+      6.0
+     ],
+     "was": "SM_Bookcase_CatalogueHall_1_Gallery"
+    },
+    {
+     "pos": [
+      -7.715,
+      14.79,
+      3.0
+     ],
+     "was": "SM_Bookcase_Family_A2_Gallery"
+    },
+    {
+     "pos": [
+      -6.493,
+      14.79,
+      3.0
+     ],
+     "was": "SM_Bookcase_CatalogueHall_1_Gallery"
+    },
+    {
+     "pos": [
+      -6.493,
+      14.79,
+      6.0
+     ],
+     "was": "SM_Bookcase_CatalogueHall_2_Gallery"
+    },
+    {
+     "pos": [
+      -5.271,
+      14.79,
+      3.0
+     ],
+     "was": "SM_Bookcase_Family_A2_Gallery"
+    },
+    {
+     "pos": [
+      -5.253,
+      14.79,
+      6.0
+     ],
+     "was": "SM_Bookcase_Family_A2_Gallery"
+    },
+    {
+     "pos": [
+      -4.196,
+      14.79,
+      3.0
+     ],
+     "was": "SM_Bookcase_Family_A2_Gallery"
+    },
+    {
+     "pos": [
+      -4.176,
+      14.79,
+      6.0
+     ],
+     "was": "SM_Bookcase_Family_A2_Gallery"
+    },
+    {
+     "pos": [
+      -4.139,
+      -14.79,
+      6.0
+     ],
+     "was": "SM_Bookcase_Family_A1_Gallery"
+    },
+    {
+     "pos": [
+      -5.205,
+      -14.79,
+      6.0
+     ],
+     "was": "SM_Bookcase_Family_A2_Gallery"
+    },
+    {
+     "pos": [
+      -6.427,
+      -14.79,
+      6.0
+     ],
+     "was": "SM_Bookcase_CatalogueHall_1_Gallery"
+    },
+    {
+     "pos": [
+      -7.813,
+      -14.79,
+      6.0
+     ],
+     "was": "SM_Bookcase_CatalogueHall_2_Gallery"
+    },
+    {
+     "pos": [
+      -9.155,
+      -14.79,
+      6.0
+     ],
+     "was": "SM_Bookcase_CatalogueHall_3_Gallery"
+    },
+    {
+     "pos": [
+      -10.322,
+      -14.79,
+      6.0
+     ],
+     "was": "SM_Bookcase_Family_A1_Gallery"
+    },
+    {
+     "pos": [
+      -11.389,
+      -14.79,
+      6.0
+     ],
+     "was": "SM_Bookcase_Family_A2_Gallery"
+    },
+    {
+     "pos": [
+      -11.591,
+      -14.79,
+      3.0
+     ],
+     "was": "SM_Bookcase_Family_A1_Gallery"
+    },
+    {
+     "pos": [
+      -12.61,
+      -14.79,
+      6.0
+     ],
+     "was": "SM_Bookcase_CatalogueHall_1_Gallery"
+    },
+    {
+     "pos": [
+      -13.996,
+      -14.79,
+      6.0
+     ],
+     "was": "SM_Bookcase_CatalogueHall_2_Gallery"
+    },
+    {
+     "pos": [
+      -15.264,
+      -14.79,
+      3.0
+     ],
+     "was": "SM_Bookcase_CatalogueHall_2_Gallery"
+    },
+    {
+     "pos": [
+      -15.338,
+      -14.79,
+      6.0
+     ],
+     "was": "SM_Bookcase_CatalogueHall_3_Gallery"
+    },
+    {
+     "pos": [
+      -16.505,
+      -14.79,
+      6.0
+     ],
+     "was": "SM_Bookcase_Family_A1_Gallery"
+    },
+    {
+     "pos": [
+      -16.606,
+      -14.79,
+      3.0
+     ],
+     "was": "SM_Bookcase_CatalogueHall_3_Gallery"
+    },
+    {
+     "pos": [
+      -17.672,
+      -14.79,
+      6.0
+     ],
+     "was": "SM_Bookcase_CatalogueHall_3_Gallery"
+    },
+    {
+     "pos": [
+      -17.884,
+      -14.79,
+      3.0
+     ],
+     "was": "SM_Bookcase_CatalogueHall_3_Gallery"
+    },
+    {
+     "pos": [
+      -18.951,
+      -14.79,
+      6.0
+     ],
+     "was": "SM_Bookcase_CatalogueHall_3_Gallery"
+    },
+    {
+     "pos": [
+      -19.061,
+      -14.79,
+      3.0
+     ],
+     "was": "SM_Bookcase_Family_A2_Gallery"
+    },
+    {
+     "pos": [
+      -17.47,
+      14.79,
+      3.0
+     ],
+     "was": "SM_Bookcase_CatalogueHall_2",
+     "why": "north gallery: not reached on foot (the galleries are broken off over the doors)"
+    },
+    {
+     "pos": [
+      -9.95,
+      14.79,
+      3.0
+     ],
+     "was": "SM_Bookcase_CatalogueHall_3",
+     "why": "north gallery: not reached on foot (the galleries are broken off over the doors)"
     }
    ]
   },
@@ -14927,6 +16522,96 @@
       0.0
      ],
      "yaw": 180.0
+    }
+   ],
+   "cut": [
+    {
+     "pos": [
+      4.08,
+      -2.635,
+      0.0
+     ],
+     "was": "SM_Bookcase_TabletVault_1_Scrolls"
+    },
+    {
+     "pos": [
+      5.331,
+      -2.615,
+      0.0
+     ],
+     "was": "SM_Bookcase_Family_E2_Oversize"
+    },
+    {
+     "pos": [
+      5.331,
+      -2.635,
+      0.0
+     ],
+     "was": "SM_Bookcase_Family_E2_Oversize"
+    },
+    {
+     "pos": [
+      5.83,
+      2.135,
+      0.0
+     ],
+     "was": "SM_Bookcase_Family_E1"
+    },
+    {
+     "pos": [
+      5.83,
+      2.115,
+      0.0
+     ],
+     "was": "SM_Bookcase_Family_E1"
+    },
+    {
+     "pos": [
+      6.979,
+      2.135,
+      0.0
+     ],
+     "was": "SM_Bookcase_Family_E2"
+    },
+    {
+     "pos": [
+      6.979,
+      2.115,
+      0.0
+     ],
+     "was": "SM_Bookcase_Family_E2"
+    },
+    {
+     "pos": [
+      0.081,
+      -0.115,
+      0.0
+     ],
+     "was": "SM_Bookcase_Family_E1"
+    },
+    {
+     "pos": [
+      0.081,
+      -0.135,
+      0.0
+     ],
+     "was": "SM_Bookcase_Family_E1"
+    },
+    {
+     "pos": [
+      1.23,
+      -0.115,
+      0.0
+     ],
+     "was": "SM_Bookcase_Family_E2"
+    },
+    {
+     "pos": [
+      1.23,
+      -0.135,
+      0.0
+     ],
+     "was": "SM_Bookcase_Family_E2"
     }
    ]
   },
@@ -18184,6 +19869,901 @@
       1.499
      ],
      "yaw": 180.0
+    },
+    {
+     "mesh": "SM_OwnTimelineWingGlassCaseOfMementos",
+     "name": "a glass case of mementos where a bay's cases stood",
+     "pos": [
+      8.228,
+      -11.48,
+      0.0
+     ],
+     "yaw": 180.0,
+     "for": "#250 cut"
+    },
+    {
+     "mesh": "SM_OwnTimelineWingGlassCaseOfMementos",
+     "name": "a glass case of mementos where a bay's cases stood",
+     "pos": [
+      -1.19,
+      -11.48,
+      0.0
+     ],
+     "yaw": 180.0,
+     "for": "#250 cut"
+    },
+    {
+     "mesh": "SM_OwnTimelineWingGlassCaseOfMementos",
+     "name": "a glass case of mementos where a bay's cases stood",
+     "pos": [
+      -10.663,
+      -11.48,
+      0.0
+     ],
+     "yaw": 180.0,
+     "for": "#250 cut"
+    },
+    {
+     "mesh": "SM_OwnTimelineWingGlassCaseOfMementos",
+     "name": "a glass case of mementos where a bay's cases stood",
+     "pos": [
+      -20.957,
+      -11.48,
+      0.0
+     ],
+     "yaw": 180.0,
+     "for": "#250 cut"
+    },
+    {
+     "mesh": "SM_OwnTimelineWingGlassCaseOfMementos",
+     "name": "a glass case of mementos where a bay's cases stood",
+     "pos": [
+      -10.228,
+      11.48,
+      0.0
+     ],
+     "yaw": 0.0,
+     "for": "#250 cut"
+    },
+    {
+     "mesh": "SM_OwnTimelineWingGlassCaseOfMementos",
+     "name": "a glass case of mementos where a bay's cases stood",
+     "pos": [
+      -0.809,
+      11.48,
+      0.0
+     ],
+     "yaw": 0.0,
+     "for": "#250 cut"
+    },
+    {
+     "mesh": "SM_OwnTimelineWingGlassCaseOfMementos",
+     "name": "a glass case of mementos where a bay's cases stood",
+     "pos": [
+      8.663,
+      11.48,
+      0.0
+     ],
+     "yaw": 0.0,
+     "for": "#250 cut"
+    }
+   ],
+   "cut": [
+    {
+     "pos": [
+      -23.86,
+      8.9,
+      0.0
+     ],
+     "was": "SM_Bookcase_Standard"
+    },
+    {
+     "pos": [
+      -23.86,
+      -10.9,
+      0.0
+     ],
+     "was": "SM_Bookcase_Standard"
+    },
+    {
+     "pos": [
+      -23.86,
+      -9.9,
+      0.0
+     ],
+     "was": "SM_Bookcase_Standard"
+    },
+    {
+     "pos": [
+      -23.86,
+      -8.9,
+      0.0
+     ],
+     "was": "SM_Bookcase_Standard"
+    },
+    {
+     "pos": [
+      -18.14,
+      -8.9,
+      0.0
+     ],
+     "was": "SM_Bookcase_Standard"
+    },
+    {
+     "pos": [
+      -18.14,
+      -9.9,
+      0.0
+     ],
+     "was": "SM_Bookcase_Standard"
+    },
+    {
+     "pos": [
+      -19.605,
+      -11.79,
+      0.0
+     ],
+     "was": "SM_Bookcase_OwnTimelineWing_1"
+    },
+    {
+     "pos": [
+      -20.957,
+      -11.79,
+      0.0
+     ],
+     "was": "SM_Bookcase_OwnTimelineWing_2"
+    },
+    {
+     "pos": [
+      -22.31,
+      -11.79,
+      0.0
+     ],
+     "was": "SM_Bookcase_OwnTimelineWing_1"
+    },
+    {
+     "pos": [
+      -13.86,
+      8.9,
+      0.0
+     ],
+     "was": "SM_Bookcase_Standard"
+    },
+    {
+     "pos": [
+      -13.86,
+      -10.9,
+      0.0
+     ],
+     "was": "SM_Bookcase_Standard"
+    },
+    {
+     "pos": [
+      -13.86,
+      -9.9,
+      0.0
+     ],
+     "was": "SM_Bookcase_Standard"
+    },
+    {
+     "pos": [
+      -8.14,
+      -8.9,
+      0.0
+     ],
+     "was": "SM_Bookcase_Standard"
+    },
+    {
+     "pos": [
+      -8.14,
+      -9.9,
+      0.0
+     ],
+     "was": "SM_Bookcase_Standard"
+    },
+    {
+     "pos": [
+      -8.14,
+      -10.9,
+      0.0
+     ],
+     "was": "SM_Bookcase_Standard"
+    },
+    {
+     "pos": [
+      -3.86,
+      8.9,
+      0.0
+     ],
+     "was": "SM_Bookcase_Standard"
+    },
+    {
+     "pos": [
+      -3.86,
+      -9.9,
+      0.0
+     ],
+     "was": "SM_Bookcase_Standard"
+    },
+    {
+     "pos": [
+      -3.86,
+      -8.9,
+      0.0
+     ],
+     "was": "SM_Bookcase_Standard"
+    },
+    {
+     "pos": [
+      1.86,
+      -8.9,
+      0.0
+     ],
+     "was": "SM_Bookcase_Standard"
+    },
+    {
+     "pos": [
+      1.86,
+      -9.9,
+      0.0
+     ],
+     "was": "SM_Bookcase_Standard"
+    },
+    {
+     "pos": [
+      1.86,
+      -10.9,
+      0.0
+     ],
+     "was": "SM_Bookcase_Standard"
+    },
+    {
+     "pos": [
+      -0.124,
+      -11.79,
+      0.0
+     ],
+     "was": "SM_Bookcase_Family_A1"
+    },
+    {
+     "pos": [
+      -1.19,
+      -11.79,
+      0.0
+     ],
+     "was": "SM_Bookcase_Family_A2"
+    },
+    {
+     "pos": [
+      -2.309,
+      -11.79,
+      0.0
+     ],
+     "was": "SM_Bookcase_OwnTimelineWing_1"
+    },
+    {
+     "pos": [
+      6.14,
+      9.9,
+      0.0
+     ],
+     "was": "SM_Bookcase_Standard"
+    },
+    {
+     "pos": [
+      6.14,
+      10.9,
+      0.0
+     ],
+     "was": "SM_Bookcase_Standard"
+    },
+    {
+     "pos": [
+      11.86,
+      10.9,
+      0.0
+     ],
+     "was": "SM_Bookcase_Standard"
+    },
+    {
+     "pos": [
+      11.86,
+      9.9,
+      0.0
+     ],
+     "was": "SM_Bookcase_Standard"
+    },
+    {
+     "pos": [
+      11.86,
+      8.9,
+      0.0
+     ],
+     "was": "SM_Bookcase_Standard"
+    },
+    {
+     "pos": [
+      6.14,
+      -10.9,
+      0.0
+     ],
+     "was": "SM_Bookcase_Standard"
+    },
+    {
+     "pos": [
+      18.957,
+      11.79,
+      0.0
+     ],
+     "was": "SM_Bookcase_OwnTimelineWing_2"
+    },
+    {
+     "pos": [
+      20.31,
+      11.79,
+      0.0
+     ],
+     "was": "SM_Bookcase_OwnTimelineWing_1"
+    },
+    {
+     "pos": [
+      16.14,
+      -9.9,
+      0.0
+     ],
+     "was": "SM_Bookcase_Standard"
+    },
+    {
+     "pos": [
+      16.14,
+      -8.9,
+      0.0
+     ],
+     "was": "SM_Bookcase_Standard"
+    },
+    {
+     "pos": [
+      21.86,
+      -8.9,
+      0.0
+     ],
+     "was": "SM_Bookcase_Standard"
+    },
+    {
+     "pos": [
+      21.86,
+      -9.9,
+      0.0
+     ],
+     "was": "SM_Bookcase_Standard"
+    },
+    {
+     "pos": [
+      21.86,
+      -10.9,
+      0.0
+     ],
+     "was": "SM_Bookcase_Standard"
+    },
+    {
+     "pos": [
+      20.066,
+      -11.79,
+      0.0
+     ],
+     "was": "SM_Bookcase_OwnTimelineWing_2"
+    },
+    {
+     "pos": [
+      18.471,
+      -11.79,
+      0.0
+     ],
+     "was": "SM_Bookcase_OwnTimelineWing_3"
+    },
+    {
+     "pos": [
+      -23.86,
+      9.9,
+      0.0
+     ],
+     "was": "SM_Bookcase_Standard"
+    },
+    {
+     "pos": [
+      -23.86,
+      10.9,
+      0.0
+     ],
+     "was": "SM_Bookcase_Standard"
+    },
+    {
+     "pos": [
+      -18.14,
+      10.9,
+      0.0
+     ],
+     "was": "SM_Bookcase_Standard"
+    },
+    {
+     "pos": [
+      -18.14,
+      9.9,
+      0.0
+     ],
+     "was": "SM_Bookcase_Standard"
+    },
+    {
+     "pos": [
+      -18.14,
+      8.9,
+      0.0
+     ],
+     "was": "SM_Bookcase_Standard"
+    },
+    {
+     "pos": [
+      -13.86,
+      9.9,
+      0.0
+     ],
+     "was": "SM_Bookcase_Standard"
+    },
+    {
+     "pos": [
+      -13.86,
+      10.9,
+      0.0
+     ],
+     "was": "SM_Bookcase_Standard"
+    },
+    {
+     "pos": [
+      -8.14,
+      10.9,
+      0.0
+     ],
+     "was": "SM_Bookcase_Standard"
+    },
+    {
+     "pos": [
+      -8.14,
+      9.9,
+      0.0
+     ],
+     "was": "SM_Bookcase_Standard"
+    },
+    {
+     "pos": [
+      -8.14,
+      8.9,
+      0.0
+     ],
+     "was": "SM_Bookcase_Standard"
+    },
+    {
+     "pos": [
+      -3.86,
+      9.9,
+      0.0
+     ],
+     "was": "SM_Bookcase_Standard"
+    },
+    {
+     "pos": [
+      -3.86,
+      10.9,
+      0.0
+     ],
+     "was": "SM_Bookcase_Standard"
+    },
+    {
+     "pos": [
+      1.86,
+      10.9,
+      0.0
+     ],
+     "was": "SM_Bookcase_Standard"
+    },
+    {
+     "pos": [
+      1.86,
+      9.9,
+      0.0
+     ],
+     "was": "SM_Bookcase_Standard"
+    },
+    {
+     "pos": [
+      1.86,
+      8.9,
+      0.0
+     ],
+     "was": "SM_Bookcase_Standard"
+    },
+    {
+     "pos": [
+      6.14,
+      -9.9,
+      0.0
+     ],
+     "was": "SM_Bookcase_Standard"
+    },
+    {
+     "pos": [
+      6.14,
+      -8.9,
+      0.0
+     ],
+     "was": "SM_Bookcase_Standard"
+    },
+    {
+     "pos": [
+      11.86,
+      -8.9,
+      0.0
+     ],
+     "was": "SM_Bookcase_Standard"
+    },
+    {
+     "pos": [
+      11.86,
+      -9.9,
+      0.0
+     ],
+     "was": "SM_Bookcase_Standard"
+    },
+    {
+     "pos": [
+      11.86,
+      -10.9,
+      0.0
+     ],
+     "was": "SM_Bookcase_Standard"
+    },
+    {
+     "pos": [
+      25.0,
+      -5.5,
+      0.0
+     ],
+     "was": "SM_Bookcase_Standard"
+    },
+    {
+     "pos": [
+      24.98,
+      -5.5,
+      0.0
+     ],
+     "was": "SM_Bookcase_Standard"
+    },
+    {
+     "pos": [
+      25.0,
+      -4.5,
+      0.0
+     ],
+     "was": "SM_Bookcase_Standard"
+    },
+    {
+     "pos": [
+      24.98,
+      -4.5,
+      0.0
+     ],
+     "was": "SM_Bookcase_Standard"
+    },
+    {
+     "pos": [
+      25.0,
+      5.5,
+      0.0
+     ],
+     "was": "SM_Bookcase_Standard"
+    },
+    {
+     "pos": [
+      24.98,
+      5.5,
+      0.0
+     ],
+     "was": "SM_Bookcase_Standard"
+    },
+    {
+     "pos": [
+      25.0,
+      6.5,
+      0.0
+     ],
+     "was": "SM_Bookcase_Standard"
+    },
+    {
+     "pos": [
+      24.98,
+      6.5,
+      0.0
+     ],
+     "was": "SM_Bookcase_Standard"
+    },
+    {
+     "pos": [
+      -22.066,
+      11.79,
+      0.0
+     ],
+     "was": "SM_Bookcase_OwnTimelineWing_2"
+    },
+    {
+     "pos": [
+      -20.471,
+      11.79,
+      0.0
+     ],
+     "was": "SM_Bookcase_OwnTimelineWing_3"
+    },
+    {
+     "pos": [
+      -11.632,
+      11.79,
+      0.0
+     ],
+     "was": "SM_Bookcase_OwnTimelineWing_3"
+    },
+    {
+     "pos": [
+      -10.228,
+      11.79,
+      0.0
+     ],
+     "was": "SM_Bookcase_OwnTimelineWing_1"
+    },
+    {
+     "pos": [
+      -1.876,
+      11.79,
+      0.0
+     ],
+     "was": "SM_Bookcase_Family_A1"
+    },
+    {
+     "pos": [
+      -0.809,
+      11.79,
+      0.0
+     ],
+     "was": "SM_Bookcase_Family_A2"
+    },
+    {
+     "pos": [
+      0.309,
+      11.79,
+      0.0
+     ],
+     "was": "SM_Bookcase_OwnTimelineWing_1"
+    },
+    {
+     "pos": [
+      7.545,
+      11.79,
+      0.0
+     ],
+     "was": "SM_Bookcase_Family_A2"
+    },
+    {
+     "pos": [
+      8.663,
+      11.79,
+      0.0
+     ],
+     "was": "SM_Bookcase_OwnTimelineWing_1"
+    },
+    {
+     "pos": [
+      9.824,
+      11.79,
+      0.0
+     ],
+     "was": "SM_Bookcase_OwnTimelineWing_1"
+    },
+    {
+     "pos": [
+      9.632,
+      -11.79,
+      0.0
+     ],
+     "was": "SM_Bookcase_OwnTimelineWing_3"
+    },
+    {
+     "pos": [
+      8.228,
+      -11.79,
+      0.0
+     ],
+     "was": "SM_Bookcase_OwnTimelineWing_1"
+    },
+    {
+     "pos": [
+      -9.544,
+      -11.79,
+      0.0
+     ],
+     "was": "SM_Bookcase_Family_A2"
+    },
+    {
+     "pos": [
+      -10.663,
+      -11.79,
+      0.0
+     ],
+     "was": "SM_Bookcase_OwnTimelineWing_1"
+    },
+    {
+     "pos": [
+      -11.824,
+      -11.79,
+      0.0
+     ],
+     "was": "SM_Bookcase_OwnTimelineWing_1"
+    },
+    {
+     "pos": [
+      -24.418,
+      11.79,
+      0.0
+     ],
+     "was": "SM_Bookcase_OwnTimelineWing_1"
+    },
+    {
+     "pos": [
+      -17.325,
+      11.79,
+      0.0
+     ],
+     "was": "SM_Bookcase_OwnTimelineWing_3"
+    },
+    {
+     "pos": [
+      -14.626,
+      11.79,
+      0.0
+     ],
+     "was": "SM_Bookcase_OwnTimelineWing_2"
+    },
+    {
+     "pos": [
+      -9.075,
+      11.79,
+      0.0
+     ],
+     "was": "SM_Bookcase_Family_A2"
+    },
+    {
+     "pos": [
+      -4.678,
+      11.79,
+      0.0
+     ],
+     "was": "SM_Bookcase_OwnTimelineWing_3"
+    },
+    {
+     "pos": [
+      2.42,
+      11.79,
+      0.0
+     ],
+     "was": "SM_Bookcase_OwnTimelineWing_1"
+    },
+    {
+     "pos": [
+      5.628,
+      11.79,
+      0.0
+     ],
+     "was": "SM_Bookcase_Family_A1"
+    },
+    {
+     "pos": [
+      12.677,
+      11.79,
+      0.0
+     ],
+     "was": "SM_Bookcase_OwnTimelineWing_3"
+    },
+    {
+     "pos": [
+      15.636,
+      11.79,
+      0.0
+     ],
+     "was": "SM_Bookcase_Family_A2"
+    },
+    {
+     "pos": [
+      22.421,
+      11.79,
+      0.0
+     ],
+     "was": "SM_Bookcase_OwnTimelineWing_1"
+    },
+    {
+     "pos": [
+      22.418,
+      -11.79,
+      0.0
+     ],
+     "was": "SM_Bookcase_OwnTimelineWing_1"
+    },
+    {
+     "pos": [
+      15.325,
+      -11.79,
+      0.0
+     ],
+     "was": "SM_Bookcase_OwnTimelineWing_3"
+    },
+    {
+     "pos": [
+      12.626,
+      -11.79,
+      0.0
+     ],
+     "was": "SM_Bookcase_OwnTimelineWing_2"
+    },
+    {
+     "pos": [
+      7.074,
+      -11.79,
+      0.0
+     ],
+     "was": "SM_Bookcase_Family_A2"
+    },
+    {
+     "pos": [
+      2.678,
+      -11.79,
+      0.0
+     ],
+     "was": "SM_Bookcase_OwnTimelineWing_3"
+    },
+    {
+     "pos": [
+      -4.42,
+      -11.79,
+      0.0
+     ],
+     "was": "SM_Bookcase_OwnTimelineWing_1"
+    },
+    {
+     "pos": [
+      -7.628,
+      -11.79,
+      0.0
+     ],
+     "was": "SM_Bookcase_Family_A1"
+    },
+    {
+     "pos": [
+      -14.677,
+      -11.79,
+      0.0
+     ],
+     "was": "SM_Bookcase_OwnTimelineWing_3"
+    },
+    {
+     "pos": [
+      -17.636,
+      -11.79,
+      0.0
+     ],
+     "was": "SM_Bookcase_Family_A2"
+    },
+    {
+     "pos": [
+      -24.421,
+      -11.79,
+      0.0
+     ],
+     "was": "SM_Bookcase_OwnTimelineWing_1"
     }
    ]
   }

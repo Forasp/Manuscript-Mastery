@@ -57,10 +57,13 @@ def vestibule_door(S, V):
     """Art's Vestibule has the bedroom's portal in the porter's alcove (vestibule.porters-alcove); Room.portals
     makes it. THE NORTH-WEST WALL (rooms.md 32, the lead 2026-11-28: "past the porter's alcove, in the north-west
     wall"): the portal, its door leaf and the KEEPER plate move to the north wall's west end (the panelled bay at
-    Blender x -10..-6, clear of the card alcove), facing into the hall. Run before build_rest (it builds the pieces)."""
+    Blender x -10..-6, clear of the card alcove), facing into the hall. Run before build_rest (it builds the pieces).
+    THE DOOR IN ITS OPENING (#251: from the hall the leaf was not to be seen, 3 cm behind a plain bay's plaster): the bay
+    is art's SM_Wall_Door_D1_Panelled_4m_9 (vestibule.json), its 1.2 x 2.4 m opening at the bay's middle, so the door's
+    middle is the bay's (x -8) and the leaf stands in the opening."""
     if not any(p['door'] == DOOR for p in V.L['portals']):
         raise SystemExit("art's vestibule.json has no vestibule-bedroom portal")
-    X0, WALL = -8.6, 8.0                               # the door's middle on the north wall (Blender metres)
+    X0, WALL = -8.0, 8.0                               # the door's middle on the north wall (Blender metres): the door bay's
     for p in V.L['portals']:
         if p['door'] == DOOR:
             p['pos'], p['yaw'], p['spawn'] = [X0, WALL - 0.09, 0], 0, [X0, WALL - 1.45, 0]

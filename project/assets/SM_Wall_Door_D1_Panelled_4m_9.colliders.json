@@ -1,0 +1,71 @@
+{
+  "colliders": 1,
+  "source": "model.glb",
+  "origin": "authored",
+  "scale": 1.0,
+  "list": [
+    {
+      "name": "COL_SM_Wall_Door_D1_Panelled_4m_9_0",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.7,
+        4.5,
+        0.15
+      ],
+      "pos": [
+        1.3,
+        4.5,
+        0.0
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_SM_Wall_Door_D1_Panelled_4m_9_1",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.6,
+        3.3,
+        0.15
+      ],
+      "pos": [
+        0.0,
+        5.7,
+        0.0
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_SM_Wall_Door_D1_Panelled_4m_9_2",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.7,
+        4.5,
+        0.15
+      ],
+      "pos": [
+        -1.3,
+        4.5,
+        0.0
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  ]
+}

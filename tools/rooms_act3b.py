@@ -270,7 +270,16 @@ def catalogue_hall(S, R, bays, slots, books, special):
     # art's cases carry no stratum: the ground floor's and the first gallery's (not the dragged ring) in four runs
     idx = [i for i, p in enumerate(R.L['pieces']) if p['mesh'] == 'SM_Bookcase_Standard' and p.get('stratum') is None and i not in R.used
            and p.get('note') != 'pulled toward the centre' and abs(p['pos'][2]) < 3.5]
-    strata = {i: ('0', 'I', 'II', 'III')[min(3, k * 4 // max(1, len(idx)))] for k, i in enumerate(idx)}
+    # (a quarter each while there were dozens; since #250's cuts there are a few, and even shares left strata II and III
+    #  short of the cases their books need: I, II and III first, each as many as it needs, the rest stratum 0's, which
+    #  spreads on over the ring's free cases)
+    def needs(s):
+        mine = sorted([b for b in books if S.call_parts(b['call'])[0].rstrip('h') == s and S.row_form(b) not in ('f', 't', 's')], key=S.call_key)
+        return max(1, bays.cases_needed(R, idx[-1:], mine))
+    runs = [s for s in ('III', 'II', 'I') for _ in range(needs(s))]
+    if len(idx) <= len(runs):
+        raise SystemExit(f'author_slice: catalogue-hall: {len(idx)} gallery cases, {len(runs) + 1} needed; nothing saved')
+    strata = dict(zip(idx, (runs + ['0'] * (len(idx) - len(runs)))[::-1]))
     bays.room(R, books, strata=strata)
     R.build_rest()
 
