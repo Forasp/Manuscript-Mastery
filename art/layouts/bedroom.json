@@ -601,6 +601,16 @@
    ],
    "yaw": 180,
    "note": "the wardrobe pegs: nightshirt and cardigan (SOCKET_Peg_1..3)"
+  },
+  {
+   "mesh": "SM_Trim_Bedroom",
+   "pos": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0,
+   "note": "the room's wall trim, cut round its openings and decks (build_trim.py, #252); rebuild it when they move"
   }
  ],
  "portals": [

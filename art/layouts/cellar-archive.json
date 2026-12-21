@@ -3625,6 +3625,16 @@
    ],
    "yaw": 180,
    "note": "dressing (auto)"
+  },
+  {
+   "mesh": "SM_Trim_CellarArchive",
+   "pos": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0,
+   "note": "the room's wall trim, cut round its openings and decks (build_trim.py, #252); rebuild it when they move"
   }
  ],
  "portals": [

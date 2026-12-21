@@ -25,5 +25,7 @@
   ],
   "wrap": "repeat",
   "source": "model.glb : MM_deal_pale",
-  "cast_shadows": true
+  "cast_shadows": true,
+  "clearcoat": 0.15,
+  "clearcoat_roughness": 0.35
 }

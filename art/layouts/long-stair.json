@@ -2896,6 +2896,16 @@
    ],
    "yaw": 0,
    "note": "the landing's edge between its two rails, just outside the spiral's rail, +12 m (the walk: a narrow gap and a fall there, 2026-12-18)"
+  },
+  {
+   "mesh": "SM_Trim_LongStair",
+   "pos": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0,
+   "note": "the room's wall trim, cut round its openings and decks (build_trim.py, #252); rebuild it when they move"
   }
  ],
  "portals": [

@@ -479,7 +479,7 @@ class Room:
                 self.avoid.append((pos[0] - 2.5, pos[2] - 2.5, pos[0] + 2.5, pos[2] + 2.5))
             if p.get('design'):
                 pass                                   # (a themed case: piece() keeps the mess out of its carcass)
-            elif not arch and not mesh.startswith(('SM_Window', 'SM_HangingLamp', 'SM_LampBracket', 'SM_OilLamp', 'SM_Rug', 'SM_Papers'))                     and pos[1] < 0.5:                         # (a rug or strewn papers under the mess is the mess)
+            elif not arch and not mesh.startswith(('SM_Window', 'SM_HangingLamp', 'SM_LampBracket', 'SM_OilLamp', 'SM_Rug', 'SM_Papers', 'SM_Trim_'))                     and pos[1] < 0.5:                         # (a rug or strewn papers under the mess is the mess)
                 # (a 4 m table's legs reach 2 m from its middle: round 41, a Map Gallery book 37 mm into a leg)
                 r = 2.2 if mesh.startswith('SM_LibraryTable') and '_4m' in mesh else \
                     1.4 if mesh.startswith(('SM_LibraryTable', 'SM_CirculationDesk', 'SM_Workbench', 'SM_Fireplace')) else \

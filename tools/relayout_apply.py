@@ -124,6 +124,8 @@ def kit_box(mesh):
     local axes (glTF x, -z: a piece's front is -Y), or None when the model is not on disk (an LFS pointer)."""
     if mesh in _kit_boxes:
         return _kit_boxes[mesh]
+    if mesh.startswith('SM_Trim_'):
+        return None             # a room's wall trim (#252): bands along its walls at 3 m and over, never in a case's way
     b = None
     for d in ('project/assets/models/tiled', 'project/assets/models'):
         p = os.path.join(ROOT, d, mesh + '.glb')

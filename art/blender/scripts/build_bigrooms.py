@@ -84,8 +84,11 @@ def hull(bm, pts, mat):
 
 
 # ---------------------------------------------------------------- walls --
-def build_wall(name, W, H, holes=(), panelled=False, coll=None, cornice=True):
-    """ba.wall + wainscot, plus a plaster cornice under the top on tall walls."""
+def build_wall(name, W, H, holes=(), panelled=False, coll=None, cornice=False):
+    """ba.wall + wainscot. The string courses and cornice are no longer baked in (#252: they crossed the lancets'
+    glass, stopped at every door or 2 m wall, and a 6 m piece under a 3 m top-up put its cornice at 5.65 m): each
+    room's trim is one piece of its own, cut round its openings and decks (build_trim.py). cornice=True still
+    makes the old baked bands, for a look at the old kit."""
     bm = bmesh.new()
     ba.wall(bm, W, H, holes)
     if panelled:
@@ -219,8 +222,11 @@ def build_ceiling_coffered(coll, size=4.0):
     mm.add_box(bm, (-size / 2, -size / 2, 0), (size / 2, size / 2, th), PLASTER, skip=('+z',))
     for k in (-1, 0, 1):                                                                   # a 2 x 2 coffer grid
         a = k * size / 2
-        mm.add_box(bm, (-size / 2, a - 0.12, -0.3), (size / 2, a + 0.12, 0), WOOD, skip=('+z',))
-        mm.add_box(bm, (a - 0.12, -size / 2, -0.3), (a + 0.12, size / 2, 0), WOOD, skip=('+z',))
+        # the beams on the tile's edges are half beams, inside the tile: the next tile's half makes the whole beam
+        # (#251: whole edge beams made every tile 4.24 m on a 4 m grid, and neighbours z-fought along a 0.24 m strip)
+        a0, a1 = max(a - 0.12, -size / 2), min(a + 0.12, size / 2)
+        mm.add_box(bm, (-size / 2, a0, -0.3), (size / 2, a1, 0), WOOD, skip=('+z',))
+        mm.add_box(bm, (a0, -size / 2, -0.3), (a1, size / 2, 0), WOOD, skip=('+z',))
     ob = finish('SM_Ceiling_Coffered_4m', bm, coll)
     mm.collider_box('COL_Ceiling_Coffered_4m', (-size / 2, -size / 2, -0.3), (size / 2, size / 2, th), coll)
     return ob

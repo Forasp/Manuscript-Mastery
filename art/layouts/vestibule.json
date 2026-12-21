@@ -1916,6 +1916,16 @@
    ],
    "yaw": 90,
    "note": "where the turned spiral's last tread leads off, over the shaft's east rim"
+  },
+  {
+   "mesh": "SM_Trim_Vestibule",
+   "pos": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0,
+   "note": "the room's wall trim, cut round its openings and decks (build_trim.py, #252); rebuild it when they move"
   }
  ],
  "portals": [

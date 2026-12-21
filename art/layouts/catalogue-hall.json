@@ -5461,6 +5461,16 @@
    ],
    "yaw": -36,
    "note": "the spiral's top tread to the 6 m deck: the 0.45 m between them closed"
+  },
+  {
+   "mesh": "SM_Trim_CatalogueHall",
+   "pos": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0,
+   "note": "the room's wall trim, cut round its openings and decks (build_trim.py, #252); rebuild it when they move"
   }
  ],
  "portals": [
