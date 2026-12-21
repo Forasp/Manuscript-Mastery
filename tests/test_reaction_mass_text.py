@@ -4,7 +4,10 @@ of three lines). For every written chapter of writing/books/reaction-mass/:
   1. its volumes (writing/works/volumes.json), in shelf order, hold every word of its book files, in order, and nothing else;
   2. each volume ends at a sentence's end (a cut may fall inside a paragraph, at a sentence's end: the author, 2026-12-21);
   3. no written volume is shorter than MIN_WORDS (the volume size the author chose; 0 checks nothing);
-  4. every volume, written or not, is numbered by its chapter, straight through its files: "Reaction Mass: Baldr, II.7".
+  4. every volume, written or not, is numbered by its chapter, straight through its files: "Reaction Mass: Baldr, II.7";
+  5. RENAMED, SAME IDS (the author, 2026-12-21: "Let's go with the Inquiring Mind"): Mímir III reads "The Inquiring Mind" wherever
+     a player sees it (its book's title, its case's note, which names the case and makes its plaque), and its ids are the ones old
+     saves hold -- the book, its file and every volume keep "inquisiting".
 
     python tests/test_reaction_mass_text.py [--min-words N]      exit 1 on any fault, each named"""
 import json
@@ -76,6 +79,18 @@ def main():
                           f'{" ".join(shelved[k:k + 8])!r} against {" ".join(source[k:k + 8])!r}')
         print(f'chapter {ch[0]}.{ch[1]}: {len(written)} written volumes, {len(source)} words, the shortest '
               f'{min(len(words(chr(10).join(volume_paragraphs(paragraphs(books[v["book"]].get("text", "")), v)))) for v in written)}')
+    old = 'reaction-mass-4-03-the-inquisiting-mind'
+    if old not in books or not os.path.exists(os.path.join(BOOKS, old + '.yaml')):
+        faults.append(f'Mímir III: its book is no longer {old} (old saves hold that id)')
+    else:
+        mine = [v for v in vols if v['book'] == old]
+        if not mine or any(not v['id'].startswith(old + '.v') for v in mine):
+            faults.append(f'Mímir III: {len(mine)} volumes, ids not all {old}.v<n> (old saves hold those)')
+        if 'Inquiring Mind' not in books[old].get('title', '') or 'Inquisiting' in books[old].get('title', ''):
+            faults.append(f'Mímir III: its title reads "{books[old].get("title")}", not "The Inquiring Mind"')
+    lay = open(os.path.join(ROOT, 'art', 'layouts', 'reaction-mass.json'), encoding='utf-8').read()
+    if 'Inquisiting' in lay or 'chapter case: Mímir 3: The Inquiring Mind (' not in lay:
+        faults.append('Mímir III: its case is not named "The Inquiring Mind" (art/layouts/reaction-mass.json: its plaque, its name)')
     for f in faults:
         print('FAIL', f)
     print(f'reaction mass text: {len(faults)} fault(s)')

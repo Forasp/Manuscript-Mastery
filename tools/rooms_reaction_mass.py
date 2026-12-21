@@ -42,7 +42,6 @@ CASES = [f'SM_RM_Bookcase_{d}' for d in 'ABCDE']   # art's Tripo cases, fitted t
 CASE_SHIFT = 0.15
 WING_DIR = {k: (math.cos(math.radians(a)), math.sin(math.radians(a))) for k, a in ((1, 180), (2, 135), (3, 90), (4, 45), (5, 0))}   # a part's wing, out from the hub
 CASE = 'SM_RM_Bookcase'           # art's chapter case: the kit bay's footprint and rows (lay_of reads SM_Bookcase_Standard's)
-PEDESTAL_READ = 1.09               # the note's height on the pedestal's plate (art's SOCKET_Top: 1.089)
 T_WALL = 0.3                       # the walls' thickness
 CEILING = 6.0                     # the wings' and hub's ceiling (layout z)
 # the wing's character (by the layout note's first word) -> its image (None: Fallen, no painting yet)
@@ -138,16 +137,32 @@ def build(S, R, bays, slots, books, special):
         R.used.add(li)
         # (the author on v0.1.23: "Pedestal is backwards, should face the door": its reading side toward the alcove, and the
         #  note on the slope's middle, 1.03 m, not floating over its high edge at 1.12 -- "a random card floating above it")
-        lpos, lyaw = R.E(*p['pos']), (p['yaw'] + 180) % 360
+        # (2026-12-21: the refit pedestal's slope, its reading side, falls toward its own +z, 1.05 m to 0.94 m at 28.6 degrees; turned
+        #  as the layout's yaw, that faces the door -- the +180 above had it face the back wall, the note seen only from behind)
+        lpos, lyaw = R.E(*p['pos']), p['yaw'] % 360
         # ITS OWN COLLIDERS, UNDER ITS SLOPE (art's COL_RM_Pedestal_Top is a box to the slope's high edge, 1.12 m, so the note
         # seated on the slope's middle stood inside it -- out of sight from everywhere): the plinth, the column, and the top's
         # slab to just under the slope's middle; the mess keeps off it as off any piece
         ped = R.piece('SM_RM_Pedestal_T', 'The Pedestal', lpos, lyaw, colliders=False)
-        for nm_, y0, y1, hx, hz in (('Plinth', 0.0, 0.22, 0.68, 0.68), ('Column', 0.22, 0.96, 0.40, 0.40), ('Top', 0.96, 1.06, 0.48, 0.38)):
-            S.obj(f'Pedestal {nm_}', (0, (y0 + y1) / 2, 0), {'Collider': {'shape': 1, 'half_x': hx, 'half_y': (y1 - y0) / 2, 'half_z': hz}},
-                  parent=ped, yaw=0)
+        for nm_, y0, y1, hx, z0, z1 in (('Plinth', 0.0, 0.22, 0.68, -0.68, 0.68), ('Column', 0.22, 0.96, 0.40, -0.40, 0.40),
+                                        ('Top', 0.96, 1.05, 0.48, -0.38, 0.08)):
+            S.obj(f'Pedestal {nm_}', (0, (y0 + y1) / 2, (z0 + z1) / 2),
+                  {'Collider': {'shape': 1, 'half_x': hx, 'half_y': (y1 - y0) / 2, 'half_z': (z1 - z0) / 2}}, parent=ped, yaw=0)
+        # THE SLOPE, A SLAB UNDER ITS FACE (the note lies on it), and THE NOTE LAID FLAT ON ITS MIDDLE, face up the slope, its text
+        # upright to one standing before it (the lead, 2026-12-21: "seat it flat on the slope ... in view from the door side and
+        # hidden from behind"); the card is made standing, face to -Z, its origin its foot (rigid_item)
+        tilt, mid, face = 28.6, (0.0, 0.993, 0.20), 0.005             # (its face's middle, measured on the mesh)
+        n = (0.0, math.cos(math.radians(tilt)), math.sin(math.radians(tilt)))
+        S.obj('Pedestal Slope', tuple(m - k * 0.022 for m, k in zip(mid, n)),
+              {'Collider': {'shape': 1, 'half_x': 0.40, 'half_y': 0.02, 'half_z': 0.14}}, parent=ped, rot=S.q_pitch(tilt))
         R.avoid_proxies('SM_RM_Pedestal_T', lpos, lyaw)
-        slot(S, R, slots, f'{ROOM}.pedestal', S.at(lpos, lyaw, (0, PEDESTAL_READ, 0)), lyaw, f'id:{NOTE}', radius=0.2)
+        lay = S.q_mul(S.q_pitch(90 + tilt), S.q_roll(180))
+        foot = S.q_rotate(lay, (0, S.CARD[1], 0))
+        at_ = S.at(lpos, lyaw, tuple(m + k * face - f for m, k, f in zip(mid, n, foot)))
+        rot = S.q_mul(S.q_yaw(lyaw), lay)
+        S.obj(f'{ROOM}.pedestal', at_, {'MMSlot': {'rule': f'id:{NOTE}', 'radius': 0.2}}, parent=R.root, rot=rot)
+        slots[f'{ROOM}.pedestal'] = (at_, lyaw)
+        S.SEAT_ROT[NOTE], S.SEAT_HALF[NOTE] = rot, S.CARD
         special[NOTE] = (ROOM, 'slot', f'{ROOM}.pedestal')
     # THE WINGS' PORTRAITS (the author, 2026-12-20: "they're supposed to be the characters from the books"): each wing's frame
     # holds that part's character, from the author's own images (project/assets/RM_Portrait_*.jpg, all rights reserved), in
@@ -225,6 +240,11 @@ def way_out(S, R):
         S.obj('Sign: The Way Out', R.E(x + fx * (out - s * 0.406), y + fy * (out - s * 0.406), up - s * 2.31),
               {'MeshRenderer': {'mesh': 'SM_RM_Bookcase-3', 'material': 'RM_Sign_Vestibule', 'scale_x': s, 'scale_y': s, 'scale_z': s,
                                 'cast_shadows': 0}}, parent=R.root, yaw=q['yaw'])
+    # A SOFT LAMP UNDER THE SIGN, washing down the leaves (the lead on #290's pictures: from the hub the leaves read nearly black;
+    # their red band and worn steel should show): warm, wide, no shadows, 0.9 m out from the leaves and 3.2 m up
+    S.obj('Way Out Lamp', R.E(x + fx * 0.9, y + fy * 0.9, 3.2),
+          {'PointLight': {'on': 1, 'intensity': 0.9, 'col_r': 1.0, 'col_g': 0.82, 'col_b': 0.62, 'range': 4.2, 'flicker': 0.0,
+                          'shadows': 0, 'bounce': 0.15}}, parent=R.root)
 
 
 def FLOORS(rooms):

@@ -154,6 +154,7 @@ def q_roll(deg):
 MESS_ROT = {}         # item id -> its mess pose (a quaternion): a strewn book lying flat, piled or leaning (rigid_item)
 MESS_FLOOR = {}       # item id -> the floor height its heap or fan was laid on (unoverlap's NOTHING HANGING)
 SEAT_ROT = {}         # item id -> its slot's world rotation, for a book authored in a slot on a TURNED case (the toppled
+SEAT_HALF = {}        # item id -> its body's half sizes, for a document a room seats by hand (Reaction Mass's note on its slope)
                       # case's: seated upright, it lay 78 deg across its row until its room woke and the slot set it straight)
 
 
@@ -2051,7 +2052,7 @@ def place_book(room, b, pos, yaw, mesh=None, extra=None):
             half = (round(size[0] / 2, 4), 0.004, round(size[1] / 2, 4))
         else:
             mesh = 'SM_LetterBundle' if 'letter' in b['id'] else 'SM_CatalogueCard'
-            half = (0.1, 0.02, 0.06)
+            half = SEAT_HALF.get(b['id'], (0.1, 0.02, 0.06))   # (a card seated by its room: its own box, CARD)
         mr = {'mesh': mesh}
     elif b['id'] in BINDINGS and BINDINGS[b['id']]['mesh'] in KIT and not (b['id'] in DISPLAY and DISPLAY[b['id']]['mesh'] in KIT):
         # A VOLUME in its work's binding (art/books/BINDINGS.md §3): the body in the room's atlas, the plate and the band
