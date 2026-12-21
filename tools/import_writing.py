@@ -388,6 +388,8 @@ def main():
             out['weight'] = round(float(mass), 3)
         if not b.get('drop_cap', is_book):         # a letter or a card opens without one unless it says otherwise
             out['drop_cap'] = False
+        if b.get('show_title') is False:            # an engraving, a plate: its words alone, no heading (Reaction Mass's note)
+            out['show_title'] = False
         if (b.get('physical') or {}).get('condition') == 'torn':
             out['torn'] = True                     # a station (the bindery press) or Mend makes it whole
         if b.get('teaches'):

@@ -1998,6 +1998,7 @@ void hud_frame(int, HudState* h, float dt_ms) {
                         : d->is_book
                         ? std::snprintf(g_rich, sizeof(g_rich), "<p=title>%s\n\n<p=byline>%s%s%s\n\n<p=call>%s\n\n",
                                         d->name, d->author, d->era[0] ? ", " : "", d->era, cn)
+                        : d->no_title ? 0                                    // an engraved plate: its words alone
                         : std::snprintf(g_rich, sizeof(g_rich), "<p=title>%s\n\n", d->name);   // a note: no byline, no shelf mark
                     if (n < 0) n = 0;
                     // ITS STATE, IN THE BOOK (not on the hover: name + action): a flighty book, a Severed one (writing's

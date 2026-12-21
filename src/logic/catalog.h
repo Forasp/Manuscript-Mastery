@@ -108,6 +108,7 @@ struct ItemDef {
     bool bulky = false;                // furniture-sized: never in the bag of holding
     uint8_t seasons = 0;               // bits: it is in the world only in these seasons (0 = always)
     int32_t arrive = -1;               // condition root: out of the world until it first holds (-1 = from the start)
+    bool no_title = false;             // writing's `show_title: false`: it opens on its words alone, no heading (an engraved plate)
     bool no_drop_cap = false;          // writing's `drop_cap: false`: its text opens without one (a letter, a card)
     bool torn = false;                 // writing's `physical.condition: torn`: a station (or Mend) mends it
     // THE CLOSED STACKS (design ruling, 2026-11-27): what handles a Severed book (writing's `ends: counter:<id>`): a spell the

@@ -115,6 +115,10 @@
       "minimum": 0,
       "maximum": 99
     },
+    "show_title": {
+      "description": "false: it opens on its words alone, no heading (an engraved plate)",
+      "type": "boolean"
+    },
     "volume_starts": {
       "description": "Where its volumes begin: a paragraph number, or \"paragraph.sentence\" to begin inside a paragraph at a sentence (1 first, rising), each volume running to just before the next. Without it the cut is split_volumes' own",
       "type": "array",
