@@ -463,8 +463,11 @@ class Room:
                 for centre, (hx, hy, hz) in trims:
                     obj(f'{self.title} Wall Collider', centre, {'Collider': {'shape': 1, 'half_x': hx, 'half_y': hy, 'half_z': hz}},
                         parent=self.root, yaw=p['yaw'])
+            # A ROOM RESTYLED (Reaction Mass, 2026-12-20): a room may draw a kit mesh with another material, `restyle` = {mesh:
+            # {'mr': MeshRenderer fields, 'part_mr': {part: fields}}}; no other room sets it, so every other room draws as before
+            rs = getattr(self, 'restyle', {}).get(mesh) or {}
             ref = self.piece(mesh, f'{self.title} {label}' + (f' {counts[mesh]}' if named else ''), pos, p['yaw'], colliders=colliders,
-                             mr=no_shadow)
+                             mr=dict(no_shadow or {}, **rs.get('mr', {})) or None, part_mr=rs.get('part_mr'))
             zone = REVERB_ZONES.get(mesh)
             if zone and HAS_REVERB:                 # an alcove, a carrel: a small room inside the room (the smallest zone wins)
                 obj('Reverb', zone['at'], {'AudioReverb': zone['reverb']}, parent=ref)

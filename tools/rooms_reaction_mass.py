@@ -34,9 +34,18 @@ ALCOVE = (-11.91, -2.0)            # the back of the Vestibule's porter's alcove
 
 
 
+# THE ROOM'S OWN LOOK (the author, 2026-12-20/21: "futuristic but worn"; art's round-3 pieces, approved): its kit meshes drawn
+# with its own worn surfaces (project/assets/RM_*.bmat over art's KIT_MM_rm_* maps), and its own pieces placed in build()
 GUNMETAL = {'material': 'RM_Gunmetal'}
 # the wing's character (by the layout note's first word) -> its image (None: Fallen, no painting yet)
 PORTRAITS = {'Baldr': 'Baldr', 'Skadi': 'Skadi', 'Loki': 'Loki', 'Mimir': 'Mimir', 'Fallen': None}
+RESTYLE = {
+    'SM_Wall_Plaster_4m_6': {'mr': {'material': 'RM_Concrete'}},
+    'SM_Wall_Plaster_2m_Tall': {'mr': {'material': 'RM_Concrete'}},
+    'SM_Wall_Portal_P1_4m': {'mr': {'material': 'RM_Concrete'}},
+    'SM_Floor_Stone_4m': {'mr': {'material': 'RM_DeckPlate'}},
+    'SM_Ceiling_Limewash_4m': {'mr': {'material': 'RM_CeilingPanel'}},
+}
 
 def layout():
     return json.load(open(os.path.join(ROOT, 'art', 'layouts', 'reaction-mass.json'), encoding='utf-8'))
@@ -83,7 +92,7 @@ def build(S, R, bays, slots, books, special):
         part, n, title = m.group(1), int(m.group(2)), m.group(3)
         R.used.add(i)
         pos, yaw = R.E(*p['pos']), p['yaw']
-        ref = R.piece(relayout_apply.mesh_of(p), f'{part} {ROMAN[n]}: {title}', pos, yaw)
+        ref = R.piece(relayout_apply.mesh_of(p), f'{part} {ROMAN[n]}: {title}', pos, yaw, mr=GUNMETAL)
         vols = by_ch.get((PART_N[part], n), [])
         rows = bays.lay_of(p)['rows']
         rows = [r for r in rows if r['form'] == 'o'] + [r for r in rows if r['form'] == 'q']   # octavo rows first, top down as laid
@@ -103,7 +112,7 @@ def build(S, R, bays, slots, books, special):
         p = R.L['pieces'][li]
         R.used.add(li)
         lpos, lyaw = R.E(*p['pos']), p['yaw']
-        R.piece('SM_Lectern', 'The Pedestal', lpos, lyaw)
+        R.piece('SM_Lectern', 'The Pedestal', lpos, lyaw, mr=GUNMETAL)
         slot(S, R, slots, f'{ROOM}.pedestal', S.at(lpos, lyaw, (0, 1.12, 0)), lyaw, f'id:{NOTE}', radius=0.2)
         special[NOTE] = (ROOM, 'slot', f'{ROOM}.pedestal')
     # THE WINGS' PORTRAITS (the author, 2026-12-20: "they're supposed to be the characters from the books"): each wing's frame
@@ -121,6 +130,7 @@ def build(S, R, bays, slots, books, special):
         R.piece('SM_PortraitFrame', f'Portrait of {"Mímir" if who == "Mimir" else who}' if PORTRAITS[who] else 'Empty Frame (Fallen)', R.E(*p['pos']), p['yaw'],
                 mr=GUNMETAL, part_mr={'SM_PortraitFrame-1': canvas})
     R.lights({})
+    R.restyle = RESTYLE
     R.portals({f'{ROOM}.entrance': 'The Door to the Vestibule (Reaction Mass)'})
     R.build_rest()
 
