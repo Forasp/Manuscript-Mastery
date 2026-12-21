@@ -13,9 +13,9 @@
   "metallic": 0.0,
   "occlusion_strength": 1.0,
   "emissive": [
-    0.2142,
-    0.5088,
-    0.5553
+    0.9648,
+    0.6263,
+    0.2454
   ],
   "emissive_strength": 1.0,
   "emissive_map": "",
@@ -24,6 +24,6 @@
     1
   ],
   "wrap": "repeat",
-  "source": "model.glb : MM_rm_cyan",
+  "source": "model.glb : MM_rm_plaque",
   "cast_shadows": true
 }

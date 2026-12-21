@@ -145,3 +145,10 @@ path = ["writing/books/reaction-mass/reaction-mass-*.yaml", "writing/books/react
 precedence = "override"
 SPDX-FileCopyrightText = "2024-2026 Timothy Powell"
 SPDX-License-Identifier = "LicenseRef-AllRightsReserved"
+
+# The Reaction Mass chapter plaques: the author's chapter titles, set in amber glass (art/tools/rm_plaques.py makes them)
+[[annotations]]
+path = ["project/assets/RM_Plaque_*.png"]
+precedence = "override"
+SPDX-FileCopyrightText = "2024-2026 Timothy Powell"
+SPDX-License-Identifier = "LicenseRef-AllRightsReserved"
