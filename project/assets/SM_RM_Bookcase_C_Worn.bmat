@@ -6,9 +6,9 @@
     1.0
   ],
   "base_map": "KIT_MM_SM_RM_Bookcase_C_Worn_Baked_base.jpg",
-  "normal_map": "KIT_MM_SM_RM_Bookcase_C_Worn_Baked_normal.png",
+  "normal_map": "KIT_MM_SM_RM_Bookcase_C_Baked_normal.png",
   "normal_scale": 1.0,
-  "orm_map": "KIT_MM_SM_RM_Bookcase_C_Clean_Baked_orm.png",
+  "orm_map": "KIT_MM_SM_RM_Bookcase_C_Worn_Baked_orm.png",
   "roughness": 1.0,
   "metallic": 1.0,
   "occlusion_strength": 1.0,
@@ -24,6 +24,6 @@
     1
   ],
   "wrap": "repeat",
-  "source": "model.glb : MM_SM_RM_Bookcase_C_Worn_Baked",
+  "source": "SM_RM_Bookcase_C_Worn (bake_rm_wear.py on SM_RM_Bookcase_C's mesh)",
   "cast_shadows": true
 }
