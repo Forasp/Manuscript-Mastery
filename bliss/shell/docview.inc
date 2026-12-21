@@ -242,10 +242,19 @@ bool world_docview_open(const char* layout, const char* markup, int page) {
         v.text[0] = text_node(v.viewport, 0);
         box(v.text[0], 0, 0, r[2] - 2 * m, 1000000.f);                    // laid out tall, then cut to its text (docview_frame)
     } else {
+        // A SPREAD'S PAGES SHARE ONE TEXT BOX (2026-12-20: the end of a right page was never shown). Each page's node lays the
+        // WHOLE text out in its own box and shows its own page 2k or 2k+1; the count is the left node's. In boxes of different
+        // sizes the two paginate differently: a narrower right page wrapped more lines, so what the left's count put on page
+        // 2k+1 ran past the right page's box onto a page 2k+2 never shown, and at every spread lines were skipped or repeated.
+        // So both get the same box, the narrower width and the shorter height of the two rects, each at its own rect's top left
+        // (a ruled spread's heights are set again with its rules: docview_frame)
+        float bw = L.rect[0][2], bh = L.rect[0][3];
+        for (int p = 1; p < L.pages; ++p) { bw = std::fmin(bw, L.rect[p][2]); bh = std::fmin(bh, L.rect[p][3]); }
+        bw -= 2 * m; bh -= 2 * m;
         for (int p = 0; p < L.pages; ++p) {
             const float* r = L.rect[p];
             v.text[p] = text_node(v.page_img, p);
-            box(v.text[p], r[0] + m, r[1] + m, r[2] - 2 * m, r[3] - 2 * m);
+            box(v.text[p], r[0] + m, r[1] + m, bw, bh);
         }
     }
     if (v.text[0] < 0 || (L.kind == DOCVIEW_SPREAD && v.text[1] < 0)) { g_uisys.remove(v.canvas); return false; }
@@ -467,7 +476,11 @@ static void docview_frame(double dt_ms) {
     // A RULED PAGE: its first baseline moved down onto the next rule (the line height is the pitch,
     // so the rest follow). The baseline's place in the box does not depend on the box's height, so
     // this settles in one step and stays.
+    // A spread's pages keep ONE height (▸ A SPREAD'S PAGES SHARE ONE TEXT BOX, world_docview_open): each box moved down onto its
+    // rules ends no lower than its rect, and both hold the same number of rules (with one pitch: the same height)
     if (L.kind != game::DOCVIEW_SCROLL) {
+        float want[2] = { 0, 0 };
+        bool ruled[2] = { false, false };
         for (int p = 0; p < L.pages; ++p) {
             if (L.rule_pitch[p] <= 0.f || g_doc.text[p] < 0) continue;
             const RichLayout* R = g_uisys.rich_layout_of(g_doc.text[p]);
@@ -478,9 +491,26 @@ static void docview_frame(double dt_ms) {
             const float top = L.rect[p][1] + L.margin;                      // the rect's own top
             const float pitch = L.rule_pitch[p];
             float k = std::ceil((top + b0 - L.rule_first[p]) / pitch - 1e-4f);
-            const float want_top = L.rule_first[p] + k * pitch - b0;       // the box's top, its first baseline on a rule
-            if (std::fabs(g_uisys.get(g_doc.text[p], UIF_OFFSET_T) - want_top) > 0.01f)
-                g_uisys.set(g_doc.text[p], UIF_OFFSET_T, want_top);
+            want[p] = L.rule_first[p] + k * pitch - b0;                     // the box's top, its first baseline on a rule
+            ruled[p] = true;
+        }
+        if (ruled[0] || ruled[1]) {
+            // the lines each page's box can hold below its top, and the fewest of them: every page holds that many
+            int lines = 1 << 30;
+            for (int p = 0; p < L.pages; ++p) {
+                if (!ruled[p]) continue;
+                const float bottom = L.rect[p][1] + L.rect[p][3] - L.margin;
+                lines = std::min(lines, int(std::floor((bottom - want[p]) / L.rule_pitch[p] + 1e-4f)));
+            }
+            if (lines < 1) lines = 1;
+            for (int p = 0; p < L.pages; ++p) {
+                if (!ruled[p]) continue;
+                const float h = lines * L.rule_pitch[p] + 0.02f;              // (a hair over: the last line fits, not one more)
+                if (std::fabs(g_uisys.get(g_doc.text[p], UIF_OFFSET_T) - want[p]) > 0.01f)
+                    g_uisys.set(g_doc.text[p], UIF_OFFSET_T, want[p]);
+                if (std::fabs(g_uisys.get(g_doc.text[p], UIF_OFFSET_B) + (want[p] + h)) > 0.01f)
+                    g_uisys.set(g_doc.text[p], UIF_OFFSET_B, -(want[p] + h));
+            }
         }
         return;
     }

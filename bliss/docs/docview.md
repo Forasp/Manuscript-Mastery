@@ -153,7 +153,11 @@ A project's `assets/docview/<name>.json`, in image pixels, with the type spelled
   - Measured on full-screen backgrounds (1792 × 1024) at 16:10, 21:9 and 4:3 (`tests/e2e_docview.js` with
     `DOCVIEW_ART`).
   - The player's UI scale is divided out, so the page always fits.
-  - Keep a spread's two rects the same size; each paginates the text in its own box.
+  - A spread's two pages share one text box: the narrower width and the shorter height of its two rects, each at
+    its own rect's top left. Each page's node paginates the whole text, so two boxes of different sizes would
+    break it differently: lines would be skipped or repeated at a spread, and a page's end never shown. A ruled
+    spread's two boxes hold the same number of rules. Proved by `bliss_smoke --docview` section 8, which pages through
+    a long text and checks that every word is shown once, in order.
 - **Ruled pages:** with a rule pitch, a page's line height is the pitch and its paragraphs take no
   extra space. Its first baseline is moved down onto the next rule, so every line sits on one.
   Hand-drawn rules drift: one measured ruled spread fits 31.2 px on the left page and 29.9 px on
