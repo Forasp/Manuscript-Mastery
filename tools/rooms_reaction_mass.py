@@ -96,7 +96,8 @@ def build(S, R, bays, slots, books, special):
         part, n, title = m.group(1), int(m.group(2)), m.group(3)
         R.used.add(i)
         pos, yaw = R.E(*p['pos']), p['yaw']
-        ref = R.piece(CASE, f'{part} {ROMAN[n]}: {title}', pos, yaw)   # (its rows are the kit bay's: lay_of reads the layout's)
+        plaque = f"RM_Plaque_{unicodedata.normalize('NFKD', part).encode('ascii', 'ignore').decode()}_{n}"   # (its chapter's title, lit)
+        ref = R.piece(CASE, f'{part} {ROMAN[n]}: {title}', pos, yaw, part_mr={'SM_RM_Bookcase-3': {'material': plaque}})   # (its rows are the kit bay's: lay_of reads the layout's)
         cases.append((p['pos'], yaw))
         vols = by_ch.get((PART_N[part], n), [])
         rows = bays.lay_of(p)['rows']
