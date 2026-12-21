@@ -109,7 +109,16 @@ const api :Workerd.Worker = (
   wd.stderr.on('data', d => { wdLog += d; });
   const base = `http://127.0.0.1:${port}`;
   const browsers = [];
-  const stop = () => { for (const b of browsers) b.close().catch(() => {}); try { wd.kill(); } catch (e) { /* gone */ } fs.rmSync(tmp, { recursive: true, force: true }); };
+  // the browsers closed, workerd stopped AND GONE (Windows keeps its files locked until the process has exited), then its
+  // folder removed, with retries; a folder that still will not go is reported, not failed on
+  const exited = new Promise(res => { if (wd.exitCode !== null) res(); else wd.once('exit', res); });
+  const stop = async () => {
+    await Promise.all(browsers.map(b => b.close().catch(() => {})));
+    try { wd.kill(); } catch (e) { /* gone */ }
+    await Promise.race([exited, new Promise(res => setTimeout(res, 10000))]);
+    try { fs.rmSync(tmp, { recursive: true, force: true, maxRetries: 10, retryDelay: 300 }); }
+    catch (e) { console.log(`  note: could not remove ${tmp} (${e.code}); it is safe to delete`); }
+  };
   const getJSON = async url => { try { return await (await fetch(url)).json(); } catch (e) { return null; } };
   try {
     let health = null;
@@ -190,7 +199,7 @@ const api :Workerd.Worker = (
   } catch (e) {
     r.fail('aborted: ' + (e && e.message || e));
   } finally {
-    stop();
+    await stop();
   }
   console.log(`e2e_coop_worker: ${r.failures.length ? r.failures.length + ' failure(s)' : 'clean'} in ${((Date.now() - t0) / 1000).toFixed(0)} s`);
   process.exit(r.failures.length ? 1 : 0);
