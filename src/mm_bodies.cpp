@@ -833,6 +833,7 @@ void body_cmd(int op, int pe, int a, int b) {
         }
         break;
     case OP_HEARD: {                                   // a line of the narration heard this run
+        if (b == HEARD_SAY) { voice_house_says(pe, u32(a)); break; }   // (co-op: another page says it now; presentation)
         int at = -1;
         for (int i = MM_VOICE_CAP - 1; i >= 0; --i) {
             if (p->voice_heard[i] == a) { at = -1; break; }
