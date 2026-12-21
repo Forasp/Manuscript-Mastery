@@ -20,6 +20,11 @@
     "limewash":    { "source": "@tone:plaster",        "tone": "#E8E4DA", "contrast": 0.06, "tile_m": 2.0, "roughness": [0.88, 0.97], "metal": 0, "normal_strength": 2.5 },
     "deal_pale":   { "source": "@tone:oak_shelf",      "tone": "#C9B48C", "contrast": 0.16, "tile_m": 1.0, "roughness": [0.62, 0.85], "metal": 0, "normal_strength": 3.0 },
     "oak_weathered": { "source": "@desat:oak_shelf",   "saturation": 0.8, "value": 0.92, "tile_m": 1.0, "roughness": [0.6, 0.85], "metal": 0, "normal_strength": 3.5 },
-    "iron_worn":   { "source": "@tone:lead_sheet",     "tone": "#2C2A28", "contrast": 0.22, "tile_m": 1.0, "roughness": [0.45, 0.8], "metal": 0.85, "normal_strength": 3.5 }
+    "iron_worn":   { "source": "@tone:lead_sheet",     "tone": "#2C2A28", "contrast": 0.22, "tile_m": 1.0, "roughness": [0.45, 0.8], "metal": 0.85, "normal_strength": 3.5 },
+    "rm_concrete": { "source": "@generated", "generated": "art/tools/rm_textures.py", "tile_m": 2.0, "roughness": [0.6, 0.95], "metal": 0.0 },
+    "rm_deckplate": { "source": "@generated", "generated": "art/tools/rm_textures.py", "tile_m": 2.0, "roughness": [0.2, 0.9], "metal": 0.7 },
+    "rm_deckplate_red": { "source": "@generated", "generated": "art/tools/rm_textures.py", "tile_m": 2.0, "roughness": [0.2, 0.9], "metal": 0.6 },
+    "rm_gunmetal": { "source": "@generated", "generated": "art/tools/rm_textures.py", "tile_m": 1.0, "roughness": [0.4, 0.85], "metal": 0.5 },
+    "rm_ribbed": { "source": "@generated", "generated": "art/tools/rm_textures.py", "tile_m": 2.0, "roughness": [0.6, 0.95], "metal": 0.5 }
   }
 }

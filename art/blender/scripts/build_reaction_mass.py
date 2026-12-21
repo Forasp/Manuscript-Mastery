@@ -5,7 +5,8 @@
   SM_RM_Bookcase           a chapter case after the concepts' shelving: dark metal, heavy uprights, deep shelves with
                            metal lips, a header with the lit chapter plaque, cyan at its base and up its front edges; the
                            kit bay's footprint, rows, sockets and colliders (it shelves like any case), empty
-  SM_RM_PortraitFrame      as SM_PortraitFrame (0.78 x 1.0 m): a chamfered gunmetal frame, the 3:4 canvas its -1 part
+  SM_RM_PortraitFrame      a wing's end portrait, 1.8 x 2.4 m: a heavy chamfered gunmetal frame, a lamp hood over it, the
+                           3:4 canvas (1.5 x 2.0) its -1 part
   SM_RM_Pedestal           the hub's low dark octagon for SM_Lectern, its reading top at 1.12 m (SOCKET_Top)
   SM_RM_WallRib            a lit pilaster against a 4 m wall module: 0.3 m wide, 6 m, angled, a red stripe, a vertical
                            amber lamp, cyan up its front edges
@@ -13,7 +14,7 @@
   SM_RM_RingLight          the hub's ring of light, 4 m across, hung under the ceiling
   SM_RM_Door_D1            the alcove's door leaf, as SM_Door_D1: steel, sunk panels, a red band, a lit pull
 
-Worn metal and concrete are the kit's tiled iron_worn and plaster (the room's RM_* restyle builds on the same maps).
+Worn metal and concrete: rm_gunmetal and rm_concrete (art/tools/rm_textures.py: chipped paint, grime, rust streaks).
 Origins as the kit pieces they stand in for.
   blender -b --factory-startup -P build_reaction_mass.py -- [--export]"""
 import math
@@ -33,12 +34,13 @@ GUN, CONC, DARK, RED, AMBER, CYAN, WHITE, CANVAS = range(8)
 
 
 def materials():
-    return [mm.tiling_material('iron_worn'), mm.tiling_material('plaster'),
+    return [mm.tiling_material('rm_gunmetal'), mm.tiling_material('rm_concrete'),
             mm.flat_material('rm_dark', mm.srgb_to_linear('#18191B'), rough=0.6, metal=0.3),
             mm.flat_material('rm_red', mm.srgb_to_linear('#8E1F1A'), rough=0.55),
-            mm.flat_material('rm_amber', mm.srgb_to_linear('#2A1A08'), emission=mm.srgb_to_linear('#FFB347'), strength=6.0),
-            mm.flat_material('rm_cyan', mm.srgb_to_linear('#061A20'), emission=mm.srgb_to_linear('#5FE3FF'), strength=5.0),
-            mm.flat_material('rm_white', mm.srgb_to_linear('#1C2026'), emission=mm.srgb_to_linear('#DDEBFF'), strength=8.0),
+            # the lights dim and dirty behind grime, not clean neon (the author's ruling on the first samples)
+            mm.flat_material('rm_amber', mm.srgb_to_linear('#2A1A08'), emission=mm.srgb_to_linear('#C8822F'), strength=1.6),
+            mm.flat_material('rm_cyan', mm.srgb_to_linear('#061A20'), emission=mm.srgb_to_linear('#3E9AA8'), strength=0.7),
+            mm.flat_material('rm_white', mm.srgb_to_linear('#1C2026'), emission=mm.srgb_to_linear('#C8D4E0'), strength=3.5),
             mm.flat_material('rm_canvas', mm.srgb_to_linear('#2B2622'), rough=0.6)]
 
 
@@ -114,12 +116,13 @@ def bookcase(coll):
 
 # ------------------------------------------------------------------ the portrait frame --
 def portrait_frame(coll):
-    """As SM_PortraitFrame: 0.78 x 1.0 m, hangs on a wall at +Y, origin bottom centre. A chamfered gunmetal frame; the
-    canvas (0.60 x 0.80 m, 3:4) is the -1 part, UV 0-1 over it, for the per-character RM_Portrait_<Name> materials."""
-    W, H, cw, chh = 0.78, 1.0, 0.60, 0.80
+    """The portrait at a wing's end, filling it as the concepts' do: 1.80 x 2.40 m, hangs on a wall at +Y, origin bottom
+    centre. A heavy chamfered gunmetal frame; the canvas (1.50 x 2.00 m, 3:4) is the -1 part, UV 0-1 over it, for the
+    per-character RM_Portrait_<Name> materials."""
+    W, H, cw, chh = 1.80, 2.40, 1.50, 2.00
     fx, fz = (W - cw) / 2, (H - chh) / 2
     bm = bmesh.new()
-    k = 0.06
+    k = 0.12
     outer = [(-W / 2 + k, 0), (W / 2 - k, 0), (W / 2, k), (W / 2, H - k), (W / 2 - k, H), (-W / 2 + k, H), (-W / 2, H - k), (-W / 2, k)]
     inner = [(-cw / 2, fz), (cw / 2, fz), (cw / 2, H - fz), (-cw / 2, H - fz)]
 
@@ -128,12 +131,19 @@ def portrait_frame(coll):
     for a_, b_ in zip(range(8), list(range(1, 8)) + [0]):
         (x0, z0), (x1, z1) = outer[a_], outer[b_]
         p0, p1 = near(x0, z0), near(x1, z1)
-        hull(bm, [(x0, 0, z0), (x1, 0, z1), (x0, -0.06, z0), (x1, -0.06, z1),
-                  (p0[0], 0, p0[1]), (p1[0], 0, p1[1]), (p0[0], -0.04, p0[1]), (p1[0], -0.04, p1[1])], GUN)
-    for sx in (-1, 1):                                    # two bolts top and bottom
-        for z in (0.03, H - 0.03):
-            box(bm, (sx * 0.22 - 0.012, -0.066, z - 0.012), (sx * 0.22 + 0.012, -0.058, z + 0.012), GUN)
-    box(bm, (-cw / 2, -0.03, fz), (cw / 2, -0.02, H - fz), CANVAS, skip=('+y', '-x', '+x', '-z', '+z'))
+        hull(bm, [(x0, 0, z0), (x1, 0, z1), (x0, -0.12, z0), (x1, -0.12, z1),
+                  (p0[0], 0, p0[1]), (p1[0], 0, p1[1]), (p0[0], -0.08, p0[1]), (p1[0], -0.08, p1[1])], GUN)
+    for sx in (-1, 1):                                    # bolts along it
+        for z in (0.07, H - 0.07):
+            for x in (0.25, 0.6):
+                box(bm, (sx * x - 0.02, -0.13, z - 0.02), (sx * x + 0.02, -0.118, z + 0.02), GUN)
+        for z in (0.6, 1.2, 1.8):
+            box(bm, (sx * (W / 2 - 0.07) - 0.02, -0.13, z - 0.02), (sx * (W / 2 - 0.07) + 0.02, -0.118, z + 0.02), GUN)
+    # the lamp hood over it, on an arm (its light is the room's spot)
+    box(bm, (-0.04, -0.55, H + 0.10), (0.04, 0, H + 0.16), GUN)
+    hull(bm, [(-0.45, -0.70, H + 0.04), (0.45, -0.70, H + 0.04), (-0.45, -0.42, H + 0.04), (0.45, -0.42, H + 0.04),
+              (-0.42, -0.67, H + 0.20), (0.42, -0.67, H + 0.20), (-0.42, -0.45, H + 0.20), (0.42, -0.45, H + 0.20)], GUN)
+    box(bm, (-cw / 2, -0.05, fz), (cw / 2, -0.04, H - fz), CANVAS, skip=('+y', '-x', '+x', '-z', '+z'))
     ob = finish('SM_RM_PortraitFrame', bm, coll)
     me = ob.data
     bm2 = bmesh.new(); bm2.from_mesh(me)
@@ -144,7 +154,8 @@ def portrait_frame(coll):
                 x, y, z = lp.vert.co
                 lp[uv].uv = ((x + cw / 2) / cw, (z - fz) / chh)
     bm2.to_mesh(me); bm2.free()
-    mm.collider_box('COL_RM_PortraitFrame', (-W / 2, -0.066, 0), (W / 2, 0, H), coll)
+    mm.collider_box('COL_RM_PortraitFrame', (-W / 2, -0.13, 0), (W / 2, 0, H), coll)
+    mm.socket('SOCKET_Light', (0, -0.56, H + 0.04), coll, aims='down')
     return ob
 
 

@@ -207,6 +207,8 @@ def cmd_build(args):
     for name, m in mats['materials'].items():
         if args.only and name not in args.only:
             continue
+        if m.get('generated'):                         # made by its own script (e.g. art/tools/rm_textures.py), not from a source
+            continue
         if m['source'].startswith('@'):
             src = derived_source(m)
             m = dict(m, make_tileable=False)
