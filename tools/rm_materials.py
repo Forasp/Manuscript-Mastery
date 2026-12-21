@@ -12,6 +12,8 @@
    R = 255 (no AO): roughness and metal need no more on these; normals stay 1024.
 3. The door and the pedestal (one of each in the room) have the heavily worn look alone, painted the same way: their own
    maps are written over the import's.
+4. The cases' lit strips and lamps and the door's handle glow softly (emissive maps, paint_rm_worn.py --glow): material
+   glow alone, no lights.
 
     python tools/rm_materials.py           # write them
     python tools/rm_materials.py --check   # exit 1 if any is missing or stale
@@ -30,10 +32,22 @@ ASSETS = os.path.join(ROOT, 'project', 'assets')
 BAKED = os.path.join(ROOT, 'art', 'textures', 'baked')
 ORM_PX = 512
 GLOW = {'SM_RM_Door_D1_T': 1.0}           # its handle's teal light, softly (its emissive_strength): how the door is found
+CASE_GLOW = {'': 0.42, '_Worn': 0.32, '_Clean': 0.45}   # the cases' strips and lamps, per look: under the plaques (1.5) and wall lamps
+LIT = [f'SM_RM_Bookcase_{L}' for L in 'ABDE']        # (C has no lights in its design)
 BASE_Q = 88                              # mesh_compiler's own --base-quality
 WEAR = [(f'SM_RM_Bookcase_{L}{w}', f'SM_RM_Bookcase_{L}') for L in 'ABCDE' for w in ('_Worn', '_Clean')] + \
        [(f'SM_RM_{p}{w}', f'SM_RM_{p}') for p in ('PortraitFrame_T', 'WallRib_T') for w in ('_Worn',)]
 SINGLE = ['SM_RM_Door_D1_T', 'SM_RM_Pedestal_T']
+
+
+def glow(m, name, strength):
+    """The material m with <name>'s emissive map (art/textures/baked/<name>_emissive.png, paint_rm_worn.py) at 512."""
+    return dict(m, emissive=[1.0, 1.0, 1.0], emissive_strength=strength, emissive_map=f'KIT_MM_{name}_Baked_emissive.png')
+
+
+def glow_map(name):
+    im = Image.open(os.path.join(BAKED, name + '_emissive.png')).convert('RGB').resize((512, 512), Image.LANCZOS)
+    im.save(os.path.join(ASSETS, f'KIT_MM_{name}_Baked_emissive.png'), optimize=True)
 
 
 def orm_512(src, dst):
@@ -49,6 +63,16 @@ def main():
     ap.add_argument('--check', action='store_true')
     a = ap.parse_args()
     bad = 0
+    # 4. the plain cases' lights (their own material is the import's: set again after each one)
+    for name in LIT:
+        bp = os.path.join(ASSETS, name + '.bmat')
+        m = json.load(open(bp, encoding='utf-8')); want = glow(m, name, CASE_GLOW[''])
+        if a.check:
+            if m != want or not os.path.exists(os.path.join(ASSETS, want['emissive_map'])):
+                print(f'{name}: its glow is missing'); bad += 1
+            continue
+        glow_map(name)
+        open(bp, 'w', encoding='utf-8', newline='\n').write(json.dumps(want, indent=2) + '\n')
     # 1. the wear versions
     for name, plain in WEAR:
         pb = os.path.join(ASSETS, plain + '.bmat')
@@ -58,6 +82,10 @@ def main():
         m = json.load(open(pb, encoding='utf-8'))
         base_f, orm_f = f'KIT_MM_{name}_Baked_base.jpg', f'KIT_MM_{name}_Baked_orm.png'
         want = dict(m, base_map=base_f, orm_map=orm_f, source=f'{name} (on {plain}\'s mesh)')
+        if plain in LIT:
+            want = glow(want, name, CASE_GLOW[name[len(plain):]])
+            if not a.check:
+                glow_map(name)
         bp = os.path.join(ASSETS, name + '.bmat')
         if a.check:
             if not os.path.exists(bp) or json.load(open(bp, encoding='utf-8')) != want or \
@@ -77,12 +105,12 @@ def main():
         if name in GLOW:
             bp = os.path.join(ASSETS, name + '.bmat')
             m = json.load(open(bp, encoding='utf-8'))
-            want = dict(m, emissive=[1.0, 1.0, 1.0], emissive_strength=GLOW[name], emissive_map=os.path.basename(kit) + 'emissive.png')
+            want = glow(m, name, GLOW[name])
             if a.check:
                 if m != want or not os.path.exists(kit + 'emissive.png'):
                     print(f'{name}: its glow is missing'); bad += 1
             else:
-                Image.open(os.path.join(BAKED, name + '_emissive.png')).convert('RGB').resize((512, 512), Image.LANCZOS).save(kit + 'emissive.png', optimize=True)
+                glow_map(name)
                 open(bp, 'w', encoding='utf-8', newline='\n').write(json.dumps(want, indent=2) + '\n')
         if a.check:
             if np.abs(np.asarray(Image.open(kit + 'base.jpg').convert('RGB'), float) - np.asarray(Image.open(src['basecolor']).convert('RGB'), float)).mean() > 6:

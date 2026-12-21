@@ -5,7 +5,49 @@
   "scale": 1.0,
   "list": [
     {
-      "name": "COL_RM_Bookcase_E_Back",
+      "name": "COL_RM_Bookcase_E_FrameL",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.012507,
+        1.21287,
+        0.324766
+      ],
+      "pos": [
+        0.512507,
+        1.21287,
+        -0.324766
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_RM_Bookcase_E_FrameR",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.012522,
+        1.21287,
+        0.324766
+      ],
+      "pos": [
+        -0.512522,
+        1.21287,
+        -0.324766
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_RM_Bookcase_E_hollow_Back",
       "source": "box",
       "shape": "box",
       "half": [
@@ -26,7 +68,7 @@
       ]
     },
     {
-      "name": "COL_RM_Bookcase_E_Cornice",
+      "name": "COL_RM_Bookcase_E_hollow_Cornice",
       "source": "box",
       "shape": "box",
       "half": [
@@ -47,49 +89,7 @@
       ]
     },
     {
-      "name": "COL_RM_Bookcase_E_FrameL",
-      "source": "box",
-      "shape": "box",
-      "half": [
-        0.043784,
-        1.213013,
-        0.324677
-      ],
-      "pos": [
-        0.543784,
-        1.213013,
-        -0.324677
-      ],
-      "rot": [
-        0.0,
-        0.0,
-        0.0,
-        1.0
-      ]
-    },
-    {
-      "name": "COL_RM_Bookcase_E_FrameR",
-      "source": "box",
-      "shape": "box",
-      "half": [
-        0.043991,
-        1.213013,
-        0.324677
-      ],
-      "pos": [
-        -0.543991,
-        1.213013,
-        -0.324677
-      ],
-      "rot": [
-        0.0,
-        0.0,
-        0.0,
-        1.0
-      ]
-    },
-    {
-      "name": "COL_RM_Bookcase_E_Plinth",
+      "name": "COL_RM_Bookcase_E_hollow_Plinth",
       "source": "box",
       "shape": "box",
       "half": [
@@ -110,7 +110,7 @@
       ]
     },
     {
-      "name": "COL_RM_Bookcase_E_Shelf0",
+      "name": "COL_RM_Bookcase_E_hollow_Shelf0",
       "source": "box",
       "shape": "box",
       "half": [
@@ -131,112 +131,7 @@
       ]
     },
     {
-      "name": "COL_RM_Bookcase_E_Shelf1",
-      "source": "box",
-      "shape": "box",
-      "half": [
-        0.47,
-        0.0125,
-        0.177
-      ],
-      "pos": [
-        0.0,
-        0.4975,
-        -0.189
-      ],
-      "rot": [
-        0.0,
-        0.0,
-        0.0,
-        1.0
-      ]
-    },
-    {
-      "name": "COL_RM_Bookcase_E_Shelf2",
-      "source": "box",
-      "shape": "box",
-      "half": [
-        0.47,
-        0.0125,
-        0.177
-      ],
-      "pos": [
-        0.0,
-        0.8825,
-        -0.189
-      ],
-      "rot": [
-        0.0,
-        0.0,
-        0.0,
-        1.0
-      ]
-    },
-    {
-      "name": "COL_RM_Bookcase_E_Shelf3",
-      "source": "box",
-      "shape": "box",
-      "half": [
-        0.47,
-        0.0125,
-        0.177
-      ],
-      "pos": [
-        0.0,
-        1.1925,
-        -0.189
-      ],
-      "rot": [
-        0.0,
-        0.0,
-        0.0,
-        1.0
-      ]
-    },
-    {
-      "name": "COL_RM_Bookcase_E_Shelf4",
-      "source": "box",
-      "shape": "box",
-      "half": [
-        0.47,
-        0.0125,
-        0.177
-      ],
-      "pos": [
-        0.0,
-        1.5025,
-        -0.189
-      ],
-      "rot": [
-        0.0,
-        0.0,
-        0.0,
-        1.0
-      ]
-    },
-    {
-      "name": "COL_RM_Bookcase_E_Shelf5",
-      "source": "box",
-      "shape": "box",
-      "half": [
-        0.47,
-        0.0125,
-        0.177
-      ],
-      "pos": [
-        0.0,
-        1.8125,
-        -0.189
-      ],
-      "rot": [
-        0.0,
-        0.0,
-        0.0,
-        1.0
-      ]
-    },
-    {
-      "name": "COL_RM_Bookcase_E_Shelf6",
+      "name": "COL_RM_Bookcase_E_hollow_Shelf1",
       "source": "box",
       "shape": "box",
       "half": [
@@ -257,7 +152,7 @@
       ]
     },
     {
-      "name": "COL_RM_Bookcase_E_SideL",
+      "name": "COL_RM_Bookcase_E_hollow_SideL",
       "source": "box",
       "shape": "box",
       "half": [
@@ -278,7 +173,7 @@
       ]
     },
     {
-      "name": "COL_RM_Bookcase_E_SideR",
+      "name": "COL_RM_Bookcase_E_hollow_SideR",
       "source": "box",
       "shape": "box",
       "half": [

@@ -1,0 +1,29 @@
+{
+  "bmat": 1,
+  "base_color": [
+    1.0,
+    1.0,
+    1.0
+  ],
+  "base_map": "KIT_MM_SM_RM_Bookcase_B_Worn_Baked_base.jpg",
+  "normal_map": "KIT_MM_SM_RM_Bookcase_B_Baked_normal.png",
+  "normal_scale": 1.0,
+  "orm_map": "KIT_MM_SM_RM_Bookcase_B_Worn_Baked_orm.png",
+  "roughness": 1.0,
+  "metallic": 1.0,
+  "occlusion_strength": 1.0,
+  "emissive": [
+    1.0,
+    1.0,
+    1.0
+  ],
+  "emissive_strength": 0.32,
+  "emissive_map": "KIT_MM_SM_RM_Bookcase_B_Worn_Baked_emissive.png",
+  "uv_scale": [
+    1,
+    1
+  ],
+  "wrap": "repeat",
+  "source": "SM_RM_Bookcase_B_Worn (on SM_RM_Bookcase_B's mesh)",
+  "cast_shadows": true
+}
