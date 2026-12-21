@@ -1,0 +1,71 @@
+{
+  "colliders": 1,
+  "source": "model.glb",
+  "origin": "authored",
+  "scale": 1.0,
+  "list": [
+    {
+      "name": "COL_RM_Pedestal_Column",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.46,
+        0.37,
+        0.46
+      ],
+      "pos": [
+        0.0,
+        0.59,
+        0.0
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_RM_Pedestal_Plinth",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.8,
+        0.11,
+        0.8
+      ],
+      "pos": [
+        0.0,
+        0.11,
+        0.0
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_RM_Pedestal_Top",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.52,
+        0.08,
+        0.42
+      ],
+      "pos": [
+        0.0,
+        1.04,
+        0.0
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  ]
+}
