@@ -1,0 +1,71 @@
+{
+  "colliders": 1,
+  "source": "model.glb",
+  "origin": "authored",
+  "scale": 1.0,
+  "list": [
+    {
+      "name": "COL_RM_PortraitFrame_T_0",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.864146,
+        0.399358,
+        0.208576
+      ],
+      "pos": [
+        -0.000677,
+        0.3962,
+        -0.211658
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_RM_PortraitFrame_T_1",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.871898,
+        0.399358,
+        0.160049
+      ],
+      "pos": [
+        -0.002397,
+        1.194916,
+        -0.187473
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_RM_PortraitFrame_T_2",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.888923,
+        0.399358,
+        0.316336
+      ],
+      "pos": [
+        -0.000234,
+        1.993631,
+        -0.318132
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  ]
+}
