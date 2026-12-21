@@ -105,6 +105,27 @@ def build(S, R, bays, slots, books, special):
         places = [(r, sp) for r in rows for sp in r['slot_positions']]
         if len(vols) > len(places):                  # (game core's review: never lose a home quietly to a later re-split)
             raise SystemExit(f'{ROOM}: {part} {n} has {len(vols)} volumes and {len(places)} places: {len(vols) - len(places)} without a home')
+        # NEVER INTO A NEIGHBOUR (#279: at the rows' own pitch a 55 mm volume stood 4 mm into the next): each volume at its row's
+        # next pitch place unless the one before it reaches there, then just clear of it (1 mm, as the pitch stands them); one
+        # that would run off its row's end goes on to the next row's first place. No room left stops the author
+        seated, ri, j, prev = [], 0, 0, None
+        for b in vols:
+            t = S.book_thickness(b)
+            while True:
+                if ri >= len(rows):
+                    raise SystemExit(f'{ROOM}: {part} {n}: no room left on its rows for {b["id"]} ({t * 1000:.0f} mm)')
+                row = rows[ri]
+                end = row['slot_positions'][-1][0] - row['slot_pitch'] / 2
+                if j < len(row['slot_positions']):
+                    x = row['slot_positions'][j][0]
+                    if prev is not None:
+                        x = min(x, round(prev[0] - prev[1] / 2 - 0.001 - t / 2, 4))
+                    if x - t / 2 >= end - 0.002:
+                        break
+                ri, j, prev = ri + 1, 0, None
+            seated.append((row, (x, 0.0, row['slot_positions'][0][2])))
+            prev, j = (x, t), j + 1
+        places = seated
         for k, (b, (row, sp)) in enumerate(zip(vols, places)):
             S.obj(f'{part} {ROMAN[n]} {k + 1}', (sp[0], row['top'], sp[2]),
                   {'MMSlot': {'rule': f"shelf:{ROOM}/0/*/8.{40 + PART_N[part]}", 'run': f'{ROOM}.{PART_N[part]}',

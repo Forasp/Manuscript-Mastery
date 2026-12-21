@@ -133,25 +133,52 @@ def flett_shelves(S, R, bays, slots, books, special):
         tall = [r for r in rows if r['form'] == 'q'] or sorted((r for r in rows if r['form'] in 'oqf'), key=lambda r: r.get('clear', 0))
         return top, tall[-1]
     refs = {}
-    seen = {}
     R.year_slots = []
+    # EACH COPY AT ITS YEAR'S MARK, PACKED BY ITS THICKNESS (#279: every third place along one row, from the fifth, with the
+    # rest at the row's last place -- the 1902s case's twenty volumes of Williamina Bews's scrap-book stood in one spot): a
+    # case's books in year order go along its rows, the top octavo row first, then its other rows top down (a quarto only
+    # where a quarto stands), each as thick as it is and 4 mm apart; what a case cannot hold goes on to the next year's case.
+    # Each place keeps its own rule (id:<volume>), so a save's books find theirs and stand where it now is
+    by_case = {}
     for b in sorted(books, key=lambda b: (b.get('shelf_year') or 1937, b['id'])):
         y = b.get('shelf_year') or 1937
         k = min(len(cases) - 1, max(0, round((y - 1901) / 36.0 * (len(cases) - 1))))
+        by_case.setdefault(k, []).append(b)
+    carry = []
+    for k in range(len(cases)):
+        todo = carry + by_case.get(k, [])
+        carry = []
+        if not todo:
+            continue
         i = cases[k]
-        if i not in refs:
-            p = R.L['pieces'][i]
-            refs[i] = R.piece(relayout_apply.mesh_of(p), f"Flett's Shelves: {y}s", R.E(*p['pos']), p['yaw'])
-            R.used.add(i)
+        p = R.L['pieces'][i]
+        rows = [r for r in bays.lay_of(p)['rows'] if r['form'] in 'oqf' and r.get('slot_positions')]
         top, quarto = rows_of(i)
-        row = quarto if b['call'].endswith('q') else top
-        j = seen.get(i, 0)
-        seen[i] = j + 1
-        sp = row['slot_positions'][min(len(row['slot_positions']) - 1, 4 + 3 * j)]
-        nm = f'Year {y}' + (f' ({j + 1})' if j else '')
-        S.obj(nm, (sp[0], row['top'], sp[2]), {'MMSlot': {'rule': f"id:{b['id']}", 'radius': round(row['slot_pitch'] * 0.6, 3)}},
-              parent=refs[i], yaw=0)                      # spine out (design ruling, 2026-11-27b)
-        R.year_slots.append(nm)
+        order = [top] + sorted((r for r in rows if r is not top), key=lambda r: -r['top'])
+        cursor = {id(r): r['slot_positions'][0][0] + r['slot_pitch'] / 2 for r in order}
+        end = {id(r): r['slot_positions'][-1][0] - r['slot_pitch'] / 2 for r in order}
+        seen = {}
+        for b in todo:
+            t = S.book_thickness(b)
+            want = [r for r in order if r is quarto or r['form'] in ('q', 'f')] if b['call'].endswith('q') else order
+            row = next((r for r in want if cursor[id(r)] - t >= end[id(r)] - 1e-6), None)
+            if row is None:
+                carry.append(b)                           # on to the next case
+                continue
+            if i not in refs:
+                refs[i] = R.piece(relayout_apply.mesh_of(p), f"Flett's Shelves: {b.get('shelf_year') or 1937}s", R.E(*p['pos']), p['yaw'])
+                R.used.add(i)
+            x = round(cursor[id(row)] - t / 2, 4)
+            cursor[id(row)] -= t + 0.004
+            y = b.get('shelf_year') or 1937
+            j = seen.get(y, 0)
+            seen[y] = j + 1
+            nm = f'Year {y}' + (f' ({j + 1})' if j else '')
+            S.obj(nm, (x, row['top'], row['slot_positions'][0][2]), {'MMSlot': {'rule': f"id:{b['id']}", 'radius': round(row['slot_pitch'] * 0.6, 3)}},
+                  parent=refs[i], yaw=0)                  # spine out (design ruling, 2026-11-27b)
+            R.year_slots.append(nm)
+    if carry:
+        raise SystemExit(f"flett-shelves: {len(carry)} books past the last case's rows")
     for i in cases:
         if i not in R.used:
             R.used.add(i)

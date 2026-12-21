@@ -2071,6 +2071,7 @@ static void ending_try(const char* who, const char* id) {
 #include "slice_hold.inc"
 #include "slice_mark.inc"
 #include "slice_read_along.inc"
+#include "slice_row_fit.inc"
 #include "slice_looks.inc"
 #include "slice_moving.inc"
 #include "slice_doors.inc"
@@ -2474,6 +2475,7 @@ int main() {
         std::printf("mm_slice: %d checks, %d failed\n", g_checks, g_fail);
         return g_fail;
     }
+    if (const char* rf = std::getenv("MM_SLICE_ROW_FIT_ONLY"); rf && *rf == '1') return row_fit_check();   // (#279: every row holds its books: seconds)
     if (const char* os = std::getenv("MM_SLICE_OLD_SAVES_ONLY"); os && *os == '1') {   // (old saves alone: seconds, not a run)
         old_saves_load();
         flett_gallery_reseat();
