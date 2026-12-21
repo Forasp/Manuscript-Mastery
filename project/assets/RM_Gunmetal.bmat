@@ -1,14 +1,14 @@
 {
   "bmat": 1,
   "base_color": [
-    0.36,
-    0.39,
-    0.43
+    1.0,
+    1.0,
+    1.0
   ],
-  "base_map": "KIT_MM_iron_worn_base.jpg",
-  "normal_map": "KIT_MM_iron_worn_normal.png",
+  "base_map": "KIT_MM_rm_gunmetal_base.jpg",
+  "normal_map": "KIT_MM_rm_gunmetal_normal.png",
   "normal_scale": 1.0,
-  "orm_map": "KIT_MM_iron_worn_orm.png",
+  "orm_map": "KIT_MM_rm_gunmetal_orm.png",
   "roughness": 1.0,
   "metallic": 1.0,
   "occlusion_strength": 1.0,
@@ -24,6 +24,6 @@
     1
   ],
   "wrap": "repeat",
-  "source": "Reaction Mass: the kit worn iron, gunmetal (cases, frames, the pedestal)",
+  "source": "Reaction Mass: chipped gunmetal (art rm_textures.py)",
   "cast_shadows": true
 }

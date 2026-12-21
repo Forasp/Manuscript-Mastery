@@ -1,14 +1,14 @@
 {
   "bmat": 1,
   "base_color": [
-    0.3,
-    0.32,
-    0.36
+    1.0,
+    1.0,
+    1.0
   ],
-  "base_map": "KIT_MM_lead_sheet_base.jpg",
-  "normal_map": "KIT_MM_lead_sheet_normal.png",
+  "base_map": "KIT_MM_rm_ribbed_base.jpg",
+  "normal_map": "KIT_MM_rm_ribbed_normal.png",
   "normal_scale": 1.0,
-  "orm_map": "KIT_MM_lead_sheet_orm.png",
+  "orm_map": "KIT_MM_rm_ribbed_orm.png",
   "roughness": 1.0,
   "metallic": 1.0,
   "occlusion_strength": 1.0,
@@ -24,6 +24,6 @@
     1
   ],
   "wrap": "repeat",
-  "source": "Reaction Mass: the kit lead sheet, dark ceiling panels",
+  "source": "Reaction Mass: the ribbed ceiling (art rm_textures.py)",
   "cast_shadows": true
 }

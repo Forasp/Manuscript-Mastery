@@ -15,6 +15,7 @@ north wall (run vestibule_door AFTER rooms_bedroom.vestibule_door). Open from th
   layout() -> the block-out; vestibule_door(S, V); build(S, R, bays, slots, books, special); FLOORS(rooms)
 """
 import json
+import math
 import os
 import re
 import unicodedata
@@ -37,6 +38,8 @@ ALCOVE = (-11.91, -2.0)            # the back of the Vestibule's porter's alcove
 # THE ROOM'S OWN LOOK (the author, 2026-12-20/21: "futuristic but worn"; art's round-3 pieces, approved): its kit meshes drawn
 # with its own worn surfaces (project/assets/RM_*.bmat over art's KIT_MM_rm_* maps), and its own pieces placed in build()
 GUNMETAL = {'material': 'RM_Gunmetal'}
+CASE = 'SM_RM_Bookcase'           # art's chapter case: the kit bay's footprint and rows (lay_of reads SM_Bookcase_Standard's)
+CEILING = 6.0                     # the wings' and hub's ceiling (layout z)
 # the wing's character (by the layout note's first word) -> its image (None: Fallen, no painting yet)
 PORTRAITS = {'Baldr': 'Baldr', 'Skadi': 'Skadi', 'Loki': 'Loki', 'Mimir': 'Mimir', 'Fallen': None}
 RESTYLE = {
@@ -60,7 +63,7 @@ def vestibule_door(S, V):
     V.L['portals'].append({'id': 'vestibule.alcove-back', 'door': DOOR, 'to': 'reaction-mass.entrance', 'lock': 'none',
                            'pos': [x, y, 0], 'yaw': 90, 'spawn': [x + 1.36, y, 0], 'spawn_m': 1.3, 'door_class': 'oak',
                            'stratum_tint': 0})
-    V.L['pieces'].append({'mesh': 'SM_Door_D1', 'pos': [x, y - 0.6, 0], 'yaw': 90, 'note': 'the door to Reaction Mass'})
+    V.L['pieces'].append({'mesh': 'SM_RM_Door_D1', 'pos': [x, y - 0.6, 0], 'yaw': 90, 'note': 'the door to Reaction Mass'})
 
 
 def chapter_of(book_id):
@@ -85,6 +88,7 @@ def build(S, R, bays, slots, books, special):
         at[pn] = at.get(pn, 0) + len(by_ch[(pn, cn)])
     # each chapter case: "chapter case: <part> <n>: <title> (...)" (the generated layout's note)
     filled = 0
+    cases = []
     for i, p in enumerate(R.L['pieces']):
         m = re.match(r'chapter case: (\S+) (\d+): (.*) \(', p.get('note') or '')
         if p['mesh'] != 'SM_Bookcase_Standard' or not m:
@@ -92,7 +96,8 @@ def build(S, R, bays, slots, books, special):
         part, n, title = m.group(1), int(m.group(2)), m.group(3)
         R.used.add(i)
         pos, yaw = R.E(*p['pos']), p['yaw']
-        ref = R.piece(relayout_apply.mesh_of(p), f'{part} {ROMAN[n]}: {title}', pos, yaw, mr=GUNMETAL)
+        ref = R.piece(CASE, f'{part} {ROMAN[n]}: {title}', pos, yaw)   # (its rows are the kit bay's: lay_of reads the layout's)
+        cases.append((p['pos'], yaw))
         vols = by_ch.get((PART_N[part], n), [])
         rows = bays.lay_of(p)['rows']
         rows = [r for r in rows if r['form'] == 'o'] + [r for r in rows if r['form'] == 'q']   # octavo rows first, top down as laid
@@ -112,12 +117,13 @@ def build(S, R, bays, slots, books, special):
         p = R.L['pieces'][li]
         R.used.add(li)
         lpos, lyaw = R.E(*p['pos']), p['yaw']
-        R.piece('SM_Lectern', 'The Pedestal', lpos, lyaw, mr=GUNMETAL)
+        R.piece('SM_RM_Pedestal', 'The Pedestal', lpos, lyaw)
         slot(S, R, slots, f'{ROOM}.pedestal', S.at(lpos, lyaw, (0, 1.12, 0)), lyaw, f'id:{NOTE}', radius=0.2)
         special[NOTE] = (ROOM, 'slot', f'{ROOM}.pedestal')
     # THE WINGS' PORTRAITS (the author, 2026-12-20: "they're supposed to be the characters from the books"): each wing's frame
     # holds that part's character, from the author's own images (project/assets/RM_Portrait_*.jpg, all rights reserved), in
     # a plain metal frame; Fallen's frame stays empty. Each is named, and its look (writing/look-texts.yaml `objects`) says who
+    wings = []
     for i, p in enumerate(R.L['pieces']):
         if p['mesh'] != 'SM_PortraitFrame':
             continue
@@ -127,8 +133,35 @@ def build(S, R, bays, slots, books, special):
             continue
         R.used.add(i)
         canvas = {'material': f'RM_Portrait_{PORTRAITS[who]}'} if PORTRAITS[who] else {'visible': 0}
-        R.piece('SM_PortraitFrame', f'Portrait of {"Mímir" if who == "Mimir" else who}' if PORTRAITS[who] else 'Empty Frame (Fallen)', R.E(*p['pos']), p['yaw'],
-                mr=GUNMETAL, part_mr={'SM_PortraitFrame-1': canvas})
+        R.piece('SM_RM_PortraitFrame', f'Portrait of {"Mímir" if who == "Mimir" else who}' if PORTRAITS[who] else 'Empty Frame (Fallen)',
+                R.E(*p['pos']), p['yaw'], part_mr={'SM_RM_PortraitFrame-1': canvas})
+        wings.append((p['pos'], p['yaw']))
+    # THE STRUCTURE (art's round-3 pieces, approved 2026-12-21): a lit buttress between each two cases along a wall, a light bar
+    # down each wing's ceiling, the ring of light over the hub's pedestal
+    by_wall = {}
+    for (x, y, z), yaw in cases:
+        bx, by = -math.sin(math.radians(yaw)), math.cos(math.radians(yaw))           # its back, toward the wall
+        by_wall.setdefault((round(yaw) % 360, round(x * bx + y * by, 1)), []).append((x, y))
+    ribs = 0
+    for (yaw, _), row in by_wall.items():
+        tx, ty = math.cos(math.radians(yaw)), math.sin(math.radians(yaw))            # along the wall
+        bx, by = -ty, tx
+        row.sort(key=lambda q: q[0] * tx + q[1] * ty)
+        for (x0, y0), (x1, y1) in zip(row, row[1:]):
+            if math.hypot(x1 - x0, y1 - y0) > 1.8:
+                continue
+            mx, my = (x0 + x1) / 2 + bx * 0.06, (y0 + y1) / 2 + by * 0.06           # on the wall's face
+            R.piece('SM_RM_WallRib', 'Buttress', R.E(mx, my, 0.0), yaw)
+            ribs += 1
+    for (x, y, _), yaw in wings:                     # down the wing's middle, from its portrait back toward the hub
+        fx, fy = math.sin(math.radians(yaw)), -math.cos(math.radians(yaw))           # the way the portrait faces
+        for d in (2.2, 5.2):
+            R.piece('SM_RM_LightBar_4m' if d < 5 else 'SM_RM_LightBar', 'Light Bar', R.E(x + fx * d, y + fy * d, CEILING), yaw + 90,
+                    colliders=False)
+    if li is not None:
+        px, py, _ = R.L['pieces'][li]['pos']
+        R.piece('SM_RM_RingLight', 'Ring of Light', R.E(px, py, CEILING), 0, colliders=False)
+    print(f'  {ROOM}: {len(cases)} cases, {ribs} buttresses, {len(wings)} portraits, {2 * len(wings)} light bars')
     R.lights({})
     R.restyle = RESTYLE
     R.portals({f'{ROOM}.entrance': 'The Door to the Vestibule (Reaction Mass)'})
