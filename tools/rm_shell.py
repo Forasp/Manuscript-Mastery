@@ -110,7 +110,9 @@ def main():
             if any(in_floor(q) for q in pts):
                 cells.append((cx, cy))
     for cx, cy in cells:
-        shell.append(dict(mesh='SM_Floor_Stone_4m', pos=[float(cx), cy + DY, 0.0], yaw=0.0, note='floor (one 4 m grid: no overlaps)'))
+        shell.append(dict(mesh='SM_Floor_Stone_4m', pos=[float(cx), cy + DY, 0.0],
+                          yaw=90.0 if abs(cx) <= 2 and cy + DY > 0.5 else 0.0,      # (Loki's wing runs north: the deck's red line along it)
+                          note='floor (one 4 m grid: no overlaps)'))
         shell.append(dict(mesh='SM_Ceiling_Limewash_4m', pos=[float(cx), cy + DY, 6.0], yaw=0.0, note='ceiling (one 4 m grid: no overlaps)'))
     lay['pieces'] = shell + keep
     lay.setdefault('notes', [])
