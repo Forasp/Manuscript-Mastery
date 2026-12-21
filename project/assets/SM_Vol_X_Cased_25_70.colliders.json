@@ -1,0 +1,29 @@
+{
+  "colliders": 1,
+  "source": "model.glb",
+  "origin": "authored",
+  "scale": 1.0,
+  "list": [
+    {
+      "name": "COL_Vol_X_Cased_25_70",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.035,
+        0.125,
+        0.0941
+      ],
+      "pos": [
+        0.0,
+        0.125,
+        -0.0025
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  ]
+}

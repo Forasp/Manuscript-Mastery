@@ -1,0 +1,197 @@
+{
+  "colliders": 1,
+  "source": "model.glb",
+  "origin": "authored",
+  "scale": 1.0,
+  "list": [
+    {
+      "name": "COL_RM_Bookcase_B_Worn_FrameL",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.070913,
+        1.16,
+        0.329753
+      ],
+      "pos": [
+        0.570913,
+        1.16,
+        -0.329753
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_RM_Bookcase_B_Worn_FrameR",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.070593,
+        1.16,
+        0.329753
+      ],
+      "pos": [
+        -0.570593,
+        1.16,
+        -0.329753
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_RM_Bookcase_B_Worn_hollow_Back",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.47,
+        1.0175,
+        0.006
+      ],
+      "pos": [
+        0.0,
+        1.1175,
+        -0.006
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_RM_Bookcase_B_Worn_hollow_Cornice",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.499,
+        0.0575,
+        0.195
+      ],
+      "pos": [
+        0.0,
+        2.1925,
+        -0.195
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_RM_Bookcase_B_Worn_hollow_Plinth",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.47,
+        0.05,
+        0.18
+      ],
+      "pos": [
+        0.0,
+        0.05,
+        -0.18
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_RM_Bookcase_B_Worn_hollow_Shelf0",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.47,
+        0.0125,
+        0.177
+      ],
+      "pos": [
+        0.0,
+        0.1125,
+        -0.189
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_RM_Bookcase_B_Worn_hollow_Shelf1",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.47,
+        0.0125,
+        0.177
+      ],
+      "pos": [
+        0.0,
+        2.1225,
+        -0.189
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_RM_Bookcase_B_Worn_hollow_SideL",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.015,
+        1.0675,
+        0.18
+      ],
+      "pos": [
+        0.484,
+        1.0675,
+        -0.18
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_RM_Bookcase_B_Worn_hollow_SideR",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.015,
+        1.0675,
+        0.18
+      ],
+      "pos": [
+        -0.484,
+        1.0675,
+        -0.18
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  ]
+}

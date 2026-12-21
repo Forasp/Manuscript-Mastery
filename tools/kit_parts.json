@@ -4217,11 +4217,43 @@
   ],
   "colliders": true
  },
+ "SM_RM_Bookcase_A_Clean": {
+  "parts": [
+   "SM_RM_Bookcase_A_Clean",
+   "SM_RM_Bookcase_A_Clean-1",
+   "SM_RM_Bookcase_A_Clean-2"
+  ],
+  "colliders": true
+ },
+ "SM_RM_Bookcase_A_Worn": {
+  "parts": [
+   "SM_RM_Bookcase_A_Worn",
+   "SM_RM_Bookcase_A_Worn-1",
+   "SM_RM_Bookcase_A_Worn-2"
+  ],
+  "colliders": true
+ },
  "SM_RM_Bookcase_B": {
   "parts": [
    "SM_RM_Bookcase_B",
    "SM_RM_Bookcase_B-1",
    "SM_RM_Bookcase_B-2"
+  ],
+  "colliders": true
+ },
+ "SM_RM_Bookcase_B_Clean": {
+  "parts": [
+   "SM_RM_Bookcase_B_Clean",
+   "SM_RM_Bookcase_B_Clean-1",
+   "SM_RM_Bookcase_B_Clean-2"
+  ],
+  "colliders": true
+ },
+ "SM_RM_Bookcase_B_Worn": {
+  "parts": [
+   "SM_RM_Bookcase_B_Worn",
+   "SM_RM_Bookcase_B_Worn-1",
+   "SM_RM_Bookcase_B_Worn-2"
   ],
   "colliders": true
  },
@@ -4233,11 +4265,43 @@
   ],
   "colliders": true
  },
+ "SM_RM_Bookcase_C_Clean": {
+  "parts": [
+   "SM_RM_Bookcase_C_Clean",
+   "SM_RM_Bookcase_C_Clean-1",
+   "SM_RM_Bookcase_C_Clean-2"
+  ],
+  "colliders": true
+ },
+ "SM_RM_Bookcase_C_Worn": {
+  "parts": [
+   "SM_RM_Bookcase_C_Worn",
+   "SM_RM_Bookcase_C_Worn-1",
+   "SM_RM_Bookcase_C_Worn-2"
+  ],
+  "colliders": true
+ },
  "SM_RM_Bookcase_D": {
   "parts": [
    "SM_RM_Bookcase_D",
    "SM_RM_Bookcase_D-1",
    "SM_RM_Bookcase_D-2"
+  ],
+  "colliders": true
+ },
+ "SM_RM_Bookcase_D_Clean": {
+  "parts": [
+   "SM_RM_Bookcase_D_Clean",
+   "SM_RM_Bookcase_D_Clean-1",
+   "SM_RM_Bookcase_D_Clean-2"
+  ],
+  "colliders": true
+ },
+ "SM_RM_Bookcase_D_Worn": {
+  "parts": [
+   "SM_RM_Bookcase_D_Worn",
+   "SM_RM_Bookcase_D_Worn-1",
+   "SM_RM_Bookcase_D_Worn-2"
   ],
   "colliders": true
  },
@@ -4249,12 +4313,46 @@
   ],
   "colliders": true
  },
+ "SM_RM_Bookcase_E_Clean": {
+  "parts": [
+   "SM_RM_Bookcase_E_Clean",
+   "SM_RM_Bookcase_E_Clean-1",
+   "SM_RM_Bookcase_E_Clean-2"
+  ],
+  "colliders": true
+ },
+ "SM_RM_Bookcase_E_Worn": {
+  "parts": [
+   "SM_RM_Bookcase_E_Worn",
+   "SM_RM_Bookcase_E_Worn-1",
+   "SM_RM_Bookcase_E_Worn-2"
+  ],
+  "colliders": true
+ },
  "SM_RM_Door_D1": {
   "parts": [
    "SM_RM_Door_D1",
    "SM_RM_Door_D1-1",
    "SM_RM_Door_D1-2",
    "SM_RM_Door_D1-3"
+  ],
+  "colliders": true
+ },
+ "SM_RM_Door_D1_T": {
+  "parts": [
+   "SM_RM_Door_D1_T"
+  ],
+  "colliders": true
+ },
+ "SM_RM_Door_D1_T_Clean": {
+  "parts": [
+   "SM_RM_Door_D1_T_Clean"
+  ],
+  "colliders": true
+ },
+ "SM_RM_Door_D1_T_Worn": {
+  "parts": [
+   "SM_RM_Door_D1_T_Worn"
   ],
   "colliders": true
  },
@@ -4290,6 +4388,18 @@
   ],
   "colliders": true
  },
+ "SM_RM_Pedestal_T_Clean": {
+  "parts": [
+   "SM_RM_Pedestal_T_Clean"
+  ],
+  "colliders": true
+ },
+ "SM_RM_Pedestal_T_Worn": {
+  "parts": [
+   "SM_RM_Pedestal_T_Worn"
+  ],
+  "colliders": true
+ },
  "SM_RM_PortraitFrame": {
   "parts": [
    "SM_RM_PortraitFrame",
@@ -4304,6 +4414,20 @@
   ],
   "colliders": true
  },
+ "SM_RM_PortraitFrame_T_Clean": {
+  "parts": [
+   "SM_RM_PortraitFrame_T_Clean",
+   "SM_RM_PortraitFrame_T_Clean-1"
+  ],
+  "colliders": true
+ },
+ "SM_RM_PortraitFrame_T_Worn": {
+  "parts": [
+   "SM_RM_PortraitFrame_T_Worn",
+   "SM_RM_PortraitFrame_T_Worn-1"
+  ],
+  "colliders": true
+ },
  "SM_RM_RingLight": {
   "parts": [
    "SM_RM_RingLight",
@@ -4311,6 +4435,36 @@
    "SM_RM_RingLight-2"
   ],
   "colliders": false
+ },
+ "SM_RM_Shelves_2": {
+  "parts": [
+   "SM_RM_Shelves_2"
+  ],
+  "colliders": true
+ },
+ "SM_RM_Shelves_3": {
+  "parts": [
+   "SM_RM_Shelves_3"
+  ],
+  "colliders": true
+ },
+ "SM_RM_Shelves_4": {
+  "parts": [
+   "SM_RM_Shelves_4"
+  ],
+  "colliders": true
+ },
+ "SM_RM_Shelves_5": {
+  "parts": [
+   "SM_RM_Shelves_5"
+  ],
+  "colliders": true
+ },
+ "SM_RM_Shelves_6": {
+  "parts": [
+   "SM_RM_Shelves_6"
+  ],
+  "colliders": true
  },
  "SM_RM_WallRib": {
   "parts": [
@@ -4320,6 +4474,24 @@
    "SM_RM_WallRib-3",
    "SM_RM_WallRib-4",
    "SM_RM_WallRib-5"
+  ],
+  "colliders": true
+ },
+ "SM_RM_WallRib_T": {
+  "parts": [
+   "SM_RM_WallRib_T"
+  ],
+  "colliders": true
+ },
+ "SM_RM_WallRib_T_Clean": {
+  "parts": [
+   "SM_RM_WallRib_T_Clean"
+  ],
+  "colliders": true
+ },
+ "SM_RM_WallRib_T_Worn": {
+  "parts": [
+   "SM_RM_WallRib_T_Worn"
   ],
   "colliders": true
  },
@@ -5376,6 +5548,1014 @@
  "SM_Vol_Tablet_30": {
   "parts": [
    "SM_Vol_Tablet_30"
+  ],
+  "colliders": true
+ },
+ "SM_Vol_X_Cased": {
+  "parts": [
+   "SM_Vol_X_Cased",
+   "SM_Vol_X_Cased-1"
+  ],
+  "colliders": true
+ },
+ "SM_Vol_X_Cased_25_55": {
+  "parts": [
+   "SM_Vol_X_Cased_25_55",
+   "SM_Vol_X_Cased_25_55-1"
+  ],
+  "colliders": true
+ },
+ "SM_Vol_X_Cased_25_60": {
+  "parts": [
+   "SM_Vol_X_Cased_25_60",
+   "SM_Vol_X_Cased_25_60-1"
+  ],
+  "colliders": true
+ },
+ "SM_Vol_X_Cased_25_65": {
+  "parts": [
+   "SM_Vol_X_Cased_25_65",
+   "SM_Vol_X_Cased_25_65-1"
+  ],
+  "colliders": true
+ },
+ "SM_Vol_X_Cased_25_70": {
+  "parts": [
+   "SM_Vol_X_Cased_25_70",
+   "SM_Vol_X_Cased_25_70-1"
+  ],
+  "colliders": true
+ },
+ "SM_Vol_X_Cased_25_75": {
+  "parts": [
+   "SM_Vol_X_Cased_25_75",
+   "SM_Vol_X_Cased_25_75-1"
+  ],
+  "colliders": true
+ },
+ "SM_Vol_X_Cased_27_60": {
+  "parts": [
+   "SM_Vol_X_Cased_27_60",
+   "SM_Vol_X_Cased_27_60-1"
+  ],
+  "colliders": true
+ },
+ "SM_Vol_X_Cased_27_65": {
+  "parts": [
+   "SM_Vol_X_Cased_27_65",
+   "SM_Vol_X_Cased_27_65-1"
+  ],
+  "colliders": true
+ },
+ "SM_Vol_X_Cased_27_70": {
+  "parts": [
+   "SM_Vol_X_Cased_27_70",
+   "SM_Vol_X_Cased_27_70-1"
+  ],
+  "colliders": true
+ },
+ "SM_Vol_X_Cased_27_75": {
+  "parts": [
+   "SM_Vol_X_Cased_27_75",
+   "SM_Vol_X_Cased_27_75-1"
+  ],
+  "colliders": true
+ },
+ "SM_Vol_X_Cased_29_60": {
+  "parts": [
+   "SM_Vol_X_Cased_29_60",
+   "SM_Vol_X_Cased_29_60-1"
+  ],
+  "colliders": true
+ },
+ "SM_Vol_X_Cased_29_65": {
+  "parts": [
+   "SM_Vol_X_Cased_29_65",
+   "SM_Vol_X_Cased_29_65-1"
+  ],
+  "colliders": true
+ },
+ "SM_Vol_X_Cased_29_70": {
+  "parts": [
+   "SM_Vol_X_Cased_29_70",
+   "SM_Vol_X_Cased_29_70-1"
+  ],
+  "colliders": true
+ },
+ "SM_Vol_X_Cased_29_75": {
+  "parts": [
+   "SM_Vol_X_Cased_29_75",
+   "SM_Vol_X_Cased_29_75-1"
+  ],
+  "colliders": true
+ },
+ "SM_Vol_X_Cased_40_100": {
+  "parts": [
+   "SM_Vol_X_Cased_40_100",
+   "SM_Vol_X_Cased_40_100-1"
+  ],
+  "colliders": true
+ },
+ "SM_Vol_X_Cased_40_110": {
+  "parts": [
+   "SM_Vol_X_Cased_40_110",
+   "SM_Vol_X_Cased_40_110-1"
+  ],
+  "colliders": true
+ },
+ "SM_Vol_X_Cased_40_75": {
+  "parts": [
+   "SM_Vol_X_Cased_40_75",
+   "SM_Vol_X_Cased_40_75-1"
+  ],
+  "colliders": true
+ },
+ "SM_Vol_X_Cased_40_80": {
+  "parts": [
+   "SM_Vol_X_Cased_40_80",
+   "SM_Vol_X_Cased_40_80-1"
+  ],
+  "colliders": true
+ },
+ "SM_Vol_X_Cased_40_85": {
+  "parts": [
+   "SM_Vol_X_Cased_40_85",
+   "SM_Vol_X_Cased_40_85-1"
+  ],
+  "colliders": true
+ },
+ "SM_Vol_X_Cased_40_90": {
+  "parts": [
+   "SM_Vol_X_Cased_40_90",
+   "SM_Vol_X_Cased_40_90-1"
+  ],
+  "colliders": true
+ },
+ "SM_Vol_X_Cased_40_95": {
+  "parts": [
+   "SM_Vol_X_Cased_40_95",
+   "SM_Vol_X_Cased_40_95-1"
+  ],
+  "colliders": true
+ },
+ "SM_Vol_X_Cased_42_100": {
+  "parts": [
+   "SM_Vol_X_Cased_42_100",
+   "SM_Vol_X_Cased_42_100-1"
+  ],
+  "colliders": true
+ },
+ "SM_Vol_X_Cased_42_105": {
+  "parts": [
+   "SM_Vol_X_Cased_42_105",
+   "SM_Vol_X_Cased_42_105-1"
+  ],
+  "colliders": true
+ },
+ "SM_Vol_X_Cased_42_75": {
+  "parts": [
+   "SM_Vol_X_Cased_42_75",
+   "SM_Vol_X_Cased_42_75-1"
+  ],
+  "colliders": true
+ },
+ "SM_Vol_X_Cased_42_80": {
+  "parts": [
+   "SM_Vol_X_Cased_42_80",
+   "SM_Vol_X_Cased_42_80-1"
+  ],
+  "colliders": true
+ },
+ "SM_Vol_X_Cased_42_85": {
+  "parts": [
+   "SM_Vol_X_Cased_42_85",
+   "SM_Vol_X_Cased_42_85-1"
+  ],
+  "colliders": true
+ },
+ "SM_Vol_X_Cased_42_90": {
+  "parts": [
+   "SM_Vol_X_Cased_42_90",
+   "SM_Vol_X_Cased_42_90-1"
+  ],
+  "colliders": true
+ },
+ "SM_Vol_X_Cased_42_95": {
+  "parts": [
+   "SM_Vol_X_Cased_42_95",
+   "SM_Vol_X_Cased_42_95-1"
+  ],
+  "colliders": true
+ },
+ "SM_Vol_X_Cased_45_100": {
+  "parts": [
+   "SM_Vol_X_Cased_45_100",
+   "SM_Vol_X_Cased_45_100-1"
+  ],
+  "colliders": true
+ },
+ "SM_Vol_X_Cased_45_105": {
+  "parts": [
+   "SM_Vol_X_Cased_45_105",
+   "SM_Vol_X_Cased_45_105-1"
+  ],
+  "colliders": true
+ },
+ "SM_Vol_X_Cased_45_75": {
+  "parts": [
+   "SM_Vol_X_Cased_45_75",
+   "SM_Vol_X_Cased_45_75-1"
+  ],
+  "colliders": true
+ },
+ "SM_Vol_X_Cased_45_80": {
+  "parts": [
+   "SM_Vol_X_Cased_45_80",
+   "SM_Vol_X_Cased_45_80-1"
+  ],
+  "colliders": true
+ },
+ "SM_Vol_X_Cased_45_85": {
+  "parts": [
+   "SM_Vol_X_Cased_45_85",
+   "SM_Vol_X_Cased_45_85-1"
+  ],
+  "colliders": true
+ },
+ "SM_Vol_X_Cased_45_90": {
+  "parts": [
+   "SM_Vol_X_Cased_45_90",
+   "SM_Vol_X_Cased_45_90-1"
+  ],
+  "colliders": true
+ },
+ "SM_Vol_X_Cased_45_95": {
+  "parts": [
+   "SM_Vol_X_Cased_45_95",
+   "SM_Vol_X_Cased_45_95-1"
+  ],
+  "colliders": true
+ },
+ "SM_Vol_X_Plated": {
+  "parts": [
+   "SM_Vol_X_Plated",
+   "SM_Vol_X_Plated-1"
+  ],
+  "colliders": true
+ },
+ "SM_Vol_X_Plated_31_100": {
+  "parts": [
+   "SM_Vol_X_Plated_31_100",
+   "SM_Vol_X_Plated_31_100-1"
+  ],
+  "colliders": true
+ },
+ "SM_Vol_X_Plated_31_105": {
+  "parts": [
+   "SM_Vol_X_Plated_31_105",
+   "SM_Vol_X_Plated_31_105-1"
+  ],
+  "colliders": true
+ },
+ "SM_Vol_X_Plated_31_110": {
+  "parts": [
+   "SM_Vol_X_Plated_31_110",
+   "SM_Vol_X_Plated_31_110-1"
+  ],
+  "colliders": true
+ },
+ "SM_Vol_X_Plated_31_75": {
+  "parts": [
+   "SM_Vol_X_Plated_31_75",
+   "SM_Vol_X_Plated_31_75-1"
+  ],
+  "colliders": true
+ },
+ "SM_Vol_X_Plated_31_80": {
+  "parts": [
+   "SM_Vol_X_Plated_31_80",
+   "SM_Vol_X_Plated_31_80-1"
+  ],
+  "colliders": true
+ },
+ "SM_Vol_X_Plated_31_85": {
+  "parts": [
+   "SM_Vol_X_Plated_31_85",
+   "SM_Vol_X_Plated_31_85-1"
+  ],
+  "colliders": true
+ },
+ "SM_Vol_X_Plated_31_90": {
+  "parts": [
+   "SM_Vol_X_Plated_31_90",
+   "SM_Vol_X_Plated_31_90-1"
+  ],
+  "colliders": true
+ },
+ "SM_Vol_X_Plated_31_95": {
+  "parts": [
+   "SM_Vol_X_Plated_31_95",
+   "SM_Vol_X_Plated_31_95-1"
+  ],
+  "colliders": true
+ },
+ "SM_Vol_X_Plated_33_100": {
+  "parts": [
+   "SM_Vol_X_Plated_33_100",
+   "SM_Vol_X_Plated_33_100-1"
+  ],
+  "colliders": true
+ },
+ "SM_Vol_X_Plated_33_110": {
+  "parts": [
+   "SM_Vol_X_Plated_33_110",
+   "SM_Vol_X_Plated_33_110-1"
+  ],
+  "colliders": true
+ },
+ "SM_Vol_X_Plated_33_75": {
+  "parts": [
+   "SM_Vol_X_Plated_33_75",
+   "SM_Vol_X_Plated_33_75-1"
+  ],
+  "colliders": true
+ },
+ "SM_Vol_X_Plated_33_80": {
+  "parts": [
+   "SM_Vol_X_Plated_33_80",
+   "SM_Vol_X_Plated_33_80-1"
+  ],
+  "colliders": true
+ },
+ "SM_Vol_X_Plated_33_85": {
+  "parts": [
+   "SM_Vol_X_Plated_33_85",
+   "SM_Vol_X_Plated_33_85-1"
+  ],
+  "colliders": true
+ },
+ "SM_Vol_X_Plated_33_90": {
+  "parts": [
+   "SM_Vol_X_Plated_33_90",
+   "SM_Vol_X_Plated_33_90-1"
+  ],
+  "colliders": true
+ },
+ "SM_Vol_X_Plated_33_95": {
+  "parts": [
+   "SM_Vol_X_Plated_33_95",
+   "SM_Vol_X_Plated_33_95-1"
+  ],
+  "colliders": true
+ },
+ "SM_Vol_X_Plated_36_105": {
+  "parts": [
+   "SM_Vol_X_Plated_36_105",
+   "SM_Vol_X_Plated_36_105-1"
+  ],
+  "colliders": true
+ },
+ "SM_Vol_X_Plated_36_75": {
+  "parts": [
+   "SM_Vol_X_Plated_36_75",
+   "SM_Vol_X_Plated_36_75-1"
+  ],
+  "colliders": true
+ },
+ "SM_Vol_X_Plated_36_85": {
+  "parts": [
+   "SM_Vol_X_Plated_36_85",
+   "SM_Vol_X_Plated_36_85-1"
+  ],
+  "colliders": true
+ },
+ "SM_Vol_X_Plated_36_90": {
+  "parts": [
+   "SM_Vol_X_Plated_36_90",
+   "SM_Vol_X_Plated_36_90-1"
+  ],
+  "colliders": true
+ },
+ "SM_Vol_X_Plated_36_95": {
+  "parts": [
+   "SM_Vol_X_Plated_36_95",
+   "SM_Vol_X_Plated_36_95-1"
+  ],
+  "colliders": true
+ },
+ "SM_Vol_X_Plated_40_100": {
+  "parts": [
+   "SM_Vol_X_Plated_40_100",
+   "SM_Vol_X_Plated_40_100-1"
+  ],
+  "colliders": true
+ },
+ "SM_Vol_X_Plated_40_105": {
+  "parts": [
+   "SM_Vol_X_Plated_40_105",
+   "SM_Vol_X_Plated_40_105-1"
+  ],
+  "colliders": true
+ },
+ "SM_Vol_X_Plated_40_110": {
+  "parts": [
+   "SM_Vol_X_Plated_40_110",
+   "SM_Vol_X_Plated_40_110-1"
+  ],
+  "colliders": true
+ },
+ "SM_Vol_X_Plated_40_115": {
+  "parts": [
+   "SM_Vol_X_Plated_40_115",
+   "SM_Vol_X_Plated_40_115-1"
+  ],
+  "colliders": true
+ },
+ "SM_Vol_X_Plated_40_120": {
+  "parts": [
+   "SM_Vol_X_Plated_40_120",
+   "SM_Vol_X_Plated_40_120-1"
+  ],
+  "colliders": true
+ },
+ "SM_Vol_X_Plated_40_135": {
+  "parts": [
+   "SM_Vol_X_Plated_40_135",
+   "SM_Vol_X_Plated_40_135-1"
+  ],
+  "colliders": true
+ },
+ "SM_Vol_X_Plated_40_75": {
+  "parts": [
+   "SM_Vol_X_Plated_40_75",
+   "SM_Vol_X_Plated_40_75-1"
+  ],
+  "colliders": true
+ },
+ "SM_Vol_X_Plated_40_80": {
+  "parts": [
+   "SM_Vol_X_Plated_40_80",
+   "SM_Vol_X_Plated_40_80-1"
+  ],
+  "colliders": true
+ },
+ "SM_Vol_X_Plated_40_85": {
+  "parts": [
+   "SM_Vol_X_Plated_40_85",
+   "SM_Vol_X_Plated_40_85-1"
+  ],
+  "colliders": true
+ },
+ "SM_Vol_X_Plated_40_90": {
+  "parts": [
+   "SM_Vol_X_Plated_40_90",
+   "SM_Vol_X_Plated_40_90-1"
+  ],
+  "colliders": true
+ },
+ "SM_Vol_X_Plated_40_95": {
+  "parts": [
+   "SM_Vol_X_Plated_40_95",
+   "SM_Vol_X_Plated_40_95-1"
+  ],
+  "colliders": true
+ },
+ "SM_Vol_X_Plated_42_100": {
+  "parts": [
+   "SM_Vol_X_Plated_42_100",
+   "SM_Vol_X_Plated_42_100-1"
+  ],
+  "colliders": true
+ },
+ "SM_Vol_X_Plated_42_105": {
+  "parts": [
+   "SM_Vol_X_Plated_42_105",
+   "SM_Vol_X_Plated_42_105-1"
+  ],
+  "colliders": true
+ },
+ "SM_Vol_X_Plated_42_110": {
+  "parts": [
+   "SM_Vol_X_Plated_42_110",
+   "SM_Vol_X_Plated_42_110-1"
+  ],
+  "colliders": true
+ },
+ "SM_Vol_X_Plated_42_115": {
+  "parts": [
+   "SM_Vol_X_Plated_42_115",
+   "SM_Vol_X_Plated_42_115-1"
+  ],
+  "colliders": true
+ },
+ "SM_Vol_X_Plated_42_120": {
+  "parts": [
+   "SM_Vol_X_Plated_42_120",
+   "SM_Vol_X_Plated_42_120-1"
+  ],
+  "colliders": true
+ },
+ "SM_Vol_X_Plated_42_125": {
+  "parts": [
+   "SM_Vol_X_Plated_42_125",
+   "SM_Vol_X_Plated_42_125-1"
+  ],
+  "colliders": true
+ },
+ "SM_Vol_X_Plated_42_130": {
+  "parts": [
+   "SM_Vol_X_Plated_42_130",
+   "SM_Vol_X_Plated_42_130-1"
+  ],
+  "colliders": true
+ },
+ "SM_Vol_X_Plated_42_135": {
+  "parts": [
+   "SM_Vol_X_Plated_42_135",
+   "SM_Vol_X_Plated_42_135-1"
+  ],
+  "colliders": true
+ },
+ "SM_Vol_X_Plated_42_70": {
+  "parts": [
+   "SM_Vol_X_Plated_42_70",
+   "SM_Vol_X_Plated_42_70-1"
+  ],
+  "colliders": true
+ },
+ "SM_Vol_X_Plated_42_75": {
+  "parts": [
+   "SM_Vol_X_Plated_42_75",
+   "SM_Vol_X_Plated_42_75-1"
+  ],
+  "colliders": true
+ },
+ "SM_Vol_X_Plated_42_80": {
+  "parts": [
+   "SM_Vol_X_Plated_42_80",
+   "SM_Vol_X_Plated_42_80-1"
+  ],
+  "colliders": true
+ },
+ "SM_Vol_X_Plated_42_85": {
+  "parts": [
+   "SM_Vol_X_Plated_42_85",
+   "SM_Vol_X_Plated_42_85-1"
+  ],
+  "colliders": true
+ },
+ "SM_Vol_X_Plated_42_90": {
+  "parts": [
+   "SM_Vol_X_Plated_42_90",
+   "SM_Vol_X_Plated_42_90-1"
+  ],
+  "colliders": true
+ },
+ "SM_Vol_X_Plated_42_95": {
+  "parts": [
+   "SM_Vol_X_Plated_42_95",
+   "SM_Vol_X_Plated_42_95-1"
+  ],
+  "colliders": true
+ },
+ "SM_Vol_X_Plated_45_100": {
+  "parts": [
+   "SM_Vol_X_Plated_45_100",
+   "SM_Vol_X_Plated_45_100-1"
+  ],
+  "colliders": true
+ },
+ "SM_Vol_X_Plated_45_105": {
+  "parts": [
+   "SM_Vol_X_Plated_45_105",
+   "SM_Vol_X_Plated_45_105-1"
+  ],
+  "colliders": true
+ },
+ "SM_Vol_X_Plated_45_110": {
+  "parts": [
+   "SM_Vol_X_Plated_45_110",
+   "SM_Vol_X_Plated_45_110-1"
+  ],
+  "colliders": true
+ },
+ "SM_Vol_X_Plated_45_115": {
+  "parts": [
+   "SM_Vol_X_Plated_45_115",
+   "SM_Vol_X_Plated_45_115-1"
+  ],
+  "colliders": true
+ },
+ "SM_Vol_X_Plated_45_120": {
+  "parts": [
+   "SM_Vol_X_Plated_45_120",
+   "SM_Vol_X_Plated_45_120-1"
+  ],
+  "colliders": true
+ },
+ "SM_Vol_X_Plated_45_130": {
+  "parts": [
+   "SM_Vol_X_Plated_45_130",
+   "SM_Vol_X_Plated_45_130-1"
+  ],
+  "colliders": true
+ },
+ "SM_Vol_X_Plated_45_135": {
+  "parts": [
+   "SM_Vol_X_Plated_45_135",
+   "SM_Vol_X_Plated_45_135-1"
+  ],
+  "colliders": true
+ },
+ "SM_Vol_X_Plated_45_70": {
+  "parts": [
+   "SM_Vol_X_Plated_45_70",
+   "SM_Vol_X_Plated_45_70-1"
+  ],
+  "colliders": true
+ },
+ "SM_Vol_X_Plated_45_75": {
+  "parts": [
+   "SM_Vol_X_Plated_45_75",
+   "SM_Vol_X_Plated_45_75-1"
+  ],
+  "colliders": true
+ },
+ "SM_Vol_X_Plated_45_80": {
+  "parts": [
+   "SM_Vol_X_Plated_45_80",
+   "SM_Vol_X_Plated_45_80-1"
+  ],
+  "colliders": true
+ },
+ "SM_Vol_X_Plated_45_85": {
+  "parts": [
+   "SM_Vol_X_Plated_45_85",
+   "SM_Vol_X_Plated_45_85-1"
+  ],
+  "colliders": true
+ },
+ "SM_Vol_X_Plated_45_90": {
+  "parts": [
+   "SM_Vol_X_Plated_45_90",
+   "SM_Vol_X_Plated_45_90-1"
+  ],
+  "colliders": true
+ },
+ "SM_Vol_X_Plated_45_95": {
+  "parts": [
+   "SM_Vol_X_Plated_45_95",
+   "SM_Vol_X_Plated_45_95-1"
+  ],
+  "colliders": true
+ },
+ "SM_Vol_X_Strapped": {
+  "parts": [
+   "SM_Vol_X_Strapped",
+   "SM_Vol_X_Strapped-1"
+  ],
+  "colliders": true
+ },
+ "SM_Vol_X_Strapped_31_65": {
+  "parts": [
+   "SM_Vol_X_Strapped_31_65",
+   "SM_Vol_X_Strapped_31_65-1"
+  ],
+  "colliders": true
+ },
+ "SM_Vol_X_Strapped_31_70": {
+  "parts": [
+   "SM_Vol_X_Strapped_31_70",
+   "SM_Vol_X_Strapped_31_70-1"
+  ],
+  "colliders": true
+ },
+ "SM_Vol_X_Strapped_31_75": {
+  "parts": [
+   "SM_Vol_X_Strapped_31_75",
+   "SM_Vol_X_Strapped_31_75-1"
+  ],
+  "colliders": true
+ },
+ "SM_Vol_X_Strapped_31_80": {
+  "parts": [
+   "SM_Vol_X_Strapped_31_80",
+   "SM_Vol_X_Strapped_31_80-1"
+  ],
+  "colliders": true
+ },
+ "SM_Vol_X_Strapped_31_85": {
+  "parts": [
+   "SM_Vol_X_Strapped_31_85",
+   "SM_Vol_X_Strapped_31_85-1"
+  ],
+  "colliders": true
+ },
+ "SM_Vol_X_Strapped_31_90": {
+  "parts": [
+   "SM_Vol_X_Strapped_31_90",
+   "SM_Vol_X_Strapped_31_90-1"
+  ],
+  "colliders": true
+ },
+ "SM_Vol_X_Strapped_33_65": {
+  "parts": [
+   "SM_Vol_X_Strapped_33_65",
+   "SM_Vol_X_Strapped_33_65-1"
+  ],
+  "colliders": true
+ },
+ "SM_Vol_X_Strapped_33_70": {
+  "parts": [
+   "SM_Vol_X_Strapped_33_70",
+   "SM_Vol_X_Strapped_33_70-1"
+  ],
+  "colliders": true
+ },
+ "SM_Vol_X_Strapped_33_75": {
+  "parts": [
+   "SM_Vol_X_Strapped_33_75",
+   "SM_Vol_X_Strapped_33_75-1"
+  ],
+  "colliders": true
+ },
+ "SM_Vol_X_Strapped_33_80": {
+  "parts": [
+   "SM_Vol_X_Strapped_33_80",
+   "SM_Vol_X_Strapped_33_80-1"
+  ],
+  "colliders": true
+ },
+ "SM_Vol_X_Strapped_33_85": {
+  "parts": [
+   "SM_Vol_X_Strapped_33_85",
+   "SM_Vol_X_Strapped_33_85-1"
+  ],
+  "colliders": true
+ },
+ "SM_Vol_X_Strapped_33_90": {
+  "parts": [
+   "SM_Vol_X_Strapped_33_90",
+   "SM_Vol_X_Strapped_33_90-1"
+  ],
+  "colliders": true
+ },
+ "SM_Vol_X_Strapped_36_60": {
+  "parts": [
+   "SM_Vol_X_Strapped_36_60",
+   "SM_Vol_X_Strapped_36_60-1"
+  ],
+  "colliders": true
+ },
+ "SM_Vol_X_Strapped_36_65": {
+  "parts": [
+   "SM_Vol_X_Strapped_36_65",
+   "SM_Vol_X_Strapped_36_65-1"
+  ],
+  "colliders": true
+ },
+ "SM_Vol_X_Strapped_36_70": {
+  "parts": [
+   "SM_Vol_X_Strapped_36_70",
+   "SM_Vol_X_Strapped_36_70-1"
+  ],
+  "colliders": true
+ },
+ "SM_Vol_X_Strapped_36_75": {
+  "parts": [
+   "SM_Vol_X_Strapped_36_75",
+   "SM_Vol_X_Strapped_36_75-1"
+  ],
+  "colliders": true
+ },
+ "SM_Vol_X_Strapped_36_80": {
+  "parts": [
+   "SM_Vol_X_Strapped_36_80",
+   "SM_Vol_X_Strapped_36_80-1"
+  ],
+  "colliders": true
+ },
+ "SM_Vol_X_Strapped_36_85": {
+  "parts": [
+   "SM_Vol_X_Strapped_36_85",
+   "SM_Vol_X_Strapped_36_85-1"
+  ],
+  "colliders": true
+ },
+ "SM_Vol_X_Strapped_36_90": {
+  "parts": [
+   "SM_Vol_X_Strapped_36_90",
+   "SM_Vol_X_Strapped_36_90-1"
+  ],
+  "colliders": true
+ },
+ "SM_Vol_X_Strapped_40_100": {
+  "parts": [
+   "SM_Vol_X_Strapped_40_100",
+   "SM_Vol_X_Strapped_40_100-1"
+  ],
+  "colliders": true
+ },
+ "SM_Vol_X_Strapped_40_105": {
+  "parts": [
+   "SM_Vol_X_Strapped_40_105",
+   "SM_Vol_X_Strapped_40_105-1"
+  ],
+  "colliders": true
+ },
+ "SM_Vol_X_Strapped_40_110": {
+  "parts": [
+   "SM_Vol_X_Strapped_40_110",
+   "SM_Vol_X_Strapped_40_110-1"
+  ],
+  "colliders": true
+ },
+ "SM_Vol_X_Strapped_40_115": {
+  "parts": [
+   "SM_Vol_X_Strapped_40_115",
+   "SM_Vol_X_Strapped_40_115-1"
+  ],
+  "colliders": true
+ },
+ "SM_Vol_X_Strapped_40_70": {
+  "parts": [
+   "SM_Vol_X_Strapped_40_70",
+   "SM_Vol_X_Strapped_40_70-1"
+  ],
+  "colliders": true
+ },
+ "SM_Vol_X_Strapped_40_75": {
+  "parts": [
+   "SM_Vol_X_Strapped_40_75",
+   "SM_Vol_X_Strapped_40_75-1"
+  ],
+  "colliders": true
+ },
+ "SM_Vol_X_Strapped_40_80": {
+  "parts": [
+   "SM_Vol_X_Strapped_40_80",
+   "SM_Vol_X_Strapped_40_80-1"
+  ],
+  "colliders": true
+ },
+ "SM_Vol_X_Strapped_40_85": {
+  "parts": [
+   "SM_Vol_X_Strapped_40_85",
+   "SM_Vol_X_Strapped_40_85-1"
+  ],
+  "colliders": true
+ },
+ "SM_Vol_X_Strapped_40_90": {
+  "parts": [
+   "SM_Vol_X_Strapped_40_90",
+   "SM_Vol_X_Strapped_40_90-1"
+  ],
+  "colliders": true
+ },
+ "SM_Vol_X_Strapped_40_95": {
+  "parts": [
+   "SM_Vol_X_Strapped_40_95",
+   "SM_Vol_X_Strapped_40_95-1"
+  ],
+  "colliders": true
+ },
+ "SM_Vol_X_Strapped_42_100": {
+  "parts": [
+   "SM_Vol_X_Strapped_42_100",
+   "SM_Vol_X_Strapped_42_100-1"
+  ],
+  "colliders": true
+ },
+ "SM_Vol_X_Strapped_42_105": {
+  "parts": [
+   "SM_Vol_X_Strapped_42_105",
+   "SM_Vol_X_Strapped_42_105-1"
+  ],
+  "colliders": true
+ },
+ "SM_Vol_X_Strapped_42_110": {
+  "parts": [
+   "SM_Vol_X_Strapped_42_110",
+   "SM_Vol_X_Strapped_42_110-1"
+  ],
+  "colliders": true
+ },
+ "SM_Vol_X_Strapped_42_115": {
+  "parts": [
+   "SM_Vol_X_Strapped_42_115",
+   "SM_Vol_X_Strapped_42_115-1"
+  ],
+  "colliders": true
+ },
+ "SM_Vol_X_Strapped_42_70": {
+  "parts": [
+   "SM_Vol_X_Strapped_42_70",
+   "SM_Vol_X_Strapped_42_70-1"
+  ],
+  "colliders": true
+ },
+ "SM_Vol_X_Strapped_42_75": {
+  "parts": [
+   "SM_Vol_X_Strapped_42_75",
+   "SM_Vol_X_Strapped_42_75-1"
+  ],
+  "colliders": true
+ },
+ "SM_Vol_X_Strapped_42_80": {
+  "parts": [
+   "SM_Vol_X_Strapped_42_80",
+   "SM_Vol_X_Strapped_42_80-1"
+  ],
+  "colliders": true
+ },
+ "SM_Vol_X_Strapped_42_85": {
+  "parts": [
+   "SM_Vol_X_Strapped_42_85",
+   "SM_Vol_X_Strapped_42_85-1"
+  ],
+  "colliders": true
+ },
+ "SM_Vol_X_Strapped_42_90": {
+  "parts": [
+   "SM_Vol_X_Strapped_42_90",
+   "SM_Vol_X_Strapped_42_90-1"
+  ],
+  "colliders": true
+ },
+ "SM_Vol_X_Strapped_42_95": {
+  "parts": [
+   "SM_Vol_X_Strapped_42_95",
+   "SM_Vol_X_Strapped_42_95-1"
+  ],
+  "colliders": true
+ },
+ "SM_Vol_X_Strapped_45_100": {
+  "parts": [
+   "SM_Vol_X_Strapped_45_100",
+   "SM_Vol_X_Strapped_45_100-1"
+  ],
+  "colliders": true
+ },
+ "SM_Vol_X_Strapped_45_105": {
+  "parts": [
+   "SM_Vol_X_Strapped_45_105",
+   "SM_Vol_X_Strapped_45_105-1"
+  ],
+  "colliders": true
+ },
+ "SM_Vol_X_Strapped_45_110": {
+  "parts": [
+   "SM_Vol_X_Strapped_45_110",
+   "SM_Vol_X_Strapped_45_110-1"
+  ],
+  "colliders": true
+ },
+ "SM_Vol_X_Strapped_45_115": {
+  "parts": [
+   "SM_Vol_X_Strapped_45_115",
+   "SM_Vol_X_Strapped_45_115-1"
+  ],
+  "colliders": true
+ },
+ "SM_Vol_X_Strapped_45_70": {
+  "parts": [
+   "SM_Vol_X_Strapped_45_70",
+   "SM_Vol_X_Strapped_45_70-1"
+  ],
+  "colliders": true
+ },
+ "SM_Vol_X_Strapped_45_75": {
+  "parts": [
+   "SM_Vol_X_Strapped_45_75",
+   "SM_Vol_X_Strapped_45_75-1"
+  ],
+  "colliders": true
+ },
+ "SM_Vol_X_Strapped_45_80": {
+  "parts": [
+   "SM_Vol_X_Strapped_45_80",
+   "SM_Vol_X_Strapped_45_80-1"
+  ],
+  "colliders": true
+ },
+ "SM_Vol_X_Strapped_45_85": {
+  "parts": [
+   "SM_Vol_X_Strapped_45_85",
+   "SM_Vol_X_Strapped_45_85-1"
+  ],
+  "colliders": true
+ },
+ "SM_Vol_X_Strapped_45_90": {
+  "parts": [
+   "SM_Vol_X_Strapped_45_90",
+   "SM_Vol_X_Strapped_45_90-1"
+  ],
+  "colliders": true
+ },
+ "SM_Vol_X_Strapped_45_95": {
+  "parts": [
+   "SM_Vol_X_Strapped_45_95",
+   "SM_Vol_X_Strapped_45_95-1"
   ],
   "colliders": true
  },

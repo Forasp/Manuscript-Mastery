@@ -5,6 +5,7 @@
     "o": { "name": "octavo", "kind": "codex", "height": 0.230, "width": 0.150, "thickness": 0.040, "board": 0.003, "square": 0.003, "spine_round": 0.004, "slot_pitch": 0.046 },
     "q": { "name": "quarto", "kind": "codex", "height": 0.300, "width": 0.235, "thickness": 0.050, "board": 0.004, "square": 0.004, "spine_round": 0.005, "slot_pitch": 0.056 },
     "f": { "name": "folio",  "kind": "codex", "height": 0.420, "width": 0.290, "thickness": 0.065, "board": 0.005, "square": 0.005, "spine_round": 0.006, "slot_pitch": 0.072 },
+    "x": { "name": "volume", "kind": "codex", "height": 0.300, "width": 0.220, "thickness": 0.110, "board": 0.004, "square": 0.004, "spine_round": 0.005, "slot_pitch": 0.120, "_note": "the Reaction Mass room's volumes (SM_Vol_X_<Style>_<mm>, fit_tripo_rm_book.py): thickness every 5 mm, 50-200, each volume sized by its words so its row fills the case; thickness and slot_pitch here are the middle class" },
     "s": { "name": "scroll", "kind": "scroll", "length": 0.300, "radius": 0.032, "rod_radius": 0.006, "knob_radius": 0.014, "knob_length": 0.030, "slot_pitch": 0.0775 },
     "t": { "name": "tablet", "kind": "tablet", "height": 0.200, "width": 0.140, "thickness": 0.030, "bevel": 0.006, "slot_pitch": 0.036 }
   },
@@ -71,7 +72,13 @@
     "_rows_doc": "Rows bottom to top. clear = clear height above the shelf board. Sum: plinth + rows*(shelf+clear) + top board = carcass_height for both variants, so bays line up.",
     "variants": {
       "standard": { "depth": 0.360, "rows": [ {"form": "q", "clear": 0.360}, {"form": "q", "clear": 0.360}, {"form": "o", "clear": 0.285}, {"form": "o", "clear": 0.285}, {"form": "o", "clear": 0.285}, {"form": "o", "clear": 0.285} ] },
-      "oversize": { "depth": 0.500, "rows": [ {"form": "f", "clear": 0.460}, {"form": "f", "clear": 0.460}, {"form": "t", "clear": 0.240}, {"form": "t", "clear": 0.240}, {"form": "s", "clear": 0.145, "cubbies": 12}, {"form": "s", "clear": 0.145, "cubbies": 12}, {"form": "s", "clear": 0.145, "cubbies": 12} ] }
+      "oversize": { "depth": 0.500, "rows": [ {"form": "f", "clear": 0.460}, {"form": "f", "clear": 0.460}, {"form": "t", "clear": 0.240}, {"form": "t", "clear": 0.240}, {"form": "s", "clear": 0.145, "cubbies": 12}, {"form": "s", "clear": 0.145, "cubbies": 12}, {"form": "s", "clear": 0.145, "cubbies": 12} ] },
+      "rm6": { "depth": 0.360, "rows": [ {"form": "x", "clear": 0.310}, {"form": "x", "clear": 0.310}, {"form": "x", "clear": 0.310}, {"form": "x", "clear": 0.310}, {"form": "x", "clear": 0.310}, {"form": "x", "clear": 0.310} ] },
+      "rm5": { "depth": 0.360, "rows": [ {"form": "x", "clear": 0.377}, {"form": "x", "clear": 0.377}, {"form": "x", "clear": 0.377}, {"form": "x", "clear": 0.377}, {"form": "x", "clear": 0.377} ] },
+      "rm2": { "depth": 0.360, "rows": [ {"form": "x", "clear": 0.98}, {"form": "x", "clear": 0.98} ] },
+      "rm3": { "depth": 0.360, "rows": [ {"form": "x", "clear": 0.645}, {"form": "x", "clear": 0.645}, {"form": "x", "clear": 0.645} ] },
+      "rm4": { "depth": 0.360, "rows": [ {"form": "x", "clear": 0.4775}, {"form": "x", "clear": 0.4775}, {"form": "x", "clear": 0.4775}, {"form": "x", "clear": 0.4775} ] },
+      "rm_hollow": { "depth": 0.360, "_note": "the Reaction Mass case shells: bottom and top boards only; SM_RM_Shelves_2..6 (build_rm_shelves.py) put the rows in", "rows": [ {"form": "x", "clear": 1.985} ] }
     }
   },
 

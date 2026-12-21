@@ -25,6 +25,7 @@
     "rm_deckplate": { "source": "@generated", "generated": "art/tools/rm_textures.py", "tile_m": 2.0, "roughness": [0.2, 0.9], "metal": 0.7 },
     "rm_deckplate_red": { "source": "@generated", "generated": "art/tools/rm_textures.py", "tile_m": 2.0, "roughness": [0.2, 0.9], "metal": 0.6 },
     "rm_gunmetal": { "source": "@generated", "generated": "art/tools/rm_textures.py", "tile_m": 1.0, "roughness": [0.4, 0.85], "metal": 0.5 },
+    "rm_darkmetal": { "source": "@generated", "generated": "art/tools/rm_textures.py", "tile_m": 1.0, "roughness": [0.45, 0.9], "metal": 0.6 },
     "rm_ribbed": { "source": "@generated", "generated": "art/tools/rm_textures.py", "tile_m": 2.0, "roughness": [0.6, 0.95], "metal": 0.5 }
   }
 }

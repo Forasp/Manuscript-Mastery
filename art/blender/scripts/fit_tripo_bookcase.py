@@ -215,9 +215,10 @@ def raster_mask(low, size, polys):
     return mask
 
 
-def bake_from(src, low, name):
+def bake_from(src, low, name, keep_uv=False):
     """Selected-to-active bakes from the Tripo high mesh: base colour, roughness, metal (via emission), normal; ORM
-    packed R = 1 (no AO: no baked lighting), G = roughness, B = metal. Saves art/textures/baked/<name>_*.png."""
+    packed R = 1 (no AO: no baked lighting), G = roughness, B = metal. Saves art/textures/baked/<name>_*.png.
+    keep_uv: bake into the low mesh's own UVs (a shared layout, as the RM volumes' codex) instead of a fresh unwrap."""
     import numpy as np
     sc = bpy.context.scene
     sc.render.engine = 'CYCLES'
@@ -230,17 +231,18 @@ def bake_from(src, low, name):
     sc.render.bake.max_ray_distance = 0.6
     me = low.data
     interior = {p.index for p in me.polygons if p.material_index == 1}
-    while me.uv_layers:
-        me.uv_layers.remove(me.uv_layers[0])
-    me.uv_layers.new(name='UVMap')
-    bpy.ops.object.select_all(action='DESELECT')
-    low.select_set(True)
-    bpy.context.view_layer.objects.active = low
-    bpy.ops.object.mode_set(mode='EDIT')
-    bpy.ops.mesh.select_all(action='SELECT')
-    bpy.ops.uv.smart_project(angle_limit=math.radians(60), island_margin=0.01, correct_aspect=True)
-    bpy.ops.uv.pack_islands(rotate=True, margin=0.006)
-    bpy.ops.object.mode_set(mode='OBJECT')
+    if not keep_uv:
+        while me.uv_layers:
+            me.uv_layers.remove(me.uv_layers[0])
+        me.uv_layers.new(name='UVMap')
+        bpy.ops.object.select_all(action='DESELECT')
+        low.select_set(True)
+        bpy.context.view_layer.objects.active = low
+        bpy.ops.object.mode_set(mode='EDIT')
+        bpy.ops.mesh.select_all(action='SELECT')
+        bpy.ops.uv.smart_project(angle_limit=math.radians(60), island_margin=0.01, correct_aspect=True)
+        bpy.ops.uv.pack_islands(rotate=True, margin=0.006)
+        bpy.ops.object.mode_set(mode='OBJECT')
     tgt = bpy.data.materials.new(f'{name}_bake')
     tgt.use_nodes = True
     me.materials.clear()
