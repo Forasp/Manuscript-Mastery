@@ -59,6 +59,8 @@ jobs:
           cmake --build build/native -j 4
       - name: Engine unit tests
         run: build\native\bliss\bliss_tests.exe
+      - name: "Reaction Mass's text whole and in order (every word, no volume ending mid-sentence)"
+        run: python tests/test_reaction_mass_text.py
       - name: Smoke run (engine + game compiled in)
         run: build\native\bliss\bliss_smoke.exe
       - name: No abort dialogs (--abort-test must exit 3)

@@ -38,14 +38,24 @@ ALCOVE = (-11.91, -2.0)            # the back of the Vestibule's porter's alcove
 # THE ROOM'S OWN LOOK (the author, 2026-12-20/21: "futuristic but worn"; art's round-3 pieces, approved): its kit meshes drawn
 # with its own worn surfaces (project/assets/RM_*.bmat over art's KIT_MM_rm_* maps), and its own pieces placed in build()
 GUNMETAL = {'material': 'RM_Gunmetal'}
+CASES = [f'SM_RM_Bookcase_{d}' for d in 'ABCDE']   # art's Tripo cases, fitted to the kit bay (its rows, sockets, colliders; plaque part -1)
+CASE_SHIFT = 0.15
+WING_DIR = {k: (math.cos(math.radians(a)), math.sin(math.radians(a))) for k, a in ((1, 180), (2, 135), (3, 90), (4, 45), (5, 0))}   # a part's wing, out from the hub
 CASE = 'SM_RM_Bookcase'           # art's chapter case: the kit bay's footprint and rows (lay_of reads SM_Bookcase_Standard's)
+PEDESTAL_READ = 1.09               # the note's height on the pedestal's plate (art's SOCKET_Top: 1.089)
+T_WALL = 0.3                       # the walls' thickness
 CEILING = 6.0                     # the wings' and hub's ceiling (layout z)
 # the wing's character (by the layout note's first word) -> its image (None: Fallen, no painting yet)
 PORTRAITS = {'Baldr': 'Baldr', 'Skadi': 'Skadi', 'Loki': 'Loki', 'Mimir': 'Mimir', 'Fallen': None}
 RESTYLE = {
     'SM_Wall_Plaster_4m_6': {'mr': {'material': 'RM_Concrete'}},
     'SM_Wall_Plaster_2m_Tall': {'mr': {'material': 'RM_Concrete'}},
-    'SM_Wall_Portal_P1_4m': {'mr': {'material': 'RM_Concrete'}},
+    # the door's surround in the walls' concrete, its leaves in the alcove door's gunmetal, its sill, iron and plate their own (the
+    # author on v0.1.23: "the door back to the other room is missing visually": every part of it had taken the concrete)
+    'SM_Wall_Portal_P1_4m': {'mr': {'material': 'RM_Concrete'}, 'part_mr': {'SM_Wall_Portal_P1_4m-1': {'material': 'SM_RM_Door_D1'},
+                                                                             'SM_Wall_Portal_P1_4m-2': {'material': ''},
+                                                                             'SM_Wall_Portal_P1_4m-3': {'material': ''},
+                                                                             'SM_Wall_Portal_P1_4m-4': {'material': ''}}},
     'SM_Floor_Stone_4m': {'mr': {'material': 'RM_DeckPlate'}},
     'SM_Ceiling_Limewash_4m': {'mr': {'material': 'RM_CeilingPanel'}},
 }
@@ -95,13 +105,20 @@ def build(S, R, bays, slots, books, special):
             continue
         part, n, title = m.group(1), int(m.group(2)), m.group(3)
         R.used.add(i)
-        pos, yaw = R.E(*p['pos']), p['yaw']
+        # (art's Tripo frames reach 0.64 m each side, the kit case 0.5: every case 0.15 m further down its wing, so the first
+        #  clears the wall at the wing's mouth)
+        ux, uy = WING_DIR[PART_N[part]]
+        lp_ = (p['pos'][0] + ux * CASE_SHIFT, p['pos'][1] + uy * CASE_SHIFT, p['pos'][2])
+        pos, yaw = R.E(*lp_), p['yaw']
         plaque = f"RM_Plaque_{unicodedata.normalize('NFKD', part).encode('ascii', 'ignore').decode()}_{n}"   # (its chapter's title, lit)
-        ref = R.piece(CASE, f'{part} {ROMAN[n]}: {title}', pos, yaw, part_mr={'SM_RM_Bookcase-3': {'material': plaque}})   # (its rows are the kit bay's: lay_of reads the layout's)
-        cases.append((p['pos'], yaw))
+        case = CASES[len(cases) % len(CASES)]                  # (five designs in turn: no two neighbours alike)
+        ref = R.piece(case, f'{part} {ROMAN[n]}: {title}', pos, yaw, part_mr={f'{case}-1': {'material': plaque}})   # (its rows are the kit bay's: lay_of reads the layout's)
+        cases.append((lp_, yaw))
         vols = by_ch.get((PART_N[part], n), [])
         rows = bays.lay_of(p)['rows']
-        rows = [r for r in rows if r['form'] == 'o'] + [r for r in rows if r['form'] == 'q']   # octavo rows first, top down as laid
+        # TOP ROW FIRST (the author on v0.1.23: "books are going from bottom to top but should be going from top to bottom; left
+        # to right is still correct"): the chapter reads from the top shelf down, each row left to right
+        rows = sorted(rows, key=lambda r: -r['top'])
         places = [(r, sp) for r in rows for sp in r['slot_positions']]
         if len(vols) > len(places):                  # (game core's review: never lose a home quietly to a later re-split)
             raise SystemExit(f'{ROOM}: {part} {n} has {len(vols)} volumes and {len(places)} places: {len(vols) - len(places)} without a home')
@@ -117,9 +134,18 @@ def build(S, R, bays, slots, books, special):
     if li is not None:
         p = R.L['pieces'][li]
         R.used.add(li)
-        lpos, lyaw = R.E(*p['pos']), p['yaw']
-        R.piece('SM_RM_Pedestal', 'The Pedestal', lpos, lyaw)
-        slot(S, R, slots, f'{ROOM}.pedestal', S.at(lpos, lyaw, (0, 1.12, 0)), lyaw, f'id:{NOTE}', radius=0.2)
+        # (the author on v0.1.23: "Pedestal is backwards, should face the door": its reading side toward the alcove, and the
+        #  note on the slope's middle, 1.03 m, not floating over its high edge at 1.12 -- "a random card floating above it")
+        lpos, lyaw = R.E(*p['pos']), (p['yaw'] + 180) % 360
+        # ITS OWN COLLIDERS, UNDER ITS SLOPE (art's COL_RM_Pedestal_Top is a box to the slope's high edge, 1.12 m, so the note
+        # seated on the slope's middle stood inside it -- out of sight from everywhere): the plinth, the column, and the top's
+        # slab to just under the slope's middle; the mess keeps off it as off any piece
+        ped = R.piece('SM_RM_Pedestal_T', 'The Pedestal', lpos, lyaw, colliders=False)
+        for nm_, y0, y1, hx, hz in (('Plinth', 0.0, 0.22, 0.68, 0.68), ('Column', 0.22, 0.96, 0.40, 0.40), ('Top', 0.96, 1.06, 0.48, 0.38)):
+            S.obj(f'Pedestal {nm_}', (0, (y0 + y1) / 2, 0), {'Collider': {'shape': 1, 'half_x': hx, 'half_y': (y1 - y0) / 2, 'half_z': hz}},
+                  parent=ped, yaw=0)
+        R.avoid_proxies('SM_RM_Pedestal_T', lpos, lyaw)
+        slot(S, R, slots, f'{ROOM}.pedestal', S.at(lpos, lyaw, (0, PEDESTAL_READ, 0)), lyaw, f'id:{NOTE}', radius=0.2)
         special[NOTE] = (ROOM, 'slot', f'{ROOM}.pedestal')
     # THE WINGS' PORTRAITS (the author, 2026-12-20: "they're supposed to be the characters from the books"): each wing's frame
     # holds that part's character, from the author's own images (project/assets/RM_Portrait_*.jpg, all rights reserved), in
@@ -134,8 +160,8 @@ def build(S, R, bays, slots, books, special):
             continue
         R.used.add(i)
         canvas = {'material': f'RM_Portrait_{PORTRAITS[who]}'} if PORTRAITS[who] else {'visible': 0}
-        R.piece('SM_RM_PortraitFrame', f'Portrait of {"Mímir" if who == "Mimir" else who}' if PORTRAITS[who] else 'Empty Frame (Fallen)',
-                R.E(*p['pos']), p['yaw'], part_mr={'SM_RM_PortraitFrame-1': canvas})
+        R.piece('SM_RM_PortraitFrame_T', f'Portrait of {"Mímir" if who == "Mimir" else who}' if PORTRAITS[who] else 'Empty Frame (Fallen)',
+                R.E(*p['pos']), p['yaw'], part_mr={'SM_RM_PortraitFrame_T-1': canvas})
         wings.append((p['pos'], p['yaw']))
     # THE STRUCTURE (art's round-3 pieces, approved 2026-12-21): a lit buttress between each two cases along a wall, a light bar
     # down each wing's ceiling, the ring of light over the hub's pedestal
@@ -157,12 +183,23 @@ def build(S, R, bays, slots, books, special):
     for (x, y, _), yaw in wings:                     # down the wing's middle, from its portrait back toward the hub
         fx, fy = math.sin(math.radians(yaw)), -math.cos(math.radians(yaw))           # the way the portrait faces
         for d in (2.2, 5.2):
-            R.piece('SM_RM_LightBar_4m' if d < 5 else 'SM_RM_LightBar', 'Light Bar', R.E(x + fx * d, y + fy * d, CEILING), yaw + 90,
-                    colliders=False)
+            R.piece('SM_RM_LightBar_4m' if d < 5 else 'SM_RM_LightBar', 'Light Bar', R.E(x + fx * d, y + fy * d, CEILING - 0.02), yaw + 90,
+                    colliders=False, mr={'cast_shadows': 0})
     if li is not None:
         px, py, _ = R.L['pieces'][li]['pos']
-        R.piece('SM_RM_RingLight', 'Ring of Light', R.E(px, py, CEILING), 0, colliders=False)
+        R.piece('SM_RM_RingLight', 'Ring of Light', R.E(px, py, CEILING - 0.02), 0, colliders=False, mr={'cast_shadows': 0})   # (2 cm under: not in the ceiling's plane)
     print(f'  {ROOM}: {len(cases)} cases, {ribs} buttresses, {len(wings)} portraits, {2 * len(wings)} light bars')
+    # THE WAY OUT, LIT (a sign over the alcove door, readable across the hub): the plaque part, 2.5 times its size, 3.6 m up
+    for q in R.L['pieces']:
+        if q['mesh'] == 'SM_Wall_Portal_P1_4m':                  # (the door's wall: its middle, in the wall's thickness)
+            x, y, _ = q['pos']
+            fx, fy = math.sin(math.radians(q['yaw'])), -math.cos(math.radians(q['yaw']))   # into the room
+            s, lift, proud = 2.5, 2.31, 0.406                    # (the plaque's middle on its case: 2.31 m up, 0.406 m out)
+            at_ = (x + fx * (T_WALL / 2 + 0.01 - s * proud), y + fy * (T_WALL / 2 + 0.01 - s * proud), 3.6 - s * lift)
+            S.obj('Sign: The Way Out', R.E(*at_), {'MeshRenderer': {'mesh': 'SM_RM_Bookcase-3', 'material': 'RM_Sign_Vestibule',
+                                                                    'scale_x': s, 'scale_y': s, 'scale_z': s, 'cast_shadows': 0}},
+                  parent=R.root, yaw=q['yaw'])
+    R.fill_lamps_unshadowed = True                     # (its strips and ring light the walls evenly: their shadows broke them into blocks)
     R.own_light_colours = True                         # (its lamps in the layout's cold colours, not the house's amber)
     R.lights({})
     R.restyle = RESTYLE

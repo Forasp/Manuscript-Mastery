@@ -115,6 +115,16 @@
       "minimum": 0,
       "maximum": 99
     },
+    "show_title": {
+      "description": "false: it opens on its words alone, no heading (an engraved plate)",
+      "type": "boolean"
+    },
+    "volume_starts": {
+      "description": "Where its volumes begin: a paragraph number, or \"paragraph.sentence\" to begin inside a paragraph at a sentence (1 first, rising), each volume running to just before the next. Without it the cut is split_volumes' own",
+      "type": "array",
+      "items": {"anyOf": [{"type": "integer", "minimum": 1}, {"type": "string", "pattern": "^[1-9][0-9]*\\.[1-9][0-9]*$"}]},
+      "minItems": 1
+    },
     "mark": {
       "type": "string",
       "pattern": "^[A-Z]{3}$"

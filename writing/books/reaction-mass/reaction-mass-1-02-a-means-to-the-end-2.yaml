@@ -12,6 +12,7 @@ class: 8
 division: 41
 mark: POW
 form: ""
+volume_starts: [1, 3, 5, 7, 9, 11, 12, 13, 17]   # where its books begin (paragraph, or "paragraph.sentence"): an editor's cuts, reaction-mass-cuts/ in the notes
 
 language: english
 physical:

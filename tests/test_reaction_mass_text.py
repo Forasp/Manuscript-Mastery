@@ -1,0 +1,80 @@
+#!/usr/bin/env python3
+"""REACTION MASS'S TEXT, WHOLE AND IN ORDER (the author on v0.1.23: volumes cut mid-sentence, text lost between them, a volume
+of three lines). For every written chapter of writing/books/reaction-mass/:
+  1. its volumes (writing/works/volumes.json), in shelf order, hold every word of its book files, in order, and nothing else;
+  2. each volume ends at a sentence's end (a cut may fall inside a paragraph, at a sentence's end: the author, 2026-12-21);
+  3. no written volume is shorter than MIN_WORDS (the volume size the author chose; 0 checks nothing).
+
+    python tests/test_reaction_mass_text.py [--min-words N]      exit 1 on any fault, each named"""
+import json
+import os
+import re
+import sys
+
+import yaml
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(ROOT, 'tools'))
+from import_writing import volume_paragraphs  # noqa: E402  (the game's own cut: what a volume holds)
+BOOKS = os.path.join(ROOT, 'writing', 'books', 'reaction-mass')
+VOLS = os.path.join(ROOT, 'writing', 'works', 'volumes.json')
+MIN_WORDS = 0
+ENDS = ('.', '!', '?', '…', '"', '”', '’', "'", ')', '*', '—')
+
+
+def paragraphs(text):
+    """As split_volumes cuts a book: paragraphs on blank lines."""
+    return [p.strip() for p in re.split(r'\n\s*\n', text or '') if p.strip()]
+
+
+def words(text):
+    return re.sub(r'[*_]', '', text).split()
+
+
+def main():
+    min_words = int(sys.argv[sys.argv.index('--min-words') + 1]) if '--min-words' in sys.argv else MIN_WORDS
+    books = {}
+    for f in sorted(os.listdir(BOOKS)):
+        if f.startswith('reaction-mass-') and f.endswith('.yaml'):
+            b = yaml.safe_load(open(os.path.join(BOOKS, f), encoding='utf-8'))
+            books[b['id']] = b
+    vols = [v for v in json.load(open(VOLS, encoding='utf-8'))['volumes'] if v['book'] in books]
+    faults, chapters = [], {}
+    for v in vols:
+        m = re.match(r'reaction-mass-(\d)-(\d\d)-', v['book'])
+        chapters.setdefault((int(m.group(1)), int(m.group(2))), []).append(v)
+    for ch, vs in sorted(chapters.items()):
+        vs.sort(key=lambda v: (int(v.get('index', 0)), int(v.get('part', 0))))
+        written = [v for v in vs if not v.get('unwritten')]
+        if not written:
+            continue
+        source, shelved = [], []
+        for bid in sorted({v['book'] for v in written}, key=lambda b: int((books[b].get('set') or {}).get('index', 0))):
+            source += words('\n\n'.join(paragraphs(books[bid].get('text', ''))))
+        for v in written:
+            pars = paragraphs(books[v['book']].get('text', ''))
+            a, z = v['paragraphs']
+            if not (1 <= a <= z <= len(pars)):
+                faults.append(f'{v["id"]}: paragraphs {a}-{z} of {len(pars)}')
+                continue
+            text = '\n\n'.join(volume_paragraphs(pars, v))
+            n = len(words(text))
+            shelved += words(text)
+            if not text.rstrip().endswith(ENDS):
+                faults.append(f'{v["id"]}: ends mid-sentence: "...{text.rstrip()[-60:]}"')
+            if n < min_words:
+                faults.append(f'{v["id"]}: {n} words, under {min_words}')
+        if shelved != source:
+            k = next((i for i, (x, y) in enumerate(zip(shelved, source)) if x != y), min(len(shelved), len(source)))
+            faults.append(f'chapter {ch}: the volumes hold {len(shelved)} words, the book files {len(source)}; they part at word {k}: '
+                          f'{" ".join(shelved[k:k + 8])!r} against {" ".join(source[k:k + 8])!r}')
+        print(f'chapter {ch[0]}.{ch[1]}: {len(written)} written volumes, {len(source)} words, the shortest '
+              f'{min(len(words(chr(10).join(volume_paragraphs(paragraphs(books[v["book"]].get("text", "")), v)))) for v in written)}')
+    for f in faults:
+        print('FAIL', f)
+    print(f'reaction mass text: {len(faults)} fault(s)')
+    return 1 if faults else 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())

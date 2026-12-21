@@ -179,6 +179,37 @@ def writing_paragraphs(b):
     return [p.strip() for p in re.split(r'\n\s*\n', text.strip()) if p.strip() and p.strip() != '---']
 
 
+# A PARAGRAPH'S SENTENCES: writing/tools/split_volumes.py's sentences(), the same rule (a volume begun or ended inside a paragraph)
+_SENT_END = re.compile(r'[.!?\u2026]["\u201d\u2019\')*_]*\s+(?=["\u201c\u2018\'(*_]?[A-Z0-9])')
+
+
+def sentences(par):
+    out, start = [], 0
+    for m in _SENT_END.finditer(par):
+        if re.search(r'\b(?:Mr|Mrs|Ms|Dr|St|Sgt|Lt|Capt|Col|Gen|Prof|vs|etc|e\.g|i\.e|No)\.$', par[start:m.start() + 1]):
+            continue                                   # (an abbreviation's stop ends no sentence)
+        out.append(par[start:m.end()].rstrip())
+        start = m.end()
+    out.append(par[start:].strip())
+    return [s for s in out if s]
+
+
+def volume_paragraphs(pars, v):
+    """A volume's paragraphs: [a, z], its first from sentence s and its last to sentence e (0: to the end) when it says so."""
+    a, z = v['paragraphs']
+    out = list(pars[a - 1:z]) if z >= a else []
+    if out and v.get('sentences'):
+        s, e = v['sentences']
+        if len(out) == 1:
+            ss = sentences(out[0])
+            out[0] = ' '.join(ss[s - 1:e or len(ss)])
+        else:
+            out[0] = ' '.join(sentences(out[0])[s - 1:])
+            if e:
+                out[-1] = ' '.join(sentences(out[-1])[:e])
+    return out
+
+
 def cut_volumes(b, whole, vols, notes):
     """One item per volume of a book (writing/works/volumes.json), from the book's whole item."""
     pars = writing_paragraphs(b)
@@ -191,7 +222,7 @@ def cut_volumes(b, whole, vols, notes):
         item = {k: val for k, val in whole.items() if k not in ('text', 'teaches', 'marginalia', 'mystery', 'turned', 'secret', 'set')}
         item['id'] = v['id']
         item['title'] = v['title']
-        item['text'] = '\n\n'.join(pars[a - 1:z]) if z >= a else ''
+        item['text'] = '\n\n'.join(volume_paragraphs(pars, v))
         item['set'] = {'id': v['work'], 'index': int(v.get('index', 1)) * 100 + int(v['part'])}
         item['place_as'] = b['id']
         item['book'] = b['id']
@@ -357,6 +388,8 @@ def main():
             out['weight'] = round(float(mass), 3)
         if not b.get('drop_cap', is_book):         # a letter or a card opens without one unless it says otherwise
             out['drop_cap'] = False
+        if b.get('show_title') is False:            # an engraving, a plate: its words alone, no heading (Reaction Mass's note)
+            out['show_title'] = False
         if (b.get('physical') or {}).get('condition') == 'torn':
             out['torn'] = True                     # a station (the bindery press) or Mend makes it whole
         if b.get('teaches'):

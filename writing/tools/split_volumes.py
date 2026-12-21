@@ -50,6 +50,31 @@ def paragraphs(s):
     return [p for p in re.split(r"\n\s*\n", (s or "").strip()) if p.strip() and p.strip() != "---"]
 
 
+# A PARAGRAPH'S SENTENCES (a volume may begin or end inside a paragraph, at a sentence's end: Reaction Mass's books, cut by an
+# editor's ear, the author 2026-12-21). The same rule is tools/import_writing.py's sentences(): keep the two alike
+_SENT_END = re.compile(r'[.!?\u2026]["\u201d\u2019\')*_]*\s+(?=["\u201c\u2018\'(*_]?[A-Z0-9])')
+
+
+def sentences(par):
+    out, start = [], 0
+    for m in _SENT_END.finditer(par):
+        if re.search(r'\b(?:Mr|Mrs|Ms|Dr|St|Sgt|Lt|Capt|Col|Gen|Prof|vs|etc|e\.g|i\.e|No)\.$', par[start:m.start() + 1]):
+            continue                                   # (an abbreviation's stop ends no sentence)
+        out.append(par[start:m.end()].rstrip())
+        start = m.end()
+    out.append(par[start:].strip())
+    return [s for s in out if s]
+
+
+def starts_of(b):
+    """volume_starts as (paragraph, sentence): 12 is (12, 1); "12.3" is paragraph 12 from its third sentence."""
+    out = []
+    for x in b["volume_starts"]:
+        p, _, s = str(x).partition(".")
+        out.append((int(p), int(s or 1)))
+    return out
+
+
 def book_text(b):
     parts = [b.get("text") or ""]
     for ch in b.get("chapters") or []:
@@ -145,6 +170,18 @@ def build(only=None):
         for b in members:
             pars = paragraphs(book_text(b))
             ranges = [(1, len(pars))] if b.get("whole") else cut(pars)   # `whole`: a puzzle counts it at one home
+            sents = [None] * len(ranges)                # a volume begun or ended inside a paragraph: [its first sentence, its last (0: all)]
+            if b.get("volume_starts"):                  # the volumes as the book file sets them: where each begins
+                st = starts_of(b)
+                ranges, sents = [], []
+                for k, (p, s) in enumerate(st):
+                    if k + 1 < len(st):
+                        np_, ns = st[k + 1]
+                        z, e = (np_, ns - 1) if ns > 1 else (np_ - 1, 0)
+                    else:
+                        z, e = len(pars), 0
+                    ranges.append((p, z))
+                    sents.append([s, e] if (s, e) != (1, 0) else None)
             if b.get("unwritten"):                      # not yet written: N volumes of no text (shown as shifting symbols)
                 ranges = [(1, 0)] * int(b["unwritten"])
             t, c, z = land(b, "teaches", ranges), land(b, "clues", ranges), land(b, "puzzles", ranges)
@@ -174,6 +211,8 @@ def build(only=None):
                                 numeral=num or label(1, st))
                 if b.get("unwritten"):
                     v["unwritten"] = True
+                if not b.get("unwritten") and sents[i]:
+                    v["sentences"] = sents[i]
                 for key, d in (("teaches", t), ("clues", c), ("puzzles", z), ("marginalia", marg)):
                     if d.get(i):
                         v[key] = d[i]
