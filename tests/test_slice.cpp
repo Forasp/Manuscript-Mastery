@@ -6716,6 +6716,8 @@ static void shelf_id_rows() {
     if (a < 0 || b < 0 || reg < 0) return;
     CHECK(slot_in_row(a) && slot_in_row(b));
     CHECK(!slot_in_row(reg));
+    // the Register Case is read along and outlined as on every build before Shelf IDs (only Mark Shelf passes it by)
+    CHECK(row_frame_kind(reg) >= 0);
     // the books the two places name, set there
     const auto book_of = [&](int slot) {
         const char* rule = game::W_table().get_str(u32(S(slot)->rule));
@@ -6732,6 +6734,17 @@ static void shelf_id_rows() {
     const int dir = shelf_row_step(ba, 1) == bb ? 1 : -1;
     CHECK_EQ(shelf_row_step(ba, dir), bb);
     CHECK_EQ(shelf_row_step(bb, -dir), ba);
+    {
+        std::vector<int> regs;
+        for (u32 i = 0, n = comps.instance_count(u32(T.slot)); i < n && regs.size() < 2; ++i) {
+            const int e = comps.instance_entity(u32(T.slot), i);
+            if (e != reg && !same_shelf_row(e, reg)) continue;
+            if (const int b = book_of(e); b >= 0 && hands_shelve(g_pl, b, e)) regs.push_back(b);
+        }
+        ticks(2);
+        CHECK(regs.size() == 2);
+        if (regs.size() == 2) CHECK(shelf_row_step(regs[0], 1) == regs[1] || shelf_row_step(regs[0], -1) == regs[1]);
+    }
     std::printf("shelf ids: %s and %s put right in flett-shelves.1#0 and #1, read along to each other\n", catalog().items[I(ba)->cat].id, catalog().items[I(bb)->cat].id);
 }
 static void house_slot_ids() {

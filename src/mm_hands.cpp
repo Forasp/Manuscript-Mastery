@@ -1936,7 +1936,7 @@ int shelf_row_step(int item, int dir) {
     const ItemState* it = item_of(item);
     if (!it || it->slot < 0 || !dir) return -1;
     const SlotState* here = state_of<SlotState>(T.slot, it->slot);
-    if (!here || here->occupant != item || here->row_puzzle >= 500) return -1;   // (a puzzle's row is not read along)
+    if (!here || here->occupant != item) return -1;
     auto& ents = game::W_entities();
     const int cs = ents.parent(it->slot);
     if (cs <= 0) return -1;

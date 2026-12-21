@@ -2326,7 +2326,7 @@ def build(books_by_room, spec):
         nm = 'Register Slot'                          # shared: its rule says which (the string budget)
         obj(nm, local, {'MMSlot': {'rule': f"id:{b['id']}", 'run': 'vestibule.registers',
                                    'order': n, 'radius': round(max(0.03, pitch * 0.5), 3), 'row_puzzle': 1}}, parent=rcr, yaw=0)   # spine out
-        # (row_puzzle: the registers' order is the puzzle -- no Mark Shelf, no reading along: Shelf IDs, 2026-12-21)
+        # (row_puzzle: the registers' order is the puzzle -- no Mark Shelf: Shelf IDs, 2026-12-21)
         slots[f"Register {b['id']}"] = (at(rc, rcy, local), rcy)
     dkr, desk, dy = V.special('SM_CirculationDesk', 'Circulation Desk')
     # REFINING IS AT THE DESK (design ruling, 2026-11-28; writing c0ef92e4 crafting_panel.desk_hover): its use, "[LMB] refine"
