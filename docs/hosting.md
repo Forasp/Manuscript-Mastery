@@ -69,7 +69,12 @@ CI has no GPU, so it cannot boot the game itself.
    script-free (a Worker slicing files would make every pack request a billed invocation).
 
    The very first deploy of a Worker has no old version: `cf deploy` sends it straight to 100% and
-   the full check follows. If the live version cannot be read for any other reason, the run stops
+   the full check follows. **A release that changes the Durable Object classes** (the `exports` of
+   `cloudflare.config.ts`; the first was the co-op rooms' `SignalRoom`) cannot be staged: Cloudflare
+   refuses a deployment whose versions disagree on them (APIError 100405). The run catches that answer,
+   sends the release out with `cf deploy` at 100% at once, and gives it the full check. It cannot be
+   rolled back past (Cloudflare allows no rollback across such a change), so a failed check there is
+   fixed forward with a new tag. If the live version cannot be read for any other reason, the run stops
    before it uploads anything.
 
    Uploading a version does not apply the Worker's address settings (`workersDev`, domains, routes,
@@ -86,7 +91,8 @@ again, so files are compared by size, not by content, and it deploys nothing.
 
 - Run *Deploy web* by hand from a `v*` tag with `rollback_to_version` set to a version id (the
   Cloudflare dashboard lists them under the Worker's Deployments). A version carries its files, so
-  the old site comes back whole.
+  the old site comes back whole. Not to a version from before a Durable Object class change (the
+  co-op rooms came with v0.1.22): Cloudflare refuses that, and a fix goes forward instead.
 - Or roll back in the Cloudflare dashboard (the Worker, Deployments).
 
 ## The host's settings (`deploy/web/`)
