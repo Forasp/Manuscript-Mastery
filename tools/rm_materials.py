@@ -29,6 +29,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ASSETS = os.path.join(ROOT, 'project', 'assets')
 BAKED = os.path.join(ROOT, 'art', 'textures', 'baked')
 ORM_PX = 512
+GLOW = {'SM_RM_Door_D1_T': 1.0}           # its handle's teal light, softly (its emissive_strength): how the door is found
 BASE_Q = 88                              # mesh_compiler's own --base-quality
 WEAR = [(f'SM_RM_Bookcase_{L}{w}', f'SM_RM_Bookcase_{L}') for L in 'ABCDE' for w in ('_Worn', '_Clean')] + \
        [(f'SM_RM_{p}{w}', f'SM_RM_{p}') for p in ('PortraitFrame_T', 'WallRib_T') for w in ('_Worn',)]
@@ -73,6 +74,16 @@ def main():
         if not all(os.path.exists(p) for p in src.values()):
             print(f'{name}: missing its bake'); bad += 1; continue
         kit = os.path.join(ASSETS, f'KIT_MM_{name}_Baked_')
+        if name in GLOW:
+            bp = os.path.join(ASSETS, name + '.bmat')
+            m = json.load(open(bp, encoding='utf-8'))
+            want = dict(m, emissive=[1.0, 1.0, 1.0], emissive_strength=GLOW[name], emissive_map=os.path.basename(kit) + 'emissive.png')
+            if a.check:
+                if m != want or not os.path.exists(kit + 'emissive.png'):
+                    print(f'{name}: its glow is missing'); bad += 1
+            else:
+                Image.open(os.path.join(BAKED, name + '_emissive.png')).convert('RGB').resize((512, 512), Image.LANCZOS).save(kit + 'emissive.png', optimize=True)
+                open(bp, 'w', encoding='utf-8', newline='\n').write(json.dumps(want, indent=2) + '\n')
         if a.check:
             if np.abs(np.asarray(Image.open(kit + 'base.jpg').convert('RGB'), float) - np.asarray(Image.open(src['basecolor']).convert('RGB'), float)).mean() > 6:
                 print(f'{name}: stale'); bad += 1

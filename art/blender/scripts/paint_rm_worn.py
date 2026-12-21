@@ -232,6 +232,11 @@ def main():
     elif KIND == 'pedestal':                                       # the gold plate the engraved note lies on
         keep = ((base[..., 0] > base[..., 2] * 1.7) & (base[..., 1] > base[..., 2] * 1.4) & (mx > 0.14) & (nrm[..., 2] > 0.35)
                 & (np.abs(pos[..., 0]) < 0.36)).astype(float)
+    if KIND == 'door':                                             # the glass of it glows (not its metal rim): <name>_emissive.png
+        glass = step(blur(keep, 1.5), 0.45, 0.8) * (z > 1.0) * (z < 1.45)
+        lum = (base.mean(-1) / max(float(np.percentile(base.mean(-1)[glass > 0.5], 90)), 1e-3)).clip(0, 1)
+        save((np.array([0.22, 0.85, 0.80]) * (glass * (0.35 + 0.65 * lum))[..., None]).astype(np.float32), 'emissive')
+        print('KEEP glow', round(float(glass[ok].mean()), 4), flush=True)
     if keep.any():                                                 # (closed over its own dark details, a soft rim)
         keep = step(blur(step(blur(keep, 7), 0.10, 0.22), 2), 0.35, 0.65)
         print('KEEP', NAME, round(float(keep[ok].mean()), 4), 'x', np.round(np.percentile(pos[keep > 0.5][:, 0], (2, 98)), 2),
