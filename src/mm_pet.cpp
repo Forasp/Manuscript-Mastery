@@ -440,8 +440,8 @@ void set_down(PetState* s, int body) {
     // a physics teleport do not move a body out of a dormant room's stored record): the engine's own portal, as the
     // hands carry a hold across (mm_hands.cpp), into the keeper's room in one step, stilled
     {
-        const RoomState* rs = state_of<RoomState>(T.room, room_at(world_pos(body)));
-        game::world_teleport(item, rs && rs->root >= 0 ? rs->root : game::W_entities().parent(item), at,
+        const int br = room_at(world_pos(body));
+        game::world_teleport(item, br >= 0 && room_root(br) >= 0 ? room_root(br) : game::W_entities().parent(item), at,
                              game::W_entities().world(item).rot, false);
         it->mode = IM_FALLING;
         it->holder = -1;

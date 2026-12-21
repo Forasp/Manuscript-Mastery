@@ -325,13 +325,23 @@ u32 name_hash(const char* s) {
     return h ? h : 1u;
 }
 
+Vec3fp room_centre(int room) {
+    const RoomState* r = T.room >= 0 ? state_of<RoomState>(T.room, room) : nullptr;
+    if (r && r->centred) return Vec3fp{ milli_fp(r->centre_x), milli_fp(r->centre_y), milli_fp(r->centre_z) };
+    return world_pos(room);
+}
+int room_root(int room) {          // its root; a room on its own group (centred) is its own; a marker of a scene from before, none (-1)
+    const RoomState* r = T.room >= 0 ? state_of<RoomState>(T.room, room) : nullptr;
+    if (!r) return -1;
+    return r->root >= 0 ? r->root : r->centred ? room : -1;
+}
 int room_at(const Vec3fp& p) {
     if (T.room < 0) return -1;
     auto& comps = game::W_comps();
     for (u32 i = 0, n = comps.instance_count(u32(T.room)); i < n; ++i) {
         const int e = comps.instance_entity(u32(T.room), i);
         const auto* r = static_cast<const RoomState*>(comps.instance_state(u32(T.room), i));
-        const Vec3fp c = world_pos(e);
+        const Vec3fp c = r->centred ? Vec3fp{ milli_fp(r->centre_x), milli_fp(r->centre_y), milli_fp(r->centre_z) } : world_pos(e);
         const Vec3fp d = p - c;
         if (bliss::fp_abs(d.x) <= milli_fp(r->half_x) && bliss::fp_abs(d.y) <= milli_fp(r->half_y) &&
             bliss::fp_abs(d.z) <= milli_fp(r->half_z))
@@ -451,6 +461,8 @@ static const FieldDef ROOM_FIELDS[] = {
     { "half_z", UM(4000), UM(100), UM(200000), UM(100) },
     { "mess", 0, 0, 1000, 1000 },                 // APPENDED: a seeded run scatters this room's loose items
     { "root", -1, 0, 0, 0, bliss::FIELD_ENTITY },  // APPENDED: the room's subtree: dormant (inactive) while no body is in it
+    { "centred", 0, 0, 1000, 1000 },              // APPENDED: the box's middle is centre_x/y/z, not the object's place (room_centre)
+    { "centre_x", 0, 0, 0, 0 }, { "centre_y", 0, 0, 0, 0 }, { "centre_z", 0, 0, 0, 0 },
 };
 static const FieldDef DOOR_FIELDS[] = {
     { "door", 0, 0, 0, 0, bliss::FIELD_STRING },
@@ -653,6 +665,18 @@ static void room_start(i32 e, void* st) {
     r->room_idx = g_catalog.find_room(str_field(r->room_id));
     if (r->room_idx < 0) data_fault("%s: unknown room id \"%s\"", object_name(e), str_field(r->room_id));
     else if (g_catalog.rooms[r->room_idx].unlock < 0) r->unlocked = 1;
+}
+
+// A ROOM THE ENGINE HAS NOT STARTED (the room is its own group: MMRoom sits on the object that carries its Region, and a dormant
+// region's own components get no on_start until it wakes): the library's tick starts it, the same start, at once (room_start is
+// safe twice: its room's index, and open when it has no lock)
+void rooms_start_unstarted() {
+    if (T.room < 0) return;
+    auto& comps = game::W_comps();
+    for (u32 i = 0, n = comps.instance_count(u32(T.room)); i < n; ++i) {
+        auto* r = static_cast<RoomState*>(comps.instance_state(u32(T.room), i));
+        if (r->room_idx < 0) room_start(comps.instance_entity(u32(T.room), i), r);
+    }
 }
 
 static void lamp_start(i32 e, void* st) {
@@ -901,10 +925,10 @@ static void mm_register(bliss::ComponentSystem& cs) {
 
     ComponentTypeDef rm{};
     rm.name = "MMRoom";
-    rm.fields = ROOM_FIELDS; rm.field_count = 6;
+    rm.fields = ROOM_FIELDS; rm.field_count = 10;
     rm.state_size = sizeof(RoomState);
     rm.capacity = 32; rm.sim_hashed = true;
-    rm.on_attach = &runtime_defaults<RoomState, 6>;
+    rm.on_attach = &runtime_defaults<RoomState, 10>;
     rm.on_start = &timed_start<&room_start, BP_START_ROOM>;
     T.room = cs.register_type(rm);
 

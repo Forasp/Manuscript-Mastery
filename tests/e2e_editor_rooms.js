@@ -3,7 +3,7 @@
 // own on 127.0.0.1. Built to run in a gate: one open, no reload per room, about 5 min for all rooms.
 //
 //   1. the bliss editor (editor.html?project=ManuscriptMastery) opens the project and its default scene;
-//   2. the scene's rooms (each "Room: <name>" marker with MMRoom), BY ID, against the game's room catalogue:
+//   2. the scene's rooms (each room's group with MMRoom; a scene from before: a "Room: <name>" marker), BY ID, against the game's room catalogue:
 //      writing's rooms (<web>/../generated/writing_data/rooms.json) and the authored ones in
 //      <project>/data/rooms/*.json, test rooms ("test": true, the graybox's three, which live in graybox.bscene)
 //      left out. FAIL for a catalogue room the scene lacks and for a scene room no catalogue names;
@@ -323,13 +323,17 @@ async function serveFrom(blissDir, web, projDir) {
       const fi = (c, f) => comps.find(x => x.name === c).fields.findIndex(x => x.name === f);
       const tRoom = T('MMRoom'), tMesh = T('MeshRenderer');
       const fRoot = fi('MMRoom', 'root'), fId = fi('MMRoom', 'room_id'), fhx = fi('MMRoom', 'half_x'), fhy = fi('MMRoom', 'half_y'), fhz = fi('MMRoom', 'half_z');
+      // (the room is its own group, its box's middle authored: MMRoom centred / centre_x..z; a scene from before has neither field)
+      const fCentred = fi('MMRoom', 'centred'), fC = ['centre_x', 'centre_y', 'centre_z'].map(f => fi('MMRoom', f));
       const fVis = fi('MeshRenderer', 'visible');
       const name = e => UTF8ToString(Module._bliss_object_name(e));
       const str = i => (typeof tableStr === 'function' ? tableStr(i) : '');
       const rooms = [];
       for (let i = 0; i < Module._bliss_comp_count(tRoom); i++) {
         const e = Module._bliss_comp_instance_entity(tRoom, i);
-        const root = Module._bliss_comp_get(tRoom, e, fRoot);
+        const rootField = Module._bliss_comp_get(tRoom, e, fRoot);
+        const root = rootField > 0 ? rootField : e;                // (no root: the room's own object is its subtree)
+        const centred = fCentred >= 0 && Module._bliss_comp_get(tRoom, e, fCentred) > 0;
         let meshes = 0, objs = 0, pick = -1;
         if (root > 0 && Module._bliss_object_alive(root)) {
           const stack = [root];
@@ -344,7 +348,7 @@ async function serveFrom(blissDir, web, projDir) {
         }
         rooms.push({ marker: e, name: name(e).replace(/^Room: /, ''), id: str(Module._bliss_comp_get(tRoom, e, fId)), root,
                      rootName: root > 0 && Module._bliss_object_alive(root) ? name(root) : null, objs, meshes, pick,
-                     pos: [0, 1, 2].map(a => Module._bliss_object_get_pos_milli(e, a) / 1000),
+                     pos: centred ? fC.map(f => Module._bliss_comp_get(tRoom, e, f) / 1000) : [0, 1, 2].map(a => Module._bliss_object_get_pos_milli(e, a) / 1000),
                      half: [fhx, fhy, fhz].map(f => Module._bliss_comp_get(tRoom, e, f) / 1000) });
       }
       let ui = 0;

@@ -8626,6 +8626,7 @@ const char* world_snapshot_error() { return g_load_error; }
 int world_serialize() { return serialize_world(); }
 void world_set_uid_key_fn(const char* (*key_of)(int e)) { g_uid_key_fn = key_of; }
 void world_set_uid_alias_fn(const char* (*old_name_of)(int e, int* old_count)) { g_uid_alias_fn = old_name_of; }
+void world_set_uid_takeover_fn(const char* (*took_over)(int e, int* old_count)) { g_uid_takeover_fn = took_over; }
 const unsigned char* world_serialized() { return g_ser.data(); }
 bool world_deserialize_check(const unsigned char* bytes, int len) {
     if (!bytes || len <= 0) { ser_fail("no data"); return false; }

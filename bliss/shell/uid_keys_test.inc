@@ -16,6 +16,12 @@ const char* test_alias_of(int e, int* k) {
     *k = std::atoi(nm + 5) - 1;
     return "Book";
 }
+// the takeover: "Hall" carries what "Hall Marker" had
+const char* test_takeover_of(int e, int* k) {
+    if (std::strcmp(g_table.get_str(g_entities.name_idx(e)), "Hall")) return nullptr;
+    *k = 0;
+    return "Hall Marker";
+}
 }  // namespace
 
 static int uid_keys_test() {
@@ -127,6 +133,75 @@ static int uid_keys_test() {
         if (x_of(renamed[1]) != 60 || x_of(renamed[0]) != 1 || x_of(renamed[2]) != 3) return fail("a rename: the old id did not find \"Book 2\"");
     }
     std::printf("uid-keys: a save from before a rename finds the renamed object through its old name and count (the alias)\n");
+    // ---- 5. a TAKEOVER: roots "Hall" and "Hall Marker" saved; built again, "Hall" carries the marker's RigidBody and the marker is gone ----
+    {
+        struct Two { i32 hall = -1, kid = -1, marker = -1; };
+        auto make = [&](bool marker, bool body_on_hall) {
+            Two t;
+            g_test_keys.clear();
+            scene_new("Keys");
+            auto root = [&](const char* nm, int x) {
+                const i32 r = g_entities.create(EntityPool::ROOT);
+                g_entities.set_name_idx(r, g_table.add_str(nm));
+                g_entities.local(r).pos = { fp::from_int(x), fp_zero, fp_zero };
+                g_comps.attach(u32(T_COLLIDER), r);
+                return r;
+            };
+            t.hall = root("Hall", 1);
+            t.kid = g_entities.create(t.hall);
+            g_entities.set_name_idx(t.kid, g_table.add_str("Lectern"));
+            if (body_on_hall) g_comps.attach(u32(T_RIGIDBODY), t.hall);
+            if (marker) { t.marker = root("Hall Marker", 5); g_comps.attach(u32(T_RIGIDBODY), t.marker); }
+            g_entities.update_world();
+            world_set_uid_key_fn(nullptr);
+            scene_finish();
+            g_engine.reset_sim();
+            return t;
+        };
+        auto col = [&](i32 e) { return static_cast<ColliderState*>(g_comps.state(u32(T_COLLIDER), e)); };
+        auto rb = [&](i32 e) { return static_cast<RigidBodyState*>(g_comps.state(u32(T_RIGIDBODY), e)); };
+        auto name_of = [&](i32 e) { return std::string(g_table.get_str(g_entities.name_idx(e))); };
+        auto load_as = [&](const std::vector<u8>& s, bool hook) {
+            world_set_uid_takeover_fn(hook ? &test_takeover_of : nullptr);
+            const bool ok = load(s);
+            world_set_uid_takeover_fn(nullptr);
+            return ok;
+        };
+        // the old save: both changed, the marker moved, switched off and renamed too; Hall names it in a saved reference
+        Two w = make(true, false);
+        col(w.hall)->allow_overlap = 500;
+        col(w.hall)->contacts[0] = w.marker;
+        col(w.hall)->contact_count = 1;
+        col(w.marker)->allow_overlap = 1000;
+        rb(w.marker)->settle_wait = 77;
+        g_entities.local(w.marker).pos.x = fp::from_int(70);
+        g_entities.set_active(w.marker, false);
+        g_entities.update_world();
+        const std::vector<u8> both = ser();
+        w = make(true, false);
+        rb(w.marker)->settle_wait = 77;
+        bliss_object_destroy(w.marker);
+        const std::vector<u8> removed = ser();
+        // (without the hook the component's state is lost: what the hook is for)
+        Two n = make(false, true);
+        if (!load_as(both, false) || rb(n.hall)->settle_wait == 77) return fail("a takeover: the state came with no hook set");
+        n = make(false, true);
+        if (!load_as(both, true)) return fail("a takeover: the save did not load");
+        if (rb(n.hall)->settle_wait != 77) return fail("a takeover: the moved component's state did not arrive");
+        if (col(n.hall)->allow_overlap != 500) return fail("a takeover: the survivor's own record did not win");
+        if (col(n.hall)->contact_count != 1 || col(n.hall)->contacts[0] != n.hall) return fail("a takeover: a saved reference to the gone object did not find the survivor");
+        if (x_of(n.hall) != 1 || !g_entities.active_self(n.hall) || name_of(n.hall) != "Hall" || g_entities.parent(n.hall) != EntityPool::ROOT)
+            return fail("a takeover: the gone object's placement was laid on the survivor");
+        n = make(false, false);                               // a type the survivor does not have: not attached
+        if (!load_as(both, true) || g_comps.has(u32(T_RIGIDBODY), n.hall)) return fail("a takeover: attached a type the survivor does not have");
+        n = make(false, true);                                // the gone object removed in the save: the survivor and its child stay
+        if (!load_as(removed, true) || !g_entities.is_object(n.hall) || !g_entities.is_object(n.kid) || x_of(n.hall) != 1)
+            return fail("a takeover: the gone object's removal was done to the survivor");
+        n = make(true, false);                                // the object still in the build: nothing is taken over
+        if (!load_as(both, true) || rb(n.marker)->settle_wait != 77 || x_of(n.marker) != 70 || g_comps.has(u32(T_RIGIDBODY), n.hall))
+            return fail("a takeover: taken from an object still in the build");
+    }
+    std::printf("uid-keys: a takeover lays a gone sibling's component state on its survivor, and nothing else of it\n");
     world_set_uid_key_fn(nullptr);
     std::printf("uid-keys OK\n");
     return 0;

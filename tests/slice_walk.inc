@@ -252,7 +252,8 @@ static void house_walk() {
         int most = 0;
         const char* why = "";
         bool known = false;
-        for (const auto& k : KNOWN) if (!std::strcmp(k.room, room)) { most = k.most; why = k.why; known = true; }
+        const auto bare = [](const char* s) { return std::strncmp(s, "Room: ", 6) ? s : s + 6; };   // (the room's group, or a marker before)
+        for (const auto& k : KNOWN) if (!std::strcmp(bare(k.room), bare(room))) { most = k.most; why = k.why; known = true; }
         std::printf("walk: %s, in by %s: %d places, %d doors, %d things cut off%s%s\n", room, visit.by.c_str(), int(places.size()), int(doors.size()), cut, (cut || narrow) && known ? " -- known: " : "", (cut || narrow) && known ? why : "");
         std::fflush(stdout);
         CHECK(!door_cut);

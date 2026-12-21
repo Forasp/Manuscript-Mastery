@@ -257,14 +257,14 @@ const median = a => { const s = a.filter(Number.isFinite).sort((x, y) => x - y);
     const names = await page.evaluate(() => window.__lk.names);
     const AMB = names.indexOf('ambience'), MUS = names.indexOf('music');
     const pl = (await game.ids(page, ['Librarian'])).Librarian;
-    // every room's marker, in authoring order
+    // every room (its MMRoom: the room's own group, or a "Room: <name>" marker in a scene from before), in authoring order
     const rooms = await page.evaluate(() => {
-      const out = [];
-      for (let e = 0; e <= Module._bliss_high_index(); e++) {
-        const n = UTF8ToString(Module._bliss_object_name(e));
-        if (n.startsWith('Room: ')) out.push({ e, name: n.slice(6) });
+      const out = [], c = COMPID.MMRoom;
+      for (let i = 0, n = Module._bliss_comp_count(c[0]); i < n; i++) {
+        const e = Module._bliss_comp_instance_entity(c[0], i);
+        out.push({ e, name: UTF8ToString(Module._bliss_object_name(e)).replace(/^Room: /, '') });
       }
-      return out;
+      return out.sort((a, b) => a.e - b.e);
     });
     console.log(`  ${rooms.length} rooms; buses ${names.join(', ')}; tolerance ±${TOL} LU of the median`);
     const measure = async () => {
