@@ -93,6 +93,9 @@ struct ItemDef {
     // (fact_hash), so a condition, rule or puzzle naming the book finds its PRIMARY volume (find_item); 0 = not a volume
     uint32_t book_hash = 0;
     bool primary = false;
+    // data "unwritten" (writing SCHEMA `unwritten`: Reaction Mass's chapters not yet written): a volume with no text; the
+    // reading view shows shifting symbols in its place
+    bool unwritten = false;
     uint32_t set_id = 0;               // which set (fact_hash of data "set": {id}), 0 none: Novel fetches the next
     bool secret = false;               // data "secret": a hidden thing Novel's nose finds (musings are, always)
     // data "turned" (writing SCHEMA): what it is in a turn begun at a Turning (flag turned): the letter in the rack is
@@ -134,6 +137,8 @@ struct RoomDef {
     uint8_t strata_mask = 0x0F;
     int32_t special_store = -1;    // the room that keeps its scrolls and tablets (writing: special_storage_for), -1 its own
     bool test = false;             // data "test" (the graybox rooms): never part of the library
+    bool bonus = false;            // data "bonus" (Reaction Mass): a room of its own, with its own %, outside the house's
+                                   // count: not in the house so far, the thresholds that read it, or the library complete
     int32_t unlock = -1;           // condition root; -1 = open from the start
     Amounts unlock_cost;           // spent when it unlocks (the unlock waits until affordable)
     int32_t renown_per_milestone[4] = { 1, 1, 2, 4 };   // reaching 25 / 50 / 75 / 100 %

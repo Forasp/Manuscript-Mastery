@@ -544,6 +544,7 @@ bool load_items(Catalog& cat, const JDoc& d, const JVal* arr, bool books, char* 
         }
         if (*d.str(c, "book")) { it.book_hash = fact_hash(d.str(c, "book")); it.primary = d.flag(c, "primary", false); }
         it.secret = d.flag(c, "secret", false);
+        it.unwritten = d.flag(c, "unwritten", false);
         it.bulky = d.flag(c, "bulky", false);
         if (!hold_parse(d.str(c, "hold"), &it.hold)) { std::snprintf(err, 256, "%s: hold is thin, small, fist, flat or wide", it.id); return false; }
         it.no_drop_cap = !d.flag(c, "drop_cap", true);
@@ -700,6 +701,7 @@ bool load_rooms(Catalog& cat, const JDoc& d, const JVal* arr, char* err) {
         r.name_id = cat.names.intern(r.id);
         if (d.get(c, "optional")) { std::snprintf(err, 256, "room %s: no room is optional (design ruling, 2026-11-27: the Lodestone Stack is required)", r.id); return false; }
         r.test = d.flag(c, "test", false);
+        r.bonus = d.flag(c, "bonus", false);
         // special storage (keepers-order rule 2): the rooms it serves send it their scrolls and tablets;
         // the index lists rooms in order, so the rooms it serves are already loaded
         for (const JVal* k = d.first(d.get(c, "special_storage_for")); k; k = d.next(k)) {

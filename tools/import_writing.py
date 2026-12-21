@@ -201,6 +201,8 @@ def cut_volumes(b, whole, vols, notes):
         item['weight'] = round(max(0.25, mass / max(1, int(v.get('parts', 1)))), 3)   # a small book; lighter spins out in the engine
         if whole.get('read_yield'):                   # reading the whole book pays what it did: shared across its volumes
             item['read_yield'] = {k: max(1, round(n / max(1, int(v.get('parts', 1))))) for k, n in whole['read_yield'].items()}
+        if v.get('unwritten'):                        # not yet written (Reaction Mass): no text; the game shows shifting symbols
+            item['unwritten'] = True
         if v.get('teaches'):
             item['teaches'] = list(v['teaches'])
         if v.get('clues'):
@@ -269,6 +271,8 @@ def main():
             room['special_storage_for'] = list(r['special_storage_for'])   # keepers-order rule 2: their scrolls and tablets
         if r.get('roles'):
             room['roles'] = r['roles']
+        if r.get('bonus'):
+            room['bonus'] = True         # a room off the house's count: its own %, never the house's or the ending's
         if r.get('post_game'):
             room['unlock'] = {'ending': 'any'}   # the epilogue wing (GDD 6.1): it opens after any ending
         rooms.append(room)
