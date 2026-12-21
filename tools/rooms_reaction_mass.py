@@ -50,12 +50,14 @@ PORTRAITS = {'Baldr': 'Baldr', 'Skadi': 'Skadi', 'Loki': 'Loki', 'Mimir': 'Mimir
 RESTYLE = {
     'SM_Wall_Plaster_4m_6': {'mr': {'material': 'RM_Concrete'}},
     'SM_Wall_Plaster_2m_Tall': {'mr': {'material': 'RM_Concrete'}},
-    # the door's surround in the walls' concrete, its leaves in the alcove door's gunmetal, its sill, iron and plate their own (the
-    # author on v0.1.23: "the door back to the other room is missing visually": every part of it had taken the concrete)
-    'SM_Wall_Portal_P1_4m': {'mr': {'material': 'RM_Concrete'}, 'part_mr': {'SM_Wall_Portal_P1_4m-1': {'material': 'SM_RM_Door_D1'},
-                                                                             'SM_Wall_Portal_P1_4m-2': {'material': ''},
-                                                                             'SM_Wall_Portal_P1_4m-3': {'material': ''},
-                                                                             'SM_Wall_Portal_P1_4m-4': {'material': ''}}},
+    # THE DOOR'S WALL. Its leaves are no part of their own: they are flat panels in the wall's main part (x +-1.2, 0 to 3.4 m, 13 cm
+    # out), so they take the wall's concrete whatever the other parts wear (fp-tests' picture of #288: a door that read as wall).
+    # way_out() hangs two real leaves over them. Part 1 is the panelling beside it, 2 the surround and its lintel, 3 the house's
+    # strap hinges and 4 its name plate (both left out: the hinges would come through the leaves, the sign takes the plate's place)
+    'SM_Wall_Portal_P1_4m': {'mr': {'material': 'RM_Concrete'}, 'part_mr': {'SM_Wall_Portal_P1_4m-1': {'material': 'RM_Gunmetal'},
+                                                                             'SM_Wall_Portal_P1_4m-2': {'material': 'RM_Gunmetal'},
+                                                                             'SM_Wall_Portal_P1_4m-3': {'visible': 0},
+                                                                             'SM_Wall_Portal_P1_4m-4': {'visible': 0}}},
     'SM_Floor_Stone_4m': {'mr': {'material': 'RM_DeckPlate'}},
     'SM_Ceiling_Limewash_4m': {'mr': {'material': 'RM_CeilingPanel'}},
 }
@@ -189,22 +191,40 @@ def build(S, R, bays, slots, books, special):
         px, py, _ = R.L['pieces'][li]['pos']
         R.piece('SM_RM_RingLight', 'Ring of Light', R.E(px, py, CEILING - 0.02), 0, colliders=False, mr={'cast_shadows': 0})   # (2 cm under: not in the ceiling's plane)
     print(f'  {ROOM}: {len(cases)} cases, {ribs} buttresses, {len(wings)} portraits, {2 * len(wings)} light bars')
-    # THE WAY OUT, LIT (a sign over the alcove door, readable across the hub): the plaque part, 2.5 times its size, 3.6 m up
-    for q in R.L['pieces']:
-        if q['mesh'] == 'SM_Wall_Portal_P1_4m':                  # (the door's wall: its middle, in the wall's thickness)
-            x, y, _ = q['pos']
-            fx, fy = math.sin(math.radians(q['yaw'])), -math.cos(math.radians(q['yaw']))   # into the room
-            s, lift, proud = 2.5, 2.31, 0.406                    # (the plaque's middle on its case: 2.31 m up, 0.406 m out)
-            at_ = (x + fx * (T_WALL / 2 + 0.01 - s * proud), y + fy * (T_WALL / 2 + 0.01 - s * proud), 3.6 - s * lift)
-            S.obj('Sign: The Way Out', R.E(*at_), {'MeshRenderer': {'mesh': 'SM_RM_Bookcase-3', 'material': 'RM_Sign_Vestibule',
-                                                                    'scale_x': s, 'scale_y': s, 'scale_z': s, 'cast_shadows': 0}},
-                  parent=R.root, yaw=q['yaw'])
+    way_out(S, R)
     R.fill_lamps_unshadowed = True                     # (its strips and ring light the walls evenly: their shadows broke them into blocks)
     R.own_light_colours = True                         # (its lamps in the layout's cold colours, not the house's amber)
     R.lights({})
     R.restyle = RESTYLE
     R.portals({f'{ROOM}.entrance': 'The Door to the Vestibule (Reaction Mass)'})
     R.build_rest()
+
+
+def way_out(S, R):
+    """The door back to the Vestibule, and the lit sign over it, both read from across the hub (the author on v0.1.23: "the door
+    back to the other room is missing visually")."""
+    for q in R.L['pieces']:
+        if q['mesh'] != 'SM_Wall_Portal_P1_4m':
+            continue
+        x, y, _ = q['pos']                                       # the wall's middle, in its thickness
+        a = math.radians(q['yaw'])
+        fx, fy, rx, ry = math.sin(a), -math.cos(a), math.cos(a), math.sin(a)      # into the room; along the wall
+        # two of art's worn doors, 1.19 x 2.39 m from their hinge edge, drawn up to the opening's 1.2 x 3.4: 17 cm out, over the
+        # wall's own flat panels (13 cm) and back from the surround's face (27 cm). The second is turned about, so they meet
+        for hinge, turn in ((-1.2, 0), (1.2, 180)):
+            S.obj('Way Out Leaf', R.E(x + rx * hinge + fx * 0.18, y + ry * hinge + fy * 0.18, 0.0),
+                  {'MeshRenderer': {'mesh': 'SM_RM_Door_D1_T', 'scale_x': 1.005, 'scale_y': 3.4 / 2.39, 'cast_shadows': 0}},
+                  parent=R.root, yaw=q['yaw'] + turn)
+            # (and a dark slab behind each, its face 15 cm out: the leaves' worn outline let the wall's pale panel show round them)
+            S.obj('Way Out Backing', R.E(x + rx * hinge + fx * 0.11, y + ry * hinge + fy * 0.11, 0.0),
+                  {'MeshRenderer': {'mesh': 'SM_PortalDoor_Leaf_L-1', 'material': 'RM_Gunmetal', 'scale_x': 1.008, 'cast_shadows': 0}},
+                  parent=R.root, yaw=q['yaw'] + turn)
+        # the sign: the case's plaque part (its middle 2.31 m up and 0.406 m out from its origin) at 2.5 times its size, on the
+        # lintel's face. The lintel stands 31 cm out and its keystone 39: the sign sat 16 cm out, inside it, and never showed
+        s, up, out = 2.5, 3.7, 0.45
+        S.obj('Sign: The Way Out', R.E(x + fx * (out - s * 0.406), y + fy * (out - s * 0.406), up - s * 2.31),
+              {'MeshRenderer': {'mesh': 'SM_RM_Bookcase-3', 'material': 'RM_Sign_Vestibule', 'scale_x': s, 'scale_y': s, 'scale_z': s,
+                                'cast_shadows': 0}}, parent=R.root, yaw=q['yaw'])
 
 
 def FLOORS(rooms):

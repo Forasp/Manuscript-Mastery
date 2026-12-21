@@ -1,0 +1,29 @@
+{
+  "colliders": 1,
+  "source": "model.glb",
+  "origin": "authored",
+  "scale": 1.0,
+  "list": [
+    {
+      "name": "COL_RM_Door_D1_T",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.59328,
+        1.194168,
+        0.040177
+      ],
+      "pos": [
+        -0.59328,
+        1.194168,
+        -0.000361
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  ]
+}
