@@ -788,7 +788,7 @@ class Bays:
                     else:
                         if k >= len(these):
                             break
-                        t = book_thickness(these[k])
+                        t = pack_thickness(these[k])
                         if cursor - t < end - 1e-6:
                             break                             # the row is full: on to the next
                         local = (round(cursor - t / 2, 4), r['top'], z_mid)
@@ -807,11 +807,11 @@ class Bays:
                                                'radius': round(pitch * 0.6, 3), **slot_clear(r, lay, packed, pitch)}},
                         parent=ref, yaw=0)
                     if packed:
-                        cursor -= book_thickness(these[k]) + gap
+                        cursor -= pack_thickness(these[k]) + gap
                     k += 1
                 if packed:                                    # more volumes than the row's own slot count could still fit
-                    while k < len(these) and cursor - book_thickness(these[k]) >= end - 1e-6:
-                        t = book_thickness(these[k])
+                    while k < len(these) and cursor - pack_thickness(these[k]) >= end - 1e-6:
+                        t = pack_thickness(these[k])
                         runv, ordv = next_slot(these[k])
                         obj('Shelf Slot', (round(cursor - t / 2, 4), r['top'], z_mid),
                             {'MMSlot': {'rule': rule(slot_form(these[k], form_key)), 'run': runv, 'order': ordv,
@@ -1149,10 +1149,50 @@ def call_parts(call):
     return p[0], p[1], p[2], (p[3] if len(p) > 3 else '')
 
 
-def call_key(b):
+STRATA = {'0': 0, 'I': 1, 'II': 2, 'III': 3, 'IV': 4}
+
+
+def shelf_key(b):
+    """A book's place in the Keeper's Order exactly as the game ranks a run's books (src/logic/keepers_order.cpp
+    shelf_order_cmp; call_parse): stratum, class, division -- one digit is tens, "6.7" is 70 and comes after "6.69" --
+    then in Strata II and III the divergence year (a book with none first), the three-letter mark, the volume.
+    THE GAME HOMES A RUN'S BOOKS BY THIS RANK (#279): a run laid out in any other order sent books home to places packed
+    for others' thicknesses, and on a full row they stood into each other (1,861 neighbours in the house on main)."""
     s, cd, mark, form = call_parts(b['call'])
-    c, d = cd.split('.')
-    return (int(c), int(d), mark, form, int((b.get('set') or {}).get('index', 0)), b['id'])
+    s = s.rstrip('h')
+    c, _, d = cd.partition('.')
+    div = (int(d[0]) * 10 + (int(d[1]) if len(d) > 1 else 0)) if d else 0
+    has_div = 'divergence' in b and s in ('II', 'III')
+    return (STRATA.get(s, 9), int(c), div, 1 if has_div else 0, int(b['divergence']) if has_div else 0, mark.upper(),
+            int((b.get('set') or {}).get('index', 0)))
+
+
+def call_key(b):
+    """The order a run's books are laid in: the game's (shelf_key); books the game cannot tell apart (the same key) by id,
+    each laid as wide as the widest of them (pack_thickness), so whichever the game sends to which place, it fits."""
+    return shelf_key(b) + (b['id'],)
+
+
+TIE_W = {}            # book id -> the widest thickness among the books of its room with the same shelf_key (pack_thickness)
+
+
+def ties_measure(books_by_room):
+    """TIE_W for every room's books (#279)."""
+    groups = {}
+    for books in books_by_room.values():
+        for b in books:
+            if b.get('call'):                         # (a document or a thing: no call number, no place in a run)
+                groups.setdefault((b.get('room'), shelf_key(b)), []).append(b)
+    for g in groups.values():
+        if len(g) > 1:
+            w = max(book_thickness(x) for x in g)
+            for x in g:
+                TIE_W[x['id']] = w
+
+
+def pack_thickness(b):
+    """How much row a book's place is given: its own thickness, or the widest of the books it ties with (#279)."""
+    return max(book_thickness(b), TIE_W.get(b['id'], 0.0))
 
 
 ORD = ['first', 'second', 'third', 'fourth', 'fifth', 'sixth', 'seventh', 'eighth', 'ninth', 'tenth', 'eleventh']
@@ -1539,8 +1579,8 @@ def row_gap(books, k, width):
     the row's end with some of its volumes on it; then the widest of 3 and 2 mm at which all of them stand on this row."""
     def fits(g):
         used, n = 0.0, k
-        while n < len(books) and used + book_thickness(books[n]) <= width + 1e-6:
-            used += book_thickness(books[n]) + g
+        while n < len(books) and used + pack_thickness(books[n]) <= width + 1e-6:
+            used += pack_thickness(books[n]) + g
             n += 1
         return n
     n = fits(0.004)
@@ -1558,10 +1598,12 @@ def row_gap(books, k, width):
 def book_thickness(b):
     """How much shelf a book takes standing spine out (metres): its binding's thickness class, its painted cover's
     blank, or its form's blank."""
+    # (the mesh place_book gives it, chosen the same way: #279, a volume in its binding laid as thick as a display board
+    #  it never wears stood 4 mm into its neighbours)
+    if b['id'] in BINDINGS and BINDINGS[b['id']]['mesh'] in KIT and not (b['id'] in DISPLAY and DISPLAY[b['id']]['mesh'] in KIT):
+        return int(BINDINGS[b['id']]['mesh'].rsplit('_', 1)[1]) / 1000.0
     if b['id'] in DISPLAY and DISPLAY[b['id']].get('mesh') in BLANK_HALF:
         return book_axes(DISPLAY[b['id']]['mesh'])[0][0] * 2
-    if b['id'] in BINDINGS and BINDINGS[b['id']]['mesh'] in KIT:
-        return int(BINDINGS[b['id']]['mesh'].rsplit('_', 1)[1]) / 1000.0
     cv = COVERS.get(b['id'])
     if cv and cv.get('mesh') in BLANK_HALF:
         return book_axes(cv['mesh'])[0][0] * 2
@@ -2198,6 +2240,7 @@ def decal(name, pos, rot, material, variant, size, mode=0, opacity=0.85, parent=
 
 
 def build(books_by_room, spec):
+    ties_measure(books_by_room)
     bays = Bays(spec)
     rng = random.Random(1925)
     slots = bays.world
