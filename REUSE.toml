@@ -139,9 +139,17 @@ SPDX-FileCopyrightText = ["2010, j. 'mach' wust, with Reserved Font Name Unifrak
 SPDX-License-Identifier = "OFL-1.1"
 
 # ---- Reaction Mass: a novel by Timothy Powell, all rights reserved (NOT CC BY-NC) ----------------
-# The text of the Reaction Mass room's books. Last, so it wins over the default above.
+# The text of the Reaction Mass room's books, and the author's character images on its portraits. Last, so it wins over
+# the default above.
 [[annotations]]
-path = ["writing/books/reaction-mass/reaction-mass-*.yaml", "writing/books/reaction-mass/NOTICE.md"]
+path = ["writing/books/reaction-mass/reaction-mass-*.yaml", "writing/books/reaction-mass/NOTICE.md", "project/assets/RM_Portrait_*.jpg"]
+precedence = "override"
+SPDX-FileCopyrightText = "2024-2026 Timothy Powell"
+SPDX-License-Identifier = "LicenseRef-AllRightsReserved"
+
+# The Reaction Mass chapter plaques: the author's chapter titles, set in amber glass (art/tools/rm_plaques.py makes them)
+[[annotations]]
+path = ["project/assets/RM_Plaque_*.png"]
 precedence = "override"
 SPDX-FileCopyrightText = "2024-2026 Timothy Powell"
 SPDX-License-Identifier = "LicenseRef-AllRightsReserved"

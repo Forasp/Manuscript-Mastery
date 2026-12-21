@@ -96,7 +96,11 @@ ROOM_MOODS = {
     'loop-stack': {'grade_r': 1.35, 'grade_g': 1.08, 'grade_b': 0.6, 'ambient': 1, 'floor_r': 0.23, 'floor_g': 0.165, 'floor_b': 0.06,
                    'exposure': 1.15},
     'lodestone-stack': {'grade_r': 1, 'grade_g': 0.6, 'grade_b': 1.45, 'ambient': 1, 'floor_r': 0.13, 'floor_g': 0.055, 'floor_b': 0.19,
-                        'exposure': 1.1, 'fog_r': 0.08, 'fog_g': 0.035, 'fog_b': 0.12, 'fog_density': 0.012}}
+                        'exposure': 1.1, 'fog_r': 0.08, 'fog_g': 0.035, 'fog_b': 0.12, 'fog_density': 0.012},
+    # (the lead on 282's pictures, 2026-12-21: "the whole room reads warm tan", the concepts are cold grey and off-white with
+    #  amber only in the lamps): Reaction Mass cooled, a touch darker, its floor's bounce grey-blue
+    'reaction-mass': {'grade_r': 0.8, 'grade_g': 0.9, 'grade_b': 1.08, 'ambient': 1.15, 'floor_r': 0.085, 'floor_g': 0.095, 'floor_b': 0.115,
+                      'exposure': 0.92, 'fog_r': 0.06, 'fog_g': 0.07, 'fog_b': 0.085, 'fog_density': 0.008}}
 DOORS = {}
 # art's document sheets' sizes (art/textures/props/documents.json: id -> size_m [w, h, t])
 try:
@@ -311,7 +315,7 @@ class Room:
             c.update(comps)
         obj(name, pos, c, parent=parent or self.root, ref=ref, yaw=yaw, active=active)
         for i, part in enumerate(k['parts'][1:], 1):
-            obj(f'~{i}', (0, 0, 0), {'MeshRenderer': dict({'mesh': part}, **(mr or {}), **((part_mr or {}).get(part, {})))},
+            obj(f'~{i}', (0, 0, 0), {'MeshRenderer': dict({'mesh': part}, **dict(mr or {}, **((part_mr or {}).get(part, {}))))},
                 parent=ref)   # a part: one shared name
         if colliders == 'box' and mesh in CARCASS:
             # a bookcase nobody shelves into (free capacity): no proxy per board; its carcass joins the
@@ -463,8 +467,11 @@ class Room:
                 for centre, (hx, hy, hz) in trims:
                     obj(f'{self.title} Wall Collider', centre, {'Collider': {'shape': 1, 'half_x': hx, 'half_y': hy, 'half_z': hz}},
                         parent=self.root, yaw=p['yaw'])
+            # A ROOM RESTYLED (Reaction Mass, 2026-12-20): a room may draw a kit mesh with another material, `restyle` = {mesh:
+            # {'mr': MeshRenderer fields, 'part_mr': {part: fields}}}; no other room sets it, so every other room draws as before
+            rs = getattr(self, 'restyle', {}).get(mesh) or {}
             ref = self.piece(mesh, f'{self.title} {label}' + (f' {counts[mesh]}' if named else ''), pos, p['yaw'], colliders=colliders,
-                             mr=no_shadow)
+                             mr=dict(no_shadow or {}, **rs.get('mr', {})) or None, part_mr=rs.get('part_mr'))
             zone = REVERB_ZONES.get(mesh)
             if zone and HAS_REVERB:                 # an alcove, a carrel: a small room inside the room (the smallest zone wins)
                 obj('Reverb', zone['at'], {'AudioReverb': zone['reverb']}, parent=ref)
@@ -550,6 +557,8 @@ class Room:
                 note = l.get('note', '')
                 lt = {'intensity': ROOM_LAMP_INTENSITY.get(self.id, l.get('intensity', 2.2)), 'range': l.get('range', 6),
                       'flicker': l.get('flicker', 0.2)}
+                if getattr(self, 'own_light_colours', False):   # (a room whose lamps are its own colour, not the house's
+                    lt.update(col_r=rgb[0], col_g=rgb[1], col_b=rgb[2])   #  oil-lamp amber: Reaction Mass's cold light)
                 name = None
                 for key, nm in named.items():
                     if key != '*' and key in note:

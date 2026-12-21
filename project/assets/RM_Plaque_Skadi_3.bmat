@@ -1,0 +1,29 @@
+{
+  "bmat": 1,
+  "base_color": [
+    1.0,
+    1.0,
+    1.0
+  ],
+  "base_map": "RM_Plaque_Skadi_3.png",
+  "normal_map": "",
+  "normal_scale": 1.0,
+  "orm_map": "",
+  "roughness": 0.35,
+  "metallic": 0.0,
+  "occlusion_strength": 1.0,
+  "emissive": [
+    1.0,
+    1.0,
+    1.0
+  ],
+  "emissive_strength": 1.5,
+  "emissive_map": "RM_Plaque_Skadi_3.png",
+  "uv_scale": [
+    1,
+    1
+  ],
+  "wrap": "clamp",
+  "source": "Reaction Mass: the plaque of Skadi 3 (art rm_plaques.py)",
+  "cast_shadows": false
+}

@@ -572,6 +572,8 @@ def main():
         return {f: str(e[f]) for f in ('name', 'examine') if e and e.get(f)}
     looks['props'] = {m: _look(e) for m, e in (lk.get('props') or {}).items()}
     looks['props_by_room'] = {r: {m: _look(e) for m, e in (ms or {}).items()} for r, ms in (lk.get('props_by_room') or {}).items()}
+    # a thing by its object's own name (look-texts `objects`: Reaction Mass's portraits): read as the staged cards are
+    looks.setdefault('cards', {}).update({str(k): _look(e) for k, e in (lk.get('objects') or {}).items()})
     if any(looks.values()):
         for k in ('puzzles', 'items'):
             for i, e in looks[k].items():
