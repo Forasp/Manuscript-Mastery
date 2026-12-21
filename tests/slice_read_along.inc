@@ -90,6 +90,39 @@ static void read_along_check() {
     ticks(2);
     CHECK_EQ(P(g_pl)->reading, A);
     CHECK(!read_along(P(g_pl), g_pl, -dir));
+    // ---- THE READING VIEW'S KEYS (the director, 2026-12-20: the plate stays up while a book is open, with next/previous page/book):
+    //      what the plate says Z and X do is what they do: a page while there is a spread that way, else the book along the row, else none
+    {
+        char k[192];
+        const auto keys = [&](int page, int pages, int step, bool pb, bool nb, bool hard) {
+            reading_keys_line(k, int(sizeof(k)), page, pages, step, pb, nb, hard);
+            return std::string(k);
+        };
+        const auto is = [](const std::string& got, const char* want) {
+            if (got != want) std::printf("  plate keys: \"%s\", want \"%s\"\n", got.c_str(), want);
+            return got == want;
+        };
+        // a ten-page book of spreads, alone on its row: the first spread, a middle one, the last
+        CHECK(is(keys(0, 10, 2, false, false, false), "[X] next page   [F] close"));
+        CHECK(is(keys(4, 10, 2, false, false, false), "[Z] previous page   [X] next page   [F] close"));
+        CHECK(is(keys(8, 10, 2, false, false, false), "[Z] previous page   [F] close"));
+        CHECK(is(keys(8, 9, 2, false, false, false), "[Z] previous page   [F] close"));     // (an odd count: its last spread)
+        // in a row: at the first spread Z is the book before, at the last X the book after; a middle spread still turns pages
+        CHECK(is(keys(0, 10, 2, true, true, false), "[Z] previous book   [X] next page   [F] close"));
+        CHECK(is(keys(4, 10, 2, true, true, false), "[Z] previous page   [X] next page   [F] close"));
+        CHECK(is(keys(8, 10, 2, true, true, false), "[Z] previous page   [X] next book   [F] close"));
+        CHECK(is(keys(0, 2, 2, true, true, false), "[Z] previous book   [X] next book   [F] close"));  // (one spread)
+        // a scroll (one page at a time), and Hard's pin
+        CHECK(is(keys(2, 3, 1, false, true, false), "[Z] previous page   [X] next book   [F] close"));
+        CHECK(is(keys(1, 3, 1, false, false, true), "[Z] previous page   [X] next page   [F] close   [P] pin a passage"));
+        // on this row, by the step itself: A at its end one way, C at the other; the book in the middle has both
+        const auto along = [&](int e, int d) { return shelf_row_step(e, d) >= 0; };
+        const int lo = dir > 0 ? A : C, hi = dir > 0 ? C : A;               // (Z is -1, X is +1)
+        CHECK(is(keys(0, 2, 2, along(lo, -1), along(lo, 1), false), "[X] next book   [F] close"));
+        CHECK(is(keys(0, 2, 2, along(B, -1), along(B, 1), false), "[Z] previous book   [X] next book   [F] close"));
+        CHECK(is(keys(0, 2, 2, along(hi, -1), along(hi, 1), false), "[Z] previous book   [F] close"));
+        std::printf("  read along: the plate now: \"%s\"\n", play::reading_keys_now());
+    }
     // the books stay where they stand: each in its place, none in the hands
     CHECK_EQ(I(A)->slot, row[0]);
     CHECK_EQ(I(B)->slot, row[2]);

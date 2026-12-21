@@ -45,15 +45,17 @@ MAX_FILE = 25 * 1024 * 1024   # Cloudflare: 25 MiB a file; a file of exactly 25 
 MAX_FILES = 90_000            # under the 100,000 cap, with room to spare
 FORBIDDEN_EXT = {'.map', '.blend', '.blend1', '.psd', '.kra', '.xcf'}
 # keys that would give the Worker more code or a metered resource
-FORBIDDEN_CONFIG = ['exports', 'triggers', 'domains', 'routes',
+FORBIDDEN_CONFIG = ['triggers', 'domains', 'routes',
                     'r2', 'kv', 'd1', 'durableObjects', 'queues', 'ai', 'hyperdrive', 'containers',
                     'logpush', 'tailConsumers', 'placement', 'unsafe']
-# the one piece of code the site Worker may run (docs/metrics.md), exactly as the config must say it
+# the one piece of code the site Worker may run (docs/metrics.md, docs/multiplayer.md), exactly as the config must say it
 ALLOWED_CODE = [
     (r'entrypoint\s*:\s*"\./api\.js"\s*,', 'entrypoint must be "./api.js"'),
     (r'env\s*:\s*\{\s*PLAY\s*:\s*bindings\.analyticsEngineDataset\(\s*\{\s*name\s*:\s*"mm_play"\s*\}\s*\)\s*,?\s*\}',
      'env must hold only PLAY: bindings.analyticsEngineDataset({ name: "mm_play" })'),
     (r'runWorkerFirst\s*:\s*\[\s*"/api/\*"\s*\]', 'runWorkerFirst must be ["/api/*"]'),
+    (r'exports\s*:\s*\{\s*SignalRoom\s*:\s*exports\.durableObject\(\s*\{\s*storage\s*:\s*"sqlite"\s*\}\s*\)\s*,?\s*\}',
+     'exports must hold only SignalRoom: exports.durableObject({ storage: "sqlite" })'),
 ]
 
 
@@ -160,16 +162,18 @@ def main(argv):
         code = re.sub(r'//[^\n]*', '', src)
         for key in FORBIDDEN_CONFIG:
             if re.search(r'\b' + re.escape(key) + r'\s*:', code):
-                problems.append(f'{config}: "{key}" is set (only api.js and its one binding may run)')
+                problems.append(f'{config}: "{key}" is set (only api.js, its one binding and its one export may run)')
         for pattern, why in ALLOWED_CODE:
             if not re.search(pattern, code):
                 problems.append(f'{config}: {why}')
         # exactly one entrypoint, one env and one binding
-        for key, n in (('entrypoint', 1), ('env', 1), ('runWorkerFirst', 1)):
+        for key, n in (('entrypoint', 1), ('env', 1), ('runWorkerFirst', 1), ('exports', 1)):
             if len(re.findall(r'\b' + key + r'\s*:', code)) != n:
                 problems.append(f'{config}: "{key}" must appear exactly once')
         if len(re.findall(r'\bbindings\.\w+\(', code)) != 1:
             problems.append(f'{config}: exactly one binding is allowed (PLAY)')
+        if len(re.findall(r'\bexports\.\w+\(', code)) != 1:
+            problems.append(f'{config}: exactly one export is allowed (SignalRoom)')
 
     scanner = os.environ.get('MM_PREPUSH_SCANNER') or \
         os.path.join(os.path.dirname(os.path.abspath(__file__)), 'prepush_scan.py')

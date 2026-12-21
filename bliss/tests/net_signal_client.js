@@ -10,6 +10,8 @@
 //     a server that cannot be reached from a static bundle (NO_SERVER)
 //   * a server that cannot be reached from a page on the dev server: the dev server's mailbox
 //   * the host leaving closes its room (the code no longer looks up)
+//   * a server that hands out ICE servers (--ice-servers): the host's and a joiner's connections use them
+//   * a host waiting alone reads its main box slowly (IDLE_POLL_MS), not every 300 ms
 // The WebRTC half (offer, answer, channel, package) is the Edge e2e's (tests/e2e_signal_static.js).
 'use strict';
 const cp = require('child_process');
@@ -27,7 +29,7 @@ const ROOT = path.join(__dirname, '..');
 const NET = fs.readFileSync(path.join(ROOT, 'shell', 'bliss_net.js'), 'utf8');
 
 class FakePC {
-  constructor() { this.connectionState = 'new'; this.localDescription = null; }
+  constructor(cfg) { this.connectionState = 'new'; this.localDescription = null; FakePC.configs.push(cfg); }
   createDataChannel() { return { readyState: 'connecting', send() {}, close() {} }; }
   async createOffer() { return { type: 'offer', sdp: 'v=0 fake' }; }
   async createAnswer() { return { type: 'answer', sdp: 'v=0 fake' }; }
@@ -36,9 +38,10 @@ class FakePC {
   async addIceCandidate() {}
   close() {}
 }
+FakePC.configs = [];
 
 // one page: its own globals (BLISS_SIGNAL_URL, BLISS_STATIC) and its own fake engine
-function page({ signalUrl, staticBundle, build = 'aaaaaaaaaaaaaaaa', devMailbox }) {
+function page({ signalUrl, staticBundle, build = 'aaaaaaaaaaaaaaaa', devMailbox, polls, iceServers }) {
   const strings = { 1: build, 2: '' };
   const M = {
     HEAPU8: new Uint8Array(1024),
@@ -53,6 +56,7 @@ function page({ signalUrl, staticBundle, build = 'aaaaaaaaaaaaaaaa', devMailbox 
   const str = p => { let s = ''; for (let i = p; M.HEAPU8[i]; i++) s += String.fromCharCode(M.HEAPU8[i]); return s; };
   // a page's fetch: absolute URLs go out; its own origin ("/api/signal") is a dev server or nothing
   const pageFetch = async (url, init) => {
+    if (polls && (!init || !init.method) && /[?&]room=/.test(url)) polls.push(url);
     if (/^https?:/.test(url)) return fetch(url, init);
     if (devMailbox) return devMailbox(url, init);
     throw new TypeError('fetch failed (no such origin)');
@@ -66,7 +70,7 @@ function page({ signalUrl, staticBundle, build = 'aaaaaaaaaaaaaaaa', devMailbox 
   vm.createContext(g);
   vm.runInContext(NET, g);
   const logs = [];
-  const net = g.BlissNet.create({ Module: M, log: t => logs.push(t), status: t => logs.push(t), noAnswerMs: 1500 });
+  const net = g.BlissNet.create({ Module: M, log: t => logs.push(t), status: t => logs.push(t), noAnswerMs: 1500, ...(iceServers ? { iceServers } : {}) });
   return { net, M, code: () => str(100), text: () => str(200), logs };
 }
 
@@ -78,6 +82,11 @@ const startServer = port => {
   return s;
 };
 let srv = startServer(0);
+const ICE = [{ urls: ['stun:stun.example.org:3478'] }, { urls: ['turn:turn.example.org:3478'], username: 'u', credential: 'c' }];
+let iceBase = null;
+const iceSrv = cp.spawn('python', [path.join(ROOT, 'server', 'signal_server.py'), '--port', '0', '--quiet', '--ice-servers', JSON.stringify(ICE)],
+                        { stdio: ['ignore', 'pipe', 'inherit'] });
+iceSrv.stdout.on('data', d => { const m = String(d).match(/(http:\/\/127\.0\.0\.1:\d+\/api\/signal)/); if (m) iceBase = m[1]; });
 
 (async () => {
   for (let i = 0; i < 100 && !base; i++) await sleep(100);
@@ -173,7 +182,51 @@ let srv = startServer(0);
   check(Hp.M.st === ST.HOSTING && Hp.net.info().room === 'ab12' && Hp.net.info().signal === 'dev', 'no signal_url: a named room on the dev server, as before');
   Hp.net.leave();
 
+  // ---- a server that hands out ICE servers: every connection after them uses them ----
+  for (let i = 0; i < 100 && !iceBase; i++) await sleep(100);
+  if (!iceBase) bad('the second signal server (--ice-servers) did not start');
+  else {
+    const polls = [];
+    const Hi = page({ signalUrl: iceBase, staticBundle: true, polls });
+    await Hi.net.host('');
+    const ic = Hi.code();
+    // alone: the main box is read about every 1.2 s, not every 300 ms
+    const n0 = polls.length;
+    await sleep(3000);
+    const alone = polls.length - n0;
+    check(alone >= 1 && alone <= 4, `a host waiting alone reads its main box slowly (${alone} reads in 3 s; 10 at 300 ms)`);
+    FakePC.configs.length = 0;
+    const Ji = page({ signalUrl: iceBase, staticBundle: true });
+    await Ji.net.join(ic);
+    for (let i = 0; i < 40 && FakePC.configs.length < 2; i++) await sleep(100);
+    const same = c => c && JSON.stringify(c.iceServers) === JSON.stringify(ICE);
+    check(FakePC.configs.length >= 2 && FakePC.configs.every(same),
+          `the host's and the joiner's connections use the server's ICE servers (${FakePC.configs.length} made: ${JSON.stringify(FakePC.configs.map(c => c && c.iceServers && c.iceServers.length))})`);
+    Ji.net.leave(); Hi.net.leave();
+    // a list the caller passed is its own: the server's never replaces it
+    const OWN = [{ urls: 'stun:own.example.org:3478' }];
+    FakePC.configs.length = 0;
+    const Ho = page({ signalUrl: iceBase, staticBundle: true, iceServers: OWN });
+    await Ho.net.host('');
+    const Jo = page({ signalUrl: iceBase, staticBundle: true, iceServers: OWN });
+    await Jo.net.join(Ho.code());
+    for (let i = 0; i < 40 && FakePC.configs.length < 2; i++) await sleep(100);
+    check(FakePC.configs.length >= 2 && FakePC.configs.every(c => c && JSON.stringify(c.iceServers) === JSON.stringify(OWN)),
+          'opts.iceServers given: kept, whatever the server names');
+    Jo.net.leave(); Ho.net.leave();
+  }
+  const Hl = page({ signalUrl: base, staticBundle: true });
+  FakePC.configs.length = 0;
+  await Hl.net.host('');
+  const Jl = page({ signalUrl: base, staticBundle: true });
+  await Jl.net.join(Hl.code());
+  for (let i = 0; i < 40 && FakePC.configs.length < 2; i++) await sleep(100);
+  check(FakePC.configs.length >= 2 && FakePC.configs.every(c => c && Array.isArray(c.iceServers) && c.iceServers.length === 0),
+        'a server with none: the page\'s own list ([] here, LAN only)');
+  Jl.net.leave(); Hl.net.leave();
+
+  iceSrv.kill();
   srv.kill();
   console.log(failed ? `NET SIGNAL CLIENT: ${failed} FAILED` : 'NET SIGNAL CLIENT: ALL PASS');
   process.exit(failed ? 1 : 0);
-})().catch(e => { console.error('FAIL: ' + (e && e.stack || e)); srv.kill(); process.exit(1); });
+})().catch(e => { console.error('FAIL: ' + (e && e.stack || e)); srv.kill(); iceSrv.kill(); process.exit(1); });

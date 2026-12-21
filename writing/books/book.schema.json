@@ -542,6 +542,11 @@
         "minimum": 1
       },
       "description": "id -> paragraph (1-based): which volume carries it (volumes.md)."
+    },
+    "unwritten": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "Not yet written: the book stands for this many volumes, shown in the game as shifting symbols (no text). Reaction Mass's unfinished chapters."
     }
   },
   "allOf": [
@@ -631,30 +636,53 @@
     },
     {
       "if": {
-        "properties": {
-          "length": {
-            "const": "tome"
-          }
-        }
+        "required": [
+          "unwritten"
+        ]
       },
       "then": {
-        "required": [
-          "chapters"
-        ],
         "not": {
-          "required": [
-            "text"
+          "anyOf": [
+            {
+              "required": [
+                "text"
+              ]
+            },
+            {
+              "required": [
+                "chapters"
+              ]
+            }
           ]
         }
       },
       "else": {
-        "required": [
-          "text"
-        ],
-        "not": {
+        "if": {
+          "properties": {
+            "length": {
+              "const": "tome"
+            }
+          }
+        },
+        "then": {
           "required": [
             "chapters"
-          ]
+          ],
+          "not": {
+            "required": [
+              "text"
+            ]
+          }
+        },
+        "else": {
+          "required": [
+            "text"
+          ],
+          "not": {
+            "required": [
+              "chapters"
+            ]
+          }
         }
       }
     }

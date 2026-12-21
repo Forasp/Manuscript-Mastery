@@ -28,7 +28,7 @@
 'use strict';
 
 const BlissWebGPU = (() => {
-  const S = { device: null, ctx: null, format: null, ready: false, failed: false,
+  const S = { device: null, ctx: null, format: null, ready: false, failed: false, org: [0, 0, 0],
               canvas: null, meshes: null, pending: [], width: 0, height: 0 };
 
   // VIEWS MADE ONCE (2026-12-06, walk E: 1.14 M texture views, ~430 a second, every pass's attachments
@@ -55,9 +55,25 @@ const BlissWebGPU = (() => {
   // profiler hook: set by the editor; called with (frameTag, {pass: ms})
   let g_onGpuTimes = null, g_frameTag = -1;
 
+  // ---- FAR FROM THE ORIGIN (2026-12-20; rhi_lighting.js ▸ Far from the origin) ---------------------------
+  // A vertex is projected relative to ORG, the eye snapped to 64 m: the CPU makes VP × translate(ORG) in float64 and
+  // the shader projects (iPos − org) + the vertex's offset. A world position kilometres out, projected whole in
+  // float32, loses the centimetres two faces' depth order turns on. The snap and the shift are rhi_lighting.js's own,
+  // so the outlines, drawn over either model, land on the depth the scene wrote.
+  const ORG_SNAP = 64;
+  const originOf = (E, out = [0, 0, 0]) => { for (let k = 0; k < 3; k++) out[k] = Math.round(E[k] / ORG_SNAP) * ORG_SNAP; return out; };
+  function shiftM(M, O, out) {                       // out = M × translate(O), in float64 (column-major)
+    for (let r = 0; r < 4; r++) {
+      out[r] = M[r]; out[4 + r] = M[4 + r]; out[8 + r] = M[8 + r];
+      out[12 + r] = M[r] * O[0] + M[4 + r] * O[1] + M[8 + r] * O[2] + M[12 + r];
+    }
+    return out;
+  }
+
   // ---- shaders ------------------------------------------------------------------
   const WGSL_MESH = /* wgsl */`
-    struct Frame { vp: mat4x4<f32>, eye: vec4<f32>, lightDir: vec4<f32>, lightCol: vec4<f32> };
+    // vp: the view-projection × translate(org), org a point near the eye (▸ FAR FROM THE ORIGIN, below)
+    struct Frame { vp: mat4x4<f32>, eye: vec4<f32>, lightDir: vec4<f32>, lightCol: vec4<f32>, org: vec4<f32> };
     struct MeshU { useTex: f32, pad0: f32, pad1: f32, pad2: f32 };
     @group(0) @binding(0) var<uniform> F: Frame;
     @group(1) @binding(0) var<uniform> M: MeshU;
@@ -74,7 +90,8 @@ const BlissWebGPU = (() => {
       var o: VOut;
       // per-axis scale (MeshRenderer.scale_x/y/z) on top of the uniform one; the normal takes the
       // inverse transpose of that scale, n / axis, so a 1 x 3 x 0.2 box lights as a box
-      let w = iPos + qrot(iQuat, aPos * iScale * iAxis);
+      // relative to F.org, the position and the varying both (FAR FROM THE ORIGIN)
+      let w = (iPos - F.org.xyz) + qrot(iQuat, aPos * iScale * iAxis);
       o.pos = F.vp * vec4<f32>(w, 1.0);
       // The engine's view-projection is OpenGL-convention: clip z runs -w..w. WebGPU clips z to
       // 0..w, so used as it is everything nearer than 2fn/(f+n) (about TWICE the near plane) was
@@ -86,7 +103,7 @@ const BlissWebGPU = (() => {
     @fragment fn fs(i: VOut) -> @location(0) vec4<f32> {
       let n = normalize(i.n);
       let l = normalize(F.lightDir.xyz);
-      let v = normalize(F.eye.xyz - i.w);
+      let v = normalize((F.eye.xyz - F.org.xyz) - i.w);
       let t = textureSample(tex, smp, i.uv).rgb;
       let base = mix(i.c, t * (0.62 + 0.55 * i.c), M.useTex);
       let diff = max(dot(n, l), 0.0);
@@ -1045,7 +1062,7 @@ const BlissWebGPU = (() => {
         S.gradeF = new Float32Array(12);
 
         // uniforms
-        S.frameUB = device.createBuffer({ size: 112, usage: GPUBufferUsage.UNIFORM | GPUBufferUsage.COPY_DST });
+        S.frameUB = device.createBuffer({ size: 128, usage: GPUBufferUsage.UNIFORM | GPUBufferUsage.COPY_DST });
         S.skyUB = device.createBuffer({ size: 96, usage: GPUBufferUsage.UNIFORM | GPUBufferUsage.COPY_DST });
         S.skySampler = device.createSampler({ magFilter: 'linear', minFilter: 'linear',
                                               addressModeU: 'repeat', addressModeV: 'clamp-to-edge' });
@@ -1452,9 +1469,9 @@ const BlissWebGPU = (() => {
   const OL_STRIDE = 8, OL_IDLE = 240;
   const OL = { n: 0, recs: null, mask: null, maskFor: '', idle: 0, pipe: null, skinPipe: null, edgePipe: null, asked: false, skinAsked: false,
                ub: null, eub: null, ib: null, sb: null, bg: null, bgDepth: null, ebg: null, instF: null, recF: null, list: [], ids: new Map(),
-               uf: new Float32Array(16), ef: new Float32Array(4), stats: { drawn: 0, box: 0 } };
+               uf: new Float32Array(20), ef: new Float32Array(4), stats: { drawn: 0, box: 0 } };
   const WGSL_OL_MASK = skinFn => /* wgsl */`
-    struct MU { vp: mat4x4<f32> };
+    struct MU { vp: mat4x4<f32>, org: vec4<f32> };   // vp × translate(org), as the scene drew (FAR FROM THE ORIGIN)
     struct Rec { col: vec4<f32>, p: vec4<f32> };                 // p: the object's number, width px, through
     @group(0) @binding(0) var<uniform> U: MU;
     @group(0) @binding(1) var<storage, read> R: array<Rec>;
@@ -1468,7 +1485,7 @@ const BlissWebGPU = (() => {
                   @builtin(instance_index) ii: u32) -> VO {
       ${skinFn ? 'let p = (skinMat(u32(iExtra), aJ, aW) * vec4<f32>(aPos, 1.0)).xyz;' : 'let p = aPos;'}
       var o: VO;
-      o.pos = U.vp * vec4<f32>(iPos + olRot(iQuat, p * iScale * iAxis), 1.0);
+      o.pos = U.vp * vec4<f32>((iPos - U.org.xyz) + olRot(iQuat, p * iScale * iAxis), 1.0);
       o.id = u32(R[ii].p.x); o.through = u32(R[ii].p.z);
       return o;
     }
@@ -1555,7 +1572,7 @@ const BlissWebGPU = (() => {
         { binding: 0, visibility: F, texture: { sampleType: 'uint' } },
         { binding: 1, visibility: F, buffer: { type: 'read-only-storage' } },
         { binding: 2, visibility: F, buffer: { type: 'uniform' } }] });
-      OL.ub = dev.createBuffer({ size: 64, usage: GPUBufferUsage.UNIFORM | GPUBufferUsage.COPY_DST });
+      OL.ub = dev.createBuffer({ size: 80, usage: GPUBufferUsage.UNIFORM | GPUBufferUsage.COPY_DST });
       OL.eub = dev.createBuffer({ size: 16, usage: GPUBufferUsage.UNIFORM | GPUBufferUsage.COPY_DST });
       mk([OL.bgl], WGSL_OL_MASK(''), OL_VTX, [{ format: 'r16uint' }]).then(p => { OL.pipe = p; }, said);
       mk([OL.ebgl], WGSL_OL_EDGE, [], [{ format: S.format, blend: {
@@ -1631,11 +1648,14 @@ const BlissWebGPU = (() => {
     }
     if (!OL.ebg) OL.ebg = dev.createBindGroup({ layout: OL.ebgl, entries: [{ binding: 0, resource: vw(OL.mask) },
       { binding: 1, resource: { buffer: OL.sb } }, { binding: 2, resource: { buffer: OL.eub } }] });
-    // the engine's VP is GL-style (-1..1): to WebGPU's 0..1, z' = (z + w) / 2, as both models draw
+    // the engine's VP is GL-style (-1..1): to WebGPU's 0..1, z' = (z + w) / 2, as both models draw; and relative to
+    // the scene's origin, so the mask's depth is the depth the scene wrote (FAR FROM THE ORIGIN)
+    const O = S.org, vo = shiftM(VP, O, OL.vpo || (OL.vpo = new Float32Array(16)));
     for (let c = 0; c < 4; c++) {
-      OL.uf[c * 4] = VP[c * 4]; OL.uf[c * 4 + 1] = VP[c * 4 + 1]; OL.uf[c * 4 + 3] = VP[c * 4 + 3];
-      OL.uf[c * 4 + 2] = 0.5 * VP[c * 4 + 2] + 0.5 * VP[c * 4 + 3];
+      OL.uf[c * 4] = vo[c * 4]; OL.uf[c * 4 + 1] = vo[c * 4 + 1]; OL.uf[c * 4 + 3] = vo[c * 4 + 3];
+      OL.uf[c * 4 + 2] = 0.5 * vo[c * 4 + 2] + 0.5 * vo[c * 4 + 3];
     }
+    OL.uf[16] = O[0]; OL.uf[17] = O[1]; OL.uf[18] = O[2]; OL.uf[19] = 1;
     OL.ef[0] = scale; OL.ef[1] = Math.ceil(reach); OL.ef[2] = w; OL.ef[3] = h;
     dev.queue.writeBuffer(OL.ub, 0, OL.uf); dev.queue.writeBuffer(OL.eub, 0, OL.ef);
     dev.queue.writeBuffer(OL.ib, 0, F, 0, n * INST_FLOATS); dev.queue.writeBuffer(OL.sb, 0, R, 0, n * OL_STRIDE);
@@ -1680,6 +1700,7 @@ const BlissWebGPU = (() => {
   // advanced path cannot run, this draws the simple model, exactly as it always has.
   function render(VP, EYE, ENV, inst, drawList, meshFor, dpr, sprites, X) {
     if (!S.ready) return 0;
+    originOf(EYE, S.org);                   // this frame's origin, either model (FAR FROM THE ORIGIN)
     uploadFrame();                          // this frame's share of the landed images
     olIdle();
     const dev = S.device;
@@ -1697,9 +1718,10 @@ const BlissWebGPU = (() => {
     simpleTargets(S.width, S.height);
     let draws = 0;
     // frame uniforms (one buffer kept across frames: a render loop allocates nothing)
-    const fu = S.fu || (S.fu = new Float32Array(28));
-    fu.set(VP, 0);
-    for (let k = 0; k < 3; k++) { fu[16 + k] = EYE[k]; fu[20 + k] = ENV.lightDir[k]; fu[24 + k] = ENV.lightCol[k]; }
+    const fu = S.fu || (S.fu = new Float32Array(32));
+    const O = S.org;
+    fu.set(shiftM(VP, O, S.vpo || (S.vpo = new Float32Array(16))), 0);
+    for (let k = 0; k < 3; k++) { fu[16 + k] = EYE[k]; fu[20 + k] = ENV.lightDir[k]; fu[24 + k] = ENV.lightCol[k]; fu[28 + k] = O[k]; }
     dev.queue.writeBuffer(S.frameUB, 0, fu);
     const sky = !!S.skyBG;
     if (sky) {

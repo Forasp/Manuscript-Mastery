@@ -36,6 +36,7 @@ using namespace mm;
 
 static int g_fail = 0, g_checks = 0;
 int test_audio_rules(int* checks);   // tests/test_audio.cpp
+int test_note_lengths(int* checks, const mm::Catalog& cat);   // tests/test_notes.cpp
 int test_narration(int* checks, const mm::Catalog& cat);   // tests/test_narration.cpp
 #define CHECK(c) do { ++g_checks; if (!(c)) { ++g_fail; std::printf("FAIL %s:%d: %s\n", __FILE__, __LINE__, #c); } } while (0)
 #define CHECK_EQ(a, b) do { ++g_checks; auto _a = (a); auto _b = (b); if (!(_a == _b)) { ++g_fail; \
@@ -969,8 +970,9 @@ static void test_shipped_data() {
         CHECK(it >= 0 && g_cat.look_of(1, it) && !std::strcmp(g_cat.look_of(1, it)->name, "Spyglass"));
         CHECK(g_cat.look_count > 150);
         // writing's lines for the game's own messages
-        CHECK(std::strstr(g_cat.message_text("bag_refuses_flees", ""), "{book}") != nullptr);
-        CHECK(std::strstr(g_cat.message_text("bag_refuses_recursive", ""), "{book}") != nullptr);
+        // (a note names no book: writing's titles run to 153 bytes, and the note is short -- tests/test_notes.cpp)
+        CHECK(g_cat.message_text("bag_refuses_flees", "")[0] && !std::strstr(g_cat.message_text("bag_refuses_flees", ""), "{book}"));
+        CHECK(g_cat.message_text("bag_refuses_recursive", "")[0] && !std::strstr(g_cat.message_text("bag_refuses_recursive", ""), "{book}"));
     }
     // THE SATCHEL (GDD §4.4, design ruling 2026-11-28: it grows only from upgrades): it opens at 4 slots, its tree in U is eight steps,
     // each after the last, the last the major (pamor), one slot each to 12 (bag_grow caps at MM_BAG_CAP's 20); no puzzle
@@ -1261,6 +1263,16 @@ static void test_markup() {
     CHECK(std::strstr(rich, "<p=first>Intro <i>it</i> and <b>bold</b>\nline two") != nullptr);   // verse keeps its line
     CHECK(std::strstr(rich, "<p=heading>Head") != nullptr);
     CHECK(std::strstr(rich, "<p=quote>quoted") != nullptr);
+    {   // a text that opens on a number takes no drop cap (Rintoul's Catalogue IV: the cap took the "8" of "8. Poems, chiefly...")
+        char r2[256];
+        markup_to_rich("8. Poems, chiefly in the Scottish dialect\n\n9. Another\n", r2, sizeof(r2));
+        CHECK(std::strstr(r2, "<p=plain>8. Poems") != nullptr && !std::strstr(r2, "<p=first>"));
+        CHECK(std::strstr(r2, "<p=body>9. Another") != nullptr);
+        markup_to_rich("*12* volumes, bound\n", r2, sizeof(r2));
+        CHECK(std::strstr(r2, "<p=plain>") != nullptr && !std::strstr(r2, "<p=first>"));
+        markup_to_rich("Eight poems\n", r2, sizeof(r2));
+        CHECK(std::strstr(r2, "<p=first>Eight") != nullptr);
+    }
     CHECK(std::strstr(rich, "<pagebreak>") != nullptr);
     CHECK(std::strstr(rich, "<p=body>After") != nullptr);
     CHECK(std::strstr(rich, "x &lt; y &amp; z") != nullptr);
@@ -1796,6 +1808,7 @@ int main() {
     test_shipped_data();
     test_shipped_objectives();
     g_fail += test_narration(&g_checks, g_cat);  // tests/test_narration.cpp: the narration, over the shipped catalogue
+    g_fail += test_note_lengths(&g_checks, g_cat);   // tests/test_notes.cpp: the notes, top right, are short
     g_fail += test_audio_rules(&g_checks);   // tests/test_audio.cpp: the sound player's rules
     std::printf("mm_tests: %d checks, %d failed\n", g_checks, g_fail);
     return g_fail;

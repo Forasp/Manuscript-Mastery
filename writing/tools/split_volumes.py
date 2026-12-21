@@ -145,6 +145,8 @@ def build(only=None):
         for b in members:
             pars = paragraphs(book_text(b))
             ranges = [(1, len(pars))] if b.get("whole") else cut(pars)   # `whole`: a puzzle counts it at one home
+            if b.get("unwritten"):                      # not yet written: N volumes of no text (shown as shifting symbols)
+                ranges = [(1, 0)] * int(b["unwritten"])
             t, c, z = land(b, "teaches", ranges), land(b, "clues", ranges), land(b, "puzzles", ranges)
             marg = {}
             for k, m in enumerate(b.get("marginalia") or []):
@@ -170,6 +172,8 @@ def build(only=None):
                                 index=(b.get("set") or {}).get("index", 1), of=(b.get("set") or {}).get("of", 1),
                                 paragraphs=[a, zz], pages=max(zz - a + 1, 0),
                                 numeral=num or label(1, st))
+                if b.get("unwritten"):
+                    v["unwritten"] = True
                 for key, d in (("teaches", t), ("clues", c), ("puzzles", z), ("marginalia", marg)):
                     if d.get(i):
                         v[key] = d[i]

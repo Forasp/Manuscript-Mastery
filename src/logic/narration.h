@@ -86,6 +86,8 @@ struct VoiceData {
     int group_of_item(int item) const { return item >= 0 && item < int(item_group.size()) ? item_group[size_t(item)] : -1; }
     int find_group(const char* id) const;
     int find_line(const char* id) const;
+    int find_line_hash(uint32_t hash) const;           // -1 none
+    int group_of_line(int line) const;                 // the rule group that says it (a second version: its first's), -1 none
 };
 bool load_voice_lines(Catalog& cat, const JDoc& d, const JVal* v, char* err);   // after the items (Catalog pass 4)
 bool load_voice_rules(Catalog& cat, const JDoc& d, const JVal* v, char* err);   // after the lines
@@ -139,6 +141,11 @@ public:
     void event(int group, const NarrationWorld& w);
     void tick(const NarrationFrame& f, const NarrationWorld& w, NarrationOut& out);
     bool stop(NarrationOut& out);                      // the player's key: the line is over, and counts as heard. false: none
+    // CO-OP: A LINE THE HOUSE HEARS (docs/multiplayer.md). Another keeper's page began `line` (of rule group `group`, -1
+    // unknown); this page says it too, at once, unless a line already sounds here or the switch is off (false: not said).
+    // Its sayer keeps the house's record: this page never marks it heard, and it is not stopped for being in another
+    // room. Anything waiting here to say the same line lets it go.
+    bool hear(int line, int group, bool on, NarrationOut& out);
     // ---- asked by the game and the tests ----
     bool speaking() const { return line_ >= 0; }
     bool ending_holds() const;                         // an ending's line waits or sounds
@@ -178,6 +185,7 @@ private:
     bool paused_ = false, marked_ = false, ducked_ = false;
     float held_ = 0.f, unheard_ms_ = 0.f;
     bool sounded_ = false;                             // the line playing has been heard to sound (not only waited for its clip)
+    bool shared_ = false;                              // the line playing is another keeper's (hear): theirs to mark
     std::vector<int> failed_;                          // lines whose clip could not be had (this page): not tried again
 };
 

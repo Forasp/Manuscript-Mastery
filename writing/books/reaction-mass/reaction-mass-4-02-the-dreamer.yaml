@@ -1,0 +1,31 @@
+schema: 2
+id: reaction-mass-4-02-the-dreamer
+kind: book
+status: draft
+title: "Reaction Mass — Mímir, II: The Dreamer"
+spine: "REACTION MASS"
+author: "Timothy Powell"
+date: { year: 2024, display: "a draft, begun 2024" }
+
+stratum: 0
+class: 8
+division: 41
+mark: POW
+form: ""
+
+language: english
+physical:
+  dimensions_cm: [22, 14, 1.2]
+  mass_kg: 0.3
+  binding: "a slim octavo in the same grey polymer boards, newer and unmarked, its amber light-thread dark; REACTION MASS on the spine and the chapter's steel plate; inside, leaves of pale glassy stock where faint symbols drift and change, never settling into words"
+  cover: "Clean grey polymer boards, unscuffed, the amber light-thread down the spine unlit, REACTION MASS stamped across the head of the spine and the chapter's small steel plate below it. The fore-edge shows pale, faintly glassy leaves."
+  condition: pristine
+  colour: "grey with an amber thread"
+
+length: fragment
+effects: []
+yield: { read: 0, shelve: 1 }
+set: { id: reaction-mass, index: 21, of: 28 }
+room: reaction-mass
+unwritten: 43
+notes: "Not yet written. The game shows each of these volumes as shifting symbols."

@@ -10,9 +10,9 @@ has one built in), named in project.json:
 "export": { "signal_url": "http://192.0.2.10:8787/api/signal" }
 ```
 
-**Co-op is LAN only** (the signaling
-server is a generic LAN or self-host tool). Nothing is hosted for the players, and no internet
-play is planned.
+The engine's server is a generic LAN or self-host tool. A project may instead run its own server
+that speaks the same protocol (any host that can answer these routes), and, for players on different
+networks, hand out STUN and TURN servers with it (`ice_servers`, below).
 
 Once the channel is open the game runs peer to peer (docs/networking.md). The signaling server
 never sees the game, and nothing it holds outlives the room.
@@ -77,9 +77,17 @@ it, a joiner's `/room` compares, and each hello carries it as well (the dev-serv
 **ICE.** `iceServers` is `[]` by default (project.json `export.ice_servers`, an array of
 RTCIceServer objects such as `[{"urls": "stun:stun.example.org:3478"}]`, written into the page as
 `BLISS_ICE_SERVERS`; or `opts.iceServers`):
-host candidates only, so **players must be on the same LAN**. **Co-op is LAN only**: host candidates, no STUN/TURN, and no internet play planned. The page can come from
-anywhere; only the peers must share a network. (`export.ice_servers` stays as an engine option; this
-game sets none.)
+host candidates only, so with nothing else **players must be on the same LAN**. The page can come from
+anywhere; only the peers must share a network.
+
+**ICE servers from the signaling server.** A server may name its own in `/open`'s and `/room`'s answers
+(`ice_servers`, the same RTCIceServer objects; `server/signal_server.py --ice-servers '<json list>'`). The
+shell then uses that list, in place of the page's, for every connection it makes after the answer: the
+host's from `/open` (again when it reopens a room, and on every `/state`, which it posts as each joiner
+comes or goes), a joiner's from `/room`. So a server can hand out STUN for players on different networks
+and a TURN relay whose short-lived credentials are renewed without a new build: they need to outlive one join,
+not a whole room. A server that names none leaves the page's own list, and a list the caller passed
+(`opts.iceServers`) is never replaced (`tests/net_signal_client.js`).
 
 ## The server (`server/signal_server.py`)
 
@@ -100,9 +108,9 @@ browser logs every 4xx a page fetches as a console error. 4xx is for misuse.
 | route | body / query | answer |
 |---|---|---|
 | `GET /health` | | `{ok, protocol, rooms}` |
-| `POST /open` | `{build}` | `{ok, code, token, protocol, max_players}`: the token is the host's alone |
-| `GET /room` | `?code=&build=` | `{ok, code}` or `{ok: false, error: "no such room" \| "full" \| "version"}` |
-| `POST /state` | `{code, token, players}` | the host saying how many are in (for "full") |
+| `POST /open` | `{build}` | `{ok, code, token, protocol, max_players[, ice_servers]}`: the token is the host's alone |
+| `GET /room` | `?code=&build=` | `{ok, code[, ice_servers]}` or `{ok: false, error: "no such room" \| "full" \| "version"}` |
+| `POST /state` | `{code, token, players}` | `{ok[, ice_servers]}`: the host saying how many are in (for "full") |
 | `POST /close` | `{code, token}` | the host leaving: the room is gone at once |
 | `GET /` | `?room=&since=` | a mailbox `{msgs, n}` (`gone: true` when its room isn't there) |
 | `POST /` | `{room, msg, token?}` | `{ok, n}`. On the main box, an `offer` (a new session) needs the token |
@@ -118,7 +126,9 @@ browser logs every 4xx a page fetches as a console error. 4xx is for misuse.
   429 with `Retry-After`.
 - Polling is a host's main box plus one box per joiner being connected, about 3 requests a second
   each, and joiners stop once their channel is open. So a LAN of four behind one address stays
-  well under the limit.
+  well under the limit. **A host waiting alone** (no joiner being connected) reads its main box only
+  every 1.2 s (`IDLE_POLL_MS`, shell/bliss_net.js): that box brings only hellos, which a joiner repeats
+  every 1.5 s, and a project's server pays for every read of a room kept open for hours.
 
 Tests:
 - `tests/signal_server_test.py` (python): the routes, mailboxes, limits, CORS and expiry, on an

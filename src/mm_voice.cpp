@@ -1,7 +1,11 @@
 // THE NARRATION, PLAYED (docs/narration.md; the rules and their data: logic/narration.h). Each frame: what happened in the
 // house that a line may answer (a volume closed, one shelved, a place reached, an event), whether the keeper is busy, and
 // the line that is sounding. Presentation: the sim is told only what has been heard (OP_HEARD, saved with the body), and
-// the Turning waits for an ending's line (voice_holds_turning). In co-op each keeper hears their own.
+// the Turning waits for an ending's line (voice_holds_turning).
+// CO-OP: FLETT SPEAKS TO THE WHOLE HOUSE (docs/multiplayer.md). Each page watches its own keeper, as alone; a line one page
+// begins it tells the others (OP_HEARD + HEARD_SAY, at a tick), and each of them says it at once unless a line already
+// sounds there. What the house has heard is the host's body's record: every page asks it, and the sayer marks it there.
+// Alone, the host's body is the keeper's own, so nothing changes, and no save changes either.
 #include "mm_world.h"
 #include "mm_view.h"
 #include "logic/narration.h"
@@ -24,8 +28,17 @@ namespace mm {
 namespace {
 
 int g_body = -1;
+bool g_hearing = false;                                // saying another page's line: not told again
 
 const PlayerState* body() { return state_of<PlayerState>(T.player, g_body); }
+// the house's record of what has been heard: the host's body (alone, the keeper's own)
+int house_body() { const int h = body_for_slot(0); return h >= 0 ? h : g_body; }
+const PlayerState* house() { return state_of<PlayerState>(T.player, house_body()); }
+bool company() { return game::world_net_active() && game::world_net_present_count() > 1; }
+
+// lines other pages have begun, from the tick (voice_house_says): said at the next frame
+struct HouseLine { int sayer; uint32_t hash; };
+std::vector<HouseLine> g_house;
 int cat_of(int item) { const auto* it = item >= 0 ? state_of<ItemState>(T.item, item) : nullptr; return it ? it->cat : -1; }
 
 struct World final : NarrationWorld {
@@ -48,13 +61,15 @@ struct World final : NarrationWorld {
         for (int k = 0; k < MM_STACK_CAP; ++k) if (is(p->stack_items[k])) return true;
         return false;
     }
-    bool heard(uint32_t h) const override {
-        const PlayerState* p = body();
-        if (!p || !h) return false;
-        for (i32 x : p->voice_heard) { if (u32(x) == h) return true; if (!x) break; }
+    bool heard(uint32_t h) const override {               // by the house; or by this keeper (a copy's own, before it joined)
+        if (!h) return false;
+        for (const PlayerState* p : { house(), body() }) {
+            if (!p) continue;
+            for (i32 x : p->voice_heard) { if (u32(x) == h) return true; if (!x) break; }
+        }
         return false;
     }
-    int version() const override { const PlayerState* p = body(); return p ? p->voice_version : 0; }
+    int version() const override { const PlayerState* p = house(); return p ? p->voice_version : 0; }
     // WHICH VERSIONS THE NEXT RUN PLAYS: the other ones than the last run that settled on any. Not a save's to know (the
     // opening is only ever heard in a new game, and a new game has no past), so the browser keeps it, as it does the settings
     int next_version() const override {
@@ -72,17 +87,21 @@ World g_world;
 static_assert(int(VS_GONE) == int(game::SHOT_DEAD) && int(VS_WAITING) == int(game::SHOT_WAITING) && int(VS_SOUNDING) == int(game::SHOT_SOUNDING) &&
               int(VS_PAUSED) == int(game::SHOT_PAUSED) && int(VS_FAILED) == int(game::SHOT_FAILED), "a line's state is the engine's shot's");
 struct Out final : NarrationOut {
-    int play(const VoiceLine& l) override { return game::world_audio_shot_2d(l.id.c_str(), 3); }
+    int play(const VoiceLine& l) override {
+        const int h = game::world_audio_shot_2d(l.id.c_str(), 3);
+        if (h > 0 && !g_hearing && company()) game::world_cmd_game(OP_HEARD, g_body, i32(l.hash), HEARD_SAY, 0, 0);   // the house hears it too
+        return h;
+    }
     void pause(int h, bool on, int fade, int from) override { game::world_audio_shot_pause(h, on, fade, from); }
     void stop(int h, int fade) override { game::world_audio_shot_stop(h, fade); }
     int state(int h) override { return game::world_audio_shot_state(h); }
     int ms(int h) override { return game::world_audio_shot_ms(h); }
     int caption(int id, const char* t, int ms) override { return game::world_caption_next(id, t, ms); }
     void caption_end(int id) override { game::world_caption_end(id); }
-    void mark_heard(uint32_t h, int version) override {
-        const PlayerState* p = body();
+    void mark_heard(uint32_t h, int version) override {   // into the house's record
+        const PlayerState* p = house();
         if (version && p && !p->voice_version) game::world_persist_set("mm.narration.next", version == 1 ? "2" : "1");
-        game::world_cmd_game(OP_HEARD, g_body, i32(h), version, 0, 0);
+        game::world_cmd_game(OP_HEARD, house_body(), i32(h), version, 0, 0);
     }
     void speaking(bool on) override { audio_mix_state("narration", on); }
 };
@@ -257,6 +276,7 @@ void voice_set_on(bool on) {
     game::world_persist_set("mm.narration", on ? "1" : "0");
 }
 void voice_scene_reset() {
+    g_house.clear();
     if (!catalog_ok()) return;
     narration().reset();
     audio_mix_state("narration", false);
@@ -294,6 +314,16 @@ void voice_frame(float dt_ms, bool message_up) {
     g_seen.solved = solved;
     if (f.running) watch(d, *p, *lib, room, dt_ms, message_up || v.fade > 0.05f);
     Narration& n = narration();
+    // ANOTHER KEEPER'S LINE: said here too, unless one sounds here already (or it is this page's own, come back)
+    for (const HouseLine& hl : g_house) {
+        if (hl.sayer == g_body || replay_playing() || !f.on) continue;
+        const int line = d.find_line_hash(hl.hash);
+        if (line < 0) continue;
+        g_hearing = true;
+        n.hear(line, d.group_of_line(line), f.on, g_out);
+        g_hearing = false;
+    }
+    g_house.clear();
     const bool was = n.speaking();
     // ITS KEY: Backspace, or the pad's View once no message is up for it to skip
     if (was && (pressed("StopVoice") || (!message_up && game::world_input_device() == game::INPUT_PAD && pressed("SkipText")))) n.stop(g_out);
@@ -302,13 +332,24 @@ void voice_frame(float dt_ms, bool message_up) {
         char b[4] = "";
         if (game::world_persist_get("mm.narration.told", b, int(sizeof(b))) <= 0) {
             game::world_persist_set("mm.narration.told", "1");
-            if (game::world_input_device() == game::INPUT_PAD) say(MSG_INFO, "narration.how.pad", "A voice. [View] hushes it; Settings, altogether.");
-            else say(MSG_INFO, "narration.how", "A voice. [Backspace] hushes it; Settings, altogether.");
+            if (game::world_input_device() == game::INPUT_PAD) say(MSG_INFO, "narration.how.pad", "A voice. [View] hushes it.\nSettings turns it off.");
+            else say(MSG_INFO, "narration.how", "A voice. [Backspace] hushes it.\nSettings turns it off.");
         }
     }
 }
 
 bool voice_speaking() { return narration().speaking(); }
+
+void voice_house_says(int sayer, uint32_t line_hash) {
+    if (!game::world_net_local_present()) return;      // (a page still catching up hears the past: not said)
+    if (g_house.size() < 16) g_house.push_back({ sayer, line_hash });
+}
+int voice_house_heard_count() {
+    const PlayerState* p = house();
+    int n = 0;
+    if (p) for (i32 h : p->voice_heard) n += h != 0;
+    return n;
+}
 
 // ---- for tests and tools ----
 const char* voice_state_text() {

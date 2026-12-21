@@ -1650,7 +1650,7 @@ void save_export(bool save_now) {
     if (g_export_wait > 0) return;                             // one at a time
     if (save_now && quick_save()) return;                      // (from the title: the save as kept, not the title's house; refused, it has said why: never the older one exported as if it were this)
     const int n = quick_save_read(nullptr);
-    if (n <= 0) { message(MSG_WARN, "Could not export: there is no save to export."); return; }
+    if (n <= 0) { message(MSG_WARN, "Could not export: no save yet."); return; }
     char scene[96] = {}, note[48] = {};
     game::world_file_read("mm/quick.scene", reinterpret_cast<unsigned char*>(scene), int(sizeof(scene) - 1));
     game::world_persist_get("mm.save_note", note, int(sizeof(note)));
@@ -1678,7 +1678,7 @@ void save_import() {
     if (g_import_wait) return;
     game::world_save_import(IMPORT_SLOT);
     g_import_wait = true;
-    message(MSG_INFO, "Choose a saved game (.bsave) to bring in.");
+    message(MSG_INFO, "Choose a saved game (.bsave).");
 }
 // the file an import brought, checked and made the quick save; nullptr when it took, else the sentence the player is told
 const char* import_take() {
@@ -1730,7 +1730,7 @@ bool save_transfer_frame() {
         } else if (st < 0) {
             g_export_wait = 0;
             message(MSG_WARN, "Could not export: %s", game::world_save_error(EXPORT_SLOT));
-        } else if (--g_export_wait == 0) message(MSG_WARN, "Could not export: the browser's storage did not answer.");
+        } else if (--g_export_wait == 0) message(MSG_WARN, "Export failed: storage did not answer.");
     }
     if (!g_import_wait) return false;
     const int st = game::world_save_import_status();
@@ -1812,7 +1812,7 @@ void quick_save_now() { quick_save(); }
 // THE 5 AND 9 KEYS, wherever they are pressed (the input frame calls these over the pause card, a menu or a book as in play)
 void quick_save_key() {
     const bool on_title = g_title == 1 || g_title_card || g_title_credits;
-    if (on_title) message(MSG_WARN, "Nothing to save here: Continue keeps your last save.");
+    if (on_title) message(MSG_WARN, "Nothing to save.\nContinue keeps your last save.");
     else if (library() && library()->turning) message(MSG_WARN, "Not while the house turns: save after.");
     else quick_save();                                     // (it says "Saved.", or why not)
 }
@@ -1845,7 +1845,7 @@ int title_ngplus_landed(double now_ms) {
     if (!g_ngplus_after_load) return -1;
     g_ngplus_after_load = false;
     if (run_finished(library())) { request_run(true, now_ms); metrics::visit("ngplus"); return 1; }
-    say(MSG_INFO, "endings.ngplus.after_ending", "New Game Plus opens once an ending has been tried.");
+    say(MSG_INFO, "endings.ngplus.after_ending", "New Game Plus opens after an ending.");
     return 0;
 }
 bool run_pending_carries_exemplar() {
@@ -2085,7 +2085,7 @@ bool mm_frame(double now_ms, float dt) {
         if (st < 0) {
             // a refused load may have changed the world part-way (world_api.h): the house is built again, as it stands
             // in its scenes, so no one plays on in a half-laid save (game core, 2026-12-08)
-            message(MSG_WARN, "Could not load: %s. The house is as it was built.", game::world_serial_error());
+            message(MSG_WARN, "Could not load: %s.\nThe house is as it was built.", game::world_serial_error());
             g_load_watch = 0;
             journal_unpack("");
             g_ngplus_after_load = false;
@@ -2108,7 +2108,7 @@ bool mm_frame(double now_ms, float dt) {
             g_title_loading = 0;
             g_title_failed = "didn't load";
             g_ngplus_after_load = false;
-            message(MSG_WARN, "Your saved game did not load. Try again.");
+            message(MSG_WARN, "Your save did not load. Try again.");
         }
     }
     bool imported = save_transfer_frame();
@@ -2214,7 +2214,7 @@ bool mm_frame(double now_ms, float dt) {
         game::world_save_import_offer(welcome ? IMPORT_SLOT : "", "ImportSave");
         if (game::world_save_import_taken()) {
             g_import_wait = true;
-            message(MSG_INFO, "Choose a saved game (.bsave) to bring in.");
+            message(MSG_INFO, "Choose a saved game (.bsave).");
         }
     }
     // (the house behind the title stands still, the one just built again by a load too)
@@ -2709,7 +2709,7 @@ bool mm_frame(double now_ms, float dt) {
         if (dev && pressed(in, A.new_plus)) {
             const LibraryState* lb = library();
             if (lb && (lb->run_end || lb->turned || lb->ending)) request_run(true, now_ms);
-            else say(MSG_INFO, "endings.ngplus.after_ending", "New Game Plus opens once an ending has been tried.");
+            else say(MSG_INFO, "endings.ngplus.after_ending", "New Game Plus opens after an ending.");
         }
         // THE BAG (B, mm_menu_bag.cpp) and CRAFTING (Y, mm_menu_crafting.cpp): over the whole screen
         if (pressed(in, A.bag) || g_med_click == 1) { g_bag_open = !g_bag_open; g_craft_open = g_run_panel = g_upgrade_open = false; }
@@ -2990,7 +2990,7 @@ void player_cmd(int op, int e, int a, int b, int c) {
         if (p->is_host < 500) return;
         for (int slot = 1; slot < 4; ++slot)
             if (body_for_slot(slot) < 0) { simulacrum_join(slot); return; }
-        say(MSG_WARN, "copy_limit", "Three simulacra are all the library allows.");
+        say(MSG_WARN, "copy_limit", "No more copies come.");
         return;
     }
     if (op == OP_DISMISS) {
@@ -3043,7 +3043,7 @@ void player_cmd(int op, int e, int a, int b, int c) {
             const SlotRule* rule = slot_rule(s->rule_idx);
             if (hands_shelve(e, it_e, slot) && rule && slot_rule_accepts(*rule, catalog(), catalog().items[it->cat])) ++right;
         }
-        message(MSG_INFO, "Debug: %d of the room's %d places shelved.", right, total);
+        message(MSG_INFO, "Debug: %d of %d places shelved.", right, total);
     }
 }
 
@@ -3071,7 +3071,7 @@ int simulacrum_join(int slot) {
     const int he = body_for_slot(0);
     PlayerState* host = state_of<PlayerState>(T.player, he);
     const int tmpl = find_object("Simulacrum Template");
-    if (!host || tmpl < 0) { say(MSG_WARN, "copy_no_room", "No simulacrum can be summoned here."); return -1; }
+    if (!host || tmpl < 0) { say(MSG_WARN, "copy_no_room", "No copy comes here."); return -1; }
     const int sim = game::world_instantiate(tmpl, 0);
     if (sim < 0) return -1;
     game::W_entities().set_active(sim, true);
@@ -3377,6 +3377,9 @@ extern "C" EMSCRIPTEN_KEEPALIVE void mm_debug_hands_cast() { mm::g_hands_cast = 
 // (e2e_hands: the reader's page turn, as PageNext turns it -- world_docview_turn and the hands' read_turn; 1 when it turned)
 extern "C" EMSCRIPTEN_KEEPALIVE int mm_debug_page_next() { return mm::debug_page_next(); }
 extern "C" EMSCRIPTEN_KEEPALIVE const char* mm_debug_hands_text() { return mm::g_hands_dbg; }
+// (e2e: the reading view's key plate -- its keys as the HUD set them, and where it was last drawn: x y w h in the 1920x1080 design)
+extern "C" EMSCRIPTEN_KEEPALIVE const char* mm_debug_reading_keys() { return mm::play::reading_keys_now(); }
+extern "C" EMSCRIPTEN_KEEPALIVE int mm_debug_prompt_plate(int k) { return k >= 0 && k < 4 ? int(std::lround(mm::play::debug_plate()[k])) : 0; }
 // (e2e: the engine's UI band, [base, high): a scene whose HUD is marked ui="1" keeps it there, past bliss_high_index; the
 //  suites' name and HUD scans walk it too -- tests/lib/e2e_game.js)
 extern "C" EMSCRIPTEN_KEEPALIVE int mm_debug_ui_base() { return int(game::W_entities().ui_base()); }

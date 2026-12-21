@@ -49,6 +49,7 @@ import rooms_act4  # noqa: E402
 import rooms_act5  # noqa: E402
 import relayout_apply  # noqa: E402  (the room re-layout: themed cases and dressing, tools/relayout_recipe.json)
 import rooms_bedroom  # noqa: E402
+import rooms_reaction_mass  # noqa: E402  (room 33: one novel, still being written)
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PROJECT = 'ManuscriptMastery'
@@ -59,10 +60,11 @@ ROOM_ORDER = ('vestibule', 'reading-room', 'bindery', 'long-stair', 'map-gallery
               'automaton-workshop', 'chapel-of-rites', 'music-room', 'little-theatre', 'catalogue-hall', 'keepers-quarters',
               'cellar-archive', 'tablet-vault', 'ash-stack', 'lead-stack', 'loop-stack',
               'returns', 'lodestone-stack', 'flett-shelves', 'own-timeline-wing',
-              'keepers-bedroom')
+              'keepers-bedroom', 'reaction-mass')
 SLICE_ROOMS = ROOM_ORDER
 ROOM_X = {rid: 250.0 * i for i, rid in enumerate(ROOM_ORDER)}
 ROOM_X['keepers-bedroom'] = rooms_bedroom.X           # the keeper's own room: after writing's 31 (GDD §4.15)
+ROOM_X['reaction-mass'] = rooms_reaction_mass.X     # room 33, after the bedroom (appended last: older saves keep their order)
 TITLES = {'vestibule': 'Vestibule', 'reading-room': 'Reading Room', 'bindery': 'Bindery', 'long-stair': 'Long Stair',
           'map-gallery': 'Map Gallery', 'chandlery': 'Chandlery', 'scriptorium': 'Scriptorium', 'chronicle-stacks': 'Chronicle Stacks',
           'orrery': 'Orrery', 'still-room': 'Still Room', 'cipher-cabinet': 'Cipher Cabinet', 'dream-gallery': 'Dream Gallery',
@@ -71,7 +73,8 @@ TITLES = {'vestibule': 'Vestibule', 'reading-room': 'Reading Room', 'bindery': '
           'little-theatre': 'Little Theatre', 'catalogue-hall': 'Catalogue Hall', 'keepers-quarters': "Keepers' Study",
           'cellar-archive': 'Cellar Archive', 'tablet-vault': 'Tablet Vault', 'ash-stack': 'Ash Stack', 'lead-stack': 'Lead Stack',
           'loop-stack': 'Loop Stack', 'returns': 'The Returns', 'lodestone-stack': 'Lodestone Stack', 'flett-shelves': "Flett's Shelves",
-          'own-timeline-wing': "Your Timeline's Wing", 'keepers-bedroom': rooms_bedroom.TITLE}
+          'own-timeline-wing': "Your Timeline's Wing", 'keepers-bedroom': rooms_bedroom.TITLE,
+          'reaction-mass': rooms_reaction_mass.TITLE}
 LAYOUTS = {}
 HAS_MOOD = False
 CLEAR_SPOTS = []      # (x, clear radius, z): doors 1.5 m, uses and reveals 1.2 m, puzzle cases 1.5 m (art's review, 2026-12-02)
@@ -2291,10 +2294,12 @@ def build(books_by_room, spec):
     obj('Outer Doors', at(od, ody, (0, 0, -0.35)), {'MMDoor': {'door': 'vestibule-outer', 'end': 0, 'spawn': 1.6, 'radius': 1.4,
                                                                'face': (ody + 180) % 360}}, parent=V.root, yaw=ody)
     rooms_bedroom.vestibule_door(sys.modules[__name__], V)   # the keeper's own door (GDD §4.15)
+    rooms_reaction_mass.vestibule_door(sys.modules[__name__], V)   # Reaction Mass: the porter's alcove, which the bedroom's door left
     V.lights({'vestibule.desk-lamp': 'Desk Lamp', 'kindle 1': 'East Lobby Lamp'})
     V.portals({'vestibule.north-wall': 'Reading Room Doors', 'vestibule.east-lobby': 'Long Stair Door',
                'vestibule.gallery-north-door': 'Gallery North Door', 'vestibule.undercroft-stair': 'Undercroft Stair',
-               'vestibule.drop-wall-door': 'Drop-Wall Door', 'vestibule.porters-alcove': 'Bedroom Door'})
+               'vestibule.drop-wall-door': 'Drop-Wall Door', 'vestibule.porters-alcove': 'Bedroom Door',
+               'vestibule.alcove-back': 'Reaction Mass Door'})
     # THE UNDERCROFT TRAPDOOR (the design ruling, playtest 2026-11-27b #9; art fa859122): a closed oak trapdoor over the
     # shaft, walkable, until the Undercroft opens (its portal's lock, flag:bag: rooms/trapdoor.json); then it stands
     # open, upright against the south wall (turned -90 degrees about its hinge, its local X: the leaf runs +Z from it,
@@ -2434,6 +2439,9 @@ def build(books_by_room, spec):
     act1_special.update(rooms_act5.build(sys.modules[__name__], rooms, bays, slots, books_by_room, shelf_books))
     # =========================================================== THE KEEPER'S BEDROOM AND NOVEL (tools/rooms_bedroom.py)
     rooms_bedroom.build(sys.modules[__name__], rooms[rooms_bedroom.ROOM], slots)
+    # =========================================================== REACTION MASS (tools/rooms_reaction_mass.py)
+    rooms_reaction_mass.build(sys.modules[__name__], rooms[rooms_reaction_mass.ROOM], bays, slots,
+                              shelf_books(rooms_reaction_mass.ROOM), act1_special)
 
     # ---- LIGHT FOR THE PUZZLE FACES (lighting's close-up check, 2026-11-28, shared notes puzzles/FACES.md): plain fills,
     #      always on (not lamps the keeper lights), so a plate, a dial or a coffer reads at every hour. World metres ----
@@ -2500,6 +2508,7 @@ def build(books_by_room, spec):
     floors.update(rooms_act4.FLOORS(rooms))
     floors.update(rooms_act5.FLOORS(rooms))
     floors.update(rooms_bedroom.FLOORS(rooms))
+    floors.update(rooms_reaction_mass.FLOORS(rooms))
     placed = 0
     every = {b['id']: b for r in books_by_room.values() for b in r}
     # a book cut into VOLUMES: a place named for the book takes its primary volume (the rest drift with the mess)
@@ -2752,8 +2761,11 @@ def build(books_by_room, spec):
         if heap_of is not None:
             print(f'  heaps laid {rid}: {len(plan)} of {len(books)} in heaps ({rooms[rid].__dict__.get("extra_heaps", 0)} more '
                   f'heaps started), {len(books) - len(plan)} alone')
+        # a room appended after the keeper's bedroom (Reaction Mass) turns its books from its own stream: the shared one
+        # stays as it was, so nothing placed after the books (the place_extras, the Memory Theatre's images) moves
+        yaw_rng = rng if ROOM_ORDER.index(rid) <= ROOM_ORDER.index('keepers-bedroom') else random.Random(f'yaw:{rid}')
         for b, p in zip(drift, spots):
-            yaw = rng.uniform(0, 360)
+            yaw = yaw_rng.uniform(0, 360)
             if b.get('kind') != 'document':
                 if b['id'] in plan:
                     p, MESS_ROT[b['id']] = plan[b['id']]

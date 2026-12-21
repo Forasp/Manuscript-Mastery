@@ -5,8 +5,8 @@ The browser version of Manuscript Mastery is played at **https://manuscriptmaste
 only; `www.manuscriptmastery.app` redirects there). It is a static site: the engine's static bundle
 (`bliss/docs/shipping.md`), served by a Cloudflare Worker from static assets: no code runs for any
 game file. The one exception is `/api/*`: `deploy/web/api.js`, which takes the game's anonymous
-play counts and writes them to Workers Analytics Engine (`docs/metrics.md`). Play is single-player
-in the browser.
+play counts and writes them to Workers Analytics Engine (`docs/metrics.md`), and hands out co-op
+room codes (`/api/signal`, `docs/multiplayer.md`).
 
 **"/" is the browser gate, then the game.** The bundle's `index.html` is the engine's browser gate
 (`bliss/shell/gate.html`): a small page that checks the browser can run the engine (WebGPU and
@@ -69,7 +69,12 @@ CI has no GPU, so it cannot boot the game itself.
    script-free (a Worker slicing files would make every pack request a billed invocation).
 
    The very first deploy of a Worker has no old version: `cf deploy` sends it straight to 100% and
-   the full check follows. If the live version cannot be read for any other reason, the run stops
+   the full check follows. **A release that changes the Durable Object classes** (the `exports` of
+   `cloudflare.config.ts`; the first was the co-op rooms' `SignalRoom`) cannot be staged: Cloudflare
+   refuses a deployment whose versions disagree on them (APIError 100405). The run catches that answer,
+   sends the release out with `cf deploy` at 100% at once, and gives it the full check. It cannot be
+   rolled back past (Cloudflare allows no rollback across such a change), so a failed check there is
+   fixed forward with a new tag. If the live version cannot be read for any other reason, the run stops
    before it uploads anything.
 
    Uploading a version does not apply the Worker's address settings (`workersDev`, domains, routes,
@@ -86,7 +91,8 @@ again, so files are compared by size, not by content, and it deploys nothing.
 
 - Run *Deploy web* by hand from a `v*` tag with `rollback_to_version` set to a version id (the
   Cloudflare dashboard lists them under the Worker's Deployments). A version carries its files, so
-  the old site comes back whole.
+  the old site comes back whole. Not to a version from before a Durable Object class change (the
+  co-op rooms came with v0.1.22): Cloudflare refuses that, and a fix goes forward instead.
 - Or roll back in the Cloudflare dashboard (the Worker, Deployments).
 
 ## The host's settings (`deploy/web/`)
@@ -99,8 +105,11 @@ again, so files are compared by size, not by content, and it deploys nothing.
   they are (cf changes custom domains or routes only when the file lists some). The `workers.dev`
   address is off (`workersDev: false`); the `production` environment's `WEB_URL`, which the smoke
   check reads, is `https://manuscriptmastery.app`. One entrypoint, `api.js`, run first for
-  `/api/*` only, and one binding, `PLAY`, the Analytics Engine dataset `mm_play` (`docs/metrics.md`);
-  no storage, database or other binding, and `tools/check_web_bundle.py` refuses any other.
+  `/api/*` only; one binding, `PLAY`, the Analytics Engine dataset `mm_play` (`docs/metrics.md`);
+  and one export, `SignalRoom`, the Durable Object class that holds one co-op room in memory
+  (`docs/multiplayer.md`). No other storage, database or binding, and `tools/check_web_bundle.py`
+  refuses any other. Two optional Worker secrets, `TURN_KEY_ID` and `TURN_KEY_API_TOKEN` (a
+  Cloudflare Realtime TURN key), turn on the co-op relay; they are set in the dashboard, not in the file.
   Observability off, preview URLs off. It holds no account details:
   those are the `production` environment's secrets.
 - **The deploy token** (`CLOUDFLARE_API_TOKEN`, with `CLOUDFLARE_ACCOUNT_ID`, both secrets of the
@@ -117,4 +126,9 @@ again, so files are compared by size, not by content, and it deploys nothing.
 The host is Workers Paid. Requests for static assets are free and unmetered, and run no code. The
 anonymous play counts (`/api/m`, `docs/metrics.md`) are a few small requests per player an hour,
 far inside the plan's 10 million Worker requests and 10 million Analytics Engine data points a
-month, so the hosting adds nothing beyond the plan's monthly fee. The domain is a yearly registration.
+month, so the hosting adds nothing beyond the plan's monthly fee. Co-op room codes cost about 3,150
+requests an hour while a house is open (a host alone polls its mailbox every 1.2 s), each also a
+Durable Object request, and the room's object stays awake meanwhile: the plan's million requests and
+400,000 GB-seconds cover about 320 and 890 open-house hours a month, and $5 buys about 800 hours more
+(`docs/multiplayer.md`, "What a room costs"). The TURN relay's first 1,000 GB a month are free, then
+$0.05/GB; a join sends a few MB once, and play itself is tiny. The domain is a yearly registration.

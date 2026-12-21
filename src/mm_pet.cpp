@@ -969,7 +969,7 @@ bool pet_cast(PlayerState* p, int pe, const SpellDef& spell, const SpellParams& 
         // (no Call, and its tricks are its own: the director, 2026-11-28; "novel" is only the tree its upgrades hang on)
         return false;
     case SE_CHANGE: {                                         // the late working: another kind
-        if (target != e && dist(world_pos(e), eye) > range) { message(MSG_INFO, "The working wants the cat near you."); return false; }
+        if (target != e && dist(world_pos(e), eye) > range) { message(MSG_INFO, "The cat is too far away."); return false; }
         const int n = catalog().pet_species_count > 0 ? catalog().pet_species_count : 1;
         if (n < 2) { message(MSG_INFO, "Novel is Novel, and stays so."); return false; }
         if (!pay()) return false;

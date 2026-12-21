@@ -17,6 +17,8 @@ header, where present, takes precedence. The licence texts are in the LICENSES/ 
   the other tools (marked "SPDX-License-Identifier: MIT")
   Fonts: art/fonts/, project/assets/fonts/                  SIL Open Font License 1.1
                                                              (each with its own OFL.txt)
+  The text of the novel Reaction Mass:                       All rights reserved
+  writing/books/reaction-mass/reaction-mass-*.yaml (c) Timothy Powell            (NOT CC BY-NC 4.0)
 
 In short:
 
@@ -37,6 +39,11 @@ Public-domain material. The in-game library quotes extracts of historical works 
 public domain. Those extracts stay in the public domain; the licences above cover only this
 project's own contribution (selection, arrangement, new translations, and all other writing).
 Sources are listed in CREDITS.md.
+
+Reaction Mass. The books of the Reaction Mass room carry the text of Reaction Mass, a novel by
+Timothy Powell, (c) 2024-2026 Timothy Powell, all rights reserved (LICENSES/LicenseRef-AllRightsReserved.txt).
+It is not covered by CC BY-NC 4.0 or any other licence here; ask the author for any use beyond reading
+it here and in the game.
 
 Third-party material (fonts, build-toolchain runtime) is listed in THIRD_PARTY_NOTICES.md.
 Generated assets and their provenance are listed in CREDITS.md.

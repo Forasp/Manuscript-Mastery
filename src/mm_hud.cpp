@@ -345,6 +345,53 @@ int g_reader_item = -1;
 int g_reader_mask = 0;
 char g_rich[48 * 1024];
 char g_withnotes[40 * 1024];               // the text with the margin notes that show (logic/markup.h)
+static uint32_t g_unwritten_seed = 0, g_unwritten_step = 0;   // the open unwritten volume's page (unwritten_page)
+static int g_unwritten_head = 0, g_unwritten_split = -1;     // its heading's length in g_rich; where a <pagebreak> went in (-1 none)
+static float g_unwritten_ms = 0.f;
+
+// AN UNWRITTEN VOLUME (Reaction Mass, the author 2026-12-19: "empty besides ... some fluctuating symbols representing the text that
+// will eventually fill the book"; the room's pedestal says the rest, so the pages carry no note of their own). Lines of
+// symbol-words, the same shape for the same volume; `step` changes a few of them (the view re-sets its text as time passes).
+// (every one in Space Grotesk's own cmap: game core's review read it; Greek capitals but Omega, and ʘ ○ ∴, are not)
+static const char* const UNWRITTEN_GLYPHS[] = { "Ø", "Þ", "Ð", "Æ", "Œ", "§", "¶", "¤", "±", "×", "÷", "¦", "µ", "ß", "ŋ", "ħ",
+                                                "Ω", "∆", "◊", "≠", "≈", "∞", "V", "X", "K", "R", "T", "H", "N", "M" };
+static uint32_t unwritten_mix(uint32_t x) { x ^= x >> 16; x *= 0x7feb352du; x ^= x >> 15; x *= 0x846ca68bu; x ^= x >> 16; return x; }
+// A FIXED VOCABULARY (fp-engine, PR 244): the web shell caches each word's width, so the drifting words come from a few
+// hundred made once, never new strings: after the first second every change is a cache hit. 5 lengths x 48 words.
+static constexpr int UW_LENS = 5, UW_WORDS = 48;
+static char g_uw_vocab[UW_LENS][UW_WORDS][32];
+static void unwritten_vocab() {
+    static bool made = false;
+    if (made) return;
+    made = true;
+    const int NG = int(sizeof(UNWRITTEN_GLYPHS) / sizeof(UNWRITTEN_GLYPHS[0]));
+    for (int L = 0; L < UW_LENS; ++L)
+        for (int w = 0; w < UW_WORDS; ++w) {
+            int n = 0;
+            for (int k = 0; k < 2 + L; ++k)
+                n += std::snprintf(g_uw_vocab[L][w] + n, size_t(32 - n), "%s",
+                                   UNWRITTEN_GLYPHS[unwritten_mix(uint32_t(L * 7919 + w * 104729 + k * 31)) % uint32_t(NG)]);
+        }
+}
+// the page: 4 paragraphs of symbol-words, the same shape for the same volume (seed); at each `step` one word in four turns
+// into another of the SAME length, so the lines hardly move
+static int unwritten_page(uint32_t seed, uint32_t step, char* out, int cap) {
+    unwritten_vocab();
+    int n = 0;
+    for (int para = 0; para < 4 && n < cap - 64; ++para) {
+        n += std::snprintf(out + n, size_t(cap - n), "<p=unwritten>");
+        const int words = 9 + int(unwritten_mix(seed + 977u * uint32_t(para)) % 8u);
+        for (int w = 0; w < words && n < cap - 48; ++w) {
+            const uint32_t ws = unwritten_mix(seed ^ (uint32_t(para) * 131u + uint32_t(w) * 7919u));
+            const int L = int(ws % uint32_t(UW_LENS));
+            uint32_t pick = (ws >> 8) % uint32_t(UW_WORDS);
+            if ((ws >> 20) % 4u == 0u) pick = (pick + step * 7u + uint32_t(w)) % uint32_t(UW_WORDS);   // a drifting word
+            n += std::snprintf(out + n, size_t(cap - n), "%s%s", g_uw_vocab[L][pick], w + 1 < words ? " " : "");
+        }
+        n += std::snprintf(out + n, size_t(cap - n), "\n\n");
+    }
+    return n;
+}
 void define_book_styles() {
 #if MM_HAVE_RICH_TEXT
     static bool done = false;
@@ -361,6 +408,8 @@ void define_book_styles() {
     game::world_ui_text_style("body", "align=justify indent=18 lh=1.35 after=4");
     game::world_ui_text_style("first", "align=justify lh=1.35 after=4 drop=3 dropcolor=#8a1c1c");
     game::world_ui_text_style("plain", "align=justify lh=1.35 after=4 drop=0");   // the first paragraph of a text with no drop cap
+    // an UNWRITTEN volume's page (Reaction Mass): lines of symbols that will not settle into words (unwritten_page)
+    game::world_ui_text_style("unwritten", "align=center lh=1.7 after=10 drop=0 color=#3d6f8e font=Space Grotesk");
     // each hand writes in its own face and ink (project/data/wheel.json "hands"). The Commonplace Book is NOT written
     // in the green hand: who writes green is inference only, never engineered (the lead, 2026-11-28)
     const Catalog& cat = catalog();
@@ -424,6 +473,21 @@ int g_journal_age = 0;                 // frames the journal has been open (its 
 // row of a book read where it stands (mm_hands.cpp shelf_row_step; OP_READ b = 1). The book in the hands never moves on.
 // Going back, the book before opens at its last page: g_open_last is the item to open there
 int g_open_last = -1;
+int reading_keys_line(char* out, int cap, int page, int pages, int step, bool prev_book, bool next_book, bool hard) {
+    int n = 0;
+    out[0] = 0;
+    const auto add = [&](const char* s) {
+        if (n < cap - 1) n += std::snprintf(out + n, size_t(cap - n), "%s%s", n ? "   " : "", s);
+        if (n > cap - 1) n = cap - 1;
+    };
+    if (page > 0) add("[Z] previous page");
+    else if (prev_book) add("[Z] previous book");
+    if (page + step < pages) add("[X] next page");
+    else if (next_book) add("[X] next book");
+    add("[F] close");
+    if (hard) add("[P] pin a passage");
+    return n;
+}
 bool read_along(const PlayerState* p, int pe, int dir) {
     if (!p || p->reading < 0 || p->reading == p->held) return false;
     const int to = shelf_row_step(p->reading, dir);
@@ -820,6 +884,7 @@ void hud_frame(int, HudState* h, float dt_ms) {
     const bool menu_up = menu_holds_screen();
     // (the prompt stands over the crosshair on its plate, clear of the pale marker in the gap aimed at: mm_play_text.cpp)
     const bool has_floor = p->reading >= 0 || v.journal_open || menu_up;
+    if (p->reading < 0) play::reading_keys("");
     set_text(h->target, "");
     // (the view not yet captured, and nothing aimed at: the word to click)
     play::prompt(has_floor ? "" : line[0] ? on_pad(line) : !look_captured() ? "Click to look around." : "", p->held >= 0 ? v.mark_top : -1.f);
@@ -1885,6 +1950,7 @@ void hud_frame(int, HudState* h, float dt_ms) {
 
     bl.mark("hud.9_commonplace");
     // ---- reading ----
+    play::reading_keys("");                                    // (set again below while a book is held open)
     {
         const ItemState* it = state_of<ItemState>(T.item, p->reading);
         const ItemDef* d = (it && it->cat >= 0) ? &catalog().items[it->cat] : nullptr;
@@ -1941,9 +2007,17 @@ void hud_frame(int, HudState* h, float dt_ms) {
                             st = catalog().message_text("state_flees", "It edges away from your hand, as if it would rather be somewhere else.");
                         if (st) n += std::snprintf(g_rich + n, sizeof(g_rich) - size_t(n), "<p=byline>%s\n\n", st);
                     }
-                    if (tv) std::snprintf(g_withnotes, sizeof(g_withnotes), "%s", catalog().text.data() + d->turned_text);
-                    else text_with_notes(catalog(), it->cat, u32(p->reading_notes), g_withnotes, int(sizeof(g_withnotes)), true);
-                    markup_to_rich(g_withnotes, g_rich + n, int(sizeof(g_rich)) - n);
+                    if (d->unwritten && !tv) {                    // not yet written: symbols, no words (unwritten_page)
+                        g_unwritten_seed = 0x5eedu ^ uint32_t(it->cat) * 2246822519u;
+                        g_unwritten_step = 0;
+                        g_unwritten_head = n;
+                        g_unwritten_ms = 0.f;
+                        unwritten_page(g_unwritten_seed, g_unwritten_step, g_rich + n, int(sizeof(g_rich)) - n);
+                    } else {
+                        if (tv) std::snprintf(g_withnotes, sizeof(g_withnotes), "%s", catalog().text.data() + d->turned_text);
+                        else text_with_notes(catalog(), it->cat, u32(p->reading_notes), g_withnotes, int(sizeof(g_withnotes)), true);
+                        markup_to_rich(g_withnotes, g_rich + n, int(sizeof(g_rich)) - n);
+                    }
                     if (d->no_drop_cap)                              // (the tags are the same length: changed in place)
                         if (char* f = std::strstr(g_rich + n, "<p=first>")) std::memcpy(f, "<p=plain>", 9);
                     const int keep = held_open ? game::world_docview_page() : 0;     // a margin note shown: the same page
@@ -1953,6 +2027,7 @@ void hud_frame(int, HudState* h, float dt_ms) {
                     g_reading_spread = 0;
                     g_reading_pages = 0;
                     bool opened = false;
+                    g_unwritten_split = -1;
                     // a book's heading on the left page, its text on the right, when the text fits one page (above)
                     if (*layout && d->is_book && !tv) {
                         const int at = heading_break(g_rich, n);
@@ -1969,6 +2044,7 @@ void hud_frame(int, HudState* h, float dt_ms) {
                                 if (spread && g_reading_pages == 2) {
                                     game::world_docview_goto(keep);
                                     opened = true;
+                                    g_unwritten_split = at;
                                     g_reading_spread = 2;
                                 } else {
                                     game::world_docview_close();
@@ -2008,6 +2084,28 @@ void hud_frame(int, HudState* h, float dt_ms) {
                     g_reader_item = p->reading;
                     g_reader_mask = p->reading_notes;
                 }
+                // AN UNWRITTEN VOLUME'S SYMBOLS DRIFT while it is open (held still for reduced motion): its page re-set in
+                // place every ~0.22 s (world_docview_set_text keeps the page, the place on screen and the sway)
+                if (d->unwritten && held_open && held_item == p->reading && !game::world_reduced_motion()) {
+                    g_unwritten_ms += dt_ms;
+                    if (g_unwritten_ms >= 220.f) {
+                        g_unwritten_ms = 0.f;
+                        ++g_unwritten_step;
+                        unwritten_page(g_unwritten_seed, g_unwritten_step, g_rich + g_unwritten_head, int(sizeof(g_rich)) - g_unwritten_head);
+                        if (g_unwritten_split > 0) {
+                            static char usplit[sizeof(g_rich) + 16];
+                            const int len = int(std::strlen(g_rich));
+                            if (len + 12 < int(sizeof(usplit))) {
+                                std::memcpy(usplit, g_rich, size_t(g_unwritten_split));
+                                std::memcpy(usplit + g_unwritten_split, "<pagebreak>", 11);
+                                std::memcpy(usplit + g_unwritten_split + 11, g_rich + g_unwritten_split, size_t(len - g_unwritten_split) + 1);
+                                game::world_docview_set_text(usplit);
+                            }
+                        } else {
+                            game::world_docview_set_text(g_rich);
+                        }
+                    }
+                }
                 static unsigned short a_next = 0xFFFF, a_prev = 0xFFFF;
                 if (a_next == 0xFFFF) { a_next = game::game_action_id("PageNext"); a_prev = game::game_action_id("PagePrev"); }
                 const bliss::InputSystem* in = menu::open() ? nullptr : game::player_input();      // (a full-screen menu over the book has the page keys)
@@ -2045,6 +2143,15 @@ void hud_frame(int, HudState* h, float dt_ms) {
                             else sfx(SFX_PAGE);
                             teach(TEACH_first_pages);
                         } else read_along(p, v.player, dir);   // no page left that way: the next book along the shelf
+                    }
+                    {   // THE KEYS ON THE PLATE, as they are after this frame's turns: a page while there are spreads that way, else the book
+                        // along the row (a book read where it stands), else none; then close, and pin on Hard
+                        const bool along = p->reading != p->held;
+                        char keys[192];
+                        reading_keys_line(keys, int(sizeof(keys)), game::world_docview_page(), game::world_docview_page_count(),
+                                          g_reading_spread ? 2 : 1, along && shelf_row_step(p->reading, -1) >= 0,
+                                          along && shelf_row_step(p->reading, 1) >= 0, difficulty_now() == DIFF_HARD);
+                        play::reading_keys(on_pad(keys));
                     }
                     return;
                 }

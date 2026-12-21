@@ -1,0 +1,102 @@
+"""REACTION MASS (room 33, after the keeper's bedroom): one novel's room, built by tools/author_slice.py from
+art/layouts/reaction-mass.json (generated from the approved plan, 2026-12-19).
+
+A half-octagon hub and five wings, one per part of the novel (Baldr, Skadi, Loki, Mimir, Fallen), each a hallway with that
+part's portrait at its end (Fallen: an empty frame). ONE CASE PER CHAPTER (22): each case holds that chapter's volumes,
+in order, each at its own home slot (rule id:<volume>; one rule would home every chapter along one run, author_slice's
+ONE RULE, ONE RUN). The chapters not yet written are `unwritten` volumes: no text, shown as shifting symbols. In the hub,
+the pedestal with the room's one engraved note (the-unfinished-shelves).
+
+The door: the back of the Vestibule's porter's alcove, where the bedroom's door stood before rooms_bedroom moves it to the
+north wall (run vestibule_door AFTER rooms_bedroom.vestibule_door). Open from the start.
+
+  layout() -> the block-out; vestibule_door(S, V); build(S, R, bays, slots, books, special); FLOORS(rooms)
+"""
+import json
+import os
+import re
+
+import relayout_apply
+from rooms_bedroom import slot
+
+ROOM = 'reaction-mass'
+TITLE = 'Reaction Mass'
+DOOR = 'vestibule-reactionmass'
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+X = 250.0 * 32                     # room 33: after the keeper's bedroom (7750)
+PART_N = {'Baldr': 1, 'Skadi': 2, 'Loki': 3, 'Mímir': 4, 'Fallen': 5}
+ROMAN = ['', 'I', 'II', 'III', 'IV', 'V']
+NOTE = 'the-unfinished-shelves'    # the pedestal's engraved note (writing/books/reaction-mass/the-unfinished-shelves.yaml)
+ALCOVE = (-11.91, -2.0)            # the back of the Vestibule's porter's alcove (art's vestibule.json: the bedroom's old door)
+
+
+def layout():
+    return json.load(open(os.path.join(ROOT, 'art', 'layouts', 'reaction-mass.json'), encoding='utf-8'))
+
+
+def vestibule_door(S, V):
+    """The door at the back of the porter's alcove, into Reaction Mass (rooms.md: vestibule-reactionmass, no lock).
+    After rooms_bedroom.vestibule_door, which takes the bedroom's door from here to the north wall."""
+    if any(p['door'] == DOOR for p in V.L['portals']):
+        return
+    x, y = ALCOVE
+    V.L['portals'].append({'id': 'vestibule.alcove-back', 'door': DOOR, 'to': 'reaction-mass.entrance', 'lock': 'none',
+                           'pos': [x, y, 0], 'yaw': 90, 'spawn': [x + 1.36, y, 0], 'spawn_m': 1.3, 'door_class': 'oak',
+                           'stratum_tint': 0})
+    V.L['pieces'].append({'mesh': 'SM_Door_D1', 'pos': [x, y - 0.6, 0], 'yaw': 90, 'note': 'the door to Reaction Mass'})
+
+
+def chapter_of(book_id):
+    """reaction-mass-<part>-<chapter>-... -> (part, chapter)"""
+    m = re.match(r'reaction-mass-(\d)-(\d\d)-', book_id or '')
+    return (int(m.group(1)), int(m.group(2))) if m else None
+
+
+def build(S, R, bays, slots, books, special):
+    # the chapters' volumes, each chapter in order (its book files by set index, then each file's volumes)
+    by_ch = {}
+    for b in books:
+        ch = chapter_of(b.get('book') or b['id'])
+        if ch:
+            by_ch.setdefault(ch, []).append(b)
+    for ch in by_ch:
+        by_ch[ch].sort(key=lambda b: (int((b.get('set') or {}).get('index', 0)), b['id']))
+    # each chapter case: "chapter case: <part> <n>: <title> (...)" (the generated layout's note)
+    filled = 0
+    for i, p in enumerate(R.L['pieces']):
+        m = re.match(r'chapter case: (\S+) (\d+): (.*) \(', p.get('note') or '')
+        if p['mesh'] != 'SM_Bookcase_Standard' or not m:
+            continue
+        part, n, title = m.group(1), int(m.group(2)), m.group(3)
+        R.used.add(i)
+        pos, yaw = R.E(*p['pos']), p['yaw']
+        ref = R.piece(relayout_apply.mesh_of(p), f'{part} {ROMAN[n]}: {title}', pos, yaw)
+        vols = by_ch.get((PART_N[part], n), [])
+        rows = bays.lay_of(p)['rows']
+        rows = [r for r in rows if r['form'] == 'o'] + [r for r in rows if r['form'] == 'q']   # octavo rows first, top down as laid
+        places = [(r, sp) for r in rows for sp in r['slot_positions']]
+        if len(vols) > len(places):                  # (game core's review: never lose a home quietly to a later re-split)
+            raise SystemExit(f'{ROOM}: {part} {n} has {len(vols)} volumes and {len(places)} places: {len(vols) - len(places)} without a home')
+        for k, (b, (row, sp)) in enumerate(zip(vols, places)):
+            S.obj(f'{part} {ROMAN[n]} {k + 1}', (sp[0], row['top'], sp[2]),
+                  {'MMSlot': {'rule': f"id:{b['id']}", 'radius': round(row['slot_pitch'] * 0.6, 3)}}, parent=ref, yaw=0)
+            filled += 1
+    print(f'  {ROOM}: {filled} volumes homed in their chapters\' cases')
+    # the pedestal and its engraved note (it starts in place: an engraving is not part of the mess)
+    li = next((j for j, p in enumerate(R.L['pieces']) if p['mesh'] == 'SM_Lectern' and 'pedestal' in (p.get('note') or '')), None)
+    if li is not None:
+        p = R.L['pieces'][li]
+        R.used.add(li)
+        lpos, lyaw = R.E(*p['pos']), p['yaw']
+        R.piece('SM_Lectern', 'The Pedestal', lpos, lyaw)
+        slot(S, R, slots, f'{ROOM}.pedestal', S.at(lpos, lyaw, (0, 1.12, 0)), lyaw, f'id:{NOTE}', radius=0.2)
+        special[NOTE] = (ROOM, 'slot', f'{ROOM}.pedestal')
+    R.lights({})
+    R.portals({f'{ROOM}.entrance': 'The Door to the Vestibule (Reaction Mass)'})
+    R.build_rest()
+
+
+def FLOORS(rooms):
+    """The mess's floor: the hub's middle, clear of the wings' cases (the wings are hallways)."""
+    R = rooms[ROOM]
+    return {ROOM: (R.ox - 5.0, -6.5, R.ox + 5.0, -1.0)}

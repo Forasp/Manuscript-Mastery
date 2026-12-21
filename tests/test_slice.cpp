@@ -6413,7 +6413,7 @@ int main() {
         {
             const Catalog& cat = catalog();
             for (int i = 0; i < cat.room_count; ++i)
-                if (!cat.rooms[i].test && room_pct(cat.rooms[i].id) < 100)
+                if (!cat.rooms[i].test && !cat.rooms[i].bonus && room_pct(cat.rooms[i].id) < 100)
                     std::printf("  (library: %s at %d %%)\n", cat.rooms[i].id, room_pct(cat.rooms[i].id));
         }
         // THE WHEEL WAITS (design ruling, 2026-12-02; the bot's run: returns.offer-turn-together needs every room restored, and the

@@ -505,9 +505,11 @@ forensics: `bliss_hash_parts_enable(on, focus_type)`, `bliss_hash_parts_json(tic
   UI is per-user and unhashed, so nothing desyncs; a HUD that redraws from game
   state every frame (the rule for presentation anyway) shows the joiner its own.
 - **A pause holds only alone** (*Drop-in sessions* above): a host's pause does not stop the joiners.
-- **LAN only** (by design). Candidates are host candidates, no STUN/TURN, so peers must reach each other
+- **LAN by default.** With no ICE servers, candidates are host candidates, so peers must reach each other
   directly. Signaling is the dev server's `/api/signal`, or a static page's own signaling server
-  (`docs/signaling.md`); internet play would also need STUN and a TURN relay.
+  (`docs/signaling.md`). For peers on different networks a project names STUN and TURN servers: in the
+  page (`export.ice_servers`) or in its signaling server's answers (`ice_servers`), so a TURN relay's
+  short-lived credentials can be renewed without a new build.
 - **The dev server listens on this machine only by default** (127.0.0.1). Peers on other machines reach its signaling only when it is
   started for the LAN: `python3 server/serve.py ... --bind 0.0.0.0` (or
   `--bind ::` for both families). Peers on one machine (the suites) need

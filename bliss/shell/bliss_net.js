@@ -97,7 +97,18 @@
     let signalUrl = configured || '/api/signal';
     let remote = !!configured;
     let resolved = !configured;
-    const iceServers = opts.iceServers || global.BLISS_ICE_SERVERS || [];   // [] = LAN only (host candidates)
+    // [] = LAN only (host candidates). A project's server may hand out its own (STUN, a TURN relay with short-lived
+    // credentials) in its /open, /room and /state answers (`ice_servers`, docs/signaling.md): those replace the page's
+    // list (BLISS_ICE_SERVERS) for every connection made after them, so a relay's credentials are renewed without a new
+    // build -- the host's on every /state, i.e. as each joiner comes or goes. A list the caller passed (opts.iceServers:
+    // a tool, a test) is kept: the server's never replaces it.
+    let iceServers = opts.iceServers || global.BLISS_ICE_SERVERS || [];
+    function adoptIce(j) {
+      if (opts.iceServers) return;
+      const list = j && j.ice_servers;
+      if (Array.isArray(list) && list.length && list.every(x => x && typeof x === 'object' && (typeof x.urls === 'string' || Array.isArray(x.urls))))
+        iceServers = list;
+    }
     const noAnswerMs = opts.noAnswerMs || NO_ANSWER_MS;
     const u8s = p => (M.UTF8ToString || global.UTF8ToString)(p);
     // this build, as a join package will judge it (bliss_build_fingerprint) plus the page's own id
@@ -245,6 +256,7 @@
             if (!r.ok || !r.j || !r.j.code) throw new Error('refused');
             sigForget(S.room);
             S.room = S.code = r.j.code; S.token = r.j.token; S.players = 0;
+            adoptIce(r.j);
             await sigPost(S.room, { t: 'offer', open: 1 });
             sigListen(S.room, S.onHello);
             hostCount();
@@ -265,7 +277,8 @@
       const n = Math.min(MAX_SLOTS, 1 + [...S.conns.values()].filter(c => c.state !== 'gone').length);
       if (n === S.players) return;
       S.players = n;
-      fetch(signalUrl + '/state', { method: 'POST', body: JSON.stringify({ code: S.code, token: S.token, players: n }) }).catch(() => {});
+      fetch(signalUrl + '/state', { method: 'POST', body: JSON.stringify({ code: S.code, token: S.token, players: n }) })
+        .then(res => res.json()).then(adoptIce).catch(() => {});   // (fresh relay credentials, for the next joiner)
     }
     function sigListen(room, handler) {
       S.polls.set(room, { seen: 0, handler });
@@ -284,11 +297,18 @@
     // doubles on each poll given up, to POLL_TIMEOUT_MAX_MS, and is back at the start after an answer.
     const POLL_TIMEOUT_MS = 5000, POLL_TIMEOUT_MAX_MS = 30000;
     let pollTimeout = POLL_TIMEOUT_MS;
+    // A HOST WAITING ALONE POLLS SLOWLY (docs/signaling.md: what a room costs a project's server). Its main box only
+    // ever brings hellos, which a joiner repeats every 1.5 s, so while no joiner is being connected it is read every
+    // IDLE_POLL_MS, not every 300 ms; every joiner's own box, and a joiner's polls, keep the short beat.
+    const IDLE_POLL_MS = 1200;
+    const hostIdle = room => S.role === 'host' && room === S.room && ![...S.conns.values()].some(c => c.state === 'connecting');
     async function sigPollAll() {
       if (polling) return;
       polling = true;
       try {
         for (const [room, p] of [...S.polls]) {
+          if (hostIdle(room) && p.asked && performance.now() - p.asked < IDLE_POLL_MS) continue;
+          p.asked = performance.now();
           const ctl = typeof AbortController !== 'undefined' ? new AbortController() : null;
           const wait = pollTimeout;
           const timer = ctl ? setTimeout(() => ctl.abort(), wait) : 0;
@@ -336,7 +356,7 @@
     //   * the host ignores an answer it already has, and both ends ignore an ICE candidate they already have
     //     (and keep one heard before the description it needs, for after it).
     // Bound: a join that loses any one signaling message completes within HANDSHAKE_MS (+ one poll) of when it
-    // would have. A throw while answering is said loudly ('[net] answering the host's offer failed') and starts
+    // would have. (A host alone reads its main box every IDLE_POLL_MS, so its first hello may wait up to 1.2 s more.) A throw while answering is said loudly ('[net] answering the host's offer failed') and starts
     // over, so a lost post and a failed answer are told apart in the console.
     const HANDSHAKE_MS = 6000, HANDSHAKE_REOFFERS = 5, HANDSHAKE_RESENDS = 2, HANDSHAKE_RESTARTS = 4;
     // side: a host conn or the joiner's up — { sub, ice: [] (ours), said: false (our description posted),
@@ -516,6 +536,7 @@
           return fail(ERR.NO_SERVER, r.status === 429 || r.status === 503 ? 'The co-op server is busy — try again in a minute'
                                                                          : `The co-op server refused (${r.status})`);
         room = r.j.code; S.token = r.j.token;
+        adoptIce(r.j);
       } else room = room ? roomOf(room) : newCode();
       if (S.role !== 'host') return false;                 // left while asking
       S.room = room; S.code = room; S.phase = 'hosting';
@@ -759,6 +780,7 @@
         if (why === 'no such room') return fail(ERR.BAD_CODE, `No game has the code ${room} — check it, or ask the host for a new one`);
         if (why === 'full') return fail(ERR.FULL, 'That game is full (4 players)');
         if (why === 'version') return fail(ERR.VERSION, 'That game runs a different version — both players need the same one');
+        if (r.ok && r.j && r.j.ok) adoptIce(r.j);
         if (!r.ok || !r.j || !r.j.ok) return fail(ERR.NO_SERVER, r.status === 429 ? 'The co-op server is busy — try again in a minute'
                                                                                 : `The co-op server refused (${r.status})`);
       }

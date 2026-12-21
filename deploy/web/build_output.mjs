@@ -2,7 +2,9 @@
 // Writes the site Worker as Cloudflare Build Output (.cloudflare/output/v1/), so `cf deploy --prebuilt`
 // uploads the checked game bundle as its static assets and api.js as its one module (docs/hosting.md,
 // docs/metrics.md). cf builds a Worker that has code only through a bundler (Vite or Wrangler); api.js
-// is one plain module with no imports, so it is written as is and no bundler is needed.
+// is one plain module whose only import is the runtime's own "cloudflare:workers", so it is written as is and
+// no bundler is needed. Its Durable Object class (SignalRoom, docs/multiplayer.md) comes in through the config's
+// `exports`, which the Worker config written here carries.
 //
 //   node build_output.mjs <bundle dir>      (run in deploy/web, after `npm install cf@<pinned>`)
 import { copyFile, mkdir, readFile } from "node:fs/promises";

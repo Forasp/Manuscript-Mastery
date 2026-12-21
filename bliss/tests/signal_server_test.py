@@ -163,6 +163,20 @@ for _ in range(int(S.ROOM_MAX_S / (S.ROOM_IDLE_S / 2)) + 2):
     call("/state", {"code": c3, "token": t3, "players": 2})
 check(look(c3)[1]["error"] == "no such room", "a busy room still ends after 8 hours")
 
+check("ice_servers" not in call("/open", {"build": "abc123"})[1], "no --ice-servers: /open names none (the page keeps its own)")
+
+# ICE servers for every peer (--ice-servers): in /open's and /room's answers, nowhere else
+ICE = [{"urls": ["stun:stun.example.org:3478"]}, {"urls": "turn:turn.example.org:3478", "username": "u", "credential": "c"}]
+isig = S.Signal(clock, ICE)
+st, b = isig.open({"build": "abc123"}, clock())
+check(st == 200 and b["ice_servers"] == ICE, "--ice-servers: /open hands them to the host")
+st, b2 = isig.room({"code": b["code"], "build": "abc123"}, clock())
+check(st == 200 and b2["ok"] and b2["ice_servers"] == ICE, "...and /room to a joiner")
+st, b3 = isig.room({"code": b["code"], "build": "other"}, clock())
+check(b3.get("error") == "version" and "ice_servers" not in b3, "...but not to a joiner who cannot join")
+st, b4 = isig.state({"code": b["code"], "token": b["token"], "players": 2}, clock())
+check(st == 200 and b4["ice_servers"] == ICE, "...and again to the host on every /state (fresh credentials for the next joiner)")
+
 httpd.shutdown()
 print("SIGNAL SERVER: %s" % ("%d FAILED" % failed if failed else "ALL PASS"))
 sys.exit(1 if failed else 0)

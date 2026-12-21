@@ -541,11 +541,12 @@ void test_entrances(const Catalog& cat) {
     }
     NCHECK(entrances == 28);
     // EVERY ROOM SPEAKS AS THE KEEPER COMES IN. Not: the Vestibule, where the game begins and the letter's line is that speech;
-    // the keeper's own wing, silent on purpose; and two rooms that have no line for it yet
+    // the keeper's own wing, silent on purpose; two rooms that have no line for it yet; and Reaction Mass, the author's own
+    // novel, which has no recorded line (no new speeches are recorded for now)
     for (int r = 0; r < cat.room_count; ++r) {
         if (cat.rooms[r].test) continue;
         const std::string id = cat.rooms[r].id;
-        const bool silent = id == "vestibule" || id == "own-timeline-wing" || id == "loop-stack" || id == "returns";
+        const bool silent = id == "vestibule" || id == "own-timeline-wing" || id == "loop-stack" || id == "returns" || id == "reaction-mass";
         const bool speaks = std::any_of(cat.voice.groups.begin(), cat.voice.groups.end(), [&](const VoiceGroup& G) { return G.entrance && G.room == r; });
         if (speaks == silent) std::printf("  narration: %s %s\n", id.c_str(), silent ? "speaks, and is listed as silent" : "has no speech for coming in (voice_rules.json: a place with \"entrance\")");
         NCHECK(speaks != silent);
@@ -853,6 +854,58 @@ void test_endings(const Catalog& cat) {
 
 } // namespace
 
+// CO-OP: A LINE THE HOUSE HEARS (docs/multiplayer.md). Another keeper's page began a line: this page says it at once (unless
+// one sounds here, or the switch is off), never marks it heard (its sayer marks the house's record), and does not stop it
+// for being in another room; the same line waiting here is let go.
+void test_house(const Catalog& cat) {
+    const VoiceData& d = cat.voice;
+    int place = -1, other_room = -1;
+    for (size_t g = 0; g < d.groups.size() && place < 0; ++g) if (d.groups[g].kind == VOICE_PLACE && !d.groups[g].ending) place = int(g);
+    NCHECK(place >= 0);
+    if (place < 0) return;
+    const int line = d.groups[size_t(place)].uses[0].line;
+    for (size_t g = 0; g < d.groups.size(); ++g) if (d.groups[g].kind == VOICE_PLACE && d.groups[g].room != d.groups[size_t(place)].room) { other_room = d.groups[g].room; break; }
+    NCHECK(d.find_line_hash(d.lines[size_t(line)].hash) == line);
+    NCHECK(d.group_of_line(line) == place);
+    NCHECK(d.find_line_hash(0) == -1);
+    for (size_t i = 0; i < d.lines.size(); ++i)                       // a second version belongs to its first's group
+        if (d.lines[i].second >= 0) { NCHECK(d.group_of_line(d.lines[i].second) == d.group_of_line(int(i))); NCHECK(d.group_of_line(int(i)) >= 0); }
+    {   // said at once, to its end, and not marked here
+        House b(cat);
+        b.f.room = other_room;
+        NCHECK(b.n.hear(line, place, true, b.out));
+        NCHECK(b.n.speaking() && b.out.said.size() == 1 && b.out.said.back() == d.lines[size_t(line)].id);
+        b.finish();
+        NCHECK(!b.n.speaking());
+        NCHECK(b.w.heard_.empty());
+        NCHECK(b.out.overlaps == 0);
+    }
+    {   // not stopped for being in another room while its clip is still coming
+        House b(cat);
+        b.out.silent = true;
+        b.f.room = other_room;
+        NCHECK(b.n.hear(line, place, true, b.out));
+        b.run(2.f);
+        NCHECK(b.n.speaking() && b.out.stops == 0);
+    }
+    {   // one sounding here already: refused; the switch off: refused; no such line: refused
+        House b(cat);
+        NCHECK(b.n.hear(line, place, true, b.out));
+        NCHECK(!b.n.hear(d.groups[size_t(place)].uses.back().line, place, true, b.out));
+        NCHECK(b.out.started == 1);
+        House c(cat);
+        NCHECK(!c.n.hear(line, place, false, c.out));
+        NCHECK(!c.n.hear(-1, place, true, c.out) && !c.n.hear(int(d.lines.size()), place, true, c.out));
+        NCHECK(c.out.started == 0);
+    }
+    {   // the keeper's own page, alone, says and marks as ever (the flag is the shared line's only)
+        House a(cat);
+        a.stand(d.groups[size_t(place)].id.c_str(), 30.f);
+        a.finish();
+        NCHECK(!a.w.heard_.empty());
+    }
+}
+
 int test_narration(int* checks, const mm::Catalog& cat) {
     g_nc = checks;
     g_nf = 0;
@@ -869,5 +922,6 @@ int test_narration(int* checks, const mm::Catalog& cat) {
     test_versions(cat);
     test_player(cat);
     test_endings(cat);
+    test_house(cat);
     return g_nf;
 }

@@ -45,7 +45,8 @@
 | 29 | lodestone-stack | 49 | 1012 | volumes over 200–1000 |
 | 30 | flett-shelves | 58 | 1060 | volumes over 200–1000 |
 | 31 | own-timeline-wing | 60 | 1044 | volumes over 200–1000 |
-| | **total** | **1611** | **32455** | |
+| 32 | reaction-mass | 1 | 953 | works under 40–60 |
+| | **total** | **1612** | **33408** | |
 <!-- /volume-table -->
 
 ## The data

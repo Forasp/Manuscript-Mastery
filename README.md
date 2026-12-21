@@ -113,6 +113,7 @@ which ones a given change needs (`docs/test-map.md`).
 | Blender scripts in `art/blender/scripts` (and those in `art/trials/` with a GPL header) | GPL-3.0-or-later |
 | Four shared helper scripts (marked in their headers) | MIT |
 | Fonts | SIL OFL 1.1 |
+| The text of *Reaction Mass* in `writing/books/reaction-mass` (a novel by Timothy Powell) | All rights reserved, not CC BY-NC |
 
 See `LICENSE`, `REUSE.toml`, `THIRD_PARTY_NOTICES.md` and `CREDITS.md` for the
 full terms, per-path assignments, third-party components and credits.

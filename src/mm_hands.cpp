@@ -500,7 +500,7 @@ void place_in_slot(PlayerState* p, int pe, int item, int slot_e) {
         item_to_room_at(item, home);                       // (into the room it goes back to, first)
         physics().teleport(item, home, bliss::q_normalize(hq));
         sfx_event("closed.loop.return", item);             // the ribbon's snap, where it lands again
-        message(MSG_CURSE, "%s will not stay. It is back where you found it.", d->name);
+        message(MSG_CURSE, "The book suddenly disappears.");
         return;
     }
     item_release_from(item, pe);
@@ -534,7 +534,7 @@ void place_in_slot(PlayerState* p, int pe, int item, int slot_e) {
         if (d->curse >= 0 && it->curse_active && catalog().curses[d->curse].remedy == RM_SHELVE) {
             it->curse_active = 0;
             every_body_drop_source(item);
-            message(MSG_BOON, "The curse on %s is broken.", d->name);
+            message(MSG_BOON, "The book goes still.");
             sfx(SFX_BOON);
         }
         item_apply_curse_trigger(item, pe, TR_SHELVE);
@@ -582,7 +582,7 @@ void drop_here(PlayerState* p, int pe, int item, u32 yaw = 0, u32 pitch = 0) {
         item_to_room_at(item, home);
         physics().teleport(item, home, bliss::q_normalize(hq));
         sfx_event("closed.loop.return", item);
-        message(MSG_CURSE, "You set %s down. It is back where you found it.", d->name);
+        message(MSG_CURSE, "The book suddenly disappears.");
         return;
     }
     // LET GO CLEAR OF THE SHELF (late-join's soak A, a7f65dea: the letter, set down 0.9 m from a hearth-hall case the
@@ -955,8 +955,8 @@ const char* door_reason(int target, char* out, size_t cap) {
     if (!d || d->def < 0) return out;
     const Catalog& cat = catalog();
     const DoorDef& dd = cat.doors[d->def];
-    if (dd.kind == DK_SEALED) { std::snprintf(out, cap, "The doors are barred, and will not open."); return out; }
-    if (dd.kind == DK_ONE_WAY && d->end > 500) { std::snprintf(out, cap, "It opens only from the other side."); return out; }
+    if (dd.kind == DK_SEALED) { std::snprintf(out, cap, "The doors are barred."); return out; }
+    if (dd.kind == DK_ONE_WAY && d->end > 500) { std::snprintf(out, cap, "It will not open from this side."); return out; }
     char id[64];
     std::snprintf(id, sizeof(id), "door.%s", dd.id);
     if (const char* own = cat.message_text(id, ""); *own) { std::snprintf(out, cap, "%s", own); return out; }
@@ -1020,7 +1020,7 @@ static bool open_door(const DoorDef& dd, int target) {
         for (int i = 0; i < a.cost.n && len < int(sizeof(line)) - 32; ++i)
             len += std::snprintf(line + len, sizeof(line) - size_t(len), "%s%d %s", i ? " and " : "", a.cost.amount[i],
                                  cat.ledger.name[a.cost.key[i]]);
-        message(MSG_WARN, "Locked. Opening it would take %s.", line);
+        message(MSG_WARN, "Locked. It takes %s.", line);
         return false;
     }
     action_done(a);
@@ -1035,10 +1035,10 @@ bool use_door(PlayerState* p, int pe, int target) {
     if (!in_reach(p, pe, target, d->radius) || d->def < 0) return true;
     const DoorDef& dd = catalog().doors[d->def];
     // a SEALED door opens only once its lock holds (the outer doors: after the ending, on your timeline's wing)
-    if (dd.kind == DK_SEALED && (dd.lock < 0 || !world_cond(dd.lock))) { message(MSG_INFO, "The doors are barred, and will not open."); return true; }
-    if (dd.kind == DK_ONE_WAY && d->end > 500) { message(MSG_INFO, "It opens only from the other side."); return true; }
+    if (dd.kind == DK_SEALED && (dd.lock < 0 || !world_cond(dd.lock))) { message(MSG_INFO, "The doors are barred."); return true; }
+    if (dd.kind == DK_ONE_WAY && d->end > 500) { message(MSG_INFO, "It will not open from this side."); return true; }
     const int other = door_partner(target, d);
-    if (other < 0) { message(MSG_INFO, "The door opens onto somewhere the house has not finished yet."); return true; }
+    if (other < 0) { message(MSG_INFO, "It opens onto somewhere unfinished."); return true; }
     if (!world_cond(dd.lock) && !open_door(dd, target)) { sfx_event("door.locked", target); return true; }   // the handle rattles and will not give
     // THE ROOM BEYOND KEEPS ITS OWN RULE (the lead, 2026-12-03: the Undercroft's lock was flag:bag, the Cellar Archive's
     // rule the bag AND the house at 45 %; the bot walked in at 28 %): no door lets a keeper into a room still locked
@@ -1048,7 +1048,7 @@ bool use_door(PlayerState* p, int pe, int target) {
         if (far_room >= 0 && !room_try_unlock(far_room)) {
             char why[480];                                 // (writing's line for the door, else whose room it is)
             if (std::strcmp(door_reason(target, why, sizeof(why)), "Locked.")) message(MSG_WARN, "%s", why);
-            else message(MSG_WARN, "It will not open yet: %s is still shut.", catalog().rooms[far_room].name);
+            else message(MSG_WARN, "It will not open yet.");
             sfx_event("door.locked", target);
             return true;
         }
@@ -1299,7 +1299,7 @@ void grab(PlayerState* p, int pe, int target) {
         if (l->lit) { l->lit = 0; sfx(SFX_SNUFF, target); return; }
         const char* fuel = game::W_table().get_str(u32(l->fuel));
         if (!std::strcmp(fuel, "kindle")) {                   // a hearth, a brazier under a vat: only the spell lights it
-            message(MSG_INFO, "%s%s will not take from a match. It wants Kindle.", lamp[0] == 't' ? "T" : "", lamp[0] == 't' ? lamp + 1 : lamp);
+            message(MSG_INFO, "%s%s will not take a match.", lamp[0] == 't' ? "T" : "", lamp[0] == 't' ? lamp + 1 : lamp);
             return;
         }
         const int key = *fuel ? ledger_key(catalog().ledger, fuel) : LK_NONE;
@@ -1363,11 +1363,7 @@ void grab_item(PlayerState* p, int pe, int target, bool ignore_reach) {
         toward = bliss::fp_normalize(toward);
         bliss::Transform& t = game::W_entities().local(target);
         t.pos = physics().move_character(target, t.pos, toward * milli_fp(FORBIDDEN_DRAG_MILLI * UNITS_PER_METRE), milli_fp(it->radius));
-        const RoomDef* fr = d->home_room >= 0 ? &catalog().rooms[d->home_room] : nullptr;
-        if (fr && fr->has_ward && fr->ward_refuse[0] && room_unlocked_idx(d->home_room))
-            message(MSG_CURSE, "%s is impossibly heavy. %s", d->name, fr->ward_refuse);
-        else
-            message(MSG_CURSE, "%s is impossibly heavy. It moves an inch.", d->name);
+        message(MSG_CURSE, "It barely moves.");          // (what is seen; the ward's own line is not spelt out: design ruling, 2026-12-20)
         return;
     }
     // out of its slot: a rigid body again
@@ -1412,7 +1408,7 @@ void grab_item(PlayerState* p, int pe, int target, bool ignore_reach) {
         }
     }
     item_apply_curse_trigger(target, pe, TR_CARRY);
-    if (d && d->forbidden == FB_HOT && !forbidden_unlocked(d, nullptr, p, item_of(target))) { message(MSG_CURSE, "%s is hot to the touch.", d->name); sfx_event("closed.ash.too_hot", target); }
+    if (d && d->forbidden == FB_HOT && !forbidden_unlocked(d, nullptr, p, item_of(target))) { message(MSG_CURSE, "Hot to the touch."); sfx_event("closed.ash.too_hot", target); }
     if (d && d->forbidden == FB_HOT && !(it->flags & IF_DISPELLED)) sfx_event("closed.ash.held", target);   // the heat, carried with it until shelved
     if (d && d->curse >= 0 && catalog().curses[d->curse].kind == CK_HEAVY) sfx_event("curse.heavy", target);   // carried: the strain
 }
@@ -1543,7 +1539,7 @@ void read(PlayerState* p, int pe, int a, bool along) {
     const ItemDef* d = def_of(it);
     if (!d) return;
     if (hushed(item)) {                                      // a whispering grammar nearby: nothing holds still
-        message(MSG_CURSE, "The words of %s go soft and slide about. Something nearby is whispering.", d->name);
+        message(MSG_CURSE, "The words blur and slide about.");
         return;
     }
     // KNOWLEDGE (GDD §4.12): reading records what the text teaches. Known at every difficulty
@@ -1587,7 +1583,7 @@ void pin(PlayerState* p, int pe, int a, int which) {
     if (!kv.journal || !nf) return;
     int k = which;
     if (k < 0) { k = 0; while (k < nf && knowledge_in_journal(kv, facts[k])) ++k; }
-    if (k >= nf) { message(MSG_INFO, "Everything in it is already in your journal."); return; }
+    if (k >= nf) { message(MSG_INFO, "All of it is already in your journal."); return; }
     if (knowledge_pin(kv, facts[k])) {
         sfx_event("book.pin", pe);
         const int fi = catalog().find_fact_hash(facts[k]);
@@ -2041,7 +2037,7 @@ void hands_motion(PlayerState* p, int pe) {
     if (d && it->still <= 0 && forbidden_hot_drops(d->forbidden, forbidden_unlocked(d, nullptr, p, it), p->held_ticks, game::world_sim_hz())) {
         const int item = p->held;
         item_release_from(item, pe);
-        message(MSG_CURSE, "%s is too hot to hold. It drops, smoking.", d->name);
+        message(MSG_CURSE, "It burns. You drop it.");
     }
     if (p->reading >= 0 && p->reading != p->held) {
         // a book read from the shelf closes when you walk away from it
@@ -2081,7 +2077,7 @@ void item_tick_curses(u64) {
             if (hp && hp->held == e && hp->held_ticks > T10(20)) {
                 item_release_from(e, it->holder);
                 physics().impulse(e, Vec3fp{ fp::from_int(0), milli_fp(UM(c.magnitude > 0 ? c.magnitude : 800)), fp::from_int(0) });
-                say(MSG_CURSE, "hands_book_twists", "{book} twists out of your hands.", "{book}", d->name);
+                say(MSG_CURSE, "hands_book_twists", "It twists out of your hands.", "{book}", d->name);
                 sfx_event("curse.flee", e);
             }
         } else if (c.kind == CK_ATTRACT) {

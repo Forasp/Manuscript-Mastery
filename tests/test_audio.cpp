@@ -6,6 +6,7 @@
 #include "logic/calendar.h"
 #include "logic/json.h"
 
+#include <cctype>
 #include <cmath>
 #include <cstdio>
 #include <cstdlib>
@@ -160,10 +161,27 @@ void test_shipped_cues() {
         if (a.events[i].loop) ACHECK(c->hold);              // a loop's caption stays up while it sounds
     }
     ACHECK(keys >= 90 && details >= 80);
+    // THE SOUND, NOT WHAT IT MEANS (design ruling, 2026-12-20): no caption tells the player what happened, only what was
+    // heard -- every caption loaded (the events', the puzzles' stingers': captions.json is the one source the game shows,
+    // src/mm_audio.cpp) holds none of these words, nor their plurals: what happened, or the game's own nouns for it (a boon,
+    // a curse, renown, an unlock). The same list as audio/tools/make_captions.py's MEANING; the meaning is the note's to say.
+    for (int i = 0; i < a.caption_count; ++i) {
+        if (a.captions[i].kind < 0 || a.captions[i].text < 0) continue;
+        const char* t = a.str(a.captions[i].text);
+        for (const char* w : { "you", "your", "held", "place", "right", "wrong", "home", "learned", "given", "found", "will not", "not yet", "boon", "curse", "cursed", "spell", "renown", "teja", "pamor", "unlock", "unlocked", "granted", "grant", "restored", "solved", "puzzle", "working", "reward", "gain", "gained", "clue", "hint", "keeper" }) {
+            const size_t wl = std::strlen(w);
+            for (const char* at = std::strstr(t, w); at; at = std::strstr(at + 1, w)) {
+                const char* after = at + wl + (at[wl] == 's' ? 1 : 0);
+                const bool word = !std::isalpha((unsigned char)at[-1]) && !std::isalpha((unsigned char)*after);
+                if (word) std::printf("  caption says what it means (\"%s\"): %s\n", w, t);
+                ACHECK(!word);
+            }
+        }
+    }
     for (int i = 0; i < a.event_count; ++i)                 // a stop ends its loop's caption
         if (a.events[i].stop) { const AudioCaption* c = a.caption(a.events[i].hash); ACHECK(c && c->ends == a.events[i].stop); }
     const AudioCaption* wh = a.caption(fact_hash("possession.start"));
-    ACHECK(wh && wh->kind == 0 && !std::strcmp(a.str(wh->text), "[the held book takes hold]"));
+    ACHECK(wh && wh->kind == 0 && !std::strcmp(a.str(wh->text), "[a string lurches, pages riffle]"));
     const AudioCaption* tear = a.caption(fact_hash("closed.loop.tear"));   // a retired mechanic: never captioned
     ACHECK(tear && tear->kind == -1);
     const AudioCaption* lo = a.caption(fact_hash("bell.ring.0"));

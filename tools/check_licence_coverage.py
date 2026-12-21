@@ -16,7 +16,8 @@ checks that commit's tree (for the snapshot commit before a push).
 """
 import os, re, subprocess, sys, tomllib
 
-ALLOWED = {'CC-BY-NC-4.0', 'GPL-3.0-or-later', 'MIT', 'OFL-1.1'}
+ALLOWED = {'CC-BY-NC-4.0', 'GPL-3.0-or-later', 'MIT', 'OFL-1.1',
+           'LicenseRef-AllRightsReserved'}   # (one novel's own text: writing/books/reaction-mass/, see its NOTICE.md)
 IGNORED = re.compile(r'^(LICENSE|LICENSES/.*|REUSE\.toml|\.gitignore|\.gitattributes|.*/\.gitignore|.*/\.gitattributes|.*/\.gitkeep)$')
 HEADER = re.compile(rb'(?m)^[ \t]*(?:#|//|/\*|\*|<!--|--|;)[ \t]*SPDX-License-Identifier:[ \t]*([A-Za-z0-9.+-]+)')
 

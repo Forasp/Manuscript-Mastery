@@ -153,14 +153,16 @@ struct WorldFacts final : Facts {
         const LampState* l = state_of<LampState>(T.lamp, entity_named(lamp));
         return l && l->effective;
     }
-    // THE LIBRARY COMPLETE: every room of the index at 100 % (and unlocked), the Lodestone Stack included (design ruling,
+    // (A BONUS ROOM, Reaction Mass, 2026-12-20: off the porter's alcove, the author's own novel still being written; it keeps its
+    //  own % but is in neither sum below, so it never holds up the ending or a threshold)
+// THE LIBRARY COMPLETE: every room of the index at 100 % (and unlocked), the Lodestone Stack included (design ruling,
     // 2026-11-27, writing #14: always required; nothing is optional); test rooms never. A room the scene has no MMRoom for is not complete (the slice is not the house).
     // THE HOUSE SO FAR (design ruling, 2026-11-27): every room of the index (test rooms never), its places put right / its places
     int library_pct() const override {
         const Catalog& cat = catalog();
         i64 right = 0, total = 0;
         for (int i = 0; i < cat.room_count; ++i) {
-            if (cat.rooms[i].test) continue;
+            if (cat.rooms[i].test || cat.rooms[i].bonus) continue;   // (a bonus room counts for itself alone)
             if (const RoomState* rs = room_state_idx(i)) { right += rs->slots_correct; total += rs->slots_total; }
         }
         return total > 0 ? int(right * 100 / total) : 0;
@@ -170,7 +172,7 @@ struct WorldFacts final : Facts {
         int counted = 0;
         for (int i = 0; i < cat.room_count; ++i) {
             const RoomDef& r = cat.rooms[i];
-            if (r.test) continue;
+            if (r.test || r.bonus) continue;
             const RoomState* rs = room_state_idx(i);
             if (!rs || !rs->unlocked || rs->restoration < 100) return false;
             ++counted;
@@ -567,7 +569,8 @@ struct FloorWalk {
         };
         auto from = [&](const Vec3fp& p) {                     // a place to start from, if it is on this room's ground floor
             const i64 dy = fp_milli(p.y - (found ? mid.y : low.y));
-            if (room_at(p) != room || dy > UM(found ? 100 : 600) || dy < -UM(100)) return;
+            // (the first: within 1.5 m of the box's bottom -- a box may reach a metre under its floor, the theatres'; a gallery's door at 3 m is not it)
+            if (room_at(p) != room || dy > UM(found ? 100 : 1500) || dy < -UM(100)) return;
             if (!found) { found = true; mid.y = p.y; }
             const i32 x = i32((fp_milli(p.x - mid.x) + i64(UM(CELL)) * (SPAN / 2) + UM(CELL) / 2) / UM(CELL));
             const i32 z = i32((fp_milli(p.z - mid.z) + i64(UM(CELL)) * (SPAN / 2) + UM(CELL) / 2) / UM(CELL));
@@ -593,7 +596,7 @@ struct FloorWalk {
     bool in_reach(const Vec3fp& p) const {                 // `p` on the floor: seen from a standing eye no more than 1.3 m off
         const i32 x = i32((fp_milli(p.x - mid.x) + i64(UM(CELL)) * (SPAN / 2) + UM(CELL) / 2) / UM(CELL));
         const i32 z = i32((fp_milli(p.z - mid.z) + i64(UM(CELL)) * (SPAN / 2) + UM(CELL) / 2) / UM(CELL));
-        const Vec3fp to{ p.x, mid.y + milli_fp(UM(80)), p.z };
+        const Vec3fp to{ p.x, mid.y + milli_fp(UM(30)), p.z };   // (a book lying there, not above it: 8 cm looked over a candle stand's base)
         for (int b = -3; b <= 3; ++b) for (int a = -3; a <= 3; ++a) {
             const int cx = x + a, cz = z + b;
             if (cx < 0 || cz < 0 || cx >= SPAN || cz >= SPAN || !at[size_t(cz * SPAN + cx)]) continue;
@@ -602,7 +605,8 @@ struct FloorWalk {
             const i64 hx = fp_milli(v.x), hz = fp_milli(v.z);
             if (hx * hx + hz * hz > i64(UM(1300)) * UM(1300)) continue;
             const fp l = bliss::fp_length(v);
-            if (physics().cast_static(eye, v * (fp::from_int(1) / l), l) >= l - milli_fp(UM(60))) return true;
+            // (a hit within 1.5 cm of it is the thing's own floor; 6 cm let a candle stand's base just before it count as nothing)
+            if (physics().cast_static(eye, v * (fp::from_int(1) / l), l) >= l - milli_fp(UM(15))) return true;
         }
         return false;
     }
@@ -647,7 +651,11 @@ void lay_out_mess(LibraryState* lib) {
         const Vec3fp c = world_pos(re);
         const i32 mx = rs->half_x - UM(200), mz = rs->half_z - UM(200);    // keep 20 cm off the walls
         const fp floor = c.y - milli_fp(rs->half_y);
-        const fp on_floor = floor + milli_fp(UM(600));
+        // THE FLOOR'S OWN HEIGHT, from its doors (the walk's): a room's box may reach well under its floor -- the theatres' went to 1 m,
+        // and every book on their floor stood more than 0.6 m above the box's bottom, so none was ever shuffled (the reach's seeds, 2026-12-20)
+        static FloorWalk floor_walk;
+        floor_walk.walk(re, Vec3fp{ c.x, floor, c.z });
+        const fp on_floor = (floor_walk.walked.empty() ? floor : floor_walk.mid.y) + milli_fp(UM(600));
         int n = 0;
         for (u32 i = 0, ni = comps.instance_count(u32(T.item)); i < ni && n < 2048; ++i) {
             const int ie = comps.instance_entity(u32(T.item), i);
@@ -659,8 +667,6 @@ void lay_out_mess(LibraryState* lib) {
             ent[n] = ie; grp[n] = n; px[n] = fp_milli(w.x); pz[n] = fp_milli(w.z);
             ++n;
         }
-        static FloorWalk floor_walk;
-        if (n) floor_walk.walk(re, Vec3fp{ c.x, floor, c.z });
         // (over the real floor: the room's box goes some way under it, and a test from there met the floor itself every time,
         //  so every pile went to the last place drawn for it, whatever was there)
         const fp probe_y = floor_walk.mid.y + milli_fp(UM(350));
@@ -689,6 +695,15 @@ void lay_out_mess(LibraryState* lib) {
             }
             return true;
         };
+        // the spot and four spots 12 cm round it, each a sphere of the thing's size just off the floor, and floor under each: a book rolls as it
+        // settles, and one laid at the mouth of the Chapel of Rites' south alcove rolled in and fell through its open floor (the reach's seed 1)
+        auto low_clear = [&](fp x, fp z, i32 r) {
+            const fp y = floor_walk.mid.y + milli_fp(r + UM(10)), d = milli_fp(UM(120));
+            const Vec3fp at[5] = { { x, y, z }, { x + d, y, z }, { x - d, y, z }, { x, y, z + d }, { x, y, z - d } };
+            for (const Vec3fp& a : at)
+                if (physics().overlaps_static(a, milli_fp(r)) || !FloorWalk::floored(Vec3fp{ a.x, floor_walk.mid.y, a.z })) return false;
+            return true;
+        };
         for (int g = 0; g < n; ++g) {
             if (root(g) != g) continue;
             i64 sx = 0, sz = 0;
@@ -708,6 +723,10 @@ void lay_out_mess(LibraryState* lib) {
                     //  books out past the box, behind the Music Room's west wall -- the slice's reach on #236's scene)
                     const i64 ox = fp_milli(to.x + off.x - c.x), oz = fp_milli(to.z + off.z - c.z);
                     clear = ox >= -mx && ox <= mx && oz >= -mz && oz <= mz && room_for(g, fp_milli(to.x + off.x), fp_milli(to.z + off.z)) && !physics().overlaps_static(Vec3fp{ to.x + off.x, probe_y, to.z + off.z }, milli_fp(it ? it->radius : UM(150))) &&
+                            // (and at its own height, just off the floor: a hearth, a lectern's feet, a candle stand's base (a centimetre off the floor) are under the probe
+                            //  above, and a book laid against one was hidden behind it -- the reach's seeds, 2026-12-20). 12 cm wider than the thing: a book
+                            //  rolls as it settles, and one laid 18 cm off the Bindery's candle stand rolled in behind its base, out of sight (seed 1)
+                            low_clear(to.x + off.x, to.z + off.z, it ? it->radius : UM(150)) &&
                             !near_stair(Vec3fp{ to.x + off.x, probe_y, to.z + off.z }) &&
                             FloorWalk::floored(Vec3fp{ to.x + off.x, floor_walk.mid.y, to.z + off.z }) &&
                             floor_walk.in_reach(Vec3fp{ to.x + off.x, floor_walk.mid.y, to.z + off.z });
@@ -1215,7 +1234,7 @@ void hint_cmd(int e, int a, int b) {
         if (lib->difficulty == DIFF_HARD) { say(MSG_INFO, "journal.hint.hard", "No hints on Hard."); return; }
         const int k = next_step(a, e);
         if (k < 0) { say(MSG_INFO, "journal.hint.none", "Nothing more to note for this one."); return; }
-        if (!hint_step_ready(a, e)) { say(MSG_INFO, "journal.hint.read_first", "The next step rests on a book not yet read. [H] marks it."); return; }
+        if (!hint_step_ready(a, e)) { say(MSG_INFO, "journal.hint.read_first", "The next step rests on an unread book.\n[H] marks it."); return; }
         if (!easy) {
             const int price = hint_price(steps_paid(a));
             Amounts cost;
@@ -1233,7 +1252,7 @@ void hint_cmd(int e, int a, int b) {
     if (lib->difficulty == DIFF_HARD) { say(MSG_INFO, "journal.hint.hard", "No hints on Hard."); return; }
     if (next_step(a, e) < 0) { say(MSG_INFO, "journal.hint.nothing", "Nothing here waits on a hint."); return; }
     const int fi = hint_book_fact(a, e);
-    if (fi < 0) { say(MSG_INFO, "journal.hint.all_read", "You have read all this one rests on. Its next step can be noted."); return; }
+    if (fi < 0) { say(MSG_INFO, "journal.hint.all_read", "You have read all it rests on.\nIts next step can be noted."); return; }
     int book = -1;
     {   // (writing 1cf7e036: each step names its books, the ones that teach what it needs: those are what H lights)
         const int k = next_step(a, e);
@@ -1254,7 +1273,7 @@ void hint_cmd(int e, int a, int b) {
         }
     }
     if (book < 0) book = book_teaching(fi, e);
-    if (book < 0) { say(MSG_INFO, "journal.hint.no_book", "No book in the house holds what this one needs, yet."); return; }
+    if (book < 0) { say(MSG_INFO, "journal.hint.no_book", "No book here holds what it needs, yet."); return; }
     if (!easy) {
         Amounts cost;
         cost.add(teja, 3);
@@ -1343,7 +1362,7 @@ void library_cmd(int op, int e, int a, int b, int c, int d) {
     case OP_REFINE: {                                  // teja refines into pamor (GDD §4.5)
         if (catalog().refine_rate <= 0 || a <= 0) break;
         if (!at_circulation_desk(e)) {   // AT THE CIRCULATION DESK ONLY (design ruling, 2026-11-28): there it is the desk's use, or Y's Enter
-            say(MSG_INFO | MSG_IN_MENU, "crafting_panel.refine_away", "Teja is refined at the circulation desk, in the Vestibule.");
+            say(MSG_INFO | MSG_IN_MENU, "crafting_panel.refine_away", "Teja is refined at the Vestibule's desk.");
             break;
         }
         refine_fold(a);
@@ -1693,7 +1712,7 @@ void library_sim_tick(u64) {
             if (it->cat >= 0 && cat.items[it->cat].arrive >= 0 && !(it->flags & IF_ARRIVED)) {
                 if (cond_eval(cat.conds, cat.items[it->cat].arrive, arrivals)) {
                     it->flags |= IF_ARRIVED;
-                    if (cat.items[it->cat].is_book) message(MSG_INFO, "Something has come through the Book Drop.");
+                    if (cat.items[it->cat].is_book) message(MSG_INFO, "Something came through the Book Drop.");
                 } else if (it->mode == IM_LOOSE) shown = false;
             }
             if (shown && it->cat >= 0 && cat.items[it->cat].seasons && it->mode == IM_LOOSE && !(it->flags & IF_READ) &&

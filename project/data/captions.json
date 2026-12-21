@@ -1,4 +1,11 @@
 {
+ "_doc": [
+  "CAPTIONS for audio's sound events, keyed by event id (project/data/audio_cues.json events, and each solo-room puzzle's own stinger, '<puzzle id>.stinger'). Written by audio, 2026-11-28; the KEY/DETAIL split is engine-shell-gaps' accessibility list (mm/accessibility), extended to every event.",
+  "kind: key (world_caption CAPTION_KEY: shown by default), detail (CAPTION_DETAIL: only with 'every sound'), none (not captioned: the interface, beds and music).",
+  "source: pass the event's entity (or -1), so the caption is marked left / right / behind.",
+  "hold: a loop; caption it for as long as it sounds (a long ms) and end it (world_caption_end) on the stop. ends: this event stops that loop, so end that loop's caption.",
+  "No caption names who is behind the curses; a curse is the held book's, and only while it is held."
+ ],
  "captions": {
   "default_ms": {
    "key": 3500,
@@ -8,124 +15,124 @@
   "events": {
    "possession.start": {
     "kind": "key",
-    "text": "[the held book takes hold]"
+    "text": "[a string lurches, pages riffle]"
    },
    "possession.loop": {
     "kind": "key",
-    "text": "[the held book draws you on]",
+    "text": "[a low throbbing drone]",
     "hold": true
    },
    "possession.end": {
     "kind": "key",
-    "text": "[it lets you go]",
+    "text": "[a taut string slackens]",
     "ends": "possession.loop"
    },
    "curse.trigger": {
     "kind": "key",
-    "text": "[the held book wakes]"
+    "text": "[a low swell, then a hiss]"
    },
    "curse.active": {
     "kind": "key",
-    "text": "[the held book hums]",
+    "text": "[breathy whispers over a hum]",
     "hold": true
    },
    "curse.flee": {
     "kind": "key",
-    "text": "[the held book twists away]"
+    "text": "[leather skitters, pages flutter]"
    },
    "curse.repel": {
     "kind": "key",
-    "text": "[the held book pushes back]"
+    "text": "[a low throb pushes outward]"
    },
    "curse.attract": {
     "kind": "key",
-    "text": "[the held book pulls]"
+    "text": "[a deep warble draws inward]"
    },
    "curse.scatter": {
     "kind": "key",
-    "text": "[books scatter from the held one]"
+    "text": "[a gust; books thud down]"
    },
    "curse.heavy": {
     "kind": "key",
-    "text": "[the held book grows heavy]"
+    "text": "[a binding creaks and groans]"
    },
    "curse.whisper": {
     "kind": "key",
-    "text": "[a hush from the held book]"
+    "text": "[a breathy hush]"
    },
    "curse.darken": {
     "kind": "key",
-    "text": "[the light dims round the held book]"
+    "text": "[flames gutter and hiss out]"
    },
    "closed.ash.too_hot": {
     "kind": "key",
-    "text": "[too hot to hold]"
+    "text": "[a sharp hiss]"
    },
    "closed.ash.scorch": {
     "kind": "key",
-    "text": "[a scorch]"
+    "text": "[wood scorches, hissing]"
    },
    "closed.ash.held": {
     "kind": "key",
-    "text": "[the hot book smoulders]",
+    "text": "[embers crackle and hiss]",
     "hold": true
    },
    "closed.ash.cool": {
     "kind": "key",
-    "text": "[it cools]"
+    "text": "[a hiss dies away]"
    },
    "closed.lead.strain": {
     "kind": "key",
-    "text": "[the book will not lift]"
+    "text": "[metal groans, a deep thud]"
    },
    "closed.lead.drag": {
     "kind": "key",
-    "text": "[the book will not be moved]"
+    "text": "[a heavy scrape on stone]"
    },
    "closed.lead.floor": {
     "kind": "key",
-    "text": "[it drops to the floor, hard]"
+    "text": "[floorboards groan, then settle]"
    },
    "closed.loop.return": {
     "kind": "key",
-    "text": "[the book is back in its place]"
+    "text": "[a reversed whoosh and chime]"
    },
    "closed.loop.ribbon": {
     "kind": "key",
-    "text": "[it stays where it is put]"
+    "text": "[silk ties, a still chime]"
    },
    "closed.lodestone.hum": {
     "kind": "key",
-    "text": "[a low hum, pulling]",
+    "text": "[a low magnetic hum]",
     "hold": true
    },
    "closed.lodestone.lean": {
     "kind": "key",
-    "text": "[the held book leans you on]"
+    "text": "[a soft magnetic tug]"
    },
    "closed.lodestone.walk": {
     "kind": "key",
-    "text": "[the held book walks you on]"
+    "text": "[a slow throb, filings stream]"
    },
    "closed.lodestone.seize": {
     "kind": "key",
-    "text": "[a book comes down off its shelf]"
+    "text": "[a magnetic snap, a book falls]"
    },
    "item.place_correct": {
     "kind": "key",
-    "text": "[it slides into place]"
+    "text": "[a book slides in snugly]"
    },
    "item.place_wrong": {
     "kind": "key",
-    "text": "[a dull note: not here]"
+    "text": "[a hollow clunk]"
    },
    "shelve.right_slot": {
     "kind": "key",
-    "text": "[it settles in its place]"
+    "text": "[a book slides in and settles]"
    },
    "shelve.right_row": {
     "kind": "key",
-    "text": "[the right shelf, not yet the slot]"
+    "text": "[a short slide, a muffled touch]"
    },
    "bell.ring": {
     "kind": "key",
@@ -149,39 +156,39 @@
    },
    "puzzle.solved": {
     "kind": "key",
-    "text": "[something gives way]"
+    "text": "[a rising harp chord]"
    },
    "mystery.beat": {
     "kind": "key",
-    "text": "[a page you have not read]"
+    "text": "[a low, unresolved chord]"
    },
    "musing.found": {
     "kind": "key",
-    "text": "[a pencil note, found]"
+    "text": "[a paper slip crinkles]"
    },
    "working.discover": {
     "kind": "key",
-    "text": "[a working, learned]"
+    "text": "[a click, a glass shimmer]"
    },
    "boon.grant": {
     "kind": "key",
-    "text": "[a boon, given]"
+    "text": "[a warm glass chime]"
    },
    "teja.gain": {
     "kind": "detail",
-    "text": "[teja gathers]"
+    "text": "[a faint gong fades]"
    },
    "teja.refine": {
     "kind": "detail",
-    "text": "[teja, refined]"
+    "text": "[a singing bowl tightens]"
    },
    "renown.gain": {
     "kind": "detail",
-    "text": "[renown grows]"
+    "text": "[a warm bronze bell]"
    },
    "spell.upgrade": {
     "kind": "key",
-    "text": "[a spell grows stronger]"
+    "text": "[a shimmer settles to a chime]"
    },
    "lock.open": {
     "kind": "key",
@@ -193,63 +200,63 @@
    },
    "door.locked": {
     "kind": "key",
-    "text": "[locked]"
+    "text": "[an iron latch rattles, stuck]"
    },
    "portal.hidden.open": {
     "kind": "key",
-    "text": "[a hidden door opens]"
+    "text": "[a catch clicks, wood scrapes]"
    },
    "portal.hidden.close": {
     "kind": "key",
-    "text": "[a hidden door closes]"
+    "text": "[wood scrapes, a catch clicks]"
    },
    "portal.fold": {
     "kind": "key",
-    "text": "[the way folds]"
+    "text": "[a deep papery whoosh]"
    },
    "portal.stratum.1": {
     "kind": "key",
-    "text": "[into the Legendary]"
+    "text": "[a gilt harp, bowed bronze]"
    },
    "portal.stratum.2": {
     "kind": "key",
-    "text": "[into the Divergent]"
+    "text": "[a warbling, out-of-tune chime]"
    },
    "portal.stratum.3": {
     "kind": "key",
-    "text": "[into the Projected]"
+    "text": "[clockwork, a glassy tone]"
    },
    "portal.stratum.4": {
     "kind": "key",
-    "text": "[into the Severed]"
+    "text": "[a deep pressure, crackling]"
    },
    "turning": {
     "kind": "key",
-    "text": "[every book lifts from its shelf]"
+    "text": "[a slow harp figure circles]"
    },
    "season.autumn": {
     "kind": "key",
-    "text": "[autumn comes to the house]"
+    "text": "[a dry swirl of paper]"
    },
    "season.winter": {
     "kind": "key",
-    "text": "[winter comes to the house]"
+    "text": "[frost crackles on glass]"
    },
    "season.spring": {
     "kind": "key",
-    "text": "[spring comes to the house]"
+    "text": "[drips and a bright chime]"
    },
    "season.summer": {
     "kind": "key",
-    "text": "[summer comes to the house]"
+    "text": "[a warm, low swell]"
    },
    "sleep.start": {
     "kind": "key",
-    "text": "[sleep]"
+    "text": "[a soft descending celesta]"
    },
    "sleep.wake": {
     "kind": "key",
-    "text": "[you wake]"
+    "text": "[a low cello, rising harp]"
    },
    "pet.meow": {
     "kind": "key",
@@ -257,7 +264,7 @@
    },
    "pet.ask": {
     "kind": "key",
-    "text": "[the cat asks to follow]"
+    "text": "[a rising meow]"
    },
    "pet.chirp": {
     "kind": "key",
@@ -265,27 +272,27 @@
    },
    "map-gallery.drawer_stuck": {
     "kind": "key",
-    "text": "[a drawer, stuck fast]"
+    "text": "[a drawer jams]"
    },
    "chronicle-stacks.cage_open": {
     "kind": "key",
-    "text": "[the cage opens]"
+    "text": "[a small iron door creaks]"
    },
    "catalogue-hall.case_seat": {
     "kind": "key",
-    "text": "[the case settles into place]"
+    "text": "[castors roll, a wooden clunk]"
    },
    "music-room.ropes_untie": {
     "kind": "key",
-    "text": "[the ropes come loose]"
+    "text": "[rope rasps, then drops]"
    },
    "long-stair.case_upright": {
     "kind": "key",
-    "text": "[the case stands upright]"
+    "text": "[a heavy case scrapes upright]"
    },
    "chandlery.wax_free": {
     "kind": "key",
-    "text": "[the spares come free of the wax]"
+    "text": "[wax cracks]"
    },
    "automaton-workshop.clocks_strike": {
     "kind": "key",
@@ -293,15 +300,15 @@
    },
    "music-room.hour_bells": {
     "kind": "key",
-    "text": "[bells mark the hour]"
+    "text": "[a bronze bell tolls]"
    },
    "music-room.frame_hum": {
     "kind": "key",
-    "text": "[the frame hums]"
+    "text": "[a deep bronze hum]"
    },
    "music-room.quiet_tune": {
     "kind": "key",
-    "text": "[a record plays, quietly]"
+    "text": "[a slow fiddle air]"
    },
    "chapel-of-rites.fork_hum": {
     "kind": "key",
@@ -318,15 +325,15 @@
    },
    "keepers-quarters.key_drop": {
     "kind": "key",
-    "text": "[a key falls]"
+    "text": "[a key clinks into a dish]"
    },
    "keepers-quarters.kettle_boil": {
     "kind": "key",
-    "text": "[the kettle boils]"
+    "text": "[a kettle rumbles and rattles]"
    },
    "cellar-archive.drain": {
     "kind": "key",
-    "text": "[water drains away]",
+    "text": "[water gurgles away]",
     "hold": true
    },
    "footstep.stone": {
@@ -367,11 +374,11 @@
    },
    "long-stair.step_rock": {
     "kind": "key",
-    "text": "[a loose step rocks underfoot]"
+    "text": "[a stone step rocks]"
    },
    "long-stair.step_lift": {
     "kind": "detail",
-    "text": "[a step lifts]"
+    "text": "[a stone lifts]"
    },
    "far.shelf_creak": {
     "kind": "detail",
@@ -415,7 +422,7 @@
    },
    "item.grab": {
     "kind": "detail",
-    "text": "[taken up]"
+    "text": "[a scuff, leather creaks]"
    },
    "item.carry": {
     "kind": "detail",
@@ -423,7 +430,7 @@
    },
    "item.land": {
     "kind": "detail",
-    "text": "[set down]"
+    "text": "[a soft clunk]"
    },
    "book.open": {
     "kind": "detail",
@@ -455,11 +462,11 @@
    },
    "book.pin": {
     "kind": "detail",
-    "text": "[a page, pinned]"
+    "text": "[a tiny click]"
    },
    "bag.put": {
     "kind": "detail",
-    "text": "[into the bag]"
+    "text": "[leather rustles, a muffled thump]"
    },
    "quill.write": {
     "kind": "detail",
@@ -471,11 +478,11 @@
    },
    "use.choice": {
     "kind": "detail",
-    "text": "[a rustle of cloth]"
+    "text": "[cloth rustles]"
    },
    "craft.make": {
     "kind": "detail",
-    "text": "[work at the bench]"
+    "text": "[a press thumps]"
    },
    "furniture.drag.start": {
     "kind": "detail",
@@ -488,75 +495,75 @@
    },
    "lamp.kindle": {
     "kind": "detail",
-    "text": "[a lamp catches]"
+    "text": "[a scratch, a soft whoosh]"
    },
    "lamp.snuff": {
     "kind": "detail",
-    "text": "[a lamp goes out]"
+    "text": "[a small puff]"
    },
    "lamp.relight": {
     "kind": "detail",
-    "text": "[the flame catches again]"
+    "text": "[a flame flares]"
    },
    "spell.kindle": {
     "kind": "detail",
-    "text": "[a spell: kindle]"
+    "text": "[an airy whoosh, a crackle]"
    },
    "spell.beckon": {
     "kind": "detail",
-    "text": "[a spell: beckon]"
+    "text": "[a rising whoosh]"
    },
    "spell.mend": {
     "kind": "detail",
-    "text": "[a spell: mend]"
+    "text": "[paper rustles, knitting]"
    },
    "spell.quell": {
     "kind": "detail",
-    "text": "[a spell: quell]"
+    "text": "[a falling shimmer, a hush]"
    },
    "spell.recall": {
     "kind": "detail",
-    "text": "[a spell: recall]"
+    "text": "[a reversed whoosh, a far click]"
    },
    "spell.fasten": {
     "kind": "detail",
-    "text": "[a spell: fasten]"
+    "text": "[thread cinches tight]"
    },
    "spell.ward": {
     "kind": "detail",
-    "text": "[a spell: ward]"
+    "text": "[a steady glassy ring]"
    },
    "spell.gleam": {
     "kind": "detail",
-    "text": "[a spell: gleam]"
+    "text": "[a tiny bright sparkle]"
    },
    "spell.unveil": {
     "kind": "detail",
-    "text": "[a spell: unveil]"
+    "text": "[silk drawn aside]"
    },
    "spell.sift": {
     "kind": "detail",
-    "text": "[a spell: sift]"
+    "text": "[pages riffle through air]"
    },
    "spell.gather": {
     "kind": "detail",
-    "text": "[a spell: gather]"
+    "text": "[air swirls inward]"
    },
    "spell.hoist": {
     "kind": "detail",
-    "text": "[a spell: hoist]"
+    "text": "[a deep rising swell]"
    },
    "spell.douse": {
     "kind": "detail",
-    "text": "[a spell: douse]"
+    "text": "[a cool hiss settles]"
    },
    "spell.levitate.cast": {
     "kind": "detail",
-    "text": "[a spell: levitate]"
+    "text": "[a low hum swells upward]"
    },
    "spell.levitate.loop": {
     "kind": "detail",
-    "text": "[it floats]",
+    "text": "[a soft hovering hum]",
     "hold": true
    },
    "portal.oak.open": {
@@ -593,15 +600,15 @@
    },
    "portal.through": {
     "kind": "detail",
-    "text": "[through the doorway]"
+    "text": "[a soft muffled whoomp]"
    },
    "closed.lead.set_down": {
     "kind": "detail",
-    "text": "[a heavy book, set down]"
+    "text": "[a deep thud, a dull ring]"
    },
    "bed.sleep": {
     "kind": "detail",
-    "text": "[into bed]"
+    "text": "[a bed creaks, a quilt settles]"
    },
    "pet.purr": {
     "kind": "detail",
@@ -622,11 +629,11 @@
    },
    "pet.fetch": {
     "kind": "detail",
-    "text": "[the cat brings you something]"
+    "text": "[soft thumps on the floor]"
    },
    "pet.wake": {
     "kind": "detail",
-    "text": "[the cat stirs]"
+    "text": "[a shimmer, a tiny bell]"
    },
    "map-gallery.globe_spin": {
     "kind": "detail",
@@ -634,7 +641,7 @@
    },
    "map-gallery.chart_hang": {
     "kind": "detail",
-    "text": "[a chart, hung]"
+    "text": "[paper on an iron hook]"
    },
    "chandlery.dip": {
     "kind": "detail",
@@ -646,47 +653,47 @@
    },
    "chronicle-stacks.untie": {
     "kind": "detail",
-    "text": "[a knot comes loose]"
+    "text": "[string slides loose]"
    },
    "automaton-workshop.bell_lift": {
     "kind": "detail",
-    "text": "[a bell, lifted]"
+    "text": "[a faint glassy ring]"
    },
    "music-room.gramophone_wind": {
     "kind": "detail",
-    "text": "[the gramophone, wound]"
+    "text": "[a crank ratchets]"
    },
    "music-room.needle_drop": {
     "kind": "detail",
-    "text": "[the needle drops]"
+    "text": "[a soft thump, crackle]"
    },
    "cellar-archive.pump": {
     "kind": "detail",
-    "text": "[the pump works]"
+    "text": "[iron creaks, water gurgles]"
    },
    "cellar-archive.prise": {
     "kind": "detail",
-    "text": "[a lid, prised up]"
+    "text": "[nails squeal, wood splinters]"
    },
    "cellar-archive.chest_set": {
     "kind": "detail",
-    "text": "[a chest, set down]"
+    "text": "[a hollow wooden thump]"
    },
    "tablet-vault.tray_level": {
     "kind": "detail",
-    "text": "[the tray comes level]"
+    "text": "[wood creaks, a soft knock]"
    },
    "returns.counterweight": {
     "kind": "detail",
-    "text": "[a counterweight drops]"
+    "text": "[a rope runs out, a thud]"
    },
    "returns.tea_pour": {
     "kind": "detail",
-    "text": "[tea poured]"
+    "text": "[tea pours, a cup clinks]"
    },
    "flett-shelves.lens_turn": {
     "kind": "detail",
-    "text": "[a lens turns]"
+    "text": "[clockwork engages, a rumble]"
    },
    "curse.end": {
     "kind": "none",
@@ -763,59 +770,59 @@
    },
    "long-stair.toppled-case.stinger": {
     "kind": "key",
-    "text": "[something gives way]"
+    "text": "[a rising harp chord]"
    },
    "long-stair.seventh-step.stinger": {
     "kind": "key",
-    "text": "[something gives way]"
+    "text": "[a rising harp chord]"
    },
    "long-stair.stair-of-argument.stinger": {
     "kind": "key",
-    "text": "[a page you have not read]"
+    "text": "[a low, unresolved chord]"
    },
    "map-gallery.globe-date.stinger": {
     "kind": "key",
-    "text": "[something gives way]"
+    "text": "[a rising harp chord]"
    },
    "map-gallery.drawer-four.stinger": {
     "kind": "key",
-    "text": "[something gives way]"
+    "text": "[a rising harp chord]"
    },
    "map-gallery.one-coast.stinger": {
     "kind": "key",
-    "text": "[a page you have not read]"
+    "text": "[a low, unresolved chord]"
    },
    "chandlery.dipping-rack.stinger": {
     "kind": "key",
-    "text": "[something gives way]"
+    "text": "[a rising harp chord]"
    },
    "chandlery.good-spares.stinger": {
     "kind": "key",
-    "text": "[something gives way]"
+    "text": "[a rising harp chord]"
    },
    "chandlery.four-flames.stinger": {
     "kind": "key",
-    "text": "[a page you have not read]"
+    "text": "[a low, unresolved chord]"
    },
    "scriptorium.damaged-key.stinger": {
     "kind": "key",
-    "text": "[something gives way]"
+    "text": "[a rising harp chord]"
    },
    "scriptorium.fourth-seat.stinger": {
     "kind": "key",
-    "text": "[something gives way]"
+    "text": "[a rising harp chord]"
    },
    "scriptorium.four-inks.stinger": {
     "kind": "key",
-    "text": "[a page you have not read]"
+    "text": "[a low, unresolved chord]"
    },
    "chronicle-stacks.the-cage.stinger": {
     "kind": "key",
-    "text": "[something gives way]"
+    "text": "[a rising harp chord]"
    },
    "chronicle-stacks.letters-in-order.stinger": {
     "kind": "key",
-    "text": "[a page you have not read]"
+    "text": "[a low, unresolved chord]"
    }
   }
  }
