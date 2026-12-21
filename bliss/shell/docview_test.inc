@@ -14,7 +14,10 @@
 //      calls the game's end hook with the direction; a long text shows "n / m", a turn returns 1 and moves the mark;
 //      past its last spread the hook fires and may open another text (at its first page, or at its last with a page
 //      past the end), drive included; the mark's format is the game's ("" none, a stray % harmless); a keep_next
-//      heading starts the next page rather than end one alone.
+//      heading starts the next page rather than end one alone;
+//   8. A SPREAD WITH UNEQUAL RECTS (2026-12-20): paged through from first to last, its pages show every word of a long
+//      text once, in order (nothing skipped or repeated at a page or a spread), and the count is the pages shown; the
+//      same with ruled pages whose rects start at different heights.
 
 static int docview_test() {
     using namespace game;
@@ -202,10 +205,12 @@ static int docview_test() {
         if (std::fabs(bgr[2] / bgr[3] - 1598.f / 988.f) > 0.005f) return fail("held: the cut-out's aspect was not kept");
         if (std::fabs(bgr[0] + bgr[2] / 2 - W / 2) > 1.f || std::fabs(bgr[1] + bgr[3] / 2 - (H / 2 + 0.04f * H)) > 1.f)
             return fail("held: not centred a little low (centre " + std::to_string(bgr[0] + bgr[2] / 2) + ", " + std::to_string(bgr[1] + bgr[3] / 2) + ")");
+        // (a spread's two text boxes share the narrower width: ▸ 8)
+        const float shared_w = std::fmin(n[0][2] - n[0][0], n[1][2] - n[1][0]) * bgr[2];
         for (int q = 0; q < 2; ++q) {
             const float* r = g_uisys.rect_of(bliss_docview_node(4 + q));
             if (std::fabs(r[0] - (bgr[0] + n[q][0] * bgr[2])) > 1.f || std::fabs(r[1] - (bgr[1] + n[q][1] * bgr[3])) > 1.f ||
-                std::fabs(r[2] - (n[q][2] - n[q][0]) * bgr[2]) > 1.f)
+                std::fabs(r[2] - shared_w) > 1.f)
                 return fail("held: a text rect is not on its place on the cut-out");
         }
         if (P.grip[0][0] > bgr[0] + 0.05f * bgr[2] || P.grip[1][0] < bgr[0] + 0.95f * bgr[2]) return fail("held: the grips are not at the document's edges");
@@ -411,6 +416,80 @@ static int docview_test() {
         if (page_of(fits_h.c_str(), "Heading") != 0) return fail("a keep_next heading with room moved");
     }
 
+    // ---- 8: A SPREAD WITH UNEQUAL RECTS ----
+    {
+        // a long text of numbered words, a few paragraphs, so lines wrap and pages break everywhere
+        std::string src;
+        std::vector<std::string> words;
+        for (int k = 0; k < 2400; ++k) {
+            char w[16]; std::snprintf(w, sizeof w, "w%04d", k);
+            words.push_back(w);
+            src += w;
+            const bool para = k % 97 == 96, joined = !para && k % 7 == 3;
+            src += para ? "\n\n" : (joined ? " and " : " ");
+            if (joined) words.push_back("and");
+        }
+        // the words a text node shows on its current page, in order
+        auto shown = [](int node, std::vector<std::string>& out) {
+            if (node < 0 || g_uisys.get(node, UIF_VISIBLE) < 0.5f) return;
+            const RichLayout* R = g_uisys.rich_layout_of(node);
+            const int pg = g_uisys.rich_page(node);
+            if (!R || pg < 0 || pg >= int(R->pages.size())) return;
+            std::string t;
+            for (int f = R->pages[usize(pg)].frag_begin; f < R->pages[usize(pg)].frag_end; ++f) {
+                const RichFrag& F = R->frags[usize(f)];
+                if (F.flags & RICH_FRAG_DROP) { t += R->plain.substr(usize(F.start), usize(F.len)); continue; }   // (a drop cap joins its word)
+                t += ' '; t += R->plain.substr(usize(F.start), usize(F.len));
+            }
+            std::string w;
+            for (char ch : t + " ") { if (ch == ' ' || ch == '\n') { if (!w.empty()) out.push_back(w); w.clear(); } else w += ch; }
+        };
+        auto page_through = [&](const char* name) -> std::string {
+            if (!world_docview_open(name, src.c_str(), 0)) return std::string("did not open ") + name;
+            for (int k = 0; k < 4; ++k) bliss_frame(16.0);
+            std::vector<std::string> seen;
+            int views = 0;
+            for (int guard = 0; guard < 400; ++guard) {
+                shown(bliss_docview_node(4), seen);
+                shown(bliss_docview_node(5), seen);
+                ++views;
+                if (!world_docview_turn(1)) break;
+                for (int k = 0; k < 2; ++k) bliss_frame(16.0);
+            }
+            const int count = world_docview_page_count();
+            world_docview_close();
+            if (views != (count + 1) / 2) return std::string(name) + ": " + std::to_string(views) + " spreads shown, the count says " + std::to_string(count) + " pages";
+            if (views < 3) return std::string(name) + ": only " + std::to_string(views) + " spreads: the text is not long enough to test";
+            usize i = 0;
+            for (; i < seen.size() && i < words.size(); ++i)
+                if (seen[i] != words[i]) break;
+            if (i != words.size() || seen.size() != words.size())
+                return std::string(name) + ": the pages do not show the text once, in order: word " + std::to_string(i) + " is '" +
+                       (i < seen.size() ? seen[i] : std::string("(none)")) + "', want '" + (i < words.size() ? words[i] : std::string("(end)")) +
+                       "' (" + std::to_string(seen.size()) + " shown of " + std::to_string(words.size()) + ")";
+            return "";
+        };
+        DocviewLayoutDef u;
+        u.name = "uneven"; u.kind = DOCVIEW_SPREAD; u.image = "uneven_bg"; u.image_w = 1600; u.image_h = 1000;
+        const float ur[2][4] = { { 140, 110, 600, 780 }, { 880, 140, 540, 720 } };   // the right page narrower and shorter, lower
+        std::memcpy(u.rect, ur, sizeof ur);
+        u.size = 22; u.drop_cap = 0;
+        if (!world_docview_define(u)) return fail("world_docview_define refused the uneven spread");
+        if (const std::string e = page_through("uneven"); !e.empty()) return fail(e);
+        DocviewLayoutDef rl = u;
+        rl.name = "uneven_ruled";
+        rl.rule_pitch[0] = 31.f; rl.rule_pitch[1] = 31.f; rl.rule_first[0] = 137.f; rl.rule_first[1] = 151.f;
+        if (!world_docview_define(rl)) return fail("world_docview_define refused the ruled uneven spread");
+        if (const std::string e = page_through("uneven_ruled"); !e.empty()) return fail(e);
+        // the two boxes are one size: the narrower width and the shorter height, each at its rect's top left
+        world_docview_open("uneven", src.c_str(), 0);
+        bliss_frame(16.0);
+        const float* a = g_uisys.rect_of(bliss_docview_node(4));
+        const float* b = g_uisys.rect_of(bliss_docview_node(5));
+        if (!a || !b || std::fabs(a[2] - b[2]) > 0.5f || std::fabs(a[3] - b[3]) > 0.5f) return fail("a spread's two text boxes differ in size");
+        world_docview_close();
+    }
+
     // ---- 6: presentation only ----
     auto run = [&](bool read) {
         g_engine.reset_sim();
@@ -429,7 +508,8 @@ static int docview_test() {
     std::printf("docview OK: a spread of %d pages (spreads, goto, the last right page), the HUD hidden and back, a scroll cut to its text "
                 "and stopped at its end, Right and Back, a game's own layout at its image pixels, cover, ruled pages, held (placed, "
                 "breathing, stilled, sized by form, grips), turning pages (the end hook both ways, the mark, opening at the last, "
-                "the drive, a scroll's ends, keep_next, the text changed in place), hash %016llx\n",
+                "the drive, a scroll's ends, keep_next, the text changed in place), a spread with unequal rects showing every word once (plain "
+                "and ruled), hash %016llx\n",
                 count, (unsigned long long)a);
     return 0;
 }
