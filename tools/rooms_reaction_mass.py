@@ -17,6 +17,7 @@ north wall (run vestibule_door AFTER rooms_bedroom.vestibule_door). Open from th
 import json
 import os
 import re
+import unicodedata
 
 import relayout_apply
 from rooms_bedroom import slot
@@ -31,6 +32,11 @@ ROMAN = ['', 'I', 'II', 'III', 'IV', 'V']
 NOTE = 'the-unfinished-shelves'    # the pedestal's engraved note (writing/books/reaction-mass/the-unfinished-shelves.yaml)
 ALCOVE = (-11.91, -2.0)            # the back of the Vestibule's porter's alcove (art's vestibule.json: the bedroom's old door)
 
+
+
+GUNMETAL = {'material': 'RM_Gunmetal'}
+# the wing's character (by the layout note's first word) -> its image (None: Fallen, no painting yet)
+PORTRAITS = {'Baldr': 'Baldr', 'Skadi': 'Skadi', 'Loki': 'Loki', 'Mimir': 'Mimir', 'Fallen': None}
 
 def layout():
     return json.load(open(os.path.join(ROOT, 'art', 'layouts', 'reaction-mass.json'), encoding='utf-8'))
@@ -100,6 +106,20 @@ def build(S, R, bays, slots, books, special):
         R.piece('SM_Lectern', 'The Pedestal', lpos, lyaw)
         slot(S, R, slots, f'{ROOM}.pedestal', S.at(lpos, lyaw, (0, 1.12, 0)), lyaw, f'id:{NOTE}', radius=0.2)
         special[NOTE] = (ROOM, 'slot', f'{ROOM}.pedestal')
+    # THE WINGS' PORTRAITS (the author, 2026-12-20: "they're supposed to be the characters from the books"): each wing's frame
+    # holds that part's character, from the author's own images (project/assets/RM_Portrait_*.jpg, all rights reserved), in
+    # a plain metal frame; Fallen's frame stays empty. Each is named, and its look (writing/look-texts.yaml `objects`) says who
+    for i, p in enumerate(R.L['pieces']):
+        if p['mesh'] != 'SM_PortraitFrame':
+            continue
+        first = unicodedata.normalize('NFKD', (p.get('note') or '').split("'")[0]).encode('ascii', 'ignore').decode()
+        who = first if first in PORTRAITS else None
+        if who is None:
+            continue
+        R.used.add(i)
+        canvas = {'material': f'RM_Portrait_{PORTRAITS[who]}'} if PORTRAITS[who] else {'visible': 0}
+        R.piece('SM_PortraitFrame', f'Portrait of {"Mímir" if who == "Mimir" else who}' if PORTRAITS[who] else 'Empty Frame (Fallen)', R.E(*p['pos']), p['yaw'],
+                mr=GUNMETAL, part_mr={'SM_PortraitFrame-1': canvas})
     R.lights({})
     R.portals({f'{ROOM}.entrance': 'The Door to the Vestibule (Reaction Mass)'})
     R.build_rest()

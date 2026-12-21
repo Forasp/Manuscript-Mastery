@@ -819,6 +819,14 @@ props_by_room:
     SM_OilJar: {name: "Salt Crock", examine: "A squat crock of coarse salt, its lid sat a little crooked."}
     SM_DrawerCabinet_1m: {name: "Herb Drawers", examine: "Deep drawers for herbs, their fronts labelled in more than one hand."}
 
+# a thing by its object's own name (one of a kind, where its mesh's look would be wrong): Reaction Mass's portraits
+objects:
+  "Portrait of Baldr": {name: "Baldr", examine: "Baldr, in a plain steel frame: a soldier of the Æsir in a scuffed orange flight jacket."}
+  "Portrait of Skadi": {name: "Skadi", examine: "Skadi, in a plain steel frame: in armour, a rifle at her side."}
+  "Portrait of Loki": {name: "Loki", examine: "Loki, in a plain steel frame, his coat’s collar turned up."}
+  "Portrait of Mímir": {name: "Mímir", examine: "Mímir, in a plain steel frame: a featureless, reflective visage."}
+  "Empty Frame (Fallen)": {name: "Empty Frame", examine: "A plain steel frame with nothing in it yet. Fallen has no portrait."}
+
 messages:
   state_flees: "It edges away from your hand, as if it would rather be somewhere else."
   state_severed: "Severed. It is not of this house, and it resists the shelf."

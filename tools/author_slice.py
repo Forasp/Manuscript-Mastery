@@ -311,7 +311,7 @@ class Room:
             c.update(comps)
         obj(name, pos, c, parent=parent or self.root, ref=ref, yaw=yaw, active=active)
         for i, part in enumerate(k['parts'][1:], 1):
-            obj(f'~{i}', (0, 0, 0), {'MeshRenderer': dict({'mesh': part}, **(mr or {}), **((part_mr or {}).get(part, {})))},
+            obj(f'~{i}', (0, 0, 0), {'MeshRenderer': dict({'mesh': part}, **dict(mr or {}, **((part_mr or {}).get(part, {}))))},
                 parent=ref)   # a part: one shared name
         if colliders == 'box' and mesh in CARCASS:
             # a bookcase nobody shelves into (free capacity): no proxy per board; its carcass joins the

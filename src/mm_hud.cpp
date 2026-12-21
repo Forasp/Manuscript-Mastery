@@ -621,8 +621,10 @@ static const Catalog::Look* look_for(int e) {
     const LibraryState* lib = library();
     const Catalog::Look* solved = nullptr;
     const int e0 = e;
-    if (e >= 0)                                          // a staged card (the endings' and the bridge's): its own words
-        if (const Catalog::Look* L = cat.look_of(4, int32_t(fact_hash(object_name(e))))) return L;
+    // a staged card (the endings' and the bridge's), or a thing looked up by its own name (look-texts `objects`): its own
+    // words; the crosshair may be on one of its parts or collision proxies, so its parents too (up to three)
+    for (int up = 0, x = e; up < 3 && x >= 0; ++up, x = game::W_entities().parent(x))
+        if (const Catalog::Look* L = cat.look_of(4, int32_t(fact_hash(object_name(x))))) return L;
     for (int up = 0; up < 3 && e >= 0; ++up, e = game::W_entities().parent(e)) {
         const char* nm = object_name(e);
         for (int i = 0; i < cat.puzzle_count; ++i) {
