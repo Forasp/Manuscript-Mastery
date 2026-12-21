@@ -2563,6 +2563,26 @@ def build(books_by_room, spec):
         if os.environ.get('MM_MESS_DEBUG') == rid:
             print('  DEBUG', rid, 'rect', floors[rid], 'avoid', len(rooms[rid].avoid), [tuple(round(v, 1) for v in a) for a in rooms[rid].avoid][:60],
                   'squares', len(rooms[rid].__dict__.get('floor_squares') or []), 'scattered before', len(rooms[rid].__dict__.get('scattered', [])))
+        table = rooms[rid].__dict__.get('floor_table')
+        if table:                                         # A FLOOR LAID BY ITS OWN PLAN (Reaction Mass, tools/rm_floor.py): each book where it says
+            at_ = {r['id']: r for r in table}
+            lost = [b['id'] for b in drift if b['id'] not in at_]
+            if lost or len(at_) != len(drift):
+                raise SystemExit(f'{rid}: its floor table has {len(at_)} books, the room {len(drift)}; not in it: {lost[:5]} (python tools/rm_floor.py)')
+            for b in drift:
+                r = at_[b['id']]
+                x, _, z = rooms[rid].E(r['x'], r['y'])
+                a = math.radians(r['yaw'])                # its height's direction, in the layout: x runs the other way in the engine
+                yaw = next(y for y in (math.degrees(math.atan2(s_ * math.sin(a), -math.cos(a))) for s_ in (1, -1))
+                           if math.hypot(rot2(1.0, 0.0, y)[0] + math.cos(a), rot2(1.0, 0.0, y)[1] - math.sin(a)) < 1e-6)
+                p, MESS_ROT[b['id']] = flat_pose(b, (x, r['z'], z), yaw, 1 if prng.random() < 0.5 else -1)
+                MESS_FLOOR[b['id']] = r['z']               # (where it rests: on the floor, or on the books under it)
+                LOOSE_IDS.add(b['id'])
+                DEALT.add(b['id'])
+                place_book(rooms[rid], b, p, yaw)
+                placed += 1
+            print(f'  floor {rid}: {len(drift)} books as its table lays them')
+            continue
         spots = scatter(random.Random(f'mess:{rid}'), rooms[rid], floors[rid], len(drift))
         floor_at = lambda q: (q[0], q[1] - FLOOR_LIFT, q[2])     # a book's underside exactly on the floor (scatter lifts its points 2 mm)
         rect = floors[rid]

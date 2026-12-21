@@ -104,7 +104,7 @@ def build(S, R, bays, slots, books, special):
         if ch:
             by_ch.setdefault(ch, []).append(b)
     for ch in by_ch:
-        by_ch[ch].sort(key=lambda b: (int((b.get('set') or {}).get('index', 0)), b['id']))
+        by_ch[ch].sort(key=lambda b: (int((b.get('set') or {}).get('index', 0)), int((re.search(r'\.v(\d+)$', b['id']) or [0, 1])[1])))   # (v2 before v10)
     # the run's order before each chapter (a part's chapters, one after another)
     before, at = {}, {}
     for (pn, cn) in sorted(by_ch):
@@ -229,7 +229,7 @@ def build(S, R, bays, slots, books, special):
             mx, my = (x0 + x1) / 2 + bx * 0.06, (y0 + y1) / 2 + by * 0.06           # on the wall's face
             rib = 'SM_RM_WallRib_T'
             rpos = R.E(mx, my, 0.0)
-            R.piece(rib, 'Buttress', rpos, yaw, comps=worn(rib, WEARS[ribs % len(WEARS)]))
+            R.piece(rib, 'Buttress', rpos, yaw, comps=worn(rib, WEARS[ribs % 2]))
             for lamp in ('SOCKET_Lamp1', 'SOCKET_Lamp2'):   # (its warm sconces, art's #FFA64D: the two at 2.8 and 4.3 m)
                 S.obj('Buttress Lamp', S.at(rpos, yaw, kit_sockets.sockets(rib)[lamp]['pos']),
                       {'PointLight': {'on': 1, 'intensity': 0.7, 'col_r': 1.0, 'col_g': 0.65, 'col_b': 0.3, 'range': 2.4, 'flicker': 0.03,
@@ -255,6 +255,8 @@ def build(S, R, bays, slots, books, special):
         R.piece('SM_RM_RingLight', 'Ring of Light', R.E(px, py, CEILING - 0.02), 0, colliders=False, mr={'cast_shadows': 0})   # (2 cm under: not in the ceiling's plane)
     print(f'  {ROOM}: {len(cases)} cases, {ribs} buttresses, {len(wings)} portraits, {2 * len(wings)} light bars')
     way_out(S, R)
+    # THE FLOOR AS DRAWN (tools/rm_floor.py): every volume where its table lays it, heaps, banks and strewn; no scatter, no heap()
+    R.floor_table = json.load(open(os.path.join(ROOT, 'art', 'layouts', 'reaction-mass-floor.json'), encoding='utf-8'))['volumes']
     R.fill_lamps_unshadowed = True                     # (its strips and ring light the walls evenly: their shadows broke them into blocks)
     R.own_light_colours = True                         # (its lamps in the layout's cold colours, not the house's amber)
     R.lights({})

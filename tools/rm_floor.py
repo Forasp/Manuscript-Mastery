@@ -8,7 +8,7 @@ hub's old heaps cannot hold them (the author, 2026-12-22: all on the floor, spre
   - STREWN: books singly, in twos and in threes over the lanes, the hub and between the cases, thin by the door and the case fronts.
   - A book rests on the floor, or flat on others with its middle over the middle half of the one right under it: nothing tips.
   - Heaps and banks keep off the ways (1.3 m wide; 2.4 m from the door to the pedestal) and 0.9 m off every case front; no book
-    crosses a wall, a case, a frame or the pedestal. main() measures all of it and exits 1 on any fault.
+    crosses a wall, a case, a buttress, a frame or the pedestal. main() measures all of it and exits 1 on any fault.
   - The chapters are mixed: no heap gives the sorting away.
 
     python tools/rm_floor.py [--draw out.png]      writes art/layouts/reaction-mass-floor.json"""
@@ -29,6 +29,7 @@ OUT = os.path.join(ROOT, 'art', 'layouts', 'reaction-mass-floor.json')
 C, X0, Y0, NX, NY = 0.05, -15.5, -7.8, 620, 316            # the grid: 5 cm cells from (X0, Y0), layout metres
 WAY, DOOR_WAY, REACH, CASE_SHIFT = 1.3, 2.4, 0.9, 0.15
 STREWN = 150
+WALL = 0.16                                                # the walls stand on the shell's lines, 15 cm of them on the room's side
 WD = {'Baldr': 180, 'Skadi': 135, 'Loki': 90, 'Mímir': 45, 'Fallen': 0}
 BANKED = {'Loki': 74, 'Skadi': 66, 'Mímir': 58, 'Baldr': 50, 'Fallen': 54}      # books in each wing's banks
 GAP = 0.002                                                # a book rests this far over the one under it
@@ -43,7 +44,8 @@ class Room:
     def __init__(self):
         lay = json.load(open(os.path.join(ROOT, 'art', 'layouts', 'reaction-mass.json'), encoding='utf-8'))
         gx, gy = self.gx, self.gy = grids()
-        self.floor = np.array([[S.in_floor((x, y - S.DY)) for x in gx[0]] for y in gy[:, 0]])
+        near = [(0, 0)] + [(WALL * math.cos(a * math.pi / 8), WALL * math.sin(a * math.pi / 8)) for a in range(16)]
+        self.floor = np.array([[all(S.in_floor((x + dx, y + dy - S.DY)) for dx, dy in near) for x in gx[0]] for y in gy[:, 0]])
         self.solid, self.front, self.way = (np.zeros_like(self.floor) for _ in range(3))
         self.cases, self.frames, self.ped = [], [], None
         for p in lay['pieces']:
@@ -62,6 +64,13 @@ class Room:
             elif p['mesh'] == 'SM_Lectern':
                 self.ped = (x, y)
                 self.solid |= (np.abs(gx - x) <= .72) & (np.abs(gy - y) <= .72)
+        self.ribs = []                                     # the buttress between each two cases along a wall (rooms_reaction_mass.build)
+        for i, (x, y, yaw) in enumerate(self.cases):
+            for x1, y1, yaw1 in self.cases[:i]:
+                if yaw == yaw1 and math.hypot(x1 - x, y1 - y) <= 1.8:
+                    a = math.radians(yaw)
+                    self.ribs.append(((x + x1) / 2 - math.sin(a) * .06, (y + y1) / 2 + math.cos(a) * .06, yaw))
+                    self.solid |= self.box(*self.ribs[-1], -.17, .17, -.38, .3)
         self.way |= np.hypot(gx - self.ped[0], gy - self.ped[1]) <= .82 + WAY
         self.way |= self.seg((0, -7.5), self.ped, DOOR_WAY) | (np.hypot(gx, gy + 7.5) <= 1.8)
         for x, y, yaw in self.frames:
@@ -204,7 +213,7 @@ def bank(room, rng, wing):
     return np.where(room.heaps_on, lim, 0)
 
 
-def strew(room, floor, books, n, rng):
+def strew(room, floor, books, n, rng, single=False):
     """Singly, in twos and in threes, over everything a book may lie on; thin by the door and before the cases."""
     ii = np.argwhere(room.lies)
     done = 0
@@ -214,7 +223,7 @@ def strew(room, floor, books, n, rng):
         keep = .25 if math.hypot(x, y + 7.5) < 2.2 else .4 if room.front[i, j] else .6 if math.hypot(x - room.ped[0], y - room.ped[1]) < 1.7 else 1
         if rng.random() > keep or any(math.hypot(e[0][0] - x, e[0][1] - y) < .8 for e in floor.laid if e[4] == 'strewn'):
             continue
-        for q in range(min(n - done, rng.choices((1, 2, 3), (6, 3, 1.5))[0])):
+        for q in range(1 if single else min(n - done, rng.choices((1, 2, 3), (6, 3, 1.5))[0])):
             for _ in range(60):
                 b = books[0]
                 px, py = (x, y) if q == 0 else (x + rng.uniform(-.38, .38), y + rng.uniform(-.38, .38))
@@ -227,8 +236,9 @@ def strew(room, floor, books, n, rng):
                 break
 
 
-def build():
-    room, floor, rng = Room(), Floor(), random.Random('reaction-mass floor 2026-12-22')
+def build(seed=0):
+    room, floor = Room(), Floor()
+    rng = random.Random('reaction-mass floor 2026-12-22' + (f' {seed}' if seed else ''))
     vols = json.load(open(os.path.join(ROOT, 'art', 'layouts', 'reaction-mass-volumes.json'), encoding='utf-8'))['volumes']
     books = [dict(id=v['id'], h=v['height_m'], t=v['thickness_mm'] / 1000, part=v['chapter'].split()[0]) for v in vols]
     rng.shuffle(books)
@@ -244,7 +254,44 @@ def build():
     got = fill(room, floor, lim, books, want, rng, 'hub', 200)
     print(f'  hub: {got} of {want} heaped')
     strew(room, floor, books, len(books), rng)
+    print(f'  {thin(room, floor, rng)} books taken off heaps no wider than tall and strewn')
     return room, floor
+
+
+def narrow(floor):
+    """The heaps no wider than they are tall (the house's rule, tests/test_slice.cpp check_mess: books within 40 cm of each other
+    are one heap of four or more; its height is its top above the floor plus 3 cm, its width the most between two middles plus
+    20 cm; 5 cm kept in hand), each as its books."""
+    laid = floor.laid
+    grp = list(range(len(laid)))
+    def root(i):
+        while grp[i] != i:
+            grp[i] = grp[grp[i]]
+            i = grp[i]
+        return i
+    for i in range(len(laid)):
+        for j in range(i):
+            if math.hypot(laid[i][0][0] - laid[j][0][0], laid[i][0][1] - laid[j][0][1]) <= .4:
+                grp[root(i)] = root(j)
+    heaps = collections.defaultdict(list)
+    for i, e in enumerate(laid):
+        heaps[root(i)].append(e)
+    return [h for h in heaps.values() if len(h) >= 4 and
+            max(e[1] for e in h) + .03 >= max(math.hypot(a[0][0] - b[0][0], a[0][1] - b[0][1]) for a in h for b in h) + .15]
+
+
+def thin(room, floor, rng):
+    """Each heap no wider than tall loses its top book, strewn elsewhere, until none is left."""
+    moved = 0
+    while True:
+        tops = [max(h, key=lambda e: e[1]) for h in narrow(floor)]
+        if not tops:
+            return moved
+        for e in tops:
+            floor.laid.remove(e)
+            floor.at[(int(e[0][0] // .5), int(e[0][1] // .5))].remove(e)
+        strew(room, floor, [e[3] for e in tops], len(tops), rng, single=True)
+        moved += len(tops)
 
 
 def faults(room, floor):
@@ -253,9 +300,12 @@ def faults(room, floor):
         if not on(room.floor, f):
             bad['across a wall'] += 1
         elif not on(room.lies, f):
-            bad['in a case, a frame or the pedestal'] += 1
+            bad['in a case, a buttress, a frame or the pedestal'] += 1
         elif kind != 'strewn' and not on(room.heaps_on, f):
             bad['a heap on a way or before a case'] += 1
+    bad['a heap no wider than it is tall'] += len(narrow(floor))
+    if not bad['a heap no wider than it is tall']:
+        del bad['a heap no wider than it is tall']
     ids = [e[3]['id'] for e in floor.laid]
     if len(set(ids)) != len(ids) or len(ids) != 909:
         bad[f'{len(set(ids))} books of 909'] += 1

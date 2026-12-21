@@ -1043,6 +1043,21 @@ static void report_room(const char* room) {
 // spine, no long edge, no end up; a scroll's long axis within 45 degrees of the floor); a room of a dozen strewn books or more has three piles at least (a group of four or
 // more, each within 40 cm of another: lay_out_mess's groups); a PILE is a low heap, no more than half a metre from its
 // lowest book to its highest, and wider than it is tall; every strewn book within reach of the floor under it
+//
+// REACTION MASS'S OWN: its volumes have five times the bulk of any other room's, so its heaps may stand 1.05 m (every other
+// room's half a metre), and its floor is laid by a table (tools/rm_floor.py). Its walls are no rectangle: a floor pass once laid
+// 166 of its books behind them, and every check here passed. A point on its floor, in engine metres (tools/rm_shell.py in_floor):
+static bool on_reaction_mass_floor(float ex, float ez) {
+    const float x = 8000.f - ex, y = ez + 7.5f, e = 0.03f, k = 0.70710678f;
+    if (y >= -e && y <= 8.f + e && std::fabs(x) <= 8.f + e && (std::fabs(x) + y) * k <= 8.f + e) return true;   // the hub, half an octagon
+    static const float WING[5][4] = { { 8.f, 1.65f, 1.f, 0.f }, { 8.f * 0.70710678f, 8.f * 0.70710678f, 0.70710678f, 0.70710678f }, { 0.f, 8.f, 0.f, 1.f },
+                                      { -8.f * 0.70710678f, 8.f * 0.70710678f, -0.70710678f, 0.70710678f }, { -8.f, 1.65f, -1.f, 0.f } };
+    for (const auto& w : WING) {                               // a wing: 7 m on from its mouth's middle, 3.3 m wide
+        const float dx = x - w[0], dy = y - w[1], along = dx * w[2] + dy * w[3], across = -dx * w[3] + dy * w[2];
+        if (along >= -e && along <= 7.f + e && std::fabs(across) <= 1.65f + e) return true;
+    }
+    return false;
+}
 static void check_mess(const char* when, bool settle = false) {
     auto& comps = game::W_comps();
     auto v3 = [](float x, float y, float z) { return Vec3fp{ milli_fp(mu(x)), milli_fp(mu(y)), milli_fp(mu(z)) }; };
@@ -1052,7 +1067,7 @@ static void check_mess(const char* when, bool settle = false) {
         const int sn = bliss_snapshot_write();
         if (sn > 0) before.assign(bliss_snapshot_buffer(), bliss_snapshot_buffer() + sn);
     }
-    int on_end = 0, rooms_short = 0, too_high = 0, tall_piles = 0, narrow_piles = 0, piles_all = 0, inside = 0;
+    int on_end = 0, rooms_short = 0, too_high = 0, tall_piles = 0, narrow_piles = 0, piles_all = 0, inside = 0, outside = 0;
     float tallest = 0.f;
     for (int ri = 0; ri < catalog().room_count; ++ri) {
         std::vector<int> mine;
@@ -1155,6 +1170,12 @@ static void check_mess(const char* when, bool settle = false) {
                                               catalog().rooms[ri].id, X(e, 0), X(e, 1), X(e, 2));
             }
         }
+        const bool reaction = !std::strcmp(catalog().rooms[ri].id, "reaction-mass");
+        if (reaction)
+            for (int e : mine)
+                if (!on_reaction_mass_floor(X(e, 0), X(e, 2)) && outside++ < 6)
+                    std::printf("  (%s: a strewn book outside the walls: %s in %s at %.2f %.2f)\n", when,
+                                catalog().items[I(e)->cat].id, catalog().rooms[ri].id, X(e, 0), X(e, 2));
         // the groups (single linkage at 40 cm, as the seeded mess groups them)
         const size_t n = mine.size();
         std::vector<int> grp(n);
@@ -1184,7 +1205,7 @@ static void check_mess(const char* when, bool settle = false) {
             ++piles; ++piles_all;
             const float height = hi + 0.03f, across = wide + 0.2f;      // (half a book's thickness; a book's own breadth)
             tallest = std::max(tallest, height);
-            if (height > 0.5f) {
+            if (height > (reaction ? 1.05f : 0.5f)) {
                 ++tall_piles;
                 std::printf("  (%s: a pile %.2f m high in %s, %d books:", when, height, catalog().rooms[ri].id, m);
                 for (size_t i = 0; i < n; ++i)
@@ -1216,6 +1237,7 @@ static void check_mess(const char* when, bool settle = false) {
     //  authoring now keeps out of every floor-level proxy, so it fails again)
     if (inside) std::printf("the mess (%s): %d strewn books inside something static\n", when, inside);
     CHECK_EQ(inside, 0);
+    CHECK_EQ(outside, 0);
     CHECK_EQ(on_end, 0);
     CHECK_EQ(tall_piles, 0);
     CHECK_EQ(narrow_piles, 0);
