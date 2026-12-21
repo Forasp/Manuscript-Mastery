@@ -1866,6 +1866,7 @@ static void idle_fall_check() {
 #include "slice_prompts.inc"
 // WHAT THE CROSSHAIR IS ON IS WHAT IS PICKED, and a book is in the hands at its own size (the v0.1.2 playtest: a red book
 // lying on a case box was offered while the box was squarely under the crosshair; case boxes stood inside each other)
+namespace mm { char hold_form_of(int e); const char* reading_layout_of(int e); }   // (mm_player.cpp)
 static void pick_and_size_check() {
     auto& comps = game::W_comps();
     auto& ents = game::W_entities();
@@ -1888,6 +1889,8 @@ static void pick_and_size_check() {
                 CHECK(book_fit_size(book, &h, &d, &w));
                 if (h != 300 || d != 220 || w != mm) std::printf("  (%s sizes %d x %d x %d mm)\n", mesh, h, d, w);
                 CHECK(h == 300 && d == 220 && w == mm);
+                CHECK_EQ(int(hold_form_of(book)), int('q'));                    // held as the quarto, every style
+                CHECK(!std::strcmp(reading_layout_of(book), "reading_quarto"));   // read on the quarto's page
             }
             comps.set_field(u32(T.mesh), book, u32(f_mesh), was);
         }
