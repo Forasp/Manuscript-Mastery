@@ -30,7 +30,7 @@ sys.path.insert(0, HERE)
 import mm_common as mm          # noqa: E402
 import build_bookcase as bkc    # noqa: E402
 
-GUN, CONC, DARK, RED, AMBER, CYAN, WHITE, CANVAS = range(8)
+GUN, CONC, DARK, RED, AMBER, CYAN, WHITE, CANVAS, PLAQUE = range(9)
 
 
 def materials():
@@ -41,7 +41,9 @@ def materials():
             mm.flat_material('rm_amber', mm.srgb_to_linear('#2A1A08'), emission=mm.srgb_to_linear('#C8822F'), strength=1.6),
             mm.flat_material('rm_cyan', mm.srgb_to_linear('#061A20'), emission=mm.srgb_to_linear('#3E9AA8'), strength=0.7),
             mm.flat_material('rm_white', mm.srgb_to_linear('#1C2026'), emission=mm.srgb_to_linear('#C8D4E0'), strength=3.5),
-            mm.flat_material('rm_canvas', mm.srgb_to_linear('#2B2622'), rough=0.6)]
+            mm.flat_material('rm_canvas', mm.srgb_to_linear('#2B2622'), rough=0.6),
+            # a chapter plaque: the amber lamps' glow, its own part so each case takes its chapter's image (RM_Plaque_*)
+            mm.flat_material('rm_plaque', mm.srgb_to_linear('#2A1A08'), emission=mm.srgb_to_linear('#C8822F'), strength=1.6)]
 
 
 def finish(name, bm, coll, smooth_angle=30):
@@ -101,7 +103,7 @@ def bookcase(coll):
     box(bm, (-hx, -D - 0.03, Hc), (hx, 0, Hc + 0.36), GUN)
     box(bm, (-hx + 0.02, -D - 0.05, Hc + 0.30), (hx - 0.02, -D - 0.03, Hc + 0.36), GUN)     # a cap
     box(bm, (-0.33, -D - 0.042, Hc + 0.095), (0.33, -D - 0.03, Hc + 0.255), DARK)          # the plaque's bezel
-    box(bm, (-0.31, -D - 0.046, Hc + 0.11), (0.31, -D - 0.042, Hc + 0.24), AMBER)           # the plaque
+    box(bm, (-0.31, -D - 0.046, Hc + 0.11), (0.31, -D - 0.042, Hc + 0.24), PLAQUE)          # the plaque (its own part)
     me = ob.data
     me.materials.clear()
     for m in materials():
@@ -110,6 +112,14 @@ def bookcase(coll):
     bm.to_mesh(me); bm.free()
     ob.name = me.name = 'SM_RM_Bookcase'
     mm.box_uv(ob)
+    bm2 = bmesh.new(); bm2.from_mesh(me)                  # the plaque's face: UV 0-1 over it, for its chapter's image
+    uv = bm2.loops.layers.uv.active
+    for fc in bm2.faces:
+        if fc.material_index == PLAQUE:
+            for lp in fc.loops:
+                x, y, z = lp.vert.co
+                lp[uv].uv = ((x + 0.31) / 0.62, (z - Hc - 0.11) / 0.13)
+    bm2.to_mesh(me); bm2.free()
     mm.collider_box('COL_RM_Bookcase_Header', (-hx, -D - 0.03, Hc), (hx, 0, Hc + 0.36), coll)
     return ob
 
