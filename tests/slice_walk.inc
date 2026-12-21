@@ -42,6 +42,8 @@ static void house_walk() {
         { "Room: Little Theatre", 2, "the stage's clock and dresser" },
         { "Room: Counting House", 0, "the west wing: under 0.8 m by the strongroom grille" },
         { "Room: Cellar Archive", 0, "a nook 0.9 m up, on a piece of furniture" },
+        // (FP-66, until fp-bugs moves cases 112 and 113 onto ring 2's walked arc -- that PR takes this line out)
+        { "Room: Flett's Shelves", 43, "ring 2's west arc between spiral 3's foot and spiral 2's well: the 1906s case cannot be walked to" },
     };
     auto& comps = game::W_comps();
     auto& ents = game::W_entities();
@@ -222,16 +224,28 @@ static void house_walk() {
                     const Vec3fp& q = places[gone[g]];
                     // what stands round the gap: the nearest solid things about its middle
                     std::set<std::string> round;
+                    std::set<int> round_e;
                     for (int k = 0; k < 16; ++k) {
                         const float o[3] = { stuck_f(q.x), stuck_f(q.y) + 0.7f, stuck_f(q.z) }, d[3] = { std::sin(float(k) * 0.3927f), 0.f, std::cos(float(k) * 0.3927f) };
                         RayHit hit;
-                        if (physics().raycast(o, d, 1.3f, Q_STATIC, -1, &hit)) round.insert(object_name(ents.parent(hit.entity) >= 0 ? ents.parent(hit.entity) : hit.entity));
+                        if (physics().raycast(o, d, 1.3f, Q_STATIC, -1, &hit)) {
+                            const int he = ents.parent(hit.entity) >= 0 ? ents.parent(hit.entity) : hit.entity;
+                            round.insert(object_name(he));
+                            round_e.insert(he);
+                        }
                     }
                     std::string by_;
                     for (const std::string& n : round) if (by_.size() < 150) by_ += (by_.empty() ? "" : ", ") + n;
-                    std::printf("  %s: %s | under %.1f m wide near %.1f %.1f %.1f, between %s; behind it %d places, x %.1f to %.1f, z %.1f to %.1f\n", wide == 800 ? "NARROW" : "TIGHT", room,
-                                float(wide) / 1000.f, stuck_f(q.x), stuck_f(q.y), stuck_f(q.z), by_.c_str(), int(patch.size()), x0, x1, z0, z1);
-                    narrow |= wide == 800;
+                    // AN IRON SPIRAL'S FOOT (FP-66: Flett's upper rings, behind spiral 1): its treads run from the post to 0.9 m, so the 0.8 m body
+                    // never climbs one, while a keeper does (the walk itself, and the hatch's and Flett's climbs, go up every spiral). It is said,
+                    // and not failed: a stair, not a way -- only where the gap is ON the spiral, within its treads' reach of its post (1 m): a
+                    // squeeze beside a spiral, a case or a rail by its outer edge, still fails (fp-bugs' review)
+                    bool spiral = false;
+                    for (const int he : round_e)
+                        if (std::strstr(object_name(he), "Stair_Spiral") && std::hypot(stuck_f(q.x) - X(he, 0), stuck_f(q.z) - X(he, 2)) <= 1.0f) spiral = true;
+                    std::printf("  %s: %s | under %.1f m wide near %.1f %.1f %.1f, between %s; behind it %d places, x %.1f to %.1f, z %.1f to %.1f%s\n", wide == 800 ? "NARROW" : "TIGHT", room,
+                                float(wide) / 1000.f, stuck_f(q.x), stuck_f(q.y), stuck_f(q.z), by_.c_str(), int(patch.size()), x0, x1, z0, z1, spiral ? " (an iron spiral: a stair)" : "");
+                    narrow |= wide == 800 && !spiral;
                 }
             }
         }
