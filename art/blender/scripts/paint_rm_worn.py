@@ -2,7 +2,7 @@
 # SPDX-FileCopyrightText: 2026 Forasp
 """The Reaction Mass pieces' heavily worn look, painted over the as-generated one (2026-12-21).
 
-    blender -b --factory-startup -P art/blender/scripts/paint_rm_worn.py -- <as-generated src.glb> <plain.glb> <name> case|frame|rib|door|pedestal [--bake]
+    blender -b --factory-startup -P art/blender/scripts/paint_rm_worn.py -- <as-generated src.glb> <plain.glb> <name> case|frame|rib|door|pedestal [--bake|--kept]
 
 Tripo's own "heavily worn" pass came out flatter than its first one, so the wear is painted here, on the plain piece's
 mesh and UVs, from its as-generated maps: paint chipped to bare metal along the real edges and in patches (a rust rim
@@ -10,7 +10,8 @@ round each chip), rust running down from the bolts and chips, grime in the reces
 and hand height. The edges and recesses come from the Tripo high mesh's curvature; everything is laid out in metres on
 the piece's faces (not in UV space), so nothing breaks at a UV seam. No light is painted in (no AO: the recess mask only
 places dirt). --bake first bakes the as-generated maps onto the piece (a piece whose only look is this one: the door, the
-pedestal). Writes art/textures/baked/<name>_basecolor.png and _orm.png; tools/rm_materials.py takes them from there."""
+pedestal). --kept paints the opposite, a well-kept one (the cases' _Clean): the same paint, metal and lit strips with most
+of the grime and rust taken off, and light wear left on the edges. Writes art/textures/baked/<name>_basecolor.png and _orm.png; tools/rm_materials.py takes them from there."""
 import os
 import sys
 import zlib
@@ -22,6 +23,9 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 BAKE = '--bake' in sys.argv
 if BAKE:
     sys.argv.remove('--bake')
+KEPT = '--kept' in sys.argv
+if KEPT:
+    sys.argv.remove('--kept')
 import bake_rm_wear as W              # noqa: E402  (reads the same four arguments)
 import mm_common as mm                # noqa: E402
 
@@ -142,6 +146,25 @@ class Faces:
         return out
 
 
+def paint_under(G, c, lit, r):
+    """The paint beneath the dirt: over ~r metres of each face, the mean of the cleaner (lighter) half of the colour."""
+    L = c.mean(-1); out = c.copy(); r = r / MM
+    for k in range(4):
+        s = G.ok & (G.face == k) & (lit < 0.3)
+        if not s.any():
+            continue
+        at = (G.r[s], G.c[s])
+        def spread(v, w):
+            g, n = np.zeros(G.shape), np.zeros(G.shape)
+            np.add.at(g, at, v * w); np.add.at(n, at, w)
+            return blur(g, r)[at] / np.maximum(blur(n, r)[at], 1e-6)
+        one = np.ones(int(s.sum())); w = one
+        for _ in range(2):
+            w = np.where(L[s] >= spread(L[s], w) * 0.97, 1.0, 0.03)
+        out[s] = np.stack([spread(c[s][:, j], w) for j in range(3)], -1)
+    return out
+
+
 def runs(g, length):
     """Each cell's value carried down its column, fading over `length` cells and wandering a little sideways."""
     out = np.zeros_like(g); cur = np.zeros(g.shape[1])
@@ -215,6 +238,30 @@ def main():
               'y', np.round(np.percentile(pos[keep > 0.5][:, 1], (2, 98)), 2), 'z', np.round(np.percentile(z[keep > 0.5], (2, 98)), 2), flush=True)
     coarse, mid, fine = fbm(pos, 0.35, 11), fbm(pos, 0.07, 23), fbm(pos, 0.03, 37, 4)
 
+    if KEPT:
+        # designed colour (the lit strips' cyan and amber, red paint) is not dirt: it neither changes nor bleeds
+        sat = (mx - mn) / np.maximum(mx, 1e-3)
+        r_, g_, b_ = base[..., 0], base[..., 1], base[..., 2]
+        hue = ((sat > 0.25) & (b_ > r_ * 1.15)) | ((sat > 0.42) & (g_ < r_ * 0.47) & (mx > 0.16)) | ((sat > 0.42) & (mx > 0.55))
+        own = np.maximum(lit, step(blur(hue.astype(float), 1.5), 0.25, 0.6))
+        under = paint_under(G, base, np.maximum(own, step(blur(hue.astype(float), 4), 0.05, 0.2)), 0.05)
+        rel = (base.mean(-1) + 0.02) / (under.mean(-1) + 0.02)              # below 1: dirt, or a real dark detail
+        off = (0.66 - 0.36 * step(rel, 0.5, 0.22)) * step(rel, 1.0, 0.8)      # only what is darker goes, and the darkest marks
+        rusty = step(r_ - b_ * 1.45, 0.0, 0.05) * (sat > 0.3)                 # (vents, gaps) go least; rust goes most
+        off = np.maximum(off, 0.85 * rusty) * (1 - own)
+        c = base + (under - base) * off[..., None]
+        c = c * (0.98 + 0.14 * (coarse[..., None] - 0.5))
+        c = mix(c, (0.10, 0.09, 0.08), 0.30 * step(dent, 0.45, 1.2) * (1 - lit))        # a little left in the recesses
+        rub = step(0.55 * edge * (0.5 + 0.8 * mid) + 0.8 * (fine - 0.5), 0.60, 0.66) * (1 - lit)
+        c = mix(c, (0.60, 0.61, 0.62), 0.75 * rub)
+        rough = (orm[..., 1] * 0.55 + 0.12); met = orm[..., 2].copy()
+        rough = rough * (1 - rub) + 0.32 * rub; met = met * (1 - rub) + 0.95 * rub
+        bad = ~ok
+        c[bad] = base[bad]; rough[bad] = orm[..., 1][bad]; met[bad] = orm[..., 2][bad]
+        save(c.astype(np.float32), 'basecolor')
+        save(np.stack([np.ones_like(rough), rough, met], -1).astype(np.float32), 'orm')
+        print('RM_KEPT', NAME, {'edge wear': round(float(rub[ok].mean()), 3), 'lit': round(float(lit[ok].mean()), 4)}, flush=True)
+        return
     # WHERE: hands and feet reach some heights more than others (a frame hangs out of reach: even wear)
     foot = step(z, 0.45, 0.05) if KIND != 'frame' else np.zeros_like(z)
     hand = np.exp(-((z - (0.95 if KIND == 'pedestal' else 1.15)) / 0.28) ** 2) if KIND != 'frame' else np.zeros_like(z)

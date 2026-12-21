@@ -1,15 +1,13 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 # SPDX-FileCopyrightText: 2026 Forasp
-"""A Reaction Mass piece's wear version as a re-texture of its plain mesh (2026-12-21).
+"""One of Tripo's texture passes baked onto a plain Reaction Mass piece's own mesh and UVs (2026-12-21).
 
-    blender -b --factory-startup -P art/blender/scripts/bake_rm_wear.py -- <wear src.glb> <plain.glb> <name> case|frame|rib|door|pedestal
+    blender -b --factory-startup -P art/blender/scripts/bake_rm_wear.py -- <pass src.glb> <plain.glb> <name> case|frame|rib|door|pedestal
 
-Tripo's near-pristine texture pass keeps the model's geometry (the heavily worn look is painted: paint_rm_worn.py), so a wear version needs no mesh of its
-own: the pass is baked from its Tripo model, placed exactly as the plain fit placed the plain one (fit_tripo_rm_case.py /
-fit_tripo_rm_piece.py), onto the plain piece's own low mesh and UVs (its baked part only; a buttress's lowest segment,
-the four sharing UVs). Writes art/textures/baked/<name>_basecolor / _orm (and _normal, unused: the plain one's is
-shared). tools/rm_materials.py turns them into <name>.bmat, which a placement names in its MeshRenderer.material on the
-plain mesh."""
+The passes keep the model's geometry, so the source is placed exactly as the plain fit placed the plain one
+(fit_tripo_rm_case.py / fit_tripo_rm_piece.py) and baked onto its low mesh (the baked part only; a buttress's lowest
+segment, the four sharing UVs). Writes art/textures/baked/<name>_basecolor / _orm / _normal. For comparing passes, and
+for paint_rm_worn.py, which uses its place() and low_of(): no Tripo wear pass ships (the painted looks replaced them)."""
 import os
 import sys
 

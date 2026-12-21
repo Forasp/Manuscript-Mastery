@@ -3,17 +3,14 @@
 # SPDX-FileCopyrightText: 2026 Forasp
 """The Reaction Mass pieces' materials, after tools/import_kit.py (2026-12-21: the room's download held to ~30 MB).
 
-1. Wear versions as materials, not meshes: on a case's, the portrait frame's and the buttress's own mesh and UVs, the
-   near-pristine look is baked from Tripo's pass (art/blender/scripts/bake_rm_wear.py) and the heavily worn one painted
-   over the as-generated look (art/blender/scripts/paint_rm_worn.py). Here each it becomes
-   <name>.bmat: the plain piece's material with its own base colour (JPEG, as the importer writes them) and its own ORM,
-   the plain one's normal map shared. A placement names it in MeshRenderer.material on the plain mesh's main part.
+1. Wear versions as materials, not meshes: the heavily worn look (_Worn: the cases, the portrait frame, the buttress) and
+   the well-kept one (_Clean: the cases) are painted from the as-generated look on the piece's own mesh and UVs
+   (art/blender/scripts/paint_rm_worn.py). Here each becomes <name>.bmat: the plain piece's material with its own base
+   colour (JPEG, as the importer writes them) and its own ORM, the plain one's normal map shared. A placement names it in
+   MeshRenderer.material on the plain mesh's main part.
 2. Every Reaction Mass Tripo set's ORM (cases, frame, buttress, door, pedestal, the volumes' masters) at 512 px, PNG,
    R = 255 (no AO): roughness and metal need no more on these; normals stay 1024.
-3. SM_RM_Bookcase_E_Clean: Tripo's near-pristine pass paints E's bolts and pins cream; they are repainted to the
-   surrounding clean gunmetal before its base colour is written.
-
-4. The door and the pedestal (one of each in the room) have the heavily worn look alone, painted the same way: their own
+3. The door and the pedestal (one of each in the room) have the heavily worn look alone, painted the same way: their own
    maps are written over the import's.
 
     python tools/rm_materials.py           # write them
@@ -26,7 +23,7 @@ import os
 import sys
 
 import numpy as np
-from PIL import Image, ImageFilter
+from PIL import Image
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ASSETS = os.path.join(ROOT, 'project', 'assets')
@@ -34,28 +31,8 @@ BAKED = os.path.join(ROOT, 'art', 'textures', 'baked')
 ORM_PX = 512
 BASE_Q = 88                              # mesh_compiler's own --base-quality
 WEAR = [(f'SM_RM_Bookcase_{L}{w}', f'SM_RM_Bookcase_{L}') for L in 'ABCDE' for w in ('_Worn', '_Clean')] + \
-       [(f'SM_RM_{p}{w}', f'SM_RM_{p}') for p in ('PortraitFrame_T', 'WallRib_T') for w in ('_Worn', '_Clean')]
+       [(f'SM_RM_{p}{w}', f'SM_RM_{p}') for p in ('PortraitFrame_T', 'WallRib_T') for w in ('_Worn',)]
 SINGLE = ['SM_RM_Door_D1_T', 'SM_RM_Pedestal_T']
-REPAINT = {'SM_RM_Bookcase_E_Clean'}
-
-
-def repaint_cream(im):
-    """Pale warm-white specks (the cream bolts and pins) filled from their surroundings (normalised blur)."""
-    a = np.asarray(im.convert('RGB')).astype(np.float32) / 255
-    mx, mn = a.max(2), a.min(2)
-    sat = (mx - mn) / np.maximum(mx, 1e-3)
-    mask = (mx > 0.6) & (sat < 0.35) & (a[..., 0] >= a[..., 2])
-    mask = np.asarray(Image.fromarray((mask * 255).astype(np.uint8)).filter(ImageFilter.MaxFilter(5))) > 0
-    keep = (~mask).astype(np.float32)
-    out = a.copy()
-    for r in (6, 14, 30):
-        num = np.stack([np.asarray(Image.fromarray(((a[..., c] * keep) * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(r)))
-                        for c in range(3)], 2).astype(np.float32) / 255
-        den = np.asarray(Image.fromarray((keep * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(r))).astype(np.float32)[..., None] / 255
-        fill = num / np.maximum(den, 1e-3)
-        sel = mask & (den[..., 0] > 0.05) & (out == a).all(2)
-        out[sel] = fill[sel]
-    return Image.fromarray((out.clip(0, 1) * 255).astype(np.uint8)), int(mask.sum())
 
 
 def orm_512(src, dst):
@@ -87,13 +64,10 @@ def main():
                 print(f'{name}: stale'); bad += 1
             continue
         im = Image.open(bc).convert('RGB')
-        if name in REPAINT:
-            im, n = repaint_cream(im)
-            print(f'{name}: {n} cream pixels repainted')
         im.save(os.path.join(ASSETS, base_f), 'JPEG', quality=BASE_Q)
         orm_512(orm, os.path.join(ASSETS, orm_f))
         open(bp, 'w', encoding='utf-8', newline='\n').write(json.dumps(want, indent=2) + '\n')
-    # 4. the single-look pieces
+    # 3. the single-look pieces
     for name in SINGLE:
         src = {k: os.path.join(BAKED, f'{name}_{k}.png') for k in ('basecolor', 'orm', 'normal')}
         if not all(os.path.exists(p) for p in src.values()):
