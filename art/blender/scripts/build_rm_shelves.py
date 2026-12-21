@@ -8,7 +8,8 @@ A chapter case (SM_RM_Bookcase_<Letter>[_Worn|_Clean], fit_tripo_rm_case.py) is 
 top boards (kit_spec's rm_hollow bay). Its rows are one of these inserts, placed at the case's own transform: the kit
 bay rm2 .. rm6 (2 to 6 equal rows of form x, clear 0.98 / 0.645 / 0.478 / 0.377 / 0.31 m: a chapter takes as many as
 its volumes fill, never an empty shelf) with only the boards between the
-rows kept (and their front lips), in dark grimy steel (rm_darkmetal, world-scale UVs, as the shells' interiors).
+rows kept (and their front lips), in dark grimy steel (rm_darkmetal, world-scale UVs, as the shells' interiors), the
+lips in the lighter worn gunmetal (rm_gunmetal) so the rows read.
 Sockets SOCKET_Row<i> (form x, slots, clear, the kit's) and one collider per board, as build_bookcase.build_bay gives
 any bay. Writes project/assets/models/SM_RM_Shelves_<n>.glb."""
 import os
@@ -53,8 +54,11 @@ def build(n):
     bm.to_mesh(ob.data); bm.free()
     ob.data.materials.clear()
     ob.data.materials.append(mm.tiling_material('rm_darkmetal'))
+    ob.data.materials.append(mm.tiling_material('rm_gunmetal'))     # the boards' front lips, so the rows read in the dark
+    D = bc['variants'][f'rm{n}']['depth']
     for p in ob.data.polygons:
-        p.material_index = 0
+        ys = [ob.data.vertices[v].co.y for v in p.vertices]
+        p.material_index = 1 if max(ys) <= -D + 1e-4 else 0
     world_uv(ob)
     ob.name = ob.data.name = name
     # colliders: the boards between the rows only (Shelf1 .. Shelf<n-1>); the sockets as the kit's

@@ -33,6 +33,8 @@ TRIS = int(argv[2]) if len(argv) > 2 and argv[2].isdigit() else 6000
 BAY = os.environ.get('RM_BAY', 'rm_hollow')  # the kit bay inside: rm_hollow (bottom and top boards; SM_RM_Shelves_2..6 add the rows)
 NAME = f'SM_RM_Bookcase_{LETTER}'
 HALF = 0.64                          # the frame's half width at most
+SIDES = LETTER[0] == 'E'             # E's hinge arms run back along its sides outside the kit's (1.7-1.9 m up) and read as
+                                     # floating pale bars through a hollow case: its sides behind the front are the kit's alone
 
 
 def carve(shell, D):
@@ -45,6 +47,9 @@ def carve(shell, D):
                F.box_cutter('CUT_L', (-3.0, -4.0, -1.0), (-HALF, 1.0, 6.0)),
                F.box_cutter('CUT_R', (HALF, -4.0, -1.0), (3.0, 1.0, 6.0)),
                F.box_cutter('CUT_Proud', (-ix, -4.0, pl), (ix, -D - 0.03, Hc))]           # at most 3 cm proud of the rows
+    if SIDES:
+        cutters += [F.box_cutter('CUT_SideL', (-HALF, -D + 0.02, -1.0), (-ix, 1.0, 6.0)),
+                    F.box_cutter('CUT_SideR', (ix, -D + 0.02, -1.0), (HALF, 1.0, 6.0))]
     for c in cutters:
         mod = shell.modifiers.new(c.name, 'BOOLEAN')
         mod.operation = 'DIFFERENCE'
