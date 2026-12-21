@@ -271,6 +271,8 @@ def main():
             room['special_storage_for'] = list(r['special_storage_for'])   # keepers-order rule 2: their scrolls and tablets
         if r.get('roles'):
             room['roles'] = r['roles']
+        if r.get('mark_places'):
+            room['mark_places'] = True   # its cases' named places (one volume each) are shelves to Mark Shelf
         if r.get('bonus'):
             room['bonus'] = True         # a room off the house's count: its own %, never the house's or the ending's
         if r.get('post_game'):

@@ -136,6 +136,7 @@ Vec3fp forward_of(u32 yaw_bam, u32 pitch_bam);      // unit, matches the engine 
 // A SHELF ROW (Mark Shelf, mm_hands.cpp): two slots on one shelf (the same case, the same height within 3 cm); the slot
 // nearest a ray (within 35 cm of it, out to `range`), -1 none
 bool same_shelf_row(int slot_a, int slot_b);
+bool slot_on_a_shelf(int slot);              // a shelf's place (shelf: rule), or a named place in a room whose shelves hold one each
 // the book next to `item` along its shelf row (dir +1 right, -1 left, as one faces the case), passing empty places and
 // things that are not books; -1 at the row's end or when `item` stands in no slot (reading along the shelf, mm_hands.cpp)
 int shelf_row_step(int item, int dir);

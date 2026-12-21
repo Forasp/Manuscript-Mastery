@@ -2453,6 +2453,41 @@ int main() {
         const unsigned renders = T.mesh >= 0 ? game::W_comps().instance_count(u32(T.mesh)) : 0;
         std::printf("scene budget: %u of %d renders (%u %%)\n", renders, SCENE_RENDERS, renders * 100 / SCENE_RENDERS);
         CHECK(renders * 10 <= unsigned(SCENE_RENDERS) * 9);
+        // EVERY PLACE SAVES UNDER ITS OWN NAME, AND EVERY ROOM WITH BOOKS HAS PLACES (v0.1.22, Reaction Mass: "Mark Shelf finds no
+        // shelf"): a slot's save key (mm_save_compat.cpp: run#order, else its rule) is never empty and never shared; a room the
+        // catalogue homes books in has slots that count toward it; and Mark Shelf marks the room's places (not the Register Case's)
+        {
+            auto& comps = game::W_comps();
+            const Catalog& cat = catalog();
+            std::unordered_map<std::string, int> keys;
+            std::vector<int> per_room(size_t(cat.room_count), 0), books_in(size_t(cat.room_count), 0);
+            int empty = 0, shared = 0, rm_slot = -1, reg_slot = -1;
+            for (u32 i = 0, n = comps.instance_count(u32(T.slot)); i < n; ++i) {
+                const int e = comps.instance_entity(u32(T.slot), i);
+                const auto* s = static_cast<const SlotState*>(comps.instance_state(u32(T.slot), i));
+                const char* run = game::W_table().get_str(u32(s->run));
+                const char* rule = game::W_table().get_str(u32(s->rule));
+                char key[256];
+                if (run && *run) std::snprintf(key, sizeof(key), "slot:%s#%d", run, int(s->order));
+                else std::snprintf(key, sizeof(key), "slot:%s", rule ? rule : "");
+                if (!(run && *run) && !(rule && *rule)) { if (empty < 5) std::printf("  (a slot with no save key: %s)\n", object_name(e)); ++empty; continue; }
+                if (++keys[key] == 2) { if (shared < 5) std::printf("  (two slots save as %s)\n", key); ++shared; }
+                if (s->room_idx >= 0 && s->room_idx < cat.room_count) ++per_room[size_t(s->room_idx)];
+                if (s->room_idx >= 0 && s->room_idx < cat.room_count && !std::strcmp(cat.rooms[s->room_idx].id, "reaction-mass") && rm_slot < 0) rm_slot = e;
+                if (run && !std::strcmp(run, "vestibule.registers") && reg_slot < 0) reg_slot = e;
+            }
+            for (int i = 0; i < cat.item_count; ++i)
+                if (cat.items[i].is_book && cat.items[i].home_room >= 0 && cat.items[i].home_room < cat.room_count) ++books_in[size_t(cat.items[i].home_room)];
+            int bare = 0;
+            for (int r = 0; r < cat.room_count; ++r)
+                if (!cat.rooms[r].test && books_in[size_t(r)] > 0 && per_room[size_t(r)] == 0) { std::printf("  (%s: %d books, no slot)\n", cat.rooms[r].id, books_in[size_t(r)]); ++bare; }
+            std::printf("slots: %zu save keys, %d empty, %d shared; %d rooms with books and no slot\n", keys.size(), empty, shared, bare);
+            CHECK_EQ(empty, 0);
+            CHECK_EQ(shared, 0);
+            CHECK_EQ(bare, 0);
+            CHECK(rm_slot >= 0 && slot_on_a_shelf(rm_slot));
+            CHECK(reg_slot >= 0 && !slot_on_a_shelf(reg_slot));
+        }
         // EVERY HULL COLLIDER HAS ITS HULL (physics, 2026-11-28: the ConvexHull pool of 512 refused 299 of 811 hulls when the
         // scene was authored, silently; each read as its box, and the Catalogue Hall's grand-stair ramp was a solid 3 m block)
         {

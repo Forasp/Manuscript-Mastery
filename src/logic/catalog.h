@@ -137,6 +137,8 @@ struct RoomDef {
     uint8_t strata_mask = 0x0F;
     int32_t special_store = -1;    // the room that keeps its scrolls and tablets (writing: special_storage_for), -1 its own
     bool test = false;             // data "test" (the graybox rooms): never part of the library
+    bool mark_places = false;      // data "mark_places" (Reaction Mass): its named places (id: rules, one volume each) stand
+                                   // on shelves, and Mark Shelf marks them like any shelf (a puzzle's case does not set it)
     bool bonus = false;            // data "bonus" (Reaction Mass): a room of its own, with its own %, outside the house's
                                    // count: not in the house so far, the thresholds that read it, or the library complete
     int32_t unlock = -1;           // condition root; -1 = open from the start

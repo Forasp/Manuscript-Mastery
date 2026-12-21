@@ -1910,6 +1910,17 @@ bool slot_fits(int slot, int item) {
     return (!s->clear_h || UM(h) <= s->clear_h) && (!s->clear_d || UM(d) <= s->clear_d) && (!s->clear_w || UM(w) <= s->clear_w);
 }
 
+// A PLACE ON A SHELF, for Mark Shelf and the hover line: a shelf rule's place; or a named place (id:, one volume) in a room whose
+// cases hold one place a volume, which says so in its data (Reaction Mass: "mark_places"). A puzzle's case (the Register Case's
+// numbered places, Wen's threads) is in a room that does not: its order is the puzzle's to find, so nothing is marked there
+bool slot_on_a_shelf(int slot) {
+    const SlotState* s = state_of<SlotState>(T.slot, slot);
+    const SlotRule* r = s ? slot_rule(s->rule_idx) : nullptr;
+    if (!r) return false;
+    if (r->kind == RULE_SHELF) return true;
+    const Catalog& cat = catalog();
+    return r->kind == RULE_ID && s->room_idx >= 0 && s->room_idx < cat.room_count && cat.rooms[s->room_idx].mark_places;
+}
 bool same_shelf_row(int a, int b) {
     if (!state_of<SlotState>(T.slot, a) || !state_of<SlotState>(T.slot, b)) return false;
     auto& ents = game::W_entities();
