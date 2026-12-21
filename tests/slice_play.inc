@@ -189,6 +189,16 @@ static void play_check() {
             CHECK(play::captions_band() * 1080.f <= q[1]);                     // the captions above both
             CHECK(std::fabs(pl[0] + pl[2] / 2.f - 960.f) < 1.f && std::fabs(q[0] + q[2] / 2.f - 960.f) < 1.f);
         }
+        // (and that very book open: its pill is not drawn over a book, so the reading view's key plate keeps the bottom edge -- 261 with
+        //  266: the plate stood 70 units up, over the place of a pill that was not there)
+        play::reading_keys("[Z] previous page   [X] next page   [F] close");
+        play::frame(16.f, true, false);
+        {
+            const float* q = play::debug_plate();
+            std::printf("play, a held book open: its key plate at %.0f %.0f %.0f %.0f\n", q[0], q[1], q[2], q[3]);
+            CHECK(q[1] + q[3] >= 1080.f - 20.f);
+        }
+        play::reading_keys("");
         play::held("");
         // ---- the keys drawn, as a finger finds them: on the plate, in screen pixels, named as they were written ----
         play::prompt("Shelf      [LMB] shelve it here   [RMB] unmark it", -1.f);
