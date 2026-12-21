@@ -667,6 +667,8 @@ def book_mesh(b):
 def book_size(b):
     """(height, depth) in metres, standing on a shelf."""
     m = book_mesh(b)
+    if m.startswith('SM_Vol_X_'):                       # Reaction Mass's volumes (art's SM_Vol_X_<Style>_<mm>): the game's book_fit_size
+        return (0.30, 0.22)
     for k, v in FORM_SIZE.items():
         if k in m:
             return v

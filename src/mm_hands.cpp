@@ -1809,6 +1809,13 @@ bool book_fit_size(int item, i32* h, i32* d, i32* w) {
     if (T.mesh < 0 || f_mesh < 0 || item < 0 || !comps.has(u32(T.mesh), item)) return false;
     const char* m = game::W_table().get_str(u32(comps.get_field(u32(T.mesh), item, u32(f_mesh))));
     if (!m || !*m || !std::strncmp(m, "SM_Doc_", 7)) return false;
+    // REACTION MASS'S VOLUMES (art's SM_Vol_X_<Style>_<mm>: Plated, Strapped, Cased, FieldManual): one form, 300 mm tall and 220 deep,
+    // each as thick as its name's last number says, whatever it is
+    if (!std::strncmp(m, "SM_Vol_X_", 9)) {
+        *h = 300; *d = 220; *w = 40;
+        if (const char* u = std::strrchr(m, '_')) { const int mm = std::atoi(u + 1); if (mm > 0 && mm < 400) *w = mm; }
+        return true;
+    }
     static const struct { const char* form; i32 h, d, w; } FORMS[] = {
         { "Duodecimo", 170, 110, 28 }, { "Octavo", 230, 150, 40 }, { "Quarto", 300, 235, 50 }, { "Folio", 420, 290, 65 },
         { "Tablet", 200, 140, 30 }, { "Scroll", 67, 365, 67 }, { "CaseBox", 320, 240, 100 }, { "CaseRound", 348, 148, 148 } };

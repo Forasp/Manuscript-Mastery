@@ -1869,6 +1869,29 @@ static void idle_fall_check() {
 static void pick_and_size_check() {
     auto& comps = game::W_comps();
     auto& ents = game::W_entities();
+    // ---- REACTION MASS'S VOLUMES (art's SM_Vol_X_<Style>_<mm>): 300 mm tall, 220 deep, as thick as the name's last number ----
+    {
+        int book = -1, f_mesh = -1;
+        const bliss::ComponentTypeDef& td = comps.type(u32(T.mesh));
+        for (u32 i = 0; i < td.field_count; ++i) if (td.fields[i].name && !std::strcmp(td.fields[i].name, "mesh")) f_mesh = int(i);
+        for (u32 i = 0, n = comps.instance_count(u32(T.item)); i < n && book < 0; ++i) {
+            const int e = comps.instance_entity(u32(T.item), i);
+            if (comps.has(u32(T.mesh), e) && I(e)->cat >= 0 && catalog().items[I(e)->cat].is_book) book = e;
+        }
+        CHECK(book >= 0 && f_mesh >= 0);
+        if (book >= 0 && f_mesh >= 0) {
+            const i32 was = comps.get_field(u32(T.mesh), book, u32(f_mesh));
+            for (const auto& [mesh, mm] : std::vector<std::pair<const char*, int>>{ { "SM_Vol_X_Plated_35", 35 }, { "SM_Vol_X_Strapped_20", 20 },
+                                                                                    { "SM_Vol_X_Cased_55", 55 }, { "SM_Vol_X_FieldManual_15", 15 } }) {
+                comps.set_field(u32(T.mesh), book, u32(f_mesh), i32(game::W_table().add_str(mesh)));
+                i32 h = 0, d = 0, w = 0;
+                CHECK(book_fit_size(book, &h, &d, &w));
+                if (h != 300 || d != 220 || w != mm) std::printf("  (%s sizes %d x %d x %d mm)\n", mesh, h, d, w);
+                CHECK(h == 300 && d == 220 && w == mm);
+            }
+            comps.set_field(u32(T.mesh), book, u32(f_mesh), was);
+        }
+    }
     // ---- every item has its box, none past the ray's bound; every book's size in the hands is its box's ----
     {
         int none = 0, wrong = 0, books = 0, table = 0;
