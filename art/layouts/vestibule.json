@@ -389,13 +389,14 @@
    "yaw": 0.0
   },
   {
-   "mesh": "SM_Wall_Panelled_4m_9",
+   "mesh": "SM_Wall_Door_D1_Panelled_4m_9",
    "pos": [
     -8.0,
     8.0,
     0
    ],
-   "yaw": 0
+   "yaw": 0,
+   "note": "the bedroom door's bay: tools/rooms_bedroom.py stands the door in its opening"
   },
   {
    "mesh": "SM_Wall_Panelled_4m_9",
@@ -1916,6 +1917,16 @@
    ],
    "yaw": 90,
    "note": "where the turned spiral's last tread leads off, over the shaft's east rim"
+  },
+  {
+   "mesh": "SM_Wall_Plaster_2m",
+   "pos": [
+    -8.0,
+    8.31,
+    0
+   ],
+   "yaw": 0,
+   "note": "behind the bedroom door's opening: its leaf's plank joints and latch gap show this, not the outside"
   }
  ],
  "portals": [
