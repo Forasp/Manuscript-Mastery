@@ -6,7 +6,7 @@
     python art/tools/rm_volume_plan.py <counts.json> <plan.png>   -> <plan.png> (to scale) and <plan>.json
 
 counts.json: {"chapters": {"<Part> <n>": [{"id", "words", "unwritten"}, ...]}} in shelf order (from writing's
-works/volumes.json). The rules (the author's, through the lead): no empty shelf, a case has only as many equal shelves as
+works/volumes.json). The rules (the author's): no empty shelf, a case has only as many equal shelves as
 its volumes fill (SM_RM_Shelves_2..6), headroom above the books rather than bare shelves; the fewest shelves that keep
 volumes book-shaped (about a quarter as thick as tall, 55-120 mm); heights 0.40-0.45 m on four shelves or fewer,
 0.31-0.36 on five, 0.25-0.29 on six (three classes, seeded per volume); each volume's thickness by its words (unwritten:
@@ -43,7 +43,7 @@ def choose(n):
 def hcl(R): return HCL[max(4, R)]           # 4 rows or fewer: the tall books (0.40-0.45); 5: 0.31-0.36; 6: 0.25-0.29
 
 def rows_for(n):
-    """Plan 4 (Tim): no empty shelf. As many shelves as the books fill, all full; fewer, fuller shelves rather than more;
+    """Plan 4: no empty shelf. As many shelves as the books fill, all full; fewer, fuller shelves rather than more;
     the books book-shaped (about a quarter as thick as tall, 55-120 mm) and short enough for their shelf."""
     best = None
     for R in range(1, 7):
@@ -84,7 +84,7 @@ PARTS = ['Baldr', 'Skadi', 'Loki', 'Mimir', 'Fallen']
 CW, CH = int(1.28 * S) + 24, int(2.45 * S) + 64
 img = Image.new('RGB', (5 * CW + 40, 5 * (CH + 24) + 110), 'white'); d = ImageDraw.Draw(img)
 for i, t in enumerate(['Reaction Mass, plan 4: the 22 chapter cases to scale (160 px = 1 m). Counts and words: RM\'s reaction-mass-volume-counts.json (ce6e23d5).',
-                       'No empty shelf (Tim): each case has only as many equal shelves as its books fill (2-6: SM_RM_Shelves_<n>), headroom above the books instead.',
+                       'No empty shelf: each case has only as many equal shelves as its books fill (2-6: SM_RM_Shelves_<n>), headroom above the books instead.',
                        'Fewest shelves that keep books 55-120 mm and book-shaped (about 1/4 as thick as tall). Heights 0.40-0.45 m (<= 4 shelves), 0.31-0.36 (5), 0.25-0.29 (6).',
                        'Filled from the top row down, left to right; every row closes within 2 cm. Light = written, dark = unwritten; spine numbers: thickness mm.']):
     d.text((20, 8 + 19 * i), t, fill='black', font=F)
@@ -130,7 +130,7 @@ for part in PARTS:
                               'x': xc, 'id': v['id'],
                               'mesh': f'SM_Vol_X_{STYLE[part]}_{round(h * 100)}_{t}', 'thickness_mm': t, 'height_m': h})
 json.dump({'_doc': 'RM volumes, plan 3: each volume\'s mesh and place. row 0 = the TOP row of its insert (socket: its SOCKET_Row, counted from the bottom); slot from the left; x: the volume\'s centre across the bay (m, the bay\'s own x: 0 its middle, the opening -0.47..0.47), packed with 3 mm gaps; a volume\'s origin is its base centre, spine to -Y, standing on the row\'s board',
-           'volumes': table}, open(OUT.replace('.png', '.json'), 'w', encoding='utf-8'), indent=0, ensure_ascii=False)
+           'volumes': table}, open(OUT.replace('.png', '.json'), 'w', encoding='utf-8', newline='\n'), indent=0, ensure_ascii=False)
 sizes = {}
 for e in table: sizes.setdefault(e['mesh'].split('_')[3], set()).add((e['thickness_mm'], round(e['height_m'] * 100)))
 for k, v in sizes.items(): print('SIZES', k, ','.join(f'{t}:{h}' for t, h in sorted(v)))
