@@ -11,94 +11,1064 @@
  "origin": "main floor centre; north +Y, east +X; Blender metres (engine: -x, z, y)",
  "pieces": [
   {
-   "mesh": "SM_Wall_Plaster_4m_6",
+   "mesh": "SM_Wall_Plaster_2m_Tall",
    "pos": [
-    -6.3,
-    -7.65,
-    0.0
-   ],
-   "yaw": -180.0,
-   "note": "entrance wall W (stand-in: the sci-fi kit replaces it)"
-  },
-  {
-   "mesh": "SM_Wall_Plaster_4m_6",
-   "pos": [
-    -4.0,
-    -7.67,
-    0.0
-   ],
-   "yaw": -180.0,
-   "note": "entrance wall W (stand-in: the sci-fi kit replaces it)"
-  },
-  {
-   "mesh": "SM_Wall_Plaster_4m_6",
-   "pos": [
-    4.0,
-    -7.65,
-    0.0
-   ],
-   "yaw": -180.0,
-   "note": "entrance wall E (stand-in: the sci-fi kit replaces it)"
-  },
-  {
-   "mesh": "SM_Wall_Plaster_4m_6",
-   "pos": [
-    6.3,
-    -7.67,
-    0.0
-   ],
-   "yaw": -180.0,
-   "note": "entrance wall E (stand-in: the sci-fi kit replaces it)"
-  },
-  {
-   "mesh": "SM_Wall_Plaster_4m_6",
-   "pos": [
-    10.0,
+    9.0,
     -4.05,
     0.0
    ],
    "yaw": 0.0,
-   "note": "Fallen wing side L (stand-in: the sci-fi kit replaces it)"
+   "note": "Fallen wing side L (end to end, 2 m pieces: no overlaps)"
   },
   {
-   "mesh": "SM_Wall_Plaster_4m_6",
+   "mesh": "SM_Wall_Plaster_2m_Tall",
    "pos": [
-    13.3,
-    -4.03,
+    11.0,
+    -4.05,
     0.0
    ],
    "yaw": 0.0,
-   "note": "Fallen wing side L (stand-in: the sci-fi kit replaces it)"
+   "note": "Fallen wing side L (end to end, 2 m pieces: no overlaps)"
   },
   {
-   "mesh": "SM_Wall_Plaster_4m_6",
+   "mesh": "SM_Wall_Plaster_2m_Tall",
    "pos": [
-    10.0,
-    -7.65,
+    13.0,
+    -4.05,
     0.0
    ],
-   "yaw": -180.0,
-   "note": "Fallen wing side R (stand-in: the sci-fi kit replaces it)"
+   "yaw": 0.0,
+   "note": "Fallen wing side L (end to end, 2 m pieces: no overlaps)"
   },
   {
-   "mesh": "SM_Wall_Plaster_4m_6",
+   "mesh": "SM_Wall_Plaster_2m_Tall",
    "pos": [
-    13.3,
-    -7.67,
+    15.0,
+    -4.05,
     0.0
    ],
-   "yaw": -180.0,
-   "note": "Fallen wing side R (stand-in: the sci-fi kit replaces it)"
+   "yaw": 0.0,
+   "note": "Fallen wing side L (end to end, 2 m pieces: no overlaps)"
   },
   {
-   "mesh": "SM_Wall_Plaster_4m_6",
+   "mesh": "SM_Wall_Plaster_2m_Tall",
    "pos": [
     15.15,
-    -5.85,
+    -6.85,
     0.0
    ],
    "yaw": -90.0,
-   "note": "Fallen wing end (stand-in: the sci-fi kit replaces it)"
+   "note": "Fallen wing end (end to end, 2 m pieces: no overlaps)"
+  },
+  {
+   "mesh": "SM_Wall_Plaster_2m_Tall",
+   "pos": [
+    15.15,
+    -4.85,
+    0.0
+   ],
+   "yaw": -90.0,
+   "note": "Fallen wing end (end to end, 2 m pieces: no overlaps)"
+  },
+  {
+   "mesh": "SM_Wall_Plaster_2m_Tall",
+   "pos": [
+    7.531,
+    -3.717,
+    0.0
+   ],
+   "yaw": -45.0,
+   "note": "hub face 1 a (end to end, 2 m pieces: no overlaps)"
+  },
+  {
+   "mesh": "SM_Wall_Plaster_2m_Tall",
+   "pos": [
+    3.783,
+    0.031,
+    0.0
+   ],
+   "yaw": -45.0,
+   "note": "hub face 1 b (end to end, 2 m pieces: no overlaps)"
+  },
+  {
+   "mesh": "SM_Wall_Plaster_2m_Tall",
+   "pos": [
+    5.091,
+    0.137,
+    0.0
+   ],
+   "yaw": 45.0,
+   "note": "Mímir wing side L (end to end, 2 m pieces: no overlaps)"
+  },
+  {
+   "mesh": "SM_Wall_Plaster_2m_Tall",
+   "pos": [
+    6.505,
+    1.551,
+    0.0
+   ],
+   "yaw": 45.0,
+   "note": "Mímir wing side L (end to end, 2 m pieces: no overlaps)"
+  },
+  {
+   "mesh": "SM_Wall_Plaster_2m_Tall",
+   "pos": [
+    7.92,
+    2.965,
+    0.0
+   ],
+   "yaw": 45.0,
+   "note": "Mímir wing side L (end to end, 2 m pieces: no overlaps)"
+  },
+  {
+   "mesh": "SM_Wall_Plaster_2m_Tall",
+   "pos": [
+    9.334,
+    4.379,
+    0.0
+   ],
+   "yaw": 45.0,
+   "note": "Mímir wing side L (end to end, 2 m pieces: no overlaps)"
+  },
+  {
+   "mesh": "SM_Wall_Plaster_2m_Tall",
+   "pos": [
+    7.637,
+    -2.409,
+    0.0
+   ],
+   "yaw": -135.0,
+   "note": "Mímir wing side R (end to end, 2 m pieces: no overlaps)"
+  },
+  {
+   "mesh": "SM_Wall_Plaster_2m_Tall",
+   "pos": [
+    9.051,
+    -0.995,
+    0.0
+   ],
+   "yaw": -135.0,
+   "note": "Mímir wing side R (end to end, 2 m pieces: no overlaps)"
+  },
+  {
+   "mesh": "SM_Wall_Plaster_2m_Tall",
+   "pos": [
+    10.465,
+    0.42,
+    0.0
+   ],
+   "yaw": -135.0,
+   "note": "Mímir wing side R (end to end, 2 m pieces: no overlaps)"
+  },
+  {
+   "mesh": "SM_Wall_Plaster_2m_Tall",
+   "pos": [
+    11.879,
+    1.834,
+    0.0
+   ],
+   "yaw": -135.0,
+   "note": "Mímir wing side R (end to end, 2 m pieces: no overlaps)"
+  },
+  {
+   "mesh": "SM_Wall_Plaster_2m_Tall",
+   "pos": [
+    11.42,
+    2.506,
+    0.0
+   ],
+   "yaw": -45.0,
+   "note": "Mímir wing end (end to end, 2 m pieces: no overlaps)"
+  },
+  {
+   "mesh": "SM_Wall_Plaster_2m_Tall",
+   "pos": [
+    10.006,
+    3.92,
+    0.0
+   ],
+   "yaw": -45.0,
+   "note": "Mímir wing end (end to end, 2 m pieces: no overlaps)"
+  },
+  {
+   "mesh": "SM_Wall_Plaster_2m_Tall",
+   "pos": [
+    2.65,
+    0.5,
+    0.0
+   ],
+   "yaw": -0.0,
+   "note": "hub face 2 a (end to end, 2 m pieces: no overlaps)"
+  },
+  {
+   "mesh": "SM_Wall_Plaster_2m_Tall",
+   "pos": [
+    -2.65,
+    0.5,
+    0.0
+   ],
+   "yaw": -0.0,
+   "note": "hub face 2 b (end to end, 2 m pieces: no overlaps)"
+  },
+  {
+   "mesh": "SM_Wall_Plaster_2m_Tall",
+   "pos": [
+    -1.8,
+    1.5,
+    0.0
+   ],
+   "yaw": 90.0,
+   "note": "Loki wing side L (end to end, 2 m pieces: no overlaps)"
+  },
+  {
+   "mesh": "SM_Wall_Plaster_2m_Tall",
+   "pos": [
+    -1.8,
+    3.5,
+    0.0
+   ],
+   "yaw": 90.0,
+   "note": "Loki wing side L (end to end, 2 m pieces: no overlaps)"
+  },
+  {
+   "mesh": "SM_Wall_Plaster_2m_Tall",
+   "pos": [
+    -1.8,
+    5.5,
+    0.0
+   ],
+   "yaw": 90.0,
+   "note": "Loki wing side L (end to end, 2 m pieces: no overlaps)"
+  },
+  {
+   "mesh": "SM_Wall_Plaster_2m_Tall",
+   "pos": [
+    -1.8,
+    7.5,
+    0.0
+   ],
+   "yaw": 90.0,
+   "note": "Loki wing side L (end to end, 2 m pieces: no overlaps)"
+  },
+  {
+   "mesh": "SM_Wall_Plaster_2m_Tall",
+   "pos": [
+    1.8,
+    1.5,
+    0.0
+   ],
+   "yaw": -90.0,
+   "note": "Loki wing side R (end to end, 2 m pieces: no overlaps)"
+  },
+  {
+   "mesh": "SM_Wall_Plaster_2m_Tall",
+   "pos": [
+    1.8,
+    3.5,
+    0.0
+   ],
+   "yaw": -90.0,
+   "note": "Loki wing side R (end to end, 2 m pieces: no overlaps)"
+  },
+  {
+   "mesh": "SM_Wall_Plaster_2m_Tall",
+   "pos": [
+    1.8,
+    5.5,
+    0.0
+   ],
+   "yaw": -90.0,
+   "note": "Loki wing side R (end to end, 2 m pieces: no overlaps)"
+  },
+  {
+   "mesh": "SM_Wall_Plaster_2m_Tall",
+   "pos": [
+    1.8,
+    7.5,
+    0.0
+   ],
+   "yaw": -90.0,
+   "note": "Loki wing side R (end to end, 2 m pieces: no overlaps)"
+  },
+  {
+   "mesh": "SM_Wall_Plaster_2m_Tall",
+   "pos": [
+    1.0,
+    7.65,
+    0.0
+   ],
+   "yaw": -0.0,
+   "note": "Loki wing end (end to end, 2 m pieces: no overlaps)"
+  },
+  {
+   "mesh": "SM_Wall_Plaster_2m_Tall",
+   "pos": [
+    -1.0,
+    7.65,
+    0.0
+   ],
+   "yaw": -0.0,
+   "note": "Loki wing end (end to end, 2 m pieces: no overlaps)"
+  },
+  {
+   "mesh": "SM_Wall_Plaster_2m_Tall",
+   "pos": [
+    -3.783,
+    0.031,
+    0.0
+   ],
+   "yaw": 45.0,
+   "note": "hub face 3 a (end to end, 2 m pieces: no overlaps)"
+  },
+  {
+   "mesh": "SM_Wall_Plaster_2m_Tall",
+   "pos": [
+    -7.531,
+    -3.717,
+    0.0
+   ],
+   "yaw": 45.0,
+   "note": "hub face 3 b (end to end, 2 m pieces: no overlaps)"
+  },
+  {
+   "mesh": "SM_Wall_Plaster_2m_Tall",
+   "pos": [
+    -7.637,
+    -2.409,
+    0.0
+   ],
+   "yaw": 135.0,
+   "note": "Skadi wing side L (end to end, 2 m pieces: no overlaps)"
+  },
+  {
+   "mesh": "SM_Wall_Plaster_2m_Tall",
+   "pos": [
+    -9.051,
+    -0.995,
+    0.0
+   ],
+   "yaw": 135.0,
+   "note": "Skadi wing side L (end to end, 2 m pieces: no overlaps)"
+  },
+  {
+   "mesh": "SM_Wall_Plaster_2m_Tall",
+   "pos": [
+    -10.465,
+    0.42,
+    0.0
+   ],
+   "yaw": 135.0,
+   "note": "Skadi wing side L (end to end, 2 m pieces: no overlaps)"
+  },
+  {
+   "mesh": "SM_Wall_Plaster_2m_Tall",
+   "pos": [
+    -11.879,
+    1.834,
+    0.0
+   ],
+   "yaw": 135.0,
+   "note": "Skadi wing side L (end to end, 2 m pieces: no overlaps)"
+  },
+  {
+   "mesh": "SM_Wall_Plaster_2m_Tall",
+   "pos": [
+    -5.091,
+    0.137,
+    0.0
+   ],
+   "yaw": -45.0,
+   "note": "Skadi wing side R (end to end, 2 m pieces: no overlaps)"
+  },
+  {
+   "mesh": "SM_Wall_Plaster_2m_Tall",
+   "pos": [
+    -6.505,
+    1.551,
+    0.0
+   ],
+   "yaw": -45.0,
+   "note": "Skadi wing side R (end to end, 2 m pieces: no overlaps)"
+  },
+  {
+   "mesh": "SM_Wall_Plaster_2m_Tall",
+   "pos": [
+    -7.92,
+    2.965,
+    0.0
+   ],
+   "yaw": -45.0,
+   "note": "Skadi wing side R (end to end, 2 m pieces: no overlaps)"
+  },
+  {
+   "mesh": "SM_Wall_Plaster_2m_Tall",
+   "pos": [
+    -9.334,
+    4.379,
+    0.0
+   ],
+   "yaw": -45.0,
+   "note": "Skadi wing side R (end to end, 2 m pieces: no overlaps)"
+  },
+  {
+   "mesh": "SM_Wall_Plaster_2m_Tall",
+   "pos": [
+    -10.006,
+    3.92,
+    0.0
+   ],
+   "yaw": 45.0,
+   "note": "Skadi wing end (end to end, 2 m pieces: no overlaps)"
+  },
+  {
+   "mesh": "SM_Wall_Plaster_2m_Tall",
+   "pos": [
+    -11.42,
+    2.506,
+    0.0
+   ],
+   "yaw": 45.0,
+   "note": "Skadi wing end (end to end, 2 m pieces: no overlaps)"
+  },
+  {
+   "mesh": "SM_Wall_Plaster_2m_Tall",
+   "pos": [
+    -9.0,
+    -4.05,
+    0.0
+   ],
+   "yaw": -0.0,
+   "note": "Baldr wing side R (end to end, 2 m pieces: no overlaps)"
+  },
+  {
+   "mesh": "SM_Wall_Plaster_2m_Tall",
+   "pos": [
+    -11.0,
+    -4.05,
+    0.0
+   ],
+   "yaw": -0.0,
+   "note": "Baldr wing side R (end to end, 2 m pieces: no overlaps)"
+  },
+  {
+   "mesh": "SM_Wall_Plaster_2m_Tall",
+   "pos": [
+    -13.0,
+    -4.05,
+    0.0
+   ],
+   "yaw": -0.0,
+   "note": "Baldr wing side R (end to end, 2 m pieces: no overlaps)"
+  },
+  {
+   "mesh": "SM_Wall_Plaster_2m_Tall",
+   "pos": [
+    -15.0,
+    -4.05,
+    0.0
+   ],
+   "yaw": -0.0,
+   "note": "Baldr wing side R (end to end, 2 m pieces: no overlaps)"
+  },
+  {
+   "mesh": "SM_Wall_Plaster_2m_Tall",
+   "pos": [
+    -15.15,
+    -4.85,
+    0.0
+   ],
+   "yaw": 90.0,
+   "note": "Baldr wing end (end to end, 2 m pieces: no overlaps)"
+  },
+  {
+   "mesh": "SM_Wall_Plaster_2m_Tall",
+   "pos": [
+    -15.15,
+    -6.85,
+    0.0
+   ],
+   "yaw": 90.0,
+   "note": "Baldr wing end (end to end, 2 m pieces: no overlaps)"
+  },
+  {
+   "mesh": "SM_Wall_Plaster_2m_Tall",
+   "pos": [
+    -3.0,
+    -7.65,
+    0.0
+   ],
+   "yaw": 180.0,
+   "note": "entrance wall W and the Baldr wing's south wall (end to end, 2 m pieces: no overlaps)"
+  },
+  {
+   "mesh": "SM_Wall_Plaster_2m_Tall",
+   "pos": [
+    -5.0,
+    -7.65,
+    0.0
+   ],
+   "yaw": 180.0,
+   "note": "entrance wall W and the Baldr wing's south wall (end to end, 2 m pieces: no overlaps)"
+  },
+  {
+   "mesh": "SM_Wall_Plaster_2m_Tall",
+   "pos": [
+    -7.0,
+    -7.65,
+    0.0
+   ],
+   "yaw": 180.0,
+   "note": "entrance wall W and the Baldr wing's south wall (end to end, 2 m pieces: no overlaps)"
+  },
+  {
+   "mesh": "SM_Wall_Plaster_2m_Tall",
+   "pos": [
+    -9.0,
+    -7.65,
+    0.0
+   ],
+   "yaw": 180.0,
+   "note": "entrance wall W and the Baldr wing's south wall (end to end, 2 m pieces: no overlaps)"
+  },
+  {
+   "mesh": "SM_Wall_Plaster_2m_Tall",
+   "pos": [
+    -11.0,
+    -7.65,
+    0.0
+   ],
+   "yaw": 180.0,
+   "note": "entrance wall W and the Baldr wing's south wall (end to end, 2 m pieces: no overlaps)"
+  },
+  {
+   "mesh": "SM_Wall_Plaster_2m_Tall",
+   "pos": [
+    -13.0,
+    -7.65,
+    0.0
+   ],
+   "yaw": 180.0,
+   "note": "entrance wall W and the Baldr wing's south wall (end to end, 2 m pieces: no overlaps)"
+  },
+  {
+   "mesh": "SM_Wall_Plaster_2m_Tall",
+   "pos": [
+    -15.0,
+    -7.65,
+    0.0
+   ],
+   "yaw": 180.0,
+   "note": "entrance wall W and the Baldr wing's south wall (end to end, 2 m pieces: no overlaps)"
+  },
+  {
+   "mesh": "SM_Wall_Plaster_2m_Tall",
+   "pos": [
+    3.0,
+    -7.65,
+    0.0
+   ],
+   "yaw": 180.0,
+   "note": "entrance wall E and the Fallen wing's south wall (end to end, 2 m pieces: no overlaps)"
+  },
+  {
+   "mesh": "SM_Wall_Plaster_2m_Tall",
+   "pos": [
+    5.0,
+    -7.65,
+    0.0
+   ],
+   "yaw": 180.0,
+   "note": "entrance wall E and the Fallen wing's south wall (end to end, 2 m pieces: no overlaps)"
+  },
+  {
+   "mesh": "SM_Wall_Plaster_2m_Tall",
+   "pos": [
+    7.0,
+    -7.65,
+    0.0
+   ],
+   "yaw": 180.0,
+   "note": "entrance wall E and the Fallen wing's south wall (end to end, 2 m pieces: no overlaps)"
+  },
+  {
+   "mesh": "SM_Wall_Plaster_2m_Tall",
+   "pos": [
+    9.0,
+    -7.65,
+    0.0
+   ],
+   "yaw": 180.0,
+   "note": "entrance wall E and the Fallen wing's south wall (end to end, 2 m pieces: no overlaps)"
+  },
+  {
+   "mesh": "SM_Wall_Plaster_2m_Tall",
+   "pos": [
+    11.0,
+    -7.65,
+    0.0
+   ],
+   "yaw": 180.0,
+   "note": "entrance wall E and the Fallen wing's south wall (end to end, 2 m pieces: no overlaps)"
+  },
+  {
+   "mesh": "SM_Wall_Plaster_2m_Tall",
+   "pos": [
+    13.0,
+    -7.65,
+    0.0
+   ],
+   "yaw": 180.0,
+   "note": "entrance wall E and the Fallen wing's south wall (end to end, 2 m pieces: no overlaps)"
+  },
+  {
+   "mesh": "SM_Wall_Plaster_2m_Tall",
+   "pos": [
+    15.0,
+    -7.65,
+    0.0
+   ],
+   "yaw": 180.0,
+   "note": "entrance wall E and the Fallen wing's south wall (end to end, 2 m pieces: no overlaps)"
+  },
+  {
+   "mesh": "SM_Floor_Stone_4m",
+   "pos": [
+    -14.0,
+    -5.5,
+    0.0
+   ],
+   "yaw": 0.0,
+   "note": "floor (one 4 m grid: no overlaps)"
+  },
+  {
+   "mesh": "SM_Ceiling_Limewash_4m",
+   "pos": [
+    -14.0,
+    -5.5,
+    6.0
+   ],
+   "yaw": 0.0,
+   "note": "ceiling (one 4 m grid: no overlaps)"
+  },
+  {
+   "mesh": "SM_Floor_Stone_4m",
+   "pos": [
+    -10.0,
+    -5.5,
+    0.0
+   ],
+   "yaw": 0.0,
+   "note": "floor (one 4 m grid: no overlaps)"
+  },
+  {
+   "mesh": "SM_Ceiling_Limewash_4m",
+   "pos": [
+    -10.0,
+    -5.5,
+    6.0
+   ],
+   "yaw": 0.0,
+   "note": "ceiling (one 4 m grid: no overlaps)"
+  },
+  {
+   "mesh": "SM_Floor_Stone_4m",
+   "pos": [
+    -10.0,
+    -1.5,
+    0.0
+   ],
+   "yaw": 0.0,
+   "note": "floor (one 4 m grid: no overlaps)"
+  },
+  {
+   "mesh": "SM_Ceiling_Limewash_4m",
+   "pos": [
+    -10.0,
+    -1.5,
+    6.0
+   ],
+   "yaw": 0.0,
+   "note": "ceiling (one 4 m grid: no overlaps)"
+  },
+  {
+   "mesh": "SM_Floor_Stone_4m",
+   "pos": [
+    -10.0,
+    2.5,
+    0.0
+   ],
+   "yaw": 0.0,
+   "note": "floor (one 4 m grid: no overlaps)"
+  },
+  {
+   "mesh": "SM_Ceiling_Limewash_4m",
+   "pos": [
+    -10.0,
+    2.5,
+    6.0
+   ],
+   "yaw": 0.0,
+   "note": "ceiling (one 4 m grid: no overlaps)"
+  },
+  {
+   "mesh": "SM_Floor_Stone_4m",
+   "pos": [
+    -6.0,
+    -5.5,
+    0.0
+   ],
+   "yaw": 0.0,
+   "note": "floor (one 4 m grid: no overlaps)"
+  },
+  {
+   "mesh": "SM_Ceiling_Limewash_4m",
+   "pos": [
+    -6.0,
+    -5.5,
+    6.0
+   ],
+   "yaw": 0.0,
+   "note": "ceiling (one 4 m grid: no overlaps)"
+  },
+  {
+   "mesh": "SM_Floor_Stone_4m",
+   "pos": [
+    -6.0,
+    -1.5,
+    0.0
+   ],
+   "yaw": 0.0,
+   "note": "floor (one 4 m grid: no overlaps)"
+  },
+  {
+   "mesh": "SM_Ceiling_Limewash_4m",
+   "pos": [
+    -6.0,
+    -1.5,
+    6.0
+   ],
+   "yaw": 0.0,
+   "note": "ceiling (one 4 m grid: no overlaps)"
+  },
+  {
+   "mesh": "SM_Floor_Stone_4m",
+   "pos": [
+    -6.0,
+    2.5,
+    0.0
+   ],
+   "yaw": 0.0,
+   "note": "floor (one 4 m grid: no overlaps)"
+  },
+  {
+   "mesh": "SM_Ceiling_Limewash_4m",
+   "pos": [
+    -6.0,
+    2.5,
+    6.0
+   ],
+   "yaw": 0.0,
+   "note": "ceiling (one 4 m grid: no overlaps)"
+  },
+  {
+   "mesh": "SM_Floor_Stone_4m",
+   "pos": [
+    -2.0,
+    -5.5,
+    0.0
+   ],
+   "yaw": 0.0,
+   "note": "floor (one 4 m grid: no overlaps)"
+  },
+  {
+   "mesh": "SM_Ceiling_Limewash_4m",
+   "pos": [
+    -2.0,
+    -5.5,
+    6.0
+   ],
+   "yaw": 0.0,
+   "note": "ceiling (one 4 m grid: no overlaps)"
+  },
+  {
+   "mesh": "SM_Floor_Stone_4m",
+   "pos": [
+    -2.0,
+    -1.5,
+    0.0
+   ],
+   "yaw": 0.0,
+   "note": "floor (one 4 m grid: no overlaps)"
+  },
+  {
+   "mesh": "SM_Ceiling_Limewash_4m",
+   "pos": [
+    -2.0,
+    -1.5,
+    6.0
+   ],
+   "yaw": 0.0,
+   "note": "ceiling (one 4 m grid: no overlaps)"
+  },
+  {
+   "mesh": "SM_Floor_Stone_4m",
+   "pos": [
+    -2.0,
+    2.5,
+    0.0
+   ],
+   "yaw": 0.0,
+   "note": "floor (one 4 m grid: no overlaps)"
+  },
+  {
+   "mesh": "SM_Ceiling_Limewash_4m",
+   "pos": [
+    -2.0,
+    2.5,
+    6.0
+   ],
+   "yaw": 0.0,
+   "note": "ceiling (one 4 m grid: no overlaps)"
+  },
+  {
+   "mesh": "SM_Floor_Stone_4m",
+   "pos": [
+    -2.0,
+    6.5,
+    0.0
+   ],
+   "yaw": 0.0,
+   "note": "floor (one 4 m grid: no overlaps)"
+  },
+  {
+   "mesh": "SM_Ceiling_Limewash_4m",
+   "pos": [
+    -2.0,
+    6.5,
+    6.0
+   ],
+   "yaw": 0.0,
+   "note": "ceiling (one 4 m grid: no overlaps)"
+  },
+  {
+   "mesh": "SM_Floor_Stone_4m",
+   "pos": [
+    2.0,
+    -5.5,
+    0.0
+   ],
+   "yaw": 0.0,
+   "note": "floor (one 4 m grid: no overlaps)"
+  },
+  {
+   "mesh": "SM_Ceiling_Limewash_4m",
+   "pos": [
+    2.0,
+    -5.5,
+    6.0
+   ],
+   "yaw": 0.0,
+   "note": "ceiling (one 4 m grid: no overlaps)"
+  },
+  {
+   "mesh": "SM_Floor_Stone_4m",
+   "pos": [
+    2.0,
+    -1.5,
+    0.0
+   ],
+   "yaw": 0.0,
+   "note": "floor (one 4 m grid: no overlaps)"
+  },
+  {
+   "mesh": "SM_Ceiling_Limewash_4m",
+   "pos": [
+    2.0,
+    -1.5,
+    6.0
+   ],
+   "yaw": 0.0,
+   "note": "ceiling (one 4 m grid: no overlaps)"
+  },
+  {
+   "mesh": "SM_Floor_Stone_4m",
+   "pos": [
+    2.0,
+    2.5,
+    0.0
+   ],
+   "yaw": 0.0,
+   "note": "floor (one 4 m grid: no overlaps)"
+  },
+  {
+   "mesh": "SM_Ceiling_Limewash_4m",
+   "pos": [
+    2.0,
+    2.5,
+    6.0
+   ],
+   "yaw": 0.0,
+   "note": "ceiling (one 4 m grid: no overlaps)"
+  },
+  {
+   "mesh": "SM_Floor_Stone_4m",
+   "pos": [
+    2.0,
+    6.5,
+    0.0
+   ],
+   "yaw": 0.0,
+   "note": "floor (one 4 m grid: no overlaps)"
+  },
+  {
+   "mesh": "SM_Ceiling_Limewash_4m",
+   "pos": [
+    2.0,
+    6.5,
+    6.0
+   ],
+   "yaw": 0.0,
+   "note": "ceiling (one 4 m grid: no overlaps)"
+  },
+  {
+   "mesh": "SM_Floor_Stone_4m",
+   "pos": [
+    6.0,
+    -5.5,
+    0.0
+   ],
+   "yaw": 0.0,
+   "note": "floor (one 4 m grid: no overlaps)"
+  },
+  {
+   "mesh": "SM_Ceiling_Limewash_4m",
+   "pos": [
+    6.0,
+    -5.5,
+    6.0
+   ],
+   "yaw": 0.0,
+   "note": "ceiling (one 4 m grid: no overlaps)"
+  },
+  {
+   "mesh": "SM_Floor_Stone_4m",
+   "pos": [
+    6.0,
+    -1.5,
+    0.0
+   ],
+   "yaw": 0.0,
+   "note": "floor (one 4 m grid: no overlaps)"
+  },
+  {
+   "mesh": "SM_Ceiling_Limewash_4m",
+   "pos": [
+    6.0,
+    -1.5,
+    6.0
+   ],
+   "yaw": 0.0,
+   "note": "ceiling (one 4 m grid: no overlaps)"
+  },
+  {
+   "mesh": "SM_Floor_Stone_4m",
+   "pos": [
+    6.0,
+    2.5,
+    0.0
+   ],
+   "yaw": 0.0,
+   "note": "floor (one 4 m grid: no overlaps)"
+  },
+  {
+   "mesh": "SM_Ceiling_Limewash_4m",
+   "pos": [
+    6.0,
+    2.5,
+    6.0
+   ],
+   "yaw": 0.0,
+   "note": "ceiling (one 4 m grid: no overlaps)"
+  },
+  {
+   "mesh": "SM_Floor_Stone_4m",
+   "pos": [
+    10.0,
+    -5.5,
+    0.0
+   ],
+   "yaw": 0.0,
+   "note": "floor (one 4 m grid: no overlaps)"
+  },
+  {
+   "mesh": "SM_Ceiling_Limewash_4m",
+   "pos": [
+    10.0,
+    -5.5,
+    6.0
+   ],
+   "yaw": 0.0,
+   "note": "ceiling (one 4 m grid: no overlaps)"
+  },
+  {
+   "mesh": "SM_Floor_Stone_4m",
+   "pos": [
+    10.0,
+    -1.5,
+    0.0
+   ],
+   "yaw": 0.0,
+   "note": "floor (one 4 m grid: no overlaps)"
+  },
+  {
+   "mesh": "SM_Ceiling_Limewash_4m",
+   "pos": [
+    10.0,
+    -1.5,
+    6.0
+   ],
+   "yaw": 0.0,
+   "note": "ceiling (one 4 m grid: no overlaps)"
+  },
+  {
+   "mesh": "SM_Floor_Stone_4m",
+   "pos": [
+    10.0,
+    2.5,
+    0.0
+   ],
+   "yaw": 0.0,
+   "note": "floor (one 4 m grid: no overlaps)"
+  },
+  {
+   "mesh": "SM_Ceiling_Limewash_4m",
+   "pos": [
+    10.0,
+    2.5,
+    6.0
+   ],
+   "yaw": 0.0,
+   "note": "ceiling (one 4 m grid: no overlaps)"
+  },
+  {
+   "mesh": "SM_Floor_Stone_4m",
+   "pos": [
+    14.0,
+    -5.5,
+    0.0
+   ],
+   "yaw": 0.0,
+   "note": "floor (one 4 m grid: no overlaps)"
+  },
+  {
+   "mesh": "SM_Ceiling_Limewash_4m",
+   "pos": [
+    14.0,
+    -5.5,
+    6.0
+   ],
+   "yaw": 0.0,
+   "note": "ceiling (one 4 m grid: no overlaps)"
   },
   {
    "mesh": "SM_PortraitFrame",
@@ -166,76 +1136,6 @@
    "note": "chapter case: Fallen 5: Culmination (45 volumes)"
   },
   {
-   "mesh": "SM_Wall_Plaster_2m_Tall",
-   "pos": [
-    7.412,
-    -3.598,
-    0.0
-   ],
-   "yaw": -45.0,
-   "note": "hub face 1 a (stand-in: the sci-fi kit replaces it)"
-  },
-  {
-   "mesh": "SM_Wall_Plaster_2m_Tall",
-   "pos": [
-    3.902,
-    -0.088,
-    0.0
-   ],
-   "yaw": -45.0,
-   "note": "hub face 1 b (stand-in: the sci-fi kit replaces it)"
-  },
-  {
-   "mesh": "SM_Wall_Plaster_4m_6",
-   "pos": [
-    5.798,
-    0.844,
-    0.0
-   ],
-   "yaw": 45.0,
-   "note": "Mímir wing side L (stand-in: the sci-fi kit replaces it)"
-  },
-  {
-   "mesh": "SM_Wall_Plaster_4m_6",
-   "pos": [
-    8.118,
-    3.191,
-    0.0
-   ],
-   "yaw": 45.0,
-   "note": "Mímir wing side L (stand-in: the sci-fi kit replaces it)"
-  },
-  {
-   "mesh": "SM_Wall_Plaster_4m_6",
-   "pos": [
-    8.344,
-    -1.702,
-    0.0
-   ],
-   "yaw": -135.0,
-   "note": "Mímir wing side R (stand-in: the sci-fi kit replaces it)"
-  },
-  {
-   "mesh": "SM_Wall_Plaster_4m_6",
-   "pos": [
-    10.691,
-    0.618,
-    0.0
-   ],
-   "yaw": -135.0,
-   "note": "Mímir wing side R (stand-in: the sci-fi kit replaces it)"
-  },
-  {
-   "mesh": "SM_Wall_Plaster_4m_6",
-   "pos": [
-    10.713,
-    3.213,
-    0.0
-   ],
-   "yaw": -45.0,
-   "note": "Mímir wing end (stand-in: the sci-fi kit replaces it)"
-  },
-  {
    "mesh": "SM_PortraitFrame",
    "pos": [
     10.564,
@@ -288,76 +1188,6 @@
    "yaw": -135.0,
    "stratum": 0,
    "note": "chapter case: Mímir 4: The Driven (49 volumes)"
-  },
-  {
-   "mesh": "SM_Wall_Plaster_2m_Tall",
-   "pos": [
-    2.482,
-    0.5,
-    0.0
-   ],
-   "yaw": -0.0,
-   "note": "hub face 2 a (stand-in: the sci-fi kit replaces it)"
-  },
-  {
-   "mesh": "SM_Wall_Plaster_2m_Tall",
-   "pos": [
-    -2.482,
-    0.5,
-    0.0
-   ],
-   "yaw": -0.0,
-   "note": "hub face 2 b (stand-in: the sci-fi kit replaces it)"
-  },
-  {
-   "mesh": "SM_Wall_Plaster_4m_6",
-   "pos": [
-    -1.8,
-    2.5,
-    0.0
-   ],
-   "yaw": 90.0,
-   "note": "Loki wing side L (stand-in: the sci-fi kit replaces it)"
-  },
-  {
-   "mesh": "SM_Wall_Plaster_4m_6",
-   "pos": [
-    -1.82,
-    5.8,
-    0.0
-   ],
-   "yaw": 90.0,
-   "note": "Loki wing side L (stand-in: the sci-fi kit replaces it)"
-  },
-  {
-   "mesh": "SM_Wall_Plaster_4m_6",
-   "pos": [
-    1.8,
-    2.5,
-    0.0
-   ],
-   "yaw": -90.0,
-   "note": "Loki wing side R (stand-in: the sci-fi kit replaces it)"
-  },
-  {
-   "mesh": "SM_Wall_Plaster_4m_6",
-   "pos": [
-    1.82,
-    5.8,
-    0.0
-   ],
-   "yaw": -90.0,
-   "note": "Loki wing side R (stand-in: the sci-fi kit replaces it)"
-  },
-  {
-   "mesh": "SM_Wall_Plaster_4m_6",
-   "pos": [
-    0.0,
-    7.65,
-    0.0
-   ],
-   "yaw": -0.0,
-   "note": "Loki wing end (stand-in: the sci-fi kit replaces it)"
   },
   {
    "mesh": "SM_PortraitFrame",
@@ -414,76 +1244,6 @@
    "note": "chapter case: Loki 4: Lying in Wait (29 volumes)"
   },
   {
-   "mesh": "SM_Wall_Plaster_2m_Tall",
-   "pos": [
-    -3.902,
-    -0.088,
-    0.0
-   ],
-   "yaw": 45.0,
-   "note": "hub face 3 a (stand-in: the sci-fi kit replaces it)"
-  },
-  {
-   "mesh": "SM_Wall_Plaster_2m_Tall",
-   "pos": [
-    -7.412,
-    -3.598,
-    0.0
-   ],
-   "yaw": 45.0,
-   "note": "hub face 3 b (stand-in: the sci-fi kit replaces it)"
-  },
-  {
-   "mesh": "SM_Wall_Plaster_4m_6",
-   "pos": [
-    -8.344,
-    -1.702,
-    0.0
-   ],
-   "yaw": 135.0,
-   "note": "Skadi wing side L (stand-in: the sci-fi kit replaces it)"
-  },
-  {
-   "mesh": "SM_Wall_Plaster_4m_6",
-   "pos": [
-    -10.691,
-    0.618,
-    0.0
-   ],
-   "yaw": 135.0,
-   "note": "Skadi wing side L (stand-in: the sci-fi kit replaces it)"
-  },
-  {
-   "mesh": "SM_Wall_Plaster_4m_6",
-   "pos": [
-    -5.798,
-    0.844,
-    0.0
-   ],
-   "yaw": -45.0,
-   "note": "Skadi wing side R (stand-in: the sci-fi kit replaces it)"
-  },
-  {
-   "mesh": "SM_Wall_Plaster_4m_6",
-   "pos": [
-    -8.118,
-    3.191,
-    0.0
-   ],
-   "yaw": -45.0,
-   "note": "Skadi wing side R (stand-in: the sci-fi kit replaces it)"
-  },
-  {
-   "mesh": "SM_Wall_Plaster_4m_6",
-   "pos": [
-    -10.713,
-    3.213,
-    0.0
-   ],
-   "yaw": 45.0,
-   "note": "Skadi wing end (stand-in: the sci-fi kit replaces it)"
-  },
-  {
    "mesh": "SM_PortraitFrame",
    "pos": [
     -10.564,
@@ -536,56 +1296,6 @@
    "yaw": -45.0,
    "stratum": 0,
    "note": "chapter case: Skadi 4: The River's Delta (38 volumes)"
-  },
-  {
-   "mesh": "SM_Wall_Plaster_4m_6",
-   "pos": [
-    -10.0,
-    -7.65,
-    0.0
-   ],
-   "yaw": 180.0,
-   "note": "Baldr wing side L (stand-in: the sci-fi kit replaces it)"
-  },
-  {
-   "mesh": "SM_Wall_Plaster_4m_6",
-   "pos": [
-    -13.3,
-    -7.67,
-    0.0
-   ],
-   "yaw": 180.0,
-   "note": "Baldr wing side L (stand-in: the sci-fi kit replaces it)"
-  },
-  {
-   "mesh": "SM_Wall_Plaster_4m_6",
-   "pos": [
-    -10.0,
-    -4.05,
-    0.0
-   ],
-   "yaw": -0.0,
-   "note": "Baldr wing side R (stand-in: the sci-fi kit replaces it)"
-  },
-  {
-   "mesh": "SM_Wall_Plaster_4m_6",
-   "pos": [
-    -13.3,
-    -4.03,
-    0.0
-   ],
-   "yaw": -0.0,
-   "note": "Baldr wing side R (stand-in: the sci-fi kit replaces it)"
-  },
-  {
-   "mesh": "SM_Wall_Plaster_4m_6",
-   "pos": [
-    -15.15,
-    -5.85,
-    0.0
-   ],
-   "yaw": 90.0,
-   "note": "Baldr wing end (stand-in: the sci-fi kit replaces it)"
   },
   {
    "mesh": "SM_PortraitFrame",
@@ -671,366 +1381,6 @@
    ],
    "yaw": 180.0,
    "note": "the pedestal with the engraved note (stand-in)"
-  },
-  {
-   "mesh": "SM_Floor_Stone_4m",
-   "pos": [
-    -6.0,
-    -5.5,
-    0.0
-   ],
-   "yaw": 0.0
-  },
-  {
-   "mesh": "SM_Ceiling_Limewash_4m",
-   "pos": [
-    -6.0,
-    -5.5,
-    6.0
-   ],
-   "yaw": 0.0
-  },
-  {
-   "mesh": "SM_Floor_Stone_4m",
-   "pos": [
-    -6.0,
-    -1.5,
-    0.0
-   ],
-   "yaw": 0.0
-  },
-  {
-   "mesh": "SM_Ceiling_Limewash_4m",
-   "pos": [
-    -6.0,
-    -1.5,
-    6.0
-   ],
-   "yaw": 0.0
-  },
-  {
-   "mesh": "SM_Floor_Stone_4m",
-   "pos": [
-    -2.0,
-    -5.5,
-    0.0
-   ],
-   "yaw": 0.0
-  },
-  {
-   "mesh": "SM_Ceiling_Limewash_4m",
-   "pos": [
-    -2.0,
-    -5.5,
-    6.0
-   ],
-   "yaw": 0.0
-  },
-  {
-   "mesh": "SM_Floor_Stone_4m",
-   "pos": [
-    -2.0,
-    -1.5,
-    0.0
-   ],
-   "yaw": 0.0
-  },
-  {
-   "mesh": "SM_Ceiling_Limewash_4m",
-   "pos": [
-    -2.0,
-    -1.5,
-    6.0
-   ],
-   "yaw": 0.0
-  },
-  {
-   "mesh": "SM_Floor_Stone_4m",
-   "pos": [
-    2.0,
-    -5.5,
-    0.0
-   ],
-   "yaw": 0.0
-  },
-  {
-   "mesh": "SM_Ceiling_Limewash_4m",
-   "pos": [
-    2.0,
-    -5.5,
-    6.0
-   ],
-   "yaw": 0.0
-  },
-  {
-   "mesh": "SM_Floor_Stone_4m",
-   "pos": [
-    2.0,
-    -1.5,
-    0.0
-   ],
-   "yaw": 0.0
-  },
-  {
-   "mesh": "SM_Ceiling_Limewash_4m",
-   "pos": [
-    2.0,
-    -1.5,
-    6.0
-   ],
-   "yaw": 0.0
-  },
-  {
-   "mesh": "SM_Floor_Stone_4m",
-   "pos": [
-    6.0,
-    -5.5,
-    0.0
-   ],
-   "yaw": 0.0
-  },
-  {
-   "mesh": "SM_Ceiling_Limewash_4m",
-   "pos": [
-    6.0,
-    -5.5,
-    6.0
-   ],
-   "yaw": 0.0
-  },
-  {
-   "mesh": "SM_Floor_Stone_4m",
-   "pos": [
-    6.0,
-    -1.5,
-    0.0
-   ],
-   "yaw": 0.0
-  },
-  {
-   "mesh": "SM_Ceiling_Limewash_4m",
-   "pos": [
-    6.0,
-    -1.5,
-    6.0
-   ],
-   "yaw": 0.0
-  },
-  {
-   "mesh": "SM_Floor_Stone_4m",
-   "pos": [
-    -2.0,
-    2.5,
-    0.0
-   ],
-   "yaw": 0.0
-  },
-  {
-   "mesh": "SM_Ceiling_Limewash_4m",
-   "pos": [
-    -2.0,
-    2.5,
-    6.0
-   ],
-   "yaw": 0.0
-  },
-  {
-   "mesh": "SM_Floor_Stone_4m",
-   "pos": [
-    2.0,
-    2.5,
-    0.0
-   ],
-   "yaw": 0.0
-  },
-  {
-   "mesh": "SM_Ceiling_Limewash_4m",
-   "pos": [
-    2.0,
-    2.5,
-    6.0
-   ],
-   "yaw": 0.0
-  },
-  {
-   "mesh": "SM_Floor_Stone_4m",
-   "pos": [
-    10.0,
-    -5.85,
-    0.003
-   ],
-   "yaw": 0.0
-  },
-  {
-   "mesh": "SM_Ceiling_Limewash_4m",
-   "pos": [
-    10.0,
-    -5.85,
-    5.997
-   ],
-   "yaw": 0.0
-  },
-  {
-   "mesh": "SM_Floor_Stone_4m",
-   "pos": [
-    14.0,
-    -5.85,
-    0.003
-   ],
-   "yaw": 0.0
-  },
-  {
-   "mesh": "SM_Ceiling_Limewash_4m",
-   "pos": [
-    14.0,
-    -5.85,
-    5.997
-   ],
-   "yaw": 0.0
-  },
-  {
-   "mesh": "SM_Floor_Stone_4m",
-   "pos": [
-    7.071,
-    -0.429,
-    0.003
-   ],
-   "yaw": 45.0
-  },
-  {
-   "mesh": "SM_Ceiling_Limewash_4m",
-   "pos": [
-    7.071,
-    -0.429,
-    5.997
-   ],
-   "yaw": 45.0
-  },
-  {
-   "mesh": "SM_Floor_Stone_4m",
-   "pos": [
-    9.899,
-    2.399,
-    0.003
-   ],
-   "yaw": 45.0
-  },
-  {
-   "mesh": "SM_Ceiling_Limewash_4m",
-   "pos": [
-    9.899,
-    2.399,
-    5.997
-   ],
-   "yaw": 45.0
-  },
-  {
-   "mesh": "SM_Floor_Stone_4m",
-   "pos": [
-    0.0,
-    2.5,
-    0.003
-   ],
-   "yaw": 90.0
-  },
-  {
-   "mesh": "SM_Ceiling_Limewash_4m",
-   "pos": [
-    0.0,
-    2.5,
-    5.997
-   ],
-   "yaw": 90.0
-  },
-  {
-   "mesh": "SM_Floor_Stone_4m",
-   "pos": [
-    0.0,
-    6.5,
-    0.003
-   ],
-   "yaw": 90.0
-  },
-  {
-   "mesh": "SM_Ceiling_Limewash_4m",
-   "pos": [
-    0.0,
-    6.5,
-    5.997
-   ],
-   "yaw": 90.0
-  },
-  {
-   "mesh": "SM_Floor_Stone_4m",
-   "pos": [
-    -7.071,
-    -0.429,
-    0.003
-   ],
-   "yaw": 135.0
-  },
-  {
-   "mesh": "SM_Ceiling_Limewash_4m",
-   "pos": [
-    -7.071,
-    -0.429,
-    5.997
-   ],
-   "yaw": 135.0
-  },
-  {
-   "mesh": "SM_Floor_Stone_4m",
-   "pos": [
-    -9.899,
-    2.399,
-    0.003
-   ],
-   "yaw": 135.0
-  },
-  {
-   "mesh": "SM_Ceiling_Limewash_4m",
-   "pos": [
-    -9.899,
-    2.399,
-    5.997
-   ],
-   "yaw": 135.0
-  },
-  {
-   "mesh": "SM_Floor_Stone_4m",
-   "pos": [
-    -10.0,
-    -5.85,
-    0.003
-   ],
-   "yaw": 180.0
-  },
-  {
-   "mesh": "SM_Ceiling_Limewash_4m",
-   "pos": [
-    -10.0,
-    -5.85,
-    5.997
-   ],
-   "yaw": 180.0
-  },
-  {
-   "mesh": "SM_Floor_Stone_4m",
-   "pos": [
-    -14.0,
-    -5.85,
-    0.003
-   ],
-   "yaw": 180.0
-  },
-  {
-   "mesh": "SM_Ceiling_Limewash_4m",
-   "pos": [
-    -14.0,
-    -5.85,
-    5.997
-   ],
-   "yaw": 180.0
   }
  ],
  "portals": [
@@ -1303,7 +1653,8 @@
  },
  "notes": [
   "Reaction Mass (the author, 2026-12-19): a half-octagon hub (8 m to each face) and five wings, 3.3 x 7 m: Baldr W, Skadi NW, Loki N, Mimir NE, Fallen E. One case per chapter, from the hub outwards, left wall first. Approved plan: generated from the plan script with these numbers.",
-  "Walls, floors, ceilings, the frames and the lectern are STAND-INS from the house kit until the room's sci-fi kit (worn brutalist / Republic-era, no holograms) replaces them piece for piece at the exact lengths."
+  "Walls, floors, ceilings, the frames and the lectern are STAND-INS from the house kit until the room's sci-fi kit (worn brutalist / Republic-era, no holograms) replaces them piece for piece at the exact lengths.",
+  "The shell re-tiled by tools/rm_shell.py (the author on v0.1.23, z-fighting): walls end to end in 2 m pieces from the side a player sees, floors and ceilings on one 4 m grid; no two coplanar pieces overlap."
  ],
  "source": "generated from the approved Reaction Mass plan (layout-plans/reaction_mass_plan.py)"
 }

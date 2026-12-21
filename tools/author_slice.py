@@ -580,7 +580,8 @@ class Room:
                     # the number ("You snuff the lamp.")
                     n_lit += 1
                     plain += 1
-                    self.lamp(f'Lamp {plain}', pos, fuel='lamp_oil', lit=1, light=dict(lt, shadows=1), flame_mesh=None)
+                    self.lamp(f'Lamp {plain}', pos, fuel='lamp_oil', lit=1, light=dict(lt, shadows=0 if getattr(self, 'fill_lamps_unshadowed', False) else 1),
+                              flame_mesh=None)   # (a room's own fills, unshadowed: Reaction Mass's strips and ring)
 
     def portals(self, names):
         """The block-out's portal ends: an MMDoor at each threshold (its -Z into the room), the end (a / b)

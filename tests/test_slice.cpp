@@ -2176,28 +2176,35 @@ static int section_go(int n, const char* label) {
 // REACTION MASS'S OLD PLACES, LOADED: a v0.1.22 save's ten put-right volumes, whose named places are gone, are taken home to their
 // chapter's shelf (the re-laid house's path, relaid_rehome): none set loose, the ten still put right
 static void reaction_mass_old_places() {
-    const std::vector<unsigned char> old = stuck_file(MM_PROJECT_DIR "/../tests/fixtures/saves/v0122_reaction_mass.sav");
-    CHECK(old.size() > 1000);
-    if (old.size() <= 1000) return;
-    CHECK(load_scene() && bliss_deserialize_now(old.data(), int(old.size())) != 0);
-    g_pl = E("Librarian");
-    const SaveLoadReport r = save_after_load(5);
-    ticks(3);                                              // (a slot's verdict is the next tick's)
-    int home = 0, loose = 0;
-    for (int v = 1; v <= 10; ++v) {
-        char id[96];
-        std::snprintf(id, sizeof(id), "reaction-mass-1-01-paradise-lost-1.v%d", v);
-        const int e = item_named(id);
-        const ItemState* it = e >= 0 ? I(e) : nullptr;
-        if (!it) continue;
-        if (it->mode == IM_SLOTTED && it->slot >= 0 && S(it->slot) && S(it->slot)->status == SLOT_CORRECT) ++home;
-        if (it->mode == IM_LOOSE || it->mode == IM_FALLING) ++loose;
+    // v0.1.22: each volume a named place ("id:<volume>"); v0.1.23: shelf runs filled from the bottom row up (the author:
+    // top row first since). Each save's ten put-right volumes come home to this build's places: none loose
+    for (const char* file : { "v0122_reaction_mass.sav", "v0123_reaction_mass.sav" }) {
+        const std::vector<unsigned char> old = stuck_file((std::string(MM_PROJECT_DIR "/../tests/fixtures/saves/") + file).c_str());
+        CHECK(old.size() > 1000);
+        if (old.size() <= 1000) continue;
+        CHECK(load_scene() && bliss_deserialize_now(old.data(), int(old.size())) != 0);
+        g_pl = E("Librarian");
+        const SaveLoadReport r = save_after_load(5);
+        ticks(3);                                          // (a slot's verdict is the next tick's)
+        int home = 0, loose = 0, at_home = 0, here = 0;   // (here: those of the ten this build still has -- the re-cut volumes)
+        for (int v = 1; v <= 10; ++v) {
+            char id[96];
+            std::snprintf(id, sizeof(id), "reaction-mass-1-01-paradise-lost-1.v%d", v);
+            const int e = item_named(id);
+            const ItemState* it = e >= 0 ? I(e) : nullptr;
+            if (!it) continue;
+            ++here;
+            if (it->mode == IM_SLOTTED && it->slot >= 0 && S(it->slot) && S(it->slot)->status == SLOT_CORRECT) ++home;
+            if (it->mode == IM_SLOTTED && it->slot >= 0 && it->slot == shelf_home_slot(e)) ++at_home;
+            if (it->mode == IM_LOOSE || it->mode == IM_FALLING) ++loose;
+        }
+        std::printf("reaction mass's old places (%s): %d of %d put right on their shelf (%d in their own place), %d loose; the load set "
+                    "%d loose, put right %d -> %d\n", file, home, here, at_home, loose, r.loosened, r.correct_before, r.correct_after);
+        CHECK(here >= 9);
+        CHECK_EQ(home, here);
+        CHECK_EQ(loose, 0);
+        CHECK_EQ(r.loosened, 0);
     }
-    std::printf("reaction mass's old places: %d of 10 home on their shelf, %d loose; the load set %d loose, put right %d -> %d\n", home, loose,
-                r.loosened, r.correct_before, r.correct_after);
-    CHECK_EQ(home, 10);
-    CHECK_EQ(loose, 0);
-    CHECK_EQ(r.loosened, 0);
 }
 
 int main() {
