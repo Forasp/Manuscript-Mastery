@@ -2,22 +2,19 @@
 # SPDX-FileCopyrightText: 2026 Forasp
 """THE REACTION MASS ROOM'S PIECES: worn brutalist, Republic-era sci-fi (the approved concepts, no holograms).
 
-  SM_RM_Bookcase           a chapter case: the kit's standard bay (1.0 x 0.36 m, its rows, sockets and colliders as they
-                           are, so it shelves like any case), in gunmetal with a dark back, a cyan strip along its plinth
-                           and a lit amber plaque on its cornice
-  SM_RM_PortraitFrame      a gunmetal frame with chamfered corners and a lamp hood over it; the canvas (1.2 x 1.64 m, the
-                           kit frame's proportions doubled) is its own part, UV'd onto the whole picture
-  SM_RM_Pedestal           the hub's low dark octagon, its reading top at 1.12 m (SOCKET_Top): a red band, a cyan glow
-                           at its foot
-  SM_RM_WallRib            an angled buttress against a wall, 6 m: concrete faces, a red stripe, a vertical amber lamp,
-                           cyan strips up its front edges
-  SM_RM_LightBar           a 2 m ceiling light bar, cold white in a gunmetal housing
+  SM_RM_Bookcase           a chapter case after the concepts' shelving: dark metal, heavy uprights, deep shelves with
+                           metal lips, a header with the lit chapter plaque, cyan at its base and up its front edges; the
+                           kit bay's footprint, rows, sockets and colliders (it shelves like any case), empty
+  SM_RM_PortraitFrame      as SM_PortraitFrame (0.78 x 1.0 m): a chamfered gunmetal frame, the 3:4 canvas its -1 part
+  SM_RM_Pedestal           the hub's low dark octagon for SM_Lectern, its reading top at 1.12 m (SOCKET_Top)
+  SM_RM_WallRib            a lit pilaster against a 4 m wall module: 0.3 m wide, 6 m, angled, a red stripe, a vertical
+                           amber lamp, cyan up its front edges
+  SM_RM_LightBar(_4m)      a 2 m (4 m) ceiling light bar, cold white in a gunmetal housing
   SM_RM_RingLight          the hub's ring of light, 4 m across, hung under the ceiling
-  SM_RM_Wall_Portal_P1_4m  the room's way in: a 4 x 6 m wall with the P1 opening (as SM_Wall_Portal_P1_4m) in a chamfered
-                           gunmetal surround, a red stripe and cyan jamb strips
-  SM_RM_PortalDoor_Leaf_L/R  its two leaves (the kit leaves' size and hinge origins), panelled steel
+  SM_RM_Door_D1            the alcove's door leaf, as SM_Door_D1: steel, sunk panels, a red band, a lit pull
 
-Colours are flat; the room's restyle (RM_* materials) may swap the tiled ones. Origins as the kit pieces they stand in for.
+Worn metal and concrete are the kit's tiled iron_worn and plaster (the room's RM_* restyle builds on the same maps).
+Origins as the kit pieces they stand in for.
   blender -b --factory-startup -P build_reaction_mass.py -- [--export]"""
 import math
 import os
@@ -36,8 +33,7 @@ GUN, CONC, DARK, RED, AMBER, CYAN, WHITE, CANVAS = range(8)
 
 
 def materials():
-    return [mm.flat_material('rm_gunmetal', mm.srgb_to_linear('#3B3E42'), rough=0.42, metal=0.75),
-            mm.flat_material('rm_concrete', mm.srgb_to_linear('#B8B3A8'), rough=0.88),
+    return [mm.tiling_material('iron_worn'), mm.tiling_material('plaster'),
             mm.flat_material('rm_dark', mm.srgb_to_linear('#18191B'), rough=0.6, metal=0.3),
             mm.flat_material('rm_red', mm.srgb_to_linear('#8E1F1A'), rough=0.55),
             mm.flat_material('rm_amber', mm.srgb_to_linear('#2A1A08'), emission=mm.srgb_to_linear('#FFB347'), strength=6.0),
@@ -68,69 +64,87 @@ def box(bm, lo, hi, mat, skip=()):
 
 # ------------------------------------------------------------------ the chapter case --
 def bookcase(coll):
-    """The kit bay rebuilt as it is (its rows, sockets, colliders), then dressed: every face gunmetal, the back's room
-    face dark, a cyan strip along the plinth, an amber plaque on the cornice. Nothing in the rows' space changes."""
+    """After the concepts' shelving (3 to 6): a tall dark metal case, heavy uprights, deep shelves with metal lips, a
+    header with the lit chapter plaque, a cyan strip along its base and up its front edges. The kit bay's footprint
+    (1.0 x 0.36 m), its six rows (q q o o o o) at their heights, its SOCKET_Row sockets and colliders are the kit's own
+    (build_bookcase.build_bay), so swapping the mesh moves no slot; nothing stands in the rows' space. Empty: the books
+    are real items. The plaque's face (0.62 x 0.13 m, amber) is where the chapter's name goes, as a decal."""
     sp = mm.spec()['bookcase']
     D, bt, Hc, ch = sp['variants']['standard']['depth'], sp['back_thickness'], sp['carcass_height'], sp['cornice_height']
-    ob = bkc.build_bay('standard', coll)
-    for o in list(coll.objects):                         # the case's own names
+    st, sh, pl, ix = sp['side_thickness'], sp['shelf_thickness'], sp['plinth_height'], sp['inner_width'] / 2
+    ob = bkc.build_bay('standard', coll)                 # for its colliders and sockets; its mesh is made again below
+    for o in list(coll.objects):
         o.name = o.name.replace('Bookcase_Standard', 'RM_Bookcase')
-    ob.name = ob.data.name = 'SM_RM_Bookcase'
+    hx = 0.499
+    bm = bmesh.new()
+    for sx in (-1, 1):                                    # the uprights: the side board, a heavy post proud at the front
+        x0, x1 = sorted((sx * hx, sx * (hx - st)))
+        box(bm, (x0, -D, 0), (x1, 0, Hc), GUN)
+        p0, p1 = sorted((sx * hx, sx * (hx - 0.03)))
+        hull(bm, [(p0, -D, 0), (p1, -D, 0), (p0, -D - 0.045, 0), (p1, -D - 0.03, 0),
+                  (p0, -D, Hc + 0.36), (p1, -D, Hc + 0.36), (p0, -D - 0.045, Hc + 0.36), (p1, -D - 0.03, Hc + 0.36)], GUN)
+        c0, c1 = sorted((sx * (hx - 0.032), sx * (hx - 0.04)))      # a cyan line up the post's inner edge
+        box(bm, (c0, -D - 0.036, pl), (c1, -D - 0.028, Hc - 0.05), CYAN)
+    box(bm, (-ix, -bt, pl), (ix, 0, Hc), DARK)            # the back
+    box(bm, (-ix, -D + 0.01, 0), (ix, -D + 0.035, pl), DARK)   # the kick
+    box(bm, (-ix, -D - 0.004, 0.03), (ix, -D + 0.01, 0.05), CYAN)   # the base strip
+    z = pl
+    for row in sp['variants']['standard']['rows'] + [None]:
+        box(bm, (-ix, -D, z), (ix, -bt, z + sh), GUN)                         # the shelf
+        box(bm, (-ix, -D - 0.012, z + sh - 0.045), (ix, -D, z + sh), GUN)     # its metal lip (under the shelf's top)
+        if row is None:
+            break
+        z += sh + row['clear']
+    # the header over the rows: the frame closes over them and carries the plaque
+    box(bm, (-hx, -D - 0.03, Hc), (hx, 0, Hc + 0.36), GUN)
+    box(bm, (-hx + 0.02, -D - 0.05, Hc + 0.30), (hx - 0.02, -D - 0.03, Hc + 0.36), GUN)     # a cap
+    box(bm, (-0.33, -D - 0.042, Hc + 0.095), (0.33, -D - 0.03, Hc + 0.255), DARK)          # the plaque's bezel
+    box(bm, (-0.31, -D - 0.046, Hc + 0.11), (0.31, -D - 0.042, Hc + 0.24), AMBER)           # the plaque
     me = ob.data
     me.materials.clear()
     for m in materials():
         me.materials.append(m)
-    bm = bmesh.new(); bm.from_mesh(me)
-    for f in bm.faces:
-        c = f.calc_center_median()
-        f.material_index = DARK if (abs(c.y + bt) < 0.002 and f.normal.y < -0.5) else GUN
-    ix = sp['inner_width'] / 2
-    box(bm, (-ix, -D - 0.012, 0.025), (ix, -D - 0.002, 0.045), CYAN)                         # the plinth's strip
-    box(bm, (-0.22, -D - 0.045, Hc + 0.045), (0.22, -D - 0.030, Hc + ch - 0.012), AMBER)      # the plaque, on the cornice
-    box(bm, (-0.24, -D - 0.040, Hc + 0.040), (0.24, -D - 0.031, Hc + ch - 0.006), GUN)        # its rim
+    bmesh.ops.remove_doubles(bm, verts=bm.verts[:], dist=1e-5)
     bm.to_mesh(me); bm.free()
+    ob.name = me.name = 'SM_RM_Bookcase'
     mm.box_uv(ob)
+    mm.collider_box('COL_RM_Bookcase_Header', (-hx, -D - 0.03, Hc), (hx, 0, Hc + 0.36), coll)
     return ob
 
 
 # ------------------------------------------------------------------ the portrait frame --
 def portrait_frame(coll):
-    """Hangs on a wall at +Y; origin bottom centre (as SM_PortraitFrame)."""
-    cw, chh, f = 1.2, 1.64, 0.12
-    W, H = cw + 2 * f, chh + 2 * f
+    """As SM_PortraitFrame: 0.78 x 1.0 m, hangs on a wall at +Y, origin bottom centre. A chamfered gunmetal frame; the
+    canvas (0.60 x 0.80 m, 3:4) is the -1 part, UV 0-1 over it, for the per-character RM_Portrait_<Name> materials."""
+    W, H, cw, chh = 0.78, 1.0, 0.60, 0.80
+    fx, fz = (W - cw) / 2, (H - chh) / 2
     bm = bmesh.new()
-    k = 0.10                                              # the chamfer of its corners
+    k = 0.06
     outer = [(-W / 2 + k, 0), (W / 2 - k, 0), (W / 2, k), (W / 2, H - k), (W / 2 - k, H), (-W / 2 + k, H), (-W / 2, H - k), (-W / 2, k)]
-    inner = [(-cw / 2, f), (cw / 2, f), (cw / 2, H - f), (-cw / 2, H - f)]
-    # the frame: a ring of hulls between the chamfered outline and the canvas edge, 7 cm deep, its face bevelled in
-    for a, b in zip(range(8), list(range(1, 8)) + [0]):
-        (x0, z0), (x1, z1) = outer[a], outer[b]
-        # nearest canvas corners to this outline edge
-        def near(x, z):
-            return min(inner, key=lambda p: (p[0] - x) ** 2 + (p[1] - z) ** 2)
+    inner = [(-cw / 2, fz), (cw / 2, fz), (cw / 2, H - fz), (-cw / 2, H - fz)]
+
+    def near(x, z):
+        return min(inner, key=lambda p: (p[0] - x) ** 2 + (p[1] - z) ** 2)
+    for a_, b_ in zip(range(8), list(range(1, 8)) + [0]):
+        (x0, z0), (x1, z1) = outer[a_], outer[b_]
         p0, p1 = near(x0, z0), near(x1, z1)
-        pts = [(x0, 0, z0), (x1, 0, z1), (x0, -0.07, z0), (x1, -0.07, z1),
-               (p0[0], 0, p0[1]), (p1[0], 0, p1[1]), (p0[0], -0.045, p0[1]), (p1[0], -0.045, p1[1])]
-        hull(bm, pts, GUN)
-    box(bm, (-cw / 2 - 0.02, -0.075, f - 0.02), (cw / 2 + 0.02, -0.068, f), RED)               # a red sill under the canvas
-    box(bm, (-cw / 2, -0.03, f), (cw / 2, -0.02, H - f), CANVAS, skip=('+y', '-x', '+x', '-z', '+z'))
-    # the lamp hood over it: an arm and a slot of light aimed down
-    box(bm, (-0.03, -0.30, H + 0.05), (0.03, 0, H + 0.09), GUN)
-    hull(bm, [(-0.35, -0.42, H + 0.02), (0.35, -0.42, H + 0.02), (-0.35, -0.24, H + 0.02), (0.35, -0.24, H + 0.02),
-              (-0.33, -0.40, H + 0.11), (0.33, -0.40, H + 0.11), (-0.33, -0.26, H + 0.11), (0.33, -0.26, H + 0.11)], GUN)
-    box(bm, (-0.30, -0.40, H + 0.012), (0.30, -0.26, H + 0.02), WHITE)
+        hull(bm, [(x0, 0, z0), (x1, 0, z1), (x0, -0.06, z0), (x1, -0.06, z1),
+                  (p0[0], 0, p0[1]), (p1[0], 0, p1[1]), (p0[0], -0.04, p0[1]), (p1[0], -0.04, p1[1])], GUN)
+    for sx in (-1, 1):                                    # two bolts top and bottom
+        for z in (0.03, H - 0.03):
+            box(bm, (sx * 0.22 - 0.012, -0.066, z - 0.012), (sx * 0.22 + 0.012, -0.058, z + 0.012), GUN)
+    box(bm, (-cw / 2, -0.03, fz), (cw / 2, -0.02, H - fz), CANVAS, skip=('+y', '-x', '+x', '-z', '+z'))
     ob = finish('SM_RM_PortraitFrame', bm, coll)
-    me = ob.data                                          # the canvas: the whole picture
+    me = ob.data
     bm2 = bmesh.new(); bm2.from_mesh(me)
     uv = bm2.loops.layers.uv.active
     for fc in bm2.faces:
         if fc.material_index == CANVAS:
             for lp in fc.loops:
                 x, y, z = lp.vert.co
-                lp[uv].uv = ((x + cw / 2) / cw, (z - f) / chh)
+                lp[uv].uv = ((x + cw / 2) / cw, (z - fz) / chh)
     bm2.to_mesh(me); bm2.free()
-    mm.collider_box('COL_RM_PortraitFrame', (-W / 2, -0.075, 0), (W / 2, 0, H), coll)
-    mm.socket('SOCKET_Light', (0, -0.33, H), coll, aims='down')
+    mm.collider_box('COL_RM_PortraitFrame', (-W / 2, -0.066, 0), (W / 2, 0, H), coll)
     return ob
 
 
@@ -173,18 +187,18 @@ def pedestal(coll, top=1.12):
 
 # ------------------------------------------------------------------ the wall rib --
 def wall_rib(coll, H=6.0):
-    """An angled buttress standing against a wall at +Y (its back on the wall), between two cases: 0.5 m along the
-    wall, 0.42 m out at the floor, leaning back to 0.2 m out under the ceiling. Origin: floor, on the wall face."""
+    """An angled buttress (a lit pilaster) standing against a wall at +Y, between two cases: 0.3 m along the wall,
+    0.36 m out at the floor, leaning back to 0.18 m out under the ceiling. Origin: floor, on the wall face."""
     bm = bmesh.new()
-    w, d0, d1, zk = 0.25, 0.42, 0.20, 2.6                 # half width; depth at the foot, at the top; where it leans from
+    w, d0, d1, zk = 0.15, 0.36, 0.18, 2.6                 # half width; depth at the foot, at the top; where it leans from
     hull(bm, [(sx * w, y, z) for sx in (-1, 1) for (y, z) in ((0, 0), (-d0, 0), (0, zk), (-d0, zk))], CONC)
     hull(bm, [(sx * w, y, z) for sx in (-1, 1) for (y, z) in ((0, zk), (-d0, zk), (0, H), (-d1, H))], CONC)
     box(bm, (-w - 0.004, -d0 - 0.004, 0.0), (w + 0.004, 0, 0.16), DARK)                     # a dark foot
     box(bm, (-w - 0.004, -d0 - 0.004, 1.00), (w + 0.004, 0, 1.18), RED)                     # the red stripe
-    box(bm, (-0.045, -d0 - 0.035, 1.55), (0.045, -d0 + 0.001, 2.45), GUN)                   # the lamp's housing
-    box(bm, (-0.030, -d0 - 0.042, 1.60), (0.030, -d0 - 0.034, 2.40), AMBER)                 # the amber lamp
+    box(bm, (-0.04, -d0 - 0.035, 1.55), (0.04, -d0 + 0.001, 2.45), GUN)                   # the lamp's housing
+    box(bm, (-0.026, -d0 - 0.042, 1.60), (0.026, -d0 - 0.034, 2.40), AMBER)                 # the amber lamp
     for sx in (-1, 1):                                                                       # cyan up both front edges
-        e = sx * (w - 0.012)
+        e = sx * (w - 0.010)
         hull(bm, [(e + dx, y, z) for dx in (-0.008, 0.008) for (y, z) in ((-d0 - 0.006, 0.16), (-d0 + 0.006, 0.16),
                                                                          (-d0 - 0.006, zk), (-d0 + 0.006, zk))], CYAN)
         hull(bm, [(e + dx, y, z) for dx in (-0.008, 0.008) for (y, z) in ((-d0 - 0.006, zk), (-d0 + 0.006, zk),
@@ -195,14 +209,14 @@ def wall_rib(coll, H=6.0):
 
 
 # ------------------------------------------------------------------ the lights --
-def light_bar(coll, L=2.0):
+def light_bar(coll, L=2.0, name='SM_RM_LightBar'):
     """Hung flush under a ceiling: origin at its top centre, along X."""
     bm = bmesh.new()
     box(bm, (-L / 2, -0.08, -0.07), (L / 2, 0.08, 0), GUN)
     box(bm, (-L / 2 + 0.04, -0.055, -0.078), (L / 2 - 0.04, 0.055, -0.07), WHITE)
     for x in (-L / 2 + 0.25, L / 2 - 0.25):
         box(bm, (x - 0.03, -0.09, -0.075), (x + 0.03, 0.09, -0.06), DARK)
-    ob = finish('SM_RM_LightBar', bm, coll)
+    ob = finish(name, bm, coll)
     mm.socket('SOCKET_Light', (0, 0, -0.08), coll, aims='down')
     return ob
 
@@ -222,63 +236,34 @@ def ring_light(coll, R=2.0, n=48):
     return ob
 
 
-# ------------------------------------------------------------------ the way in --
-def portal_wall(coll):
-    """As SM_Wall_Portal_P1_4m: 4 x 6 m, 0.3 thick on its grid line, the P1 opening (2.4 x 3.4 m) at its middle; the room
-    side is -Y. A chamfered gunmetal surround, a red stripe over it, cyan strips up its jambs. Solid behind the leaves
-    (a portal has no other side)."""
+# ------------------------------------------------------------------ the alcove's door --
+def door_leaf(coll):
+    """As SM_Door_D1: 1.19 x 2.39 m, 6 cm thick, origin at the hinge edge's foot, closing along +X; SOCKET_Hinge."""
     import build_architecture as ba
-    o = ba.opening('P1')
-    W, H, t = 4.0, 6.0, 0.3
-    ow, oh = o['width'], o['height']
+    o = ba.opening('D1')
+    w, h, th = o['width'] - 0.01, o['height'] - 0.01, 0.06
     bm = bmesh.new()
-    y = -t / 2
-    box(bm, (-W / 2, -t / 2, 0), (-ow / 2, t / 2, H), CONC)                                   # the wall round the opening
-    box(bm, (ow / 2, -t / 2, 0), (W / 2, t / 2, H), CONC)
-    box(bm, (-ow / 2, -t / 2, oh), (ow / 2, t / 2, H), CONC)
-    box(bm, (-ow / 2, 0.02, 0), (ow / 2, t / 2, oh), DARK)                                    # solid behind the leaves
-    k, s = 0.35, 0.22                                                                          # chamfer, surround width
-    for sx in (-1, 1):                                                                         # the jambs
-        hull(bm, [(sx * x, yy, z) for x in (ow / 2, ow / 2 + s) for yy in (y, y - 0.12) for z in (0, oh - k)], GUN)
-        hull(bm, [(sx * x, yy, z) for (x, z) in ((ow / 2, oh - k), (ow / 2 + s, oh - k), (ow / 2 - k, oh), (ow / 2 - k + s * 0.6, oh + s))
-                  for yy in (y, y - 0.12)], GUN)
-        hull(bm, [(sx * x, yy, z) for x in (ow / 2 + s + 0.01, ow / 2 + s + 0.03) for yy in (y - 0.002, y - 0.02) for z in (0.1, oh - k)], CYAN)
-    hull(bm, [(x, yy, z) for x in (-(ow / 2 - k), ow / 2 - k) for yy in (y, y - 0.12) for z in (oh, oh + s)], GUN)   # the head
-    box(bm, (-ow / 2 - 0.4, y - 0.03, oh + s + 0.18), (ow / 2 + 0.4, y, oh + s + 0.34), RED)                          # the red stripe
-    box(bm, (-0.3, y - 0.05, oh + s + 0.45), (0.3, y - 0.03, oh + s + 0.62), AMBER)                                   # a lit plate for its name
-    ob = finish('SM_RM_Wall_Portal_P1_4m', bm, coll)
-    mm.collider_box('COL_RM_Wall_Portal_P1_4m_L', (-W / 2, -t / 2, 0), (-ow / 2, t / 2, H), coll)
-    mm.collider_box('COL_RM_Wall_Portal_P1_4m_R', (ow / 2, -t / 2, 0), (W / 2, t / 2, H), coll)
-    mm.collider_box('COL_RM_Wall_Portal_P1_4m_Head', (-ow / 2, -t / 2, oh), (ow / 2, t / 2, H), coll)
-    mm.collider_box('COL_RM_Wall_Portal_P1_4m_Back', (-ow / 2, 0.02, 0), (ow / 2, t / 2, oh), coll)
-    mm.socket('SOCKET_Doorway_P1', (0, 0, 0), coll, opening='P1', width=ow, height=oh, wall_thickness=t)
-    return ob
-
-
-def portal_leaf(coll, hand):
-    """As SM_PortalDoor_Leaf_<hand>: 1.19 x 3.39 x 0.14 m; origin at the hinge foot (L: the leaf runs +X, R: -X)."""
-    W, H, T = 1.19, 3.39, 0.10
-    sx = 1 if hand == 'L' else -1
-    bm = bmesh.new()
-
-    def bx(x0, x1, y0, y1, z0, z1, m):
-        a, b = sorted((sx * x0, sx * x1))
-        box(bm, (a, y0, z0), (b, y1, z1), m)
-    bx(0, W, -0.04, T - 0.04, 0, H, GUN)
-    for z0, z1 in ((0.25, 1.45), (1.65, 3.15)):                                               # two sunk panels
-        bx(0.12, W - 0.12, -0.046, -0.04, z0, z1, DARK)
-    bx(0.12, W - 0.12, -0.05, -0.04, 1.50, 1.60, RED)                                          # a red band
-    bx(W - 0.06, W - 0.015, -0.052, -0.04, 0.3, H - 0.3, CYAN)                                 # cyan where the leaves meet
-    ob = finish(f'SM_RM_PortalDoor_Leaf_{hand}', bm, coll)
-    a, b = sorted((0.0, sx * W))
-    mm.collider_box(f'COL_RM_PortalDoor_Leaf_{hand}', (a, -0.04, 0), (b, T - 0.04, H), coll)
+    box(bm, (0, -th / 2, 0), (w, th / 2, h), GUN)
+    for sy in (-1, 1):                                    # both faces: two sunk panels, a red band, a cyan pull
+        y0, y1 = sorted((sy * th / 2, sy * (th / 2 + 0.006)))
+        box(bm, (0.12, y0, 0.18), (w - 0.12, y1, 1.0), DARK)
+        box(bm, (0.12, y0, 1.22), (w - 0.12, y1, h - 0.18), DARK)
+        y0, y1 = sorted((sy * th / 2, sy * (th / 2 + 0.008)))
+        box(bm, (0.08, y0, 1.06), (w - 0.08, y1, 1.16), RED)
+        y0, y1 = sorted((sy * th / 2, sy * (th / 2 + 0.03)))
+        box(bm, (w - 0.11, y0, 0.85), (w - 0.07, y1, 1.35), GUN)
+        y0, y1 = sorted((sy * (th / 2 + 0.03), sy * (th / 2 + 0.034)))
+        box(bm, (w - 0.10, y0, 0.88), (w - 0.08, y1, 1.32), CYAN)
+    ob = finish('SM_RM_Door_D1', bm, coll)
+    mm.collider_box('COL_RM_Door_D1', (0, -th / 2, 0), (w, th / 2, h), coll)
+    mm.socket('SOCKET_Hinge', (0, 0, 0), coll, axis='z', opening='D1', swing_deg=100)
     return ob
 
 
 PIECES = (('SM_RM_Bookcase', bookcase), ('SM_RM_PortraitFrame', portrait_frame), ('SM_RM_Pedestal', pedestal),
-          ('SM_RM_WallRib', wall_rib), ('SM_RM_LightBar', light_bar), ('SM_RM_RingLight', ring_light),
-          ('SM_RM_Wall_Portal_P1_4m', portal_wall), ('SM_RM_PortalDoor_Leaf_L', lambda c: portal_leaf(c, 'L')),
-          ('SM_RM_PortalDoor_Leaf_R', lambda c: portal_leaf(c, 'R')))
+          ('SM_RM_WallRib', wall_rib), ('SM_RM_LightBar', light_bar),
+          ('SM_RM_LightBar_4m', lambda c: light_bar(c, 4.0, 'SM_RM_LightBar_4m')), ('SM_RM_RingLight', ring_light),
+          ('SM_RM_Door_D1', door_leaf))
 
 
 def main(only=None):
