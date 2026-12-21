@@ -1910,6 +1910,14 @@ bool slot_fits(int slot, int item) {
     return (!s->clear_h || UM(h) <= s->clear_h) && (!s->clear_d || UM(d) <= s->clear_d) && (!s->clear_w || UM(w) <= s->clear_w);
 }
 
+bool slot_in_row(int slot) {
+    const SlotState* s = state_of<SlotState>(T.slot, slot);
+    if (!s || s->row_puzzle >= 500) return false;
+    const char* run = game::W_table().get_str(u32(s->run));
+    if (run && *run) return true;
+    const SlotRule* r = slot_rule(s->rule_idx);
+    return r && r->kind == RULE_SHELF;                    // (a shelf with no run: a scene from before the runs)
+}
 bool same_shelf_row(int a, int b) {
     if (!state_of<SlotState>(T.slot, a) || !state_of<SlotState>(T.slot, b)) return false;
     auto& ents = game::W_entities();
@@ -1928,7 +1936,7 @@ int shelf_row_step(int item, int dir) {
     const ItemState* it = item_of(item);
     if (!it || it->slot < 0 || !dir) return -1;
     const SlotState* here = state_of<SlotState>(T.slot, it->slot);
-    if (!here || here->occupant != item) return -1;
+    if (!here || here->occupant != item || here->row_puzzle >= 500) return -1;   // (a puzzle's row is not read along)
     auto& ents = game::W_entities();
     const int cs = ents.parent(it->slot);
     if (cs <= 0) return -1;

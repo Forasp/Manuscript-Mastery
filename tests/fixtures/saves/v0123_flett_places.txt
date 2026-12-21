@@ -1,0 +1,4 @@
+A save from the v0.1.23 house (main 9fd02cd1's scene, before Shelf IDs: each of Flett's books a named place, "id:<book>",
+saved as "slot:id:<book>"): twelve of Flett's books picked across the climb (tests/test_slice.cpp flett_fixture_books), the first
+ten put right, the last two each set in the other's place. Since Shelf IDs each year's case is a row; flett_old_places loads it:
+the ten home and put right on their row, none set loose. Written with MM_SLICE_MAKE_FLETT_FIXTURE.

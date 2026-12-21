@@ -245,9 +245,7 @@ const char* f_offer(const ItemDef* d, const Catalog::Look* L, int item) {
 const char* mark_offer(const FrameView& v, const PlayerState* p, int slot) {
     const SpellBook& b = catalog().spellbook;
     if (!p || slot < 0 || v.spell < 0 || v.spell >= b.spell_count || b.spells[v.spell].hash != fact_hash("mark")) return "";
-    const SlotState* s = state_of<SlotState>(T.slot, slot);
-    const SlotRule* r = s ? slot_rule(s->rule_idx) : nullptr;
-    if (!r || r->kind != RULE_SHELF) return "";
+    if (!slot_in_row(slot)) return "";                       // (any row's slot, not a puzzle's: Shelf IDs)
     switch (mark_next(p, slot)) {                              // (what the next cast here does)
     case MARK_CASE: return "   [RMB] mark its bookcase";
     case MARK_OFF: return p->mark_what == MARK_CASE ? "   [RMB] unmark it" : "   [RMB] unmark this shelf";
@@ -802,7 +800,8 @@ void hud_frame(int, HudState* h, float dt_ms) {
             char place[200];
             const char* nm = place_name(v.target, place, sizeof(place));
             if (s->occupant < 0)
-                std::snprintf(line, sizeof(line), "%s      [LMB] %s%s", (r && r->kind == RULE_SHELF) ? "Shelf" : nm, hold_kind(p->held) ? "put it here" : "shelve it here",
+                std::snprintf(line, sizeof(line), "%s      [LMB] %s%s", ((r && r->kind == RULE_SHELF) || slot_in_row(v.target)) ? "Shelf" : nm,
+                              hold_kind(p->held) ? "put it here" : "shelve it here",
                               mark_offer(v, p, v.target));
         }
     } else if (v.target >= 0 && v.what == Q_USE) {
