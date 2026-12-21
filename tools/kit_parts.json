@@ -4209,6 +4209,46 @@
   ],
   "colliders": true
  },
+ "SM_RM_Bookcase_A": {
+  "parts": [
+   "SM_RM_Bookcase_A",
+   "SM_RM_Bookcase_A-1",
+   "SM_RM_Bookcase_A-2"
+  ],
+  "colliders": true
+ },
+ "SM_RM_Bookcase_B": {
+  "parts": [
+   "SM_RM_Bookcase_B",
+   "SM_RM_Bookcase_B-1",
+   "SM_RM_Bookcase_B-2"
+  ],
+  "colliders": true
+ },
+ "SM_RM_Bookcase_C": {
+  "parts": [
+   "SM_RM_Bookcase_C",
+   "SM_RM_Bookcase_C-1",
+   "SM_RM_Bookcase_C-2"
+  ],
+  "colliders": true
+ },
+ "SM_RM_Bookcase_D": {
+  "parts": [
+   "SM_RM_Bookcase_D",
+   "SM_RM_Bookcase_D-1",
+   "SM_RM_Bookcase_D-2"
+  ],
+  "colliders": true
+ },
+ "SM_RM_Bookcase_E": {
+  "parts": [
+   "SM_RM_Bookcase_E",
+   "SM_RM_Bookcase_E-1",
+   "SM_RM_Bookcase_E-2"
+  ],
+  "colliders": true
+ },
  "SM_RM_Door_D1": {
   "parts": [
    "SM_RM_Door_D1",
@@ -4244,10 +4284,23 @@
   ],
   "colliders": true
  },
+ "SM_RM_Pedestal_T": {
+  "parts": [
+   "SM_RM_Pedestal_T"
+  ],
+  "colliders": true
+ },
  "SM_RM_PortraitFrame": {
   "parts": [
    "SM_RM_PortraitFrame",
    "SM_RM_PortraitFrame-1"
+  ],
+  "colliders": true
+ },
+ "SM_RM_PortraitFrame_T": {
+  "parts": [
+   "SM_RM_PortraitFrame_T",
+   "SM_RM_PortraitFrame_T-1"
   ],
   "colliders": true
  },

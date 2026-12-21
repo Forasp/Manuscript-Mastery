@@ -38,7 +38,8 @@ def sources():
             out[n[:-4]] = os.path.join(tiled, n)
     for n in sorted(os.listdir(MODELS)):
         # the book blanks, and Novel's static poses (art: the engine has no skinning yet)
-        if n.startswith(('SM_Book_', 'SM_Novel_', 'SK_')) and n.endswith('.glb'):   # SK_: skinned (clips), engine mm/skinning
+        # (and the Reaction Mass room's Tripo pieces, each a whole baked model: fit_tripo_rm_case.py / fit_tripo_rm_piece.py)
+        if n.startswith(('SM_Book_', 'SM_Novel_', 'SK_', 'SM_RM_')) and n.endswith('.glb'):   # SK_: skinned (clips), engine mm/skinning
             out[n[:-4]] = os.path.join(MODELS, n)
         # the themed bookcases, each a whole model (art/layouts/bookcases/<Name>.json: tools/design_layout.py); the
         # kit's own bays stay the tiled ones

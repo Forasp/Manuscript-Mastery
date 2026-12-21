@@ -1,0 +1,302 @@
+{
+  "colliders": 1,
+  "source": "model.glb",
+  "origin": "authored",
+  "scale": 1.0,
+  "list": [
+    {
+      "name": "COL_RM_Bookcase_C_Back",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.47,
+        1.0175,
+        0.006
+      ],
+      "pos": [
+        0.0,
+        1.1175,
+        -0.006
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_RM_Bookcase_C_Cornice",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.499,
+        0.0575,
+        0.195
+      ],
+      "pos": [
+        0.0,
+        2.1925,
+        -0.195
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_RM_Bookcase_C_FrameL",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.043068,
+        1.16,
+        0.216086
+      ],
+      "pos": [
+        0.543068,
+        1.16,
+        -0.216086
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_RM_Bookcase_C_FrameR",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.042663,
+        1.16,
+        0.216086
+      ],
+      "pos": [
+        -0.542663,
+        1.16,
+        -0.216086
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_RM_Bookcase_C_Plinth",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.47,
+        0.05,
+        0.18
+      ],
+      "pos": [
+        0.0,
+        0.05,
+        -0.18
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_RM_Bookcase_C_Shelf0",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.47,
+        0.0125,
+        0.177
+      ],
+      "pos": [
+        0.0,
+        0.1125,
+        -0.189
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_RM_Bookcase_C_Shelf1",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.47,
+        0.0125,
+        0.177
+      ],
+      "pos": [
+        0.0,
+        0.4975,
+        -0.189
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_RM_Bookcase_C_Shelf2",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.47,
+        0.0125,
+        0.177
+      ],
+      "pos": [
+        0.0,
+        0.8825,
+        -0.189
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_RM_Bookcase_C_Shelf3",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.47,
+        0.0125,
+        0.177
+      ],
+      "pos": [
+        0.0,
+        1.1925,
+        -0.189
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_RM_Bookcase_C_Shelf4",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.47,
+        0.0125,
+        0.177
+      ],
+      "pos": [
+        0.0,
+        1.5025,
+        -0.189
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_RM_Bookcase_C_Shelf5",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.47,
+        0.0125,
+        0.177
+      ],
+      "pos": [
+        0.0,
+        1.8125,
+        -0.189
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_RM_Bookcase_C_Shelf6",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.47,
+        0.0125,
+        0.177
+      ],
+      "pos": [
+        0.0,
+        2.1225,
+        -0.189
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_RM_Bookcase_C_SideL",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.015,
+        1.0675,
+        0.18
+      ],
+      "pos": [
+        0.484,
+        1.0675,
+        -0.18
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_RM_Bookcase_C_SideR",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.015,
+        1.0675,
+        0.18
+      ],
+      "pos": [
+        -0.484,
+        1.0675,
+        -0.18
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  ]
+}
