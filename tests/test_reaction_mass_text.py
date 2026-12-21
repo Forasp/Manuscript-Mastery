@@ -3,7 +3,8 @@
 of three lines). For every written chapter of writing/books/reaction-mass/:
   1. its volumes (writing/works/volumes.json), in shelf order, hold every word of its book files, in order, and nothing else;
   2. each volume ends at a sentence's end (a cut may fall inside a paragraph, at a sentence's end: the author, 2026-12-21);
-  3. no written volume is shorter than MIN_WORDS (the volume size the author chose; 0 checks nothing).
+  3. no written volume is shorter than MIN_WORDS (the volume size the author chose; 0 checks nothing);
+  4. every volume, written or not, is numbered by its chapter, straight through its files: "Reaction Mass: Baldr, II.7".
 
     python tests/test_reaction_mass_text.py [--min-words N]      exit 1 on any fault, each named"""
 import json
@@ -45,6 +46,11 @@ def main():
         chapters.setdefault((int(m.group(1)), int(m.group(2))), []).append(v)
     for ch, vs in sorted(chapters.items()):
         vs.sort(key=lambda v: (int(v.get('index', 0)), int(v.get('part', 0))))
+        part, numeral = ('Baldr', 'Skadi', 'Loki', 'Mímir', 'Fallen')[ch[0] - 1], ('I', 'II', 'III', 'IV', 'V')[ch[1] - 1]
+        for k, v in enumerate(vs, 1):
+            want = f'{numeral}.{k}'
+            if v.get('numeral') != want or v['title'] != f'Reaction Mass: {part}, {want}':
+                faults.append(f'{v["id"]}: reads "{v["title"]}" ({v.get("numeral")}), not "Reaction Mass: {part}, {want}"')
         written = [v for v in vs if not v.get('unwritten')]
         if not written:
             continue

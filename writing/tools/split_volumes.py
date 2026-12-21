@@ -167,6 +167,7 @@ def build(only=None):
         if first.get("rewrite_of"):
             entry["rewrite_of"] = first["rewrite_of"]   # a retelling: another side, or another outcome (design ruling; art's edition look)
         n_vol = 0
+        counted = {}                                    # numbered_as: (title, numeral) -> the volumes counted so far
         for b in members:
             pars = paragraphs(book_text(b))
             ranges = [(1, len(pars))] if b.get("whole") else cut(pars)   # `whole`: a puzzle counts it at one home
@@ -197,7 +198,15 @@ def build(only=None):
                 n_vol += 1
                 single = len(ranges) == 1
                 vid = b["id"] if single else f"{b['id']}.v{i + 1}"
-                if in_set:
+                as_ = b.get("numbered_as")
+                if as_:
+                    # counted by its chapter, whatever number of files the chapter came in (2026-12-22: chapter II's
+                    # books read IV.x, V.x and VI.x, the files' own count)
+                    k = (as_["title"], str(as_["numeral"]))
+                    counted[k] = counted.get(k, 0) + 1
+                    num = f"{k[1]}.{counted[k]}"
+                    vtitle, short = f"{k[0]}, {num}", k[0]
+                elif in_set:
                     # a set member: "<work title>, <set index>" or, cut, "<work title>, <set index>.<part>"
                     num = label(bs.get("index", 1), st) + ("" if single else f".{i + 1}")
                     vtitle, short = f"{title}, {num}", title

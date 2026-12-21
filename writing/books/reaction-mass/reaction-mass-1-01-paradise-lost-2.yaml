@@ -27,6 +27,7 @@ length: excerpt
 effects: []
 yield: { read: 2, shelve: 1 }
 set: { id: reaction-mass, index: 2, of: 28 }
+numbered_as: { title: "Reaction Mass: Baldr", numeral: I }   # its volumes count through the chapter: "I.1" on
 room: reaction-mass
 
 text: |
