@@ -154,6 +154,7 @@ def q_roll(deg):
 MESS_ROT = {}         # item id -> its mess pose (a quaternion): a strewn book lying flat, piled or leaning (rigid_item)
 MESS_FLOOR = {}       # item id -> the floor height its heap or fan was laid on (unoverlap's NOTHING HANGING)
 SEAT_ROT = {}         # item id -> its slot's world rotation, for a book authored in a slot on a TURNED case (the toppled
+BOOK_PARTS = {}       # item id -> [(local position, MeshRenderer)]: more meshes on a bound volume, set by its room
 SEAT_HALF = {}        # item id -> its body's half sizes, for a document a room seats by hand (Reaction Mass's note on its slope)
                       # case's: seated upright, it lay 78 deg across its row until its room woke and the slot set it straight)
 
@@ -2081,7 +2082,7 @@ def place_book(room, b, pos, yaw, mesh=None, extra=None):
         fm = x_form(mesh) or FORMATS.get(bd['format'], {'height_m': 0.23, 'width_m': 0.15})
         t = int(mesh.rsplit('_', 1)[1]) / 1000.0
         half = (round(t / 2, 4), round(fm['height_m'] / 2, 4), round(fm['width_m'] / 2, 4))
-        parts = []
+        parts = list(BOOK_PARTS.get(b['id'], ()))           # (more meshes a room puts on its volumes: Reaction Mass's covers)
         name = (b.get('title') or b['id']) if extra else 'Book'
         return rigid_item(room, name, b['id'], mesh, mr, pos, yaw, half, float(b.get('weight') or 0.4), curse=bool(b.get('curse')),
                           radius=0.15 if form in ('q', 'c', 'f') else 0.12, extra=extra, parts=parts)

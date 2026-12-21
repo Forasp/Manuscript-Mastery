@@ -18,6 +18,7 @@ import json
 import math
 import os
 import re
+import sys
 import unicodedata
 
 import kit_sockets
@@ -96,7 +97,46 @@ def chapter_of(book_id):
     return (int(m.group(1)), int(m.group(2))) if m else None
 
 
+COVER_GAP = 0.0008                 # the cover's lift off the front board (a fight-free gap)
+
+
+def cover_board(mesh):
+    """Where a volume's front board is, from its mesh (as the game has it: the board its -X face, the spine at -Z): the cover
+    quad's local position and its (height, width), kept 6 mm in from the board's edges and clear of the spine's curve."""
+    if mesh not in _BOARDS:
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        import case_backs
+        _ver, v, _idx, _tex, _tail = case_backs.read(open(os.path.join(ROOT, 'project', 'assets', mesh + '.bmesh'), 'rb').read())
+        x0 = min(p[0] for p in v)
+        face = [p for p in v if abs(p[0] - x0) < 1e-4]
+        y0, y1 = min(p[1] for p in face) + 0.006, max(p[1] for p in face) - 0.006
+        z0, z1 = min(p[2] for p in face) + 0.014, max(p[2] for p in face) - 0.006
+        _BOARDS[mesh] = ((x0 - COVER_GAP, y0, (z0 + z1) / 2), (y1 - y0, z1 - z0))
+    return _BOARDS[mesh]
+
+
+_BOARDS = {}
+
+
+def covers(S, books):
+    """THE COVERS (the author, 2026-12-21: "Fit them"): each chapter's painted cover (tools/rm_covers.py; the author's, all rights
+    reserved) on the front board of each of its volumes, a quad on the book (author_slice BOOK_PARTS): it goes into the hand."""
+    n = 0
+    for b in books:
+        ch = chapter_of(b.get('book') or b['id'])
+        bd = S.BINDINGS.get(b['id'])
+        if not ch or not bd:
+            continue
+        at_, (h, w) = cover_board(bd['mesh'])
+        part = next(k for k, v in PART_N.items() if v == ch[0])
+        mat = f"RM_Cover_{unicodedata.normalize('NFKD', part).encode('ascii', 'ignore').decode()}_{ch[1]}"
+        S.BOOK_PARTS[b['id']] = [(at_, {'mesh': 'SM_RM_CoverBoard', 'material': mat, 'scale_y': h, 'scale_z': w, 'cast_shadows': 0})]
+        n += 1
+    print(f'  {ROOM}: {n} volumes with their chapter\'s cover')
+
+
 def build(S, R, bays, slots, books, special):
+    covers(S, books)
     # the chapters' volumes, each chapter in order (its book files by set index, then each file's volumes)
     by_ch = {}
     for b in books:

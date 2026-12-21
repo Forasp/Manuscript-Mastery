@@ -47,6 +47,14 @@ def place(src):
     src.data.update()
 
 
+def match_depth(src, low):
+    """A frame is flattened after its bake (fit_tripo_rm_piece.py): its low mesh back to the source's depth to bake again."""
+    if KIND != 'frame':
+        return
+    a, b, _ = F.bounds(src); c, d, _ = F.bounds(low)
+    low.data.transform(Matrix.Diagonal((1.0, (b.y - a.y) / (d.y - c.y), 1.0, 1.0))); low.data.update()
+
+
 def low_of():
     """The plain piece's baked part alone, at the origin, its UVs as exported."""
     before = set(bpy.data.objects)
@@ -69,6 +77,7 @@ def main():
     src = F.import_src()
     place(src)
     low = low_of()
+    match_depth(src, low)
     F.bake_from(src, low, NAME, keep_uv=True)
     print('RM_WEAR', NAME, mm.tri_count(low), flush=True)
 

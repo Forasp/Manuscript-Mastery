@@ -32,6 +32,7 @@ import fit_tripo_bookcase as F        # noqa: E402
 
 KIND = argv[1]
 TRIS = (int(argv[2]) if len(argv) > 2 else 0) or {'frame': 6000, 'pedestal': 8000, 'door': 3000, 'rib': 2500}[KIND]
+FRAME_D = 0.26                       # its depth off the wall, the lamp hood's; the frame's body about half that
 FRAME_H = 3.0                        # the end wall's focal point (the lead, sheet 2: "big and spotlit"): 3 m tall
 NAME = {'frame': 'SM_RM_PortraitFrame_T', 'pedestal': 'SM_RM_Pedestal_T', 'door': 'SM_RM_Door_D1_T', 'rib': 'SM_RM_WallRib_T'}[KIND]
 if len(argv) > 3:
@@ -96,6 +97,10 @@ def main():
     for p in low.data.polygons:
         p.material_index = 0
     F.bake_from(src, low, NAME)
+    if KIND == 'frame':                  # flattened against the wall once baked (Tripo's frame stood 0.4-0.8 m out, a cabinet's
+        lo2, hi2, _ = F.bounds(low)      # depth: fp-tests, 2026-12-21, its colliders cost the walk 31 places in Reaction Mass;
+        low.data.transform(Matrix.Diagonal((1.0, FRAME_D / (hi2.y - lo2.y), 1.0, 1.0)))   # flattened before, the bake smeared)
+        low.data.update()
     bpy.context.view_layer.update()
     dg = bpy.context.evaluated_depsgraph_get()
     lo, hi, _ = F.bounds(low)
