@@ -2172,6 +2172,33 @@ static int section_go(int n, const char* label) {
 // (a top-level section: its statements run only when section_go says so; a failure before it stops main as SECTION did)
 #define SECTION_BLOCK(n, label) if (const int sg_ = section_go(n, label); sg_ == SG_STOP) return g_fail; else if (sg_ == SG_RUN)
 
+// REACTION MASS'S OLD PLACES, LOADED: a v0.1.22 save's ten put-right volumes, whose named places are gone, are taken home to their
+// chapter's shelf (the re-laid house's path, relaid_rehome): none set loose, the ten still put right
+static void reaction_mass_old_places() {
+    const std::vector<unsigned char> old = stuck_file(MM_PROJECT_DIR "/../tests/fixtures/saves/v0122_reaction_mass.sav");
+    CHECK(old.size() > 1000);
+    if (old.size() <= 1000) return;
+    CHECK(load_scene() && bliss_deserialize_now(old.data(), int(old.size())) != 0);
+    g_pl = E("Librarian");
+    const SaveLoadReport r = save_after_load(5);
+    ticks(3);                                              // (a slot's verdict is the next tick's)
+    int home = 0, loose = 0;
+    for (int v = 1; v <= 10; ++v) {
+        char id[96];
+        std::snprintf(id, sizeof(id), "reaction-mass-1-01-paradise-lost-1.v%d", v);
+        const int e = item_named(id);
+        const ItemState* it = e >= 0 ? I(e) : nullptr;
+        if (!it) continue;
+        if (it->mode == IM_SLOTTED && it->slot >= 0 && S(it->slot) && S(it->slot)->status == SLOT_CORRECT) ++home;
+        if (it->mode == IM_LOOSE || it->mode == IM_FALLING) ++loose;
+    }
+    std::printf("reaction mass's old places: %d of 10 home on their shelf, %d loose; the load set %d loose, put right %d -> %d\n", home, loose,
+                r.loosened, r.correct_before, r.correct_after);
+    CHECK_EQ(home, 10);
+    CHECK_EQ(loose, 0);
+    CHECK_EQ(r.loosened, 0);
+}
+
 int main() {
     std::setvbuf(stdout, nullptr, _IONBF, 0);
     slice_watchdog_start();
@@ -2420,9 +2447,36 @@ int main() {
         std::printf("mm_slice: %d checks, %d failed\n", g_checks, g_fail);
         return g_fail;
     }
+    // REACTION MASS'S OLD PLACES (v0.1.22 laid each volume a named place, "id:<volume>", saved as "slot:id:<volume>"; its chapter
+    // cases are shelves now, runs reaction-mass.P-C): MM_SLICE_MAKE_RM_FIXTURE=<path> writes a save with ten of Baldr's volumes
+    // put right, from a build whose scene still has the named places (tests/fixtures/saves/v0122_reaction_mass.txt)
+    if (const char* mk = std::getenv("MM_SLICE_MAKE_RM_FIXTURE"); mk && *mk) {
+        CHECK(load_scene());
+        g_pl = E("Librarian");
+        ticks(10);
+        int put = 0;
+        for (int v = 1; v <= 10; ++v) {
+            char id[96];
+            std::snprintf(id, sizeof(id), "reaction-mass-1-01-paradise-lost-1.v%d", v);
+            put += shelve_one(id, false) ? 1 : 0;
+        }
+        ticks(5);
+        const int len = game::world_serialize();
+        CHECK(put == 10 && len > 0);
+        if (FILE* f = len > 0 ? std::fopen(mk, "wb") : nullptr) { std::fwrite(game::world_serialized(), 1, size_t(len), f); std::fclose(f); }
+        std::printf("reaction mass fixture: %d of Baldr's volumes put right, %d bytes to %s\nmm_slice: %d checks, %d failed\n", put, len, mk,
+                    g_checks, g_fail);
+        return g_fail;
+    }
+    if (const char* ro = std::getenv("MM_SLICE_RM_OLD_ONLY"); ro && *ro == '1') {     // (Reaction Mass's v0.1.22 fixture alone)
+        reaction_mass_old_places();
+        std::printf("mm_slice: %d checks, %d failed\n", g_checks, g_fail);
+        return g_fail;
+    }
     if (const char* os = std::getenv("MM_SLICE_OLD_SAVES_ONLY"); os && *os == '1') {   // (old saves alone: seconds, not a run)
         old_saves_load();
         flett_gallery_reseat();
+        reaction_mass_old_places();
         std::printf("mm_slice: %d checks, %d failed\n", g_checks, g_fail);
         return g_fail;
     }
@@ -2453,6 +2507,41 @@ int main() {
         const unsigned renders = T.mesh >= 0 ? game::W_comps().instance_count(u32(T.mesh)) : 0;
         std::printf("scene budget: %u of %d renders (%u %%)\n", renders, SCENE_RENDERS, renders * 100 / SCENE_RENDERS);
         CHECK(renders * 10 <= unsigned(SCENE_RENDERS) * 9);
+        // EVERY PLACE ON A BOOKCASE IS ON A RUN (v0.1.22, Reaction Mass: its cases' 953 places were each a named place with no run,
+        // so Mark Shelf, reading along the row and the shelf's order had nothing to go by -- "Mark Shelf finds no shelf"): a
+        // slot standing on a bookcase, counting toward a room, has a run. And a room the catalogue homes books in has slots
+        {
+            auto& comps = game::W_comps();
+            const Catalog& cat = catalog();
+            const int f_mesh = [&] { const bliss::ComponentTypeDef& td = comps.type(u32(T.mesh));
+                for (u32 i = 0; i < td.field_count; ++i) if (td.fields[i].name && !std::strcmp(td.fields[i].name, "mesh")) return int(i);
+                return -1; }();
+            std::vector<int> per_room(size_t(cat.room_count), 0), books_in(size_t(cat.room_count), 0);
+            int runless = 0, runless_rm = 0;   // (the house's count printed; Reaction Mass's must be 0. Flett's year places: game core's)
+            for (u32 i = 0, n = comps.instance_count(u32(T.slot)); i < n; ++i) {
+                const int e = comps.instance_entity(u32(T.slot), i);
+                const auto* s = static_cast<const SlotState*>(comps.instance_state(u32(T.slot), i));
+                if (s->room_idx >= 0 && s->room_idx < cat.room_count) ++per_room[size_t(s->room_idx)];
+                if (s->room_idx < 0 || s->run_name >= 0) continue;
+                const int pe = game::W_entities().parent(e);
+                const char* mesh = pe >= 0 && f_mesh >= 0 && comps.has(u32(T.mesh), pe)
+                    ? game::W_table().get_str(u32(comps.get_field(u32(T.mesh), pe, u32(f_mesh)))) : "";
+                if (std::strncmp(mesh ? mesh : "", "SM_Bookcase", 11)) continue;
+                if (runless < 5) std::printf("  (a place on a bookcase with no run: %s, under %s, %s)\n", object_name(e), object_name(pe),
+                                             cat.rooms[s->room_idx].id);
+                ++runless;
+                runless_rm += !std::strcmp(cat.rooms[s->room_idx].id, "reaction-mass");
+            }
+            for (int i = 0; i < cat.item_count; ++i)
+                if (cat.items[i].is_book && cat.items[i].home_room >= 0 && cat.items[i].home_room < cat.room_count) ++books_in[size_t(cat.items[i].home_room)];
+            int bare = 0;
+            for (int r = 0; r < cat.room_count; ++r)
+                if (!cat.rooms[r].test && books_in[size_t(r)] > 0 && per_room[size_t(r)] == 0) { std::printf("  (%s: %d books, no slot)\n", cat.rooms[r].id, books_in[size_t(r)]); ++bare; }
+            std::printf("slots: %d places on bookcases with no run (%d in Reaction Mass); %d rooms with books and no slot\n", runless,
+                        runless_rm, bare);
+            CHECK_EQ(runless_rm, 0);
+            CHECK_EQ(bare, 0);
+        }
         // EVERY HULL COLLIDER HAS ITS HULL (physics, 2026-11-28: the ConvexHull pool of 512 refused 299 of 811 hulls when the
         // scene was authored, silently; each read as its box, and the Catalogue Hall's grand-stair ramp was a solid 3 m block)
         {

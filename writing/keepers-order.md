@@ -200,7 +200,11 @@ Respect rule: living faiths only at Stratum 0 and only with a historian's care
 | 8.20 | Lyric poetry | | reading-room |
 | 8.30 | Drama | play texts | reading-room |
 | 8.40 | Novels and romances | | reading-room |
-| 8.41 | Reaction Mass | one novel, still being written; its own room | reaction-mass |
+| 8.41 | Reaction Mass: Baldr | one novel, still being written; its own room. A part a division, a chapter a case | reaction-mass |
+| 8.42 | Reaction Mass: Skadi | | reaction-mass |
+| 8.43 | Reaction Mass: Loki | | reaction-mass |
+| 8.44 | Reaction Mass: Mímir | | reaction-mass |
+| 8.45 | Reaction Mass: Fallen | | reaction-mass |
 | 8.50 | Tales and fables | literary (cf. 3.50) | reading-room |
 | 8.60 | Satire and comedy | | reading-room |
 | 8.70 | Essays, commonplace books and table-talk | | reading-room |

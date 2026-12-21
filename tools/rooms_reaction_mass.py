@@ -3,8 +3,10 @@ art/layouts/reaction-mass.json (generated from the approved plan, 2026-12-19).
 
 A half-octagon hub and five wings, one per part of the novel (Baldr, Skadi, Loki, Mimir, Fallen), each a hallway with that
 part's portrait at its end (Fallen: an empty frame). ONE CASE PER CHAPTER (22): each case holds that chapter's volumes,
-in order, each at its own home slot (rule id:<volume>; one rule would home every chapter along one run, author_slice's
-ONE RULE, ONE RUN). The chapters not yet written are `unwritten` volumes: no text, shown as shifting symbols. In the hub,
+on shelves like every other room's: each PART is a division (Baldr 8.41 ... Fallen 8.45) and one shelf, rule
+shelf:reaction-mass/0/*/8.4P and run reaction-mass.P across its chapter cases in volume order (ONE RULE, ONE RUN), and each
+chapter case has exactly as many places as its chapter has volumes, so in run order each chapter fills its own case and the
+next begins on the next. Mark Shelf, the gold outline, reading along the row and the room's count work as everywhere. The chapters not yet written are `unwritten` volumes: no text, shown as shifting symbols. In the hub,
 the pedestal with the room's one engraved note (the-unfinished-shelves).
 
 The door: the back of the Vestibule's porter's alcove, where the bedroom's door stood before rooms_bedroom moves it to the
@@ -61,6 +63,11 @@ def build(S, R, bays, slots, books, special):
             by_ch.setdefault(ch, []).append(b)
     for ch in by_ch:
         by_ch[ch].sort(key=lambda b: (int((b.get('set') or {}).get('index', 0)), b['id']))
+    # the run's order before each chapter (a part's chapters, one after another)
+    before, at = {}, {}
+    for (pn, cn) in sorted(by_ch):
+        before[(pn, cn)] = at.get(pn, 0)
+        at[pn] = at.get(pn, 0) + len(by_ch[(pn, cn)])
     # each chapter case: "chapter case: <part> <n>: <title> (...)" (the generated layout's note)
     filled = 0
     for i, p in enumerate(R.L['pieces']):
@@ -79,7 +86,9 @@ def build(S, R, bays, slots, books, special):
             raise SystemExit(f'{ROOM}: {part} {n} has {len(vols)} volumes and {len(places)} places: {len(vols) - len(places)} without a home')
         for k, (b, (row, sp)) in enumerate(zip(vols, places)):
             S.obj(f'{part} {ROMAN[n]} {k + 1}', (sp[0], row['top'], sp[2]),
-                  {'MMSlot': {'rule': f"id:{b['id']}", 'radius': round(row['slot_pitch'] * 0.6, 3)}}, parent=ref, yaw=0)
+                  {'MMSlot': {'rule': f"shelf:{ROOM}/0/*/8.{40 + PART_N[part]}", 'run': f'{ROOM}.{PART_N[part]}',
+                              'order': before[(PART_N[part], n)] + k,
+                              'radius': round(row['slot_pitch'] * 0.6, 3)}}, parent=ref, yaw=0)
             filled += 1
     print(f'  {ROOM}: {filled} volumes homed in their chapters\' cases')
     # the pedestal and its engraved note (it starts in place: an engraving is not part of the mess)
