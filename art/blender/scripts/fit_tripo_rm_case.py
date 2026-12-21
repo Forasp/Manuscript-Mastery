@@ -32,7 +32,7 @@ LETTER = argv[1]
 TRIS = int(argv[2]) if len(argv) > 2 and argv[2].isdigit() else 6000
 BAY = os.environ.get('RM_BAY', 'rm_hollow')  # the kit bay inside: rm_hollow (bottom and top boards; SM_RM_Shelves_2..6 add the rows)
 NAME = f'SM_RM_Bookcase_{LETTER}'
-HALF = 0.64                          # the frame's half width at most
+HALF = {'E': 0.525}.get(LETTER[0], 0.64)   # the frame's half width at most (E: flush with its stiles, its hinge arms off)
 SIDES = LETTER[0] == 'E'             # E's hinge arms run back along its sides outside the kit's (1.7-1.9 m up) and read as
                                      # floating pale bars through a hollow case: its sides behind the front are the kit's alone
 
