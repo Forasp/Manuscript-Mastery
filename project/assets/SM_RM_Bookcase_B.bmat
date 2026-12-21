@@ -13,12 +13,12 @@
   "metallic": 1.0,
   "occlusion_strength": 1.0,
   "emissive": [
-    0.0,
-    0.0,
-    0.0
+    1.0,
+    1.0,
+    1.0
   ],
-  "emissive_strength": 1.0,
-  "emissive_map": "",
+  "emissive_strength": 0.42,
+  "emissive_map": "KIT_MM_SM_RM_Bookcase_B_Baked_emissive.png",
   "uv_scale": [
     1,
     1

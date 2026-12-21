@@ -2,7 +2,7 @@
 # SPDX-FileCopyrightText: 2026 Forasp
 """The Reaction Mass pieces' heavily worn look, painted over the as-generated one (2026-12-21).
 
-    blender -b --factory-startup -P art/blender/scripts/paint_rm_worn.py -- <as-generated src.glb> <plain.glb> <name> case|frame|rib|door|pedestal [--bake|--kept]
+    blender -b --factory-startup -P art/blender/scripts/paint_rm_worn.py -- <as-generated src.glb> <plain.glb> <name> case|frame|rib|door|pedestal [--bake|--kept|--glow]
 
 Tripo's own "heavily worn" pass came out flatter than its first one, so the wear is painted here, on the plain piece's
 mesh and UVs, from its as-generated maps: paint chipped to bare metal along the real edges and in patches (a rust rim
@@ -11,7 +11,8 @@ and hand height. The edges and recesses come from the Tripo high mesh's curvatur
 the piece's faces (not in UV space), so nothing breaks at a UV seam. No light is painted in (no AO: the recess mask only
 places dirt). --bake first bakes the as-generated maps onto the piece (a piece whose only look is this one: the door, the
 pedestal). --kept paints the opposite, a well-kept one (the cases' _Clean): the same paint, metal and lit strips with most
-of the grime and rust taken off, and light wear left on the edges. Writes art/textures/baked/<name>_basecolor.png and _orm.png; tools/rm_materials.py takes them from there."""
+of the grime and rust taken off, and light wear left on the edges. --glow (name: the plain case) writes its lit strips' and lamps' emissive maps, one per look:
+<name>_emissive as generated (dirt dims it), _Worn_emissive dimmer and patchy, _Clean_emissive even. Writes art/textures/baked/<name>_basecolor.png and _orm.png; tools/rm_materials.py takes them from there."""
 import os
 import sys
 import zlib
@@ -26,6 +27,9 @@ if BAKE:
 KEPT = '--kept' in sys.argv
 if KEPT:
     sys.argv.remove('--kept')
+GLOW = '--glow' in sys.argv
+if GLOW:
+    sys.argv.remove('--glow')
 import bake_rm_wear as W              # noqa: E402  (reads the same four arguments)
 import mm_common as mm                # noqa: E402
 
@@ -72,11 +76,11 @@ def load(kind):
     return a
 
 
-def save(a, kind):
-    im = mm._new_image(f'{NAME}_{kind}_w', N, 'Non-Color')
+def save(a, kind, look=''):
+    im = mm._new_image(f'{NAME}{look}_{kind}_w', N, 'Non-Color')
     p = np.ones((N, N, 4), np.float32); p[..., :3] = a.clip(0, 1)
     im.pixels.foreach_set(p.ravel())
-    im.filepath_raw = os.path.join(mm.BAKED, f'{NAME}_{kind}.png'); im.file_format = 'PNG'; im.save()
+    im.filepath_raw = os.path.join(mm.BAKED, f'{NAME}{look}_{kind}.png'); im.file_format = 'PNG'; im.save()
 
 
 # ------------------------------------------------------------------------- noise, blur --
@@ -194,6 +198,34 @@ def scratches(shape, bands, count):
     return g
 
 
+CYAN, AMBER = np.array([0.20, 0.85, 0.80]), np.array([1.0, 0.58, 0.18])
+
+
+def glow_maps(base, pos, nrm, z, ok):
+    """The cases' lights by their colour (and, for B's pale lamps, their place) -> an emissive map per look."""
+    r, g, b = base[..., 0], base[..., 1], base[..., 2]
+    mx, mn = base.max(-1), base.min(-1); sat = (mx - mn) / np.maximum(mx, 1e-3)
+    x, y = np.abs(pos[..., 0]), pos[..., 1]
+    cyan = (b > r * 1.35) & (g > r * 1.35) & (mx > 0.30) & (sat > 0.30)
+    amber = (r > b * 1.7) & (g > r * 0.55) & (g > b * 1.2) & (mx > 0.42) & (z > 1.9)          # (their amber is all in the hoods)
+    if PLAIN[-1] == 'B':
+        amber = (r > b * 1.18) & (g > r * 0.72) & (mx > 0.60) & (z > 1.75) & (z < 2.15) & (x > 0.40)
+    out = {}
+    for k, m in (('cyan', cyan), ('amber', amber)):
+        out[k] = step(blur((m & ok).astype(float), 2), 0.42, 0.75)          # (specks of the colour elsewhere drop out)
+    lum = np.zeros_like(mx)
+    for k, col in (('cyan', CYAN), ('amber', AMBER)):
+        s = out[k] > 0.5
+        print('KEEP', NAME, k, 'texels', int(s.sum()), *(('x', np.round(np.percentile(pos[s][:, 0], (2, 50, 98)), 2), 'z', np.round(np.percentile(z[s], (2, 50, 98)), 2)) if s.any() else ()), flush=True)
+        if s.any():
+            lum = np.where(s, (mx / np.percentile(mx[s], 85)).clip(0, 1), lum)
+    col = out['cyan'][..., None] * CYAN + out['amber'][..., None] * AMBER
+    patch = step(fbm(pos, 0.06, 211), 0.38, 0.62)
+    save((col * (0.15 + 0.85 * lum ** 1.5)[..., None]).astype(np.float32), 'emissive')
+    for look, k in (('_Worn', (0.10 + 0.75 * patch) * (0.1 + 0.9 * lum ** 2)), ('_Clean', 0.80 + 0.20 * lum)):
+        save((col * k[..., None]).astype(np.float32), 'emissive', look)
+
+
 def mix(a, col, m):
     return a * (1 - m[..., None]) + np.asarray(col, float) * m[..., None]
 
@@ -212,6 +244,11 @@ def main():
     bm = bmesh.new(); bm.from_mesh(src.data); bmesh.ops.remove_doubles(bm, verts=bm.verts[:], dist=1e-5); bm.to_mesh(src.data); bm.free()
     pos = emit_bake(low, None, 'position').astype(float)
     nrm = emit_bake(low, None, 'normal').astype(float)
+    if GLOW:
+        ok = np.abs(nrm).sum(-1) > 0.1
+        glow_maps(base, pos, nrm, pos[..., 2], ok)
+        print('RM_GLOW', NAME, flush=True)
+        return
     cur = emit_bake(low, src, 'curve')[..., 0].astype(float)
     ok = (np.abs(nrm).sum(-1) > 0.1)
     hit = ok & (cur > 0)
