@@ -3,14 +3,18 @@
 # SPDX-FileCopyrightText: 2026 Forasp
 """The Reaction Mass pieces' materials, after tools/import_kit.py (2026-12-21: the room's download held to ~30 MB).
 
-1. Wear versions as materials, not meshes: each heavily worn / near-pristine pass of a case, the portrait frame and the
-   buttress is baked onto its plain piece's own mesh and UVs (art/blender/scripts/bake_rm_wear.py). Here it becomes
+1. Wear versions as materials, not meshes: on a case's, the portrait frame's and the buttress's own mesh and UVs, the
+   near-pristine look is baked from Tripo's pass (art/blender/scripts/bake_rm_wear.py) and the heavily worn one painted
+   over the as-generated look (art/blender/scripts/paint_rm_worn.py). Here each it becomes
    <name>.bmat: the plain piece's material with its own base colour (JPEG, as the importer writes them) and its own ORM,
    the plain one's normal map shared. A placement names it in MeshRenderer.material on the plain mesh's main part.
 2. Every Reaction Mass Tripo set's ORM (cases, frame, buttress, door, pedestal, the volumes' masters) at 512 px, PNG,
    R = 255 (no AO): roughness and metal need no more on these; normals stay 1024.
 3. SM_RM_Bookcase_E_Clean: Tripo's near-pristine pass paints E's bolts and pins cream; they are repainted to the
    surrounding clean gunmetal before its base colour is written.
+
+4. The door and the pedestal (one of each in the room) have the heavily worn look alone, painted the same way: their own
+   maps are written over the import's.
 
     python tools/rm_materials.py           # write them
     python tools/rm_materials.py --check   # exit 1 if any is missing or stale
@@ -31,6 +35,7 @@ ORM_PX = 512
 BASE_Q = 88                              # mesh_compiler's own --base-quality
 WEAR = [(f'SM_RM_Bookcase_{L}{w}', f'SM_RM_Bookcase_{L}') for L in 'ABCDE' for w in ('_Worn', '_Clean')] + \
        [(f'SM_RM_{p}{w}', f'SM_RM_{p}') for p in ('PortraitFrame_T', 'WallRib_T') for w in ('_Worn', '_Clean')]
+SINGLE = ['SM_RM_Door_D1_T', 'SM_RM_Pedestal_T']
 REPAINT = {'SM_RM_Bookcase_E_Clean'}
 
 
@@ -74,7 +79,7 @@ def main():
             print(f'{name}: missing its plain material or its bake'); bad += 1; continue
         m = json.load(open(pb, encoding='utf-8'))
         base_f, orm_f = f'KIT_MM_{name}_Baked_base.jpg', f'KIT_MM_{name}_Baked_orm.png'
-        want = dict(m, base_map=base_f, orm_map=orm_f, source=f'{name} (bake_rm_wear.py on {plain}\'s mesh)')
+        want = dict(m, base_map=base_f, orm_map=orm_f, source=f'{name} (on {plain}\'s mesh)')
         bp = os.path.join(ASSETS, name + '.bmat')
         if a.check:
             if not os.path.exists(bp) or json.load(open(bp, encoding='utf-8')) != want or \
@@ -88,6 +93,19 @@ def main():
         im.save(os.path.join(ASSETS, base_f), 'JPEG', quality=BASE_Q)
         orm_512(orm, os.path.join(ASSETS, orm_f))
         open(bp, 'w', encoding='utf-8', newline='\n').write(json.dumps(want, indent=2) + '\n')
+    # 4. the single-look pieces
+    for name in SINGLE:
+        src = {k: os.path.join(BAKED, f'{name}_{k}.png') for k in ('basecolor', 'orm', 'normal')}
+        if not all(os.path.exists(p) for p in src.values()):
+            print(f'{name}: missing its bake'); bad += 1; continue
+        kit = os.path.join(ASSETS, f'KIT_MM_{name}_Baked_')
+        if a.check:
+            if np.abs(np.asarray(Image.open(kit + 'base.jpg').convert('RGB'), float) - np.asarray(Image.open(src['basecolor']).convert('RGB'), float)).mean() > 6:
+                print(f'{name}: stale'); bad += 1
+            continue
+        Image.open(src['basecolor']).convert('RGB').save(kit + 'base.jpg', 'JPEG', quality=BASE_Q)
+        orm_512(src['orm'], kit + 'orm.png')
+        Image.open(src['normal']).convert('RGB').save(kit + 'normal.png', optimize=True)
     # 2. every Tripo set's ORM at 512
     for f in sorted(glob.glob(os.path.join(ASSETS, 'KIT_MM_SM_RM_*_Baked_orm.png')) + glob.glob(os.path.join(ASSETS, 'KIT_MM_SM_Vol_X_*_Baked_orm.png'))):
         if max(Image.open(f).size) > ORM_PX:

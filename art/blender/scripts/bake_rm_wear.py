@@ -2,9 +2,9 @@
 # SPDX-FileCopyrightText: 2026 Forasp
 """A Reaction Mass piece's wear version as a re-texture of its plain mesh (2026-12-21).
 
-    blender -b --factory-startup -P art/blender/scripts/bake_rm_wear.py -- <wear src.glb> <plain.glb> <name> case|frame|rib
+    blender -b --factory-startup -P art/blender/scripts/bake_rm_wear.py -- <wear src.glb> <plain.glb> <name> case|frame|rib|door|pedestal
 
-Tripo's texture passes (heavily worn, near-pristine) keep the model's geometry, so a wear version needs no mesh of its
+Tripo's near-pristine texture pass keeps the model's geometry (the heavily worn look is painted: paint_rm_worn.py), so a wear version needs no mesh of its
 own: the pass is baked from its Tripo model, placed exactly as the plain fit placed the plain one (fit_tripo_rm_case.py /
 fit_tripo_rm_piece.py), onto the plain piece's own low mesh and UVs (its baked part only; a buttress's lowest segment,
 the four sharing UVs). Writes art/textures/baked/<name>_basecolor / _orm (and _normal, unused: the plain one's is
@@ -40,13 +40,17 @@ def place(src):
     elif KIND == 'rib':
         src.data.transform(Matrix.Translation(-Vector(((lo.x + hi.x) / 2, hi.y, lo.z))))
         src.data.transform(Matrix.Diagonal((0.3 / (hi.x - lo.x), 0.36 / (hi.y - lo.y), 1.5 / (hi.z - lo.z), 1.0)))
+    elif KIND == 'door':
+        src.data.transform(Matrix.Translation(-Vector((lo.x, (lo.y + hi.y) / 2, lo.z))))
+        src.data.transform(Matrix.Diagonal((1.19 / (hi.x - lo.x), 0.08 / (hi.y - lo.y), 2.39 / (hi.z - lo.z), 1.0)))
+    elif KIND == 'pedestal':
+        src.data.transform(Matrix.Translation(-Vector(((lo.x + hi.x) / 2, (lo.y + hi.y) / 2, lo.z))))
+        src.data.transform(Matrix.Scale(1.12 / (hi.z - lo.z), 4))
     src.data.update()
 
 
-def main():
-    mm.reset_scene()
-    src = F.import_src()
-    place(src)
+def low_of():
+    """The plain piece's baked part alone, at the origin, its UVs as exported."""
     before = set(bpy.data.objects)
     bpy.ops.import_scene.gltf(filepath=PLAIN)
     low = next(o for o in bpy.data.objects if o not in before and o.type == 'MESH'
@@ -59,8 +63,17 @@ def main():
     bmesh.ops.delete(bm, geom=kill, context='FACES')
     bm.to_mesh(low.data); bm.free()
     low.name = NAME
+    return low
+
+
+def main():
+    mm.reset_scene()
+    src = F.import_src()
+    place(src)
+    low = low_of()
     F.bake_from(src, low, NAME, keep_uv=True)
     print('RM_WEAR', NAME, mm.tri_count(low), flush=True)
 
 
-main()
+if __name__ == '__main__':
+    main()
