@@ -2,7 +2,8 @@
 // them; the gallery wall where the rails stopped short), before and after, the same camera. Headless Edge only, no
 // pointer lock (stub, ?nolock=1).
 //
-//   node tests/e2e_trim_shots.js --label before|after [--web build/web/bliss] [--shots <dir>]
+//   node tests/e2e_trim_shots.js --label before|after [--web build/web/bliss] [--shots <dir>] [--views <file>]
+// --views: a JSON list of [name, x, y, z, yaw, pitch] in place of the ones below (one stand per room, for a contact sheet).
 // Shots: build/review-shots/trim252/<label>/<view>.png.
 'use strict';
 const fs = require('fs');
@@ -22,6 +23,9 @@ const VIEWS = [
   ['windows_wide', -0.3, 4.0, 180, -16],
   ['gallery', -2.0, -3.0, 45, -22],          // the west stair and mezzanine, the north-west corner, the galleries
   ['gallery_b', -1.0, -4.5, 35, -20],
+  ['door', 0.0, 1.0, 180, -8],               // the great door, the 3 m course running on over it
+  ['corner_sw', -1.0, -1.0, 142, -20],       // the south-east and south-west corners: the bands turn them
+  ['corner_se', 1.0, -1.0, -142, -20],
   ['east', -2.0, 0.0, -90, -18],             // the east wall: the clerestory, the gallery's end at y -4
   ['north', 0.0, -5.0, 0, -18],              // the north wall: the two portals, the galleries' ends
   // Reaction Mass (engine x 8000): its walls lose the baked bands with every tall wall; it gets no trim piece (a look of its own)
@@ -41,9 +45,12 @@ const VIEWS = [
     const pl = (await game.ids(page, ['Librarian'])).Librarian;
     await game.cmd(page, OP.PLACE, pl, -1);                    // nothing held in the shots
     await game.frames(page, 20);
-    for (const [name, x, z, yaw, pitch] of VIEWS) {
-      await game.cmd(page, OP.GOTO, pl, Math.round(x * 1000), 0, Math.round(z * 1000));
+    const list = L.arg('views', '');
+    const views = list ? JSON.parse(fs.readFileSync(list, 'utf8')) : VIEWS.map(([n, x, z, a, p]) => [n, x, 0, z, a, p]);
+    for (const [name, x, y, z, yaw, pitch] of views) {
+      await game.cmd(page, OP.GOTO, pl, Math.round(x * 1000), Math.round(y * 1000), Math.round(z * 1000));
       await game.frames(page, 40);
+      if (list) await page.waitForTimeout(5000);               // a far room wakes and its maps load
       await page.evaluate(([y, q]) => Module._mm_debug_look(y, q), [Math.round(yaw * Math.PI / 180 * 1000), Math.round(pitch * Math.PI / 180 * 1000)]);
       await game.frames(page, 20);
       await page.waitForTimeout(1500);
