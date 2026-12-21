@@ -572,7 +572,7 @@ int row_frame_at(int slot, Vec3fp* local, int* case_out) {
     auto& comps = game::W_comps();
     auto& ents = game::W_entities();
     const SlotState* hs = state_of<SlotState>(T.slot, slot);
-    if (!hs || hs->row_puzzle >= 500) return -1;          // (a puzzle's row: its order is to be found, not outlined)
+    if (!hs) return -1;                                    // (a puzzle's row too: every held book lights its row, 2026-11-27)
     const int cs = ents.parent(slot);
     if (cs <= 0 || T.mesh < 0 || !comps.has(u32(T.mesh), cs)) return -1;
     const char* mesh = game::W_table().get_str(u32(comps.get_field(u32(T.mesh), cs, 0)));

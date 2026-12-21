@@ -443,7 +443,7 @@ static const FieldDef SLOT_FIELDS[] = {
     { "radius", UM(200), UM(10), UM(5000), UM(10) },
     // (FP-11: the space a slot has; 0 none -- tools/author_slice.py writes them from the case's rows)
     { "clear_h", 0, 0, UM(5000), UM(1) }, { "clear_w", 0, 0, UM(5000), UM(1) }, { "clear_d", 0, 0, UM(5000), UM(1) },
-    { "row_puzzle", 0, 0, 1000, 1000 },          // APPENDED: a row whose order is a puzzle (no Mark, outline or reading along)
+    { "row_puzzle", 0, 0, 1000, 1000 },          // APPENDED: a row whose order is a puzzle (no Mark, no reading along)
 };
 static const FieldDef ROOM_FIELDS[] = {
     { "room_id", 0, 0, 0, 0, bliss::FIELD_STRING },

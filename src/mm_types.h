@@ -164,8 +164,8 @@ struct SlotState {
     // height above the board, its depth from the front edge, and (a cubby) its width; 0 = no limit (a named place). Written
     // by tools/author_slice.py from the case's rows; slot_fits (mm_hands.cpp) compares a book with them
     i32 clear_h = 0, clear_w = 0, clear_d = 0;
-    // (APPENDED) 0/1000: A ROW WHOSE ORDER IS A PUZZLE (the Register Case's numbered compartments, Wen's five threads): no Mark Shelf,
-    // no row outline, no reading along it. Every other slot with a run is in a shelf row, whatever its rule (slot_in_row)
+    // (APPENDED) 0/1000: A ROW WHOSE ORDER IS A PUZZLE (the Register Case's numbered compartments, Wen's five threads): no Mark Shelf
+    // and no reading along it; its outline shows, as every held book's does. Every other slot with a run is in a shelf row, whatever its rule (slot_in_row)
     i32 row_puzzle = 0;
     // ---- RUNTIME ----
     SERIALIZED_REF i32 occupant = -1;
