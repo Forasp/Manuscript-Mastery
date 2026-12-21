@@ -299,6 +299,54 @@ static void play_check() {
         play::held("");
         play::prompt("", -1.f);
     }
+    // ---- A BOOK OPEN: ITS KEY PLATE ON THE EDGE, THE CAPTIONS BETWEEN IT AND THE BOOK, never over the pages (fp-tests' picture: "[a boon,
+    //      given]" over the open book's lower edge). The held book is raised as much as a line of speech needs, and no more ----
+    {
+        game::DocviewLayoutDef L;
+        L.name = "slice_held_test"; L.kind = game::DOCVIEW_SPREAD; L.image = "";
+        L.image_w = 1000.f; L.image_h = 700.f;
+        const float r0[4] = { 60, 60, 400, 580 }, r1[4] = { 540, 60, 400, 580 };
+        for (int q = 0; q < 4; ++q) { L.rect[0][q] = r0[q]; L.rect[1][q] = r1[q]; }
+        L.fit = game::DOCVIEW_FIT_HELD;
+        L.hold = 0.8f;                                     // (a tall book: the default size, nothing left under it)
+        CHECK(game::world_docview_define(L));
+        static const float VIEWS[2][2] = { { 1920.f, 1080.f }, { 1280.f, 720.f } };
+        for (const auto& vp : VIEWS) {
+            bliss_set_viewport(vp[0], vp[1], 1.f);
+            bliss_ui_draw_list();                          // (the layers laid out at this size before the first measure)
+            CHECK(game::world_docview_open("slice_held_test", "Words of a test page.", 0));
+            float lift = 0.f, worst = 1e9f;
+            for (int f = 0; f < 120; ++f) {                // (four seconds: the book breathes)
+                bliss_frame(33.0);                         // (the book placed, raised as last asked; the game's own frame reads nothing open)
+                bliss_ui_draw_list();
+                play::reading_keys("[X] next page   [F] close");
+                play::frame(33.f, true, false);
+                game::DocviewPlacement pl;
+                float ex[3];
+                menu::play_begin(ex); menu::play_end();
+                const float* q = play::debug_plate();
+                const float tall = 1080.f + 2.f * ex[1], top = -ex[1], foot = top + play::captions_band() * tall;
+                if (f > 20 && game::world_docview_placement(pl)) {
+                    const float book = (pl.rect[1] + pl.rect[3]) / ex[2] + top;        // the book's lower edge, in the design
+                    const float line = (32.f * 1.28f + 30.f) * tall / 1080.f;
+                    worst = std::fmin(worst, foot - line - book);                       // room under the book for a line of speech
+                    CHECK(foot <= q[1] && foot >= q[1] - 30.f);                         // the captions' foot just over the plate
+                    CHECK(q[1] + q[3] >= 1080.f + ex[1] - 20.f);                        // the plate on the edge
+                }
+                lift = play::reading_lift();
+            }
+            std::printf("play, a book open at %.0fx%.0f: the plate's top %.0f, the captions' foot %.0f, the book raised %.3f, the least room under it for a line %.1f\n",
+                        vp[0], vp[1], play::debug_plate()[1], play::captions_band() * 1080.f, lift, worst);
+            CHECK(worst >= -2.f);                          // never a caption line over the pages (a pixel or two of the book's sway)
+            CHECK(lift < 0.2f);
+            game::world_docview_close();
+            play::reading_keys("");
+            play::frame(16.f, true, false);
+            bliss_frame(16.0);
+            CHECK(play::reading_lift() == 0.f);            // (closed: the next book is held where its layout puts it)
+        }
+        bliss_set_viewport(1280.f, 720.f, 1.f);
+    }
     // ---- THE QUICK SAVE KEY (the soak: 5 over the pause card did nothing and said nothing; the input frame now calls this anywhere,
     //      the browser checks the card): it saves, and says so ----
     {

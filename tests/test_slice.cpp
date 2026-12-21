@@ -63,6 +63,7 @@ void bliss_set_physics_model(int m);
 int bliss_set_cap(const char* name, int value);
 int bliss_object_count();
 void bliss_frame(double dt_ms);
+float* bliss_ui_draw_list();            // (lays the UI out at the viewport now)
 int bliss_serialize();
 const unsigned char* bliss_serialized();
 int bliss_deserialize_now(const unsigned char* data, int len);

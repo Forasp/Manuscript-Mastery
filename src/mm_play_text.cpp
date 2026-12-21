@@ -263,6 +263,23 @@ void draw_chips(const float extra[2]) {
     }
 }
 
+// A BOOK OPEN: THE CAPTIONS BETWEEN IT AND ITS KEY PLATE (the lead, 2026-12-20, from fp-tests' picture: "[a boon, given]" stood
+// over the open book's lower edge): their foot 6 px over the plate, never over the pages. Where the gap is short of a line of speech
+// (the project's speech caption, one line), the held book is raised that much (world_docview_lift), never past 0.2 of the screen;
+// the most it needed since it opened, so it does not bob with the book's breathing. Captions are accessibility: never hidden for it
+float g_read_band = -1.f, g_lift = 0.f;
+void reading_room(const float extra[3]) {
+    const float k = extra[2] > 0.f ? extra[2] : 1.f, top = -extra[1], tall = 1080.f + 2.f * extra[1];
+    const float foot = g_plate[1] - 6.f / k;               // 6 px over the plate
+    g_read_band = (foot - top) / tall;
+    game::DocviewPlacement pl;
+    if (!game::world_docview_placement(pl) || !pl.held) return;
+    const float line = (32.f * 1.28f + 30.f) * tall / 1080.f;   // one line of speech, its plate's padding with it, at this height
+    const float bob = 0.007f * tall;                       // (the book's breathing, a little more)
+    const float book_foot = (pl.rect[1] + pl.rect[3]) / k + top + g_lift * tall;   // where it stands unraised
+    const float need = (book_foot + bob - (foot - line)) / tall;
+    if (need > g_lift) { g_lift = std::fmin(need, 0.2f); game::world_docview_lift(g_lift); }
+}
 // QUIET: while something has the middle of the screen to itself (a room's name, large), the prompt fades out; its keys still work
 bool g_quiet = false;
 float g_prompt_a = 1.f;
@@ -387,6 +404,7 @@ void frame(float dt_ms, bool page, bool menu) {
     play_beside(beside);
     for (int k = 0; k < 3; ++k) g_screen[k] = extra[k];
     g_pill_foot = -1.f;
+    g_read_band = -1.f;
     if (!page) {
         if (!g_held.empty()) draw_held(extra);             // (first: on a narrow screen the chips and the cards stand under it)
         draw_chips(extra);
@@ -398,7 +416,9 @@ void frame(float dt_ms, bool page, bool menu) {
         // A BOOK HELD OPEN keeps the plate along the bottom edge, below the book, with the keys that apply now (the same plate, its
         // captions above it as in play); a full-screen menu over the book has its own keys
         draw_prompt(extra, g_read_keys, 1.f, false);      // (the held pill is not drawn over a book: the plate has the edge)
+        reading_room(extra);
     }
+    if (g_lift > 0.f && !game::world_docview_is_open()) { g_lift = 0.f; game::world_docview_lift(0.f); }   // (closed: the next held as laid out)
     if (!beside) draw_cards(page, menu, extra);           // (over a held book: the keys only, as before the plate the cards waited)
     play_end();
 }
@@ -406,6 +426,7 @@ const char* debug_text() { return g_said.c_str(); }
 const float* debug_plate() { return g_plate; }
 bool narrow_now() { return narrow(g_screen); }
 float captions_band() {          // the captions' foot, as a part of the screen's height: just above the tallest prompt plate
+    if (g_read_band > 0.f) return g_read_band;            // (a book open: between it and its key plate, reading_room)
     // (the prompt may stand above the held pill on the edge: the captions above both, held or not, so they never jump)
     const float top = -g_screen[1], bottom = 1080.f + g_screen[1],
                 plate_top = bottom - P_EDGE - plate_h(2, true) - P_STACK - P_PILL - 10.f;
@@ -414,6 +435,7 @@ float captions_band() {          // the captions' foot, as a part of the screen'
 }
 float debug_pill_foot() { return g_pill_foot; }
 const float* debug_pill() { return g_pill; }
+float reading_lift() { return g_lift; }
 int caps(const Cap** out) { *out = g_caps.data(); return int(g_caps.size()); }
 
 } // namespace play

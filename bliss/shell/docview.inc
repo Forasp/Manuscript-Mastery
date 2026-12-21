@@ -54,6 +54,7 @@ struct DocviewView {
     u32 rev[2] = { 0, 0 };              // each page's layout as docview_show last placed the spread on it
 };
 static DocviewView g_doc;
+static float g_doc_lift = 0.f;            // world_docview_lift: the held document raised, a fraction of the screen's height
 static std::string g_doc_mark_fmt = "%d / %d";              // world_docview_page_mark
 static u32 g_doc_opens = 0;                                  // views opened, so a drive sees its hook open another
 static game::DocviewEndFn g_doc_end_fn = nullptr;            // world_docview_on_end
@@ -132,11 +133,15 @@ bool world_docview_define(const DocviewLayoutDef& d) {
 
 bool world_docview_is_open() { return g_doc.open; }
 
-void world_docview_close() {
+static void docview_close_quiet() {               // (open's: one view replacing another keeps the lift)
     if (!g_doc.open) return;
     g_uisys.remove(g_doc.canvas);
     g_uisys.set_exclusive(g_doc.prev_exclusive >= 0 && g_uisys.valid(g_doc.prev_exclusive) ? g_doc.prev_exclusive : -1);
     g_doc = DocviewView{};
+}
+void world_docview_close() {
+    docview_close_quiet();
+    g_doc_lift = 0.f;                                 // (kept while one view replaces another, 0 again when the view closes)
 }
 
 static void docview_show() {
@@ -176,7 +181,7 @@ bool world_docview_open(const char* layout, const char* markup, int page) {
     docview_builtins();
     const int li = docview_find(layout && layout[0] ? layout : "spread");
     if (li < 0) return false;
-    world_docview_close();
+    docview_close_quiet();
     const DocviewLayout& L = g_doc_layouts[usize(li)];
     DocviewView v;
     v.layout = li;
@@ -377,6 +382,7 @@ int world_docview_drive() {
     return r;
 }
 
+void world_docview_lift(float frac) { g_doc_lift = frac < 0.f ? 0.f : frac > 0.2f ? 0.2f : frac; }
 // THE HANDS' HOOK: the image's rect as last laid out (UI px) and its grips on it
 bool world_docview_placement(DocviewPlacement& out) {
     out = DocviewPlacement{};
@@ -431,7 +437,9 @@ static void docview_frame(double dt_ms) {
         const float a = game::world_reduced_motion() ? 0.f : L.sway;
         const float bob = a * 0.006f * vh * float(std::sin(tau * g_doc.t / 4.6));          // breathing, ~4.6 s
         const float sway = a * 0.004f * vh * float(std::sin(tau * g_doc.t / 7.3 + 1.0));   // a slow drift, ~7.3 s
-        const float dx = sway / s, dy = (L.hold_y * vh + bob) / s;                          // screen px to the image's
+        // (raised by world_docview_lift, never past the screen's top: the document's top is at 0.5 + hold_y - half its height)
+        const float most = std::fmax(0.f, 0.5f + L.hold_y - 0.5f * s * L.ih / vh);
+        const float dx = sway / s, dy = ((L.hold_y - std::fmin(g_doc_lift, most)) * vh + bob) / s;   // screen px to the image's
         const float ox[4] = { -L.iw / 2 + dx, -L.ih / 2 + dy, -L.iw / 2 - dx, -L.ih / 2 - dy };
         const int f[4] = { UIF_OFFSET_L, UIF_OFFSET_T, UIF_OFFSET_R, UIF_OFFSET_B };
         for (int k = 0; k < 4; ++k)
