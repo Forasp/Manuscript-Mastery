@@ -49,6 +49,21 @@ def band_colliders(ob, coll, n=3):
                             (max(v.x for v in b), max(v.y for v in b), z1), coll)
 
 
+def weld(ob):
+    """Tripo's GLB splits its vertices at every UV seam; decimated like that, each seam tears into see-through slits
+    (2026-12-21: over half the edges of the first door, pedestal, buttress and frame stood open)."""
+    bpy.ops.object.select_all(action='DESELECT'); ob.select_set(True)
+    bpy.context.view_layer.objects.active = ob
+    if ob.data.has_custom_normals:
+        bpy.ops.mesh.customdata_custom_splitnormals_clear()
+    bm = bmesh.new(); bm.from_mesh(ob.data)
+    bmesh.ops.remove_doubles(bm, verts=bm.verts[:], dist=1e-5)
+    bmesh.ops.dissolve_degenerate(bm, edges=bm.edges[:], dist=1e-6)
+    for f in bm.faces:
+        f.smooth = True
+    bm.to_mesh(ob.data); bm.free()
+
+
 def main():
     mm.reset_scene()
     coll = mm.collection(NAME)
@@ -74,6 +89,7 @@ def main():
     src.data.update()
     low = src.copy(); low.data = src.data.copy(); low.name = NAME
     coll.objects.link(low)
+    weld(low)
     F.decimate(low, TRIS)
     low.data.materials.clear()
     low.data.materials.append(bpy.data.materials.new('_ShellSlot'))

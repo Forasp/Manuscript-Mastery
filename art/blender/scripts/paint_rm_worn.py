@@ -202,6 +202,17 @@ def main():
     mx, mn = base.max(-1), base.min(-1)
     lit = ((mx > 0.45) & ((mx - mn) / np.maximum(mx, 1e-3) > 0.55) & ((base[..., 2] > base[..., 0] * 1.4) | (base[..., 0] > 0.75))).astype(float)
     lit = step(blur(lit, 2), 0.3, 0.6)
+    keep = np.zeros((N, N))
+    if KIND == 'door':                                             # the handle's teal light: how the door is found
+        keep = ((base[..., 2] > base[..., 0] * 1.2) & (base[..., 1] > base[..., 0] * 1.15) & (mx > 0.16)
+                & (z > 0.95) & (z < 1.5) & (pos[..., 0] > 0.85)).astype(float)
+    elif KIND == 'pedestal':                                       # the gold plate the engraved note lies on
+        keep = ((base[..., 0] > base[..., 2] * 1.7) & (base[..., 1] > base[..., 2] * 1.4) & (mx > 0.14) & (nrm[..., 2] > 0.35)
+                & (np.abs(pos[..., 0]) < 0.36)).astype(float)
+    if keep.any():                                                 # (closed over its own dark details, a soft rim)
+        keep = step(blur(step(blur(keep, 7), 0.10, 0.22), 2), 0.35, 0.65)
+        print('KEEP', NAME, round(float(keep[ok].mean()), 4), 'x', np.round(np.percentile(pos[keep > 0.5][:, 0], (2, 98)), 2),
+              'y', np.round(np.percentile(pos[keep > 0.5][:, 1], (2, 98)), 2), 'z', np.round(np.percentile(z[keep > 0.5], (2, 98)), 2), flush=True)
     coarse, mid, fine = fbm(pos, 0.35, 11), fbm(pos, 0.07, 23), fbm(pos, 0.03, 37, 4)
 
     # WHERE: hands and feet reach some heights more than others (a frame hangs out of reach: even wear)
@@ -257,6 +268,10 @@ def main():
     for v_r, v_m, m in ((0.9, 0.05, 0.85 * bloom * (1 - lit)), (0.85, 0.1, rim * (1 - lit)), (0.36, 0.95, bare * (1 - rusty)), (0.85, 0.2, bare * rusty),
                         (0.88, 0.05, 0.85 * streak), (0.35, 0.9, 0.6 * scuff), (0.92, 0.0, 0.85 * grime)):
         rough = rough * (1 - m) + v_r * m; met = met * (1 - m) + v_m * m
+    # what must stay readable: a thin film over the as-generated look, no more
+    k = 0.92 * keep
+    c = c * (1 - k[..., None]) + base * (0.92 + 0.12 * coarse[..., None]) * k[..., None]
+    rough = rough * (1 - k) + orm[..., 1] * k; met = met * (1 - k) + orm[..., 2] * k
     bad = ~ok
     c[bad] = base[bad]; rough[bad] = orm[..., 1][bad]; met[bad] = orm[..., 2][bad]
     save(c.astype(np.float32), 'basecolor')
