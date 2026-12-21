@@ -1700,6 +1700,7 @@ static int loop_stack_jump_in(const char* path) {
 // good for the build whose components wrote it
 static int slice_from_turning();
 static int old_saves_load();
+static void house_slot_ids();
 static void flett_gallery_reseat();
 // AN IDLE KEEPER FALLS WHEN THE FLOOR GOES (found by the trapdoor check): the keeper and a co-op
 // copy stand still on the closed Undercroft trapdoor, then it opens as its puzzle opens it (vestibule.trapdoor-opens:
@@ -2474,6 +2475,8 @@ int main() {
         return g_fail;
     }
     if (const char* os = std::getenv("MM_SLICE_OLD_SAVES_ONLY"); os && *os == '1') {   // (old saves alone: seconds, not a run)
+        CHECK(load_scene());
+        house_slot_ids();
         old_saves_load();
         flett_gallery_reseat();
         reaction_mass_old_places();
@@ -6607,6 +6610,59 @@ static void flett_gallery_reseat() {
     CHECK_EQ(home, int(seated.size()));
 }
 
+// EVERY SLOT A SAVE ID OF ITS OWN, AND EVERY SHELF SLOT A RUN (the lead, 2026-12-20: live v0.1.22's Reaction Mass had 953 slots rule
+// "id:<volume>", run "", order 0 -- Mark Shelf found no shelf, the row being the run). A slot is saved as "slot:<run>#<order>", else
+// "slot:<rule>" (mm_save_compat.cpp mm_uid_key), under its parent's id: two siblings of one key fall back, both, to the path of names
+// (world_serial.inc uid_children): stable while their names differ (Toppled Case 1..6), a count among same-named ones if not, which a
+// re-laid case moves -- so no two slots under one parent share both a key and a name. A "shelf:" slot homes
+// along its run, so has one; an "id:" slot on a case without a run (Flett's years, a puzzle's place) is said, room by room, not failed.
+// On the scene as authored, before any load
+static void house_slot_ids() {
+    auto& comps = game::W_comps();
+    static int f_mesh = -2;
+    if (f_mesh == -2 && T.mesh >= 0) {
+        f_mesh = -1;
+        const bliss::ComponentTypeDef& td = comps.type(u32(T.mesh));
+        for (u32 i = 0; i < td.field_count; ++i) if (td.fields[i].name && !std::strcmp(td.fields[i].name, "mesh")) f_mesh = int(i);
+    }
+    const auto mesh_of = [&](int e) -> const char* {
+        if (T.mesh < 0 || f_mesh < 0 || e < 0 || !comps.has(u32(T.mesh), e)) return "";
+        const char* m = game::W_table().get_str(u32(comps.get_field(u32(T.mesh), e, u32(f_mesh))));
+        return m ? m : "";
+    };
+    std::unordered_map<std::string, int> seen;
+    std::map<std::string, int> idless;                    // room: "id:" slots on a case with no run
+    int dup = 0, runless = 0, slots = 0;
+    for (u32 i = 0, n = comps.instance_count(u32(T.slot)); i < n; ++i) {
+        const int e = comps.instance_entity(u32(T.slot), i);
+        const auto* s = static_cast<const SlotState*>(comps.instance_state(u32(T.slot), i));
+        const char* run = game::W_table().get_str(u32(s->run));
+        const char* rule = game::W_table().get_str(u32(s->rule));
+        char key[256];
+        if (run && *run) std::snprintf(key, sizeof(key), "slot:%s#%d", run, int(s->order));
+        else std::snprintf(key, sizeof(key), "slot:%s", rule ? rule : "");
+        ++slots;
+        const int parent = game::W_entities().parent(e);
+        const std::string scoped = std::to_string(parent) + "/" + key + "/" + object_name(e);
+        if (const auto [it, fresh] = seen.emplace(scoped, e); !fresh && ++dup <= 8)
+            std::printf("  (two slots under %s, both \"%s\", save as \"%s\")\n", object_name(parent), object_name(e), key);
+        const char* m = mesh_of(parent);
+        const bool on_case = !std::strncmp(m, "SM_Bookcase", 11) || !std::strncmp(m, "SM_LedgerBay", 12) || !std::strncmp(m, "SM_RegisterCase", 15);
+        if (on_case && !(run && *run)) {
+            if (rule && !std::strncmp(rule, "shelf:", 6)) {
+                if (++runless <= 8) std::printf("  (a shelf slot with no run: %s, rule \"%s\", on %s)\n", object_name(e), rule, object_name(parent));
+            } else {
+                const int re = room_at(world_pos(e));
+                ++idless[re >= 0 ? object_name(re) : "-"];
+            }
+        }
+    }
+    std::printf("slots: %d; %d share a save id and a name with a sibling; %d shelf slots with no run\n", slots, dup, runless);
+    for (const auto& [room, n] : idless) std::printf("  (%s: %d id: slots on its cases with no run -- no row for Mark Shelf)\n", room.c_str(), n);
+    CHECK(slots > 1000);
+    CHECK_EQ(dup, 0);
+    CHECK_EQ(runless, 0);
+}
 static int old_saves_load() {
     namespace fs = std::filesystem;
     const fs::path dir = fs::path(MM_PROJECT_DIR) / ".." / "tests" / "fixtures" / "saves";
