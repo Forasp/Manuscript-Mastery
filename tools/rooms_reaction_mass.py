@@ -38,8 +38,11 @@ ALCOVE = (-11.91, -2.0)            # the back of the Vestibule's porter's alcove
 # THE ROOM'S OWN LOOK (the author, 2026-12-20/21: "futuristic but worn"; art's round-3 pieces, approved): its kit meshes drawn
 # with its own worn surfaces (project/assets/RM_*.bmat over art's KIT_MM_rm_* maps), and its own pieces placed in build()
 GUNMETAL = {'material': 'RM_Gunmetal'}
+CASES = [f'SM_RM_Bookcase_{d}' for d in 'ABCDE']   # art's Tripo cases, fitted to the kit bay (its rows, sockets, colliders; plaque part -1)
+CASE_SHIFT = 0.15
+WING_DIR = {k: (math.cos(math.radians(a)), math.sin(math.radians(a))) for k, a in ((1, 180), (2, 135), (3, 90), (4, 45), (5, 0))}   # a part's wing, out from the hub
 CASE = 'SM_RM_Bookcase'           # art's chapter case: the kit bay's footprint and rows (lay_of reads SM_Bookcase_Standard's)
-PEDESTAL_READ = 1.05               # the note's height on the pedestal's sloped top (art: 1.12 at its high edge, 1.03 mid)
+PEDESTAL_READ = 1.09               # the note's height on the pedestal's plate (art's SOCKET_Top: 1.089)
 T_WALL = 0.3                       # the walls' thickness
 CEILING = 6.0                     # the wings' and hub's ceiling (layout z)
 # the wing's character (by the layout note's first word) -> its image (None: Fallen, no painting yet)
@@ -102,10 +105,15 @@ def build(S, R, bays, slots, books, special):
             continue
         part, n, title = m.group(1), int(m.group(2)), m.group(3)
         R.used.add(i)
-        pos, yaw = R.E(*p['pos']), p['yaw']
+        # (art's Tripo frames reach 0.64 m each side, the kit case 0.5: every case 0.15 m further down its wing, so the first
+        #  clears the wall at the wing's mouth)
+        ux, uy = WING_DIR[PART_N[part]]
+        lp_ = (p['pos'][0] + ux * CASE_SHIFT, p['pos'][1] + uy * CASE_SHIFT, p['pos'][2])
+        pos, yaw = R.E(*lp_), p['yaw']
         plaque = f"RM_Plaque_{unicodedata.normalize('NFKD', part).encode('ascii', 'ignore').decode()}_{n}"   # (its chapter's title, lit)
-        ref = R.piece(CASE, f'{part} {ROMAN[n]}: {title}', pos, yaw, part_mr={'SM_RM_Bookcase-3': {'material': plaque}})   # (its rows are the kit bay's: lay_of reads the layout's)
-        cases.append((p['pos'], yaw))
+        case = CASES[len(cases) % len(CASES)]                  # (five designs in turn: no two neighbours alike)
+        ref = R.piece(case, f'{part} {ROMAN[n]}: {title}', pos, yaw, part_mr={f'{case}-1': {'material': plaque}})   # (its rows are the kit bay's: lay_of reads the layout's)
+        cases.append((lp_, yaw))
         vols = by_ch.get((PART_N[part], n), [])
         rows = bays.lay_of(p)['rows']
         # TOP ROW FIRST (the author on v0.1.23: "books are going from bottom to top but should be going from top to bottom; left
@@ -132,11 +140,11 @@ def build(S, R, bays, slots, books, special):
         # ITS OWN COLLIDERS, UNDER ITS SLOPE (art's COL_RM_Pedestal_Top is a box to the slope's high edge, 1.12 m, so the note
         # seated on the slope's middle stood inside it -- out of sight from everywhere): the plinth, the column, and the top's
         # slab to just under the slope's middle; the mess keeps off it as off any piece
-        ped = R.piece('SM_RM_Pedestal', 'The Pedestal', lpos, lyaw, colliders=False)
-        for nm_, y0, y1, hx, hz in (('Plinth', 0.0, 0.22, 0.80, 0.80), ('Column', 0.22, 0.96, 0.46, 0.46), ('Top', 0.96, 1.02, 0.52, 0.42)):
+        ped = R.piece('SM_RM_Pedestal_T', 'The Pedestal', lpos, lyaw, colliders=False)
+        for nm_, y0, y1, hx, hz in (('Plinth', 0.0, 0.22, 0.68, 0.68), ('Column', 0.22, 0.96, 0.40, 0.40), ('Top', 0.96, 1.06, 0.48, 0.38)):
             S.obj(f'Pedestal {nm_}', (0, (y0 + y1) / 2, 0), {'Collider': {'shape': 1, 'half_x': hx, 'half_y': (y1 - y0) / 2, 'half_z': hz}},
                   parent=ped, yaw=0)
-        R.avoid_proxies('SM_RM_Pedestal', lpos, lyaw)
+        R.avoid_proxies('SM_RM_Pedestal_T', lpos, lyaw)
         slot(S, R, slots, f'{ROOM}.pedestal', S.at(lpos, lyaw, (0, PEDESTAL_READ, 0)), lyaw, f'id:{NOTE}', radius=0.2)
         special[NOTE] = (ROOM, 'slot', f'{ROOM}.pedestal')
     # THE WINGS' PORTRAITS (the author, 2026-12-20: "they're supposed to be the characters from the books"): each wing's frame
@@ -152,8 +160,8 @@ def build(S, R, bays, slots, books, special):
             continue
         R.used.add(i)
         canvas = {'material': f'RM_Portrait_{PORTRAITS[who]}'} if PORTRAITS[who] else {'visible': 0}
-        R.piece('SM_RM_PortraitFrame', f'Portrait of {"Mímir" if who == "Mimir" else who}' if PORTRAITS[who] else 'Empty Frame (Fallen)',
-                R.E(*p['pos']), p['yaw'], part_mr={'SM_RM_PortraitFrame-1': canvas})
+        R.piece('SM_RM_PortraitFrame_T', f'Portrait of {"Mímir" if who == "Mimir" else who}' if PORTRAITS[who] else 'Empty Frame (Fallen)',
+                R.E(*p['pos']), p['yaw'], part_mr={'SM_RM_PortraitFrame_T-1': canvas})
         wings.append((p['pos'], p['yaw']))
     # THE STRUCTURE (art's round-3 pieces, approved 2026-12-21): a lit buttress between each two cases along a wall, a light bar
     # down each wing's ceiling, the ring of light over the hub's pedestal
