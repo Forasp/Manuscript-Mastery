@@ -306,18 +306,18 @@ function initWebGL2() {
     layout(location=2) in vec2 aUV;
     layout(location=3) in vec3 iPos; layout(location=4) in vec4 iQuat;
     layout(location=5) in float iScale; layout(location=6) in vec3 iCol; layout(location=7) in vec3 iAxis;
-    uniform mat4 uVP;
+    uniform mat4 uVP; uniform vec3 uOrg;   // uVP: the view-projection x translate(uOrg), uOrg near the eye (FAR FROM THE ORIGIN)
     out vec3 vN; out vec3 vC; out vec3 vW; out vec2 vUV;
     vec3 qrot(vec4 q, vec3 v) { return v + 2.0*cross(q.xyz, cross(q.xyz, v) + q.w*v); }
     void main() {
-      vec3 w = iPos + qrot(iQuat, aPos * iScale * iAxis);   // per-axis scale on the uniform one
+      vec3 w = (iPos - uOrg) + qrot(iQuat, aPos * iScale * iAxis);   // per-axis scale on the uniform one; relative to uOrg
       // the normal by the inverse transpose of the per-axis scale
       vN = qrot(iQuat, normalize(aNrm / iAxis)); vC = iCol; vW = w; vUV = aUV;
       gl_Position = uVP * vec4(w, 1.0);
     }`, `#version 300 es
     precision highp float;
     in vec3 vN; in vec3 vC; in vec3 vW; in vec2 vUV;
-    uniform vec3 uEye; uniform sampler2D uTex; uniform float uUseTex;
+    uniform vec3 uEye; uniform vec3 uOrg; uniform sampler2D uTex; uniform float uUseTex;
     uniform vec3 uLightDir; uniform vec3 uLightCol;
     uniform float uRegions;
     out vec4 frag;
@@ -327,7 +327,7 @@ function initWebGL2() {
       if (uRegions > 0.5 && vUV.x > 1.0001 && vUV.x < 3.0) discard;
       vec3 n = normalize(vN);
       vec3 l = normalize(uLightDir);
-      vec3 v = normalize(uEye - vW);
+      vec3 v = normalize((uEye - uOrg) - vW);
       vec3 base = mix(vC, texture(uTex, vUV).rgb * (0.62 + 0.55 * vC), uUseTex);
       float diff = max(dot(n, l), 0.0);
       float rim = pow(clamp(1.0 - dot(n, v), 0.0, 1.0), 2.5);
@@ -336,6 +336,7 @@ function initWebGL2() {
     }`);
   GL.uni = {
     vp: gl.getUniformLocation(GL.meshProg, 'uVP'),
+    org: gl.getUniformLocation(GL.meshProg, 'uOrg'),
     eye: gl.getUniformLocation(GL.meshProg, 'uEye'),
     tex: gl.getUniformLocation(GL.meshProg, 'uTex'),
     useTex: gl.getUniformLocation(GL.meshProg, 'uUseTex'),
@@ -851,7 +852,14 @@ function renderGL(sprites, covered) {
     gl.enable(gl.DEPTH_TEST); gl.depthMask(true);
   }
   gl.useProgram(GL.meshProg);
-  gl.uniformMatrix4fv(GL.uni.vp, false, VP);
+  // FAR FROM THE ORIGIN (rhi_webgpu.js): relative to the eye snapped to 64 m, the shift made in float64
+  const ORG_GL = [0, 1, 2].map(k => Math.round(EYE[k] / 64) * 64), VPO_GL = GL.vpo || (GL.vpo = new Float32Array(16));
+  for (let r = 0; r < 4; r++) {
+    VPO_GL[r] = VP[r]; VPO_GL[4 + r] = VP[4 + r]; VPO_GL[8 + r] = VP[8 + r];
+    VPO_GL[12 + r] = VP[r] * ORG_GL[0] + VP[4 + r] * ORG_GL[1] + VP[8 + r] * ORG_GL[2] + VP[12 + r];
+  }
+  gl.uniformMatrix4fv(GL.uni.vp, false, VPO_GL);
+  gl.uniform3f(GL.uni.org, ORG_GL[0], ORG_GL[1], ORG_GL[2]);
   gl.uniform3f(GL.uni.eye, ...EYE);
   gl.uniform3f(GL.uni.lightDir, ...ENV.lightDir);
   gl.uniform3f(GL.uni.lightCol, ...ENV.lightCol);
