@@ -214,8 +214,26 @@ static void voice_check() {
             sh.run(0.3f);
             const int oc = S(home)->occupant;
             if (oc >= 0 && oc != b) return false;
-            const float x = X(home, 0), z = X(home, 2);
+            // (stood in front of the home, on the floor under that spot: #250 spread this set over the Vestibule's cases,
+            //  galleries too, and the first volume's home is 4.4 m up -- a body on the ground under it cannot reach it)
+            const float x = X(home, 0), y = X(home, 1), z = X(home, 2);
             put_player3(x, 0.f, z, 0);
+            sh.run(0.3f);
+            bool stood = false;
+            for (int k = 0; k < 8 && !stood; ++k)
+                for (float out : { 0.7f, 1.0f }) {
+                    const float a = float(k) * 0.785398f, px = x + std::sin(a) * out, pz = z + std::cos(a) * out;
+                    game::WorldPhysHit h{};
+                    if (!game::world_phys_raycast(Vec3fp{ milli_fp(mu(px)), milli_fp(mu(y + 0.3f)), milli_fp(mu(pz)) },
+                                                  Vec3fp{ fp::from_int(0), fp::from_int(-1), fp::from_int(0) }, milli_fp(mu(6.f)), 1u, &h, -1)) continue;
+                    const float fy = y + 0.3f - fp_milli(h.t) / 1000.f / float(UNITS_PER_METRE);
+                    if (y - fy < 0.2f || y - fy > 2.2f) continue;
+                    if (physics().overlaps_static(Vec3fp{ milli_fp(mu(px)), milli_fp(mu(fy + 1.0f)), milli_fp(mu(pz)) }, milli_fp(mu(0.28f)))) continue;
+                    put_player3(px, fy, pz, 0);
+                    stood = true;
+                    break;
+                }
+            CHECK(stood);
             game::world_cmd_game(OP_PLACE, g_pl, home, 0, 0, 0);
             sh.run(4);
             return true;
