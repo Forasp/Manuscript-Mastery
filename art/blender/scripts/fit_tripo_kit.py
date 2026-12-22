@@ -179,6 +179,34 @@ def main():
     if glass is not None:                               # the glass joins as its own material (a part of its own), moved to
         gy = max(v.co.y for v in glass.data.vertices)   # the frame's back, the outside face, so it never hides the new
         glass.data.transform(Matrix.Translation((0, hi.y - 0.004 - gy, 0)))      # model's bars (it stood mid-depth)
+        # the glass cut to the new frame's outline (a lancet's pointed top: the old glass was a rectangle): rebuilt as a
+        # strip of rows, each as wide as the frame is at that height, less a 6 cm lap
+        gv = [v.co for v in glass.data.vertices]
+        gx0, gx1 = min(v.x for v in gv), max(v.x for v in gv); gz0, gz1 = min(v.z for v in gv), max(v.z for v in gv)
+        gyy = gv[0].y; dz = 0.03; bins = {}
+        for v in low.data.vertices:
+            k = int((v.co.z - gz0) // dz); x0, x1 = bins.get(k, (1e9, -1e9)); bins[k] = (min(x0, v.co.x), max(x1, v.co.x))
+        rows = []
+        z = gz0
+        while z < gz1 + 1e-6:
+            k = int((min(z, gz1 - 1e-4) - gz0) // dz)       # the frame's extent over +-12 cm (sparse rows read narrow)
+            ex = [bins[j] for j in range(k - 4, k + 5) if j in bins]
+            x0, x1 = (min(e[0] for e in ex), max(e[1] for e in ex)) if ex else (gx0, gx1)
+            x0, x1 = max(gx0, x0 + 0.06), min(gx1, x1 - 0.06)
+            if x1 > x0:
+                rows.append((z, x0, x1))
+            z += dz
+        bm = bmesh.new()
+        prev = None
+        for z, x0, x1 in rows:
+            cur = (bm.verts.new((x0, gyy, z)), bm.verts.new((x1, gyy, z)))
+            if prev:
+                bm.faces.new((prev[0], prev[1], cur[1], cur[0]))
+            prev = cur
+        bm.to_mesh(glass.data); bm.free()
+        gm = next(i for i, m in enumerate(glass.data.materials) if m and 'glass' in m.name.lower())
+        for p in glass.data.polygons:                   # (the copy keeps every material of its old mesh: the glass's index)
+            p.material_index = gm
         for c in list(glass.users_collection):
             c.objects.unlink(glass)
         coll.objects.link(glass)
