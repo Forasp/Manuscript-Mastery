@@ -510,6 +510,8 @@ class Room:
                 # a stair's solid ramp runs well past 3 m from its origin (physics, 2026-11-28: a Vestibule book 12 cm
                 # inside COL_Stair_Grand_Ramp at 3.3 m): the whole flight and its landing kept clear
                 r = 4.6 if mesh.startswith('SM_Stair_Grand') else 4.2   # a spiral's flight reaches past 3 m (art's review: 29 at the Long Stair's)
+                if mesh.startswith('SM_Stair_Spiral_Iron'):   # (the kit iron spiral: its treads and rail reach 0.95 m; the Catalogue
+                    r = 1.2                                     #  Hall's spiral in the hall moved 213 loose things with 4.2)
                 self.avoid.append((pos[0] - r, pos[2] - r, pos[0] + r, pos[2] + r))
         self.merge_colliders(ground)
 

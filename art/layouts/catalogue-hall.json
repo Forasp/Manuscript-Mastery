@@ -3567,15 +3567,6 @@
    "yaw": 90
   },
   {
-   "mesh": "SM_Railing_4m",
-   "pos": [
-    -17.39,
-    7.0,
-    3
-   ],
-   "yaw": 90
-  },
-  {
    "mesh": "SM_Railing_3p25m",
    "pos": [
     -17.39,
@@ -3637,42 +3628,6 @@
     3
    ],
    "yaw": 90
-  },
-  {
-   "mesh": "SM_Railing_2p5m",
-   "pos": [
-    -18.6,
-    -7.04,
-    3
-   ],
-   "yaw": 0
-  },
-  {
-   "mesh": "SM_Railing_2p5m",
-   "pos": [
-    -18.6,
-    -2.96,
-    3
-   ],
-   "yaw": 0
-  },
-  {
-   "mesh": "SM_Railing_2p5m",
-   "pos": [
-    18.6,
-    0.96,
-    3
-   ],
-   "yaw": 0
-  },
-  {
-   "mesh": "SM_Railing_2p5m",
-   "pos": [
-    18.6,
-    5.04,
-    3
-   ],
-   "yaw": 0
   },
   {
    "mesh": "SM_Stair_Grand_3m",
@@ -3918,15 +3873,6 @@
    "yaw": 90
   },
   {
-   "mesh": "SM_Railing_4m",
-   "pos": [
-    -17.39,
-    9.65,
-    6
-   ],
-   "yaw": 90
-  },
-  {
    "mesh": "SM_Railing_0p7m",
    "pos": [
     -17.39,
@@ -3997,44 +3943,6 @@
     6
    ],
    "yaw": 90
-  },
-  {
-   "mesh": "SM_Railing_2p5m",
-   "pos": [
-    18.6,
-    -12.39,
-    6
-   ],
-   "yaw": 0
-  },
-  {
-   "mesh": "SM_Railing_2p5m",
-   "pos": [
-    -18.6,
-    12.39,
-    6
-   ],
-   "yaw": 0
-  },
-  {
-   "mesh": "SM_Stair_Spiral_Iron",
-   "pos": [
-    18.6,
-    -11.0,
-    3
-   ],
-   "yaw": 144,
-   "note": "3 m gallery to 6 m gallery: its top step faces north, onto the east deck"
-  },
-  {
-   "mesh": "SM_Stair_Spiral_Iron",
-   "pos": [
-    -18.6,
-    11.0,
-    3
-   ],
-   "yaw": -36,
-   "note": "the north half's 3 m gallery to 6 m: its foot faces the room, its top step south onto the west deck"
   },
   {
    "mesh": "SM_GreatLectern",
@@ -5443,24 +5351,244 @@
    "note": "dressing (auto)"
   },
   {
-   "mesh": "SM_Stair_Spiral_Iron_Lip",
+   "mesh": "SM_Gallery_4m_D2",
    "pos": [
-    18.6,
-    -11.0,
+    -19.38,
+    -5.0,
     3
    ],
-   "yaw": 144,
-   "note": "the spiral's top tread to the 6 m deck: the 0.45 m between them closed"
+   "yaw": 90,
+   "note": "over a side door: the 3 m gallery notched 0.47 m round the door's surround, so it runs all the way round"
+  },
+  {
+   "mesh": "SM_Gallery_4m_D2",
+   "pos": [
+    19.38,
+    3.0,
+    3
+   ],
+   "yaw": -90,
+   "note": "over a side door: the 3 m gallery notched 0.47 m round the door's surround, so it runs all the way round"
+  },
+  {
+   "mesh": "SM_Railing_4m",
+   "pos": [
+    -17.39,
+    -5.0,
+    3
+   ],
+   "yaw": 90,
+   "note": "railing by the spiral or a door notch"
+  },
+  {
+   "mesh": "SM_Railing_4m",
+   "pos": [
+    17.39,
+    3.0,
+    3
+   ],
+   "yaw": 90,
+   "note": "railing by the spiral or a door notch"
+  },
+  {
+   "mesh": "SM_Railing_4m",
+   "pos": [
+    -19.38,
+    -5.0,
+    3
+   ],
+   "yaw": 90,
+   "note": "railing by the spiral or a door notch"
+  },
+  {
+   "mesh": "SM_Railing_4m",
+   "pos": [
+    19.38,
+    3.0,
+    3
+   ],
+   "yaw": 90,
+   "note": "railing by the spiral or a door notch"
+  },
+  {
+   "mesh": "SM_Railing_0p45m",
+   "pos": [
+    -19.615,
+    -7.0,
+    3
+   ],
+   "yaw": 0,
+   "note": "railing by the spiral or a door notch"
+  },
+  {
+   "mesh": "SM_Railing_0p45m",
+   "pos": [
+    -19.615,
+    -3.0,
+    3
+   ],
+   "yaw": 0,
+   "note": "railing by the spiral or a door notch"
+  },
+  {
+   "mesh": "SM_Railing_0p45m",
+   "pos": [
+    19.615,
+    1.0,
+    3
+   ],
+   "yaw": 0,
+   "note": "railing by the spiral or a door notch"
+  },
+  {
+   "mesh": "SM_Railing_0p45m",
+   "pos": [
+    19.615,
+    5.0,
+    3
+   ],
+   "yaw": 0,
+   "note": "railing by the spiral or a door notch"
+  },
+  {
+   "mesh": "SM_Gallery_D25_2m",
+   "pos": [
+    -19.85,
+    10.65,
+    6
+   ],
+   "yaw": 90,
+   "note": "the 6 m gallery's corner, where the old corner spiral stood, decked over"
+  },
+  {
+   "mesh": "SM_Gallery_D25_0p7m",
+   "pos": [
+    -19.85,
+    12.0,
+    6
+   ],
+   "yaw": 90,
+   "note": "the 6 m gallery's corner, where the old corner spiral stood, decked over"
+  },
+  {
+   "mesh": "SM_Gallery_D25_2m",
+   "pos": [
+    19.85,
+    -10.65,
+    6
+   ],
+   "yaw": -90,
+   "note": "the 6 m gallery's corner, where the old corner spiral stood, decked over"
+  },
+  {
+   "mesh": "SM_Gallery_D25_0p7m",
+   "pos": [
+    19.85,
+    -12.0,
+    6
+   ],
+   "yaw": -90,
+   "note": "the 6 m gallery's corner, where the old corner spiral stood, decked over"
+  },
+  {
+   "mesh": "SM_Stair_Spiral_Iron",
+   "pos": [
+    -16.14,
+    9.0,
+    0
+   ],
+   "yaw": 272,
+   "note": "the one spiral (the director's sketch): ground floor to the 6 m gallery, two kit 3 m spirals on one axis; its steps meet the 3 m and 6 m galleries' west edge"
   },
   {
    "mesh": "SM_Stair_Spiral_Iron_Lip",
    "pos": [
-    -18.6,
-    11.0,
+    -16.14,
+    9.0,
+    0
+   ],
+   "yaw": 272,
+   "note": "the spiral's top step to the gallery: the gap to the deck closed"
+  },
+  {
+   "mesh": "SM_Stair_Spiral_Iron",
+   "pos": [
+    -16.14,
+    9.0,
     3
    ],
-   "yaw": -36,
-   "note": "the spiral's top tread to the 6 m deck: the 0.45 m between them closed"
+   "yaw": 218,
+   "note": "the one spiral (the director's sketch): ground floor to the 6 m gallery, two kit 3 m spirals on one axis; its steps meet the 3 m and 6 m galleries' west edge"
+  },
+  {
+   "mesh": "SM_Stair_Spiral_Iron_Lip",
+   "pos": [
+    -16.14,
+    9.0,
+    3
+   ],
+   "yaw": 218,
+   "note": "the spiral's top step to the gallery: the gap to the deck closed"
+  },
+  {
+   "mesh": "SM_Railing_0p85m",
+   "pos": [
+    -16.714,
+    8.96,
+    6
+   ],
+   "yaw": 544,
+   "note": "railing by the spiral or a door notch"
+  },
+  {
+   "mesh": "SM_Railing_0p65m",
+   "pos": [
+    -17.014,
+    9.973,
+    6
+   ],
+   "yaw": 153,
+   "note": "railing by the spiral or a door notch"
+  },
+  {
+   "mesh": "SM_Railing_0p65m",
+   "pos": [
+    -17.014,
+    8.027,
+    3
+   ],
+   "yaw": 207,
+   "note": "railing by the spiral or a door notch"
+  },
+  {
+   "mesh": "SM_Railing_2p65m",
+   "pos": [
+    -17.39,
+    6.325,
+    3
+   ],
+   "yaw": 90,
+   "note": "railing by the spiral or a door notch"
+  },
+  {
+   "mesh": "SM_Railing_1p45m",
+   "pos": [
+    -17.39,
+    8.375,
+    6
+   ],
+   "yaw": 90,
+   "note": "railing by the spiral or a door notch"
+  },
+  {
+   "mesh": "SM_Railing_1p45m",
+   "pos": [
+    -17.39,
+    10.812,
+    6
+   ],
+   "yaw": 90,
+   "note": "railing by the spiral or a door notch"
   }
  ],
  "portals": [
