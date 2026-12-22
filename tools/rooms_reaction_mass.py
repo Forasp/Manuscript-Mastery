@@ -46,7 +46,7 @@ CASE_SHIFT = 0.15
 WEARS = ['', '_Worn', '_Clean']   # art's three wears (as made, heavily worn, near-pristine): materials on a piece's main part, its other parts keep their own
 FRAME = 'SM_RM_PortraitFrame_T'
 PEDESTAL = 'SM_RM_Pedestal_T'
-L_WING, RUNNER_OFF = 7.0, 1.05   # a wing's length; a runner's middle from the aisle's
+L_WING, RUNNER_OFF = 7.0, 0.58   # a wing's length; a runner's middle from the aisle's (the walkway's edge: the banks lie outside it)
 TABLE = {v['id']: v for v in json.load(open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'art', 'layouts',
                                                          'reaction-mass-volumes.json'), encoding='utf-8'))['volumes']}
 WING_DIR = {k: (math.cos(math.radians(a)), math.sin(math.radians(a))) for k, a in ((1, 180), (2, 135), (3, 90), (4, 45), (5, 0))}   # a part's wing, out from the hub
@@ -247,10 +247,17 @@ def build(S, R, bays, slots, books, special):
         fpos = R.E(*p['pos'])
         R.piece(FRAME, f'Portrait of {"Mímir" if who == "Mimir" else who}' if PORTRAITS[who] else 'Empty Frame (Fallen)',
                 fpos, p['yaw'], comps=worn(FRAME, '_Worn'), part_mr={f'{FRAME}-1': canvas})
-        # (the portrait is the aisle's focal point: a warm light at its hood, art's SOCKET_Light, #FFC27A)
-        S.obj(f'{who} Portrait Light', S.at(fpos, p['yaw'], kit_sockets.sockets(FRAME)['SOCKET_Light']['pos']),
-              {'PointLight': {'on': 1, 'intensity': 2.4, 'col_r': 1.0, 'col_g': 0.76, 'col_b': 0.48, 'range': 3.6, 'flicker': 0,
-                              'shadows': 1, 'bounce': 0.2}}, parent=R.root)
+        # (the portrait is the aisle's focal point: a spot from art's SOCKET_Light, above and before the frame, aimed down at the
+        #  canvas's middle. 12-22, the lead on #291's pictures: the amber point light washed the end walls pink; the author approved the
+        #  cold look with warm accents only -- so warm white, its cone kept to the frame, the walls left cold)
+        sock = kit_sockets.sockets(FRAME)['SOCKET_Light']['pos']
+        aim = (0.0, 1.5, -0.05)                                   # the canvas's middle, in the frame's own frame
+        dy, dz = aim[1] - sock[1], aim[2] - sock[2]
+        tilt = math.degrees(math.atan2(dy, -dz))                  # its turn about X: q_pitch turns -Z to (0, sin, -cos)
+        S.obj(f'{who} Portrait Light', S.at(fpos, p['yaw'], sock),
+              {'SpotLight': {'on': 1, 'intensity': 2.6, 'col_r': 1.0, 'col_g': 0.93, 'col_b': 0.82, 'range': 4.2, 'flicker': 0,
+                             'flicker_speed': 6, 'shadows': 0, 'bounce': 0.1, 'inner_angle': 26, 'outer_angle': 40}},
+              parent=R.root, rot=S.q_mul(S.q_yaw(p['yaw']), S.q_pitch(tilt)))
         wings.append((p['pos'], p['yaw']))
     # THE STRUCTURE (art's round-3 pieces, approved 2026-12-21): a lit buttress between each two cases along a wall, a light bar
     # down each wing's ceiling, the ring of light over the hub's pedestal
@@ -280,8 +287,9 @@ def build(S, R, bays, slots, books, special):
         for d in (2.2, 5.2):
             R.piece('SM_RM_LightBar_4m' if d < 5 else 'SM_RM_LightBar', 'Light Bar', R.E(x + fx * d, y + fy * d, CEILING - 0.02), yaw + 90,
                     colliders=False, mr={'cast_shadows': 0})
-    # THE RED RUNNERS (the concepts: worn red inlays down each side of the aisle): a 12 cm strip each side of each wing's floor,
-    # 1 cm proud of the deck, no collider (nothing trips on it)
+    # THE RED RUNNERS (the concepts: worn red inlays down each side of the aisle): a 12 cm strip each side of each wing's walkway,
+    # 1 cm proud of the deck, no collider (nothing trips on it). (12-22: at 1.05 m they lay under the wings' banks, and their
+    # red-inlay map, sampled on a 12 cm strip, was mostly dark steel: none showed. Now at the walkway's edge, plain worn red.)
     for (x, y, _), yaw in wings:
         fx, fy = math.sin(math.radians(yaw)), -math.cos(math.radians(yaw))
         sx, sy = fy, -fx

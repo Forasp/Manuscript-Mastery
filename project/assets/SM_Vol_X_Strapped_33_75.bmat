@@ -23,7 +23,7 @@
     1,
     1
   ],
-  "wrap": "repeat",
+  "wrap": "clamp",
   "source": "model.glb : MM_SM_Vol_X_Strapped_Baked",
   "cast_shadows": true
 }
