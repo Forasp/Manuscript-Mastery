@@ -1533,8 +1533,11 @@ def rigid_item(room, name, item_id, mesh_name, mr, pos, yaw, half, mass, curse=F
         parent=ref)
     for i, part in enumerate((k['parts'] if k else [])[1:], 1):
         obj(f'~{i}', (0, 0, 0), {'MeshRenderer': dict(mr, mesh=part)}, parent=ref, yaw=mesh_yaw)
+    nk = len(k['parts']) if k else 1
     for i, (local, pmr) in enumerate(parts or [], 1):      # more meshes on the body (a volume's numeral plate, its band)
-        obj(f'+{i}', local, {'MeshRenderer': pmr}, parent=ref)
+        # (one at the body's origin is a "~N" part, as the kit's own: the hands carry it with the thing, src/mm_player.cpp
+        #  each_drawn_part; one set off it stays "+N", drawn only where the thing lies)
+        obj(f'~{nk - 1 + i}' if tuple(local) == (0.0, 0.0, 0.0) else f'+{i}', local, {'MeshRenderer': pmr}, parent=ref)
     if HAS_FX and curse:
         obj(f'{name} FX', (0, 0.12, 0), {'ParticleEmitter': dict(CURSE_WISPS)}, parent=ref)
     return ref
@@ -2576,7 +2579,9 @@ def build(books_by_room, spec):
                 a = math.radians(r['yaw'])                # its height's direction, in the layout: x runs the other way in the engine
                 yaw = next(y for y in (math.degrees(math.atan2(s_ * math.sin(a), -math.cos(a))) for s_ in (1, -1))
                            if math.hypot(rot2(1.0, 0.0, y)[0] + math.cos(a), rot2(1.0, 0.0, y)[1] - math.sin(a)) < 1e-6)
-                p, MESS_ROT[b['id']] = flat_pose(b, (x, r['z'], z), yaw, 1 if prng.random() < 0.5 else -1)
+                prng.random()                         # (drawn as before: the rest of the house's deal stays where it was)
+                face = r.get('face', -1)              # its front board up (the lead, 12-22: the covers seen at game scale); the table may say
+                p, MESS_ROT[b['id']] = flat_pose(b, (x, r['z'], z), yaw, face)
                 MESS_FLOOR[b['id']] = r['z']               # (where it rests: on the floor, or on the books under it)
                 LOOSE_IDS.add(b['id'])
                 DEALT.add(b['id'])

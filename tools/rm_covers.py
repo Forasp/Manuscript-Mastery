@@ -1,67 +1,23 @@
 #!/usr/bin/env python3
-# SPDX-License-Identifier: GPL-3.0-or-later
-# SPDX-FileCopyrightText: 2026 Forasp
 """THE REACTION MASS COVERS, on the front boards of its volumes (the author, 2026-12-21: "Fit them"): one painted cover per
 chapter (made in Tripo Studio from the author's character cards), on every volume of that chapter, the front board only.
 
-  - SM_RM_CoverBoard: a flat quad, its face +X, from y 0 to 1 and z -0.5 to 0.5 (its picture upright, read from +X: the
-    form x volumes' front board is their +X face, their spine at +Z). Each volume scales it to its own board
-    (tools/rooms_reaction_mass.py: cover_board) and sets it just off the board, a child of the book: it goes into the hand.
+  - Each volume size's dressing (dressing(): its cover quad, and the spine plate's "REACTION MASS" and number squares), meshes
+    at the book's own origin, so the hands carry them with the book.
   - RM_Cover_<Part>_<n>: one material a chapter, its image project/assets/RM_Cover_<Part>_<n>.jpg (the author's: all rights
     reserved, REUSE.toml).
 
     python tools/rm_covers.py <folder of RM_Cover_<Part>_<Roman>.jpg>    the images (600 x 800) and materials
-    python tools/rm_covers.py --mesh                                     project/assets/models/SM_RM_CoverBoard.glb"""
+    python tools/rm_covers.py --mesh                                     RM_SpineTitle and every size's dressing"""
 import json
 import os
-import struct
+import re
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ASSETS = os.path.join(ROOT, 'project', 'assets')
 ROMAN = ['I', 'II', 'III', 'IV', 'V']
 W, H = 600, 800
-
-
-def mesh(name='SM_RM_CoverBoard'):
-    """A one-sided quad, as glTF. SM_RM_CoverBoard: x 0, y 0..1, z -0.5..0.5, normal +X; u runs along -Z (right as seen from
-    +X), v down. SM_RM_SpineLabel: z 0, x and y -0.5..0.5, normal +Z, its u in 2..3 -- the binding material's second region,
-    the number plates (bliss/docs/lighting.md, Material regions): with a volume's numeral cell at variant3 it shows that
-    volume's number ("I.1"), as the house's bound books do (the import turns a model half round: +X/+Z become -X/-Z)."""
-    if name == 'SM_RM_SpineLabel':
-        pos = [(-0.5, -0.5, 0), (0.5, -0.5, 0), (0.5, 0.5, 0), (-0.5, 0.5, 0)]
-        nrm = [(0, 0, 1)] * 4
-        uv = [(2.0, 1), (2.999, 1), (2.999, 0), (2.0, 0)]
-    else:
-        pos = [(0, 0, 0.5), (0, 0, -0.5), (0, 1, -0.5), (0, 1, 0.5)]
-        nrm = [(1, 0, 0)] * 4
-        uv = [(0, 1), (1, 1), (1, 0), (0, 0)]
-    idx = [0, 1, 2, 0, 2, 3]
-    blob = b''.join(struct.pack('<3f', *p) for p in pos) + b''.join(struct.pack('<3f', *n) for n in nrm) + \
-        b''.join(struct.pack('<2f', *t) for t in uv) + b''.join(struct.pack('<H', i) for i in idx)
-    blob += b'\0' * (-len(blob) % 4)
-    J = {'asset': {'version': '2.0', 'generator': 'tools/rm_covers.py'},
-         'scene': 0, 'scenes': [{'nodes': [0]}], 'nodes': [{'name': name, 'mesh': 0}],
-         'meshes': [{'name': name, 'primitives': [{'attributes': {'POSITION': 0, 'NORMAL': 1, 'TEXCOORD_0': 2},
-                                                                'indices': 3, 'material': 0}]}],
-         'materials': [{'name': 'RM_CoverBoard', 'pbrMetallicRoughness': {'metallicFactor': 0.0, 'roughnessFactor': 0.7}}],
-         'buffers': [{'byteLength': len(blob)}],
-         'bufferViews': [{'buffer': 0, 'byteOffset': 0, 'byteLength': 48, 'target': 34962},
-                         {'buffer': 0, 'byteOffset': 48, 'byteLength': 48, 'target': 34962},
-                         {'buffer': 0, 'byteOffset': 96, 'byteLength': 32, 'target': 34962},
-                         {'buffer': 0, 'byteOffset': 128, 'byteLength': 12, 'target': 34963}],
-         'accessors': [{'bufferView': 0, 'componentType': 5126, 'count': 4, 'type': 'VEC3',
-                        'min': [min(q[i] for q in pos) for i in range(3)], 'max': [max(q[i] for q in pos) for i in range(3)]},
-                       {'bufferView': 1, 'componentType': 5126, 'count': 4, 'type': 'VEC3'},
-                       {'bufferView': 2, 'componentType': 5126, 'count': 4, 'type': 'VEC2'},
-                       {'bufferView': 3, 'componentType': 5123, 'count': 6, 'type': 'SCALAR'}]}
-    js = json.dumps(J, separators=(',', ':')).encode()
-    js += b' ' * (-len(js) % 4)
-    out = struct.pack('<III', 0x46546C67, 2, 12 + 8 + len(js) + 8 + len(blob)) + struct.pack('<II', len(js), 0x4E4F534A) + js + \
-        struct.pack('<II', len(blob), 0x004E4942) + blob
-    p = os.path.join(ASSETS, 'models', name + '.glb')
-    open(p, 'wb').write(out)
-    print('wrote', os.path.relpath(p, ROOT))
 
 
 def spine_title():
@@ -94,6 +50,52 @@ def spine_title():
     print('wrote RM_SpineTitle')
 
 
+GAP = 0.0008                     # a dressing quad's lift off the face it lies on (a fight-free gap)
+SIZE = re.compile(r'^SM_Vol_X_([A-Za-z]+)_(\d+)_(\d+)$')
+
+
+def dressing():
+    """EACH VOLUME SIZE'S DRESSING, three one-quad meshes in the game's own frame (the size's front board is its -X face, its spine
+    -Z, its spine plate art's part -1), each at the book's origin -- so they are the book's "~N" parts, which the hands carry with it
+    (src/mm_player.cpp each_drawn_part: a part attached keeps the book's offset, not its own):
+      SM_RM_Dress_<size>_Cover  the front board, 6 mm in from its edges and clear of the spine's curve: a chapter's RM_Cover_*;
+      SM_RM_Dress_<size>_Title  the plate's top square, its U in 2..3 (RM_SpineTitle repeats it): "REACTION MASS";
+      SM_RM_Dress_<size>_Num    the plate's bottom square, its U in 2..3: the binding's number-plate region, at the volume's cell.
+    Written as .bmesh directly (tools/case_backs.py's format), from the size's own .bmesh."""
+    sys.path.insert(0, os.path.join(ROOT, 'tools'))
+    import case_backs
+    blank = open(os.path.join(ASSETS, 'RM_SpineTitle.bmat'), encoding='utf-8').read()
+    n = 0
+    for f in sorted(os.listdir(ASSETS)):
+        name = f[:-6]
+        if not (f.endswith('.bmesh') and SIZE.match(name)):
+            continue
+        v = case_backs.read(open(os.path.join(ASSETS, f), 'rb').read())[1]
+        x0 = min(p[0] for p in v)
+        face = [p for p in v if abs(p[0] - x0) < 1e-4]
+        y0, y1 = min(p[1] for p in face) + 0.006, max(p[1] for p in face) - 0.006
+        z0, z1 = min(p[2] for p in face) + 0.014, max(p[2] for p in face) - 0.006
+        x = x0 - GAP
+        cover = [(x, y0, z0, -1, 0, 0, 0, 1), (x, y0, z1, -1, 0, 0, 1, 1), (x, y1, z1, -1, 0, 0, 1, 0), (x, y1, z0, -1, 0, 0, 0, 0)]
+        pv = case_backs.read(open(os.path.join(ASSETS, name + '-1.bmesh'), 'rb').read())[1]
+        px0, px1 = min(p[0] for p in pv), max(p[0] for p in pv)
+        py0, py1 = min(p[1] for p in pv), max(p[1] for p in pv)
+        pz = min(p[2] for p in pv) - GAP
+        side = min(px1 - px0, py1 - py0)
+        cx, h = (px0 + px1) / 2, side / 2
+
+        def square(cy):
+            return [(cx + h, cy - h, pz, 0, 0, -1, 2.0, 1), (cx - h, cy - h, pz, 0, 0, -1, 2.999, 1),
+                    (cx - h, cy + h, pz, 0, 0, -1, 2.999, 0), (cx + h, cy + h, pz, 0, 0, -1, 2.0, 0)]
+        dress = name.replace('SM_Vol_X_', 'SM_RM_Dress_')
+        for part, quad in (('Cover', cover), ('Title', square(py1 - h - 0.002)), ('Num', square(py0 + h + 0.002))):
+            out = os.path.join(ASSETS, f'{dress}_{part}')
+            open(out + '.bmesh', 'wb').write(case_backs.write(1, quad, [0, 1, 2, 0, 2, 3], b'', b''))
+            open(out + '.bmat', 'w', encoding='utf-8', newline='\n').write(blank)
+            n += 1
+    print(f'rm_covers: {n} dressing quads')
+
+
 def covers(src):
     from PIL import Image
     n = 0
@@ -116,8 +118,7 @@ def covers(src):
 
 if __name__ == '__main__':
     if '--mesh' in sys.argv:
-        mesh()
-        mesh('SM_RM_SpineLabel')
         spine_title()
+        dressing()
         sys.exit(0)
     sys.exit(covers(sys.argv[1]))
