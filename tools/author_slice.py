@@ -155,6 +155,7 @@ MESS_ROT = {}         # item id -> its mess pose (a quaternion): a strewn book l
 MESS_FLOOR = {}       # item id -> the floor height its heap or fan was laid on (unoverlap's NOTHING HANGING)
 SEAT_ROT = {}         # item id -> its slot's world rotation, for a book authored in a slot on a TURNED case (the toppled
 BOOK_PARTS = {}       # item id -> [(local position, MeshRenderer)]: more meshes on a bound volume, set by its room
+HIDDEN_PARTS = set()  # kit part names not drawn on items (Reaction Mass: art's separate spine plate, its labels on the spine)
 SEAT_HALF = {}        # item id -> its body's half sizes, for a document a room seats by hand (Reaction Mass's note on its slope)
                       # case's: seated upright, it lay 78 deg across its row until its room woke and the slot set it straight)
 
@@ -1532,6 +1533,8 @@ def rigid_item(room, name, item_id, mesh_name, mr, pos, yaw, half, mass, curse=F
     obj('body', (0, half[1] if middle is None else middle, 0), {'Collider': {'shape': 1, 'half_x': half[0], 'half_y': half[1], 'half_z': half[2]}},
         parent=ref)
     for i, part in enumerate((k['parts'] if k else [])[1:], 1):
+        if part in HIDDEN_PARTS:
+            continue
         obj(f'~{i}', (0, 0, 0), {'MeshRenderer': dict(mr, mesh=part)}, parent=ref, yaw=mesh_yaw)
     nk = len(k['parts']) if k else 1
     for i, (local, pmr) in enumerate(parts or [], 1):      # more meshes on the body (a volume's numeral plate, its band)

@@ -118,6 +118,7 @@ def covers(S, books):
             parts.append((o, {'mesh': dress + '_Num', 'material': bd['material'], 'variant': bd['variant'], 'variant2': -1,
                               'variant3': bd['numeral_variant'], 'cast_shadows': 0}))
         S.BOOK_PARTS[b['id']] = parts
+        S.HIDDEN_PARTS.add(bd['mesh'] + '-1')         # (art's separate plate: the labels are on the spine's own plate)
         n += 1
     print(f'  {ROOM}: {n} volumes with their chapter\'s cover and their spine plate')
 

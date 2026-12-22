@@ -14,6 +14,8 @@ import os
 import re
 import sys
 
+import numpy as np
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ASSETS = os.path.join(ROOT, 'project', 'assets')
 ROMAN = ['I', 'II', 'III', 'IV', 'V']
@@ -52,6 +54,11 @@ def spine_title():
 
 GAP = 0.0008                     # a dressing quad's lift off the face it lies on (a fight-free gap)
 SIZE = re.compile(r'^SM_Vol_X_([A-Za-z]+)_(\d+)_(\d+)$')
+# WHERE THE PLATE GOES on each style's spine, in its baked map's UV (u0, v0, u1, v1): Plated's own painted plate (the lead,
+# 12-22: "each spine reads as one plate" -- the labels on it, art's separate plate part hidden); Cased has no plate, the same
+# place; Strapped, the gap between its two straps
+PLATE_UV = {'Plated': (200 / 512, 118 / 512, 282 / 512, 190 / 512), 'Cased': (200 / 512, 118 / 512, 282 / 512, 190 / 512),
+            'Strapped': (200 / 512, 150 / 512, 282 / 512, 240 / 512)}
 
 
 def dressing():
@@ -59,7 +66,7 @@ def dressing():
     -Z, its spine plate art's part -1), each at the book's origin -- so they are the book's "~N" parts, which the hands carry with it
     (src/mm_player.cpp each_drawn_part: a part attached keeps the book's offset, not its own):
       SM_RM_Dress_<size>_Cover  the front board, 6 mm in from its edges and clear of the spine's curve: a chapter's RM_Cover_*;
-      SM_RM_Dress_<size>_Title  the plate's top square, its U in 2..3 (RM_SpineTitle repeats it): "REACTION MASS";
+      SM_RM_Dress_<size>_Title  the plate's top square (the plate: PLATE_UV, on the spine itself; art's part -1 is hidden), its U in 2..3 (RM_SpineTitle repeats it): "REACTION MASS";
       SM_RM_Dress_<size>_Num    the plate's bottom square, its U in 2..3: the binding's number-plate region, at the volume's cell.
     Written as .bmesh directly (tools/case_backs.py's format), from the size's own .bmesh."""
     sys.path.insert(0, os.path.join(ROOT, 'tools'))
@@ -77,18 +84,23 @@ def dressing():
         z0, z1 = min(p[2] for p in face) + 0.014, max(p[2] for p in face) - 0.006
         x = x0 - GAP
         cover = [(x, y0, z0, -1, 0, 0, 0, 1), (x, y0, z1, -1, 0, 0, 1, 1), (x, y1, z1, -1, 0, 0, 1, 0), (x, y1, z0, -1, 0, 0, 0, 0)]
-        pv = case_backs.read(open(os.path.join(ASSETS, name + '-1.bmesh'), 'rb').read())[1]
-        px0, px1 = min(p[0] for p in pv), max(p[0] for p in pv)
-        py0, py1 = min(p[1] for p in pv), max(p[1] for p in pv)
-        pz = min(p[2] for p in pv) - GAP
-        side = min(px1 - px0, py1 - py0)
+        # the spine's faces map its map's UV to the spine (an affine fit, exact on its flat faces): the plate's corners there
+        idx = case_backs.read(open(os.path.join(ASSETS, f), 'rb').read())[2]
+        sp = [v[i] for k in range(0, len(idx), 3) if all(v[j][5] < -0.5 for j in idx[k:k + 3]) for i in idx[k:k + 3]]
+        A = np.linalg.lstsq(np.array([[q[6], q[7], 1.0] for q in sp]), np.array([[q[0], q[1]] for q in sp]), rcond=None)[0]
+        u0, v0, u1, v1 = PLATE_UV[SIZE.match(name).group(1)]
+        (ax, ay), (bx, by) = np.array([u0, v0, 1.0]) @ A, np.array([u1, v1, 1.0]) @ A
+        px0, px1, py0, py1 = min(ax, bx), max(ax, bx), min(ay, by), max(ay, by)
+        pz = min(q[2] for q in sp) - GAP
+        side = min(0.8 * (px1 - px0), (py1 - py0 - 0.006) / 2)      # two squares stacked, the title over the number
         cx, h = (px0 + px1) / 2, side / 2
 
         def square(cy):
             return [(cx + h, cy - h, pz, 0, 0, -1, 2.0, 1), (cx - h, cy - h, pz, 0, 0, -1, 2.999, 1),
                     (cx - h, cy + h, pz, 0, 0, -1, 2.999, 0), (cx + h, cy + h, pz, 0, 0, -1, 2.0, 0)]
         dress = name.replace('SM_Vol_X_', 'SM_RM_Dress_')
-        for part, quad in (('Cover', cover), ('Title', square(py1 - h - 0.002)), ('Num', square(py0 + h + 0.002))):
+        my = (py0 + py1) / 2
+        for part, quad in (('Cover', cover), ('Title', square(my + h + 0.0015)), ('Num', square(my - h - 0.0015))):
             out = os.path.join(ASSETS, f'{dress}_{part}')
             open(out + '.bmesh', 'wb').write(case_backs.write(1, quad, [0, 1, 2, 0, 2, 3], b'', b''))
             open(out + '.bmat', 'w', encoding='utf-8', newline='\n').write(blank)
