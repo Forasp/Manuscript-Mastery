@@ -8,6 +8,8 @@
         --mirror        mirror the result in x (a left door leaf from a right one)
         --from <Piece>  no bake: reuse <Piece>'s fitted mesh and maps, re-fitted to this piece's box (one texture set for
                         a family: SM_Window_W2 from SM_Window_W4, SM_PortalDoor_Leaf_L from _R)
+        --section N     with --from: cut the sibling into N equal sections along x and lay as many as fit this
+                        piece's length (a railing family from one section, one texture set)
         --grade S,V     bring the colour into the house palette: saturation x S, value x V (Tripo's reds run hot)
         --flip / --rot90  turn the source further, as fit_tripo_bookcase.py's
 
@@ -35,6 +37,7 @@ TRIS = int(opt('--tris', 3000))
 TILE = int(opt('--tile', 1))
 MIRROR = '--mirror' in argv
 FROM = opt('--from')
+SECTION = int(opt('--section', '0'))
 GRADE = [float(v) for v in opt('--grade', '1,1').split(',')]
 sys.argv = [sys.argv[0], '--', SRC, PIECE] + [a for a in ('--flip', '--rot90') if a in argv]
 import fit_tripo_bookcase as F       # noqa: E402
@@ -125,6 +128,15 @@ def main():
             bm.to_mesh(low.data); bm.free()
             for i in sorted(gi, reverse=True):
                 low.data.materials.pop(index=i)
+        if SECTION:                                     # one section of the sibling, repeated to this length
+            a, b = box_of([low]); w = (b.x - a.x) / SECTION
+            bm = bmesh.new(); bm.from_mesh(low.data)
+            bmesh.ops.delete(bm, geom=[f for f in bm.faces if f.calc_center_median().x > a.x + w], context='FACES')
+            n = max(1, round((hi.x - lo.x) / w)); geom = bm.verts[:] + bm.edges[:] + bm.faces[:]
+            for k in range(1, n):
+                d = bmesh.ops.duplicate(bm, geom=geom)
+                bmesh.ops.translate(bm, verts=[g for g in d['geom'] if isinstance(g, bmesh.types.BMVert)], vec=(w * k, 0, 0))
+            bm.to_mesh(low.data); bm.free()
         if MIRROR:
             low.data.transform(Matrix.Diagonal((-1, 1, 1, 1))); low.data.flip_normals()
         into(low, lo, hi)
