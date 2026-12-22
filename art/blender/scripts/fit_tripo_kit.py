@@ -83,6 +83,17 @@ def weld(ob):
         bpy.ops.mesh.customdata_custom_splitnormals_clear()
 
 
+def slab(me, x0, x1):
+    """A copy of mesh me cut to x0..x1 (bisected clean at both planes)."""
+    m = me.copy(); bm = bmesh.new(); bm.from_mesh(m)
+    g = bm.verts[:] + bm.edges[:] + bm.faces[:]
+    r = bmesh.ops.bisect_plane(bm, geom=g, plane_co=(x0, 0, 0), plane_no=(1, 0, 0), clear_inner=True)
+    g = bm.verts[:] + bm.edges[:] + bm.faces[:]
+    bmesh.ops.bisect_plane(bm, geom=g, plane_co=(x1, 0, 0), plane_no=(1, 0, 0), clear_outer=True)
+    bm.to_mesh(m); bm.free()
+    return m
+
+
 def into(ob, lo, hi):
     """Scale and move ob's mesh to fill the box lo..hi exactly."""
     a, b = box_of([ob])
@@ -128,15 +139,50 @@ def main():
             bm.to_mesh(low.data); bm.free()
             for i in sorted(gi, reverse=True):
                 low.data.materials.pop(index=i)
-        if SECTION:                                     # one section of the sibling, repeated to this length
+        if SECTION:                                     # one section of the sibling, rebuilt to this length from whole bays
             a, b = box_of([low]); w = (b.x - a.x) / SECTION
-            bm = bmesh.new(); bm.from_mesh(low.data)
-            bmesh.ops.delete(bm, geom=[f for f in bm.faces if f.calc_center_median().x > a.x + w], context='FACES')
-            n = max(1, round((hi.x - lo.x) / w)); geom = bm.verts[:] + bm.edges[:] + bm.faces[:]
-            for k in range(1, n):
-                d = bmesh.ops.duplicate(bm, geom=geom)
-                bmesh.ops.translate(bm, verts=[g for g in d['geom'] if isinstance(g, bmesh.types.BMVert)], vec=(w * k, 0, 0))
-            bm.to_mesh(low.data); bm.free()
+            sec = slab(low.data, a.x - 1, a.x + w)
+            # the balusters: clusters of vertices across the section's middle height, split by gaps (the end posts are
+            # the first and last); bays are cut halfway between, so each bay holds one whole baluster, never scaled
+            z0, z1 = a.z + (b.z - a.z) * 0.4, a.z + (b.z - a.z) * 0.6
+            cov = set()                                     # 5 mm columns any face covers across the band
+            for pg in sec.polygons:
+                vz = [sec.vertices[i].co.z for i in pg.vertices]
+                if max(vz) > z0 and min(vz) < z1:
+                    vx = [sec.vertices[i].co.x for i in pg.vertices]
+                    cov.update(range(int(min(vx) // 0.005), int(max(vx) // 0.005) + 1))
+            groups = []
+            for c in sorted(cov):
+                if groups and c - groups[-1][1] <= 4:           # gaps under 2 cm are one piece
+                    groups[-1][1] = c
+                else:
+                    groups.append([c, c])
+            groups = [[g0 * 0.005, (g1 + 1) * 0.005] for g0, g1 in groups]
+            cuts = [(groups[i][1] + groups[i + 1][0]) / 2 for i in range(len(groups) - 1)]
+            left, right = cuts[0] - a.x, (a.x + w) - cuts[-1]
+            mid = len(cuts) // 2
+            bay = cuts[mid] - cuts[mid - 1]
+            L = hi.x - lo.x
+            n = max(1, round((L - left - right) / bay))
+            f = (L - left - right) / (n * bay)               # the bays' small stretch to land the length exactly
+            parts = [(slab(sec, a.x - 1, cuts[0]), 0.0, 1.0)]
+            x = left
+            for k in range(n):
+                parts.append((slab(sec, cuts[mid - 1], cuts[mid]), x - (cuts[mid - 1] - a.x), f)); x += bay * f
+            parts.append((slab(sec, cuts[-1], a.x + w + 1), x - (cuts[-1] - a.x), 1.0))
+            bm = bmesh.new()
+            for me, dx, sx in parts:
+                if sx != 1.0:
+                    x0 = a.x + dx + (cuts[mid - 1] - a.x)
+                    me.transform(Matrix.Translation((-(a.x + (cuts[mid - 1] - a.x)), 0, 0)))
+                    me.transform(Matrix.Diagonal((sx, 1, 1, 1)))
+                    me.transform(Matrix.Translation((x0, 0, 0)))
+                else:
+                    me.transform(Matrix.Translation((dx, 0, 0)))
+                bm.from_mesh(me); bpy.data.meshes.remove(me)
+            bm.to_mesh(low.data); bm.free(); bpy.data.meshes.remove(sec)
+            print('KIT_BAYS', PIECE, {'balusters': len(groups) - 2, 'bay': round(bay, 3), 'ends': [round(left, 3), round(right, 3)],
+                                      'bays': n, 'stretch': round(f, 3)}, flush=True)
         if MIRROR:
             low.data.transform(Matrix.Diagonal((-1, 1, 1, 1))); low.data.flip_normals()
         into(low, lo, hi)
@@ -204,6 +250,32 @@ def main():
                 bm.faces.new((prev[0], prev[1], cur[1], cur[0]))
             prev = cur
         bm.to_mesh(glass.data); bm.free()
+        # the corners between an arch and the wall's square opening: wooden spandrels, part of the frame (the lancet walls'
+        # holes are rectangles), just in front of the glass, their wood taken from the nearest point of the frame's own map
+        spans = [(z, gx0, x0, x1, gx1) for z, x0, x1 in rows if x0 - gx0 > 0.08 or gx1 - x1 > 0.08]
+        if spans:
+            from mathutils.kdtree import KDTree
+            uvl = low.data.uv_layers.active.data
+            kd = KDTree(len(low.data.loops))
+            for li, lp in enumerate(low.data.loops):
+                kd.insert(low.data.vertices[lp.vertex_index].co, li)
+            kd.balance()
+            bm = bmesh.new(); bm.from_mesh(low.data); uv = bm.loops.layers.uv.active
+            sy = gyy - 0.003
+            zs = sorted(set(z for z, *_ in rows)); top = zs[-1] + dz
+            for side in (0, 1):
+                prev = None
+                for z, a0, x0, x1, a1 in spans + [(top, gx0, (gx0 + gx1) / 2, (gx0 + gx1) / 2, gx1)]:
+                    xa, xb = (a0, x0 + 0.06) if side == 0 else (x1 - 0.06, a1)
+                    cur = (bm.verts.new((xa, sy, z)), bm.verts.new((xb, sy, z)))
+                    if prev and prev[2] == z - dz or (prev and abs(prev[2] - (z - dz)) < 1e-4):
+                        f = bm.faces.new((prev[0], prev[1], cur[1], cur[0]) if side == 0 else (prev[1], prev[0], cur[0], cur[1]))
+                        f.material_index = 0
+                        for lp in f.loops:
+                            lp[uv].uv = uvl[kd.find(lp.vert.co)[1]].uv
+                    prev = (cur[0], cur[1], z)
+            bm.to_mesh(low.data); bm.free()
+            print('KIT_SPANDREL', PIECE, len(spans), 'rows', flush=True)
         gm = next(i for i, m in enumerate(glass.data.materials) if m and 'glass' in m.name.lower())
         for p in glass.data.polygons:                   # (the copy keeps every material of its old mesh: the glass's index)
             p.material_index = gm
