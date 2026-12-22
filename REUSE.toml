@@ -151,7 +151,7 @@ SPDX-License-Identifier = "LicenseRef-AllRightsReserved"
 # its chapter covers, painted from the author's character cards (tools/rm_covers.py);
 # and its volumes' places on the shelves and the floor, by the novel's volume ids (art/tools/rm_volume_plan.py, tools/rm_floor.py)
 [[annotations]]
-path = ["project/assets/RM_Plaque_*.png", "project/assets/RM_Cover_*.jpg", "project/assets/RM_Cover_*.bmat", "art/layouts/reaction-mass-volumes.json", "art/layouts/reaction-mass-floor.json"]
+path = ["project/assets/RM_Plaque_*.png", "project/assets/RM_Cover_*.jpg", "project/assets/RM_Cover_*.bmat", "project/assets/RM_SpineTitle.*", "art/layouts/reaction-mass-volumes.json", "art/layouts/reaction-mass-floor.json"]
 precedence = "override"
 SPDX-FileCopyrightText = "2024-2026 Timothy Powell"
 SPDX-License-Identifier = "LicenseRef-AllRightsReserved"

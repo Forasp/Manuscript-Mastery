@@ -64,6 +64,36 @@ def mesh(name='SM_RM_CoverBoard'):
     print('wrote', os.path.relpath(p, ROOT))
 
 
+def spine_title():
+    """THE SPINE'S TITLE (the approved plate, art's look 3: "REACTION MASS" over the volume's number): one small texture shared by
+    every volume, in the house's paper number-plate look (art/tools/bindings.py numeral_atlas: #E4DAC0, ink #2A241E, a ruled
+    box), the spine title's Cinzel. Its material repeats: the label quad's U runs 2..3, which a material without regions wraps."""
+    from PIL import Image, ImageDraw, ImageFont
+    S_ = 256
+    img = Image.new('RGB', (S_, S_), (228, 218, 192))
+    d = ImageDraw.Draw(img)
+    ink = (42, 36, 30)
+    d.rectangle((8, 8, S_ - 9, S_ - 9), outline=ink, width=10)
+    f = ImageFont.truetype(os.path.join(ROOT, 'art', 'fonts', 'cinzel', 'Cinzel[wght].ttf'), 10)
+    for size in range(80, 10, -1):
+        f = ImageFont.truetype(os.path.join(ROOT, 'art', 'fonts', 'cinzel', 'Cinzel[wght].ttf'), size)
+        try:
+            f.set_variation_by_axes([700])
+        except Exception:
+            pass
+        if d.textlength('REACTION', font=f) <= S_ - 56:
+            break
+    d.text((S_ / 2, S_ * 0.36), 'REACTION', font=f, fill=ink, anchor='mm')
+    d.text((S_ / 2, S_ * 0.66), 'MASS', font=f, fill=ink, anchor='mm')
+    img.resize((128, 128), Image.LANCZOS).save(os.path.join(ASSETS, 'RM_SpineTitle.png'))
+    mat = {'bmat': 1, 'base_color': [1.0, 1.0, 1.0], 'base_map': 'RM_SpineTitle.png', 'normal_map': '', 'normal_scale': 1.0,
+           'orm_map': '', 'roughness': 0.55, 'metallic': 0.0, 'occlusion_strength': 1.0, 'emissive': [0.0, 0.0, 0.0],
+           'emissive_strength': 1.0, 'emissive_map': '', 'uv_scale': [1, 1], 'wrap': 'repeat',
+           'source': 'Reaction Mass: the spine title on the volumes\' plates (tools/rm_covers.py)', 'cast_shadows': False}
+    open(os.path.join(ASSETS, 'RM_SpineTitle.bmat'), 'w', encoding='utf-8', newline='\n').write(json.dumps(mat, indent=2) + '\n')
+    print('wrote RM_SpineTitle')
+
+
 def covers(src):
     from PIL import Image
     n = 0
@@ -88,5 +118,6 @@ if __name__ == '__main__':
     if '--mesh' in sys.argv:
         mesh()
         mesh('SM_RM_SpineLabel')
+        spine_title()
         sys.exit(0)
     sys.exit(covers(sys.argv[1]))
