@@ -137,15 +137,18 @@ def build(S, R, bays, slots, books, special):
         R.used.add(li)
         # (the author on v0.1.23: "Pedestal is backwards, should face the door": its reading side toward the alcove, and the
         #  note on the slope's middle, 1.03 m, not floating over its high edge at 1.12 -- "a random card floating above it")
-        # (2026-12-21: the refit pedestal's slope, its reading side, falls toward its own +z, 1.05 m to 0.94 m at 28.6 degrees; turned
-        #  as the layout's yaw, that faces the door -- the +180 above had it face the back wall, the note seen only from behind)
-        lpos, lyaw = R.E(*p['pos']), p['yaw'] % 360
+        # (2026-12-22, fp-tests' pictures: the +180 is right. The reading slope and its olive panel are +Z in the glb, 1.05 m to
+        #  0.94 m at 28.6 degrees, but the mesh import turns a model half round (its X and Z both flip): in the game the slope is
+        #  the piece's -Z, toward the door at the +180. The note's place below is measured in the glb, so it is set with the glb's
+        #  own turn, gyaw = the piece's + 180)
+        lpos, lyaw = R.E(*p['pos']), (p['yaw'] + 180) % 360
+        gyaw = (lyaw + 180) % 360
         # ITS OWN COLLIDERS, UNDER ITS SLOPE (art's COL_RM_Pedestal_Top is a box to the slope's high edge, 1.12 m, so the note
         # seated on the slope's middle stood inside it -- out of sight from everywhere): the plinth, the column, and the top's
         # slab to just under the slope's middle; the mess keeps off it as off any piece
         ped = R.piece('SM_RM_Pedestal_T', 'The Pedestal', lpos, lyaw, colliders=False)
         for nm_, y0, y1, hx, z0, z1 in (('Plinth', 0.0, 0.22, 0.68, -0.68, 0.68), ('Column', 0.22, 0.96, 0.40, -0.40, 0.40),
-                                        ('Top', 0.96, 1.05, 0.48, -0.38, 0.08)):
+                                        ('Top', 0.96, 1.05, 0.48, -0.08, 0.38)):   # (the game's -Z is the slope)
             S.obj(f'Pedestal {nm_}', (0, (y0 + y1) / 2, (z0 + z1) / 2),
                   {'Collider': {'shape': 1, 'half_x': hx, 'half_y': (y1 - y0) / 2, 'half_z': (z1 - z0) / 2}}, parent=ped, yaw=0)
         # THE SLOPE, A SLAB UNDER ITS FACE (the note lies on it), and THE NOTE LAID FLAT ON ITS MIDDLE, face up the slope, its text
@@ -153,13 +156,14 @@ def build(S, R, bays, slots, books, special):
         # hidden from behind"); the card is made standing, face to -Z, its origin its foot (rigid_item)
         tilt, mid, face = 28.6, (0.0, 0.993, 0.20), 0.005             # (its face's middle, measured on the mesh)
         n = (0.0, math.cos(math.radians(tilt)), math.sin(math.radians(tilt)))
-        S.obj('Pedestal Slope', tuple(m - k * 0.022 for m, k in zip(mid, n)),
-              {'Collider': {'shape': 1, 'half_x': 0.40, 'half_y': 0.02, 'half_z': 0.14}}, parent=ped, rot=S.q_pitch(tilt))
+        sl = tuple(m - k * 0.022 for m, k in zip(mid, n))
+        S.obj('Pedestal Slope', (-sl[0], sl[1], -sl[2]),             # (in the piece's game frame: the glb's X and Z flipped)
+              {'Collider': {'shape': 1, 'half_x': 0.40, 'half_y': 0.02, 'half_z': 0.14}}, parent=ped, rot=S.q_pitch(-tilt))
         R.avoid_proxies('SM_RM_Pedestal_T', lpos, lyaw)
         lay = S.q_mul(S.q_pitch(90 + tilt), S.q_roll(180))
         foot = S.q_rotate(lay, (0, S.CARD[1], 0))
-        at_ = S.at(lpos, lyaw, tuple(m + k * face - f for m, k, f in zip(mid, n, foot)))
-        rot = S.q_mul(S.q_yaw(lyaw), lay)
+        at_ = S.at(lpos, gyaw, tuple(m + k * face - f for m, k, f in zip(mid, n, foot)))
+        rot = S.q_mul(S.q_yaw(gyaw), lay)
         S.obj(f'{ROOM}.pedestal', at_, {'MMSlot': {'rule': f'id:{NOTE}', 'radius': 0.2}}, parent=R.root, rot=rot)
         slots[f'{ROOM}.pedestal'] = (at_, lyaw)
         S.SEAT_ROT[NOTE], S.SEAT_HALF[NOTE] = rot, S.CARD
