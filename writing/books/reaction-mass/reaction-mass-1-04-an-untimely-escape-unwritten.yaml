@@ -26,6 +26,7 @@ length: fragment
 effects: []
 yield: { read: 0, shelve: 1 }
 set: { id: reaction-mass, index: 10, of: 28 }
+numbered_as: { title: "Reaction Mass: Baldr", numeral: IV }   # its volumes count through the chapter: "IV.1" on
 room: reaction-mass
 unwritten: 30
 notes: "Not yet written. The game shows each of these volumes as shifting symbols."

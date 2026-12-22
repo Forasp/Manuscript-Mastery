@@ -421,6 +421,16 @@
         "pattern": "^[a-z0-9-]+\\.[a-z0-9-]+$"
       }
     },
+    "numbered_as": {
+      "description": "a set member counted by its chapter, not by its file: its volumes read \"<title>, <numeral>.<n>\", n running through every book of the set with the same title and numeral",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["title", "numeral"],
+      "properties": {
+        "title": { "type": "string" },
+        "numeral": { "type": "string", "pattern": "^[IVXLC]+$|^[0-9]+$" }
+      }
+    },
     "set": {
       "type": "object",
       "additionalProperties": false,

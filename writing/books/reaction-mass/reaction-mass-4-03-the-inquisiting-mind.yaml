@@ -2,7 +2,7 @@ schema: 2
 id: reaction-mass-4-03-the-inquisiting-mind
 kind: book
 status: draft
-title: "Reaction Mass — Mímir, III: The Inquisiting Mind"
+title: "Reaction Mass — Mímir, III: The Inquiring Mind"
 spine: "REACTION MASS"
 author: "Timothy Powell"
 date: { year: 2024, display: "a draft, begun 2024" }
@@ -26,6 +26,7 @@ length: fragment
 effects: []
 yield: { read: 0, shelve: 1 }
 set: { id: reaction-mass, index: 22, of: 28 }
+numbered_as: { title: "Reaction Mass: Mímir", numeral: III }   # its volumes count through the chapter: "III.1" on
 room: reaction-mass
 unwritten: 45
 notes: "Not yet written. The game shows each of these volumes as shifting symbols."
