@@ -23,18 +23,26 @@ ROMAN = ['I', 'II', 'III', 'IV', 'V']
 W, H = 600, 800
 
 
-def mesh():
-    """A one-sided quad, as glTF: x 0, y 0..1, z -0.5..0.5, normal +X; u runs along -Z (right as seen from +X), v down."""
-    pos = [(0, 0, 0.5), (0, 0, -0.5), (0, 1, -0.5), (0, 1, 0.5)]
-    nrm = [(1, 0, 0)] * 4
-    uv = [(0, 1), (1, 1), (1, 0), (0, 0)]
+def mesh(name='SM_RM_CoverBoard'):
+    """A one-sided quad, as glTF. SM_RM_CoverBoard: x 0, y 0..1, z -0.5..0.5, normal +X; u runs along -Z (right as seen from
+    +X), v down. SM_RM_SpineLabel: z 0, x and y -0.5..0.5, normal +Z, its u in 2..3 -- the binding material's second region,
+    the number plates (bliss/docs/lighting.md, Material regions): with a volume's numeral cell at variant3 it shows that
+    volume's number ("I.1"), as the house's bound books do (the import turns a model half round: +X/+Z become -X/-Z)."""
+    if name == 'SM_RM_SpineLabel':
+        pos = [(-0.5, -0.5, 0), (0.5, -0.5, 0), (0.5, 0.5, 0), (-0.5, 0.5, 0)]
+        nrm = [(0, 0, 1)] * 4
+        uv = [(2.0, 1), (2.999, 1), (2.999, 0), (2.0, 0)]
+    else:
+        pos = [(0, 0, 0.5), (0, 0, -0.5), (0, 1, -0.5), (0, 1, 0.5)]
+        nrm = [(1, 0, 0)] * 4
+        uv = [(0, 1), (1, 1), (1, 0), (0, 0)]
     idx = [0, 1, 2, 0, 2, 3]
     blob = b''.join(struct.pack('<3f', *p) for p in pos) + b''.join(struct.pack('<3f', *n) for n in nrm) + \
         b''.join(struct.pack('<2f', *t) for t in uv) + b''.join(struct.pack('<H', i) for i in idx)
     blob += b'\0' * (-len(blob) % 4)
     J = {'asset': {'version': '2.0', 'generator': 'tools/rm_covers.py'},
-         'scene': 0, 'scenes': [{'nodes': [0]}], 'nodes': [{'name': 'SM_RM_CoverBoard', 'mesh': 0}],
-         'meshes': [{'name': 'SM_RM_CoverBoard', 'primitives': [{'attributes': {'POSITION': 0, 'NORMAL': 1, 'TEXCOORD_0': 2},
+         'scene': 0, 'scenes': [{'nodes': [0]}], 'nodes': [{'name': name, 'mesh': 0}],
+         'meshes': [{'name': name, 'primitives': [{'attributes': {'POSITION': 0, 'NORMAL': 1, 'TEXCOORD_0': 2},
                                                                 'indices': 3, 'material': 0}]}],
          'materials': [{'name': 'RM_CoverBoard', 'pbrMetallicRoughness': {'metallicFactor': 0.0, 'roughnessFactor': 0.7}}],
          'buffers': [{'byteLength': len(blob)}],
@@ -42,7 +50,8 @@ def mesh():
                          {'buffer': 0, 'byteOffset': 48, 'byteLength': 48, 'target': 34962},
                          {'buffer': 0, 'byteOffset': 96, 'byteLength': 32, 'target': 34962},
                          {'buffer': 0, 'byteOffset': 128, 'byteLength': 12, 'target': 34963}],
-         'accessors': [{'bufferView': 0, 'componentType': 5126, 'count': 4, 'type': 'VEC3', 'min': [0, 0, -0.5], 'max': [0, 1, 0.5]},
+         'accessors': [{'bufferView': 0, 'componentType': 5126, 'count': 4, 'type': 'VEC3',
+                        'min': [min(q[i] for q in pos) for i in range(3)], 'max': [max(q[i] for q in pos) for i in range(3)]},
                        {'bufferView': 1, 'componentType': 5126, 'count': 4, 'type': 'VEC3'},
                        {'bufferView': 2, 'componentType': 5126, 'count': 4, 'type': 'VEC2'},
                        {'bufferView': 3, 'componentType': 5123, 'count': 6, 'type': 'SCALAR'}]}
@@ -50,7 +59,7 @@ def mesh():
     js += b' ' * (-len(js) % 4)
     out = struct.pack('<III', 0x46546C67, 2, 12 + 8 + len(js) + 8 + len(blob)) + struct.pack('<II', len(js), 0x4E4F534A) + js + \
         struct.pack('<II', len(blob), 0x004E4942) + blob
-    p = os.path.join(ASSETS, 'models', 'SM_RM_CoverBoard.glb')
+    p = os.path.join(ASSETS, 'models', name + '.glb')
     open(p, 'wb').write(out)
     print('wrote', os.path.relpath(p, ROOT))
 
@@ -78,5 +87,6 @@ def covers(src):
 if __name__ == '__main__':
     if '--mesh' in sys.argv:
         mesh()
+        mesh('SM_RM_SpineLabel')
         sys.exit(0)
     sys.exit(covers(sys.argv[1]))

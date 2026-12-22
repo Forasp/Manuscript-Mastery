@@ -118,6 +118,20 @@ def cover_board(mesh):
 _BOARDS = {}
 
 
+def spine_label(mesh):
+    """Where a volume's number goes: a square on the middle of its spine plate (art's part -1, a 34 x 75 mm plate just proud of the
+    spine, at -Z in the game), 0.8 mm off it; its local middle and its side."""
+    key = mesh + '-1'
+    if key not in _BOARDS:
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        import case_backs
+        _ver, v, _idx, _tex, _tail = case_backs.read(open(os.path.join(ROOT, 'project', 'assets', key + '.bmesh'), 'rb').read())
+        x0, x1 = min(p[0] for p in v), max(p[0] for p in v)
+        y0, y1 = min(p[1] for p in v), max(p[1] for p in v)
+        _BOARDS[key] = (((x0 + x1) / 2, (y0 + y1) / 2, min(p[2] for p in v) - COVER_GAP), min(x1 - x0, y1 - y0))
+    return _BOARDS[key]
+
+
 def covers(S, books):
     """THE COVERS (the author, 2026-12-21: "Fit them"): each chapter's painted cover (tools/rm_covers.py; the author's, all rights
     reserved) on the front board of each of its volumes, a quad on the book (author_slice BOOK_PARTS): it goes into the hand."""
@@ -130,9 +144,14 @@ def covers(S, books):
         at_, (h, w) = cover_board(bd['mesh'])
         part = next(k for k, v in PART_N.items() if v == ch[0])
         mat = f"RM_Cover_{unicodedata.normalize('NFKD', part).encode('ascii', 'ignore').decode()}_{ch[1]}"
-        S.BOOK_PARTS[b['id']] = [(at_, {'mesh': 'SM_RM_CoverBoard', 'material': mat, 'scale_y': h, 'scale_z': w, 'cast_shadows': 0})]
+        parts = [(at_, {'mesh': 'SM_RM_CoverBoard', 'material': mat, 'scale_y': h, 'scale_z': w, 'cast_shadows': 0})]
+        if bd.get('numeral_variant') is not None:    # ITS NUMBER on its spine plate ("I.1": the binding's number-plate cell)
+            lat, lw = spine_label(bd['mesh'])
+            parts.append((lat, {'mesh': 'SM_RM_SpineLabel', 'material': bd['material'], 'variant': bd['variant'], 'variant2': -1,
+                                'variant3': bd['numeral_variant'], 'scale_x': lw, 'scale_y': lw, 'cast_shadows': 0}))
+        S.BOOK_PARTS[b['id']] = parts
         n += 1
-    print(f'  {ROOM}: {n} volumes with their chapter\'s cover')
+    print(f'  {ROOM}: {n} volumes with their chapter\'s cover and their number')
 
 
 def build(S, R, bays, slots, books, special):
