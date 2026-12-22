@@ -1,0 +1,172 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# SPDX-FileCopyrightText: 2026 Forasp
+"""A house kit piece remodelled from a Tripo model, in place of the Blender-built one (2026-12-22).
+
+    blender -b --factory-startup -P art/blender/scripts/fit_tripo_kit.py -- <src.glb> <Piece> [options]
+        --tris N        triangle budget (default 3000)
+        --tile N        the source is one of N equal sections along x (a railing: a 1 m section, 4 for SM_Railing_4m)
+        --mirror        mirror the result in x (a left door leaf from a right one)
+        --from <Piece>  no bake: reuse <Piece>'s fitted mesh and maps, re-fitted to this piece's box (one texture set for
+                        a family: SM_Window_W2 from SM_Window_W4, SM_PortalDoor_Leaf_L from _R)
+        --flip / --rot90  turn the source further, as fit_tripo_bookcase.py's
+
+The old piece (project/assets/models[/tiled]/<Piece>.glb) is the contract: its box, its colliders (COL_*), its sockets
+(SOCKET_*) and any glass it has (faces of a material named *glass*) are kept as they are, so the scene, the doors' hinges
+and the windows' light need no change. The Tripo model (front +X, turned to face -Y as the kit does) is scaled to fill
+the old box exactly, its seams welded before it is simplified (no torn slits), re-UVed and baked to one 1024 set
+(basecolor / normal / ORM, no AO; fit_tripo_bookcase.bake_from). Writes the piece back over the old .glb, and its bake
+to art/textures/baked/<Piece>_*. A window frame model should have open panes: the old glass sits in them."""
+import math
+import os
+import sys
+
+import bmesh
+import bpy
+from mathutils import Matrix, Vector
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import mm_common as mm               # noqa: E402
+
+argv = sys.argv[sys.argv.index('--') + 1:]
+SRC, PIECE = argv[0], argv[1]
+opt = lambda k, d=None: argv[argv.index(k) + 1] if k in argv else d
+TRIS = int(opt('--tris', 3000))
+TILE = int(opt('--tile', 1))
+MIRROR = '--mirror' in argv
+FROM = opt('--from')
+sys.argv = [sys.argv[0], '--', SRC, PIECE] + [a for a in ('--flip', '--rot90') if a in argv]
+import fit_tripo_bookcase as F       # noqa: E402
+
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
+MODELS = os.path.join(ROOT, 'project', 'assets', 'models')
+
+
+def kit_path(name):
+    for d in (os.path.join(MODELS, 'tiled'), MODELS):
+        p = os.path.join(d, name + '.glb')
+        if os.path.exists(p):
+            return p
+    raise SystemExit(f'{name}: no kit piece to remodel')
+
+
+def load(path):
+    before = set(bpy.data.objects)
+    bpy.ops.import_scene.gltf(filepath=path)
+    new = [o for o in bpy.data.objects if o not in before]
+    bpy.context.view_layer.update()
+    for o in new:
+        if o.type == 'MESH':
+            o.data.transform(o.matrix_world)
+        mw = o.matrix_world.copy(); o.parent = None; o.matrix_world = mw
+        if o.type == 'MESH':
+            o.matrix_world = Matrix()
+    return new
+
+
+def box_of(obs):
+    vs = [o.matrix_world @ v.co for o in obs for v in o.data.vertices]
+    return Vector([min(v[i] for v in vs) for i in range(3)]), Vector([max(v[i] for v in vs) for i in range(3)])
+
+
+def weld(ob):
+    bm = bmesh.new(); bm.from_mesh(ob.data)
+    bmesh.ops.remove_doubles(bm, verts=bm.verts[:], dist=1e-5)
+    bmesh.ops.dissolve_degenerate(bm, edges=bm.edges[:], dist=1e-6)
+    bm.to_mesh(ob.data); bm.free()
+    if ob.data.has_custom_normals:
+        bpy.context.view_layer.objects.active = ob
+        bpy.ops.mesh.customdata_custom_splitnormals_clear()
+
+
+def into(ob, lo, hi):
+    """Scale and move ob's mesh to fill the box lo..hi exactly."""
+    a, b = box_of([ob])
+    s = [(hi[i] - lo[i]) / max(b[i] - a[i], 1e-6) for i in range(3)]
+    ob.data.transform(Matrix.Translation(-a))
+    ob.data.transform(Matrix.Diagonal((s[0], s[1], s[2], 1.0)))
+    ob.data.transform(Matrix.Translation(lo))
+    ob.data.update()
+
+
+def main():
+    mm.reset_scene()
+    coll = mm.collection(PIECE)
+    old = load(kit_path(PIECE))
+    keep = [o for o in old if o.name.startswith(('COL_', 'SOCKET_'))]
+    vis = [o for o in old if o.type == 'MESH' and o not in keep and 'LOD' not in o.name]
+    lo, hi = box_of(vis)
+    glass = None
+    for o in vis:                                       # the old glass, kept as a part of its own
+        gi = [i for i, m in enumerate(o.data.materials) if m and 'glass' in m.name.lower()]
+        if gi:
+            g = o.copy(); g.data = o.data.copy(); bpy.context.scene.collection.objects.link(g)
+            bm = bmesh.new(); bm.from_mesh(g.data)
+            bmesh.ops.delete(bm, geom=[f for f in bm.faces if f.material_index not in gi], context='FACES')
+            bm.to_mesh(g.data); bm.free()
+            glass = g if glass is None else glass
+    for o in vis:
+        bpy.data.objects.remove(o, do_unlink=True)
+    for o in keep:
+        for c in list(o.users_collection):
+            c.objects.unlink(o)
+        coll.objects.link(o)
+    if FROM:                                            # one texture set for a family: the fitted sibling, re-fitted
+        sib = [o for o in load(kit_path(FROM)) if o.type == 'MESH' and not o.name.startswith(('COL_', 'SOCKET_'))
+               and 'LOD' not in o.name]
+        low = sib[0]
+        for o in sib[1:]:
+            bpy.data.objects.remove(o, do_unlink=True)
+        gi = [i for i, m in enumerate(low.data.materials) if m and 'glass' in m.name.lower()]
+        if gi:                                          # its own glass stays this piece's; the sibling's goes
+            bm = bmesh.new(); bm.from_mesh(low.data)
+            bmesh.ops.delete(bm, geom=[f for f in bm.faces if f.material_index in gi], context='FACES')
+            bm.to_mesh(low.data); bm.free()
+            for i in sorted(gi, reverse=True):
+                low.data.materials.pop(index=i)
+        if MIRROR:
+            low.data.transform(Matrix.Diagonal((-1, 1, 1, 1))); low.data.flip_normals()
+        into(low, lo, hi)
+    else:
+        src = F.import_src()
+        F.orient(src)
+        weld(src)
+        if TILE > 1:                                    # N sections end to end along x
+            a, b = box_of([src]); w = b.x - a.x
+            bm = bmesh.new(); bm.from_mesh(src.data); geom = bm.verts[:] + bm.edges[:] + bm.faces[:]
+            for k in range(1, TILE):
+                d = bmesh.ops.duplicate(bm, geom=geom)
+                bmesh.ops.translate(bm, verts=[g for g in d['geom'] if isinstance(g, bmesh.types.BMVert)], vec=(w * k, 0, 0))
+            bm.to_mesh(src.data); bm.free()
+        into(src, lo, hi)
+        low = src.copy(); low.data = src.data.copy(); bpy.context.scene.collection.objects.link(low)
+        F.decimate(low, TRIS)
+        low.data.materials.clear(); low.data.materials.append(bpy.data.materials.new('_ShellSlot'))
+        for p in low.data.polygons:
+            p.material_index = 0
+        F.bake_from(src, low, PIECE)
+        bpy.data.objects.remove(src, do_unlink=True)
+        if MIRROR:
+            low.data.transform(Matrix.Diagonal((-1, 1, 1, 1))); low.data.flip_normals()
+            c = (lo.x + hi.x) / 2; low.data.transform(Matrix.Translation((2 * c, 0, 0)))
+    low.name = low.data.name = PIECE
+    for c in list(low.users_collection):
+        c.objects.unlink(low)
+    coll.objects.link(low)
+    for p in low.data.polygons:
+        p.use_smooth = True
+    if glass is not None:                               # the glass joins as its own material (a part of its own), moved to
+        gy = max(v.co.y for v in glass.data.vertices)   # the frame's back, the outside face, so it never hides the new
+        glass.data.transform(Matrix.Translation((0, hi.y - 0.004 - gy, 0)))      # model's bars (it stood mid-depth)
+        for c in list(glass.users_collection):
+            c.objects.unlink(glass)
+        coll.objects.link(glass)
+        bpy.ops.object.select_all(action='DESELECT'); low.select_set(True); glass.select_set(True)
+        bpy.context.view_layer.objects.active = low
+        bpy.ops.object.join()
+    out = mm.export_glb(coll, PIECE, subdir='tiled' if os.sep + 'tiled' + os.sep in kit_path(PIECE) else None)
+    a, b = box_of([low])
+    print('KIT_FIT', PIECE, {'tris': mm.tri_count(low), 'box': [round(b[i] - a[i], 3) for i in range(3)],
+                             'kept': sorted(o.name for o in keep), 'glass': glass is not None, 'glb': out}, flush=True)
+
+
+main()
