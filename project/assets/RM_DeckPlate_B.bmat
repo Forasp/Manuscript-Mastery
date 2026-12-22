@@ -1,0 +1,29 @@
+{
+  "bmat": 1,
+  "base_color": [
+    1.0,
+    1.0,
+    1.0
+  ],
+  "base_map": "KIT_MM_rm_deckplate_red_b_base.jpg",
+  "normal_map": "KIT_MM_rm_deckplate_red_b_normal.png",
+  "normal_scale": 1.0,
+  "orm_map": "KIT_MM_rm_deckplate_red_b_orm.png",
+  "roughness": 1.0,
+  "metallic": 1.0,
+  "occlusion_strength": 1.0,
+  "emissive": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "emissive_strength": 1.0,
+  "emissive_map": "",
+  "uv_scale": [
+    0.5,
+    0.5
+  ],
+  "wrap": "repeat",
+  "source": "Reaction Mass: worn wet deck plates with the red inlay (Tripo Studio images, art/tools/rm_surfaces.py; tiles every 4 m), variant b",
+  "cast_shadows": true
+}

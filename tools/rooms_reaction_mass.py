@@ -56,8 +56,8 @@ CEILING = 6.0                     # the wings' and hub's ceiling (layout z)
 # the wing's character (by the layout note's first word) -> its image (None: Fallen, no painting yet)
 PORTRAITS = {'Baldr': 'Baldr', 'Skadi': 'Skadi', 'Loki': 'Loki', 'Mimir': 'Mimir', 'Fallen': None}
 RESTYLE = {
-    'SM_Wall_Plaster_4m_6': {'mr': {'material': 'RM_Concrete'}},
-    'SM_Wall_Plaster_2m_Tall': {'mr': {'material': 'RM_Concrete'}},
+    'SM_Wall_Plaster_4m_6': {'mr': {'material': ['RM_Concrete', 'RM_Concrete_B', 'RM_Concrete_C']}},
+    'SM_Wall_Plaster_2m_Tall': {'mr': {'material': ['RM_Concrete', 'RM_Concrete_B', 'RM_Concrete_C']}},  # a list: one per piece, by place
     # THE DOOR'S WALL. Its leaves are no part of their own: they are flat panels in the wall's main part (x +-1.2, 0 to 3.4 m, 13 cm
     # out), so they take the wall's concrete whatever the other parts wear (fp-tests' picture of #288: a door that read as wall).
     # way_out() hangs two real leaves over them. Part 1 is the panelling beside it, 2 the surround and its lintel, 3 the house's
@@ -66,8 +66,8 @@ RESTYLE = {
                                                                              'SM_Wall_Portal_P1_4m-2': {'material': 'RM_Gunmetal'},
                                                                              'SM_Wall_Portal_P1_4m-3': {'visible': 0},
                                                                              'SM_Wall_Portal_P1_4m-4': {'visible': 0}}},
-    'SM_Floor_Stone_4m': {'mr': {'material': 'RM_DeckPlate'}},
-    'SM_Ceiling_Limewash_4m': {'mr': {'material': 'RM_CeilingPanel'}},
+    'SM_Floor_Stone_4m': {'mr': {'material': ['RM_DeckPlate', 'RM_DeckPlate_B', 'RM_DeckPlate_C']}},
+    'SM_Ceiling_Limewash_4m': {'mr': {'material': ['RM_CeilingPanel', 'RM_CeilingPanel_B', 'RM_CeilingPanel_C']}},
 }
 
 def worn(mesh, wear):
