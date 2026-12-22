@@ -8,6 +8,7 @@
         --mirror        mirror the result in x (a left door leaf from a right one)
         --from <Piece>  no bake: reuse <Piece>'s fitted mesh and maps, re-fitted to this piece's box (one texture set for
                         a family: SM_Window_W2 from SM_Window_W4, SM_PortalDoor_Leaf_L from _R)
+        --grade S,V     bring the colour into the house palette: saturation x S, value x V (Tripo's reds run hot)
         --flip / --rot90  turn the source further, as fit_tripo_bookcase.py's
 
 The old piece (project/assets/models[/tiled]/<Piece>.glb) is the contract: its box, its colliders (COL_*), its sockets
@@ -34,6 +35,7 @@ TRIS = int(opt('--tris', 3000))
 TILE = int(opt('--tile', 1))
 MIRROR = '--mirror' in argv
 FROM = opt('--from')
+GRADE = [float(v) for v in opt('--grade', '1,1').split(',')]
 sys.argv = [sys.argv[0], '--', SRC, PIECE] + [a for a in ('--flip', '--rot90') if a in argv]
 import fit_tripo_bookcase as F       # noqa: E402
 
@@ -144,6 +146,14 @@ def main():
         for p in low.data.polygons:
             p.material_index = 0
         F.bake_from(src, low, PIECE)
+        if GRADE != [1.0, 1.0]:                         # the palette: saturation and value scaled, the hue kept
+            import colorsys
+            import numpy as np
+            im = next(i for i in bpy.data.images if i.name.endswith('_basecolor'))
+            a = np.empty(len(im.pixels), np.float32); im.pixels.foreach_get(a); a = a.reshape(-1, 4)
+            mx, mn = a[:, :3].max(1), a[:, :3].min(1); g = (mx + mn) / 2
+            a[:, :3] = (g[:, None] + (a[:, :3] - g[:, None]) * GRADE[0]) * GRADE[1]
+            im.pixels.foreach_set(a.clip(0, 1).ravel()); im.update(); im.save()
         bpy.data.objects.remove(src, do_unlink=True)
         if MIRROR:
             low.data.transform(Matrix.Diagonal((-1, 1, 1, 1))); low.data.flip_normals()
