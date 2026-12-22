@@ -27,7 +27,7 @@ BAND = 112
 # surface -> (its map name, the sources in variant order a b c, flatten, normal strength, rough lo-hi, metal (paint, bare))
 SURF = {
     'concrete': ('rm_concrete', ['concrete2_0', 'concrete2_1', 'concrete2_3'], 0.55, 2.5, (0.7, 0.95), (0.0, 0.0)),
-    'deckplate': ('rm_deckplate_red', ['deckplate_1', 'deckplate_2', 'deckplate_3'], 0.8, 3.0, (0.3, 0.85), (0.65, 0.65)),
+    'deckplate': ('rm_deckplate', ['deckplate_1', 'deckplate_2', 'deckplate_3'], 0.8, 3.0, (0.3, 0.85), (0.65, 0.65)),
     'ribbed': ('rm_ribbed', ['ribbed_0', 'ribbed_1', 'ribbed_3'], 0.5, 3.5, (0.45, 0.9), (0.5, 0.5)),
     'gunmetal': ('rm_gunmetal', ['gunmetal_1', 'gunmetal_2', 'gunmetal_3'], 0.5, 2.0, (0.4, 0.85), (0.35, 0.95)),
 }
