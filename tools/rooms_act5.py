@@ -130,17 +130,22 @@ def flett_shelves(S, R, bays, slots, books, special):
     # (Bays.shelf_row: rule id:<book>, the row's run and order). Mark Shelf, the row's outline and reading along work as on any
     # shelf; nothing reads the books' call numbers to place them. The list is made here from each book's shelf_year
     # THE CLIMB'S ORDER (the director's "1901 to 1937 climb", ruled 2026-12-21): round the floor's ring, then ring 2, then ring 3,
-    # each ring in the turn the spiral stairs climb, from where its stair comes up. (The case list was the layout's order, which after the
-    # relayout mixed the rings.)
+    # each ring from where its stair comes up, the way a keeper walks it: the long way round to the stair that leaves it, since the short
+    # arc between the two stairs is where they stand (ring 2's west arc can't be walked). The top ring, with no stair leaving it, keeps
+    # the ring below's turn. (The case list was the layout's order, which after the relayout mixed the rings.)
     cases = [i for i, p in enumerate(R.L['pieces']) if p['mesh'] == 'SM_Bookcase_Standard']
     ang = lambda p: math.atan2(p['pos'][1], p['pos'][0])
     steps = sorted((p for p in R.L['pieces'] if 'Stair' in p['mesh'] or 'Spiral' in p['mesh']), key=lambda p: p['pos'][2])
-    turn = sum(math.remainder(ang(b) - ang(a), math.tau) for a, b in zip(steps, steps[1:]))
-    sgn = 1.0 if turn >= 0 else -1.0
     rings = sorted({round(R.L['pieces'][i]['pos'][2]) for i in cases})
-    up = lambda r: ang(max((s for s in steps if s['pos'][2] < r), key=lambda s: s['pos'][2], default=steps[0]))
+    walk, d = {}, 1.0
+    for r in rings:
+        come = ang(max((s for s in steps if s['pos'][2] < r - 0.5), key=lambda s: s['pos'][2], default=steps[0]))
+        leave = [s for s in steps if r - 0.5 <= s['pos'][2] < r + 0.5]
+        if leave:                                     # anticlockwise if that is the long way to the stair that leaves
+            d = 1.0 if (ang(leave[0]) - come) % math.tau > math.pi else -1.0
+        walk[r] = (come, d)
     cases.sort(key=lambda i: (round(R.L['pieces'][i]['pos'][2]),
-                              (sgn * (ang(R.L['pieces'][i]) - up(round(R.L['pieces'][i]['pos'][2])))) % math.tau))
+                              (walk[round(R.L['pieces'][i]['pos'][2])][1] * (ang(R.L['pieces'][i]) - walk[round(R.L['pieces'][i]['pos'][2])][0])) % math.tau))
     # each year on its mark between the room's FIRST and LAST years (from a fixed 1901 the first case took 1901 alone, and held nothing)
     years = [b.get('shelf_year') or 1937 for b in books]
     y_lo, y_hi = min(years), max(years)
