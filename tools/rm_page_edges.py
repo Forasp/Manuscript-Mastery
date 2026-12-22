@@ -1,6 +1,4 @@
 #!/usr/bin/env python3
-# SPDX-License-Identifier: GPL-3.0-or-later
-# SPDX-FileCopyrightText: 2026 Forasp
 """THE REACTION MASS VOLUMES' PAGE EDGES, pale paper (the lead on #291's pictures, 2026-12-21: the floor's heaps read as black
 bricks, the house's yellow-edged books read as books at a glance): on each form x style's baked base map, the faces of its
 page block -- top, bottom and fore-edge -- are painted a worn paper colour with faint page lines; the boards and the spine
