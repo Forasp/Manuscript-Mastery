@@ -142,7 +142,7 @@ const median = a => { const s = a.filter(Number.isFinite).sort((x, y) => x - y);
       // the processes: this walk's Edge (the browser is node's child; its children the renderers, the GPU process)
       const { execFile } = require('child_process');
       const procs = () => new Promise(res => execFile('powershell.exe', ['-NoProfile', '-NonInteractive', '-Command',
-        // ONLY THIS WALK'S OWN EDGE (2026-12-10, fp-tests: no process inspection of the director's Edge): the browser is node's
+        // ONLY THIS WALK'S OWN EDGE (2026-12-10: no process inspection of the director's Edge): the browser is node's
         // child, filtered by parent in the query itself; then only that browser's children. Nothing else is read.
         `$b = @(Get-CimInstance Win32_Process -Filter "Name='msedge.exe' AND ParentProcessId=${process.pid | 0}"); ` +
         `if ($b.Count -eq 0) { '[]' } else { @($b[0]) + @(Get-CimInstance Win32_Process -Filter "ParentProcessId=$($b[0].ProcessId)") | ` +
@@ -164,7 +164,7 @@ const median = a => { const s = a.filter(Number.isFinite).sort((x, y) => x - y);
         }));
       const cdp = await page.context().newCDPSession(page);
       globalThis.__cdp = cdp;                                    // the room walk's --cpu-room profile uses it
-      // BOOT CPU PROFILE (fp-memory, 2026-12-11: in every GH3 run the page did not answer for ~30 s after its first
+      // BOOT CPU PROFILE (2026-12-11: in every GH3 run the page did not answer for ~30 s after its first
       // texture requests, 0 maps decoded until then): the first 60 s sampled to <run>/boot.cpuprofile, the top self
       // time printed; at 90 s the boot's own timeline (BlissLighting popIn.boot: first view / start room textured,
       // the long tasks, BLISS_BOOT's marks)
@@ -271,7 +271,7 @@ const median = a => { const s = a.filter(Number.isFinite).sort((x, y) => x - y);
       const ms = await page.evaluate(() => window.__lkSample(8000));
       return ms.map(lufs);
     };
-    // THE PORTAL LEG (the lead, 2026-12-12): before the teleports, the keeper WALKS from the first room through its DOORS
+    // THE PORTAL LEG (2026-12-12): before the teleports, the keeper WALKS from the first room through its DOORS
     // (the game's MMDoor: used as a player uses one, OP_GRAB on the door within its reach; the engine's Portal component is
     // not this game's) into the next rooms, as a player meets rooms: each room's neighbours are prefetched while the keeper
     // is in it (prio 1), so the room walked into after a dwell is the "warm" pop-in (popIn.warm), measured here and on
@@ -354,7 +354,7 @@ const median = a => { const s = a.filter(Number.isFinite).sort((x, y) => x - y);
       const tEnter = Date.now() - (globalThis.__memT0 || 0);   // ms on the .acct clock, for per-room peak/steady
       const p = await game.where(page, room.e);
       const y = p[1] > 2.6 ? 3 * Math.floor((p[1] + 0.4) / 3) : 0;
-      // --cpu-room NAME (fp-engine, 2026-12-12: the frame path in a teleport burst): the main thread sampled (250 us) for
+      // --cpu-room NAME (2026-12-12: the frame path in a teleport burst): the main thread sampled (250 us) for
       // 20 s from 2 s before the teleport into that room, to <run>/room-<name>.cpuprofile. Best on a --profiling-funcs
       // wasm (named functions). Off unless asked: the profiler's own cost lands on that room's pop-in.
       const CPU_ROOM = L.arg('cpu-room', '');

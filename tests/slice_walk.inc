@@ -42,7 +42,7 @@ static void house_walk() {
         { "Room: Little Theatre", 2, "the stage's clock and dresser" },
         { "Room: Counting House", 0, "the west wing: under 0.8 m by the strongroom grille" },
         { "Room: Cellar Archive", 0, "a nook 0.9 m up, on a piece of furniture" },
-        // (FP-66, until fp-bugs moves cases 112 and 113 onto ring 2's walked arc -- that PR takes this line out)
+        // (FP-66, until cases 112 and 113 move onto ring 2's walked arc -- that change takes this line out)
         { "Room: Flett's Shelves", 43, "ring 2's west arc between spiral 3's foot and spiral 2's well: the 1906s case cannot be walked to" },
     };
     auto& comps = game::W_comps();
@@ -239,7 +239,7 @@ static void house_walk() {
                     // AN IRON SPIRAL'S FOOT (FP-66: Flett's upper rings, behind spiral 1): its treads run from the post to 0.9 m, so the 0.8 m body
                     // never climbs one, while a keeper does (the walk itself, and the hatch's and Flett's climbs, go up every spiral). It is said,
                     // and not failed: a stair, not a way -- only where the gap is ON the spiral, within its treads' reach of its post (1 m): a
-                    // squeeze beside a spiral, a case or a rail by its outer edge, still fails (fp-bugs' review)
+                    // squeeze beside a spiral, a case or a rail by its outer edge, still fails
                     bool spiral = false;
                     for (const int he : round_e)
                         if (std::strstr(object_name(he), "Stair_Spiral") && std::hypot(stuck_f(q.x) - X(he, 0), stuck_f(q.z) - X(he, 2)) <= 1.0f) spiral = true;
@@ -372,7 +372,7 @@ static void moved_table_check() {
             out += ok;
             if (!ok) std::printf("  NOT OUT OF THE UNDERCROFT'S SHAFT: climb %d (%.0f deg off), at %.2f %.2f %.2f\n", k, (float(k) - 7.5f) / 7.5f * 40.f, X(g_pl, 0), X(g_pl, 1), X(g_pl, 2));
         }
-        int fixed = 0;                                          // (fp-tests' runs: from half a metre down, set off in sixteen ways)
+        int fixed = 0;                                          // (test runs: from half a metre down, set off in sixteen ways)
         for (int k = 0; k < 16; ++k) {
             const float a = 296.f * 3.14159265f / 180.f;
             put_player3(-(cx + 0.55f * std::cos(a)), -0.43f + 0.05f, cy + 0.55f * std::sin(a));
@@ -388,7 +388,7 @@ static void moved_table_check() {
         put_player3(242.f, 0.f, -5.f);
         ticks(10);
     }
-    // ---- FLETT'S THIRD SPIRAL'S HEAD (fp-tests 2026-12-19, v0.1.16: a keeper pushing on round its top treads stepped off over the room's
+    // ---- FLETT'S THIRD SPIRAL'S HEAD (2026-12-19, v0.1.16: a keeper pushing on round its top treads stepped off over the room's
     //      well at 8.2 m and fell to the 6 m gallery's underside, and on toward 3 m). Its last two treads are open, to step off onto the 9 m
     //      ring, but this spiral stands across the ring's inner edge and their open side hangs over the well; a rail stands along it now
     //      (art/layouts/flett-shelves.json). From treads 11, 12 and 13, walked and pushed every way: up onto the ring and down the stair are

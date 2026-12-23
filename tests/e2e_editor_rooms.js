@@ -1,4 +1,4 @@
-// EVERY ROOM, SEEN AND EDITED IN THE EDITOR (design ruling, 2026-12-08: every merge gate; fp-memory). Headless Edge only
+// EVERY ROOM, SEEN AND EDITED IN THE EDITOR (design ruling, 2026-12-08: every merge gate). Headless Edge only
 // (BLISS_CHROMIUM), the pointer-lock stub (tests/lib/no_real_pointer_lock.js) and ?nolock=1, a dev server of our
 // own on 127.0.0.1. Built to run in a gate: one open, no reload per room, about 5 min for all rooms.
 //
@@ -10,7 +10,7 @@
 //   3. EDIT, every room in one pass with no frame waits: one of its objects selected, moved (one object.set
 //      through the op protocol), checked changed, Ctrl+Z, checked restored; one numeric inspector field typed,
 //      checked in the engine, Ctrl+Z, checked restored;
-//   4. SEE, every room: the camera framed inside it, --frames frames (default 2; the lead, 2026-12-11), a screenshot to
+//   4. SEE, every room: the camera framed inside it, --frames frames (default 2; 2026-12-11), a screenshot to
 //      <shots>/<room>.png; FAIL when its root (MMRoom.root) is missing, holds no visible mesh, or the view is
 //      blank or near-uniform;
 //   5. (unless --no-save) the scene saved under a temporary name and loaded back, the object count, the room
@@ -18,7 +18,7 @@
 //      server's only project entry (BLISS_PROJECTS_DIR, via --projects-dir) is a temp folder holding a copy of
 //      project.json and of scenes/, every other folder of the project junctioned in (the editor writes only
 //      scenes/). The real project's scenes/ is checked untouched; the temp project is removed (junctions
-//      unlinked first, and nothing removed if one will not unlink). KNOWN FAILURE until fp-engine's
+//      unlinked first, and nothing removed if one will not unlink). KNOWN FAILURE until the engine's
 //      mm/scene-ui-band (gap 1) lands: the UI-band count, reported as such. Every other folder of the real project
 //      (the junctioned ones: assets/, data/, export/, sprites/) is snapshotted file by file (size, mtime) before
 //      and after; any change FAILS the run;
@@ -475,7 +475,7 @@ async function serveFrom(blissDir, web, projDir) {
         (after.objects === before.objects ? r.ok : r.fail)(`reloaded: ${after.objects} objects against ${before.objects}`);
         (roots(after) === roots(before) ? r.ok : r.fail)(`reloaded: the ${after.rooms.length} room roots and their object counts ${roots(after) === roots(before) ? 'match' : 'DIFFER'}`);
         if (after.ui === before.ui) r.ok(`reloaded: ${after.ui} UI-band objects, as before`);
-        else { const m = `reloaded: ${after.ui} UI-band objects against ${before.ui} (KNOWN until fp-engine's mm/scene-ui-band, gap 1)`; known.push(m); r.fail(m); }
+        else { const m = `reloaded: ${after.ui} UI-band objects against ${before.ui} (KNOWN until the engine's mm/scene-ui-band, gap 1)`; known.push(m); r.fail(m); }
       }
       lap('save and reload');
     } else r.ok('save/reload skipped (--no-save)');

@@ -32,7 +32,7 @@ static constexpr u16 SER_FORMAT = 2;
 // is its own, and entering the keyed objects' old-style ids too would hand its record to whichever keyed sibling now
 // sits at that count (a reorder between save and load)
 static constexpr u16 SER_FORMAT_KEYED = 2;
-// A SAVE'S ZERO RUNS PACKED (2026-12-04, the lead: the re-cut house's quick saves were 11.8-13.7 MB). A body
+// A SAVE'S ZERO RUNS PACKED (2026-12-04: the re-cut house's quick saves were 11.8-13.7 MB). A body
 // the solver has stepped differs from the house as built in its last pose (has_last, lp*, lq*) and so is
 // written whole, 532 bytes of which those 60 are all that is not zero: 29,580 bodies, 16 MB. The file is the
 // save's bytes with every run of zeros packed (the residency records' packing, res_pack): 'BSVZ', the
@@ -168,7 +168,7 @@ static void serial_scene_built(const i32* roots, i32 nroots, const char* scene_i
     }
     ll_lap("serial.walk");
     // (each object's content hashed once: placement_hash(e) is placement_of(its parent's uid, content_hash(e)), and
-    // content_hash was worked out twice per object; the owner index sized once -- fp-engine's native load, 2026-12-11)
+    // content_hash was worked out twice per object; the owner index sized once -- the native load, 2026-12-11)
     g_owner_of.reserve(g_owner_of.size() + objs.size());
     for (i32 e : objs) {
         const u64 content = content_hash(e);
@@ -180,7 +180,7 @@ static void serial_scene_built(const i32* roots, i32 nroots, const char* scene_i
     ll_lap("serial.hashes");
     // EVERY OBJECT'S TYPES, ascending (a live instance, or a stored room's entry): from each type's instance list and the
     // stored rooms' keys, one bit each, then read off in the old order -- not a has() and a residency hash lookup for every
-    // (object, type) pair (fp-tests' boot runs on 709b7aa, 2026-12-11: that loop was 396-420 ms of a ~1000 ms start-scene
+    // (object, type) pair (the boot runs on 709b7aa, 2026-12-11: that loop was 396-420 ms of a ~1000 ms start-scene
     // load). The same members in the same order as the pair loop
     {
         const u32 T = g_comps.type_count();
@@ -1068,7 +1068,7 @@ BLISS_EXPORT const u8* bliss_serialized() { return g_ser.data(); }
 BLISS_EXPORT int bliss_deserialize_now(const u8* data, int len) { return (data && len > 0 && deserialize_world(data, u32(len))) ? 1 : 0; }
 BLISS_EXPORT const char* bliss_serial_error() { return g_ser_error; }
 
-// WHAT FILLS A SAVE (2026-12-04, the lead: the re-cut house's quick saves are 11.8-13.7 MB): a save's
+// WHAT FILLS A SAVE (2026-12-04: the re-cut house's quick saves are 11.8-13.7 MB): a save's
 // sections and, per component type, its records' bytes and, per field, how many records hold something
 // other than zero there. Printed (a page sees it on the console). data == null: the last save written.
 // Returns the bytes the save would be with its zero runs packed (the residency records' packing).

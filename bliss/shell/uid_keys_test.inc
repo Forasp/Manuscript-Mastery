@@ -1,4 +1,4 @@
-// bliss_smoke --uid-keys: STABLE KEYS (world_set_uid_key_fn; game core, 2026-12-11). Included by main.cpp, after the
+// bliss_smoke --uid-keys: STABLE KEYS (world_set_uid_key_fn; 2026-12-11). Included by main.cpp, after the
 // serializer (world_serial.inc).
 //   1. same-named siblings with keys, one moved and saved; the scene rebuilt with the siblings in the REVERSE order; the
 //      save loaded: the moved one is the one with its key, the others as built;

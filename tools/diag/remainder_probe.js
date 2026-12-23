@@ -1,5 +1,5 @@
 // remainder_probe.js [--web DIR] [--rooms 8] [--dwell 15] [--network] [--out DIR]: what the GH walk's REMAINDERS are made
-// of (fp-memory, 2026-12-11; the lead: renderer 818 / GPU 1251 MB that BlissDiag does not account for, diagnose first:
+// of (2026-12-11: renderer 818 / GPU 1251 MB that BlissDiag does not account for, diagnose first:
 // every candidate and what is left, in one run).
 //
 // WHY NOT PLAYWRIGHT: Playwright switches on DevTools' Network domain on every page (Network.enable, its default
@@ -64,7 +64,7 @@ function cdpConnect(url) {
 }
 
 // ---- this probe's Edge and its children only (filtered by parent pid in the query itself) ----
-// PROOF A PID IS OURS (the lead, 2026-12-11): the browser is the process this probe spawned (its pid, still running:
+// PROOF A PID IS OURS (2026-12-11): the browser is the process this probe spawned (its pid, still running:
 // edge.exitCode null, so the pid cannot have been reused) AND its command line carries this probe's own temp profile;
 // the renderer and GPU process are that browser's children (ParentProcessId). Never by image name. Anything that does
 // not prove out is skipped: no query, no vmmap, no kill.
@@ -86,7 +86,7 @@ const procs = () => !ours() ? Promise.resolve(null) : new Promise(res => cp.exec
     const mb = b => Math.round(b / 104857.6) / 10;
     res({ renderer_pid: rend && rend.ProcessId, gpu_pid: gpu && gpu.ProcessId, renderer_mb: rend ? mb(rend.PrivatePageCount) : null, gpu_mb: gpu ? mb(gpu.PrivatePageCount) : null });
   }));
-// WHERE THE GPU PROCESS'S BYTES LIVE (fp-engine, 2026-12-12): Windows' GPU Process Memory counters for the probe's own GPU
+// WHERE THE GPU PROCESS'S BYTES LIVE (2026-12-12): Windows' GPU Process Memory counters for the probe's own GPU
 // process only (its pid in the instance name, proved ours as vmmap is): Dedicated (VRAM) and Shared (system memory the GPU
 // uses), Local / Non Local, per adapter (luid), in MB. Says whether the GPU process's private bytes are VRAM accounted
 // there or textures really held in system memory.
@@ -156,7 +156,7 @@ async function infra(bc, file) {
     if (!port) throw new Error('Edge gave no DevTools port');
     const ver = await (await fetch(`http://127.0.0.1:${port}/json/version`)).json();
     const bc = await cdpConnect(ver.webSocketDebuggerUrl);
-    // THE PAGE IN FRONT (2026-12-12, fp-tests: the first run never came up): a tab made with createTarget beside Edge's own
+    // THE PAGE IN FRONT (2026-12-12: the first run never came up): a tab made with createTarget beside Edge's own
     // about:blank is a BACKGROUND tab, and a hidden page gets no animation frames, so the game's frame loop never ran. Use
     // the window's own page (the one Edge opened), brought to front, with focus emulated, as Playwright's page is.
     const { targetInfos } = await bc.send('Target.getTargets');
@@ -183,7 +183,7 @@ async function infra(bc, file) {
     console.log(`remainder_probe: ${NETWORK ? 'WITH' : 'WITHOUT'} DevTools Network; ${ROOMS} rooms x ${DWELL / 1000} s; query ${QUERY || '-'}; edge args ${EDGE_ARGS.join(' ') || '-'}; out ${OUT}`);
     await bc.send('Page.navigate', { url: srv.base + '/game.html?memdiag=1&nolock=1' + (QUERY ? '&' + QUERY : '') }, S);
     // the game up: its exports, the lighting's stats, in the game, and the game ready (BLISS_BOOT.game_ready; GAME_READY_SINCE
-    // is only the wait for it and goes back to 0 once it is marked: 2 of 3 runs missed that window, fp-tests 20261212-2030)
+    // is only the wait for it and goes back to 0 once it is marked: 2 of 3 runs missed that window, run 20261212-2030)
     for (let i = 0; i < 240; i++) {
       await sleep(500);
       const ok = await ev(`typeof Module !== 'undefined' && !!Module._bliss_high_index && typeof BlissLighting !== 'undefined' && typeof inGame !== 'undefined' && inGame && ((window.BLISS_BOOT && BLISS_BOOT.game_ready !== undefined) || (typeof GAME_READY_SINCE !== 'undefined' && GAME_READY_SINCE > 0))`).catch(() => false);
@@ -216,7 +216,7 @@ async function infra(bc, file) {
     const pl = await ev(`(() => { for (let e = 0; e <= Module._bliss_high_index(); e++) if (UTF8ToString(Module._bliss_object_name(e)) === 'Librarian') return e; return -1; })()`);
     if (pl < 0 || !rooms.length) throw new Error(`no Librarian (${pl}) or no rooms (${rooms.length})`);
     const CHECK = new Set([2, 5, Math.min(ROOMS, rooms.length) - 1]);
-    // AFTER BOOT, before any room walked (fp-engine: do the big GPU-process blocks come with the device?)
+    // AFTER BOOT, before any room walked (do the big GPU-process blocks come with the device?)
     { const s = await sample('check boot');
       const vm = s.proc ? await vmmap([s.proc.renderer_pid, s.proc.gpu_pid].filter(Boolean)) : [];
       const gc = s.proc ? await gpuCounters(s.proc.gpu_pid) : null;

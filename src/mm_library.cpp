@@ -1048,7 +1048,7 @@ void refine_fold(int a) {
     sfx_event("teja.refine");                         // the teja's bronze, lower (its own take, pass 9)
 }
 
-// ---- THE HINTS (design ruling, 2026-11-28, through the lead: "No hints on hard ... Hints are free on easy. Hints come in multiple
+// ---- THE HINTS (design ruling, 2026-11-28: "No hints on hard ... Hints are free on easy. Hints come in multiple
 //      forms, cost resources on Normal. Hints are an explicit instruction on the next step to solving the puzzle, and can
 //      only be given if the required knowledge has been read or sorted away. Or, hints can also be highlighting a book
 //      with the needed relevant information"). Form A, the next step: written into the room's section of the Commonplace
@@ -1427,7 +1427,7 @@ bool room_unlocked_idx(int room_idx) {
 }
 
 // A ROOM'S LOCK, TRIED NOW: its unlock rule holds and its cost is paid, so it opens (the tick's pass, and a door taken
-// into it: the lead, 2026-12-03, the bot walked into the Cellar Archive at 28 % because its door's lock was flag:bag
+// into it: 2026-12-03, the bot walked into the Cellar Archive at 28 % because its door's lock was flag:bag
 // alone, while the room's rule is the bag AND the house at 45 %). True when the room is (now) unlocked.
 bool room_try_unlock(int room_idx) {
     RoomState* r = room_state_idx(room_idx);
@@ -1476,7 +1476,7 @@ int seasonal_arrival_day(const LibraryState* lib, const ItemDef& d) {
     return int(h % u32(per));
 }
 
-// THE TICK SPLIT BY SYSTEM (the lead, round 41: a tick grew 28 -> 243 ms over the slice): library_sim_tick's steps, each
+// THE TICK SPLIT BY SYSTEM (round 41: a tick grew 28 -> 243 ms over the slice): library_sim_tick's steps, each
 // the time since the last mark, as engine profiler zones (only while profiling is on)
 namespace {
 struct ProfLap {

@@ -41,7 +41,7 @@ using bliss::FieldDef;
 
 namespace mm {
 
-// ---- THE FIRST FRAMES, BY PHASE (the lead, 2026-12-11: fp-memory's boot probe saw one 24-29 s task in the web build's
+// ---- THE FIRST FRAMES, BY PHASE (2026-12-11: a boot probe saw one 24-29 s task in the web build's
 // first frames, 2.7 s at round 29): a window opened by each new scene and closed after its first BOOT_TICKS sim ticks.
 // Inside it every on_start hook, the parts of slot_start, the game's per-tick passes and the HUD are timed; the gaps
 // between the game's own calls are the engine's (and the renderer's) share, so the whole wall time is accounted for.
@@ -257,7 +257,7 @@ int find_object(const char* name) {
     if (!name || !*name) return -1;
     auto& ents = game::W_entities();
     static std::unordered_map<std::string, int> first;
-    // KEYED ON THE ENGINE'S names_version (fp-engine's profile of game core 26472330, 2026-12-11: after 26472330's miss
+    // KEYED ON THE ENGINE'S names_version (a profile of 26472330, 2026-12-11: after 26472330's miss
     // memo the fallback scan was still ~400 ms of the 761 ms first frame -- one strcmp pass per missed name, kept for a
     // slot reused under a new name at the same counts). names_version moves on every rename, reset and restore, and with
     // the counts watched as before, a map built at the current stamps is exact: a miss is final, with no scan or memo
@@ -265,7 +265,7 @@ int find_object(const char* name) {
     if (g_find_object_forget) { g_find_object_forget = false; stamp_hi = stamp_n = stamp_ui = 0xFFFFFFFFu; }
     // THE UI BAND TOO (bliss 90f1abf's presentation band: a scene whose HUD is marked ui="1" -- every re-author from then on --
     // keeps its UI objects in [ui_base, ui_high_index), past high_index; scanning only the sim band found no HUD node at all:
-    // the objective line, "[F] read", every HUD read of e2e_novel; fp-tests on e2007d8a)
+    // the objective line, "[F] read", every HUD read of e2e_novel; on e2007d8a)
     auto rebuild = [&]() {
         first.clear();
         first.reserve(size_t(ents.object_count()) + 64);
@@ -879,7 +879,7 @@ static void mm_scene_new() {
 }
 
 static void mm_register(bliss::ComponentSystem& cs) {
-    {   // (timed: the lead's bliss_init profile, 2026-12-10; the boot's "[bliss] init:" line has the whole registration)
+    {   // (timed: the bliss_init profile, 2026-12-10; the boot's "[bliss] init:" line has the whole registration)
         const auto t0 = std::chrono::steady_clock::now();
         catalog_boot();
         g_boot.catalog_ms = double(std::chrono::duration_cast<std::chrono::microseconds>(std::chrono::steady_clock::now() - t0).count()) / 1000.0;

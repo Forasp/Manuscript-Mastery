@@ -54,7 +54,7 @@ bool forbidden_unlocked(const ItemDef* d, int* room_out = nullptr, const PlayerS
         // that handles it (writing's `ends: counter:<spell>`), or carries the thing it names; else its Stack's ward
         if (d->handled_by[0]) {
             const uint32_t h = fact_hash(d->handled_by);
-            // A HOT STRAY IS COOLED PER WORK (the lead, 2026-11-28: Douse once per work, like Quell and Fasten): Douse
+            // A HOT STRAY IS COOLED PER WORK (2026-11-28: Douse once per work, like Quell and Fasten): Douse
             // cast on it, or on any volume of its work, cools them all for good (IF_DISPELLED); knowing Douse is not it
             if (d->forbidden == FB_HOT && catalog().spellbook.find_spell_hash(h) >= 0) return it && (it->flags & IF_DISPELLED);
             if (catalog().spellbook.find_spell_hash(h) >= 0) {
@@ -157,7 +157,7 @@ int shelf_home_slot(int item) {
     const int fs = ns ? comps.instance_entity(u32(T.slot), 0) : -1, ls = ns ? comps.instance_entity(u32(T.slot), ns - 1) : -1;
     if (ns != cns || ni != cni || fs != cfs || ls != cls) {
         cns = ns; cni = ni; cfs = fs; cls = ls;
-        // (timed: the lead, 2026-12-10: is this a hitch a player meets? mm_debug_home_pass_ms in the web build, e2e_hands)
+        // (timed: 2026-12-10: is this a hitch a player meets? mm_debug_home_pass_ms in the web build, e2e_hands)
         const auto t0 = std::chrono::steady_clock::now();
         shelf_home_slots_all(all);
         g_home_pass_ms = std::chrono::duration<double, std::milli>(std::chrono::steady_clock::now() - t0).count();
@@ -269,7 +269,7 @@ void shelf_home_slots_all(std::vector<int>& out, int only_room) {
         seen[size_t(ri)] = 1;
         rules.push_back({ ri, s->run_name, false, true });
     }
-    // THE RULES THAT COULD TAKE AN ITEM, FOUND BY INDEX (game core 2026-12-10; the slice's timing: this pass was ~130 s at -O0,
+    // THE RULES THAT COULD TAKE AN ITEM, FOUND BY INDEX (2026-12-10; the slice's timing: this pass was ~130 s at -O0,
     // 32,631 items against 1,405 rules, each shelf rule working out the item's destination again only to find another
     // room). A shelf rule takes only items whose destination is its room, and a named place only the item of its id
     // (slot_rules.cpp), so each item is offered the rules of its destination's room, the named places of its own id, and
@@ -290,7 +290,7 @@ void shelf_home_slots_all(std::vector<int>& out, int only_room) {
     std::vector<i32> home(ni, -1);
     std::vector<char> named(ni, 0);
     std::vector<u32> cand;
-    // (fp-engine's boot profile, 2026-12-11: this loop was most of the first game frame's 614 ms in the web build -- the
+    // (a boot profile, 2026-12-11: this loop was most of the first game frame's 614 ms in the web build -- the
     //  rooms laid out again for every item's destination, and the destination worked out again by every shelf rule asked.
     //  Laid out once here, worked out once per item: the same answers)
     LayoutRoom lay[Catalog::ROOM_CAP];
@@ -352,7 +352,7 @@ void shelf_home_slots_all(std::vector<int>& out, int only_room) {
     }
     // a named place (or one that counts toward no room, when there is no other home): as shelf_home_slot finds it (not in a
     // one-room pass: its caller walks a named book home_of's way)
-    // BY INDEX TOO (the lead, 2026-12-10: the fast slice's whole-house pass took 31.8 s in RelWithDebInfo, and the game runs
+    // BY INDEX TOO (2026-12-10: the fast slice's whole-house pass took 31.8 s in RelWithDebInfo, and the game runs
     // it on the first held book after a load and whenever an item comes or goes): shelf_home_slot_uncached scanned all
     // ~32,600 slots for each of ~1,240 named books. Its answer for a named book with a place that counts toward a room is
     // the first such slot in slot order whose rule takes it; those slots are found here by the book's id. A book whose
@@ -1044,7 +1044,7 @@ bool use_door(PlayerState* p, int pe, int target) {
     const int other = door_partner(target, d);
     if (other < 0) { message(MSG_INFO, "It opens onto somewhere unfinished."); return true; }
     if (!world_cond(dd.lock) && !open_door(dd, target)) { sfx_event("door.locked", target); return true; }   // the handle rattles and will not give
-    // THE ROOM BEYOND KEEPS ITS OWN RULE (the lead, 2026-12-03: the Undercroft's lock was flag:bag, the Cellar Archive's
+    // THE ROOM BEYOND KEEPS ITS OWN RULE (2026-12-03: the Undercroft's lock was flag:bag, the Cellar Archive's
     // rule the bag AND the house at 45 %; the bot walked in at 28 %): no door lets a keeper into a room still locked
     {
         const DoorState* od0 = state_of<DoorState>(T.door, other);

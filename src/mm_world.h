@@ -350,7 +350,7 @@ int row_frame_shown();                     // the row outline frame drawn now (p
 // THE SHELF GLOW (FP-5/7): a warm light inside the compartment of a set of slots, `radius` m; a key per user (n = 0: off)
 constexpr int SHELF_GLOW_KEYS = 4;
 constexpr int SHELF_GLOW_HOME = 0;                 // the held book's home (light_row)
-constexpr int SHELF_GLOW_MARK = 1;                 // free for game core's Mark Shelf
+constexpr int SHELF_GLOW_MARK = 1;                 // free for Mark Shelf
 void shelf_glow(int key, const int* slots, int n, float radius, float gain = 1.f);   // gain: x the glow's own strength
 int row_frame_kind(int slot);
 void stack_pop_into_hands(PlayerState* p, int pe);   // the top of the hands' stack into empty hands (mm_hands.cpp)              // the outline frame a slot's row takes (o q f t s R L F: 0-7), -1 none

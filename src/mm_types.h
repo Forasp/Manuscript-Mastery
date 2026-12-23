@@ -326,7 +326,7 @@ struct LibraryState {
     SERIALIZED i32 again_held[8] = {};
     // ---- APPENDED: THE PAUSE (the director's HUD, docs/ui/library-hud): the game clock and the run timer stand still ----
     SERIALIZED i32 paused = 0;
-    // ---- APPENDED: HINTS BOUGHT ON NORMAL (the lead's call, 2026-11-28: nudge_normal at 5/10/20 teja): how many of each
+    // ---- APPENDED: HINTS BOUGHT ON NORMAL (2026-11-28: nudge_normal at 5/10/20 teja): how many of each
     //      puzzle's hints have been bought, four bits a puzzle over catalogue puzzle indices (Catalog::PUZZLE_CAP 256) ----
     SERIALIZED i32 hints_bought[32] = {};
     // ---- APPENDED: THE LAST PLACING (the teaching's shelving lines; the Turning's beat stands at the last shelf filled):
@@ -344,11 +344,11 @@ struct LibraryState {
     // ---- APPENDED: THE STEPS PAID FOR (Normal: 5, 10, 20 teja a further step on the same puzzle): four bits a puzzle;
     //      hints_bought is how far each puzzle's steps have been given (a step done of itself is passed over, unpaid) ----
     SERIALIZED i32 steps_paid[32] = {};
-    // ---- APPENDED: THE SAVE'S VERSION (logic/save_version.h, the lead 2026-12-07): MM_SAVE_VERSION, set as a game starts.
+    // ---- APPENDED: THE SAVE'S VERSION (logic/save_version.h, 2026-12-07): MM_SAVE_VERSION, set as a game starts.
     //      A co-op world carries it to a joiner, who leaves when it is not its own (two builds whose ids mean different
     //      things); a save keeps it too (beside mm/quick.ver, which quick_load reads before loading anything) ----
     SERIALIZED i32 save_version = 0;
-    // ---- APPENDED: THE HOUSE'S LAYOUT AS THIS WORLD KNEW IT (mm_save_compat.cpp save_layout_hash, game core 2026-12-11):
+    // ---- APPENDED: THE HOUSE'S LAYOUT AS THIS WORLD KNEW IT (mm_save_compat.cpp save_layout_hash, 2026-12-11):
     //      set as a game starts and after every load; a save whose layout differs from the build's (a run re-laid, a case
     //      moved) has its books' slots checked against their homes as they are now. 0 in every save before it ----
     SERIALIZED i32 layout_hash = 0;
@@ -426,7 +426,7 @@ struct PetState {
     SERIALIZED i32 inited = 0;
     SERIALIZED i32 pose = -1;                          // APPENDED: the pose shown (PetPose; mm_pet.cpp), -1 none yet
     SERIALIZED i32 moved = 0;                          // APPENDED: it stepped this tick (it walks, or stands)
-    // APPENDED: THE MOUSER AS A FINDER (the lead, 2026-11-28): it has reached its stray (sits by it), and the strays it
+    // APPENDED: THE MOUSER AS A FINDER (2026-11-28): it has reached its stray (sits by it), and the strays it
     // has sat by this outing (Terror of the stacks goes on to the next)
     SERIALIZED i32 found_at = 0;
     SERIALIZED_REF i32 mouse_seen[4] = { -1, -1, -1, -1 };

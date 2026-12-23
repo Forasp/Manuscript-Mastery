@@ -97,7 +97,7 @@ ROOM_MOODS = {
                    'exposure': 1.15},
     'lodestone-stack': {'grade_r': 1, 'grade_g': 0.6, 'grade_b': 1.45, 'ambient': 1, 'floor_r': 0.13, 'floor_g': 0.055, 'floor_b': 0.19,
                         'exposure': 1.1, 'fog_r': 0.08, 'fog_g': 0.035, 'fog_b': 0.12, 'fog_density': 0.012},
-    # (the lead on 282's pictures, 2026-12-21: "the whole room reads warm tan", the concepts are cold grey and off-white with
+    # (on 282's pictures, 2026-12-21: "the whole room reads warm tan", the concepts are cold grey and off-white with
     #  amber only in the lamps): Reaction Mass cooled, a touch darker, its floor's bounce grey-blue
     'reaction-mass': {'grade_r': 0.8, 'grade_g': 0.9, 'grade_b': 1.08, 'ambient': 1.15, 'floor_r': 0.085, 'floor_g': 0.095, 'floor_b': 0.115,
                       'exposure': 0.92, 'fog_r': 0.06, 'fog_g': 0.07, 'fog_b': 0.085, 'fog_density': 0.008}}
@@ -193,7 +193,7 @@ def newref(name):
 
 
 # PORTAL DOOR CLASSES (design ruling, 2026-11-26: oak, hidden bookcase, iron vault, CURTAIN, TRAPDOOR; art makes the
-# meshes, audio the sounds): game core's proposal per door until art's layouts or writing's door graph say
+# meshes, audio the sounds): the game's proposal per door until art's layouts or writing's door graph say
 # (a layout portal's "class" wins). Trapdoors for the storeys of a room and rooms within rooms (in-room
 # portals: a loft ladder, a stair flight), curtains for the Dream Gallery and the Memory Theatre, iron for
 # the vaults and the Closed Stacks, hidden for the doors that are a bookcase or a panel.
@@ -283,7 +283,7 @@ class Room:
         self.L = layout
         self.root = newref(title)
         self.avoid = []
-        self.used = set()                   # layout piece indices game core has replaced
+        self.used = set()                   # layout piece indices the game has replaced
         self.free_cases = []                # (mesh, engine pos, yaw) of free-capacity cases: merged into runs
         xs = [self.ox - p['pos'][0] for p in layout['pieces']]
         zs = [p['pos'][1] for p in layout['pieces']]
@@ -432,7 +432,7 @@ class Room:
         self.free_cases = []
 
     def build_rest(self):
-        """Every layout piece game core has not taken over, as art placed it."""
+        """Every layout piece the game has not taken over, as art placed it."""
         counts = {}
         ground = []
         stairs_below = [self.E(*q['pos']) for q in self.L['pieces'] if q['pos'][2] < -0.5 and q['mesh'].startswith('SM_Stair')]
@@ -587,7 +587,7 @@ class Room:
                               flame_mesh=spec.get('flame', 'SM_Flame_Small'), flame_at=spec.get('flame_at', (0, 0, 0)),
                               beam=spec.get('beam'))
                 else:
-                    # ONE NAME A LAMP (game core's save lint, 2026-12-11: 25 rooms' plain lamps all "Lamp", told apart in a
+                    # ONE NAME A LAMP (the save lint, 2026-12-11: 25 rooms' plain lamps all "Lamp", told apart in a
                     # save only by their order, so a re-layout could swap their states): Lamp 1..n in the block-out's
                     # light order (a re-layout's extras come after, so the numbers stand); the HUD's lamp_name drops
                     # the number ("You snuff the lamp.")
@@ -647,7 +647,7 @@ def one_rule_one_run():
 
 
 def slot_form(b, row):
-    """THE FORM A SLOT'S RULE NAMES (game core, 2026-12-08; round 43's gate: the Vestibule's oversize case holds 16 folio rows'
+    """THE FORM A SLOT'S RULE NAMES (2026-12-08; round 43's gate: the Vestibule's oversize case holds 16 folio rows'
     worth of Stray Leaves' 32 folios, the other 16 fell back onto its octavo rows and were written "shelf:vestibule/oversize/o":
     no folio is an octavo (src/logic/slot_rules.cpp compares the book's own form, a codex case as a quarto), so 16 books had
     no home and 16 slots took nothing). On its own row's form, the row's; fallen back onto another form's row, the book's own."""
@@ -1141,7 +1141,7 @@ class Bays:
 
 
     def spread(self, room, strata, mine_of, slotted, over_more, over_free, along):
-        """#250, THE BARE CASES (fp-bugs' shelf-fill count on main 23cf8a5e: 428 of 914 cases bare, every room ~1,000 books
+        """#250, THE BARE CASES (a shelf-fill count on main 23cf8a5e: 428 of 914 cases bare, every room ~1,000 books
         on 72-554 m of shelf; runs filled cases in order, so a few cases were full and the rest bare, and a run's tail left a
         case with a handful). Every free standard case of the room (art's "<Room> Bookcase"s) is given to a stratum (share),
         and each stratum's books spread over all its cases, a stratum's own past its need too.
@@ -1239,7 +1239,7 @@ class Bays:
             if not (p['mesh'] == 'SM_Bookcase_Standard' and s is not None):
                 continue
             groups.setdefault((int(round(p['pos'][2] / 3.0)), s), []).append(i)
-        # A DIVISION'S STRATUM WITH NO CASE IS SAID (game core's dry run of the re-layout, 2026-12-06: with the Long Stair re-laid,
+        # A DIVISION'S STRATUM WITH NO CASE IS SAID (a dry run of the re-layout, 2026-12-06: with the Long Stair re-laid,
         # 8 of its 16 landing groups had no case, 560 books had no home, and nothing here said so)
         for L, d in sorted(divisions.items()):
             for s in sorted({call_parts(b['call'])[0].rstrip('h') for b in books if call_parts(b['call'])[1] == d
@@ -2255,7 +2255,7 @@ def place_book(room, b, pos, yaw, mesh=None, extra=None):
 
 def scatter(rng, room, rect, n, y=FLOOR_LIFT):
     """n floor points in a local rect (x0, z0, x1, z1), clear of the room's furniture footprints."""
-    # ONE DRAW FROM THE CALLER'S RNG A CALL (round 43, game core: the shared rng(1925) gave each try two draws, so a
+    # ONE DRAW FROM THE CALLER'S RNG A CALL (round 43: the shared rng(1925) gave each try two draws, so a
     # dressing change in any room -- more or less free floor, more or fewer tries -- moved every item scattered after
     # it in the house: the Reading Desk went into a wall, a Tablet Vault cord against a leg). The tries draw from a
     # generator of the call's own: a room's furniture moves only what is scattered in that room.
@@ -2450,7 +2450,7 @@ def build(books_by_room, spec):
     obj('Letter Rack slot', (0, 0.02, -0.08), {'MMSlot': {'rule': 'id:letter-of-appointment', 'radius': 0.15}}, parent=rkr)
     slots['Letter Rack slot'] = (at(rack, ry, (0, 0.02, -0.08)), ry)
     csr, cs, csy = V.special('SM_CoatStand', 'Coat Stand')
-    # (ONE THING, ONE HOME: the lead's call, 2026-11-28, the completability bot: the hook and the Study's peg both wanted the
+    # (ONE THING, ONE HOME: call, 2026-11-28, the completability bot: the hook and the Study's peg both wanted the
     #  one oilskin. The oilskin's home is the Study's peg; the hook takes the porter's coat, fallen beside the stand)
     obj('Coat Hook', (-0.092, 1.5, 0.092), {'MMSlot': {'rule': 'id:vestibule.porters-coat', 'radius': 0.25}}, parent=csr)
     slots['Coat Hook'] = (at(cs, csy, (-0.092, 1.5, 0.092)), 0)
@@ -2655,7 +2655,7 @@ def build(books_by_room, spec):
         'register-of-keepers-seventh': ('vestibule', 'at', (hopper_in[0], 0.15, hopper_in[2] - 0.12), 90),
         'goodnight-seawall': ('vestibule', 'at', (hopper_in[0], 0.15, hopper_in[2] + 0.12), 90),
         'loop-diary-of-a-june-snow': ('vestibule', 'at', at(hop, hopy, (0, 0.95, -0.15)), 90),
-        # THE LETTER ON THE DESK (the lead's call, 2026-11-28, writing's onboarding gap 5): in view at New Game, read with F,
+        # THE LETTER ON THE DESK (2026-11-28, writing's onboarding gap 5): in view at New Game, read with F,
         # and its rack by the desk is the first "own place" lesson (its home stays the rack)
         'letter-of-appointment': ('vestibule', 'at', at(desk, dy, (-0.05, DESK_TOP + FLOOR_LIFT, -1.04)), dy),
         'the-falconers-word': ('reading-room', 'at', case_bed, 90),
@@ -2724,7 +2724,7 @@ def build(books_by_room, spec):
                 yaw = next(y for y in (math.degrees(math.atan2(s_ * math.sin(a), -math.cos(a))) for s_ in (1, -1))
                            if math.hypot(rot2(1.0, 0.0, y)[0] + math.cos(a), rot2(1.0, 0.0, y)[1] - math.sin(a)) < 1e-6)
                 prng.random()                         # (drawn as before: the rest of the house's deal stays where it was)
-                face = r.get('face', -1)              # its front board up (the lead, 12-22: the covers seen at game scale); the table may say
+                face = r.get('face', -1)              # its front board up (12-22: the covers seen at game scale); the table may say
                 p, MESS_ROT[b['id']] = flat_pose(b, (x, r['z'], z), yaw, face)
                 MESS_FLOOR[b['id']] = r['z']               # (where it rests: on the floor, or on the books under it)
                 LOOSE_IDS.add(b['id'])
