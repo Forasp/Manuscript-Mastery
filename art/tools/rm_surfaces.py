@@ -24,10 +24,10 @@ ROOT = os.path.dirname(os.path.dirname(HERE))
 OUT = os.path.join(ROOT, 'project', 'assets')
 N, NM = 1024, 512                    # base 1024; the normal and ORM at 512
 BAND = 112
-# surface -> (its map name, the sources in variant order a b c, flatten, normal strength, rough lo-hi, metal (paint, bare))
+# surface -> (its map name, the sources in variant order a b c (the deck has one: its sources' diamonds and plate joints differ), flatten, normal strength, rough lo-hi, metal (paint, bare))
 SURF = {
     'concrete': ('rm_concrete', ['concrete2_0', 'concrete2_1', 'concrete2_3'], 0.55, 2.5, (0.7, 0.95), (0.0, 0.0)),
-    'deckplate': ('rm_deckplate', ['deckplate_1', 'deckplate_2', 'deckplate_3'], 0.8, 3.0, (0.3, 0.85), (0.65, 0.65)),
+    'deckplate': ('rm_deckplate', ['deckplate_1'], 0.8, 3.0, (0.3, 0.85), (0.65, 0.65)),
     'ribbed': ('rm_ribbed', ['ribbed_0', 'ribbed_1', 'ribbed_3'], 0.5, 3.5, (0.45, 0.9), (0.5, 0.5)),
     'gunmetal': ('rm_gunmetal', ['gunmetal_1', 'gunmetal_2', 'gunmetal_3'], 0.5, 2.0, (0.4, 0.85), (0.35, 0.95)),
 }

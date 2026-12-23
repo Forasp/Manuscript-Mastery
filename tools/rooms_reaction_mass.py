@@ -66,7 +66,7 @@ RESTYLE = {
                                                                              'SM_Wall_Portal_P1_4m-2': {'material': 'RM_Gunmetal'},
                                                                              'SM_Wall_Portal_P1_4m-3': {'visible': 0},
                                                                              'SM_Wall_Portal_P1_4m-4': {'visible': 0}}},
-    'SM_Floor_Stone_4m': {'mr': {'material': ['RM_DeckPlate', 'RM_DeckPlate_B', 'RM_DeckPlate_C']}},
+    'SM_Floor_Stone_4m': {'mr': {'material': 'RM_DeckPlate'}},      # one deck: the variants' diamonds and plate joints never lined up
     'SM_Ceiling_Limewash_4m': {'mr': {'material': ['RM_CeilingPanel', 'RM_CeilingPanel_B', 'RM_CeilingPanel_C']}},
 }
 
