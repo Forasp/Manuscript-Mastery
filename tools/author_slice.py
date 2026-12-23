@@ -643,6 +643,8 @@ def slot_form(b, row):
     no home and 16 slots took nothing). On its own row's form, the row's; fallen back onto another form's row, the book's own."""
     if row_form(b) == row:
         return row
+    if row_form(b) == 'o':
+        return 'o'                    # (#250: an octavo on a quarto row is still an octavo of its run)
     f = call_parts(b['call'])[3]
     return 'q' if f == 'c' else (f or row)
 
@@ -736,14 +738,21 @@ class Bays:
                     return True
         return False
 
-    def fill(self, name, ref, pos, yaw, books, lay, rule, run, lead=None, order=None):
+    def fill(self, name, ref, pos, yaw, books, lay, rule, run, lead=None, order=None, frac=1.0):
         """Slots in one case for `books` (in call order), row by row of each form; rule(form) and
         run(form) say the slot rule and the run id. lead: (name, rule) of a place before the octavos
         (outside the run, not the room's: the Counting House's earliest survey, which never comes).
         order: {form: the run's next order}, carried from case to case of one bay. Returns the books
-        that did not fit (VOLUMES: a bay's run goes on into its next case)."""
+        that did not fit (VOLUMES: a bay's run goes on into its next case).
+        frac (#250, the bare cases): how much of each packed row's length the books may take, so a stratum's books
+        spread over all its cases rather than filling the first few and leaving the rest bare.
+        OCTAVOS ON QUARTO ROWS (#250: a case of octavo-only runs left its quarto rows bare): after a quarto row's
+        quartos, the run's next octavos stand on it, in their own run and order."""
         order = order if order is not None else {}
         left = []
+        q_rows = [r for r in lay['rows'] if r['form'] == 'q']
+        fits_q = lambda b: bool(q_rows) and all(fits_row(b, r, lay) for r in q_rows)
+        taken, handled = set(), set()                         # octavos the quarto rows took / looked at
         # A RUN ACROSS FORMS (the Long Stair's landings, an oversize bay on a standard case: the run id has no form in it):
         # its slots are numbered by each book's place in call order among ALL the run's books here, not per form from 0
         # (per form, a quarto row and the octavo rows both counted 0, 1, 2 ... in one run: engine-audit's completability
@@ -758,6 +767,11 @@ class Bays:
             these = [b for b in books if row_form(b) == form_key or (form_key == 'o' and row_form(b) not in
                                                                     {r['form'] for r in lay['rows']} and
                                                                     o_rows and all(fits_row(b, r, lay) for r in o_rows))]
+            if form_key == 'q' and not shared:
+                these += [b for b in books if row_form(b) == 'o' and fits_q(b)]
+                handled |= {id(b) for b in these}
+            elif form_key == 'o':
+                these = [b for b in these if id(b) not in taken]
             k = 0
             # ONE RULE, ONE RUN (batch gate 728c7f72: the Vestibule's scroll case took 16 of Stray Leaves' 32 folios on its
             # octavo rows as rule .../f but run vestibule.oversize.o, orders 0-15; the kit oversize case took the other 16 as
@@ -786,6 +800,8 @@ class Bays:
                 z_mid = r['slot_positions'][0][2]
                 packed = form_key != 's'
                 cursor, end = xs[0] + pitch / 2, xs[-1] - pitch / 2
+                if packed and frac < 1.0:
+                    end = cursor - (cursor - end) * frac
                 gap = row_gap(these, k, cursor - end - (pitch if first else 0.0)) if packed else 0.004
                 for j, sp in enumerate(r['slot_positions']):
                     if not packed:
@@ -827,14 +843,18 @@ class Bays:
                         k += 1
             for bf, c in cnt.items():
                 order[bf] = order.get(bf, 0) + c
-            left += these[k:]
+            if form_key == 'q' and not shared:
+                taken |= {id(b) for b in these[:k] if row_form(b) == 'o'}
+                left += [b for b in these[k:] if row_form(b) != 'o' or 'o' not in {r['form'] for r in lay['rows']}]
+            else:
+                left += these[k:]
         if shared:
             order['_shared'] = base + len(books)               # (a later case of the same run goes on after these)
         # A FORM THIS CASE HAS NO ROW FOR, AND NO OCTAVO ROWS TO TAKE IT (the re-layout: scrolls reaching a themed
         # oversize design of folio and tablet rows): on to the next case, never dropped
         forms = {r['form'] for r in lay['rows']}
         if 'o' not in forms:
-            left += [b for b in books if row_form(b) not in forms]
+            left += [b for b in books if row_form(b) not in forms and id(b) not in handled]
         else:                                                 # (and one its octavo rows are too small for: FP-11)
             o_rows = [r for r in lay['rows'] if r['form'] == 'o']
             left += [b for b in books if row_form(b) not in forms and not all(fits_row(b, r, lay) for r in o_rows)]
@@ -845,26 +865,39 @@ class Bays:
         return relayout_apply.lay_for(p, self.lay, self.over)
 
     @staticmethod
-    def takes(lay, books):
-        """The books (in order) one case of this layout leaves over, packed as Bays.fill packs them."""
+    def takes(lay, books, frac=1.0, o_on_q=True):
+        """The books (in order) one case of this layout leaves over, packed as Bays.fill packs them (frac: of each
+        packed row's length; o_on_q: octavos after a quarto row's quartos, as fill does outside a shared run)."""
         forms = {r['form'] for r in lay['rows']}
         o_rows = [r for r in lay['rows'] if r['form'] == 'o']
+        q_rows = [r for r in lay['rows'] if r['form'] == 'q']
         fits_o = lambda b: bool(o_rows) and all(fits_row(b, r, lay) for r in o_rows)     # (FP-11: as fill falls back)
+        fits_q = lambda b: bool(q_rows) and all(fits_row(b, r, lay) for r in q_rows)
         left = [b for b in books if row_form(b) not in forms and 'o' in forms and not fits_o(b)]
-        for f in forms:
+        taken, handled = set(), set()
+        for f in sorted(forms, key=lambda x: 'qofts'.index(x) if x in 'qofts' else 9):
             mine = [b for b in books if (row_form(b) if row_form(b) in forms else ('o' if fits_o(b) else None)) == f]
+            if f == 'q' and o_on_q:
+                mine += [b for b in books if row_form(b) == 'o' and fits_q(b)]
+                handled |= {id(b) for b in mine}
+            elif f == 'o':
+                mine = [b for b in mine if id(b) not in taken]
             k = 0
             for r in [r for r in lay['rows'] if r['form'] == f]:
                 if f == 's':
                     k = min(len(mine), k + len(r['slot_positions']))
                     continue
-                w, used = len(r['slot_positions']) * r['slot_pitch'], 0.0
+                w, used = len(r['slot_positions']) * r['slot_pitch'] * frac, 0.0
                 while k < len(mine) and used + book_thickness(mine[k]) <= w + 1e-6:
                     used += book_thickness(mine[k]) + 0.004
                     k += 1
-            left += mine[k:]
+            if f == 'q' and o_on_q:
+                taken |= {id(b) for b in mine[:k] if row_form(b) == 'o'}
+                left += [b for b in mine[k:] if row_form(b) != 'o' or 'o' not in forms]
+            else:
+                left += mine[k:]
         if 'o' not in forms:
-            left += [b for b in books if row_form(b) not in forms]
+            left += [b for b in books if row_form(b) not in forms and id(b) not in handled]
         rank = {id(b): n for n, b in enumerate(books)}
         return sorted(left, key=lambda b: rank[id(b)])
 
@@ -935,6 +968,12 @@ class Bays:
                 cases_of.setdefault(strata[i], []).append(i)
         for s in cases_of:
             mine_of[s] = sorted([b for b in books if call_parts(b['call'])[0].rstrip('h') == s and b not in oversize], key=call_key)
+        # A STRATUM WITH BOOKS AND NO CASE OF ITS OWN (#250's cuts: a room whose stratum cases were all cut lost those books' slots,
+        # 1,615 of them, and nothing said so): stop, never author a house with books that have no home
+        homeless = sorted({call_parts(b['call'])[0].rstrip('h') for b in books if b not in oversize} - set(cases_of))
+        if homeless:
+            n = sum(1 for b in books if b not in oversize and call_parts(b['call'])[0].rstrip('h') in homeless)
+            raise SystemExit(f'author_slice: {room.id}: stratum {", ".join(homeless)} has {n} books and no bookcase of its own; nothing saved')
         slotted = set()
         themed = any(p.get('design') for p in room.L['pieces'])
         if themed:                                        # (the re-layout: each case its own design's rows)
@@ -946,7 +985,9 @@ class Bays:
         # stratum takes (spare.pop() takes from the end), before any case of another stratum
         if strata is not None:
             spare += [i for i, p in enumerate(room.L['pieces'])
-                      if p['mesh'] == 'SM_Bookcase_Standard' and p.get('stratum') is None and i not in strata]
+                      if p['mesh'] == 'SM_Bookcase_Standard' and p.get('stratum') is None and i not in strata
+                      and i not in room.used]             # (nor one the room's own code has taken: three cases stood on the
+                                                          #  Catalogue Hall's Rolling Cases, borrowed here)
         for s, cases in cases_of.items():
             need = needs[s] or 1
             while need > len(cases) and spare:
@@ -1015,6 +1056,7 @@ class Bays:
                     print(f'  {room.id}: {sum(spill.values())} oversize books past its oversize cases, {len(free)} free cases for {need}')
                 over_more += free[:need]
             slotted |= set(over_more)
+        frac_of, last_of = self.spread(room, strata, mine_of, slotted, over_more, over_free, along)
         counts, left, order = {}, dict(mine_of), {}
         for i in sorted(strata, key=along):
             p, s = room.L['pieces'][i], strata[i]
@@ -1045,7 +1087,7 @@ class Bays:
             bay = 'forbidden' if s == 'IV' else s            # Stratum IV: the Closed Stacks' Forbidden bay (rule 1)
             left[s] = self.fill(name, ref, pos, yaw, left.get(s, []), self.lay_of(p), lambda f, b=bay: f'shelf:{room.id}/{b}/{f}',
                                 lambda f, s=s: f'{room.id}.{s}.{f}', lead=(lead or {}).get(s) if i == cases_of[s][0] else None,
-                                order=order.setdefault(s, {}))
+                                order=order.setdefault(s, {}), frac=1.0 if i == last_of.get(s) else frac_of.get(s, 1.0))
         if oversize and over_i is not None:
             p = room.L['pieces'][over_i]
             room.used.add(over_i)
@@ -1087,6 +1129,93 @@ class Bays:
                     print(f'  {room.id}: {len(mine)} oversize books ({f}) past every case')
             room.__dict__['spill_refs'] = []
 
+
+    def spread(self, room, strata, mine_of, slotted, over_more, over_free, along):
+        """#250, THE BARE CASES (fp-bugs' shelf-fill count on main 23cf8a5e: 428 of 914 cases bare, every room ~1,000 books
+        on 72-554 m of shelf; runs filled cases in order, so a few cases were full and the rest bare, and a run's tail left a
+        case with a handful). Every free standard case of the room (art's "<Room> Bookcase"s) is given to a stratum (share),
+        and each stratum's books spread over all its cases, a stratum's own past its need too.
+        Returns ({stratum: frac}, {stratum: its last case}); adds the cases to strata and slotted."""
+        P = room.L['pieces']
+        busy = set(over_more) | ({over_free} if over_free is not None else set())
+        own = {}
+        for i in sorted(strata, key=along):
+            if P[i]['mesh'] == 'SM_Bookcase_Standard' and i not in busy:
+                own.setdefault(strata[i], []).append(i)
+        own = {s: v for s, v in own.items() if mine_of.get(s)}
+        if not own:
+            return {}, {}
+        # (never a case the room's own code has taken: the Catalogue Hall's Rolling Cases stand where its ring's first four were)
+        pool = [i for i, p in enumerate(P) if p['mesh'] == 'SM_Bookcase_Standard' and i not in strata and i not in busy
+                and p.get('stratum') is None and i not in room.used]
+        # (Stratum IV: the Closed Stacks' Forbidden bay spreads over its own cases, and takes no other)
+        frac_of, cases_of = self.share(room, own, mine_of, pool, list(busy), keep={'IV'}, order=along)
+        last_of = {}
+        for s, cases in cases_of.items():
+            for i in cases:
+                strata[i] = s
+            slotted |= set(cases)
+            last_of[s] = max(cases, key=along)
+        return frac_of, last_of
+
+    def share(self, room, own, books_of, pool, shelved=(), keep=(), order=None):
+        """#250: give the free cases of `pool` to the groups of `own` ({key: [case index]}): each to the group with most
+        books for its shelf (books_of[key]), the free case nearest the group's cases, never one in front of a shelved
+        case nor one a shelved case stands in front of (its books out of reach); `keep`: groups that take none. Then
+        each group's fill: the least share of each packed row's length (Bays.takes, as fill packs) that holds its books
+        over all its cases, and a little more (the last case takes what is left). Run names and orders do not change:
+        a run's books are numbered in call order whichever case they stand in, so a saved slot:<run>#<order> is the
+        same book. order: the key the caller fills a group's cases by (else as given: own first, then given, nearest first).
+        Returns ({key: frac}, {key: its cases, in that order})."""
+        P = room.L['pieces']
+        rows_ok = lambda i: any(r['form'] in ('o', 'q') for r in self.lay_of(P[i])['rows'])
+        pool = [i for i in pool if rows_ok(i)]
+        width = lambda bs: sum(book_thickness(b) + 0.004 for b in bs)
+        cap = lambda i: sum(len(r['slot_positions']) * r['slot_pitch'] for r in self.lay_of(P[i])['rows'] if r['form'] in ('o', 'q'))
+        cases = {k: list(v) for k, v in own.items() if books_of.get(k)}
+        live = [k for k in cases if k not in keep and cases[k]]
+        need = {k: width(books_of[k]) for k in live}
+        have = {k: sum(cap(i) for i in cases[k]) for k in live}
+        where = lambda i: (P[i]['pos'][0], P[i]['pos'][1], P[i]['pos'][2] * 10.0)    # (a case on its own floor first)
+        shelved = list(shelved) + [i for v in cases.values() for i in v]
+        given, faced = 0, 0
+        while pool and live:
+            k = max(live, key=lambda t: need[t] / max(have[t], 1e-6))
+            mid = [sum(where(i)[a] for i in cases[k]) / len(cases[k]) for a in range(3)]
+            pool.sort(key=lambda i: sum((where(i)[a] - mid[a]) ** 2 for a in range(3)))
+            i = pool.pop(0)
+            if self.blocks_a_face(room, i, shelved) or any(self.blocks_a_face(room, j, [i]) for j in shelved):
+                faced += 1
+                continue
+            cases[k].append(i)
+            shelved.append(i)
+            have[k] += cap(i)
+            given += 1
+        frac_of = {}
+        for k in cases:
+            if order is not None:
+                cases[k].sort(key=order)
+            cs = cases[k]
+
+            def holds(fr):
+                left = books_of[k]
+                for i in cs:
+                    left = self.takes(self.lay_of(P[i]), left, fr)
+                    if not left:
+                        return True
+                return False
+            lo, hi = 0.0, 1.0
+            if cs and holds(1.0):
+                for _ in range(16):
+                    m = (lo + hi) / 2
+                    lo, hi = (lo, m) if holds(m) else (m, hi)
+                frac_of[k] = min(1.0, hi * 1.02 + 0.005)
+            else:
+                frac_of[k] = 1.0
+            print(f'  {room.id}: {k}: {len(books_of[k])} books over {len(cs)} cases, rows {frac_of[k]:.0%} full')
+        if given or faced:
+            print(f'  {room.id}: {given} free cases shared out, {faced} left free (in front of a shelved case, or one in front of them)')
+        return frac_of, cases
 
     def landings(self, room, books, divisions):
         """THE LONG STAIR (writing: each landing case holds one division, going up, with its stratum bays):

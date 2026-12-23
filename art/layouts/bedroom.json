@@ -245,13 +245,14 @@
    "yaw": 180
   },
   {
-   "mesh": "SM_Wall_Panelled_4m_6",
+   "mesh": "SM_Wall_Door_D1_4m_6",
    "pos": [
     2.0,
     -6.0,
     0
    ],
-   "yaw": 180
+   "yaw": 180,
+   "note": "the door wall: its opening holds the door"
   },
   {
    "mesh": "SM_Wall_Panelled_4m_6",
@@ -401,11 +402,11 @@
    "mesh": "SM_Door_D1",
    "pos": [
     2.6,
-    -5.8,
+    -5.92,
     0
    ],
    "yaw": 180,
-   "note": "the door"
+   "note": "the door, in its wall's opening (5 cm back from the room face)"
   },
   {
    "mesh": "SM_Bed_Keeper",
@@ -601,6 +602,16 @@
    ],
    "yaw": 180,
    "note": "the wardrobe pegs: nightshirt and cardigan (SOCKET_Peg_1..3)"
+  },
+  {
+   "mesh": "SM_Wall_Plaster_2m",
+   "pos": [
+    2.0,
+    -6.31,
+    0
+   ],
+   "yaw": 180,
+   "note": "behind the door's opening: its leaf's plank joints and latch gap show this, not the outside"
   }
  ],
  "portals": [

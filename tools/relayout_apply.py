@@ -468,8 +468,21 @@ def apply(rid, layout, carcass):
             print(f'  {rid}: re-layout: the prop {pr["name"]} at {pr["pos"]} not placed: it stands in a stair\'s flight')
             continue
         new.append({'mesh': pr['mesh'], 'pos': list(pr['pos']), 'yaw': pr['yaw'], 'note': f'dressing (re-layout): {pr["name"]}'})
+    # THE CUT (#250: a big room's ~1,100 books spread thin over a hundred cases, the bare ones never tagged): the recipe's
+    # `cut` -- cases by their final place (block-out metres, within 0.1 m and on the same level) -- are not built at all,
+    # themed or kit, so the room's books spread over the cases that stay (Bays.room). Its `props` stand in some of them
+    n_cut = 0
+    for k in r.get('cut', []):
+        hit = [q for q in new if (q['mesh'] in ROLES or q['mesh'].startswith('SM_Bookcase')) and abs(q['pos'][2] - k['pos'][2]) < 0.3
+               and math.dist(q['pos'][:2], k['pos'][:2]) < 0.1]
+        if not hit:
+            print(f'  {rid}: re-layout: no case at {k["pos"]} to cut')
+            continue
+        new.remove(min(hit, key=lambda q: math.dist(q['pos'][:2], k['pos'][:2])))
+        n_cut += 1
     layout['pieces'] = new
-    print(f'  {rid}: re-layout: {len(take)} kit cases out, {len(themed)} themed cases and {len(r.get("props", [])) - in_stair} props in')
+    print(f'  {rid}: re-layout: {len(take)} kit cases out, {len(themed)} themed cases and {len(r.get("props", [])) - in_stair} props in'
+          + (f', {n_cut} cases cut' if n_cut else ''))
     return True
 
 

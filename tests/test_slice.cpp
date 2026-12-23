@@ -2119,6 +2119,7 @@ static void ending_try(const char* who, const char* id) {
 #include "slice_hold.inc"
 #include "slice_mark.inc"
 #include "slice_read_along.inc"
+#include "slice_shelf_fixtures.inc"
 #include "slice_looks.inc"
 #include "slice_moving.inc"
 #include "slice_doors.inc"
@@ -2529,6 +2530,7 @@ int main() {
         std::printf("mm_slice: %d checks, %d failed\n", g_checks, g_fail);
         return g_fail;
     }
+    if (const char* fx = std::getenv("MM_SLICE_SHELF_FIXTURES_OUT"); fx && *fx) return shelf_fixtures_write(fx);   // (#250's two saves: seconds)
     if (const char* os = std::getenv("MM_SLICE_OLD_SAVES_ONLY"); os && *os == '1') {   // (old saves alone: seconds, not a run)
         old_saves_load();
         flett_gallery_reseat();
@@ -6791,6 +6793,18 @@ static int old_saves_load() {
         CHECK(rep.correct_after >= rep.correct_before);             // (the lead: every book put right stays put right)
         CHECK(rep.shelved_after >= rep.shelved_before - 6);
         CHECK(rep.loosened <= 6);
+        // THE SHELF FILL (#250: the big rooms' bare cases cut, the runs spread over every case): the two saves written on the house
+        // before it keep every book shelved and every one put right, and set none loose; the bagged book stays in the bag
+        if (name.rfind("shelf-fill-", 0) == 0) {
+            CHECK(rep.shelved_after >= rep.shelved_before);
+            CHECK_EQ(rep.loosened, 0);
+            if (name.find("-mid") != std::string::npos) {
+                int bagged = 0;
+                for (int k = 0; p && k < MM_BAG_CAP; ++k) bagged += p->bag_items[k] >= 0;
+                CHECK(bagged >= 1);
+                CHECK(held >= 0);
+            }
+        }
         // AND EACH STANDS WHERE ITS SLOT IS NOW, turned as it is (the registers' and Wen's slots moved: a save from before has
         // their books at the old places, over the shelf's edge and across the bays)
         int astray = 0, seated = 0;

@@ -168,25 +168,36 @@ def flett_shelves(S, R, bays, slots, books, special):
 # ============================================================================ 31. YOUR TIMELINE'S WING (the epilogue)
 def own_timeline_wing(S, R, bays, slots, books, special):
     # ten class bays: each class's books in its bay's first case, in the Keeper's Order (one run a class)
+    P = R.L['pieces']
+    mine_of, hits_of = {}, {}
     for c in range(10):
-        mine = [b for b in books if b.get('call') and S.call_parts(b['call'])[1][:1] == str(c)]
-        hits = [i for i, p in enumerate(R.L['pieces']) if p['mesh'] == 'SM_Bookcase_Standard' and p.get('note') == f'class {c} bay']
-        if not hits:
+        hits = [i for i, p in enumerate(P) if p['mesh'] == 'SM_Bookcase_Standard' and p.get('note') == f'class {c} bay']
+        if hits:
+            hits_of[c] = hits
+            mine_of[c] = sorted([b for b in books if b.get('call') and S.call_parts(b['call'])[1][:1] == str(c)], key=S.call_key)
+    # A CLASS'S BOOKS OVER ALL ITS BAY (#250: the wing's bays held their books in their first few cases, the rest bare): each class's
+    # books spread over its own eleven cases (Bays.share). A bay keeps to its class, and the unfinished end stays empty, waiting
+    frac_of, cases_of = bays.share(R, hits_of, mine_of, [])
+    for c in range(10):
+        if c not in hits_of:
             continue
+        cases = cases_of.get(c, hits_of[c])
         # THE BAY'S CASES IN TURN (round 39's quick check: 619 of the wing's 1,044 volumes had no home -- only each bay's
         # first case was filled, and fill's leftovers were dropped): one run a class, its order carried case to case
-        left, order = sorted(mine, key=S.call_key), {}
-        for k, i in enumerate(hits):
+        left, order = list(mine_of[c]), {}
+        for k, i in enumerate(cases):
             if k > 0 and not left:
                 break
             R.used.add(i)
-            p = R.L['pieces'][i]
+            p = P[i]
             pos, yaw = R.E(*p['pos']), p['yaw']
-            name = f'Wing Bay {c}' if k == 0 else f'Wing Bay {c} case {k + 1}'
+            # (a given case shares its bay's name: the scene's string table)
+            name = f'Wing Bay {c}' if k == 0 else f'Wing Bay {c} case {k + 1}' if i in hits_of[c] else f'Wing Bay {c} case'
             ref = R.piece(relayout_apply.mesh_of(p), name, pos, yaw)
             if left:
                 left = bays.fill(name, ref, pos, yaw, left, bays.lay_of(p), lambda f, c=c: f'shelf:own-timeline-wing/0/{f}/{c}',
-                                 lambda f, c=c: f'own-timeline-wing.c{c}.{f}', order=order)
+                                 lambda f, c=c: f'own-timeline-wing.c{c}.{f}', order=order,
+                                 frac=1.0 if k == len(cases) - 1 else frac_of.get(c, 1.0))
         if left:
             print(f'  own-timeline-wing: class {c} bay short of cases: {len(left)} books with no slot')
     R.lights({})
