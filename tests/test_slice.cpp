@@ -387,7 +387,7 @@ static void fetch(int item) {
     if (P(g_pl)->held != item)
         std::printf("  (fetch: %s not taken: at %.2f %.2f %.2f active %d parent %d (keeper's room root %d), keeper at %.2f %.2f %.2f, mode %d)\n",
                     object_name(item), X(item, 0), X(item, 1), X(item, 2), active(item) ? 1 : 0,
-                    game::W_entities().parent(item), state_of<RoomState>(T.room, room_of(g_pl)) ? state_of<RoomState>(T.room, room_of(g_pl))->root : -9,
+                    game::W_entities().parent(item), room_of(g_pl) >= 0 ? room_root(room_of(g_pl)) : -9,
                     X(g_pl, 0), X(g_pl, 1), X(g_pl, 2), int(it->mode));
 }
 static void place(int slot) {
@@ -400,8 +400,8 @@ static void place(int slot) {
 static void through(const char* door) { use(E(door)); ticks(2); }
 // how soon the page fetches a room: 0 it is drawn, 1 and up it is ahead (1 the likeliest), -1 not at all
 static int wanted(const char* room) {
-    const RoomState* r = room_state_idx(catalog().find_room(room));
-    return r ? bliss_render_region_wanted(r->root) : -2;
+    const int re = room_entity_idx(catalog().find_room(room));
+    return re >= 0 ? bliss_render_region_wanted(room_root(re)) : -2;   // (the room's subtree: its own group, or an old scene's root field)
 }
 // every item in the scene by catalogue id
 static int item_named(const char* id) {
@@ -4889,7 +4889,10 @@ int main() {
                 int home_region = -1;
                 for (u32 i = 0, n = game::W_comps().instance_count(u32(T.room)); i < n; ++i) {
                     const auto* rs_ = static_cast<const RoomState*>(game::W_comps().instance_state(u32(T.room), i));
-                    if (rs_->room_idx == nd.home_room && rs_->root >= 0) home_region = game::world_region_of(rs_->root);
+                    if (rs_->room_idx == nd.home_room) {
+                        const int rr = room_root(game::W_comps().instance_entity(u32(T.room), i));
+                        if (rr >= 0) home_region = game::world_region_of(rr);
+                    }
                 }
                 std::printf("  (of sparks: the near one's home room %s (region %d, resident %d), lies in room %d, its parent entity %d (region %d))\n",
                             nd.home_room >= 0 ? catalog().rooms[nd.home_room].id : "-", home_region,
