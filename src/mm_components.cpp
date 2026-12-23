@@ -453,6 +453,7 @@ static const FieldDef SLOT_FIELDS[] = {
     { "radius", UM(200), UM(10), UM(5000), UM(10) },
     // (FP-11: the space a slot has; 0 none -- tools/author_slice.py writes them from the case's rows)
     { "clear_h", 0, 0, UM(5000), UM(1) }, { "clear_w", 0, 0, UM(5000), UM(1) }, { "clear_d", 0, 0, UM(5000), UM(1) },
+    { "row_puzzle", 0, 0, 1000, 1000 },          // APPENDED: a row whose order is a puzzle (no Mark Shelf)
 };
 static const FieldDef ROOM_FIELDS[] = {
     { "room_id", 0, 0, 0, 0, bliss::FIELD_STRING },
@@ -916,10 +917,10 @@ static void mm_register(bliss::ComponentSystem& cs) {
 
     ComponentTypeDef sl{};
     sl.name = "MMSlot";
-    sl.fields = SLOT_FIELDS; sl.field_count = 8;
+    sl.fields = SLOT_FIELDS; sl.field_count = 9;
     sl.state_size = sizeof(SlotState);
     sl.capacity = 512; sl.sim_hashed = true;
-    sl.on_attach = &runtime_defaults<SlotState, 8>;
+    sl.on_attach = &runtime_defaults<SlotState, 9>;
     sl.on_start = &timed_start<&slot_start, BP_START_SLOT>;
     T.slot = cs.register_type(sl);
 

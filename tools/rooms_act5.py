@@ -10,6 +10,7 @@ project/data/rooms/act5.json's.
 """
 from rooms_act1 import sock, card
 from rooms_act3b import slot, by_note
+import math
 import relayout_apply
 
 ROOMS = ('returns', 'lodestone-stack', 'flett-shelves', 'own-timeline-wing')
@@ -123,35 +124,52 @@ def flett_shelves(S, R, bays, slots, books, special):
     R.used.add(li)
     R.piece('SM_Lectern', 'The Logbook Lectern', lpos, lyaw)
     slot(S, R, slots, 'flett-shelves.lectern', S.at(lpos, lyaw, (0, 1.12, 0)), lyaw, 'id:the-record-of-the-eleventh-world', radius=0.15)
-    # the spiral: 22 cases in three rings, 1901 at the floor's ring to 1937 at the top; each copy at its year's mark
+    # the spiral: 22 cases in three rings, the earliest year at the floor's ring to the last at the top, each year on its case
+    # SHELF IDS (the director, 2026-12-21: "manually specify which book goes into which spot on the shelf"): each case is one shelf row,
+    # flett-shelves.<n> (n its place in the climb), its books in year order and call order within a year, each a spot of its own
+    # (Bays.shelf_row: rule id:<book>, the row's run and order). Mark Shelf, the row's outline and reading along work as on any
+    # shelf; nothing reads the books' call numbers to place them. The list is made here from each book's shelf_year
+    # THE CLIMB'S ORDER (the director's "1901 to 1937 climb", ruled 2026-12-21): round the floor's ring, then ring 2, then ring 3,
+    # each ring from where its stair comes up, the way a keeper walks it: the long way round to the stair that leaves it, since the short
+    # arc between the two stairs is where they stand (ring 2's west arc can't be walked). The top ring, with no stair leaving it, keeps
+    # the ring below's turn. (The case list was the layout's order, which after the relayout mixed the rings.)
     cases = [i for i, p in enumerate(R.L['pieces']) if p['mesh'] == 'SM_Bookcase_Standard']
-    # each case's own rows (the re-layout: a themed case's, else the kit bay's); a design with no quarto row takes a
-    # quarto on its tallest row
-    def rows_of(i):
-        rows = bays.lay_of(R.L['pieces'][i])['rows']
-        top = [r for r in rows if r['form'] == 'o'][0]
-        tall = [r for r in rows if r['form'] == 'q'] or sorted((r for r in rows if r['form'] in 'oqf'), key=lambda r: r.get('clear', 0))
-        return top, tall[-1]
-    refs = {}
-    seen = {}
-    R.year_slots = []
-    for b in sorted(books, key=lambda b: (b.get('shelf_year') or 1937, b['id'])):
+    ang = lambda p: math.atan2(p['pos'][1], p['pos'][0])
+    steps = sorted((p for p in R.L['pieces'] if 'Stair' in p['mesh'] or 'Spiral' in p['mesh']), key=lambda p: p['pos'][2])
+    rings = sorted({round(R.L['pieces'][i]['pos'][2]) for i in cases})
+    walk, d = {}, 1.0
+    for r in rings:
+        come = ang(max((s for s in steps if s['pos'][2] < r - 0.5), key=lambda s: s['pos'][2], default=steps[0]))
+        leave = [s for s in steps if r - 0.5 <= s['pos'][2] < r + 0.5]
+        if leave:                                     # anticlockwise if that is the long way to the stair that leaves
+            d = 1.0 if (ang(leave[0]) - come) % math.tau > math.pi else -1.0
+        walk[r] = (come, d)
+    cases.sort(key=lambda i: (round(R.L['pieces'][i]['pos'][2]),
+                              (walk[round(R.L['pieces'][i]['pos'][2])][1] * (ang(R.L['pieces'][i]) - walk[round(R.L['pieces'][i]['pos'][2])][0])) % math.tau))
+    # each year on its mark between the room's FIRST and LAST years (from a fixed 1901 the first case took 1901 alone, and held nothing)
+    years = [b.get('shelf_year') or 1937 for b in books]
+    y_lo, y_hi = min(years), max(years)
+    by_case = {}
+    for b in books:
         y = b.get('shelf_year') or 1937
-        k = min(len(cases) - 1, max(0, round((y - 1901) / 36.0 * (len(cases) - 1))))
-        i = cases[k]
-        if i not in refs:
-            p = R.L['pieces'][i]
-            refs[i] = R.piece(relayout_apply.mesh_of(p), f"Flett's Shelves: {y}s", R.E(*p['pos']), p['yaw'])
-            R.used.add(i)
-        top, quarto = rows_of(i)
-        row = quarto if b['call'].endswith('q') else top
-        j = seen.get(i, 0)
-        seen[i] = j + 1
-        sp = row['slot_positions'][min(len(row['slot_positions']) - 1, 4 + 3 * j)]
-        nm = f'Year {y}' + (f' ({j + 1})' if j else '')
-        S.obj(nm, (sp[0], row['top'], sp[2]), {'MMSlot': {'rule': f"id:{b['id']}", 'radius': round(row['slot_pitch'] * 0.6, 3)}},
-              parent=refs[i], yaw=0)                      # spine out (design ruling, 2026-11-27b)
-        R.year_slots.append(nm)
+        by_case.setdefault(min(len(cases) - 1, max(0, round((y - y_lo) / max(1, y_hi - y_lo) * (len(cases) - 1)))), []).append(b)
+    # (a case its years overfill passes the rest on to the next case up, before that case's own: the climb's order kept)
+    carry = []
+    for n in range(len(cases)):
+        mine = carry + sorted(by_case.get(n, []), key=lambda b: (b.get('shelf_year') or 1937, S.call_key(b), b['id']))
+        if not mine:                                  # the director dislikes an empty case: none is left so
+            raise SystemExit(f"author_slice: flett-shelves: case {n} of {len(cases)} has no books; nothing saved")
+        i = cases[n]
+        p = R.L['pieces'][i]
+        y0 = mine[0].get('shelf_year') or 1937
+        ref = R.piece(relayout_apply.mesh_of(p), f"Flett's Shelves: {y0}s", R.E(*p['pos']), p['yaw'])
+        R.used.add(i)
+        carry = bays.shelf_row(ref, bays.lay_of(p), mine, f'flett-shelves.{n}')
+        held = len(mine) - len(carry)
+        print(f"  flett-shelves.{n}: ring {rings.index(round(p['pos'][2])) + 1}, {math.degrees(ang(p)):.0f} deg, "
+              f"{y0}-{mine[held - 1].get('shelf_year') or 1937 if held else '-'}, {held} books" + (f", {len(carry)} passed on" if carry else ''))
+    if carry:
+        raise SystemExit(f"author_slice: flett-shelves: {len(carry)} books past the top case; nothing saved")
     for i in cases:
         if i not in R.used:
             R.used.add(i)

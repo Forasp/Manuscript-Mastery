@@ -1746,6 +1746,8 @@ static int loop_stack_jump_in(const char* path) {
 static int slice_from_turning();
 static int old_saves_load();
 static void rooms_started_far();
+static void house_slot_ids();
+static void shelf_id_rows();
 static void flett_gallery_reseat();
 // AN IDLE KEEPER FALLS WHEN THE FLOOR GOES (found by the trapdoor check): the keeper and a co-op
 // copy stand still on the closed Undercroft trapdoor, then it opens as its puzzle opens it (vestibule.trapdoor-opens:
@@ -2245,6 +2247,52 @@ static int section_go(int n, const char* label) {
 // (a top-level section: its statements run only when section_go says so; a failure before it stops main as SECTION did)
 #define SECTION_BLOCK(n, label) if (const int sg_ = section_go(n, label); sg_ == SG_STOP) return g_fail; else if (sg_ == SG_RUN)
 
+// FLETT'S BOOKS, BY SHELF ID (the director, 2026-12-21: "manually specify which book goes into which spot on the shelf"): the fixture's twelve
+// -- ten put right, two shelved wrong, from across the climb -- picked the same way when it is written and when it is read
+static std::vector<std::string> flett_fixture_books() {
+    std::vector<std::string> out;
+    const int fr = catalog().find_room("flett-shelves");
+    std::vector<std::string> all;
+    for (int i = 0; i < catalog().item_count; ++i)
+        if (catalog().items[i].home_room == fr && catalog().items[i].is_book) all.push_back(catalog().items[i].id);
+    std::sort(all.begin(), all.end());
+    for (size_t k = 0; k < 12 && !all.empty(); ++k) out.push_back(all[(k * all.size()) / 12]);
+    return out;
+}
+// FLETT'S OLD PLACES, LOADED: a save from before its rows (each book a named place, "slot:id:<book>"): the ten put right are home on
+// their year's row and still put right, the two shelved wrong are shelved again in the room, none set loose. And a save from the rows'
+// first order (v0123_flett_rows.sav, cases in the layout's order, rings mixed): the climb re-laid ring by ring, the same
+static void flett_old_places(const char* file = MM_PROJECT_DIR "/../tests/fixtures/saves/v0123_flett_places.sav") {
+    const std::vector<unsigned char> old = stuck_file(file);
+    CHECK(old.size() > 1000);
+    if (old.size() <= 1000) return;
+    CHECK(load_scene() && bliss_deserialize_now(old.data(), int(old.size())) != 0);
+    g_pl = E("Librarian");
+    const SaveLoadReport r = save_after_load(5);
+    ticks(3);
+    const std::vector<std::string> ids = flett_fixture_books();
+    int home = 0, shelved = 0, loose = 0;
+    for (size_t k = 0; k < ids.size(); ++k) {
+        const int e = item_named(ids[k].c_str());
+        const ItemState* it = e >= 0 ? I(e) : nullptr;
+        if (!it) continue;
+        const bool in = it->mode == IM_SLOTTED && it->slot >= 0 && S(it->slot);
+        if (k < 10 && in && it->slot == shelf_home_slot(e)) ++home;   // (in its own place: the room may sleep, its verdict not yet taken)
+        else if (k < 10) {
+            const int h = shelf_home_slot(e);
+            std::printf("  (flett: %s not home: mode %d, in %s (rule %s), its home %s holds %s, claimed %d)\n", ids[k].c_str(), int(it->mode),
+                        in ? object_name(it->slot) : "-", in ? game::W_table().get_str(u32(S(it->slot)->rule)) : "-", h >= 0 ? object_name(h) : "-",
+                        h >= 0 && S(h)->occupant >= 0 ? catalog().items[I(S(h)->occupant)->cat].id : "nobody", int((it->flags & IF_SHELVE_CLAIMED) != 0));
+        }
+        if (in) ++shelved;
+        if (it->mode == IM_LOOSE || it->mode == IM_FALLING) ++loose;
+    }
+    std::printf("flett's old places (%s): %d of 10 home on their row, %d of 12 shelved, %d loose; the load set %d loose, re-homed %d, put right %d -> %d\n",
+                std::strrchr(file, '/') + 1, home, shelved, loose, r.loosened, r.rehomed, r.correct_before, r.correct_after);
+    CHECK_EQ(home, 10);
+    CHECK_EQ(loose, 0);
+    CHECK_EQ(r.loosened, 0);
+}
 // REACTION MASS'S OLD PLACES, LOADED: a v0.1.22 save's ten put-right volumes, whose named places are gone, are taken home to their
 // chapter's shelf (the re-laid house's path, relaid_rehome): none set loose, the ten still put right
 static void reaction_mass_old_places() {
@@ -2531,6 +2579,29 @@ int main() {
     // REACTION MASS'S OLD PLACES (v0.1.22 laid each volume a named place, "id:<volume>", saved as "slot:id:<volume>"; its chapter
     // cases are shelves now, runs reaction-mass.P-C): MM_SLICE_MAKE_RM_FIXTURE=<path> writes a save with ten of Baldr's volumes
     // put right, from a build whose scene still has the named places (tests/fixtures/saves/v0122_reaction_mass.txt)
+    // FLETT'S FIXTURE (before its rows: each book a named place): MM_SLICE_MAKE_FLETT_FIXTURE=<path> -- flett_fixture_books' first ten
+    // put right, the last two each set in the next one's place (shelved wrong)
+    if (const char* mk = std::getenv("MM_SLICE_MAKE_FLETT_FIXTURE"); mk && *mk) {
+        CHECK(load_scene());
+        g_pl = E("Librarian");
+        ticks(10);
+        const std::vector<std::string> ids = flett_fixture_books();
+        int put = 0, wrong = 0;
+        for (size_t k = 0; k < 10 && k < ids.size(); ++k) put += shelve_one(ids[k].c_str(), false) ? 1 : 0;
+        for (size_t k = 10; k < ids.size(); ++k) {
+            const int b = item_named(ids[k].c_str());
+            const int other = item_named(ids[k == 10 ? 11 : 10].c_str());
+            const int h = other >= 0 ? shelf_home_slot(other) : -1;
+            if (b >= 0 && h >= 0 && S(h)->occupant < 0 && hands_shelve(g_pl, b, h)) ++wrong;
+            ticks(2);
+        }
+        ticks(5);
+        const int len = game::world_serialize();
+        CHECK(put == 10 && wrong >= 1 && len > 0);
+        if (FILE* f = len > 0 ? std::fopen(mk, "wb") : nullptr) { std::fwrite(game::world_serialized(), 1, size_t(len), f); std::fclose(f); }
+        std::printf("flett fixture: %d put right, %d shelved wrong, %d bytes to %s\nmm_slice: %d checks, %d failed\n", put, wrong, len, mk, g_checks, g_fail);
+        return g_fail;
+    }
     if (const char* mk = std::getenv("MM_SLICE_MAKE_RM_FIXTURE"); mk && *mk) {
         CHECK(load_scene());
         g_pl = E("Librarian");
@@ -2556,10 +2627,15 @@ int main() {
     }
     if (const char* fx = std::getenv("MM_SLICE_SHELF_FIXTURES_OUT"); fx && *fx) return shelf_fixtures_write(fx);   // (#250's two saves: seconds)
     if (const char* os = std::getenv("MM_SLICE_OLD_SAVES_ONLY"); os && *os == '1') {   // (old saves alone: seconds, not a run)
+        CHECK(load_scene());
+        house_slot_ids();
+        shelf_id_rows();
         old_saves_load();
         rooms_started_far();
         flett_gallery_reseat();
         reaction_mass_old_places();
+        flett_old_places();
+        flett_old_places(MM_PROJECT_DIR "/../tests/fixtures/saves/v0123_flett_rows.sav");
         purity_check(); std::printf("mm_slice: %d checks, %d failed\n", g_checks, g_fail);
         return g_fail;
     }
@@ -6723,6 +6799,119 @@ static void rooms_started_far() {
     CHECK(rooms > 30);
     CHECK_EQ(unstarted, 0);
     CHECK_EQ(room_of(g_pl), E("Room: Reaction Mass"));
+}
+
+// EVERY SLOT A SAVE ID OF ITS OWN, AND EVERY SHELF SLOT A RUN (2026-12-20: live v0.1.22's Reaction Mass had 953 slots rule
+// "id:<volume>", run "", order 0 -- Mark Shelf found no shelf, the row being the run). A slot is saved as "slot:<run>#<order>", else
+// "slot:<rule>" (mm_save_compat.cpp mm_uid_key), under its parent's id: two siblings of one key fall back, both, to the path of names
+// (world_serial.inc uid_children): stable while their names differ (Toppled Case 1..6), a count among same-named ones if not, which a
+// re-laid case moves -- so no two slots under one parent share both a key and a name. A "shelf:" slot homes
+// along its run, so has one; an "id:" slot on a case is in a shelf row (a run: Shelf IDs, the director 2026-12-21 -- Mark, the outline and
+// reading along work on it) unless it is a puzzle's place (row_puzzle): one that is neither fails.
+// On the scene as authored, before any load
+// SHELF IDS AT WORK (the director, 2026-12-21): a Flett row's places are in a row (Mark Shelf, outline), the Register Case's are not (its order
+// is the puzzle); two of a Flett row's books, set in their places side by side, read along to each other; each is put right there
+static void shelf_id_rows() {
+    CHECK(load_scene());
+    g_pl = E("Librarian");
+    ticks(5);
+    auto& comps = game::W_comps();
+    int flett = 0, reg = -1, a = -1, b = -1;
+    for (u32 i = 0, n = comps.instance_count(u32(T.slot)); i < n; ++i) {
+        const int e = comps.instance_entity(u32(T.slot), i);
+        const auto* s = static_cast<const SlotState*>(comps.instance_state(u32(T.slot), i));
+        const char* run = game::W_table().get_str(u32(s->run));
+        if (run && !std::strcmp(run, "flett-shelves.1")) {           // (its first two places by order)
+            ++flett;
+            if (a < 0 || s->order < S(a)->order) { b = a; a = e; }
+            else if (b < 0 || s->order < S(b)->order) b = e;
+        }
+        if (run && !std::strcmp(run, "vestibule.registers") && reg < 0) reg = e;
+    }
+    std::printf("shelf ids: flett-shelves.1 has %d places (#0 %d, #1 %d); the Register Case's first %d\n", flett, a, b, reg);
+    CHECK(flett > 10 && a >= 0 && b >= 0 && reg >= 0);
+    if (a < 0 || b < 0 || reg < 0) return;
+    CHECK(slot_in_row(a) && slot_in_row(b));
+    CHECK(!slot_in_row(reg));
+    // the Register Case is read along and outlined as on every build before Shelf IDs (only Mark Shelf passes it by)
+    CHECK(row_frame_kind(reg) >= 0);
+    // the books the two places name, set there
+    const auto book_of = [&](int slot) {
+        const char* rule = game::W_table().get_str(u32(S(slot)->rule));
+        return rule && !std::strncmp(rule, "id:", 3) ? item_named(rule + 3) : -1;
+    };
+    const int ba = book_of(a), bb = book_of(b);
+    CHECK(ba >= 0 && bb >= 0);
+    if (ba < 0 || bb < 0) return;
+    CHECK_EQ(shelf_home_slot(ba), a);
+    go_to(a);
+    CHECK(hands_shelve(g_pl, ba, a) && hands_shelve(g_pl, bb, b));
+    ticks(3);
+    CHECK(S(a)->status == SLOT_CORRECT && S(b)->status == SLOT_CORRECT);
+    const int dir = shelf_row_step(ba, 1) == bb ? 1 : -1;
+    CHECK_EQ(shelf_row_step(ba, dir), bb);
+    CHECK_EQ(shelf_row_step(bb, -dir), ba);
+    {
+        std::vector<int> regs;
+        for (u32 i = 0, n = comps.instance_count(u32(T.slot)); i < n && regs.size() < 2; ++i) {
+            const int e = comps.instance_entity(u32(T.slot), i);
+            if (e != reg && !same_shelf_row(e, reg)) continue;
+            if (const int b = book_of(e); b >= 0 && hands_shelve(g_pl, b, e)) regs.push_back(b);
+        }
+        ticks(2);
+        CHECK(regs.size() == 2);
+        if (regs.size() == 2) CHECK(shelf_row_step(regs[0], 1) == regs[1] || shelf_row_step(regs[0], -1) == regs[1]);
+    }
+    std::printf("shelf ids: %s and %s put right in flett-shelves.1#0 and #1, read along to each other\n", catalog().items[I(ba)->cat].id, catalog().items[I(bb)->cat].id);
+}
+static void house_slot_ids() {
+    auto& comps = game::W_comps();
+    static int f_mesh = -2;
+    if (f_mesh == -2 && T.mesh >= 0) {
+        f_mesh = -1;
+        const bliss::ComponentTypeDef& td = comps.type(u32(T.mesh));
+        for (u32 i = 0; i < td.field_count; ++i) if (td.fields[i].name && !std::strcmp(td.fields[i].name, "mesh")) f_mesh = int(i);
+    }
+    const auto mesh_of = [&](int e) -> const char* {
+        if (T.mesh < 0 || f_mesh < 0 || e < 0 || !comps.has(u32(T.mesh), e)) return "";
+        const char* m = game::W_table().get_str(u32(comps.get_field(u32(T.mesh), e, u32(f_mesh))));
+        return m ? m : "";
+    };
+    std::unordered_map<std::string, int> seen;
+    std::map<std::string, int> idless;                    // room: "id:" slots on a case with no run
+    int dup = 0, runless = 0, slots = 0;
+    for (u32 i = 0, n = comps.instance_count(u32(T.slot)); i < n; ++i) {
+        const int e = comps.instance_entity(u32(T.slot), i);
+        const auto* s = static_cast<const SlotState*>(comps.instance_state(u32(T.slot), i));
+        const char* run = game::W_table().get_str(u32(s->run));
+        const char* rule = game::W_table().get_str(u32(s->rule));
+        char key[256];
+        if (run && *run) std::snprintf(key, sizeof(key), "slot:%s#%d", run, int(s->order));
+        else std::snprintf(key, sizeof(key), "slot:%s", rule ? rule : "");
+        ++slots;
+        const int parent = game::W_entities().parent(e);
+        const std::string scoped = std::to_string(parent) + "/" + key + "/" + object_name(e);
+        if (const auto [it, fresh] = seen.emplace(scoped, e); !fresh && ++dup <= 8)
+            std::printf("  (two slots under %s, both \"%s\", save as \"%s\")\n", object_name(parent), object_name(e), key);
+        const char* m = mesh_of(parent);
+        const bool on_case = !std::strncmp(m, "SM_Bookcase", 11) || !std::strncmp(m, "SM_LedgerBay", 12) || !std::strncmp(m, "SM_RegisterCase", 15);
+        if (on_case && !(run && *run)) {
+            if (rule && !std::strncmp(rule, "shelf:", 6)) {
+                if (++runless <= 8) std::printf("  (a shelf slot with no run: %s, rule \"%s\", on %s)\n", object_name(e), rule, object_name(parent));
+            } else if (s->row_puzzle < 500 && rule && !std::strncmp(rule, "id:", 3)) {
+                const int re = room_at(world_pos(e));
+                if (++idless[re >= 0 ? object_name(re) : "-"] <= 3)
+                    std::printf("  (an id: place on a case in no row and no puzzle's: %s, rule \"%s\", on %s)\n", object_name(e), rule ? rule : "", object_name(parent));
+            }
+        }
+    }
+    std::printf("slots: %d; %d share a save id and a name with a sibling; %d shelf slots with no run\n", slots, dup, runless);
+    int idl = 0;
+    for (const auto& [room, n] : idless) { std::printf("  (%s: %d id: places on its cases in no row and no puzzle's)\n", room.c_str(), n); idl += n; }
+    CHECK(slots > 1000);
+    CHECK_EQ(dup, 0);
+    CHECK_EQ(runless, 0);
+    CHECK_EQ(idl, 0);
 }
 static int old_saves_load() {
     namespace fs = std::filesystem;
