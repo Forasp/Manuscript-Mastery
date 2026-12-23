@@ -1,0 +1,29 @@
+{
+  "colliders": 1,
+  "source": "model.glb",
+  "origin": "authored",
+  "scale": 1.0,
+  "list": [
+    {
+      "name": "COL_Vol_X_Plated_36_95",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.0475,
+        0.18,
+        0.13445
+      ],
+      "pos": [
+        0.0,
+        0.18,
+        -0.0025
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  ]
+}

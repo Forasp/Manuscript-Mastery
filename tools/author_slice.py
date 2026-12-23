@@ -154,6 +154,8 @@ def q_roll(deg):
 MESS_ROT = {}         # item id -> its mess pose (a quaternion): a strewn book lying flat, piled or leaning (rigid_item)
 MESS_FLOOR = {}       # item id -> the floor height its heap or fan was laid on (unoverlap's NOTHING HANGING)
 SEAT_ROT = {}         # item id -> its slot's world rotation, for a book authored in a slot on a TURNED case (the toppled
+BOOK_PARTS = {}       # item id -> [(local position, MeshRenderer)]: more meshes on a bound volume, set by its room
+HIDDEN_PARTS = set()  # kit part names not drawn on items (Reaction Mass: art's separate spine plate, its labels on the spine)
 SEAT_HALF = {}        # item id -> its body's half sizes, for a document a room seats by hand (Reaction Mass's note on its slope)
                       # case's: seated upright, it lay 78 deg across its row until its room woke and the slot set it straight)
 
@@ -667,6 +669,9 @@ def book_mesh(b):
 def book_size(b):
     """(height, depth) in metres, standing on a shelf."""
     m = book_mesh(b)
+    if m.startswith('SM_Vol_X_'):                       # Reaction Mass's volumes (art's SM_Vol_X_<Style>_<cm>_<mm>): the game's book_fit_size
+        p = m.split('_')
+        return (int(p[-2]) / 100.0 if len(p) >= 6 and p[-2].isdigit() else 0.30, 0.22)
     for k, v in FORM_SIZE.items():
         if k in m:
             return v
@@ -1528,9 +1533,14 @@ def rigid_item(room, name, item_id, mesh_name, mr, pos, yaw, half, mass, curse=F
     obj('body', (0, half[1] if middle is None else middle, 0), {'Collider': {'shape': 1, 'half_x': half[0], 'half_y': half[1], 'half_z': half[2]}},
         parent=ref)
     for i, part in enumerate((k['parts'] if k else [])[1:], 1):
+        if part in HIDDEN_PARTS:
+            continue
         obj(f'~{i}', (0, 0, 0), {'MeshRenderer': dict(mr, mesh=part)}, parent=ref, yaw=mesh_yaw)
+    nk = len(k['parts']) if k else 1
     for i, (local, pmr) in enumerate(parts or [], 1):      # more meshes on the body (a volume's numeral plate, its band)
-        obj(f'+{i}', local, {'MeshRenderer': pmr}, parent=ref)
+        # (one at the body's origin is a "~N" part, as the kit's own: the hands carry it with the thing, src/mm_player.cpp
+        #  each_drawn_part; one set off it stays "+N", drawn only where the thing lies)
+        obj(f'~{nk - 1 + i}' if tuple(local) == (0.0, 0.0, 0.0) else f'+{i}', local, {'MeshRenderer': pmr}, parent=ref)
     if HAS_FX and curse:
         obj(f'{name} FX', (0, 0.12, 0), {'ParticleEmitter': dict(CURSE_WISPS)}, parent=ref)
     return ref
@@ -1571,11 +1581,18 @@ def book_thickness(b):
     return book_axes(BLANK.get(form, 'SM_Book_Octavo'))[0][0] * 2
 
 
+def x_form(mesh):
+    """Reaction Mass's volumes (SM_Vol_X_<Style>_<cm>_<mm>): their height from the name, 0.22 m deep; None for any other."""
+    if not mesh.startswith('SM_Vol_X_'):
+        return None
+    return {'height_m': int(mesh.split('_')[-2]) / 100.0, 'width_m': 0.22}
+
+
 def book_half(b):
     """A book's half sizes as place_book builds its body: (thickness, height, width) / 2, its origin at its base."""
     if b['id'] in BINDINGS and BINDINGS[b['id']]['mesh'] in KIT and not (b['id'] in DISPLAY and DISPLAY[b['id']]['mesh'] in KIT):
         bd = BINDINGS[b['id']]
-        fm = FORMATS.get(bd['format'], {'height_m': 0.23, 'width_m': 0.15})
+        fm = x_form(bd['mesh']) or FORMATS.get(bd['format'], {'height_m': 0.23, 'width_m': 0.15})
         return (book_thickness(b) / 2, fm['height_m'] / 2, fm['width_m'] / 2)
     cv = DISPLAY.get(b['id']) or COVERS.get(b['id'])
     form = call_parts(b['call'])[3] if b.get('call') else ''
@@ -2066,10 +2083,12 @@ def place_book(room, b, pos, yaw, mesh=None, extra=None):
         mr = {'mesh': KIT[mesh]['parts'][0], 'material': bd['material'], 'variant': bd['variant'], 'cast_shadows': 0,
               'variant2': 0 if bd.get('band_mesh') else -1,
               'variant3': bd['numeral_variant'] if bd.get('numeral_variant') is not None else -1}
-        fm = FORMATS.get(bd['format'], {'height_m': 0.23, 'width_m': 0.15})
+        if mesh.startswith('SM_Vol_X_'):                # (Reaction Mass's volumes: art's own textured style, a spine plate of its own)
+            mr = {'mesh': KIT[mesh]['parts'][0], 'cast_shadows': 0}
+        fm = x_form(mesh) or FORMATS.get(bd['format'], {'height_m': 0.23, 'width_m': 0.15})
         t = int(mesh.rsplit('_', 1)[1]) / 1000.0
         half = (round(t / 2, 4), round(fm['height_m'] / 2, 4), round(fm['width_m'] / 2, 4))
-        parts = []
+        parts = list(BOOK_PARTS.get(b['id'], ()))           # (more meshes a room puts on its volumes: Reaction Mass's covers)
         name = (b.get('title') or b['id']) if extra else 'Book'
         return rigid_item(room, name, b['id'], mesh, mr, pos, yaw, half, float(b.get('weight') or 0.4), curse=bool(b.get('curse')),
                           radius=0.15 if form in ('q', 'c', 'f') else 0.12, extra=extra, parts=parts)
@@ -2551,6 +2570,28 @@ def build(books_by_room, spec):
         if os.environ.get('MM_MESS_DEBUG') == rid:
             print('  DEBUG', rid, 'rect', floors[rid], 'avoid', len(rooms[rid].avoid), [tuple(round(v, 1) for v in a) for a in rooms[rid].avoid][:60],
                   'squares', len(rooms[rid].__dict__.get('floor_squares') or []), 'scattered before', len(rooms[rid].__dict__.get('scattered', [])))
+        table = rooms[rid].__dict__.get('floor_table')
+        if table:                                         # A FLOOR LAID BY ITS OWN PLAN (Reaction Mass, tools/rm_floor.py): each book where it says
+            at_ = {r['id']: r for r in table}
+            lost = [b['id'] for b in drift if b['id'] not in at_]
+            if lost or len(at_) != len(drift):
+                raise SystemExit(f'{rid}: its floor table has {len(at_)} books, the room {len(drift)}; not in it: {lost[:5]} (python tools/rm_floor.py)')
+            for b in drift:
+                r = at_[b['id']]
+                x, _, z = rooms[rid].E(r['x'], r['y'])
+                a = math.radians(r['yaw'])                # its height's direction, in the layout: x runs the other way in the engine
+                yaw = next(y for y in (math.degrees(math.atan2(s_ * math.sin(a), -math.cos(a))) for s_ in (1, -1))
+                           if math.hypot(rot2(1.0, 0.0, y)[0] + math.cos(a), rot2(1.0, 0.0, y)[1] - math.sin(a)) < 1e-6)
+                prng.random()                         # (drawn as before: the rest of the house's deal stays where it was)
+                face = r.get('face', -1)              # its front board up (the lead, 12-22: the covers seen at game scale); the table may say
+                p, MESS_ROT[b['id']] = flat_pose(b, (x, r['z'], z), yaw, face)
+                MESS_FLOOR[b['id']] = r['z']               # (where it rests: on the floor, or on the books under it)
+                LOOSE_IDS.add(b['id'])
+                DEALT.add(b['id'])
+                place_book(rooms[rid], b, p, yaw)
+                placed += 1
+            print(f'  floor {rid}: {len(drift)} books as its table lays them')
+            continue
         spots = scatter(random.Random(f'mess:{rid}'), rooms[rid], floors[rid], len(drift))
         floor_at = lambda q: (q[0], q[1] - FLOOR_LIFT, q[2])     # a book's underside exactly on the floor (scatter lifts its points 2 mm)
         rect = floors[rid]

@@ -5,48 +5,6 @@
   "scale": 1.0,
   "list": [
     {
-      "name": "COL_RM_Bookcase_D_Back",
-      "source": "box",
-      "shape": "box",
-      "half": [
-        0.47,
-        1.0175,
-        0.006
-      ],
-      "pos": [
-        0.0,
-        1.1175,
-        -0.006
-      ],
-      "rot": [
-        0.0,
-        0.0,
-        0.0,
-        1.0
-      ]
-    },
-    {
-      "name": "COL_RM_Bookcase_D_Cornice",
-      "source": "box",
-      "shape": "box",
-      "half": [
-        0.499,
-        0.0575,
-        0.195
-      ],
-      "pos": [
-        0.0,
-        2.1925,
-        -0.195
-      ],
-      "rot": [
-        0.0,
-        0.0,
-        0.0,
-        1.0
-      ]
-    },
-    {
       "name": "COL_RM_Bookcase_D_FrameL",
       "source": "box",
       "shape": "box",
@@ -89,7 +47,49 @@
       ]
     },
     {
-      "name": "COL_RM_Bookcase_D_Plinth",
+      "name": "COL_RM_Bookcase_D_hollow_Back",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.47,
+        1.0175,
+        0.006
+      ],
+      "pos": [
+        0.0,
+        1.1175,
+        -0.006
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_RM_Bookcase_D_hollow_Cornice",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.499,
+        0.0575,
+        0.195
+      ],
+      "pos": [
+        0.0,
+        2.1925,
+        -0.195
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_RM_Bookcase_D_hollow_Plinth",
       "source": "box",
       "shape": "box",
       "half": [
@@ -110,7 +110,7 @@
       ]
     },
     {
-      "name": "COL_RM_Bookcase_D_Shelf0",
+      "name": "COL_RM_Bookcase_D_hollow_Shelf0",
       "source": "box",
       "shape": "box",
       "half": [
@@ -131,112 +131,7 @@
       ]
     },
     {
-      "name": "COL_RM_Bookcase_D_Shelf1",
-      "source": "box",
-      "shape": "box",
-      "half": [
-        0.47,
-        0.0125,
-        0.177
-      ],
-      "pos": [
-        0.0,
-        0.4975,
-        -0.189
-      ],
-      "rot": [
-        0.0,
-        0.0,
-        0.0,
-        1.0
-      ]
-    },
-    {
-      "name": "COL_RM_Bookcase_D_Shelf2",
-      "source": "box",
-      "shape": "box",
-      "half": [
-        0.47,
-        0.0125,
-        0.177
-      ],
-      "pos": [
-        0.0,
-        0.8825,
-        -0.189
-      ],
-      "rot": [
-        0.0,
-        0.0,
-        0.0,
-        1.0
-      ]
-    },
-    {
-      "name": "COL_RM_Bookcase_D_Shelf3",
-      "source": "box",
-      "shape": "box",
-      "half": [
-        0.47,
-        0.0125,
-        0.177
-      ],
-      "pos": [
-        0.0,
-        1.1925,
-        -0.189
-      ],
-      "rot": [
-        0.0,
-        0.0,
-        0.0,
-        1.0
-      ]
-    },
-    {
-      "name": "COL_RM_Bookcase_D_Shelf4",
-      "source": "box",
-      "shape": "box",
-      "half": [
-        0.47,
-        0.0125,
-        0.177
-      ],
-      "pos": [
-        0.0,
-        1.5025,
-        -0.189
-      ],
-      "rot": [
-        0.0,
-        0.0,
-        0.0,
-        1.0
-      ]
-    },
-    {
-      "name": "COL_RM_Bookcase_D_Shelf5",
-      "source": "box",
-      "shape": "box",
-      "half": [
-        0.47,
-        0.0125,
-        0.177
-      ],
-      "pos": [
-        0.0,
-        1.8125,
-        -0.189
-      ],
-      "rot": [
-        0.0,
-        0.0,
-        0.0,
-        1.0
-      ]
-    },
-    {
-      "name": "COL_RM_Bookcase_D_Shelf6",
+      "name": "COL_RM_Bookcase_D_hollow_Shelf1",
       "source": "box",
       "shape": "box",
       "half": [
@@ -257,7 +152,7 @@
       ]
     },
     {
-      "name": "COL_RM_Bookcase_D_SideL",
+      "name": "COL_RM_Bookcase_D_hollow_SideL",
       "source": "box",
       "shape": "box",
       "half": [
@@ -278,7 +173,7 @@
       ]
     },
     {
-      "name": "COL_RM_Bookcase_D_SideR",
+      "name": "COL_RM_Bookcase_D_hollow_SideR",
       "source": "box",
       "shape": "box",
       "half": [

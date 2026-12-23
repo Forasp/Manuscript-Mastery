@@ -8,6 +8,7 @@ so wear is the point of each map, not a finish on it:
   rm_deckplate  dark steel deck plates (1 m): dirt in the joints, scuffs and scratches to bare steel, wet-looking patches
                 (low roughness), rust round the bolts
   rm_deckplate_red  the same with a red inlay band, worn through to the steel where feet go
+  rm_darkmetal  the case backs and boards: dark grimy steel, no pale chips
   rm_gunmetal   painted gunmetal: the paint chipped and scraped to bare steel, rust streaks, grime, dents
   rm_ribbed     the ceiling's ribbed steel panels: soot between the ribs, rust lines, grime
 
@@ -237,6 +238,23 @@ def gunmetal(name='rm_gunmetal'):
     save(name, base, hgt, rough, metal, 4.0)
 
 
+def darkmetal(name='rm_darkmetal'):
+    # 1 m tile: the case backs and boards: dark grimy steel, a few scrapes, soot and rust, no pale paint chips (the
+    # lead's note on sheet 2: gunmetal's white chips read as stone or camouflage on the backs)
+    f = fbm(120, 401)
+    base = hexc('#2A2C2E') * (1 + 0.15 * f[..., None])
+    grime = smooth(fbm(90, 411), -0.2, 1.3)
+    base = mix(base, hexc('#121110'), grime * 0.6)
+    rust = streaks(421, 35, 140)
+    base = mix(base, hexc('#4A2A18'), rust * 0.45)
+    sc = scratches(431, 160, 30, 0.6)
+    base = mix(base, hexc('#5C5F62'), sc * 0.5)
+    hgt = f * 0.12 - sc * 0.15
+    rough = 0.7 + grime * 0.2 - sc * 0.25
+    metal = 0.65 - grime * 0.35 - rust * 0.3 + sc * 0.2
+    save(name, base, hgt, rough, metal, 3.0)
+
+
 def ribbed(name='rm_ribbed'):
     # 2 m tile: ribs every 0.25 m (128 px) along x, a cross seam every metre
     y, x = np.mgrid[0:N, 0:N]
@@ -259,7 +277,7 @@ def ribbed(name='rm_ribbed'):
 
 
 MAPS = {'rm_concrete': concrete, 'rm_deckplate': deckplate, 'rm_deckplate_red': lambda: deckplate('rm_deckplate_red', True),
-        'rm_gunmetal': gunmetal, 'rm_ribbed': ribbed}
+        'rm_gunmetal': gunmetal, 'rm_darkmetal': darkmetal, 'rm_ribbed': ribbed}
 
 if __name__ == '__main__':
     for n in (sys.argv[1:] or MAPS):

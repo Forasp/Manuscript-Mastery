@@ -1,0 +1,92 @@
+{
+  "colliders": 1,
+  "source": "model.glb",
+  "origin": "authored",
+  "scale": 1.0,
+  "list": [
+    {
+      "name": "COL_RM_Shelves_5_Shelf1",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.47,
+        0.0125,
+        0.177
+      ],
+      "pos": [
+        0.0,
+        0.5145,
+        -0.189
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_RM_Shelves_5_Shelf2",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.47,
+        0.0125,
+        0.177
+      ],
+      "pos": [
+        0.0,
+        0.9165,
+        -0.189
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_RM_Shelves_5_Shelf3",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.47,
+        0.0125,
+        0.177
+      ],
+      "pos": [
+        0.0,
+        1.3185,
+        -0.189
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "COL_RM_Shelves_5_Shelf4",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.47,
+        0.0125,
+        0.177
+      ],
+      "pos": [
+        0.0,
+        1.7205,
+        -0.189
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  ]
+}

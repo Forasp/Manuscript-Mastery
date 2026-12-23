@@ -18,7 +18,10 @@ import json
 import math
 import os
 import re
+import sys
 import unicodedata
+
+import kit_sockets
 
 import relayout_apply
 from rooms_bedroom import slot
@@ -40,6 +43,12 @@ ALCOVE = (-11.91, -2.0)            # the back of the Vestibule's porter's alcove
 GUNMETAL = {'material': 'RM_Gunmetal'}
 CASES = [f'SM_RM_Bookcase_{d}' for d in 'ABCDE']   # art's Tripo cases, fitted to the kit bay (its rows, sockets, colliders; plaque part -1)
 CASE_SHIFT = 0.15
+WEARS = ['', '_Worn', '_Clean']   # art's three wears (as made, heavily worn, near-pristine): materials on a piece's main part, its other parts keep their own
+FRAME = 'SM_RM_PortraitFrame_T'
+PEDESTAL = 'SM_RM_Pedestal_T'
+L_WING, RUNNER_OFF = 7.0, 0.58   # a wing's length; a runner's middle from the aisle's (the walkway's edge: the banks lie outside it)
+TABLE = {v['id']: v for v in json.load(open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'art', 'layouts',
+                                                         'reaction-mass-volumes.json'), encoding='utf-8'))['volumes']}
 WING_DIR = {k: (math.cos(math.radians(a)), math.sin(math.radians(a))) for k, a in ((1, 180), (2, 135), (3, 90), (4, 45), (5, 0))}   # a part's wing, out from the hub
 CASE = 'SM_RM_Bookcase'           # art's chapter case: the kit bay's footprint and rows (lay_of reads SM_Bookcase_Standard's)
 T_WALL = 0.3                       # the walls' thickness
@@ -61,6 +70,11 @@ RESTYLE = {
     'SM_Ceiling_Limewash_4m': {'mr': {'material': 'RM_CeilingPanel'}},
 }
 
+def worn(mesh, wear):
+    """A piece's wear as R.piece's comps: the material goes on its main part only (mr would reach every part)."""
+    return {'MeshRenderer': dict({'mesh': mesh}, **({'material': mesh + wear} if wear else {}))}
+
+
 def layout():
     return json.load(open(os.path.join(ROOT, 'art', 'layouts', 'reaction-mass.json'), encoding='utf-8'))
 
@@ -74,7 +88,7 @@ def vestibule_door(S, V):
     V.L['portals'].append({'id': 'vestibule.alcove-back', 'door': DOOR, 'to': 'reaction-mass.entrance', 'lock': 'none',
                            'pos': [x, y, 0], 'yaw': 90, 'spawn': [x + 1.36, y, 0], 'spawn_m': 1.3, 'door_class': 'oak',
                            'stratum_tint': 0})
-    V.L['pieces'].append({'mesh': 'SM_RM_Door_D1', 'pos': [x, y - 0.6, 0], 'yaw': 90, 'note': 'the door to Reaction Mass'})
+    V.L['pieces'].append({'mesh': 'SM_RM_Door_D1_T', 'pos': [x, y - 0.6, 0], 'yaw': 90, 'note': 'the door to Reaction Mass'})
 
 
 def chapter_of(book_id):
@@ -83,7 +97,34 @@ def chapter_of(book_id):
     return (int(m.group(1)), int(m.group(2))) if m else None
 
 
+def covers(S, books):
+    """THE COVERS AND THE SPINE PLATES (the author, 2026-12-21: "Fit them"; art's look 3: "REACTION MASS" over the number): on
+    each volume, its size's dressing (tools/rm_covers.py) -- its chapter's painted cover on the front board (the author's, all
+    rights reserved), and on the spine plate the title and its number (its cell in the binding's number plates). Each at the
+    book's origin, so the hands carry it with the book (author_slice BOOK_PARTS: a part at the origin is a "~N" part)."""
+    n = 0
+    for b in books:
+        ch = chapter_of(b.get('book') or b['id'])
+        bd = S.BINDINGS.get(b['id'])
+        if not ch or not bd:
+            continue
+        dress = bd['mesh'].replace('SM_Vol_X_', 'SM_RM_Dress_')
+        part = next(k for k, v in PART_N.items() if v == ch[0])
+        mat = f"RM_Cover_{unicodedata.normalize('NFKD', part).encode('ascii', 'ignore').decode()}_{ch[1]}"
+        o = (0.0, 0.0, 0.0)
+        parts = [(o, {'mesh': dress + '_Cover', 'material': mat, 'cast_shadows': 0})]
+        if bd.get('numeral_variant') is not None:
+            parts.append((o, {'mesh': dress + '_Title', 'material': 'RM_SpineTitle', 'cast_shadows': 0}))
+            parts.append((o, {'mesh': dress + '_Num', 'material': bd['material'], 'variant': bd['variant'], 'variant2': -1,
+                              'variant3': bd['numeral_variant'], 'cast_shadows': 0}))
+        S.BOOK_PARTS[b['id']] = parts
+        S.HIDDEN_PARTS.add(bd['mesh'] + '-1')         # (art's separate plate: the labels are on the spine's own plate)
+        n += 1
+    print(f'  {ROOM}: {n} volumes with their chapter\'s cover and their spine plate')
+
+
 def build(S, R, bays, slots, books, special):
+    covers(S, books)
     # the chapters' volumes, each chapter in order (its book files by set index, then each file's volumes)
     by_ch = {}
     for b in books:
@@ -91,7 +132,7 @@ def build(S, R, bays, slots, books, special):
         if ch:
             by_ch.setdefault(ch, []).append(b)
     for ch in by_ch:
-        by_ch[ch].sort(key=lambda b: (int((b.get('set') or {}).get('index', 0)), b['id']))
+        by_ch[ch].sort(key=lambda b: (int((b.get('set') or {}).get('index', 0)), int((re.search(r'\.v(\d+)$', b['id']) or [0, 1])[1])))   # (v2 before v10)
     # the run's order before each chapter (a part's chapters, one after another)
     before, at = {}, {}
     for (pn, cn) in sorted(by_ch):
@@ -112,23 +153,33 @@ def build(S, R, bays, slots, books, special):
         lp_ = (p['pos'][0] + ux * CASE_SHIFT, p['pos'][1] + uy * CASE_SHIFT, p['pos'][2])
         pos, yaw = R.E(*lp_), p['yaw']
         plaque = f"RM_Plaque_{unicodedata.normalize('NFKD', part).encode('ascii', 'ignore').decode()}_{n}"   # (its chapter's title, lit)
-        case = CASES[len(cases) % len(CASES)]                  # (five designs in turn: no two neighbours alike)
-        ref = R.piece(case, f'{part} {ROMAN[n]}: {title}', pos, yaw, part_mr={f'{case}-1': {'material': plaque}})   # (its rows are the kit bay's: lay_of reads the layout's)
+        k_ = len(cases)
+        case, wear = CASES[k_ % len(CASES)], WEARS[(k_ * 2) % len(WEARS)]   # (five designs, three wears, in turn: no neighbours alike)
+        ref = R.piece(case, f'{part} {ROMAN[n]}: {title}', pos, yaw, comps=worn(case, wear), part_mr={f'{case}-1': {'material': plaque}})
         cases.append((lp_, yaw))
         vols = by_ch.get((PART_N[part], n), [])
-        rows = bays.lay_of(p)['rows']
-        # TOP ROW FIRST (the author on v0.1.23: "books are going from bottom to top but should be going from top to bottom; left
-        # to right is still correct"): the chapter reads from the top shelf down, each row left to right
-        rows = sorted(rows, key=lambda r: -r['top'])
-        places = [(r, sp) for r in rows for sp in r['slot_positions']]
-        if len(vols) > len(places):                  # (game core's review: never lose a home quietly to a later re-split)
-            raise SystemExit(f'{ROOM}: {part} {n} has {len(vols)} volumes and {len(places)} places: {len(vols) - len(places)} without a home')
-        for k, (b, (row, sp)) in enumerate(zip(vols, places)):
-            S.obj(f'{part} {ROMAN[n]} {k + 1}', (sp[0], row['top'], sp[2]),
+        # THE CHAPTER'S OWN SHELVES (form x, art's plan: art/layouts/reaction-mass-volumes.json): its books sized so the chapter
+        # fills its case, top row first, left to right; the shelf insert with that many rows stands in the hollow case, and each
+        # volume's place is on its row's board at its x, spine to the aisle
+        rows_of = {TABLE[b['id']]['shelves'] for b in vols if b['id'] in TABLE}
+        if len(rows_of) != 1 or any(b['id'] not in TABLE for b in vols):
+            raise SystemExit(f'{ROOM}: {part} {n}: art\'s volume table has {len([b for b in vols if b["id"] in TABLE])} of {len(vols)} volumes, inserts {sorted(rows_of)}')
+        insert = rows_of.pop()
+        R.piece(insert, f'{part} {ROMAN[n]} Shelves', pos, yaw)
+        socks = kit_sockets.sockets(insert)
+        for k, b in enumerate(vols):
+            r = TABLE[b['id']]
+            sk = socks[r['socket']]
+            depth = -0.36 + 0.011 + (0.733 * r['height_m']) / 2          # (art: its middle so deep in the case, spine to the aisle)
+            S.obj(f'{part} {ROMAN[n]} {k + 1}', (round(-r['x'], 4), sk['pos'][1], round(depth, 4)),
                   {'MMSlot': {'rule': f"shelf:{ROOM}/0/*/8.{40 + PART_N[part]}", 'run': f'{ROOM}.{PART_N[part]}',
                               'order': before[(PART_N[part], n)] + k,
-                              'radius': round(row['slot_pitch'] * 0.6, 3)}}, parent=ref, yaw=0)
+                              'radius': round(sk['extras'].get('slot_pitch', 0.1) * 0.6, 3)}}, parent=ref, yaw=0)
             filled += 1
+        # the cyan glow at its foot (the concepts: a dim cyan strip at each case's plinth)
+        S.obj(f'{part} {ROMAN[n]} Foot Glow', S.at(pos, yaw, (0, 0.08, -0.45)),
+              {'PointLight': {'on': 1, 'intensity': 0.35, 'col_r': 0.37, 'col_g': 0.83, 'col_b': 0.9, 'range': 1.2, 'flicker': 0,
+                              'shadows': 0, 'bounce': 0.1}}, parent=R.root)
     print(f'  {ROOM}: {filled} volumes homed in their chapters\' cases')
     # the pedestal and its engraved note (it starts in place: an engraving is not part of the mess)
     li = next((j for j, p in enumerate(R.L['pieces']) if p['mesh'] == 'SM_Lectern' and 'pedestal' in (p.get('note') or '')), None)
@@ -146,7 +197,7 @@ def build(S, R, bays, slots, books, special):
         # ITS OWN COLLIDERS, UNDER ITS SLOPE (art's COL_RM_Pedestal_Top is a box to the slope's high edge, 1.12 m, so the note
         # seated on the slope's middle stood inside it -- out of sight from everywhere): the plinth, the column, and the top's
         # slab to just under the slope's middle; the mess keeps off it as off any piece
-        ped = R.piece('SM_RM_Pedestal_T', 'The Pedestal', lpos, lyaw, colliders=False)
+        ped = R.piece(PEDESTAL, 'The Pedestal', lpos, lyaw, colliders=False)
         for nm_, y0, y1, hx, z0, z1 in (('Plinth', 0.0, 0.22, 0.68, -0.68, 0.68), ('Column', 0.22, 0.96, 0.40, -0.40, 0.40),
                                         ('Top', 0.96, 1.05, 0.48, -0.08, 0.38)):   # (the game's -Z is the slope)
             S.obj(f'Pedestal {nm_}', (0, (y0 + y1) / 2, (z0 + z1) / 2),
@@ -159,7 +210,7 @@ def build(S, R, bays, slots, books, special):
         sl = tuple(m - k * 0.022 for m, k in zip(mid, n))
         S.obj('Pedestal Slope', (-sl[0], sl[1], -sl[2]),             # (in the piece's game frame: the glb's X and Z flipped)
               {'Collider': {'shape': 1, 'half_x': 0.40, 'half_y': 0.02, 'half_z': 0.14}}, parent=ped, rot=S.q_pitch(-tilt))
-        R.avoid_proxies('SM_RM_Pedestal_T', lpos, lyaw)
+        R.avoid_proxies(PEDESTAL, lpos, lyaw)
         lay = S.q_mul(S.q_pitch(90 + tilt), S.q_roll(180))
         foot = S.q_rotate(lay, (0, S.CARD[1], 0))
         at_ = S.at(lpos, gyaw, tuple(m + k * face - f for m, k, f in zip(mid, n, foot)))
@@ -181,8 +232,20 @@ def build(S, R, bays, slots, books, special):
             continue
         R.used.add(i)
         canvas = {'material': f'RM_Portrait_{PORTRAITS[who]}'} if PORTRAITS[who] else {'visible': 0}
-        R.piece('SM_RM_PortraitFrame_T', f'Portrait of {"Mímir" if who == "Mimir" else who}' if PORTRAITS[who] else 'Empty Frame (Fallen)',
-                R.E(*p['pos']), p['yaw'], part_mr={'SM_RM_PortraitFrame_T-1': canvas})
+        fpos = R.E(*p['pos'])
+        R.piece(FRAME, f'Portrait of {"Mímir" if who == "Mimir" else who}' if PORTRAITS[who] else 'Empty Frame (Fallen)',
+                fpos, p['yaw'], comps=worn(FRAME, '_Worn'), part_mr={f'{FRAME}-1': canvas})
+        # (the portrait is the aisle's focal point: a spot from art's SOCKET_Light, above and before the frame, aimed down at the
+        #  canvas's middle. 12-22, the lead on #291's pictures: the amber point light washed the end walls pink; the author approved the
+        #  cold look with warm accents only -- so warm white, its cone kept to the frame, the walls left cold)
+        sock = kit_sockets.sockets(FRAME)['SOCKET_Light']['pos']
+        aim = (0.0, 1.5, -0.05)                                   # the canvas's middle, in the frame's own frame
+        dy, dz = aim[1] - sock[1], aim[2] - sock[2]
+        tilt = math.degrees(math.atan2(dy, -dz))                  # its turn about X: q_pitch turns -Z to (0, sin, -cos)
+        S.obj(f'{who} Portrait Light', S.at(fpos, p['yaw'], sock),
+              {'SpotLight': {'on': 1, 'intensity': 2.6, 'col_r': 1.0, 'col_g': 0.93, 'col_b': 0.82, 'range': 4.2, 'flicker': 0,
+                             'flicker_speed': 6, 'shadows': 0, 'bounce': 0.1, 'inner_angle': 26, 'outer_angle': 40}},
+              parent=R.root, rot=S.q_mul(S.q_yaw(p['yaw']), S.q_pitch(tilt)))
         wings.append((p['pos'], p['yaw']))
     # THE STRUCTURE (art's round-3 pieces, approved 2026-12-21): a lit buttress between each two cases along a wall, a light bar
     # down each wing's ceiling, the ring of light over the hub's pedestal
@@ -199,18 +262,37 @@ def build(S, R, bays, slots, books, special):
             if math.hypot(x1 - x0, y1 - y0) > 1.8:
                 continue
             mx, my = (x0 + x1) / 2 + bx * 0.06, (y0 + y1) / 2 + by * 0.06           # on the wall's face
-            R.piece('SM_RM_WallRib', 'Buttress', R.E(mx, my, 0.0), yaw)
+            rib = 'SM_RM_WallRib_T'
+            rpos = R.E(mx, my, 0.0)
+            R.piece(rib, 'Buttress', rpos, yaw, comps=worn(rib, WEARS[ribs % 2]))
+            for lamp in ('SOCKET_Lamp1', 'SOCKET_Lamp2'):   # (its warm sconces, art's #FFA64D: the two at 2.8 and 4.3 m)
+                S.obj('Buttress Lamp', S.at(rpos, yaw, kit_sockets.sockets(rib)[lamp]['pos']),
+                      {'PointLight': {'on': 1, 'intensity': 0.7, 'col_r': 1.0, 'col_g': 0.65, 'col_b': 0.3, 'range': 2.4, 'flicker': 0.03,
+                                      'shadows': 0, 'bounce': 0.15}}, parent=R.root)
             ribs += 1
     for (x, y, _), yaw in wings:                     # down the wing's middle, from its portrait back toward the hub
         fx, fy = math.sin(math.radians(yaw)), -math.cos(math.radians(yaw))           # the way the portrait faces
         for d in (2.2, 5.2):
             R.piece('SM_RM_LightBar_4m' if d < 5 else 'SM_RM_LightBar', 'Light Bar', R.E(x + fx * d, y + fy * d, CEILING - 0.02), yaw + 90,
                     colliders=False, mr={'cast_shadows': 0})
+    # THE RED RUNNERS (the concepts: worn red inlays down each side of the aisle): a 12 cm strip each side of each wing's walkway,
+    # 1 cm proud of the deck, no collider (nothing trips on it). (12-22: at 1.05 m they lay under the wings' banks, and their
+    # red-inlay map, sampled on a 12 cm strip, was mostly dark steel: none showed. Now at the walkway's edge, plain worn red.)
+    for (x, y, _), yaw in wings:
+        fx, fy = math.sin(math.radians(yaw)), -math.cos(math.radians(yaw))
+        sx, sy = fy, -fx
+        for side in (-1, 1):
+            c = (x + fx * (L_WING / 2 + 0.05) + sx * side * RUNNER_OFF, y + fy * (L_WING / 2 + 0.05) + sy * side * RUNNER_OFF, 0.01)
+            S.obj('Floor Runner', R.E(*c), {'MeshRenderer': {'mesh': 'SM_Floor_Stone_2m', 'material': 'RM_Runner', 'scale_x': 0.06,
+                                                              'scale_y': 0.1, 'scale_z': L_WING / 2, 'cast_shadows': 0}},
+                  parent=R.root, yaw=yaw)
     if li is not None:
         px, py, _ = R.L['pieces'][li]['pos']
         R.piece('SM_RM_RingLight', 'Ring of Light', R.E(px, py, CEILING - 0.02), 0, colliders=False, mr={'cast_shadows': 0})   # (2 cm under: not in the ceiling's plane)
     print(f'  {ROOM}: {len(cases)} cases, {ribs} buttresses, {len(wings)} portraits, {2 * len(wings)} light bars')
     way_out(S, R)
+    # THE FLOOR AS DRAWN (tools/rm_floor.py): every volume where its table lays it, heaps, banks and strewn; no scatter, no heap()
+    R.floor_table = json.load(open(os.path.join(ROOT, 'art', 'layouts', 'reaction-mass-floor.json'), encoding='utf-8'))['volumes']
     R.fill_lamps_unshadowed = True                     # (its strips and ring light the walls evenly: their shadows broke them into blocks)
     R.own_light_colours = True                         # (its lamps in the layout's cold colours, not the house's amber)
     R.lights({})

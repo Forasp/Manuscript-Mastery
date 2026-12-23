@@ -648,7 +648,7 @@ char hold_form(int e) {
     if (std::strstr(m, "Duodecimo")) return 'd';
     if (std::strstr(m, "Folio")) return 'f';
     if (std::strstr(m, "Tablet")) return 't';
-    if (std::strstr(m, "Quarto") || std::strstr(m, "Case")) return 'q';
+    if (std::strstr(m, "Quarto") || std::strstr(m, "Case") || !std::strncmp(m, "SM_Vol_X_", 9)) return 'q';   // (Reaction Mass's volumes: 300 mm)
     return 's';
 }
 // the socket each hold carries its stack on (one pointer per socket: the stand-ins compare them)
@@ -745,6 +745,7 @@ const char* reading_layout_of(int e) {
     static const struct { const char* mesh; const char* layout; } FORMS[] = {
         { "Duodecimo", "reading_duodecimo" }, { "Octavo", "reading_octavo" }, { "Quarto", "reading_quarto" },
         { "Folio", "reading_folio" }, { "Scroll", "reading_scroll" }, { "Tablet", "reading_tablet" }, { "Ledger", "reading_ledger" } };
+    if (!std::strncmp(m, "SM_Vol_X_", 9)) return "reading_quarto";   // (Reaction Mass's volumes, 300 mm: the quarto's page)
     for (const auto& f : FORMS) if (std::strstr(m, f.mesh)) return f.layout;
     return "reading_octavo";
 }
@@ -3308,6 +3309,7 @@ double pred_stat(int k) {
     return k == 0 ? g_pred_corr_n : k == 1 ? (g_pred_corr_n ? g_pred_corr_sum / g_pred_corr_n : 0) : k == 2 ? g_pred_corr_max
          : k == 3 ? g_pred_frames : k == 4 ? g_pred_snaps : (k >= 5 && k <= 8) ? g_pred_last[k - 5] : 0;
 }
+char hold_form_of(int e) { return hold_form(e); }   // (tests: the hands' form for a thing)
 } // namespace mm
 
 #ifdef __EMSCRIPTEN__

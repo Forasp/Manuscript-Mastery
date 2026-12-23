@@ -1043,6 +1043,21 @@ static void report_room(const char* room) {
 // spine, no long edge, no end up; a scroll's long axis within 45 degrees of the floor); a room of a dozen strewn books or more has three piles at least (a group of four or
 // more, each within 40 cm of another: lay_out_mess's groups); a PILE is a low heap, no more than half a metre from its
 // lowest book to its highest, and wider than it is tall; every strewn book within reach of the floor under it
+//
+// REACTION MASS'S OWN: its volumes have five times the bulk of any other room's, so its heaps may stand 1.05 m (every other
+// room's half a metre), and its floor is laid by a table (tools/rm_floor.py). Its walls are no rectangle: a floor pass once laid
+// 166 of its books behind them, and every check here passed. A point on its floor, in engine metres (tools/rm_shell.py in_floor):
+static bool on_reaction_mass_floor(float ex, float ez) {
+    const float x = 8000.f - ex, y = ez + 7.5f, e = 0.03f, k = 0.70710678f;
+    if (y >= -e && y <= 8.f + e && std::fabs(x) <= 8.f + e && (std::fabs(x) + y) * k <= 8.f + e) return true;   // the hub, half an octagon
+    static const float WING[5][4] = { { 8.f, 1.65f, 1.f, 0.f }, { 8.f * 0.70710678f, 8.f * 0.70710678f, 0.70710678f, 0.70710678f }, { 0.f, 8.f, 0.f, 1.f },
+                                      { -8.f * 0.70710678f, 8.f * 0.70710678f, -0.70710678f, 0.70710678f }, { -8.f, 1.65f, -1.f, 0.f } };
+    for (const auto& w : WING) {                               // a wing: 7 m on from its mouth's middle, 3.3 m wide
+        const float dx = x - w[0], dy = y - w[1], along = dx * w[2] + dy * w[3], across = -dx * w[3] + dy * w[2];
+        if (along >= -e && along <= 7.f + e && std::fabs(across) <= 1.65f + e) return true;
+    }
+    return false;
+}
 static void check_mess(const char* when, bool settle = false) {
     auto& comps = game::W_comps();
     auto v3 = [](float x, float y, float z) { return Vec3fp{ milli_fp(mu(x)), milli_fp(mu(y)), milli_fp(mu(z)) }; };
@@ -1052,7 +1067,7 @@ static void check_mess(const char* when, bool settle = false) {
         const int sn = bliss_snapshot_write();
         if (sn > 0) before.assign(bliss_snapshot_buffer(), bliss_snapshot_buffer() + sn);
     }
-    int on_end = 0, rooms_short = 0, too_high = 0, tall_piles = 0, narrow_piles = 0, piles_all = 0, inside = 0;
+    int on_end = 0, rooms_short = 0, too_high = 0, tall_piles = 0, narrow_piles = 0, piles_all = 0, inside = 0, outside = 0;
     float tallest = 0.f;
     for (int ri = 0; ri < catalog().room_count; ++ri) {
         std::vector<int> mine;
@@ -1155,6 +1170,12 @@ static void check_mess(const char* when, bool settle = false) {
                                               catalog().rooms[ri].id, X(e, 0), X(e, 1), X(e, 2));
             }
         }
+        const bool reaction = !std::strcmp(catalog().rooms[ri].id, "reaction-mass");
+        if (reaction)
+            for (int e : mine)
+                if (!on_reaction_mass_floor(X(e, 0), X(e, 2)) && outside++ < 6)
+                    std::printf("  (%s: a strewn book outside the walls: %s in %s at %.2f %.2f)\n", when,
+                                catalog().items[I(e)->cat].id, catalog().rooms[ri].id, X(e, 0), X(e, 2));
         // the groups (single linkage at 40 cm, as the seeded mess groups them)
         const size_t n = mine.size();
         std::vector<int> grp(n);
@@ -1184,7 +1205,7 @@ static void check_mess(const char* when, bool settle = false) {
             ++piles; ++piles_all;
             const float height = hi + 0.03f, across = wide + 0.2f;      // (half a book's thickness; a book's own breadth)
             tallest = std::max(tallest, height);
-            if (height > 0.5f) {
+            if (height > (reaction ? 1.05f : 0.5f)) {
                 ++tall_piles;
                 std::printf("  (%s: a pile %.2f m high in %s, %d books:", when, height, catalog().rooms[ri].id, m);
                 for (size_t i = 0; i < n; ++i)
@@ -1216,6 +1237,7 @@ static void check_mess(const char* when, bool settle = false) {
     //  authoring now keeps out of every floor-level proxy, so it fails again)
     if (inside) std::printf("the mess (%s): %d strewn books inside something static\n", when, inside);
     CHECK_EQ(inside, 0);
+    CHECK_EQ(outside, 0);
     CHECK_EQ(on_end, 0);
     CHECK_EQ(tall_piles, 0);
     CHECK_EQ(narrow_piles, 0);
@@ -1866,9 +1888,35 @@ static void idle_fall_check() {
 #include "slice_prompts.inc"
 // WHAT THE CROSSHAIR IS ON IS WHAT IS PICKED, and a book is in the hands at its own size (the v0.1.2 playtest: a red book
 // lying on a case box was offered while the box was squarely under the crosshair; case boxes stood inside each other)
+namespace mm { char hold_form_of(int e); const char* reading_layout_of(int e); }   // (mm_player.cpp)
 static void pick_and_size_check() {
     auto& comps = game::W_comps();
     auto& ents = game::W_entities();
+    // ---- REACTION MASS'S VOLUMES (art's SM_Vol_X_<Style>_<mm>): 300 mm tall, 220 deep, as thick as the name's last number ----
+    {
+        int book = -1, f_mesh = -1;
+        const bliss::ComponentTypeDef& td = comps.type(u32(T.mesh));
+        for (u32 i = 0; i < td.field_count; ++i) if (td.fields[i].name && !std::strcmp(td.fields[i].name, "mesh")) f_mesh = int(i);
+        for (u32 i = 0, n = comps.instance_count(u32(T.item)); i < n && book < 0; ++i) {
+            const int e = comps.instance_entity(u32(T.item), i);
+            if (comps.has(u32(T.mesh), e) && I(e)->cat >= 0 && catalog().items[I(e)->cat].is_book) book = e;
+        }
+        CHECK(book >= 0 && f_mesh >= 0);
+        if (book >= 0 && f_mesh >= 0) {
+            const i32 was = comps.get_field(u32(T.mesh), book, u32(f_mesh));
+            for (const auto& [mesh, mm] : std::vector<std::pair<const char*, int>>{ { "SM_Vol_X_Plated_35", 35 }, { "SM_Vol_X_Strapped_20", 20 },
+                                                                                    { "SM_Vol_X_Cased_55", 55 }, { "SM_Vol_X_FieldManual_15", 15 } }) {
+                comps.set_field(u32(T.mesh), book, u32(f_mesh), i32(game::W_table().add_str(mesh)));
+                i32 h = 0, d = 0, w = 0;
+                CHECK(book_fit_size(book, &h, &d, &w));
+                if (h != 300 || d != 220 || w != mm) std::printf("  (%s sizes %d x %d x %d mm)\n", mesh, h, d, w);
+                CHECK(h == 300 && d == 220 && w == mm);
+                CHECK_EQ(int(hold_form_of(book)), int('q'));                    // held as the quarto, every style
+                CHECK(!std::strcmp(reading_layout_of(book), "reading_quarto"));   // read on the quarto's page
+            }
+            comps.set_field(u32(T.mesh), book, u32(f_mesh), was);
+        }
+    }
     // ---- every item has its box, none past the ray's bound; every book's size in the hands is its box's ----
     {
         int none = 0, wrong = 0, books = 0, table = 0;
