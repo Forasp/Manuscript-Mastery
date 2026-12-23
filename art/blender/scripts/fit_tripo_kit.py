@@ -12,6 +12,15 @@
                         piece's length (a railing family from one section, one texture set)
         --grade S,V     bring the colour into the house palette: saturation x S, value x V (Tripo's reds run hot)
         --flip / --rot90  turn the source further, as fit_tripo_bookcase.py's
+        --legs W[,D]    the source is one leg frame (a trestle): the old piece keeps its top (everything above its leg
+                        colliders), and a copy of the frame stands in each COL_*_Leg* box, W m long, its width across
+                        the piece (D m of it, centred; the collider's whole depth if none); all baked as one set (SM_LibraryTable_4m: three trestles under the old top)
+        --cut X0,X1,Z1  keep only the source's faces between X0 and X1 of its length and under Z1 of its height
+                        (fractions): one end frame cut from a whole table, its top left behind
+        --widen         a stair: the treads (and the balustrades on their edges) spread across the whole width of the
+                        COL_*Ramp collider, so nobody walks on air beside them; a model that tapers or sits off-centre
+                        is straightened, and what stands outside the balustrades (newels, a curled first step) moves out
+                        with them unscaled
 
 The old piece (project/assets/models[/tiled]/<Piece>.glb) is the contract: its box, its colliders (COL_*), its sockets
 (SOCKET_*) and any glass it has (faces of a material named *glass*) are kept as they are, so the scene, the doors' hinges
@@ -39,6 +48,9 @@ MIRROR = '--mirror' in argv
 FROM = opt('--from')
 SECTION = int(opt('--section', '0'))
 GRADE = [float(v) for v in opt('--grade', '1,1').split(',')]
+LEGS, LEGD = ([float(v) for v in opt('--legs', '0').split(',')] + [0.0])[:2]
+CUT = [float(v) for v in opt('--cut').split(',')] if opt('--cut') else None
+WIDEN = '--widen' in argv
 sys.argv = [sys.argv[0], '--', SRC, PIECE] + [a for a in ('--flip', '--rot90') if a in argv]
 import fit_tripo_bookcase as F       # noqa: E402
 
@@ -104,6 +116,36 @@ def into(ob, lo, hi):
     ob.data.update()
 
 
+def widen(ob, ramp):
+    """Spread a stair's treads over the ramp collider's width: each tread's edges are measured (the verts within 35 cm of
+    the ramp's slope, between a quarter and nine tenths of its run), fitted as straight lines along the run, and every
+    vert moved so those lines land 2 cm outside the collider's sides; outside them, verts keep their distance."""
+    ra, rb = box_of([ramp])
+    run, rise = rb.y - ra.y, rb.z - ra.z
+    vs = ob.data.vertices
+    ys, l, r = [], [], []
+    k = 0.25
+    while k < 0.9:
+        y0 = ra.y + run * k; z0 = ra.z + rise * k
+        near = [v.co.x for v in vs if abs(v.co.y - y0) < 0.2 and abs(v.co.z - z0) < 0.35]
+        if near:
+            ys.append(y0); l.append(min(near)); r.append(max(near))
+        k += 0.05
+    def fit(xs):
+        n = len(ys); my, mx = sum(ys) / n, sum(xs) / n
+        sl = sum((y - my) * (x - mx) for y, x in zip(ys, xs)) / max(sum((y - my) ** 2 for y in ys), 1e-9)
+        return lambda y: mx + sl * (min(max(y, ys[0]), ys[-1]) - my)
+    fl, fr = fit(l), fit(r)
+    ct, ht = (ra.x + rb.x) / 2, (rb.x - ra.x) / 2 + 0.02
+    for v in vs:
+        xl, xr = fl(v.co.y), fr(v.co.y); c, h = (xl + xr) / 2, (xr - xl) / 2
+        d = v.co.x - c
+        v.co.x = ct + (d * ht / h if abs(d) <= h else math.copysign(ht + abs(d) - h, d))
+    ob.data.update()
+    print('KIT_WIDEN', PIECE, {'treads_were': [round(fl(ys[0]), 3), round(fr(ys[0]), 3), round(fl(ys[-1]), 3), round(fr(ys[-1]), 3)],
+                               'now': [round(ct - ht, 3), round(ct + ht, 3)], 'box_x': [round(c, 3) for c in (box_of([ob])[0].x, box_of([ob])[1].x)]}, flush=True)
+
+
 def main():
     mm.reset_scene()
     coll = mm.collection(PIECE)
@@ -120,6 +162,19 @@ def main():
             bmesh.ops.delete(bm, geom=[f for f in bm.faces if f.material_index not in gi], context='FACES')
             bm.to_mesh(g.data); bm.free()
             glass = g if glass is None else glass
+    top = None
+    if LEGS:                                            # the old top and apron: every face above the legs' colliders
+        ltop = max(box_of([o])[1].z for o in keep if 'Leg' in o.name)
+        top = []                                        # each old part with its own materials
+        for o in vis:
+            me = o.data.copy(); me.transform(o.matrix_world)
+            bm = bmesh.new(); bm.from_mesh(me)
+            bmesh.ops.delete(bm, geom=[f for f in bm.faces if min(v.co.z for v in f.verts) < ltop - 0.005], context='FACES')
+            bm.to_mesh(me); bm.free()
+            if me.polygons:
+                t = bpy.data.objects.new('_OldTop', me); bpy.context.scene.collection.objects.link(t); top.append(t)
+            else:
+                bpy.data.meshes.remove(me)
     for o in vis:
         bpy.data.objects.remove(o, do_unlink=True)
     for o in keep:
@@ -190,14 +245,41 @@ def main():
         src = F.import_src()
         F.orient(src)
         weld(src)
-        if TILE > 1:                                    # N sections end to end along x
+        if CUT:                                         # one part of the source: a frame cut out of a whole piece
+            a, b = box_of([src]); bm = bmesh.new(); bm.from_mesh(src.data)
+            x0, x1, z1 = a.x + (b.x - a.x) * CUT[0], a.x + (b.x - a.x) * CUT[1], a.z + (b.z - a.z) * CUT[2]
+            bmesh.ops.delete(bm, geom=[f for f in bm.faces if not all(x0 <= v.co.x <= x1 and v.co.z <= z1 for v in f.verts)],
+                             context='FACES')
+            bm.to_mesh(src.data); bm.free()
+        if LEGS:                                        # a frame in each leg's box, turned so its width runs across
+            if not CUT:                                 # a lone frame's width is its length; one cut from a table is across already
+                src.data.transform(Matrix.Rotation(math.pi / 2, 4, 'Z'))
+            parts = []
+            for c in sorted((o for o in keep if 'Leg' in o.name), key=lambda o: box_of([o])[0].x):
+                a, b = box_of([c]); m = (a.x + b.x) / 2
+                if LEGD:
+                    my = (a.y + b.y) / 2; a, b = Vector((a.x, my - LEGD / 2, a.z)), Vector((b.x, my + LEGD / 2, b.z))
+                g = src.copy(); g.data = src.data.copy(); bpy.context.scene.collection.objects.link(g)
+                into(g, Vector((m - LEGS / 2, a.y, lo.z)), Vector((m + LEGS / 2, b.y, b.z)))
+                parts.append(g)
+            bpy.ops.object.select_all(action='DESELECT')
+            for g in parts + top:
+                g.select_set(True)
+            bpy.data.objects.remove(src, do_unlink=True)
+            bpy.context.view_layer.objects.active = parts[0]
+            bpy.ops.object.join()
+            src = parts[0]
+        elif TILE > 1:                                    # N sections end to end along x
             a, b = box_of([src]); w = b.x - a.x
             bm = bmesh.new(); bm.from_mesh(src.data); geom = bm.verts[:] + bm.edges[:] + bm.faces[:]
             for k in range(1, TILE):
                 d = bmesh.ops.duplicate(bm, geom=geom)
                 bmesh.ops.translate(bm, verts=[g for g in d['geom'] if isinstance(g, bmesh.types.BMVert)], vec=(w * k, 0, 0))
             bm.to_mesh(src.data); bm.free()
-        into(src, lo, hi)
+        if not LEGS:
+            into(src, lo, hi)
+        if WIDEN:
+            widen(src, next(o for o in keep if o.name.startswith('COL_') and 'Ramp' in o.name))
         low = src.copy(); low.data = src.data.copy(); bpy.context.scene.collection.objects.link(low)
         F.decimate(low, TRIS)
         low.data.materials.clear(); low.data.materials.append(bpy.data.materials.new('_ShellSlot'))
