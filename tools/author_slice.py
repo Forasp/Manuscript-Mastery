@@ -473,6 +473,9 @@ class Room:
             # A ROOM RESTYLED (Reaction Mass, 2026-12-20): a room may draw a kit mesh with another material, `restyle` = {mesh:
             # {'mr': MeshRenderer fields, 'part_mr': {part: fields}}}; no other room sets it, so every other room draws as before
             rs = getattr(self, 'restyle', {}).get(mesh) or {}
+            if isinstance(rs.get('mr', {}).get('material'), list):     # variants: one per piece, picked by its place (stable)
+                vs = rs['mr']['material']
+                rs = dict(rs, mr=dict(rs['mr'], material=vs[(int(round(pos[0] / 2)) + 5 * int(round(pos[2] / 2)) + int(round(pos[1]))) % len(vs)]))   # 2 m on: the next one in the list
             ref = self.piece(mesh, f'{self.title} {label}' + (f' {counts[mesh]}' if named else ''), pos, p['yaw'], colliders=colliders,
                              mr=dict(no_shadow or {}, **rs.get('mr', {})) or None, part_mr=rs.get('part_mr'))
             zone = REVERB_ZONES.get(mesh)
