@@ -342,6 +342,10 @@ public:
     // they are the gates a change has to pass.
     bool frame_hash_violation() const { return frame_hash_violation_; }
     void clear_frame_hash_violation() { frame_hash_violation_ = false; }
+    // WHICH CALLBACK (2026-12-20): after a violation, the next passes hash either side of each type's on_frame and name the first one
+    // that moves the hash, and which hashed types it moved ("" while not found)
+    const char* frame_hash_culprit() const { return frame_hash_culprit_; }
+    void diagnose_frame_hash(bool on) { frame_hash_diagnose_ = on; }   // (from the first pass: a violation seen once)
 
     // schema for editors/agents/serializers
     const char* schema_json() const;
@@ -422,6 +426,9 @@ private:
     bool frame_hooks_ = true;
     bool has_frame_hooks_ = false;   // any registered type defines on_frame
     bool frame_hash_violation_ = false;
+    bool frame_hash_diagnose_ = false;                 // a violation seen: hash per type until the culprit is named
+    u32 frame_hash_diagnosed_ = 0;                      // passes diagnosed (it stops at 600)
+    char frame_hash_culprit_[256] = {};
     u32 entity_cap_ = 0;
     EntityPool* entities_ = nullptr;
     BumpAllocator* heap_ = nullptr;

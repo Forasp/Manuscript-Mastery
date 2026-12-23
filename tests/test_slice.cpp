@@ -231,6 +231,18 @@ static bool snapshot_agrees(int ahead, const char* when) {
     return hash() == host;
 }
 
+// NO PRESENTATION WRITES SIM STATE (the lead, 2026-12-20: "[bliss] FATAL DESIGN ERROR: an on_frame callback moved the sim hash" was only
+// printed, in GitHub's native log on main; such a write desyncs co-op): the engine latches it, and every run's end fails on it, naming
+// the callback when the engine found it (ComponentSystem::frame_hash_culprit)
+static void purity_check();
+static void purity_check() {
+    static bool told = false;
+    if (told) return;
+    told = true;
+    const bool bad = game::W_comps().frame_hash_violation();
+    if (bad) std::printf("  (an on_frame callback moved the sim hash: %s)\n", game::W_comps().frame_hash_culprit()[0] ? game::W_comps().frame_hash_culprit() : "which one not found yet");
+    CHECK(!bad);
+}
 static int E(const char* name) {
     const int e = find_object(name);
     if (e < 0) std::printf("  (no object \"%s\")\n", name);
@@ -1712,7 +1724,7 @@ static int loop_stack_jump_in(const char* path) {
     section_loop_stack();
     for (const char* r : ACT4_ROOMS) CHECK_EQ(room_pct(r), 100);
     if (room_pct("loop-stack") != 100) report_room("loop-stack");
-    std::printf("mm_slice: %d checks, %d failed (jumped in at the Loop Stack)\n", g_checks, g_fail);
+    purity_check(); std::printf("mm_slice: %d checks, %d failed (jumped in at the Loop Stack)\n", g_checks, g_fail);
     return g_fail;
 }
 
@@ -2268,6 +2280,7 @@ int main() {
 #endif
     bliss_set_profiling(1);   // (the census's tick split: every room's zones; a clock read per zone)
     teach_set_enabled(false);   // (presentation's OP_TAUGHT would make the one-process late-join snapshots disagree)
+    if (std::getenv("MM_FRAME_DIAGNOSE")) game::W_comps().diagnose_frame_hash(true);   // (each on_frame pass hashed from the start: purity_check)
     {
         FILE* f = std::fopen(MM_PROJECT_DIR "/scenes/slice.bsb", "rb");
         if (!f) { std::printf("no slice.bsb: author it with tools/author_slice.py\n"); return 1; }
@@ -2310,24 +2323,24 @@ int main() {
     if (const char* fo = std::getenv("MM_SLICE_IDLE_FALL_ONLY"); fo && *fo == '1') {   // (the idle fall alone: seconds)
         g_pl = E("Librarian");
         idle_fall_check();
-        std::printf("mm_slice: %d checks, %d failed\n", g_checks, g_fail);
+        purity_check(); std::printf("mm_slice: %d checks, %d failed\n", g_checks, g_fail);
         return g_fail;
     }
     if (const char* dh = std::getenv("MM_SLICE_DOOR"); dh && *dh == '1') {   // (a door's black, alone: seconds)
         g_pl = E("Librarian");
         door_hold_check();
-        std::printf("mm_slice: %d checks, %d failed\n", g_checks, g_fail);
+        purity_check(); std::printf("mm_slice: %d checks, %d failed\n", g_checks, g_fail);
         return g_fail;
     }
     if (const char* tr = std::getenv("MM_SLICE_TRAPS"); tr && *tr == '1') {   // (every low piece in the house, walked over)
         g_pl = E("Librarian");
         CHECK_EQ(house_traps(), 0);
-        std::printf("mm_slice: %d checks, %d failed\n", g_checks, g_fail);
+        purity_check(); std::printf("mm_slice: %d checks, %d failed\n", g_checks, g_fail);
         return g_fail;
     }
     if (const char* th = std::getenv("MM_SLICE_THROWN_ONLY"); th && *th == '1') {   // (a v0.1.5 New Game Plus, its thrown things brought home)
         thrown_check();
-        std::printf("mm_slice: %d checks, %d failed\n", g_checks, g_fail);
+        purity_check(); std::printf("mm_slice: %d checks, %d failed\n", g_checks, g_fail);
         return g_fail;
     }
     if (const char* rc = std::getenv("MM_SLICE_REACH"); rc && *rc == '1') {   // (every item in the house, looked for from where a keeper walks)
@@ -2367,7 +2380,7 @@ int main() {
                 bad += b;
             }
             CHECK_EQ(bad, 0);
-            std::printf("mm_slice: %d checks, %d failed\n", g_checks, g_fail);
+            purity_check(); std::printf("mm_slice: %d checks, %d failed\n", g_checks, g_fail);
             return g_fail;
         }
         CHECK_EQ(house_reach(), 0);
@@ -2379,82 +2392,82 @@ int main() {
         game::world_cmd_game(OP_PAUSE, g_pl, 0, 0, 0, 0);
         ticks(3);
         CHECK_EQ(house_reach(), 0);
-        std::printf("mm_slice: %d checks, %d failed\n", g_checks, g_fail);
+        purity_check(); std::printf("mm_slice: %d checks, %d failed\n", g_checks, g_fail);
         return g_fail;
     }
     if (const char* ld = std::getenv("MM_SLICE_LID_ONLY"); ld && *ld == '1') {   // (the Book Drop's lid: seconds)
         g_pl = E("Librarian");
         drop_lid_check();
-        std::printf("mm_slice: %d checks, %d failed\n", g_checks, g_fail);
+        purity_check(); std::printf("mm_slice: %d checks, %d failed\n", g_checks, g_fail);
         return g_fail;
     }
     if (const char* vo = std::getenv("MM_SLICE_VOICE_ONLY"); vo && *vo == '1') {   // (the narration: a minute)
         voice_check();
-        std::printf("mm_slice: %d checks, %d failed\n", g_checks, g_fail);
+        purity_check(); std::printf("mm_slice: %d checks, %d failed\n", g_checks, g_fail);
         return g_fail;
     }
     if (const char* jr = std::getenv("MM_SLICE_JOURNAL_ONLY"); jr && *jr == '1') {   // (the journal's contents: seconds)
         journal_check();
-        std::printf("mm_slice: %d checks, %d failed\n", g_checks, g_fail);
+        purity_check(); std::printf("mm_slice: %d checks, %d failed\n", g_checks, g_fail);
         return g_fail;
     }
     if (const char* cr = std::getenv("MM_SLICE_CRAFT_ONLY"); cr && *cr == '1') {   // (the crafting menu's data: seconds)
         craft_check();
-        std::printf("mm_slice: %d checks, %d failed\n", g_checks, g_fail);
+        purity_check(); std::printf("mm_slice: %d checks, %d failed\n", g_checks, g_fail);
         return g_fail;
     }
     if (const char* wk = std::getenv("MM_SLICE_WALK_ONLY"); wk && (*wk == '1' || *wk == '2')) {   // (the house on foot, and the table moved since; 2: the table alone)
         moved_table_check();
         if (*wk == '1') house_walk();
-        std::printf("mm_slice: %d checks, %d failed\n", g_checks, g_fail);
+        purity_check(); std::printf("mm_slice: %d checks, %d failed\n", g_checks, g_fail);
         return g_fail;
     }
     if (const char* py = std::getenv("MM_SLICE_PLAY_ONLY"); py && *py == '1') {   // (the text in play: seconds)
         play_check();
-        std::printf("mm_slice: %d checks, %d failed\n", g_checks, g_fail);
+        purity_check(); std::printf("mm_slice: %d checks, %d failed\n", g_checks, g_fail);
         return g_fail;
     }
     if (const char* ho = std::getenv("MM_SLICE_HOLD_ONLY"); ho && *ho == '1') {   // (the things that are no books, in the hands)
         hold_check();
-        std::printf("mm_slice: %d checks, %d failed\n", g_checks, g_fail);
+        purity_check(); std::printf("mm_slice: %d checks, %d failed\n", g_checks, g_fail);
         return g_fail;
     }
     if (const char* lk = std::getenv("MM_SLICE_LOOKS_ONLY"); lk && *lk == '1') {   // (what a puzzle's thing says, before and after)
         looks_check();
-        std::printf("mm_slice: %d checks, %d failed\n", g_checks, g_fail);
+        purity_check(); std::printf("mm_slice: %d checks, %d failed\n", g_checks, g_fail);
         return g_fail;
     }
     if (const char* mv = std::getenv("MM_SLICE_MOVING_ONLY"); mv && *mv == '1') {   // (a disturbed pile's books, taken with one in hand)
         moving_check();
-        std::printf("mm_slice: %d checks, %d failed\n", g_checks, g_fail);
+        purity_check(); std::printf("mm_slice: %d checks, %d failed\n", g_checks, g_fail);
         return g_fail;
     }
     if (const char* dr = std::getenv("MM_SLICE_DOORS_ONLY"); dr && *dr == '1') {   // (what a locked door offers and says)
         doors_check();
-        std::printf("mm_slice: %d checks, %d failed\n", g_checks, g_fail);
+        purity_check(); std::printf("mm_slice: %d checks, %d failed\n", g_checks, g_fail);
         return g_fail;
     }
     if (const char* mk = std::getenv("MM_SLICE_MARK_ONLY"); mk && *mk == '1') {   // (Mark Shelf's steps: seconds)
         mark_check();
         spent_check();
-        std::printf("mm_slice: %d checks, %d failed\n", g_checks, g_fail);
+        purity_check(); std::printf("mm_slice: %d checks, %d failed\n", g_checks, g_fail);
         return g_fail;
     }
     if (const char* ra = std::getenv("MM_SLICE_READ_ALONG_ONLY"); ra && *ra == '1') {   // (reading along a shelf's row: seconds)
         read_along_check();
-        std::printf("mm_slice: %d checks, %d failed\n", g_checks, g_fail);
+        purity_check(); std::printf("mm_slice: %d checks, %d failed\n", g_checks, g_fail);
         return g_fail;
     }
     if (const char* gn = std::getenv("MM_SLICE_GAINS_ONLY"); gn && *gn == '1') {   // (the "+1" by the counters: seconds)
         gains_check();
         colours_check();
-        std::printf("mm_slice: %d checks, %d failed\n", g_checks, g_fail);
+        purity_check(); std::printf("mm_slice: %d checks, %d failed\n", g_checks, g_fail);
         return g_fail;
     }
     if (const char* lb = std::getenv("MM_SLICE_LABELS_ONLY"); lb && *lb == '1') {   // (the cases' labels: seconds)
         g_pl = E("Librarian");
         labels_check();
-        std::printf("mm_slice: %d checks, %d failed\n", g_checks, g_fail);
+        purity_check(); std::printf("mm_slice: %d checks, %d failed\n", g_checks, g_fail);
         return g_fail;
     }
     if (const char* nm = std::getenv("MM_SLICE_NAMES_ONLY"); nm && *nm == '1') {   // (what the hover calls things, the chair's drawer, a board let go: seconds)
@@ -2462,7 +2475,7 @@ int main() {
         names_check();
         chair_drawer_check();
         board_check();
-        std::printf("mm_slice: %d checks, %d failed\n", g_checks, g_fail);
+        purity_check(); std::printf("mm_slice: %d checks, %d failed\n", g_checks, g_fail);
         return g_fail;
     }
     if (const char* pr = std::getenv("MM_SLICE_PROMPTS_ONLY"); pr && *pr == '1') {   // (what hung in older saves, and every prompt looked at: seconds)
@@ -2471,26 +2484,26 @@ int main() {
         CHECK(load_scene());
         g_pl = E("Librarian");
         prompts_check();
-        std::printf("mm_slice: %d checks, %d failed\n", g_checks, g_fail);
+        purity_check(); std::printf("mm_slice: %d checks, %d failed\n", g_checks, g_fail);
         return g_fail;
     }
     if (const char* mn = std::getenv("MM_SLICE_MENUS_ONLY"); mn && *mn == '1') {   // (the menus before and after a load: seconds)
         g_pl = E("Librarian");
         menus_after_load_check();
         unfound_names_check();
-        std::printf("mm_slice: %d checks, %d failed\n", g_checks, g_fail);
+        purity_check(); std::printf("mm_slice: %d checks, %d failed\n", g_checks, g_fail);
         return g_fail;
     }
     if (const char* fl = std::getenv("MM_SLICE_FLUNG_ONLY"); fl && *fl == '1') {   // (a box taken from under a book: seconds)
         flung_check();
         flung_heaps();
-        std::printf("mm_slice: %d checks, %d failed\n", g_checks, g_fail);
+        purity_check(); std::printf("mm_slice: %d checks, %d failed\n", g_checks, g_fail);
         return g_fail;
     }
     if (const char* sk = std::getenv("MM_SLICE_STUCK_ONLY"); sk && *sk == '1') {   // (the same, checked: seconds)
         g_pl = E("Librarian");
         stuck_check();
-        std::printf("mm_slice: %d checks, %d failed\n", g_checks, g_fail);
+        purity_check(); std::printf("mm_slice: %d checks, %d failed\n", g_checks, g_fail);
         return g_fail;
     }
     if (const char* so = std::getenv("MM_SLICE_STUCK_REPRO"); so && *so == '1') {   // (the toppled chair's trap, and a save made in it)
@@ -2501,7 +2514,7 @@ int main() {
     if (const char* po = std::getenv("MM_SLICE_PICK_ONLY"); po && *po == '1') {   // (the pick and the sizes alone: seconds)
         g_pl = E("Librarian");
         pick_and_size_check();
-        std::printf("mm_slice: %d checks, %d failed\n", g_checks, g_fail);
+        purity_check(); std::printf("mm_slice: %d checks, %d failed\n", g_checks, g_fail);
         return g_fail;
     }
     // REACTION MASS'S OLD PLACES (v0.1.22 laid each volume a named place, "id:<volume>", saved as "slot:id:<volume>"; its chapter
@@ -2527,7 +2540,7 @@ int main() {
     }
     if (const char* ro = std::getenv("MM_SLICE_RM_OLD_ONLY"); ro && *ro == '1') {     // (Reaction Mass's v0.1.22 fixture alone)
         reaction_mass_old_places();
-        std::printf("mm_slice: %d checks, %d failed\n", g_checks, g_fail);
+        purity_check(); std::printf("mm_slice: %d checks, %d failed\n", g_checks, g_fail);
         return g_fail;
     }
     if (const char* fx = std::getenv("MM_SLICE_SHELF_FIXTURES_OUT"); fx && *fx) return shelf_fixtures_write(fx);   // (#250's two saves: seconds)
@@ -2535,7 +2548,7 @@ int main() {
         old_saves_load();
         flett_gallery_reseat();
         reaction_mass_old_places();
-        std::printf("mm_slice: %d checks, %d failed\n", g_checks, g_fail);
+        purity_check(); std::printf("mm_slice: %d checks, %d failed\n", g_checks, g_fail);
         return g_fail;
     }
     if (const char* from = std::getenv("MM_SLICE_FROM_LOOP"); from && *from) return loop_stack_jump_in(from);
@@ -7077,6 +7090,6 @@ static int slice_from_turning() {
     std::printf("physics peaks: solver bodies %d, solver colliders %d, pairs %d, live colliders %d, live bodies %d\n",
                 bliss_physics_stat(23), bliss_physics_stat(24), bliss_physics_stat(25), bliss_physics_stat(26), bliss_physics_stat(27));
     old_saves_load();                                       // (last: it lays other builds' saves over the house)
-    std::printf("mm_slice: %d checks, %d failed\n", g_checks, g_fail);
+    purity_check(); std::printf("mm_slice: %d checks, %d failed\n", g_checks, g_fail);
     return g_fail;
 }
