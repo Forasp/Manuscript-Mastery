@@ -898,16 +898,18 @@ void item_to_room_at(int item, const Vec3fp& at) {
     if (game::W_entities().parent(item) != rs->root) game::world_reparent_keep_world(item, rs->root);
 }
 
-static int door_partner(int e, DoorState* d) {
-    if (d->partner != -2) return d->partner;
-    d->partner = -1;
+// (A LOOKUP, NOT A CACHE: it was written into DoorState.partner the first time it was asked, and the HUD's hover asks it (door_shut) from
+//  on_frame -- every byte of a door's state is hashed, so a frame moved the sim hash, and in co-op a peer that had hovered a door hashed
+//  differently from one that had not: the slice's "FATAL DESIGN ERROR: an on_frame callback moved the sim hash", MMHud's on_frame moving
+//  MMDoor. A walk of the doors, about a hundred, when it is asked)
+static int door_partner(int e, const DoorState* d) {
     auto& comps = game::W_comps();
     for (u32 i = 0, n = comps.instance_count(u32(T.door)); i < n; ++i) {
         const int oe = comps.instance_entity(u32(T.door), i);
         const auto* o = static_cast<const DoorState*>(comps.instance_state(u32(T.door), i));
-        if (oe != e && o->def == d->def && o->def >= 0 && (o->end > 500) != (d->end > 500)) { d->partner = oe; break; }
+        if (oe != e && o->def == d->def && o->def >= 0 && (o->end > 500) != (d->end > 500)) return oe;
     }
-    return d->partner;
+    return -1;
 }
 
 // IS THIS DOOR SHUT TO THE KEEPER, and how: what the hover offers and what a press says both ask this. Nothing is spent or opened here

@@ -7,6 +7,7 @@
 
 #include <cstdio>
 #include <cstring>
+#include <string>
 
 namespace bliss {
 
@@ -642,10 +643,38 @@ u32 ComponentSystem::frame_all(float dt_ms) {
 #if BLISS_CHECK_FRAME_PURITY
     const u64 before = hash(HASH_SEED);
 #endif
+#if BLISS_CHECK_FRAME_PURITY
+    // (after a violation: each type's hash either side of each on_frame pass, until the one that moves it is named. "Moved" is by the real
+    //  hash's own rules -- hashed_bytes, tracked digests, skips: hash_type_part -- so a write to a presentation tail is never named. A
+    //  violation not seen again in 600 passes is said so, and the diagnosis stops)
+    const bool diagnose = frame_hash_diagnose_ && !frame_hash_culprit_[0];
+    if (diagnose && ++frame_hash_diagnosed_ > 600) {
+        std::snprintf(frame_hash_culprit_, sizeof(frame_hash_culprit_), "not seen again in 600 frames");
+        frame_hash_diagnose_ = false;
+    }
+    std::vector<u64> per;
+    const auto hash_each = [&](std::vector<u64>& out) { out.resize(type_count_); for (u32 q = 0; q < type_count_; ++q) out[q] = hash_type_part(q, HASH_SEED, nullptr, nullptr); };
+    if (diagnose) hash_each(per);
+#endif
     for (u32 t = 0; t < type_count_; ++t) {
         const ComponentTypeDef& d = defs_[t];
         if (!d.on_frame) continue;
         if (!game_ticks_ && is_game_type(t)) continue;
+#if BLISS_CHECK_FRAME_PURITY
+        struct After { std::vector<u64>& per; u32 t; ComponentSystem* cs; bool on; decltype(hash_each)& each;
+            ~After() {
+                if (!on || cs->frame_hash_culprit_[0]) return;
+                std::vector<u64> now;
+                each(now);
+                std::string moved;
+                for (u32 q = 0; q < now.size(); ++q) if (now[q] != per[q]) moved += std::string(moved.empty() ? "" : ", ") + cs->defs_[q].name;
+                if (!moved.empty()) {
+                    std::snprintf(cs->frame_hash_culprit_, sizeof(cs->frame_hash_culprit_), "%s's on_frame moved %s", cs->defs_[t].name, moved.c_str());
+                    std::fprintf(stderr, "[bliss] the on_frame that moved the sim hash: %s\n", cs->frame_hash_culprit_);
+                }
+                per.swap(now);
+            } } after_{ per, t, this, diagnose, hash_each };
+#endif
         TypePool& p = pools_[t];
         // as tick_all: the live list, ended by a layout change mid-pass
         u32 nlive = 0, k = 0, last = 0;
@@ -673,6 +702,7 @@ u32 ComponentSystem::frame_all(float dt_ms) {
 #if BLISS_CHECK_FRAME_PURITY
     if (hash(HASH_SEED) != before && !frame_hash_violation_) {
         frame_hash_violation_ = true;
+        frame_hash_diagnose_ = true;
         std::fprintf(stderr,
                      "[bliss] FATAL DESIGN ERROR: an on_frame callback moved "
                      "the sim hash. Presentation must not write sim_hashed "
