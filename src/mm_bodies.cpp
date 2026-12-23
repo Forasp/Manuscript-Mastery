@@ -294,7 +294,7 @@ void cast_effect(PlayerState* p, int pe, const SpellDef* s, int target) {
             state_of<LampState>(T.lamp, target)->lit = 0;
             return;
         }
-        // DOUSE COOLS A HOT STRAY'S WORK FOR GOOD (the lead, 2026-11-28; writing d3525626: once per work, like Quell
+        // DOUSE COOLS A HOT STRAY'S WORK FOR GOOD (2026-11-28; writing d3525626: once per work, like Quell
         // and Fasten): the one cast on (breadth: three, the major: every one in reach) and every volume of its work
         if (s->effect == SE_DOUSE) {
             auto hot = [](int e) {
