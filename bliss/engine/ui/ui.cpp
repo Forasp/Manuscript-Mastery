@@ -379,6 +379,8 @@ void UiSystem::init(EntityPool* entities, ComponentSystem* comps, DataTable* tab
     n_solved_ = 0;
     hot_ = pressed_ = focus_ = -1; nav_hot_ = flash_ = -1;
     press_latch_ = fpress_ = -1;
+    link_node_ = link_idx_ = link_press_node_ = link_press_idx_ = link_last_node_ = -1;
+    link_last_.clear(); link_open_.clear();
     ev_head_ = ev_tail_ = 0;
 }
 
@@ -555,6 +557,8 @@ void UiSystem::clear() {
         remove(comps_->instance_entity(u32(t_canvas_), 0));
     hot_ = pressed_ = focus_ = -1; nav_hot_ = flash_ = -1;
     press_latch_ = fpress_ = -1;
+    link_node_ = link_idx_ = link_press_node_ = link_press_idx_ = link_last_node_ = -1;
+    link_last_.clear(); link_open_.clear();
     ta_focus_was_ = -1;
     exclusive_ = -1;
     beside_ = beside_for_ = -1;
@@ -1697,8 +1701,45 @@ bool UiSystem::pointer_move(float x, float y) {
     if (nav_hot_ >= 0 && valid(nav_hot_) && !moved && pressed_ < 0) return hot_ >= 0;
     nav_hot_ = -1;
     hot_ = hit_test(x, y);
+    link_idx_ = hot_ < 0 ? link_at(x, y, &link_node_) : -1;      // (a widget over the text takes the point)
+    if (link_idx_ < 0) link_node_ = -1;
     apply_states();
-    return hot_ >= 0 || pressed_ >= 0;
+    return hot_ >= 0 || pressed_ >= 0 || link_node_ >= 0 || link_press_node_ >= 0;
+}
+
+// ---- links (rich_text.h <a href=...>) ---------------------------------------------
+// The topmost node under the point that would take it: an interactive one ends the search (it is not a link), a rich node
+// is asked for a link on its current page, and anything else lets the point through, as hit_test does
+int UiSystem::link_at(float sx_, float sy_, int* node_out) {
+    if (node_out) *node_out = -1;
+    if (t_rich_ < 0 || !rich_) return -1;
+    for (int i = n_solved_ - 1; i >= 0; --i) {
+        const i32 e = solved_[i];
+        const RectTransformState* n = rect_state(e);
+        if (!n || !visible_chain(e) || in_beside(e)) continue;
+        const bool rich = comps_->has(u32(t_rich_), e);
+        if (!rich && n->interactive < 500) continue;
+        float x = sx_, y = sy_;
+        if (!xf_identity(n->xf)) xf_unapply(n->xf, sx_, sy_, &x, &y);
+        if (n->clip_rect[2] >= 0 &&
+            (x < n->clip_rect[0] || x > n->clip_rect[0] + n->clip_rect[2] ||
+             y < n->clip_rect[1] || y > n->clip_rect[1] + n->clip_rect[3])) continue;
+        if (x < n->rect[0] || x > n->rect[0] + n->rect[2] || y < n->rect[1] || y > n->rect[1] + n->rect[3]) continue;
+        if (!rich) return -1;
+        const RichLayout* L = rich_layout_of(e);
+        if (!L || L->links.empty()) continue;
+        const float s = n->scale > 0.f ? n->scale : 1.f;
+        const int k = L->link_at(rich_page(e), (x - n->rect[0]) / s, (y - n->rect[1]) / s);
+        if (k >= 0) { if (node_out) *node_out = e; return k; }
+    }
+    return -1;
+}
+const char* UiSystem::take_link_open() {
+    if (link_open_.empty()) return nullptr;
+    static std::string out;                                   // (valid until the next call)
+    out.swap(link_open_);
+    link_open_.clear();
+    return out.c_str();
 }
 
 // ---- navigation hooks ------------------------------------------------------------
@@ -1799,6 +1840,27 @@ void UiSystem::scroll_into_view(int e) {
 bool UiSystem::pointer_button(bool down, float x, float y) {
     nav_hot_ = -1;                         // a real press is where the pointer is, never the nav focus
     pointer_move(x, y);
+    if (down && hot_ < 0 && link_node_ >= 0) {                  // a press on a link: held until the release (LINKS)
+        set_focus(-1);
+        link_press_node_ = link_node_; link_press_idx_ = link_idx_;
+        return true;
+    }
+    if (!down && link_press_node_ >= 0) {                      // ...released: a click when it is still on the same link
+        const int pn = link_press_node_, pk = link_press_idx_;
+        link_press_node_ = link_press_idx_ = -1;
+        if (pn == link_node_ && pk == link_idx_ && valid(pn)) {
+            const RichLayout* L = rich_layout_of(pn);
+            if (L && pk < int(L->links.size())) {
+                link_last_ = L->links[usize(pk)];
+                link_last_node_ = pn;
+                link_open_ = link_last_;
+                char ev[24];
+                std::snprintf(ev, sizeof ev, "link:%d", pn);
+                push_event(ev);
+            }
+        }
+        return true;
+    }
     if (down) {
         // FOCUS FOLLOWS THE PRESS. Landing on a field focuses it; landing
         // anywhere else — another widget, or the world behind the UI — takes

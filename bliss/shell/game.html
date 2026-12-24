@@ -2642,6 +2642,32 @@ canvas.addEventListener('contextmenu', e => e.preventDefault());
 // A LIST IS DRAGGED BY WHAT LIES IN IT: a finger that lands on a scroll viewport with more than it shows presses nothing
 // yet ('list'). Moved, it scrolls it; lifted where it landed, it is the press and the release there.
 // THE PHONE'S KEYBOARD opens only for a field focused as a finger LIFTS, so a touch gives the field the focus then.
+// LINKS (UiSystem ▸ LINKS; rich_text.h <a href=...>): a click on a link span is read RIGHT AFTER bliss_ui_pointer_button(0, ..)
+// in the same pointer handler and opened in a new tab there. A popup blocker lets window.open through only inside the
+// click's own user gesture, so this can never wait for a frame. Only an http(s) URL is opened (javascript:, data:, file:
+// and the rest never are); any other value only reaches the game ("link:<node>" and world_ui_link_last).
+function blissOpenUrl(url) {
+  let u;
+  try { u = new URL(String(url)); } catch (e) { return false; }
+  if (u.protocol !== 'http:' && u.protocol !== 'https:') return false;
+  window.open(u.href, '_blank', 'noopener,noreferrer');
+  return true;
+}
+window.blissOpenUrl = blissOpenUrl;
+function uiLinkOpen() {
+  if (!Module._bliss_ui_link_take) return;
+  const v = UTF8ToString(Module._bliss_ui_link_take());
+  if (v) blissOpenUrl(v);
+}
+// a pointer cursor over a link (and back to what it was off one)
+let uiLinkCursorOn = false;
+function uiLinkCursor() {
+  if (!Module._bliss_ui_link_hovered) return;
+  const on = Module._bliss_ui_link_hovered() >= 0;
+  if (on === uiLinkCursorOn) return;
+  uiLinkCursorOn = on;
+  canvas.style.cursor = on ? 'pointer' : '';
+}
 const touchOwner = new Map();          // pointerId -> 'zone' | 'ui' | 'list' | 'ptr' | 'free'
 const touchList = new Map();           // pointerId -> { x, y: where it landed; lx, ly: last; moved }
 const TOUCH_SLOP = 10;                 // CSS px, as the zones' (input.h TAP_SLOP_PX)
@@ -2690,7 +2716,7 @@ function touchUp(e, cancel) {
   if (o === 'ui') {
     // a cancelled touch (the OS took it) is no click: let go somewhere nothing is
     if (cancel) { Module._bliss_ui_pointer_move(-1e5, -1e5); Module._bliss_ui_pointer_button(0, -1e5, -1e5); }
-    else Module._bliss_ui_pointer_button(0, x, y);
+    else { Module._bliss_ui_pointer_button(0, x, y); uiLinkOpen(); }
     uiTouchHeld--;
     if (!cancel) uiTextPointerDown(x, y);          // the focus and the caret
     uiTextPointerUp();
@@ -2704,6 +2730,7 @@ function touchUp(e, cancel) {
     Module._bliss_ui_pointer_button(1, l.x, l.y);
     uiTextPointerDown(l.x, l.y);
     Module._bliss_ui_pointer_button(0, l.x, l.y);
+    uiLinkOpen();
     uiTextPointerUp();
     return;
   }
@@ -2741,6 +2768,7 @@ canvas.addEventListener('pointermove', e => {
   if (axisCaptureMove(e)) return;
   if (plockHeld()) return;             // locked: the cursor stands still and hovers nothing
   Module._bliss_ui_pointer_move(e.offsetX, e.offsetY);
+  uiLinkCursor();
   uiTextPointerMove(e.offsetX, e.offsetY);
   // the cursor always: a mouse that travels is what takes the touch controls away
   Module._bliss_input_move(e.offsetX, e.offsetY);
@@ -2750,6 +2778,7 @@ canvas.addEventListener('pointerup', e => {
   if (e.pointerType === 'touch') { touchUp(e, false); return; }
   if (e.button === 0 && !plockHeld()) {
     const took = Module._bliss_ui_pointer_button(0, e.offsetX, e.offsetY);
+    uiLinkOpen();                        // (in this handler: the click's own user gesture)
     uiTextPointerUp();
     if (took) return;
   }

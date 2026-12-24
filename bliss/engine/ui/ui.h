@@ -528,7 +528,17 @@ public:
     // input (screen px). Return true = the UI consumed it.
     bool pointer_move(float x, float y);
     bool pointer_button(bool down, float x, float y);
-    bool pointer_over() const { return hot_ >= 0; }
+    bool pointer_over() const { return hot_ >= 0 || link_node_ >= 0; }
+    // LINKS (2026-12-23; rich_text.h <a href=...>): a link span in a UiRichText's current page is hovered when the pointer is
+    // over its text and no interactive node above takes the point; a press and a release on the same link is a CLICK. A
+    // click pushes the event "link:<node>" (poll_event), keeps the link's value for link_last(), and leaves it for the
+    // shell's take_link_open() ONCE: a web shell reads that in the same pointer handler and opens an http(s) URL in a new
+    // tab (window.open inside the click's own user gesture: a later frame would be blocked as a popup). Presentation only
+    int  link_hovered() const { return link_node_; }               // the rich node whose link is under the pointer, or -1
+    const char* link_last() const { return link_last_.c_str(); }   // the last clicked link's value ("" none)
+    int  link_last_node() const { return link_last_node_; }
+    const char* take_link_open();                                  // the link just clicked, once, else nullptr
+    int  link_at(float x, float y, int* node_out);                 // the link (its index in the node's layout) at a point, or -1
     // The interactive node under the pointer (-1 none), and the node a press is
     // holding down (-1 when no button is down on the UI). Game code reads the
     // second to DRAG something (a window by its title bar) without a second
@@ -731,6 +741,10 @@ private:
     i32* sub_ = nullptr;             // remove()'s subtree scratch, max_nodes_ entries
     int n_solved_ = 0;
     int hot_ = -1, pressed_ = -1, focus_ = -1;
+    int link_node_ = -1, link_idx_ = -1;                          // LINKS: the hovered link
+    int link_press_node_ = -1, link_press_idx_ = -1;              // ...and the one a press is holding
+    std::string link_last_, link_open_;                           // the last clicked link's value; one waiting for the shell
+    int link_last_node_ = -1;
     int press_latch_ = -1, fpress_ = -1;   // pressed_since(): latched on a press, swapped by latch_frame()
     int nav_hot_ = -1;                       // hover set by navigation (nav_hover)
     int ta_focus_was_ = -1;                  // the text area focused at the last solve (its `commit`)
