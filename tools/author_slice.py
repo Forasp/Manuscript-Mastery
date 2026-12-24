@@ -125,6 +125,7 @@ DISPLAY = {}          # volume id -> the painted front board of a display work (
 FORMATS = {}          # binding format -> {height_m, width_m}
 LOOPS = {}
 CARCASS = {}          # bookcase mesh -> (centre, half): the box round its kit collision proxies
+KIT_BAYS = ('SM_Bookcase_Standard', 'SM_Bookcase_Oversize')   # the plain kit bays (run_ends())
 HAS_FX = True
 HAS_RICH = True
 HAS_FONTS = False    # the engine's UiText has "font" (engine branch mm/project-fonts)
@@ -322,6 +323,8 @@ class Room:
         if comps:
             c.update(comps)
         obj(name, pos, c, parent=parent or self.root, ref=ref, yaw=yaw, active=active)
+        if mesh in KIT_BAYS and parent is None:
+            self.__dict__.setdefault('kit_bays', []).append((mesh, pos, yaw))   # (run_ends(): each run's two ends)
         for i, part in enumerate(k['parts'][1:], 1):
             obj(f'~{i}', (0, 0, 0), {'MeshRenderer': dict({'mesh': part}, **dict(mr or {}, **((part_mr or {}).get(part, {}))))},
                 parent=ref)   # a part: one shared name
@@ -392,6 +395,19 @@ class Room:
         i, pos, yaw = self.find(mesh, n)
         self.used.add(i)
         return self.piece(mesh, name, pos, yaw, comps=comps, colliders=colliders), pos, yaw
+
+    def run_ends(self):
+        """THE KIT BOOKCASES' RUN ENDS (2026-12-23, the house remodel: the carved design's columns stand beyond its 1 m bay,
+        on their own pieces): a plain bay with no bay beside it, 1 m along its own x, gets the end piece on that side (_EndL on
+        its +x, _EndR on its -x, at the bay's own place), the run's first and last; a toppled or a parented case gets none."""
+        bays = getattr(self, 'kit_bays', [])
+        for mesh, pos, yaw in bays:
+            for side, dx in (('L', 1.0), ('R', -1.0)):
+                there = at(pos, yaw, (dx, 0, 0))
+                if any(abs((y2 - yaw + 180) % 360 - 180) < 1 and abs(p2[1] - pos[1]) < 0.05 and
+                       math.hypot(p2[0] - there[0], p2[2] - there[2]) < 0.1 for _, p2, y2 in bays):
+                    continue
+                self.piece(f'{mesh}_End{side}', f'{self.title} Bookcase End', pos, yaw)
 
     def merge_colliders(self, ground):
         """THE COLLIDER BUDGET (the engine's cap; the advanced model's solver heap): the ground floor's
@@ -518,6 +534,7 @@ class Room:
                 if mesh.startswith('SM_Stair_Spiral_Iron'):   # (the kit iron spiral: its treads and rail reach 0.95 m; the Catalogue
                     r = 1.2                                     #  Hall's spiral in the hall moved 213 loose things with 4.2)
                 self.avoid.append((pos[0] - r, pos[2] - r, pos[0] + r, pos[2] + r))
+        self.run_ends()
         self.merge_colliders(ground)
 
     def lamp(self, name, pos, fuel='lamp_oil', lit=0, light=None, flame_mesh='SM_Flame_Small', flame_at=(0, 0, 0), beam=None):
