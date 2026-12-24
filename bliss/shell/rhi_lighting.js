@@ -3229,7 +3229,7 @@ const BlissLighting = (() => {
   // assets — the project's .bmesh and .bmat files (2026-11-26: game.html fetched all 643 of the
   // slice's at once; asset_fetches, 8). Both obey the same rule; each counts its own.
   const makeQueue = (max, what) => ({ max, what, active: 0, queue: [], seq: 0, sorted: true,
-    stats: { requested: 0, loaded: 0, retries: 0, failed: 0, maxInFlight: 0, cancelled: 0 } });
+    stats: { requested: 0, loaded: 0, retries: 0, failed: 0, maxInFlight: 0, cancelled: 0, shared: 0, reused: 0 } });
   const TQ = makeQueue(6, 'texture');
   // lighting.asset_fetches (2026-12-16): a file holds its place until the page's own thread has taken it in, so on a slow
   // computer the number in flight, not the line, sets how many come a second; most so in a bundle, where the files come
@@ -3722,6 +3722,70 @@ self.onmessage = async ev => {
   // one request: { promise, prio, cancel() }; lower prio first. kind: 'bitmap' (default), 'json', 'buffer'
   function tqRequest(url, prio, label, kind, Q, d) {
     Q = Q || TQ;
+    if (Q === TQ && (kind || 'bitmap') === 'bitmap') return shareRequest(url, prio, label, d);
+    return tqWork(url, prio, label, kind, Q, d);
+  }
+  // ONE FILE, ONE FETCH AND ONE DECODE, HOWEVER MANY MATERIALS ASK (2026-12-24: a boot asked for 2,327 maps of 350 files,
+  // 1.1 GB through fetch for 71 MB of images: one wood's base map 171 times, every one fetched, decoded and copied
+  // again). A map asked for while the same file is waiting, coming or decoded and not yet let go of joins it:
+  //   * waiting or coming: one more user of the one request, which takes the best priority any user asks for; a user
+  //     cancelled before it starts leaves, and the request is cancelled only when every user has;
+  //   * decoded, still held (some material has not copied it to the GPU yet): it is handed over at once.
+  // The image counts its users (__blissRefs): every one closes it once it is copied (rhi_webgpu ▸ closeImg), and only
+  // the last close lets it go. Once it is gone the next ask fetches it anew (the browser's cache has its bytes).
+  const SHARE = new Map();                     // url -> { url, work, users: Set, state: 'waiting' | 'held', val }
+  const imgAlive = v => !!v && !(typeof v.width === 'number' && v.width === 0) && !(v.data && v.data.byteLength === 0) &&
+                        !(v.yuv && v.yuv.data && v.yuv.data.byteLength === 0);
+  function shareRequest(url, prio, label, d) {
+    let s = SHARE.get(url);
+    if (s && s.state === 'held' && !imgAlive(s.val)) { SHARE.delete(url); s = null; }   // closed some other way: fetch anew
+    const h = { url, prio, d: d || 0, label: label || url, kind: 'bitmap', cancelled: false, done: false, shared: !!s,
+                tReq: performance.now(), tStart: 0, tGot: 0, tBody: 0, tDec: 0, tDone: 0 };
+    h.promise = new Promise(r => { h.resolve = r; });
+    TQ.stats.requested++;
+    if (s && s.state === 'held') {                             // decoded and not let go of yet: at once
+      TQ.stats.reused++;
+      s.val.__blissRefs = (s.val.__blissRefs || 1) + 1;
+      h.started = true; h.done = true; h.tStart = h.tGot = h.tBody = h.tDec = h.tDone = h.tReq;
+      h.cancel = () => {};
+      h.resolve(s.val);
+      return h;
+    }
+    if (!s) {
+      s = { url, users: new Set(), state: 'waiting', val: null };
+      s.work = tqWork(url, prio, label, 'bitmap', TQ, d);
+      TQ.stats.requested--;                                   // (counted once, as this user)
+      SHARE.set(url, s);
+      s.work.promise.then(val => shareSettle(s, val));
+    } else {
+      TQ.stats.shared++;
+      tqSetPrio(s.work, prio, d);                             // the best any user asks for
+    }
+    s.users.add(h); h.share = s;
+    Object.defineProperty(h, 'started', { get: () => h.done || s.work.started, set: () => {} });
+    h.cancel = () => {                                         // as a lone request: only one that has not started
+      if (h.cancelled || h.done || s.work.started) return;
+      h.cancelled = true; s.users.delete(h); TQ.stats.cancelled++;
+      h.resolve(null);
+      if (!s.users.size) s.work.cancel();
+    };
+    return h;
+  }
+  function shareSettle(s, val) {
+    const users = [...s.users]; s.users.clear();
+    if (val && users.length && typeof val === 'object') {
+      s.state = 'held'; s.val = val;
+      val.__blissRefs = users.length;
+      val.__blissOnClose = () => { if (SHARE.get(s.url) === s) SHARE.delete(s.url); };
+    } else if (SHARE.get(s.url) === s) SHARE.delete(s.url);
+    const w = s.work;
+    for (const h of users) {
+      h.done = true;
+      h.tStart = w.tStart; h.tGot = w.tGot; h.tBody = w.tBody; h.tDec = w.tDec; h.tDone = w.tDone; h.nBytes = w.nBytes;
+      h.resolve(users.length ? val : null);
+    }
+  }
+  function tqWork(url, prio, label, kind, Q, d) {
     const it = { url, prio, d: d || 0, label: label || url, kind: kind || 'bitmap', seq: Q.seq++, tries: 0, cancelled: false, started: false,
                  tReq: performance.now(), tStart: 0, tGot: 0, tBody: 0, tDec: 0, tDone: 0 };
     it.promise = new Promise(r => { it.resolve = r; });
@@ -3748,6 +3812,7 @@ self.onmessage = async ev => {
   // stays under 1 (bootHolds).
   const mapPrio = (prio, detail) => !detail ? prio : prio < 0 ? 0.25 : prio < 1 ? 0.5 : prio + 0.25;
   function tqSetPrio(it, prio, d) {
+    if (it.share) { if (!it.cancelled && !it.done) tqSetPrio(it.share.work, prio, d); return; }   // a shared map's user: its request
     if (it.started || it.cancelled) return;
     if (prio < it.prio) { it.prio = prio; TQ.sorted = false; }
     if (d !== undefined && d !== it.d) { it.d = d; TQ.sorted = false; }
@@ -4060,7 +4125,7 @@ self.onmessage = async ev => {
   function streamStats() {
     const by = { cold: [], loading: [], resident: [] };
     for (const e of MS.values()) by[e.state].push(e.name);
-    return { ...TQ.stats, inFlight: TQ.active, queued: TQ.queue.filter(x => !x.cancelled).length, view: viewStats(),
+    return { ...TQ.stats, sharing: SHARE.size, inFlight: TQ.active, queued: TQ.queue.filter(x => !x.cancelled).length, view: viewStats(),
              resident: by.resident.sort(), loading: by.loading.sort(), cold: by.cold.length, fetches: TQ.max,
              releaseMs: ST.releaseMs, popIn: popStats(), imagePath: { jpeg: PIX.jpeg, pixels: PIX.pixels, yuv: PIX.yuv, yuvLimited: PIX.yuvLimited || 0, bitmaps: PIX.bitmaps, fallback: PIX.fallback, on: PIX.on, yuvOn: PIX.yuvOn,
                           worker: { on: WK.on, up: !!(WK.w && !WK.broken), broken: WK.broken, done: WK.done, failed: WK.failed, inFlight: WK.jobs.size, given: WK.given, ms: Math.round(WK.ms) },
