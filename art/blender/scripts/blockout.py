@@ -457,7 +457,7 @@ def reading_room():
         r.put('SM_Railing_1p85m', sx * (gi + 0.04), 4.925, 3, 90)
     r.put('SM_Stair_Grand_3m', 14.0, 0.45, 0, 0)                              # main stair up to the north gallery
     # (the Scriptorium door is on the gallery at 3 m, design ruling 2026-12-18: the back stair and its 6 m landing went)
-    r.put('SM_RollingLadder_Broken', 16.4, -3.0, 0, -90)
+    # (no broken rolling ladder: #270 cut the south wall's cases it leaned on, and it stood against bare panelling)
     # bays: four stratum bays of 4 cases on the ground floor, the long gallery lined
     for k, (side, s0) in enumerate((('N', -11.6), ('N', 7.6), ('S', -6.5), ('S', 2.5))):
         r.bay(side, s0, 4, stratum=('0', 'I', 'II', 'III')[k])
