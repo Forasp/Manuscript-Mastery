@@ -53,7 +53,9 @@ function makePage(opts) {
   vm.createContext(ctx);
   vm.runInContext('var HELD = { bytes: 0, map: new Map(), peak: 0, onRelease: null };\n' + CLOSE_SRC + '\nthis.closeImg = closeImg;', ctx);
   const closeImg = ctx.closeImg;
-  const later = fn => setTimeout(fn, 1 + Math.random() * (opts.uploadMs || 12));
+  // an upload runs after a random delay, or (opts.hold) only once the test lets the held ones go (P.release())
+  const held = [];
+  const later = fn => opts.hold ? held.push(fn) : setTimeout(fn, 1 + Math.random() * (opts.uploadMs || 12));
   ctx.BlissWebGPU = {
     setMaterial(name, def, imgs) {
       if (!imgs) return { name };
@@ -73,7 +75,7 @@ function makePage(opts) {
     materialBaseIn: () => false,
   };
   vm.runInContext(LIGHT + '\n;this.BL = BlissLighting;', ctx);
-  return { BL: ctx.BL, net, images, uploads };
+  return { BL: ctx.BL, net, images, uploads, release() { const f = held.splice(0); f.forEach(g => g()); } };
 }
 const settle = async (P, ms) => { await sleep(ms || 150); };
 const allClosedOnce = imgs => imgs.every(i => i.closes === 1);
@@ -112,17 +114,22 @@ const allClosedOnce = imgs => imgs.every(i => i.closes === 1);
 
   // 3 + 4. joining a held image; after the last close, a new fetch
   {
-    const P = makePage({ uploadMs: 120 });                 // slow uploads: the image stays held a while
+    const P = makePage({ hold: true });                    // uploads wait for P.release(): the image stays held
+    const until = async (f, ms) => { const t = Date.now(); while (!f() && Date.now() - t < (ms || 3000)) await sleep(5); };
     P.BL.loadMaterial('first', { base_map: 'c.png' }, f => 'http://h/' + f);
-    await sleep(40);                                       // fetched and decoded; its upload not yet run
+    await until(() => P.images.length === 1); await sleep(20);
     ok(P.images.length === 1 && P.images[0].width > 0 && P.uploads.length === 0, 'the first material\'s image is decoded and held');
     P.BL.loadMaterial('second', { base_map: 'c.png' }, f => 'http://h/' + f);
-    await sleep(200);
+    await sleep(50);
+    P.release();
+    await sleep(20);
     ok(P.net.fetches['http://h/c.png'] === 1 && P.images.length === 1, 'the second, asking while it is held: handed the same image, no fetch');
     ok(P.uploads.length === 2 && P.uploads.every(u => u.alive) && P.images[0].closes === 1, 'both uploaded from it live; closed once, after both');
     ok(P.BL.streamStats().reused === 1, 'counted as reused');
     P.BL.loadMaterial('third', { base_map: 'c.png' }, f => 'http://h/' + f);
-    await sleep(250);
+    await until(() => P.images.length === 2); await sleep(20);
+    P.release();
+    await sleep(20);
     ok(P.net.fetches['http://h/c.png'] === 2 && P.images.length === 2 && P.uploads[2] && P.uploads[2].alive,
        'after the last close: the next ask fetches anew, and its upload sees a live image');
   }
