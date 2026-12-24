@@ -158,6 +158,11 @@ u32 name_hash(const char* s);                        // FNV-1a, never 0
 
 // the room (MMRoom entity) whose bounds contain a point, -1
 int room_at(const Vec3fp& p);
+// a room's (MMRoom entity's) box middle: its authored centre, else its object's place (a scene from before, the "Room:" marker)
+Vec3fp room_centre(int room);
+// a room's subtree, dormant while empty: its root field, else the room's own object (MMRoom on the room's group), else -1 (a marker)
+int room_root(int room);
+void rooms_start_unstarted();          // (the library's tick: a room whose Region object the engine has not started yet)
 // the catalogue room index of an entity's position, -1
 int room_idx_at(const Vec3fp& p);
 
@@ -208,6 +213,7 @@ struct ActionInput;
 bool station_takes(const ActionInput& in, const ItemState* it);   // would this do for a recipe's input
 const char* display_name(int e);                     // a thing's name to a player (mm_hud.cpp)
 bool world_cond(int root);
+int room_entity_idx(int room_idx);                     // a catalogue room's MMRoom entity in this scene, or -1
 RoomState* room_state_idx(int room_idx);               // a catalogue room's MMRoom in this scene, or null
 // THE OBJECTIVES (mm_library.cpp; project/data/objectives.json): the current one (a catalogue index, -1 all done), its
 // count now (books found or shelved, for "3 / 10"), and a step over them (quiet: no HUD note -- a save caught up on load).
@@ -344,7 +350,7 @@ int row_frame_shown();                     // the row outline frame drawn now (p
 // THE SHELF GLOW (FP-5/7): a warm light inside the compartment of a set of slots, `radius` m; a key per user (n = 0: off)
 constexpr int SHELF_GLOW_KEYS = 4;
 constexpr int SHELF_GLOW_HOME = 0;                 // the held book's home (light_row)
-constexpr int SHELF_GLOW_MARK = 1;                 // free for game core's Mark Shelf
+constexpr int SHELF_GLOW_MARK = 1;                 // free for Mark Shelf
 void shelf_glow(int key, const int* slots, int n, float radius, float gain = 1.f);   // gain: x the glow's own strength
 int row_frame_kind(int slot);
 void stack_pop_into_hands(PlayerState* p, int pe);   // the top of the hands' stack into empty hands (mm_hands.cpp)              // the outline frame a slot's row takes (o q f t s R L F: 0-7), -1 none

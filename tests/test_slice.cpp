@@ -84,7 +84,7 @@ static int g_fail = 0, g_checks = 0;
 // project.json's caps (raised 2026-11-28 for art's set dressing and the director's "every room 200+")
 // (THE RE-CUT, design ruling 2026-11-28: 1,000+ volumes a room, ~23k: project.json's caps, docs/scale.md)
 static constexpr int SCENE_STRINGS = 65536, SCENE_COLLIDERS = 16384, SCENE_OBJECTS = 262144, SCENE_ITEMS = 40960, SCENE_RENDERS = 196608;
-// CHECKS BY LINE (the lead, 2026-12-10: which checks run fewer times in the fast slice, and why): each check counts
+// CHECKS BY LINE (2026-12-10: which checks run fewer times in the fast slice, and why): each check counts
 // under its own line; at exit, every line that ran is printed with its count (also the harness ticks and the
 // verdict sweeps, which run once per 100 ticks)
 static int g_line_n[16384];
@@ -92,7 +92,7 @@ static int g_line_n[16384];
 #define CHECK_EQ(a, b) do { ++g_checks; ++g_line_n[__LINE__ & 16383]; long long _a = (long long)(a), _b = (long long)(b); if (_a != _b) { ++g_fail; \
     std::printf("FAIL %s:%d: %s == %s (%lld vs %lld)\n", __FILE__, __LINE__, #a, #b, _a, _b); } } while (0)
 
-// FAIL FAST (the lead, 2026-12-03: round 39's gate failed its quick save, then sat silent for 20 minutes in the next checks):
+// FAIL FAST (2026-12-03: round 39's gate failed its quick save, then sat silent for 20 minutes in the next checks):
 // each section of main opens with SECTION(label). If a check has failed, the run stops there (MM_SLICE_KEEP_GOING=1 runs on:
 // what follows a failure is mostly walked on the state the failure left). A watchdog thread names a section that runs past
 // 2 minutes, every 2 minutes, and past MM_SLICE_SECTION_TIMEOUT seconds (default 1800) ends the run with exit 4.
@@ -137,8 +137,8 @@ static bool load_scene() {
     return bliss_bsb_load_as(int(g_bsb.size()), "slice") != 0;
 }
 static double g_tick_ms = 0; static long long g_tick_n = 0;   // (the time in the engine's frames: shelve_room's profile)
-// THE TICK SPLIT (the lead, round 41: a tick grew 28 -> 243 ms over the slice; every candidate measured in one run): each
-// frame's engine profiler zones (the engine's own and game core's mm.*) and the physics counts, summed until the next census
+// THE TICK SPLIT (round 41: a tick grew 28 -> 243 ms over the slice; every candidate measured in one run): each
+// frame's engine profiler zones (the engine's own and the game's mm.*) and the physics counts, summed until the next census
 struct ZoneAcc { double ms = 0; double calls = 0; };
 static std::map<std::string, ZoneAcc> g_zone_acc;
 static double g_phys_acc[6] = {};                         // live bodies, awake, solver bodies, deferred (settle budget), woken, budget hits
@@ -244,7 +244,14 @@ static void purity_check() {
     CHECK(!bad);
 }
 static int E(const char* name) {
-    const int e = find_object(name);
+    int e = find_object(name);
+    // THE ROOM IS ITS OWN GROUP (MMRoom on the room's group; no "Room: <title>" marker): "Room: <title>" is the group of that title
+    // with an MMRoom (X gives its box's middle)
+    if (e < 0 && !std::strncmp(name, "Room: ", 6) && T.room >= 0) {
+        auto& comps = game::W_comps();
+        for (u32 i = 0, n = comps.instance_count(u32(T.room)); i < n && e < 0; ++i)
+            if (const int re = comps.instance_entity(u32(T.room), i); !std::strcmp(object_name(re), name + 6)) e = re;
+    }
     if (e < 0) std::printf("  (no object \"%s\")\n", name);
     return e;
 }
@@ -254,7 +261,10 @@ static SlotState* S(int e) { return state_of<SlotState>(T.slot, e); }
 static UseState* U(int e) { return state_of<UseState>(T.use, e); }
 static LampState* L(int e) { return state_of<LampState>(T.lamp, e); }
 // METRES (the slice is authored in them; the world scale is mm_units.h's)
-static float X(int e, int axis) { return game::world_get_world_pos_milli(e, axis) / 1000.f / float(UNITS_PER_METRE); }
+static float X(int e, int axis) {          // (a room: its box's middle, room_centre)
+    if (T.room >= 0 && state_of<RoomState>(T.room, e)) { const Vec3fp c = room_centre(e); return fp_milli(axis == 0 ? c.x : axis == 1 ? c.y : c.z) / 1000.f / float(UNITS_PER_METRE); }
+    return game::world_get_world_pos_milli(e, axis) / 1000.f / float(UNITS_PER_METRE);
+}
 static int mu(float metres) { return int(metres * float(UNITS_PER_METRE) * 1000.f + (metres >= 0 ? 0.5f : -0.5f)); }
 static bool active(int e) { return e >= 0 && game::W_entities().active_world(e); }
 static i32 bal(const char* key) { return ledger_balance(ledger_key(catalog().ledger, key)); }
@@ -377,7 +387,7 @@ static void fetch(int item) {
     if (P(g_pl)->held != item)
         std::printf("  (fetch: %s not taken: at %.2f %.2f %.2f active %d parent %d (keeper's room root %d), keeper at %.2f %.2f %.2f, mode %d)\n",
                     object_name(item), X(item, 0), X(item, 1), X(item, 2), active(item) ? 1 : 0,
-                    game::W_entities().parent(item), state_of<RoomState>(T.room, room_of(g_pl)) ? state_of<RoomState>(T.room, room_of(g_pl))->root : -9,
+                    game::W_entities().parent(item), room_of(g_pl) >= 0 ? room_root(room_of(g_pl)) : -9,
                     X(g_pl, 0), X(g_pl, 1), X(g_pl, 2), int(it->mode));
 }
 static void place(int slot) {
@@ -390,8 +400,8 @@ static void place(int slot) {
 static void through(const char* door) { use(E(door)); ticks(2); }
 // how soon the page fetches a room: 0 it is drawn, 1 and up it is ahead (1 the likeliest), -1 not at all
 static int wanted(const char* room) {
-    const RoomState* r = room_state_idx(catalog().find_room(room));
-    return r ? bliss_render_region_wanted(r->root) : -2;
+    const int re = room_entity_idx(catalog().find_room(room));
+    return re >= 0 ? bliss_render_region_wanted(room_root(re)) : -2;   // (the room's subtree: its own group, or an old scene's root field)
 }
 // every item in the scene by catalogue id
 static int item_named(const char* id) {
@@ -504,7 +514,7 @@ static bool shelve(const char* id, bool shelf_only = false) {
 // then and the run's homes have moved since (the item pool changed). The game takes a book in any slot its rule takes, so
 // the book goes to the game's home when that is empty, else to the run's nearest empty slot that takes it
 static int g_home_taken = 0;
-// WHO PUT IT THERE (the lead, round 41's Loop Stack: attribute every occupant): each place the slice's shelving makes,
+// WHO PUT IT THERE (round 41's Loop Stack: attribute every occupant): each place the slice's shelving makes,
 // with its path, the section and the harness tick; a book in a slot with no record was put there by something else (a
 // puzzle's own place, the game: auto-sort, a station, a curse's return)
 struct PlacedBy { std::string how; long long tick = 0; int slot = -1; };
@@ -690,7 +700,7 @@ static int flags_set() {
     for (int i = 0; i < MM_FLAG_CAP; ++i) n += library()->flags[i] != 0;
     return n;
 }
-// THE HOUSE'S CENSUS after each room's shelving (the lead, round 41: a tick grew from 28 ms to 243 ms over the slice, ~12 ms
+// THE HOUSE'S CENSUS after each room's shelving (round 41: a tick grew from 28 ms to 243 ms over the slice, ~12 ms
 // for every room's ~1000 books set; which candidate): the items by mode, how many of each are not frozen in physics (a
 // shelved book awake is simulated every tick), and the process's working set (memory growth)
 #ifdef _WIN32
@@ -698,7 +708,7 @@ extern "C" __declspec(dllimport) void* __stdcall GetCurrentProcess(void);
 struct MmProcMem { unsigned long cb, faults; size_t peak_ws, ws, qpp, qp, qpnp, qnp, pagefile, peak_pagefile; };
 extern "C" __declspec(dllimport) int __stdcall K32GetProcessMemoryInfo(void* proc, MmProcMem* out, unsigned long cb);
 #endif
-// THE KEPT VERDICT, CROSS-CHECKED (the lead, round 41: the slot-verdict cache made safe): every occupied slot's rule asked
+// THE KEPT VERDICT, CROSS-CHECKED (round 41: the slot-verdict cache made safe): every occupied slot's rule asked
 // afresh of its book, against the status the game set from its kept verdict (WRONG = not accepted; CORRECT or MISORDERED =
 // accepted); every 100 harness ticks and at each room's census. A mismatch fails
 static void verdict_cross_check(const char* when) {
@@ -887,7 +897,7 @@ static int shelve_room(const char* room) {
         std::printf("    (re-homing %s: %d books moved to the game's own home, in %d chains (the longest %d), %d stopped)\n",
                     room, moved, chains, longest, stopped);
     }
-    // EVERY BOOK OF THE ROOM WITH A HOME IN A RUN STANDS AT IT (the lead, 2026-12-10: re-homing now runs only when a walked
+    // EVERY BOOK OF THE ROOM WITH A HOME IN A RUN STANDS AT IT (2026-12-10: re-homing now runs only when a walked
     // book met a taken place; this is the guard it gave): counted against the room's own pass, must be 0
     {
         int away = 0;
@@ -906,7 +916,7 @@ static int shelve_room(const char* room) {
         CHECK_EQ(away, 0);
     }
     ticks(3);
-    // THE PROFILE (the lead, 12-04: is the cost the place itself, or the harness's ticks?)
+    // THE PROFILE (12-04: is the cost the place itself, or the harness's ticks?)
     {
         const long long tn = g_tick_n - tick_n0;
 #ifdef NDEBUG
@@ -923,7 +933,7 @@ static int shelve_room(const char* room) {
     return missing;
 }
 
-// NOTHING LOOSE AUTHORED INSIDE SOMETHING STATIC (round 41, the lead: round 40's gate's scan found 41 loose bodies in a
+// NOTHING LOOSE AUTHORED INSIDE SOMETHING STATIC (round 41: round 40's gate's scan found 41 loose bodies in a
 // static by more than 15 mm -- Flett's chair in the Study bookcase, the buttery's stores in a drawer cabinet, a letter in a
 // reading chair's seat -- and the solver shoves each one out when it wakes): every loose thing in the house, books and
 // props alike, shown (an MMReveal not yet given is not in the world), its collider's centre clear of static geometry by its
@@ -1315,7 +1325,7 @@ static bool quick_save_round_trip() {
     return ok;
 }
 
-// THE FULL HOUSE'S QUICK SAVE LOADS BACK (the lead, 2026-12-04: the house's saves are 11-14 MB, quick_load read into a fixed
+// THE FULL HOUSE'S QUICK SAVE LOADS BACK (2026-12-04: the house's saves are 11-14 MB, quick_load read into a fixed
 // 4 MB and said "No quick save yet."; the round trip above never touched the file): the game's own quick save, read back as
 // quick_load reads it, laid over a fresh build -- the tick it was made at, and a book moved after it is back where it lay
 static bool quick_load_full_house() {
@@ -1337,7 +1347,7 @@ static bool quick_load_full_house() {
     const float bx = ok ? X(book, 0) : 0, by = ok ? X(book, 1) : 0, bz = ok ? X(book, 2) : 0;
     const unsigned t_saved = bliss_current_tick();
     quick_save_now();
-    // THE SAVE'S VERSION (the lead, 2026-12-07): the save writes it beside itself, and this build would load it
+    // THE SAVE'S VERSION (2026-12-07): the save writes it beside itself, and this build would load it
     if (quick_save_version_now() != MM_SAVE_VERSION || quick_load_refused()) {
         std::printf("  (quick load: the save's version reads %d, want %d; refused: %s)\n", quick_save_version_now(), MM_SAVE_VERSION,
                     quick_load_refused() ? quick_load_refused() : "no");
@@ -1379,7 +1389,7 @@ static bool quick_load_full_house() {
             ok = false;
         }
     }
-    {   // A SAVE THIS BUILD CANNOT READ IS REFUSED BEFORE ANYTHING CHANGES (game core, 2026-12-08): this version's file
+    {   // A SAVE THIS BUILD CANNOT READ IS REFUSED BEFORE ANYTHING CHANGES (2026-12-08): this version's file
         // beside bytes the engine will not read -- the title's Continue says so and keeps the title up
         const unsigned char* d = nullptr;
         const int sn = quick_save_bytes(&d);
@@ -1404,7 +1414,7 @@ static bool quick_load_full_house() {
     return ok;
 }
 
-// A CO-OP SAVE LOADED ALONE (the lead, 2026-12-03; physics' quick-load soak): a copy that held a book at the save is not there
+// A CO-OP SAVE LOADED ALONE (2026-12-03; physics' quick-load soak): a copy that held a book at the save is not there
 // at the load -- it leaves as a leaving joiner does, and the book lands where it stood: not held, in the world, near it
 static bool absent_copy_on_load() {
     using namespace game;
@@ -1679,7 +1689,7 @@ static void section_loop_stack() {
         CHECK(solved("loop-stack.year-turns") && flag("year-turned"));
         CHECK(!active(E("Loop Snow")));                           // the snow melted off the sills, and stays melted
 }
-// JUMP IN AT THE LOOP STACK (the lead, round 41: a try at room 27 cost the full gate, 112 minutes): every run writes the world
+// JUMP IN AT THE LOOP STACK (round 41: a try at room 27 cost the full gate, 112 minutes): every run writes the world
 // as section 27 begins (rooms 1-26 really played, the strays really set) to MM_SLICE_SAVE_LOOP, else build/slice-snapshots/
 // 27-loop-stack.snap; MM_SLICE_FROM_LOOP=<that file> loads the scene, puts that world back (as a joiner would) and plays
 // section 27 alone, with its room checks. A snapshot is only good for the build whose components wrote it
@@ -1728,13 +1738,14 @@ static int loop_stack_jump_in(const char* path) {
     return g_fail;
 }
 
-// JUMP IN AT THE TURNING (the lead, round 41's gate on 64267074: its one failure was in the Turning, 173 minutes in): every
+// JUMP IN AT THE TURNING (round 41's gate on 64267074: its one failure was in the Turning, 173 minutes in): every
 // run writes the world as the Turning section begins (rooms 1-31 played, the wheel turned) to MM_SLICE_SAVE_TURNING, else
 // build/slice-snapshots/turning.snap; MM_SLICE_FROM_TURNING=<that file> puts that world back and plays the rest from the
 // Turning on (the bridge into NG+, the late joiner, save/load/replay, the NG+ handover, a seeded mess). A snapshot is only
 // good for the build whose components wrote it
 static int slice_from_turning();
 static int old_saves_load();
+static void rooms_started_far();
 static void flett_gallery_reseat();
 // AN IDLE KEEPER FALLS WHEN THE FLOOR GOES (found by the trapdoor check): the keeper and a co-op
 // copy stand still on the closed Undercroft trapdoor, then it opens as its puzzle opens it (vestibule.trapdoor-opens:
@@ -2099,7 +2110,7 @@ static const char* turning_snap_path() {
     return e && *e ? e : MM_PROJECT_DIR "/../build/slice-snapshots/turning.snap";
 }
 
-// THE ENDING'S STATE MACHINE, logged (the lead, round 41): each ending set, by whom, and the rule that applied. The rules
+// THE ENDING'S STATE MACHINE, logged (round 41): each ending set, by whom, and the rule that applied. The rules
 // (mm_library.cpp FX_END_RUN): writing #15 (design ruling, 2026-11-27; GDD 2026-11-27 "Endings in turn"): while the run is open a
 // later try supersedes the last; the house complete (design ruling, 2026-12-02; docs/game-core.md): the wheel waits and the next
 // ending tried commits -- the run ends on it and the wheel turns; the run over (run_end): nothing changes the ending
@@ -2302,12 +2313,12 @@ int main() {
             { "scene_roots", 4096 }, { "renders", SCENE_RENDERS }, { "component:MMItem", SCENE_ITEMS }, { "component:MMSlot", SCENE_ITEMS },
             { "component:MMUse", 256 }, { "component:MMDoor", 160 }, { "component:MMLamp", 384 }, { "component:MMReveal", 256 },
             { "component:AudioSource", 768 }, { "component:PointLight", 768 },
-            { "component:ConvexHull", 2048 }, { "component:SpriteRenderer", 64 } };   // (fp-memory 2026-12-08: SpriteRenderer; save_kb 32768 -> 49152, batch gate 728c7f72: the full house's snapshot is ~37.5 MB, a co-op join package's too)
+            { "component:ConvexHull", 2048 }, { "component:SpriteRenderer", 64 } };   // (2026-12-08: SpriteRenderer; save_kb 32768 -> 49152, batch gate 728c7f72: the full house's snapshot is ~37.5 MB, a co-op join package's too)
         for (const auto& c : caps) CHECK(bliss_set_cap(c.k, c.v));
     }
     // the project's heaps (project.json "heaps", MB): the advanced model's solver buffers at these
     // caps come from the sim heap, and a heap too small for them leaves physics OFF
-    CHECK(bliss_init_config(8, 256, 4, 4, 4));             // (fp-memory 2026-12-08: asset 32 -> 4, debug 8 -> 4)
+    CHECK(bliss_init_config(8, 256, 4, 4, 4));             // (2026-12-08: asset 32 -> 4, debug 8 -> 4)
     CHECK(bliss_init());
     // PHYSICS RESIDENCY (design ruling 2026-11-30; project.json "residency", applied by the shells): only rooms with a player keep
     // their physics -- the slice plays with it on, as the game does
@@ -2546,6 +2557,7 @@ int main() {
     if (const char* fx = std::getenv("MM_SLICE_SHELF_FIXTURES_OUT"); fx && *fx) return shelf_fixtures_write(fx);   // (#250's two saves: seconds)
     if (const char* os = std::getenv("MM_SLICE_OLD_SAVES_ONLY"); os && *os == '1') {   // (old saves alone: seconds, not a run)
         old_saves_load();
+        rooms_started_far();
         flett_gallery_reseat();
         reaction_mass_old_places();
         purity_check(); std::printf("mm_slice: %d checks, %d failed\n", g_checks, g_fail);
@@ -2588,7 +2600,7 @@ int main() {
                 for (u32 i = 0; i < td.field_count; ++i) if (td.fields[i].name && !std::strcmp(td.fields[i].name, "mesh")) return int(i);
                 return -1; }();
             std::vector<int> per_room(size_t(cat.room_count), 0), books_in(size_t(cat.room_count), 0);
-            int runless = 0, runless_rm = 0;   // (the house's count printed; Reaction Mass's must be 0. Flett's year places: game core's)
+            int runless = 0, runless_rm = 0;   // (the house's count printed; Reaction Mass's must be 0. Flett's year places: its own)
             for (u32 i = 0, n = comps.instance_count(u32(T.slot)); i < n; ++i) {
                 const int e = comps.instance_entity(u32(T.slot), i);
                 const auto* s = static_cast<const SlotState*>(comps.instance_state(u32(T.slot), i));
@@ -2631,7 +2643,7 @@ int main() {
             std::printf("scene budget: %d hull colliders, %d without their hull\n", wanted, missing);
             CHECK_EQ(missing, 0);
         }
-        // EVERY BOOK IN THE DATA IS IN THE HOUSE, WITH A HOME (the lead, 2026-12-02; art's dressing review: three rooms'
+        // EVERY BOOK IN THE DATA IS IN THE HOUSE, WITH A HOME (2026-12-02; art's dressing review: three rooms'
         // 3,250 volumes were never imported as volumes, so those rooms could not reach 100 % and the house never completed)
         {
             const Catalog& cat = catalog();
@@ -2708,7 +2720,7 @@ int main() {
                     }
                 }
                 CHECK_EQ(differ, 0);
-                // THE NAMED PLACES, NOW BY INDEX (game core 2026-12-10, mm_hands.cpp): one named book in ten checked against
+                // THE NAMED PLACES, NOW BY INDEX (2026-12-10, mm_hands.cpp): one named book in ten checked against
                 // the per-item scan (all of them would cost the ~30 s the index saves)
                 int named = 0, ndiff = 0;
                 for (u32 i = 0; i < n && i < homes.size(); ++i) {
@@ -2723,7 +2735,7 @@ int main() {
                 CHECK(named > 500);
                 CHECK_EQ(ndiff, 0);
             }
-            {   // ONE NAME, ONE THING WITH SAVED STATE (the lead, 2026-12-11, with saves that load in every later build): a save
+            {   // ONE NAME, ONE THING WITH SAVED STATE (2026-12-11, with saves that load in every later build): a save
                 // finds an object by its path of names and its count among same-named siblings, so two siblings of one name
                 // that keep state (a lamp lit, a door open, a reveal shown) trade it when one is added or moved. Books and
                 // shelf slots are keyed by the game (mm_save_compat.cpp); the rest is counted here, and art renames them.
@@ -2749,7 +2761,7 @@ int main() {
                 std::printf("scene budget: %d groups of same-named siblings with saved state (at most %d)\n", offenders, NAME_LINT_BASELINE);
                 CHECK(offenders <= NAME_LINT_BASELINE);
             }
-            {   // EVERY ITEM IN THE TREE OF THE ROOM IT LIES IN (the lead, from late-join's residency soak: a book authored in
+            {   // EVERY ITEM IN THE TREE OF THE ROOM IT LIES IN (from late-join's residency soak: a book authored in
                 // one room's subtree but standing in another sleeps with the first, its floor absent, and slides away)
                 int stray = 0;
                 const u32 n = comps.instance_count(u32(T.item));
@@ -2843,11 +2855,11 @@ int main() {
     CHECK(absent_copy_on_load());
     CHECK(quick_load_full_house());
     // (MM_SLICE_BUDGET_ONLY=2: the budgets, then the two quick-load checks, then out -- their triage in minutes)
-    //  ... and since 2026-12-03 (the lead: the run table's 3,275 unjudged places were found only by a booked gate) the quick
+    //  ... and since 2026-12-03 (the run table's 3,275 unjudged places were found only by a booked gate) the quick
     //  data-integrity sections too: the slice's books and the shelf runs, every 'activate' names an object, one thing one home
-    //  ... and (the lead, round 40: the gate found 10 unreachable places, 13 strewn books in statics, 5 on end) every home
+    //  ... and (round 40: the gate found 10 unreachable places, 13 strewn books in statics, 5 on end) every home
     //  slot reachable, no text cut short, the mess as authored and settled, row outlines and spines out
-    // MM_SLICE_JUMP=hearth-hall (the lead, round 41: the bannocks' diagnostics without three hours to reach room 15): the door
+    // MM_SLICE_JUMP=hearth-hall (round 41: the bannocks' diagnostics without three hours to reach room 15): the door
     // paid, the hearth laid and lit, the bannocks, then out. Not the slice's story (nothing before it is done), only the girdle
     if (const char* jump = std::getenv("MM_SLICE_JUMP"); jump && !std::strcmp(jump, "hearth-hall")) {
         SECTION("JUMP: the Hearth Hall's bannocks alone");
@@ -2889,7 +2901,7 @@ int main() {
     }   // (!triage)
     }   // (SECTION_BLOCK)
     SECTION_BLOCK(2, "NO DOOR INTO A LOCKED ROOM") {
-    // ---- NO DOOR INTO A LOCKED ROOM (the lead, 2026-12-03: the bot's Vestibule run walked into the Cellar Archive at 28 %:
+    // ---- NO DOOR INTO A LOCKED ROOM (2026-12-03: the bot's Vestibule run walked into the Cellar Archive at 28 %:
     // the Undercroft's lock was flag:bag, the room's rule the bag AND the house at 45 %). The bag found at New Game, the
     // house far from 45 %: the door's own lock holds, the room's does not, and the keeper stays in the Vestibule. Then the
     // whole house: every door end into a room still locked keeps the keeper out, whether its own lock refuses or the room's
@@ -3043,7 +3055,7 @@ int main() {
         // MARK SHELF: at a slot (its shelf), at a book on another shelf (moved), again on it (off)
         const u32 mark = fact_hash("mark");
         // (two of this room's shelf slots on different shelves; the second shelf's target is a book on it when there is one,
-        //  else the slot itself -- fp-tests on e2007d8a: the Vestibule had no two shelved books on two shelves at this point)
+        //  else the slot itself -- on e2007d8a: the Vestibule had no two shelved books on two shelves at this point)
         int slot_a = -1, slot_b = -1;
         for (u32 i = 0, n = comps.instance_count(u32(T.slot)); i < n && (slot_a < 0 || slot_b < 0); ++i) {
             const int se = comps.instance_entity(u32(T.slot), i);
@@ -3454,8 +3466,8 @@ int main() {
     }
 
     }   // (SECTION_BLOCK)
-    SECTION_BLOCK(7, "EVERY NAME IN THE PUZZLE DATA RESOLVES (the lead, 2026-12-03: the re-cut split works...") {
-    // ---- EVERY NAME IN THE PUZZLE DATA RESOLVES (the lead, 2026-12-03: the re-cut split works into volumes, and the Dream
+    SECTION_BLOCK(7, "EVERY NAME IN THE PUZZLE DATA RESOLVES (2026-12-03: the re-cut split works...") {
+    // ---- EVERY NAME IN THE PUZZLE DATA RESOLVES (2026-12-03: the re-cut split works into volumes, and the Dream
     //      Gallery's case opened on "The Book of the Still Hour", which no longer exists): every condition and effect of the
     //      house's puzzles, rooms, uses and recipes, doors, arrivals and margin notes names an object in the scene, an item
     //      (or a book, which means its primary volume), a room or a puzzle that is there; and every step `needs` and `books`
@@ -3511,7 +3523,7 @@ int main() {
         for (int ii = 0; ii < cat.item_count; ++ii) cond(cat.items[ii].id, cat.items[ii].arrive);
         for (int ni = 0; ni < cat.note_count; ++ni) cond(cat.notes[ni].item >= 0 ? cat.items[cat.notes[ni].item].id : "a margin note", cat.notes[ni].when);
         for (int u = 0; u < cat.unresolved_count; ++u) { std::printf("  (%s: names nothing)\n", cat.unresolved[u]); ++bad; }
-        // THE JOURNAL'S SOURCES (the lead: source_of credits each fact's first teaching book): a fact a puzzle step needs
+        // THE JOURNAL'S SOURCES (source_of credits each fact's first teaching book): a fact a puzzle step needs
         // must be taught by a book that is in the house (else the step's hint and the journal's credit name nobody); every
         // other fact with no teacher here is listed, not failed (not every fact is a book's to teach)
         {
@@ -3544,8 +3556,8 @@ int main() {
     }
 
     }   // (SECTION_BLOCK)
-    SECTION_BLOCK(8, "ONE THING, ONE HOME (the lead, 2026-11-28: the hook and the Study's...") {
-    // ---- ONE THING, ONE HOME (the lead, 2026-11-28: the hook and the Study's peg both wanted the one oilskin, and one room
+    SECTION_BLOCK(8, "ONE THING, ONE HOME (2026-11-28: the hook and the Study's...") {
+    // ---- ONE THING, ONE HOME (2026-11-28: the hook and the Study's peg both wanted the one oilskin, and one room
     //      always sat at 99 %): no item is named by two places that count toward a room ----
     {
         auto& comps = game::W_comps();
@@ -3620,7 +3632,7 @@ int main() {
         // THE ROW OUTLINE (design ruling, playtest 2026-11-27b): the book's own place, as the sim reckons it, is the test's; one of
         // art's frames stands at that row's front edge, at the row's height, within its case's width
         CHECK_EQ(shelf_home_slot(b), s);
-        // UP CLOSE THE MARKER SPEAKS (the lead, 2026-11-28): within 1.8 m the frame hides; from across the floor it shows
+        // UP CLOSE THE MARKER SPEAKS (2026-11-28): within 1.8 m the frame hides; from across the floor it shows
         CHECK(row_frame_shown() < 0);
         {
             float ax = X(g_pl, 0) - X(s, 0), az = X(g_pl, 2) - X(s, 2);
@@ -4185,7 +4197,7 @@ int main() {
             CHECK(room_of(g_pl) == E("Room: Reading Room") && dormant("vestibule"));
             CHECK_EQ(P(g_pl)->held, bk);                      // still in hand
             CHECK(in_world(bk));                              // with the keeper, not stored with the Vestibule
-            // CARRIED THROUGH THE PORTAL (the lead, 12-04: residency's portal-transfer contract): the held book is in the
+            // CARRIED THROUGH THE PORTAL (12-04: residency's portal-transfer contract): the held book is in the
             // keeper's hand in the new room, its pose and its owner both, on the far side of the door
             {
                 const float dx = X(bk, 0) - X(g_pl, 0), dy = X(bk, 1) - X(g_pl, 1), dz = X(bk, 2) - X(g_pl, 2);
@@ -4871,13 +4883,16 @@ int main() {
                         game::world_region_awake(rn) ? 1 : 0, game::world_region_frozen(near) ? 1 : 0, rs,
                         game::world_region_resident(rs) ? 1 : 0, rk, game::world_residency_on() ? "on" : "off",
                         game::world_rb_asleep(near) ? 1 : 0);
-            {   // its home room against where it lies and the room it is parented to (the lead: a teleport may leave a body
+            {   // its home room against where it lies and the room it is parented to (a teleport may leave a body
                 // registered with its home room's region)
                 const ItemDef& nd = catalog().items[I(near)->cat];
                 int home_region = -1;
                 for (u32 i = 0, n = game::W_comps().instance_count(u32(T.room)); i < n; ++i) {
                     const auto* rs_ = static_cast<const RoomState*>(game::W_comps().instance_state(u32(T.room), i));
-                    if (rs_->room_idx == nd.home_room && rs_->root >= 0) home_region = game::world_region_of(rs_->root);
+                    if (rs_->room_idx == nd.home_room) {
+                        const int rr = room_root(game::W_comps().instance_entity(u32(T.room), i));
+                        if (rr >= 0) home_region = game::world_region_of(rr);
+                    }
                 }
                 std::printf("  (of sparks: the near one's home room %s (region %d, resident %d), lies in room %d, its parent entity %d (region %d))\n",
                             nd.home_room >= 0 ? catalog().rooms[nd.home_room].id : "-", home_region,
@@ -5048,7 +5063,7 @@ int main() {
                 }
             }
             CHECK(a >= 0 && b >= 0);
-            // WHAT THE RUN HOLDS AROUND IT (the lead, round 41's re-gate, three candidates told apart in one run: (a) the slice's
+            // WHAT THE RUN HOLDS AROUND IT (round 41's re-gate, three candidates told apart in one run: (a) the slice's
             // fast shelving set a book in another slot than home_of's; (b) a book not settled -- its mode, frozen state, pose
             // off its slot; (c) the sort itself): each slot by order, its book, that book's home by home_of and by the game's one
             // pass, its status, mode, frozen, and how far it lies from its slot
@@ -6291,7 +6306,7 @@ int main() {
         }
         const int edict = item_named("the-salt-edict");
         const int hz2 = game::world_sim_hz() * 2;
-        // DOUSE COOLS A WORK FOR GOOD (the lead, 2026-11-28: once per work, like Quell and Fasten): knowing Douse is not
+        // DOUSE COOLS A WORK FOR GOOD (2026-11-28: once per work, like Quell and Fasten): knowing Douse is not
         // enough; cast on the edict, it and every volume of its work are cool, and the keeper can hold it
         CHECK(!(I(edict)->flags & IF_DISPELLED));
         go_to(edict);
@@ -6429,7 +6444,7 @@ int main() {
         // QUELL OPENS IT (design ruling, 2026-11-27, option b): the Minority Report, which teaches Quell, lies by the filings wall
         const int report = item_named("the-commissioners-minority-report");
         CHECK(report >= 0 && room_of(report) == E("Room: Tablet Vault"));
-        // THE FILINGS WALL READS AS A WALL (the lead, 2026-12-08, fp-art-ui's readability pass): the room's plain panelling
+        // THE FILINGS WALL READS AS A WALL (2026-12-08, the readability pass): the room's plain panelling
         // shows across the threshold; the frame and the leaves are the open state
         CHECK(E("Filings Wall Face") >= 0 && E("Filings Door") >= 0);
         CHECK(game::W_entities().active_self(E("Filings Wall Face")) && !game::W_entities().active_self(E("Filings Door")));
@@ -6616,7 +6631,7 @@ int main() {
     return slice_from_turning();
 }
 
-// OLD SAVES LOAD (design ruling, 2026-12-11: "Saves are not backwards compatible (this needs fixing moving forward)"; the lead's
+// OLD SAVES LOAD (design ruling, 2026-12-11: "Saves are not backwards compatible (this needs fixing moving forward)"; the
 // proof): every fixture under tests/fixtures/saves -- world saves written by earlier builds, each with a note of the build
 // -- laid over this build's house as the game's own quick load lays one: the scene built fresh, the bytes applied, then
 // save_after_load (the save's version's migrations, the reconciliation). Each must load; come back at version
@@ -6678,6 +6693,37 @@ static void flett_gallery_reseat() {
     CHECK_EQ(home, int(seated.size()));
 }
 
+// A SAVE MADE IN A FAR ROOM, LOADED (the room is its own group: a dormant region's MMRoom gets no on_start, so the library's tick starts
+// it, rooms_start_unstarted): the keeper stood in Reaction Mass, every other room asleep, saved, loaded fresh -- after one tick every
+// room is started (its room_idx) and the keeper is still in Reaction Mass
+static void rooms_started_far() {
+    CHECK(load_scene());
+    g_pl = E("Librarian");
+    const int rm = E("Room: Reaction Mass");
+    CHECK(rm >= 0);
+    if (rm < 0) return;
+    put_player(X(rm, 0), X(rm, 2));
+    ticks(20);
+    CHECK_EQ(room_of(g_pl), rm);
+    const int len = game::world_serialize();
+    CHECK(len > 0);
+    std::vector<unsigned char> blob(game::world_serialized(), game::world_serialized() + (len > 0 ? len : 0));
+    CHECK(load_scene() && bliss_deserialize_now(blob.data(), int(blob.size())) != 0);
+    g_pl = E("Librarian");
+    save_after_load(1);
+    ticks(1);
+    auto& comps = game::W_comps();
+    int unstarted = 0, rooms = 0;
+    for (u32 i = 0, n = comps.instance_count(u32(T.room)); i < n; ++i) {
+        ++rooms;
+        if (static_cast<const RoomState*>(comps.instance_state(u32(T.room), i))->room_idx < 0) ++unstarted;
+    }
+    std::printf("a save made in Reaction Mass, loaded: %d rooms, %d not started; the keeper in %s\n", rooms, unstarted,
+                room_of(g_pl) >= 0 ? object_name(room_of(g_pl)) : "-");
+    CHECK(rooms > 30);
+    CHECK_EQ(unstarted, 0);
+    CHECK_EQ(room_of(g_pl), E("Room: Reaction Mass"));
+}
 static int old_saves_load() {
     namespace fs = std::filesystem;
     const fs::path dir = fs::path(MM_PROJECT_DIR) / ".." / "tests" / "fixtures" / "saves";
@@ -6765,7 +6811,13 @@ static int old_saves_load() {
         const int bad0 = disagree();
         CHECK_EQ(bad0, 0);
         // (rooms are started by their tick -- room_idx, then the restoration it counts: read after one, as a player's first
-        //  frame after a load would show them; -1 before it, fp-tests' save-compat run on 2c0b6961)
+        //  frame after a load would show them; -1 before it, the save-compat run on 2c0b6961)
+        const int renown0 = int(bal("renown"));
+        int miles0 = 0, laid0 = 0, bits0 = 0;
+        for (u32 i = 0, n = comps.instance_count(u32(T.room)); i < n; ++i) {
+            const auto* rs = static_cast<const RoomState*>(comps.instance_state(u32(T.room), i));
+            miles0 += rs->milestones != 0; laid0 += rs->mess_run != 0; bits0 += [](u32 m) { int k = 0; for (; m; m &= m - 1) ++k; return k; }(u32(rs->milestones));
+        }
         ticks(1);
         // (the rooms the HOUSE has -- its MMRoom objects, not the catalogue's list, which names rooms no scene builds: those
         //  read -1, "no such room", b6c5fce9's run); each started (its room_idx) and its restoration in 0..100
@@ -6778,6 +6830,25 @@ static int old_saves_load() {
             if (pc > hi) hi = pc;
             sum += pc;
             ++nrooms;
+        }
+        // THE ROOMS' OWN SAVED STATE CAME BACK (it was on the "Room: <title>" markers a save from before 2026-12-21 names: mm_uid_takeover):
+        // a load pays nothing -- milestones lost with the marker were reached again and paid twice, renown 267 -> 508 -- and the rooms
+        // a New Game Plus has laid stay laid (lost, they were shuffled again, books through the floor)
+        {
+            int miles1 = 0, laid1 = 0, bits1 = 0;
+            for (u32 i = 0, n = comps.instance_count(u32(T.room)); i < n; ++i) {
+                const auto* rs = static_cast<const RoomState*>(comps.instance_state(u32(T.room), i));
+                miles1 += rs->milestones != 0; laid1 += rs->mess_run != 0; bits1 += [](u32 m) { int k = 0; for (; m; m &= m - 1) ++k; return k; }(u32(rs->milestones));
+            }
+            std::printf("  (old save %s: renown %d as loaded, %d a tick on; %d rooms with milestones as loaded, %d a tick on (%d milestones, %d); "
+                        "%d rooms laid as loaded, %d a tick on)\n", name.c_str(), renown0, int(bal("renown")), miles0, miles1, bits0, bits1, laid0, laid1);
+            // (renown only for a milestone NEW a tick on -- the load's re-homing may lift a room past one, and that is paid once --
+            //  never for one the save had: a milestone kept is never paid again)
+            CHECK(int(bal("renown")) == renown0 || bits1 > bits0);
+            CHECK(miles1 >= miles0);
+            CHECK(laid1 >= laid0);                         // (every fixture: a room laid stays laid)
+            if (name.find("ngplus_thrown") != std::string::npos) CHECK(laid0 >= 5);
+            if (name.find("after-ending") != std::string::npos) CHECK(miles0 >= 31);
         }
         // (every room the build makes is there after the load, started: the catalogue's graybox test rooms -- gb.annex,
         //  gb.hall, gb.vault -- are no scene's of the house and are not counted)
@@ -6795,7 +6866,7 @@ static int old_saves_load() {
         }
         std::printf("  (old save %s: %d lamps lit after the load, %d of the %d renamed \"Lamp N\")\n", name.c_str(), lit, plain_lit, plain);
         // (checkpoint 40, the Chandlery, and the one after the ending have the player's lamps lit: the renamed ones must come
-        //  back lit -- the lead, 2026-12-11)
+        //  back lit -- 2026-12-11)
         if (plain && (name.find("-40-") != std::string::npos || name.find("after-ending") != std::string::npos)) CHECK(plain_lit > 0);
         // A PLAYER'S SHELVED BOOKS STAY SHELVED (the public-build review): what the save had on its shelves, it has after the load,
         // re-homed or shelved again in its room where the layout moved -- but for the six Stray Leaves folios FP-11 moved
@@ -6803,7 +6874,7 @@ static int old_saves_load() {
         std::printf("  (old save %s: shelved %d before the load, %d after; put right %d before, %d after; %d re-homed, %d shelved "
                     "again in their room, %d set loose)\n", name.c_str(), rep.shelved_before, rep.shelved_after, rep.correct_before,
                     rep.correct_after, rep.rehomed, rep.reshelved, rep.loosened);
-        CHECK(rep.correct_after >= rep.correct_before);             // (the lead: every book put right stays put right)
+        CHECK(rep.correct_after >= rep.correct_before);             // (every book put right stays put right)
         CHECK(rep.shelved_after >= rep.shelved_before - 6);
         CHECK(rep.loosened <= 6);
         // THE SHELF FILL (#250: the big rooms' bare cases cut, the runs spread over every case): the two saves written on the house

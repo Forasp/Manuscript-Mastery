@@ -45,7 +45,7 @@ constexpr int SAMPLE_MILLI = UM(250);        // the trail takes a point once the
 constexpr int NAP_ASLEEP_LINES = 2;
 constexpr int NAP_WAKE_LINE = 2;
 
-// NO LINE TWICE AT ONCE (the lead, bot fast chunk 049: "curls up ... and goes to sleep" three times over, Novel
+// NO LINE TWICE AT ONCE (bot fast chunk 049: "curls up ... and goes to sleep" three times over, Novel
 // standing): the same line again within this long is not said. Presentation only (the message log is not hashed).
 u64 g_say_tick = 0;
 u64 g_said_tick = 0;
@@ -60,7 +60,7 @@ void set_at(PetState* s, const Vec3fp& v) { s->x = fp_milli(v.x); s->y = fp_mill
 fp dist(const Vec3fp& a, const Vec3fp& b) { return bliss::fp_length(a - b); }
 bool awake(const PetState* s) { return s && s->mode != PM_STUFFED; }
 
-// THE FETCH TRACE (game core, 2026-12-08; e2e_novel's split since 12-03: a fetch line, the second thread never moved, the
+// THE FETCH TRACE (2026-12-08; e2e_novel's split since 12-03: a fetch line, the second thread never moved, the
 // cat back at 0.96 m). Every candidate in one run: what the cat chose and why (the set's next volume, or the loose-book
 // fallback after next_volume's -2 "nothing of a set in hand" / -1 "none in the world"), each way PM_FETCH gives up, the
 // take, the through-a-door take, the set-down (what it held, where it was put, where the item is after the teleport) and a
@@ -435,13 +435,13 @@ void set_down(PetState* s, int body) {
     it->holder = -1;
     const Vec3fp at = at_of(s) + Vec3fp{ milli_fp(s->face_x) * milli_fp(UM(300)), milli_fp(UM(250)), milli_fp(s->face_z) * milli_fp(UM(300)) };
 #if MM_HAVE_REGIONS
-    // A BOOK FETCHED FROM A DORMANT ROOM LANDS (fix B, game core 2026-12-08; e2e_novel's fetch trace on 012f75ef: the
+    // A BOOK FETCHED FROM A DORMANT ROOM LANDS (fix B, 2026-12-08; e2e_novel's fetch trace on 012f75ef: the
     // almanac Novel brought through a door was still at its pickup point after the set-down, in_world 0 -- a reparent and
     // a physics teleport do not move a body out of a dormant room's stored record): the engine's own portal, as the
     // hands carry a hold across (mm_hands.cpp), into the keeper's room in one step, stilled
     {
-        const RoomState* rs = state_of<RoomState>(T.room, room_at(world_pos(body)));
-        game::world_teleport(item, rs && rs->root >= 0 ? rs->root : game::W_entities().parent(item), at,
+        const int br = room_at(world_pos(body));
+        game::world_teleport(item, br >= 0 && room_root(br) >= 0 ? room_root(br) : game::W_entities().parent(item), at,
                              game::W_entities().world(item).rot, false);
         it->mode = IM_FALLING;
         it->holder = -1;
@@ -759,7 +759,7 @@ void pet_step(int e, PetState* s, u64 tick) {
                 int item = next_volume(bp, fr.major != 0);
                 const int nv = item;
                 // NO VOLUME OF A SET IN HAND (-2): any loose book near (writing 7cf9d16f). A set in hand whose next volume is not
-                // free here (-1) fetches nothing (game core, 2026-12-08, e2e_novel's split since 12-03: the -1 fell through to
+                // free here (-1) fetches nothing (2026-12-08, e2e_novel's split since 12-03: the -1 fell through to
                 // the loose-book pick too, so Novel brought a random book within 8 m while the keeper held Wen's first thread)
                 if (item == -2) {
                     int found[8], nf = 0;
@@ -1035,7 +1035,7 @@ void pet_wake_carried(int species) {
 void pet_on_sleep() {
     PetState* s = pet_of(pet_entity());
     // A WOKEN ONE SLEEPS AT THE FOOT OF THE BED (writing: of-the-wakeful-collar, "a woken one eats nothing, sleeps at the
-    // foot of the bed, and follows"; art's four-poster SOCKET_CatFoot, use novel_sleeps; the lead, 2026-12-07): the keeper
+    // foot of the bed, and follows"; art's four-poster SOCKET_CatFoot, use novel_sleeps; 2026-12-07): the keeper
     // sleeps, and Novel, awake in the bed's room, curls up there (the scene's "Novel Sleeps: Foot of the Bed", at the socket)
     if (awake(s)) {
         const int foot = find_object("Novel Sleeps: Foot of the Bed");

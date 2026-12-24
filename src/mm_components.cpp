@@ -41,7 +41,7 @@ using bliss::FieldDef;
 
 namespace mm {
 
-// ---- THE FIRST FRAMES, BY PHASE (the lead, 2026-12-11: fp-memory's boot probe saw one 24-29 s task in the web build's
+// ---- THE FIRST FRAMES, BY PHASE (2026-12-11: a boot probe saw one 24-29 s task in the web build's
 // first frames, 2.7 s at round 29): a window opened by each new scene and closed after its first BOOT_TICKS sim ticks.
 // Inside it every on_start hook, the parts of slot_start, the game's per-tick passes and the HUD are timed; the gaps
 // between the game's own calls are the engine's (and the renderer's) share, so the whole wall time is accounted for.
@@ -257,7 +257,7 @@ int find_object(const char* name) {
     if (!name || !*name) return -1;
     auto& ents = game::W_entities();
     static std::unordered_map<std::string, int> first;
-    // KEYED ON THE ENGINE'S names_version (fp-engine's profile of game core 26472330, 2026-12-11: after 26472330's miss
+    // KEYED ON THE ENGINE'S names_version (a profile of 26472330, 2026-12-11: after 26472330's miss
     // memo the fallback scan was still ~400 ms of the 761 ms first frame -- one strcmp pass per missed name, kept for a
     // slot reused under a new name at the same counts). names_version moves on every rename, reset and restore, and with
     // the counts watched as before, a map built at the current stamps is exact: a miss is final, with no scan or memo
@@ -265,7 +265,7 @@ int find_object(const char* name) {
     if (g_find_object_forget) { g_find_object_forget = false; stamp_hi = stamp_n = stamp_ui = 0xFFFFFFFFu; }
     // THE UI BAND TOO (bliss 90f1abf's presentation band: a scene whose HUD is marked ui="1" -- every re-author from then on --
     // keeps its UI objects in [ui_base, ui_high_index), past high_index; scanning only the sim band found no HUD node at all:
-    // the objective line, "[F] read", every HUD read of e2e_novel; fp-tests on e2007d8a)
+    // the objective line, "[F] read", every HUD read of e2e_novel; on e2007d8a)
     auto rebuild = [&]() {
         first.clear();
         first.reserve(size_t(ents.object_count()) + 64);
@@ -325,13 +325,23 @@ u32 name_hash(const char* s) {
     return h ? h : 1u;
 }
 
+Vec3fp room_centre(int room) {
+    const RoomState* r = T.room >= 0 ? state_of<RoomState>(T.room, room) : nullptr;
+    if (r && r->centred) return Vec3fp{ milli_fp(r->centre_x), milli_fp(r->centre_y), milli_fp(r->centre_z) };
+    return world_pos(room);
+}
+int room_root(int room) {          // its root; a room on its own group (centred) is its own; a marker of a scene from before, none (-1)
+    const RoomState* r = T.room >= 0 ? state_of<RoomState>(T.room, room) : nullptr;
+    if (!r) return -1;
+    return r->root >= 0 ? r->root : r->centred ? room : -1;
+}
 int room_at(const Vec3fp& p) {
     if (T.room < 0) return -1;
     auto& comps = game::W_comps();
     for (u32 i = 0, n = comps.instance_count(u32(T.room)); i < n; ++i) {
         const int e = comps.instance_entity(u32(T.room), i);
         const auto* r = static_cast<const RoomState*>(comps.instance_state(u32(T.room), i));
-        const Vec3fp c = world_pos(e);
+        const Vec3fp c = r->centred ? Vec3fp{ milli_fp(r->centre_x), milli_fp(r->centre_y), milli_fp(r->centre_z) } : world_pos(e);
         const Vec3fp d = p - c;
         if (bliss::fp_abs(d.x) <= milli_fp(r->half_x) && bliss::fp_abs(d.y) <= milli_fp(r->half_y) &&
             bliss::fp_abs(d.z) <= milli_fp(r->half_z))
@@ -451,6 +461,8 @@ static const FieldDef ROOM_FIELDS[] = {
     { "half_z", UM(4000), UM(100), UM(200000), UM(100) },
     { "mess", 0, 0, 1000, 1000 },                 // APPENDED: a seeded run scatters this room's loose items
     { "root", -1, 0, 0, 0, bliss::FIELD_ENTITY },  // APPENDED: the room's subtree: dormant (inactive) while no body is in it
+    { "centred", 0, 0, 1000, 1000 },              // APPENDED: the box's middle is centre_x/y/z, not the object's place (room_centre)
+    { "centre_x", 0, 0, 0, 0 }, { "centre_y", 0, 0, 0, 0 }, { "centre_z", 0, 0, 0, 0 },
 };
 static const FieldDef DOOR_FIELDS[] = {
     { "door", 0, 0, 0, 0, bliss::FIELD_STRING },
@@ -655,6 +667,18 @@ static void room_start(i32 e, void* st) {
     else if (g_catalog.rooms[r->room_idx].unlock < 0) r->unlocked = 1;
 }
 
+// A ROOM THE ENGINE HAS NOT STARTED (the room is its own group: MMRoom sits on the object that carries its Region, and a dormant
+// region's own components get no on_start until it wakes): the library's tick starts it, the same start, at once (room_start is
+// safe twice: its room's index, and open when it has no lock)
+void rooms_start_unstarted() {
+    if (T.room < 0) return;
+    auto& comps = game::W_comps();
+    for (u32 i = 0, n = comps.instance_count(u32(T.room)); i < n; ++i) {
+        auto* r = static_cast<RoomState*>(comps.instance_state(u32(T.room), i));
+        if (r->room_idx < 0) room_start(comps.instance_entity(u32(T.room), i), r);
+    }
+}
+
 static void lamp_start(i32 e, void* st) {
     auto* l = static_cast<LampState*>(st);
     const char* rid = str_field(l->room);
@@ -855,7 +879,7 @@ static void mm_scene_new() {
 }
 
 static void mm_register(bliss::ComponentSystem& cs) {
-    {   // (timed: the lead's bliss_init profile, 2026-12-10; the boot's "[bliss] init:" line has the whole registration)
+    {   // (timed: the bliss_init profile, 2026-12-10; the boot's "[bliss] init:" line has the whole registration)
         const auto t0 = std::chrono::steady_clock::now();
         catalog_boot();
         g_boot.catalog_ms = double(std::chrono::duration_cast<std::chrono::microseconds>(std::chrono::steady_clock::now() - t0).count()) / 1000.0;
@@ -901,10 +925,10 @@ static void mm_register(bliss::ComponentSystem& cs) {
 
     ComponentTypeDef rm{};
     rm.name = "MMRoom";
-    rm.fields = ROOM_FIELDS; rm.field_count = 6;
+    rm.fields = ROOM_FIELDS; rm.field_count = 10;
     rm.state_size = sizeof(RoomState);
     rm.capacity = 32; rm.sim_hashed = true;
-    rm.on_attach = &runtime_defaults<RoomState, 6>;
+    rm.on_attach = &runtime_defaults<RoomState, 10>;
     rm.on_start = &timed_start<&room_start, BP_START_ROOM>;
     T.room = cs.register_type(rm);
 

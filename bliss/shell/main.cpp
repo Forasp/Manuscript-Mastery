@@ -2290,7 +2290,7 @@ static RigidBodyState* rigidbody_of(i32 e) {
 static const RigidBodyState* rigidbody_c(i32 e) {
     return T_RIGIDBODY >= 0 ? static_cast<const RigidBodyState*>(g_comps.state_c(u32(T_RIGIDBODY), e)) : nullptr;
 }
-// A BODY AS BUILT IS ITS OWN LAST POSE (2026-12-04, the lead and shell-gaps: a save carried every body the
+// A BODY AS BUILT IS ITS OWN LAST POSE (2026-12-04, a save carried every body the
 // solver had ever looked at, 29,580 records differing from the build only in has_last and the last pose).
 // At the scene's finish, after the game's own setup, every dynamic body not yet written back gets what its
 // first settle write-back (the pass's 4e) would give it: has_last set, the last pose its pose. So a body at
@@ -5476,7 +5476,7 @@ BLISS_EXPORT double bliss_sim_dt_ms() { return g_engine.sim_dt_ms(); }
 // tools/gen_serial_tables.py) — the build directory's serial/ is on the include path.
 #include "engine_serial_tables.inc"
 
-// THE BOOT'S INIT, TIMED (the lead, 2026-12-10: bliss_init took 1.6 s of a 3.8 s boot to the title): each phase's
+// THE BOOT'S INIT, TIMED (2026-12-10: bliss_init took 1.6 s of a 3.8 s boot to the title): each phase's
 // wall time, printed once in the "[bliss] init:" line (the page's console; tests/e2e_ui_pointer.js reads it)
 static double init_now_ms() {
 #ifdef __EMSCRIPTEN__
@@ -5945,7 +5945,7 @@ static void scene_requests_drop();
 // whose baseline has the same id sends a delta, any other a full package.
 static std::vector<u8> g_net_baseline;
 static u64 g_net_baseline_hash = 0;
-// ITS HASH, WHEN FIRST ASKED (fp-tests' boot runs, 2026-12-11: net_baseline was ~180 ms of the start scene's load, the
+// ITS HASH, WHEN FIRST ASKED (the boot runs, 2026-12-11: net_baseline was ~180 ms of the start scene's load, the
 // hash ~35 of it): the bytes are taken at the load, as they must be (before any tick); their id only when a hello, a
 // package or a check wants it. Not state.
 static bool g_net_baseline_hashed = false;
@@ -8626,6 +8626,7 @@ const char* world_snapshot_error() { return g_load_error; }
 int world_serialize() { return serialize_world(); }
 void world_set_uid_key_fn(const char* (*key_of)(int e)) { g_uid_key_fn = key_of; }
 void world_set_uid_alias_fn(const char* (*old_name_of)(int e, int* old_count)) { g_uid_alias_fn = old_name_of; }
+void world_set_uid_takeover_fn(const char* (*took_over)(int e, int* old_count)) { g_uid_takeover_fn = took_over; }
 const unsigned char* world_serialized() { return g_ser.data(); }
 bool world_deserialize_check(const unsigned char* bytes, int len) {
     if (!bytes || len <= 0) { ser_fail("no data"); return false; }
@@ -12798,7 +12799,7 @@ int main(int argc, char** argv) {
         smoke_scene();
     }
 
-    // ---- 2026-12-11: A GAME'S OWN KEYS FOR ITS OBJECTS' STABLE IDS (world_set_uid_key_fn; game core's b2e031c) --------
+    // ---- 2026-12-11: A GAME'S OWN KEYS FOR ITS OBJECTS' STABLE IDS (world_set_uid_key_fn; b2e031c) --------
     // A shelf of same-named "Book"s (keyed) and "Slot"s (not): a keyed book's id is its key's; an unkeyed sibling's numbering
     // is what it was with no key function; a key two siblings share falls back to the name and count for both; a keyed save
     // finds each book by its key across a reorder (and does NOT hand an unkeyed sibling's record to a keyed one); a save

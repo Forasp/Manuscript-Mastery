@@ -128,6 +128,13 @@ RoomState* room_state_idx(int room_idx) {
     }
     return nullptr;
 }
+int room_entity_idx(int room_idx) {
+    if (room_idx < 0 || T.room < 0) return -1;
+    auto& comps = game::W_comps();
+    for (u32 i = 0, n = comps.instance_count(u32(T.room)); i < n; ++i)
+        if (static_cast<const RoomState*>(comps.instance_state(u32(T.room), i))->room_idx == room_idx) return comps.instance_entity(u32(T.room), i);
+    return -1;
+}
 namespace {
 
 struct WorldFacts final : Facts {
@@ -620,7 +627,7 @@ void lay_out_mess(LibraryState* lib) {
     for (u32 r = 0, nr = comps.instance_count(u32(T.room)); r < nr && !any; ++r) {
         const auto* rs = static_cast<const RoomState*>(comps.instance_state(u32(T.room), r));
         const int re = comps.instance_entity(u32(T.room), r);
-        any = rs->mess >= 500 && rs->mess_run != lib->run_seed && in_world(rs->root >= 0 ? rs->root : re);
+        any = rs->mess >= 500 && rs->mess_run != lib->run_seed && in_world(room_root(re) >= 0 ? room_root(re) : re);
     }
     lib->mess_done = 1;
     if (!any) return;
@@ -644,11 +651,11 @@ void lay_out_mess(LibraryState* lib) {
     for (u32 r = 0, nr = comps.instance_count(u32(T.room)); r < nr; ++r) {
         const int re = comps.instance_entity(u32(T.room), r);
         auto* rs = static_cast<RoomState*>(comps.instance_state(u32(T.room), r));
-        if (rs->mess < 500 || rs->mess_run == lib->run_seed || !in_world(rs->root >= 0 ? rs->root : re)) continue;
+        if (rs->mess < 500 || rs->mess_run == lib->run_seed || !in_world(room_root(re) >= 0 ? room_root(re) : re)) continue;
         rs->mess_run = lib->run_seed;
         MessRng rng;
         mess_seed(rng, u32(lib->run_seed), name_hash(game::W_table().get_str(u32(rs->room_id))));
-        const Vec3fp c = world_pos(re);
+        const Vec3fp c = room_centre(re);
         const i32 mx = rs->half_x - UM(200), mz = rs->half_z - UM(200);    // keep 20 cm off the walls
         const fp floor = c.y - milli_fp(rs->half_y);
         // THE FLOOR'S OWN HEIGHT, from its doors (the walk's): a room's box may reach well under its floor -- the theatres' went to 1 m,
@@ -783,7 +790,7 @@ void mend_thrown() {
             auto* it = state_of<ItemState>(T.item, e);
             const Vec3fp home{ milli_fp(it->home_x), milli_fp(it->home_y), milli_fp(it->home_z) };
             if (!(it->flags & IF_THROWN) || room_at(home) != re) continue;
-            if (!walked) { const Vec3fp c = world_pos(re); walk.walk(re, Vec3fp{ c.x, c.y - milli_fp(rs->half_y), c.z }); walked = true; }
+            if (!walked) { const Vec3fp c = room_centre(re); walk.walk(re, Vec3fp{ c.x, c.y - milli_fp(rs->half_y), c.z }); walked = true; }
             it->flags &= ~IF_THROWN;
             if (it->mode != IM_LOOSE && it->mode != IM_FALLING) continue;
             const Vec3fp w = world_pos(e);
@@ -1041,7 +1048,7 @@ void refine_fold(int a) {
     sfx_event("teja.refine");                         // the teja's bronze, lower (its own take, pass 9)
 }
 
-// ---- THE HINTS (design ruling, 2026-11-28, through the lead: "No hints on hard ... Hints are free on easy. Hints come in multiple
+// ---- THE HINTS (design ruling, 2026-11-28: "No hints on hard ... Hints are free on easy. Hints come in multiple
 //      forms, cost resources on Normal. Hints are an explicit instruction on the next step to solving the puzzle, and can
 //      only be given if the required knowledge has been read or sorted away. Or, hints can also be highlighting a book
 //      with the needed relevant information"). Form A, the next step: written into the room's section of the Commonplace
@@ -1420,7 +1427,7 @@ bool room_unlocked_idx(int room_idx) {
 }
 
 // A ROOM'S LOCK, TRIED NOW: its unlock rule holds and its cost is paid, so it opens (the tick's pass, and a door taken
-// into it: the lead, 2026-12-03, the bot walked into the Cellar Archive at 28 % because its door's lock was flag:bag
+// into it: 2026-12-03, the bot walked into the Cellar Archive at 28 % because its door's lock was flag:bag
 // alone, while the room's rule is the bag AND the house at 45 %). True when the room is (now) unlocked.
 bool room_try_unlock(int room_idx) {
     RoomState* r = room_state_idx(room_idx);
@@ -1469,7 +1476,7 @@ int seasonal_arrival_day(const LibraryState* lib, const ItemDef& d) {
     return int(h % u32(per));
 }
 
-// THE TICK SPLIT BY SYSTEM (the lead, round 41: a tick grew 28 -> 243 ms over the slice): library_sim_tick's steps, each
+// THE TICK SPLIT BY SYSTEM (round 41: a tick grew 28 -> 243 ms over the slice): library_sim_tick's steps, each
 // the time since the last mark, as engine profiler zones (only while profiling is on)
 namespace {
 struct ProfLap {
@@ -1819,6 +1826,7 @@ void library_sim_tick(u64) {
     }
 
     MM_LAP(lap, "mm.lib.3_runs");
+    rooms_start_unstarted();                              // (a dormant room's own object: started here, mm_components.cpp)
     // 4. rooms
     // THE RESTORATION RULE (writing/rooms.md): a room never counts a book whose found_in room is not open yet (the
     // letter that came back lies in the Ash Stack; the Chronicle Stacks reach 100% without it until the Stack opens)
@@ -1850,7 +1858,7 @@ void library_sim_tick(u64) {
 #if MM_HAVE_REGIONS
         // the engine's regions decide (a Region on the room's root, a RegionOccupant on every body,
         // at the region boundary): the game reads the answer
-        const int region = r->root >= 0 ? game::world_region_of(r->root) : -1;
+        const int region = room_root(re) >= 0 ? game::world_region_of(room_root(re)) : -1;
         if (region >= 0) r->occupied = game::world_region_awake(region) ? 1 : 0;
         else
 #endif
@@ -1859,8 +1867,8 @@ void library_sim_tick(u64) {
                 const int pe = comps.instance_entity(u32(T.player), q);
                 if (in_world(pe) && room_at(world_pos(pe)) == re) r->occupied = 1;
             }
-            if (r->root >= 0 && ents.is_object(r->root) && ents.active_self(r->root) != (r->occupied != 0))
-                ents.set_active(r->root, r->occupied != 0);
+            if (const int root = room_root(re); r->root >= 0 && ents.is_object(root) && ents.active_self(root) != (r->occupied != 0))
+                ents.set_active(root, r->occupied != 0);   // (never the room's own object: its MMRoom keeps counting)
         }
         r->slots_total = r->slots_correct = 0;
         if (r->room_idx >= 0 && r->room_idx < Catalog::ROOM_CAP) { r->slots_total = room_total[r->room_idx]; r->slots_correct = room_correct[r->room_idx]; }

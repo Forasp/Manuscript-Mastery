@@ -32,7 +32,7 @@ static constexpr u16 SER_FORMAT = 2;
 // is its own, and entering the keyed objects' old-style ids too would hand its record to whichever keyed sibling now
 // sits at that count (a reorder between save and load)
 static constexpr u16 SER_FORMAT_KEYED = 2;
-// A SAVE'S ZERO RUNS PACKED (2026-12-04, the lead: the re-cut house's quick saves were 11.8-13.7 MB). A body
+// A SAVE'S ZERO RUNS PACKED (2026-12-04: the re-cut house's quick saves were 11.8-13.7 MB). A body
 // the solver has stepped differs from the house as built in its last pose (has_last, lp*, lq*) and so is
 // written whole, 532 bytes of which those 60 are all that is not zero: 29,580 bodies, 16 MB. The file is the
 // save's bytes with every run of zeros packed (the residency records' packing, res_pack): 'BSVZ', the
@@ -168,7 +168,7 @@ static void serial_scene_built(const i32* roots, i32 nroots, const char* scene_i
     }
     ll_lap("serial.walk");
     // (each object's content hashed once: placement_hash(e) is placement_of(its parent's uid, content_hash(e)), and
-    // content_hash was worked out twice per object; the owner index sized once -- fp-engine's native load, 2026-12-11)
+    // content_hash was worked out twice per object; the owner index sized once -- the native load, 2026-12-11)
     g_owner_of.reserve(g_owner_of.size() + objs.size());
     for (i32 e : objs) {
         const u64 content = content_hash(e);
@@ -180,7 +180,7 @@ static void serial_scene_built(const i32* roots, i32 nroots, const char* scene_i
     ll_lap("serial.hashes");
     // EVERY OBJECT'S TYPES, ascending (a live instance, or a stored room's entry): from each type's instance list and the
     // stored rooms' keys, one bit each, then read off in the old order -- not a has() and a residency hash lookup for every
-    // (object, type) pair (fp-tests' boot runs on 709b7aa, 2026-12-11: that loop was 396-420 ms of a ~1000 ms start-scene
+    // (object, type) pair (the boot runs on 709b7aa, 2026-12-11: that loop was 396-420 ms of a ~1000 ms start-scene
     // load). The same members in the same order as the pair loop
     {
         const u32 T = g_comps.type_count();
@@ -332,6 +332,32 @@ static int uid_map_add_aliases() {
         if (!g_by_uid.count(id)) { g_by_uid[id] = x; ++added; }
     }
     return added;
+}
+// A TAKEOVER (world_set_uid_takeover_fn): an object that carries what a GONE object's components held. Not a rename: the old id was another
+// object, so it never goes into g_by_uid, where a removal, a copy, a detached type or a placement saved for that object would be done to
+// this one. Kept apart, by old id and in entity order, and read in two places only: a saved reference to the gone object finds this one
+// (links_entity_of), and the gone object's component records are laid on it (deserialize_world, 3a)
+static const char* (*g_uid_takeover_fn)(int, int*) = nullptr;
+static std::unordered_map<u64, i32> g_took_over;
+static std::vector<std::pair<u64, i32>> g_took_over_order;
+static void uid_takeovers_build() {
+    g_took_over.clear();
+    g_took_over_order.clear();
+    if (!g_uid_takeover_fn) return;
+    for (u32 e = 1; e < g_entities.high_index(); ++e) {
+        const i32 x = i32(e);
+        if (!g_entities.is_object(x) || g_entities.is_ui(x) || (g_entities.uid(x) & UID_RUNTIME)) continue;
+        int k = 0;
+        const char* old = g_uid_takeover_fn(int(x), &k);
+        if (!old || !*old || k < 0) continue;
+        const i32 p = g_entities.parent(x);
+        u64 under = 0;                                    // a sibling's id: under the parent's id, or a root's under its scene's key
+        if (p != EntityPool::ROOT) under = g_entities.uid(p);
+        else { const auto o = g_owner_of.find(g_entities.uid(x)); if (o == g_owner_of.end()) continue; under = o->second; }
+        const u64 id = uid_named(under, old, u32(k));
+        if (g_by_uid.count(id) || g_owner_of.count(id)) continue;   // (that object is still in the build: nothing was taken over)
+        if (g_took_over.emplace(id, x).second) g_took_over_order.push_back({ id, x });   // (two that claim one id: the first)
+    }
 }
 static int uid_map_add_legacy() {
     if (!g_uid_key_fn) return 0;
@@ -776,7 +802,11 @@ static bool ser_parse(const u8* data, u32 len, SerData& out) {
 }
 
 struct LoadLinks { const SerData* d; };
-static i32 links_entity_of(u64 uid, void*) { const auto it = g_by_uid.find(uid); return it == g_by_uid.end() ? -1 : it->second; }
+static i32 links_entity_of(u64 uid, void*) {
+    if (const auto it = g_by_uid.find(uid); it != g_by_uid.end()) return it->second;
+    const auto to = g_took_over.find(uid);                // (a reference to an object another took over)
+    return to == g_took_over.end() ? -1 : to->second;
+}
 static i32 links_str_in(u32 li, void* ctx) {
     const SerData* d = static_cast<const SerData*>(ctx);
     return li < d->strs.size() ? i32(g_table.add_str(d->strs[li].c_str())) : 0;
@@ -790,6 +820,8 @@ static bool deserialize_world(const u8* data, u32 len) {
     for (const std::string& s : D.scenes)
         if (loaded_find(s.c_str()) < 0) { ser_fail("made in a world with the scene \"%s\", which is not loaded", s.c_str()); return false; }
     uid_map_build();
+    g_took_over.clear();
+    g_took_over_order.clear();
     if (D.format < SER_FORMAT_KEYED) uid_map_add_legacy();   // (a save from before the game's keys: its ids found too)
     uid_map_add_aliases();                                    // (a save from before a rename: the old ids, every format)
     // the records by object, for applying a copy's as soon as it exists
@@ -804,13 +836,15 @@ static bool deserialize_world(const u8* data, u32 len) {
     struct Mig { u32 t; i32 e; u32 k; u32 at; };
     std::vector<Mig> migs;
     // apply one object's records: attach what it lacks, lay the fields over the build's
-    auto apply_object = [&](u64 uid, i32 e) {
+    // (of: the types a takeover lays, or null for all)
+    auto apply_object = [&](u64 uid, i32 e, const std::unordered_set<u32>* of) {
         const auto it = recs_of.find(uid);
         if (it == recs_of.end()) return;
         for (const Rec& rc : it->second) {
             const SerType& T = D.types[rc.type];
             if (T.cur < 0) continue;                                      // a type this build no longer has
             const u32 t = u32(T.cur);
+            if (of && !of->count(t)) continue;
             if (!g_comps.has(t, e)) {
                 if (u8* rs = residency_stored_state(e, t)) {             // its room is stored: into the record
                     const SerialDescription* sdr = g_comps.type(t).serial;
@@ -889,11 +923,35 @@ static bool deserialize_world(const u8* data, u32 len) {
         uid_map_drop_subtree(e);
         bliss_object_destroy(e);
     }
+    // 3a. what was taken over: a gone object's component records on the object that carries them now -- never a type the save has under
+    //     one of that object's own ids (its own wins), nor one it does not have (nothing is attached). After 1 and 2, so an object the
+    //     save removed takes nothing over; before 3, whose references may name the gone object
+    uid_takeovers_build();
+    std::unordered_set<u64> took_body;                    // (whose RigidBody came this way: 5c leaves its last pose)
+    if (!g_took_over_order.empty()) {
+        std::unordered_map<i32, std::unordered_set<u32>> own;
+        for (const auto& r : recs_of)
+            if (const auto b = g_by_uid.find(r.first); b != g_by_uid.end())
+                for (const Rec& rc : r.second) if (D.types[rc.type].cur >= 0) own[b->second].insert(u32(D.types[rc.type].cur));
+        for (const auto& [old, e] : g_took_over_order) {
+            const auto it = recs_of.find(old);
+            if (it == recs_of.end()) continue;
+            std::unordered_set<u32> lay;
+            for (const Rec& rc : it->second) {
+                const i32 cur = D.types[rc.type].cur;
+                if (cur < 0 || own[e].count(u32(cur))) continue;
+                if (!g_comps.has(u32(cur), e) && !residency_has_stored(e, u32(cur))) continue;
+                lay.insert(u32(cur));
+                if (cur == T_RIGIDBODY) took_body.insert(g_entities.uid(e));
+            }
+            apply_object(old, e, &lay);
+        }
+    }
     // 3. every object there now: the fields laid over, object ids resolving to objects that exist
     {
         std::vector<std::pair<u64, i32>> all(g_by_uid.begin(), g_by_uid.end());
-        std::sort(all.begin(), all.end(), [](const auto& x, const auto& y) { return x.second < y.second; });   // a deterministic order
-        for (const auto& b : all) apply_object(b.first, b.second);
+        std::sort(all.begin(), all.end(), [](const auto& x, const auto& y) { return x.second != y.second ? x.second < y.second : x.first < y.first; });   // a deterministic order
+        for (const auto& b : all) apply_object(b.first, b.second, nullptr);
     }
     // 4. placements: parent first (the data is in tree order), then transform, flag, name
     for (const SerPlace& p : D.placed) {
@@ -944,6 +1002,7 @@ static bool deserialize_world(const u8* data, u32 len) {
     if (T_RIGIDBODY >= 0) {
         std::unordered_set<u64> written;
         for (const SerType& T : D.types) if (T.cur == T_RIGIDBODY) for (const auto& rc : T.recs) written.insert(rc.first);
+        written.insert(took_body.begin(), took_body.end());
         const u32 TR = u32(T_RIGIDBODY);
         for (u32 i = 0, n = g_comps.instance_count(TR); i < n; ++i) {
             const i32 e = g_comps.instance_entity(TR, i);
@@ -1009,7 +1068,7 @@ BLISS_EXPORT const u8* bliss_serialized() { return g_ser.data(); }
 BLISS_EXPORT int bliss_deserialize_now(const u8* data, int len) { return (data && len > 0 && deserialize_world(data, u32(len))) ? 1 : 0; }
 BLISS_EXPORT const char* bliss_serial_error() { return g_ser_error; }
 
-// WHAT FILLS A SAVE (2026-12-04, the lead: the re-cut house's quick saves are 11.8-13.7 MB): a save's
+// WHAT FILLS A SAVE (2026-12-04: the re-cut house's quick saves are 11.8-13.7 MB): a save's
 // sections and, per component type, its records' bytes and, per field, how many records hold something
 // other than zero there. Printed (a page sees it on the console). data == null: the last save written.
 // Returns the bytes the save would be with its zero runs packed (the residency records' packing).

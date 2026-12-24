@@ -132,7 +132,10 @@ const rooms = [], placed = [];
     }
     const o = stack[stack.length - 1] || { x: 0, y: 0, z: 0, name: '' };
     const kind = m[7], a = m[8];
-    if (kind === 'MMRoom') rooms.push({ id: at(a, 'room_id'), name: o.name.replace(/^Room: /, ''), x: o.x, y: o.y, z: o.z, hx: +at(a, 'half_x'), hy: +at(a, 'half_y'), hz: +at(a, 'half_z') });
+    // (a room on its own group: its box's middle authored, centred / centre_x..z, in the same units as its half sizes)
+    if (kind === 'MMRoom') { const c = +at(a, 'centred') > 0;
+      rooms.push({ id: at(a, 'room_id'), name: o.name.replace(/^Room: /, ''), x: c ? +at(a, 'centre_x') : o.x, y: c ? +at(a, 'centre_y') : o.y, z: c ? +at(a, 'centre_z') : o.z,
+                   hx: +at(a, 'half_x'), hy: +at(a, 'half_y'), hz: +at(a, 'half_z') }); }
     else if (kind === 'MeshRenderer') placed.push({ kind, o: o.name, x: o.x, y: o.y, z: o.z, mesh: at(a, 'mesh'), material: at(a, 'material') });
     else if (kind === 'Decal') placed.push({ kind, o: o.name, x: o.x, y: o.y, z: o.z, material: at(a, 'material') });
     else if (kind === 'AudioSource') placed.push({ kind, o: o.name, x: o.x, y: o.y, z: o.z, clip: at(a, 'clip') });

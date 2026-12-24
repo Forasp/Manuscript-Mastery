@@ -1155,7 +1155,7 @@ bool world_deserialize_check(const unsigned char* bytes, int len);
 const char* world_serial_error();
 // the i-th scene the data was made in ("" past the last)
 const char* world_serial_scene(const unsigned char* bytes, int len, int i);
-// STABLE KEYS (game core, 2026-12-11: the director, "saves are not backwards compatible"): an object's stable id is the path of
+// STABLE KEYS (2026-12-11: the director, "saves are not backwards compatible"): an object's stable id is the path of
 // names with a count among same-named siblings, so when a game's scene has many siblings of one name (a house's 30,000
 // "Book"s, its "Shelf Slot"s) a book added, removed or reordered moves every later sibling's saved state onto another.
 // A game may name an object's identity itself: the function returns a key unique among its siblings ("item:<catalogue
@@ -1164,12 +1164,21 @@ const char* world_serial_scene(const unsigned char* bytes, int len, int i);
 // two siblings share is ignored for both. A save written before an object was keyed still finds it: while one is applied,
 // each keyed object's old id (the path of names and the count) is known too. Set it once, before the first scene.
 void world_set_uid_key_fn(const char* (*key_of)(int e));
-// A RENAME, ONCE (game core, 2026-12-11: art numbered a house's 117 same-named "Lamp"s "Lamp 1".."Lamp N"): an object renamed
+// A RENAME, ONCE (2026-12-11: art numbered a house's 117 same-named "Lamp"s "Lamp 1".."Lamp N"): an object renamed
 // in a later build has a new id, and a save from before names it by its old one. The function returns, for an object that
 // was renamed, its OLD name and its OLD count among its same-named siblings (*old_count), or nullptr. While any save is
 // applied (either format), that old id -- under the object's parent's id now -- is entered too, unless another object
 // has it. Set it once, before the first load; the renames it knows are the game's own table.
 void world_set_uid_alias_fn(const char* (*old_name_of)(int e, int* old_count));
+// A TAKEOVER, NOT A RENAME (2026-12-21): an object that now carries the components of a SIBLING a later build no longer has. The function
+// returns, for such an object, the gone sibling's name and its count among its same-named siblings, or nullptr; it is asked about every
+// object, a scene's roots too. While a save is applied, the gone sibling's component records are laid on this object, and a saved
+// reference to it finds this object. Nothing else of it is: not its placement, name or active flag, nor its removal, its copies or a type
+// taken off it. This object's own record of a type wins, and a type it does not have is not attached. But a save
+// writes a component only once it has changed: for a type BOTH objects had, a survivor whose own was unchanged has no record, and takes
+// the gone one's. So use this for types that moved, not for shared ones. Like a rename, it does not reach
+// descendants: what stood UNDER the gone object has ids made from its id, and is not found. Set it once, before the first load.
+void world_set_uid_takeover_fn(const char* (*took_over)(int e, int* old_count));
 
 // SNAPSHOTS: an EXACT copy of this running world — every object, every byte of every component,
 // the UI, the tick — for debugging: capture the state a bug happened in, rewind to it, compare
@@ -1242,7 +1251,7 @@ bool world_save_export(const char* slot, const char* file_name);
 void world_save_import(const char* slot);
 int  world_save_import_status();
 const char* world_save_import_error();
-// THE IMPORT OFFERED (game core, 2026-12-11: a new browser's title could not bring a save in -- the first key on a fresh page
+// THE IMPORT OFFERED (2026-12-11: a new browser's title could not bring a save in -- the first key on a fresh page
 // reached the game too late or not at all, and a browser opens its file picker only inside the press itself). A game calls
 // world_save_import_offer(slot, action) each frame an import is welcome (its title, its pause card; "" / nullptr: none):
 // the web shell then opens the file picker itself, inside the trusted key press of that action's key (the project's own

@@ -1,16 +1,16 @@
-// EVERY ROOM, SEEN AND EDITED IN THE EDITOR (design ruling, 2026-12-08: every merge gate; fp-memory). Headless Edge only
+// EVERY ROOM, SEEN AND EDITED IN THE EDITOR (design ruling, 2026-12-08: every merge gate). Headless Edge only
 // (BLISS_CHROMIUM), the pointer-lock stub (tests/lib/no_real_pointer_lock.js) and ?nolock=1, a dev server of our
 // own on 127.0.0.1. Built to run in a gate: one open, no reload per room, about 5 min for all rooms.
 //
 //   1. the bliss editor (editor.html?project=ManuscriptMastery) opens the project and its default scene;
-//   2. the scene's rooms (each "Room: <name>" marker with MMRoom), BY ID, against the game's room catalogue:
+//   2. the scene's rooms (each room's group with MMRoom; a scene from before: a "Room: <name>" marker), BY ID, against the game's room catalogue:
 //      writing's rooms (<web>/../generated/writing_data/rooms.json) and the authored ones in
 //      <project>/data/rooms/*.json, test rooms ("test": true, the graybox's three, which live in graybox.bscene)
 //      left out. FAIL for a catalogue room the scene lacks and for a scene room no catalogue names;
 //   3. EDIT, every room in one pass with no frame waits: one of its objects selected, moved (one object.set
 //      through the op protocol), checked changed, Ctrl+Z, checked restored; one numeric inspector field typed,
 //      checked in the engine, Ctrl+Z, checked restored;
-//   4. SEE, every room: the camera framed inside it, --frames frames (default 2; the lead, 2026-12-11), a screenshot to
+//   4. SEE, every room: the camera framed inside it, --frames frames (default 2; 2026-12-11), a screenshot to
 //      <shots>/<room>.png; FAIL when its root (MMRoom.root) is missing, holds no visible mesh, or the view is
 //      blank or near-uniform;
 //   5. (unless --no-save) the scene saved under a temporary name and loaded back, the object count, the room
@@ -18,7 +18,7 @@
 //      server's only project entry (BLISS_PROJECTS_DIR, via --projects-dir) is a temp folder holding a copy of
 //      project.json and of scenes/, every other folder of the project junctioned in (the editor writes only
 //      scenes/). The real project's scenes/ is checked untouched; the temp project is removed (junctions
-//      unlinked first, and nothing removed if one will not unlink). KNOWN FAILURE until fp-engine's
+//      unlinked first, and nothing removed if one will not unlink). KNOWN FAILURE until the engine's
 //      mm/scene-ui-band (gap 1) lands: the UI-band count, reported as such. Every other folder of the real project
 //      (the junctioned ones: assets/, data/, export/, sprites/) is snapshotted file by file (size, mtime) before
 //      and after; any change FAILS the run;
@@ -323,13 +323,17 @@ async function serveFrom(blissDir, web, projDir) {
       const fi = (c, f) => comps.find(x => x.name === c).fields.findIndex(x => x.name === f);
       const tRoom = T('MMRoom'), tMesh = T('MeshRenderer');
       const fRoot = fi('MMRoom', 'root'), fId = fi('MMRoom', 'room_id'), fhx = fi('MMRoom', 'half_x'), fhy = fi('MMRoom', 'half_y'), fhz = fi('MMRoom', 'half_z');
+      // (the room is its own group, its box's middle authored: MMRoom centred / centre_x..z; a scene from before has neither field)
+      const fCentred = fi('MMRoom', 'centred'), fC = ['centre_x', 'centre_y', 'centre_z'].map(f => fi('MMRoom', f));
       const fVis = fi('MeshRenderer', 'visible');
       const name = e => UTF8ToString(Module._bliss_object_name(e));
       const str = i => (typeof tableStr === 'function' ? tableStr(i) : '');
       const rooms = [];
       for (let i = 0; i < Module._bliss_comp_count(tRoom); i++) {
         const e = Module._bliss_comp_instance_entity(tRoom, i);
-        const root = Module._bliss_comp_get(tRoom, e, fRoot);
+        const rootField = Module._bliss_comp_get(tRoom, e, fRoot);
+        const root = rootField > 0 ? rootField : e;                // (no root: the room's own object is its subtree)
+        const centred = fCentred >= 0 && Module._bliss_comp_get(tRoom, e, fCentred) > 0;
         let meshes = 0, objs = 0, pick = -1;
         if (root > 0 && Module._bliss_object_alive(root)) {
           const stack = [root];
@@ -344,7 +348,7 @@ async function serveFrom(blissDir, web, projDir) {
         }
         rooms.push({ marker: e, name: name(e).replace(/^Room: /, ''), id: str(Module._bliss_comp_get(tRoom, e, fId)), root,
                      rootName: root > 0 && Module._bliss_object_alive(root) ? name(root) : null, objs, meshes, pick,
-                     pos: [0, 1, 2].map(a => Module._bliss_object_get_pos_milli(e, a) / 1000),
+                     pos: centred ? fC.map(f => Module._bliss_comp_get(tRoom, e, f) / 1000) : [0, 1, 2].map(a => Module._bliss_object_get_pos_milli(e, a) / 1000),
                      half: [fhx, fhy, fhz].map(f => Module._bliss_comp_get(tRoom, e, f) / 1000) });
       }
       let ui = 0;
@@ -471,7 +475,7 @@ async function serveFrom(blissDir, web, projDir) {
         (after.objects === before.objects ? r.ok : r.fail)(`reloaded: ${after.objects} objects against ${before.objects}`);
         (roots(after) === roots(before) ? r.ok : r.fail)(`reloaded: the ${after.rooms.length} room roots and their object counts ${roots(after) === roots(before) ? 'match' : 'DIFFER'}`);
         if (after.ui === before.ui) r.ok(`reloaded: ${after.ui} UI-band objects, as before`);
-        else { const m = `reloaded: ${after.ui} UI-band objects against ${before.ui} (KNOWN until fp-engine's mm/scene-ui-band, gap 1)`; known.push(m); r.fail(m); }
+        else { const m = `reloaded: ${after.ui} UI-band objects against ${before.ui} (KNOWN until the engine's mm/scene-ui-band, gap 1)`; known.push(m); r.fail(m); }
       }
       lap('save and reload');
     } else r.ok('save/reload skipped (--no-save)');

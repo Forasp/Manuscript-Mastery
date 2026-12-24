@@ -97,7 +97,7 @@ ROOM_MOODS = {
                    'exposure': 1.15},
     'lodestone-stack': {'grade_r': 1, 'grade_g': 0.6, 'grade_b': 1.45, 'ambient': 1, 'floor_r': 0.13, 'floor_g': 0.055, 'floor_b': 0.19,
                         'exposure': 1.1, 'fog_r': 0.08, 'fog_g': 0.035, 'fog_b': 0.12, 'fog_density': 0.012},
-    # (the lead on 282's pictures, 2026-12-21: "the whole room reads warm tan", the concepts are cold grey and off-white with
+    # (on 282's pictures, 2026-12-21: "the whole room reads warm tan", the concepts are cold grey and off-white with
     #  amber only in the lamps): Reaction Mass cooled, a touch darker, its floor's bounce grey-blue
     'reaction-mass': {'grade_r': 0.8, 'grade_g': 0.9, 'grade_b': 1.08, 'ambient': 1.15, 'floor_r': 0.085, 'floor_g': 0.095, 'floor_b': 0.115,
                       'exposure': 0.92, 'fog_r': 0.06, 'fog_g': 0.07, 'fog_b': 0.085, 'fog_density': 0.008}}
@@ -193,7 +193,7 @@ def newref(name):
 
 
 # PORTAL DOOR CLASSES (design ruling, 2026-11-26: oak, hidden bookcase, iron vault, CURTAIN, TRAPDOOR; art makes the
-# meshes, audio the sounds): game core's proposal per door until art's layouts or writing's door graph say
+# meshes, audio the sounds): the game's proposal per door until art's layouts or writing's door graph say
 # (a layout portal's "class" wins). Trapdoors for the storeys of a room and rooms within rooms (in-room
 # portals: a loft ladder, a stair flight), curtains for the Dream Gallery and the Memory Theatre, iron for
 # the vaults and the Closed Stacks, hidden for the doors that are a bookcase or a panel.
@@ -283,7 +283,7 @@ class Room:
         self.L = layout
         self.root = newref(title)
         self.avoid = []
-        self.used = set()                   # layout piece indices game core has replaced
+        self.used = set()                   # layout piece indices the game has replaced
         self.free_cases = []                # (mesh, engine pos, yaw) of free-capacity cases: merged into runs
         xs = [self.ox - p['pos'][0] for p in layout['pieces']]
         zs = [p['pos'][1] for p in layout['pieces']]
@@ -293,14 +293,19 @@ class Room:
         (x0, x1), (y0, y1), (z0, z1) = self.box
         self.centre = ((x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2)
         self.half = ((x1 - x0) / 2, (y1 - y0) / 2, (z1 - z0) / 2)
-        comps = {}
+        # THE ROOM IS ONE OBJECT (the director, 2026-12-20: "We should make them one object, it's easier for a human to navigate the
+        # scene in editor when there aren't arbitrary things floating around not in their respective heirarchies"): its MMRoom on
+        # this group, its box's middle authored (the group stands at the world origin); no "Room: <title>" marker beside it
+        comps = {'MMRoom': {'room_id': room_id, 'half_x': round(self.half[0], 3), 'half_y': round(self.half[1], 3),
+                            'half_z': round(self.half[2], 3), 'mess': 1, 'centred': 1,
+                            'centre_x': round(self.centre[0], 3), 'centre_y': round(self.centre[1], 3), 'centre_z': round(self.centre[2], 3)}}
         if HAS_REGIONS:
             comps['Region'] = {'control': 0}         # its occupancy box: region.fit once the room is built (build())
         if HAS_REVERB:
             rv = REVERB.get(room_id)
             if rv:
                 comps['AudioReverb'] = rv
-        obj(title, (0, 0, 0), comps or None, ref=self.root)
+        obj(title, (0, 0, 0), comps, ref=self.root)
 
     def E(self, bx, by, bz=0.0):
         """Blender (x, y, z) in this room's frame -> engine world."""
@@ -427,7 +432,7 @@ class Room:
         self.free_cases = []
 
     def build_rest(self):
-        """Every layout piece game core has not taken over, as art placed it."""
+        """Every layout piece the game has not taken over, as art placed it."""
         counts = {}
         ground = []
         stairs_below = [self.E(*q['pos']) for q in self.L['pieces'] if q['pos'][2] < -0.5 and q['mesh'].startswith('SM_Stair')]
@@ -582,7 +587,7 @@ class Room:
                               flame_mesh=spec.get('flame', 'SM_Flame_Small'), flame_at=spec.get('flame_at', (0, 0, 0)),
                               beam=spec.get('beam'))
                 else:
-                    # ONE NAME A LAMP (game core's save lint, 2026-12-11: 25 rooms' plain lamps all "Lamp", told apart in a
+                    # ONE NAME A LAMP (the save lint, 2026-12-11: 25 rooms' plain lamps all "Lamp", told apart in a
                     # save only by their order, so a re-layout could swap their states): Lamp 1..n in the block-out's
                     # light order (a re-layout's extras come after, so the numbers stand); the HUD's lamp_name drops
                     # the number ("You snuff the lamp.")
@@ -642,7 +647,7 @@ def one_rule_one_run():
 
 
 def slot_form(b, row):
-    """THE FORM A SLOT'S RULE NAMES (game core, 2026-12-08; round 43's gate: the Vestibule's oversize case holds 16 folio rows'
+    """THE FORM A SLOT'S RULE NAMES (2026-12-08; round 43's gate: the Vestibule's oversize case holds 16 folio rows'
     worth of Stray Leaves' 32 folios, the other 16 fell back onto its octavo rows and were written "shelf:vestibule/oversize/o":
     no folio is an octavo (src/logic/slot_rules.cpp compares the book's own form, a codex case as a quarto), so 16 books had
     no home and 16 slots took nothing). On its own row's form, the row's; fallen back onto another form's row, the book's own."""
@@ -1136,7 +1141,7 @@ class Bays:
 
 
     def spread(self, room, strata, mine_of, slotted, over_more, over_free, along):
-        """#250, THE BARE CASES (fp-bugs' shelf-fill count on main 23cf8a5e: 428 of 914 cases bare, every room ~1,000 books
+        """#250, THE BARE CASES (a shelf-fill count on main 23cf8a5e: 428 of 914 cases bare, every room ~1,000 books
         on 72-554 m of shelf; runs filled cases in order, so a few cases were full and the rest bare, and a run's tail left a
         case with a handful). Every free standard case of the room (art's "<Room> Bookcase"s) is given to a stratum (share),
         and each stratum's books spread over all its cases, a stratum's own past its need too.
@@ -1234,7 +1239,7 @@ class Bays:
             if not (p['mesh'] == 'SM_Bookcase_Standard' and s is not None):
                 continue
             groups.setdefault((int(round(p['pos'][2] / 3.0)), s), []).append(i)
-        # A DIVISION'S STRATUM WITH NO CASE IS SAID (game core's dry run of the re-layout, 2026-12-06: with the Long Stair re-laid,
+        # A DIVISION'S STRATUM WITH NO CASE IS SAID (a dry run of the re-layout, 2026-12-06: with the Long Stair re-laid,
         # 8 of its 16 landing groups had no case, 560 books had no home, and nothing here said so)
         for L, d in sorted(divisions.items()):
             for s in sorted({call_parts(b['call'])[0].rstrip('h') for b in books if call_parts(b['call'])[1] == d
@@ -2250,7 +2255,7 @@ def place_book(room, b, pos, yaw, mesh=None, extra=None):
 
 def scatter(rng, room, rect, n, y=FLOOR_LIFT):
     """n floor points in a local rect (x0, z0, x1, z1), clear of the room's furniture footprints."""
-    # ONE DRAW FROM THE CALLER'S RNG A CALL (round 43, game core: the shared rng(1925) gave each try two draws, so a
+    # ONE DRAW FROM THE CALLER'S RNG A CALL (round 43: the shared rng(1925) gave each try two draws, so a
     # dressing change in any room -- more or less free floor, more or fewer tries -- moved every item scattered after
     # it in the house: the Reading Desk went into a wall, a Tablet Vault cord against a leg). The tries draw from a
     # generator of the call's own: a room's furniture moves only what is scattered in that room.
@@ -2361,6 +2366,11 @@ def build(books_by_room, spec):
                                                    'ambient_r': 0.55, 'ambient_g': 0.5, 'ambient_b': 0.48,
                                                    'ground_r': 0.25, 'ground_g': 0.2, 'ground_b': 0.16, 'exposure': 1.15}})
     obj('Library', (0, 0, 0), {'MMLibrary': {}})
+    # THE TOP LEVEL READS AS THE ROOMS AND A FEW NAMED GLOBALS (the director, 2026-12-20: "easier for a human to navigate the scene in
+    # editor when there aren't arbitrary things floating around not in their respective heirarchies"): the shown-on-demand meshes and
+    # markers under "Templates", the first-person hands under "Player Hands". Both stand at the origin unturned, and the
+    # game finds each by its name (find_object), so nothing moves; a copy is instantiated at the root (world_instantiate(tmpl, 0))
+    obj('Templates', (0, 0, 0), ref='$templates')
     # SHELVING, SHOWN (the playtest): a pale book the hands stand in the gap they are aimed at (src/mm_player.cpp
     # show_marker); at the scene root, so no room's sleep hides it
     # THE ROW OUTLINE (design ruling, playtest 2026-11-27b: the "Shelf Row Light" glow looked bad): one of art's emissive frames
@@ -2370,7 +2380,7 @@ def build(books_by_room, spec):
                        ('R', 'SM_ShelfRowFrame_Register'), ('L', 'SM_ShelfRowFrame_LedgerBay'),    # art 5a3ba098
                        ('F', 'SM_ShelfRowFrame_FiveSlot'), ('r', 'SM_ShelfRowFrame_RegisterLow')):  # art 3979ab5a, fd0fd78e
         if mesh in KIT:
-            obj(f'Shelf Row Frame {form}', (0, -100, 0), {'MeshRenderer': {'mesh': KIT[mesh]['parts'][0], 'cast_shadows': 0}})
+            obj(f'Shelf Row Frame {form}', (0, -100, 0), {'MeshRenderer': {'mesh': KIT[mesh]['parts'][0], 'cast_shadows': 0}}, parent='$templates')
     # the pale book that shows where the held one will stand: a volume, spine out like the shelved ones (design ruling 27b)
     # ...one a form (design ruling 27d #3: a held scroll showed an octavo): src/mm_player.cpp shows the one for the held item's mesh
     # art's pale markers a form (b3f1ab3e: SM_BookMarker_*, in the book convention at each blank's size)
@@ -2378,7 +2388,7 @@ def build(books_by_room, spec):
                        ('Scroll', 'SM_BookMarker_Scroll'), ('Tablet', 'SM_BookMarker_Tablet'), ('CaseBox', 'SM_BookMarker_CaseBox'),
                        ('CaseRound', 'SM_BookMarker_CaseRound')):
         if mesh in KIT:
-            obj(f'Shelf Marker {form}', (0, -100, 0), {'MeshRenderer': {'mesh': KIT[mesh]['parts'][0], 'cast_shadows': 0}})
+            obj(f'Shelf Marker {form}', (0, -100, 0), {'MeshRenderer': {'mesh': KIT[mesh]['parts'][0], 'cast_shadows': 0}}, parent='$templates')
     atmosphere()
 
     def shelf_books(room_id):
@@ -2394,9 +2404,6 @@ def build(books_by_room, spec):
         relayout_apply.apply(rid, LAYOUTS[rid], CARCASS)     # (a room the recipe switches on: its themed cases)
         R_ = Room(rid, TITLES[rid], LAYOUTS[rid])
         rooms[rid] = R_
-        title = TITLES[rid]
-        obj(f'Room: {title}', R_.centre, {'MMRoom': {'room_id': rid, 'half_x': round(R_.half[0], 3), 'half_y': round(R_.half[1], 3),
-                                                    'half_z': round(R_.half[2], 3), 'mess': 1, 'root': R_.root}})
     V, RR, B = rooms['vestibule'], rooms['reading-room'], rooms['bindery']
 
     # =========================================================== THE VESTIBULE
@@ -2443,7 +2450,7 @@ def build(books_by_room, spec):
     obj('Letter Rack slot', (0, 0.02, -0.08), {'MMSlot': {'rule': 'id:letter-of-appointment', 'radius': 0.15}}, parent=rkr)
     slots['Letter Rack slot'] = (at(rack, ry, (0, 0.02, -0.08)), ry)
     csr, cs, csy = V.special('SM_CoatStand', 'Coat Stand')
-    # (ONE THING, ONE HOME: the lead's call, 2026-11-28, the completability bot: the hook and the Study's peg both wanted the
+    # (ONE THING, ONE HOME: call, 2026-11-28, the completability bot: the hook and the Study's peg both wanted the
     #  one oilskin. The oilskin's home is the Study's peg; the hook takes the porter's coat, fallen beside the stand)
     obj('Coat Hook', (-0.092, 1.5, 0.092), {'MMSlot': {'rule': 'id:vestibule.porters-coat', 'radius': 0.25}}, parent=csr)
     slots['Coat Hook'] = (at(cs, csy, (-0.092, 1.5, 0.092)), 0)
@@ -2648,7 +2655,7 @@ def build(books_by_room, spec):
         'register-of-keepers-seventh': ('vestibule', 'at', (hopper_in[0], 0.15, hopper_in[2] - 0.12), 90),
         'goodnight-seawall': ('vestibule', 'at', (hopper_in[0], 0.15, hopper_in[2] + 0.12), 90),
         'loop-diary-of-a-june-snow': ('vestibule', 'at', at(hop, hopy, (0, 0.95, -0.15)), 90),
-        # THE LETTER ON THE DESK (the lead's call, 2026-11-28, writing's onboarding gap 5): in view at New Game, read with F,
+        # THE LETTER ON THE DESK (2026-11-28, writing's onboarding gap 5): in view at New Game, read with F,
         # and its rack by the desk is the first "own place" lesson (its home stays the rack)
         'letter-of-appointment': ('vestibule', 'at', at(desk, dy, (-0.05, DESK_TOP + FLOOR_LIFT, -1.04)), dy),
         'the-falconers-word': ('reading-room', 'at', case_bed, 90),
@@ -2717,7 +2724,7 @@ def build(books_by_room, spec):
                 yaw = next(y for y in (math.degrees(math.atan2(s_ * math.sin(a), -math.cos(a))) for s_ in (1, -1))
                            if math.hypot(rot2(1.0, 0.0, y)[0] + math.cos(a), rot2(1.0, 0.0, y)[1] - math.sin(a)) < 1e-6)
                 prng.random()                         # (drawn as before: the rest of the house's deal stays where it was)
-                face = r.get('face', -1)              # its front board up (the lead, 12-22: the covers seen at game scale); the table may say
+                face = r.get('face', -1)              # its front board up (12-22: the covers seen at game scale); the table may say
                 p, MESS_ROT[b['id']] = flat_pose(b, (x, r['z'], z), yaw, face)
                 MESS_FLOOR[b['id']] = r['z']               # (where it rests: on the floor, or on the books under it)
                 LOOSE_IDS.add(b['id'])
@@ -3050,7 +3057,7 @@ def build(books_by_room, spec):
     obj('Librarian', at(od, ody, (0, 0, -3.0)), dict({'MMPlayer': {}, 'AudioListener': {}}, **occ), ref='$librarian')
     if HAS_FX:
         obj('Librarian FX', (0.25, 1.3, 0.4), {'ParticleEmitter': dict(SPELL_SPARKS)}, parent='$librarian')
-    obj('Simulacrum Template', at(od, ody, (1.0, 0, -3.0)), dict({'MMPlayer': {'is_host': 0, 'peer': 0}}, **occ), ref='$sim', active=False)
+    obj('Simulacrum Template', at(od, ody, (1.0, 0, -3.0)), dict({'MMPlayer': {'is_host': 0, 'peer': 0}}, **occ), ref='$sim', active=False)   # (at the root: a saved copy is made again from this object's id)
     # THE KEEPER'S BODY (the director approved art's Tripo keeper, 2026-11-30; "simulacra are literal clones of the keeper"): every
     # player's body is SK_Keeper (its LOD1 at a distance, the engine's), seen by the others and hidden from its own player
     # (src/mm_player.cpp bodies_frame); before the mesh is imported, the old stand-in
@@ -3064,24 +3071,25 @@ def build(books_by_room, spec):
     # (src/mm_player.cpp hands_frame), the held book on SOCKET_Stack; three plain volumes stand in for the books beneath it
     # (stacked books are out of the world: the sim's)
     if 'SK_KeeperHands' in KIT:
+        obj('Player Hands', (0, 0, 0), ref='$player_hands')
         obj('Keeper Hands', (0, -100, 0), {'MeshRenderer': {'mesh': KIT['SK_KeeperHands']['parts'][0], 'cast_shadows': 0},
-                                           'Animator': {'clip': 'idle_empty', 'loop': 1, 'crossfade': 150}})
+                                           'Animator': {'clip': 'idle_empty', 'loop': 1, 'crossfade': 150}}, parent='$player_hands')
         # ART'S HELD-ITEM CONTRACT (2026-11-30): hands whose mesh has SOCKET_Letter attach with zero rotation, each socket a
         # book lying in place (src/mm_player.cpp hands_frame); the older hands keep the turned attach
         try:
             with open(os.path.join(ROOT, 'project', 'assets', 'SK_KeeperHands.bmesh'), 'rb') as hf:
                 sockets = hf.read()
                 if b'SOCKET_Letter' in sockets:
-                    obj('Keeper Hands Contract', (0, -100, 0))
+                    obj('Keeper Hands Contract', (0, -100, 0), parent='$player_hands')
                 for hold in ('Thin', 'Small', 'Fist', 'Wide'):     # (the holds for things that are no books: src/logic/hold.h)
                     if b'SOCKET_' + hold.encode() in sockets:
-                        obj(f'Keeper Hands {hold}', (0, -100, 0))
+                        obj(f'Keeper Hands {hold}', (0, -100, 0), parent='$player_hands')
         except OSError:
             pass
         for k in range(1, 4):
             obj(f'Hand Stack Book {k}', (0, -100, 0), {'MeshRenderer': {'mesh': KIT['SM_Vol_Octavo_28']['parts'][0] if 'SM_Vol_Octavo_28' in KIT
                                                                         else KIT['SM_Book_Octavo']['parts'][0],
-                                                                        'cast_shadows': 0, 'visible': 0}})
+                                                                        'cast_shadows': 0, 'visible': 0}}, parent='$player_hands')
 
     # EVERY ROOM'S OCCUPANCY BOX fitted to its colliders (engine region.fit, mm/region-authoring): the galleries and upper
     # storeys inside it, so a body standing there wakes the room; pad 0.25 m

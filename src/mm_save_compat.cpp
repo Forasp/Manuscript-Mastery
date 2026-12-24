@@ -76,6 +76,21 @@ const char* mm_uid_alias(int e, int* old_count) {
 }
 }  // namespace
 bool g_hook_uid_alias = (game::world_set_uid_alias_fn(&mm_uid_alias), true);
+// A ROOM IS ITS OWN GROUP (2026-12-21): its MMRoom stood on a "Room: <title>" marker beside the group, and a save from then has the room's
+// state (unlocked, milestones, mess_run) on that marker's id. The group took it over (not a rename: the marker's own place is not the
+// group's). Without this it is lost: the milestones are paid again (renown 267 -> 508 on the after-ending fixture) and a New Game Plus's
+// rooms are shuffled a second time, some of it through their floors
+namespace {
+const char* mm_uid_takeover(int e, int* old_count) {
+    const RoomState* r = T.room >= 0 ? state_of<RoomState>(T.room, e) : nullptr;
+    if (!r || !r->centred) return nullptr;
+    static char was[160];
+    std::snprintf(was, sizeof(was), "Room: %s", object_name(e));
+    *old_count = 0;
+    return was;
+}
+}  // namespace
+bool g_hook_uid_takeover = (game::world_set_uid_takeover_fn(&mm_uid_takeover), true);
 
 // ---- 2. MIGRATIONS ----------------------------------------------------------------------------------------------------
 namespace {
@@ -152,10 +167,10 @@ void loose_here(int item) {                       // out of any slot, a body aga
     it->holder = -1;
 }
 bool is_item(int e) { return e >= 0 && T.item >= 0 && game::W_comps().has(u32(T.item), e); }
-// THE BOOKS A LOAD DISPLACED (the lead, 2026-12-14: "a player's correctly shelved books must stay shelved after an update"):
+// THE BOOKS A LOAD DISPLACED (2026-12-14: "a player's correctly shelved books must stay shelved after an update"):
 // those whose saved slot is gone or holds another, waiting for settle_displaced
 std::vector<int> g_displaced;
-// A BOOK PUT RIGHT (the player's progress, the lead 2026-12-14): on a slot whose rule takes it. Before the reconciliation a
+// A BOOK PUT RIGHT (the player's progress, 2026-12-14): on a slot whose rule takes it. Before the reconciliation a
 // book whose saved slot is gone or holds another counts as put right when it had been shelved right (IF_SHELVE_CLAIMED):
 // the slot it was on in the old house took it
 int count_put_right(bool before) {
@@ -350,7 +365,7 @@ i32 save_layout_hash() {
 }
 
 namespace {
-// THE SLOTS RE-LAID (the lead, 2026-12-11: "a re-laid run never leaves a book recorded 'in' a slot key that now names a
+// THE SLOTS RE-LAID (2026-12-11: "a re-laid run never leaves a book recorded 'in' a slot key that now names a
 // different place: reconciliation must win over the stale slot record"): only when the save's layout is not this build's,
 // every book shelved right before (IF_SHELVE_CLAIMED) that is not on its home now -- on another slot, or set loose by the load --
 // goes home, all at once: each leaves its slot first, so a chain of books each on the next one's home, or two on each other's,
@@ -400,7 +415,7 @@ void relaid_rehome(SaveLoadReport& r) {
         return !it || it->mode == IM_SLOTTED;
     }), g_displaced.end());
 }
-// THE DISPLACED SHELVED AGAIN (the lead, 2026-12-14: after an update a player's shelved books stay shelved; fp-tests on
+// THE DISPLACED SHELVED AGAIN (2026-12-14: after an update a player's shelved books stay shelved; runs on
 // e2007d8a: two old saves set 39 books loose, FP-15's bare arched row and FP-11's moved folios). Once the re-laid runs have
 // settled, each book a load displaced takes, in turn: its own home, if free; else a free slot of its room whose rule takes
 // it and that it fits (it still counts as put right: its row); else, one that was shelved wrong, a free slot of its room it
