@@ -82,6 +82,8 @@ int g_med_tip[6], g_med_tip_t[6], g_med_tip_d[6], g_med_badge[6], g_med_badge_t[
 // its rows is the card's, not a click back into the game). hud_menu_row_at names them for mm_player.cpp
 int g_title_row_ids[7] = { -1, -1, -1, -1, -1, -1, -1 }, g_title_opt_ids[3] = { -1, -1, -1 }, g_pause_btn_ids[7] = { -1, -1, -1, -1, -1, -1, -1 };
 int g_title_card_id = -1, g_pause_card_id = -1;
+int g_title_notice_ok = -1;                  // the notice's Continue (title_notice_button)
+int title_notice_button() { return g_title_notice_ok; }
 // the five counters, and what each has gained or lost just now (logic/gain_note.h)
 const char* const RESOURCES[5] = { "teja", "pamor", "candle", "lamp_oil", "renown" };
 GainNote g_gain[5];
@@ -1699,7 +1701,7 @@ void hud_frame(int, HudState* h, float dt_ms) {
     //      panel-texts title_menu): rows idle, chosen (accent fill, full border) or locked (43 % text, its note) ----
     {
         static int root = -2, stamp = -1;
-        static int rows[7], row_t[7], row_n[7], card = -1, opt[3], opt_n[3], opt_l[3], cred = -1, cred_body = -1, card_note = -1, card_warn[2] = { -1, -1 };
+        static int rows[7], row_t[7], row_n[7], card = -1, opt[3], opt_n[3], opt_l[3], cred = -1, cred_body = -1, notice = -1, card_note = -1, card_warn[2] = { -1, -1 };
         static bool shown = false, texts = false;
         const int st = hud_stamp();
         if (root == -2 || st != stamp) {
@@ -1719,6 +1721,10 @@ void hud_frame(int, HudState* h, float dt_ms) {
             }
             cred = find_object("Title Credits");
             cred_body = find_object("Title Credits Lines");
+            notice = find_object("Title Notice");
+            make_hit(g_title_notice_ok = find_object("Title Notice Continue"));
+            // (a link in the notice: the house's brass, underlined; the web shell opens it in a new tab)
+            game::world_ui_text_style("link", "color=#D4B26A u");
             for (int k = 0; k < 7; ++k) make_hit(g_title_row_ids[k] = rows[k]);
             for (int k = 0; k < 3; ++k) make_hit(g_title_opt_ids[k] = opt[k]);
             make_hit(g_title_card_id = card);
@@ -1863,7 +1869,7 @@ void hud_frame(int, HudState* h, float dt_ms) {
                 const bool en = title_row_enabled(k) && (!loading || k == lrow);
                 // (Quit: desktop builds; Join co-op: where co-op is offered, coop_offered)
                 if (rows[k] >= 0) game::world_ui_set(rows[k], bliss::UIF_VISIBLE, k == 6 || (k == 3 && !coop_offered()) ? 0.f : 1.f);
-                const bool on = en && k == sel && cs < 0 && !title_credits();
+                const bool on = en && k == sel && cs < 0 && !title_credits() && !title_notice();
                 const bool opened = en && k == sel && (cs >= 0 || title_credits());
                 rgb(rows[k], bliss::UIF_BG_R, acc, opened ? 1.f : on ? 0.22f : 0.f);
                 rgb(rows[k], bliss::UIF_BORDER_R, acc, on || opened ? 1.f : 0.f);
@@ -1881,6 +1887,7 @@ void hud_frame(int, HudState* h, float dt_ms) {
                 rgb(opt[k], bliss::UIF_BORDER_R, acc, k == cs ? 1.f : 0.f);
             }
             if (cred >= 0) game::world_ui_set(cred, bliss::UIF_VISIBLE, title_credits() ? 1.f : 0.f);
+            if (notice >= 0) game::world_ui_set(notice, bliss::UIF_VISIBLE, title_notice() ? 1.f : 0.f);
         }
     }
 

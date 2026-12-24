@@ -166,6 +166,9 @@ bool g_pause_open = false, g_controls_open = false;   // the pause card (Esc), P
 int g_title = -1;                    // -1 not yet decided, 0 gone, 1 up
 int g_title_sel = 1, g_title_card_sel = 1;
 bool g_title_card = false, g_title_credits = false;
+// THE NOTICE over the title on a first visit (the director, 2026-12-23): remembered in the browser's storage (mm.notice.seen),
+// never in the save; where storage can't be read it shows each visit. Only ever over the title, decided when the title is
+bool g_title_notice = false;
 int g_pause_sel = 0;
 bool g_bag_open = false, g_craft_open = false;        // the bag (B) and crafting (Y) panels
 // ANY MENU, PANEL, CARD OR TEXT FIELD UP ON THIS SCREEN: while one is, the mouse is the UI's (design ruling, 2026-12-10)
@@ -2178,7 +2181,12 @@ bool mm_frame(double now_ms, float dt) {
         const bool web = false;
 #endif
         g_title = (web && net_is_host() && std::strcmp(pref, "skip")) ? 1 : 0;
-        if (g_title) { game::world_cmd_game(OP_PAUSE, pe, 1, 0, 0, 0); g_title_sel = title_row_enabled(0) ? 0 : 1; }
+        if (g_title) {
+            game::world_cmd_game(OP_PAUSE, pe, 1, 0, 0, 0);
+            g_title_sel = title_row_enabled(0) ? 0 : 1;
+            char seen[8] = "";
+            g_title_notice = game::world_persist_get("mm.notice.seen", seen, int(sizeof(seen))) <= 0;
+        }
     }
     // THE PAD IN THE MENUS (First Playable, fp-engine 2026-12-08): while a menu holds the screen the engine's NAVIGATION
     // LAYER is on (world_nav_set_active, set below each frame): the D-pad / left stick, A and B (and the arrows, Enter
@@ -2224,7 +2232,7 @@ bool mm_frame(double now_ms, float dt) {
     // in the I press; the game hears world_save_import_taken and watches the import as save_import does
     {
         const bool welcome = net_is_host() && !g_import_wait && !g_title_loading &&
-                             ((g_title == 1 && !g_title_card && !g_title_credits && !sound_panel_open() && !coop_join_open()) ||
+                             ((g_title == 1 && !g_title_notice && !g_title_card && !g_title_credits && !sound_panel_open() && !coop_join_open()) ||
                               (g_title != 1 && g_pause_open && !sound_panel_open() && !g_controls_open));
         game::world_save_import_offer(welcome ? IMPORT_SLOT : "", "ImportSave");
         if (game::world_save_import_taken()) {
@@ -2259,6 +2267,13 @@ bool mm_frame(double now_ms, float dt) {
                 const bool in = game::world_regions_ready(&done, &total);
                 if (g_run.active) g_title_hold.begin(now_ms);             // (a New Game Plus run being begun: not the room's time)
                 else if (g_title_hold.over(now_ms, in, done, total)) close_title();
+            }
+        } else if (g_title_notice) {
+            // the notice has the keys until Continue (Enter, the pad's A, Esc or B, or a click on Continue); a click on its link is
+            // the web shell's (it opens the page in a new tab) and leaves the notice up
+            if (m_ok || m_back || pressed(in, A.pause) || (ui_click >= 0 && ui_click == title_notice_button())) {
+                g_title_notice = false;
+                game::world_persist_set("mm.notice.seen", "1");
             }
         } else if (sound_panel_open()) {
             // Settings has the keys and the pointer (sound_panel_frame below). BACK TO THE TITLE: Esc or the pad's B here;
@@ -2975,6 +2990,7 @@ bool dev_mode() {
 int title_sel() { return g_title_sel; }
 int title_card() { return g_title_card ? g_title_card_sel : -1; }
 bool title_credits() { return g_title_credits; }
+bool title_notice() { return g_title == 1 && g_title_notice; }
 // a title row that can be chosen: Continue with a save, NG+ with a save (it begins only if that save's run has finished),
 // Join co-op (its code panel, mm_coop.cpp), Quit only on a desktop build
 bool title_row_enabled(int k) {
