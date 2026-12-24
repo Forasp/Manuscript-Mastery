@@ -8048,6 +8048,32 @@ function renderEditorUi() {
 // game — the persona test ("can they repeat it in the editor?") fails outright.
 // Registered BEFORE the authoring handlers so capture-phase order matches
 // intent: play wins, then widget drag, then the 3D gestures.
+// LINKS (UiSystem ▸ LINKS; rich_text.h <a href=...>): a click on a link span is read RIGHT AFTER bliss_ui_pointer_button(0, ..)
+// in the same pointer handler and opened in a new tab there. A popup blocker lets window.open through only inside the
+// click's own user gesture, so this can never wait for a frame. Only an http(s) URL is opened (javascript:, data:, file:
+// and the rest never are); any other value only reaches the game ("link:<node>" and world_ui_link_last).
+function blissOpenUrl(url) {
+  let u;
+  try { u = new URL(String(url)); } catch (e) { return false; }
+  if (u.protocol !== 'http:' && u.protocol !== 'https:') return false;
+  window.open(u.href, '_blank', 'noopener,noreferrer');
+  return true;
+}
+window.blissOpenUrl = blissOpenUrl;
+function uiLinkOpen() {
+  if (!Module._bliss_ui_link_take) return;
+  const v = UTF8ToString(Module._bliss_ui_link_take());
+  if (v) blissOpenUrl(v);
+}
+// a pointer cursor over a link (and back to what it was off one)
+let uiLinkCursorOn = false;
+function uiLinkCursor() {
+  if (!Module._bliss_ui_link_hovered) return;
+  const on = Module._bliss_ui_link_hovered() >= 0;
+  if (on === uiLinkCursorOn) return;
+  uiLinkCursorOn = on;
+  canvas.style.cursor = on ? 'pointer' : '';
+}
 canvas.addEventListener('pointerdown', e => {
   // a LOCKED pointer is hidden and frozen where it was: its clicks are the game's
   if (!engineReady || !Module._bliss_play_mode() || plockHeld()) return;
@@ -8062,14 +8088,18 @@ canvas.addEventListener('pointerdown', e => {
 canvas.addEventListener('pointermove', e => {
   if (!engineReady || !Module._bliss_play_mode() || plockHeld()) return;
   uiTextPointerMove(e.offsetX, e.offsetY);
-  if (Module._bliss_ui_pointer_move(e.offsetX, e.offsetY)) e.stopImmediatePropagation();
+  const over = Module._bliss_ui_pointer_move(e.offsetX, e.offsetY);
+  uiLinkCursor();
+  if (over) e.stopImmediatePropagation();
 }, true);
 canvas.addEventListener('pointerup', e => {
   if (!engineReady || !Module._bliss_play_mode() || plockHeld()) return;
   uiTextPointerUp();
   // The click event fires on RELEASE inside the pressed widget, so this call is
   // what actually enqueues it. Game code drains the queue on its next tick.
-  if (!Module._bliss_ui_pointer_button(0, e.offsetX, e.offsetY)) return;
+  const took = Module._bliss_ui_pointer_button(0, e.offsetX, e.offsetY);
+  uiLinkOpen();                          // (in this handler: the click's own user gesture)
+  if (!took) return;
   e.stopImmediatePropagation();
   e.preventDefault();
 }, true);

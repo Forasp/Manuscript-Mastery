@@ -49,6 +49,19 @@ const RichIcon* RichLayout::icon_at(int byte) const {
     return nullptr;
 }
 
+int RichLayout::link_at(int page, float x, float y) const {
+    if (links.empty() || page < 0 || page >= int(pages.size())) return -1;
+    for (int k = pages[usize(page)].frag_begin; k < pages[usize(page)].frag_end; ++k) {
+        const RichFrag& f = frags[usize(k)];
+        if (f.style < 0 || f.style >= int(styles.size())) continue;
+        const RichStyle& st = styles[usize(f.style)];
+        if (st.link < 0) continue;
+        // (the glyphs' box: the size in force above the baseline, a quarter of it below; a little to spare at the ends)
+        if (x >= f.x - 1.f && x <= f.x + f.w + 1.f && y >= f.y - st.size && y <= f.y + st.size * 0.3f) return st.link;
+    }
+    return -1;
+}
+
 // the object replacement character (U+FFFC, EF BF BC) an inline icon stands as in the plain text
 static bool is_icon_bytes(const char* s, int n) {
     return n == 3 && u8(s[0]) == 0xEF && u8(s[1]) == 0xBF && u8(s[2]) == 0xBC;
@@ -196,7 +209,7 @@ struct Builder {
     const RichStyleSheet* sheet;
     RichLayout& out;
     std::vector<Para> paras;
-    struct Frame { std::string tag; Inline in; };
+    struct Frame { std::string tag; Inline in; int link = -1; };
     std::vector<Frame> stack;
     bool pending_break = false;
     bool space_pending = false;  // a collapsed run of white space waits to be written
@@ -230,7 +243,8 @@ struct Builder {
         for (size_t k = 0; k < out.styles.size(); ++k) {
             const RichStyle& o = out.styles[k];
             if (o.family == st.family && o.size == st.size && o.weight == st.weight && o.italic == st.italic &&
-                o.underline == st.underline && o.spacing == st.spacing && o.r == st.r && o.g == st.g && o.b == st.b && o.a == st.a)
+                o.underline == st.underline && o.spacing == st.spacing && o.r == st.r && o.g == st.g && o.b == st.b && o.a == st.a &&
+                o.link == st.link)
                 return int(k);
         }
         out.styles.push_back(st);
@@ -239,7 +253,7 @@ struct Builder {
     int current_style() {
         RichStyle st = base_style();
         if (!paras.empty()) apply_inline(paras.back().base, st);
-        for (const Frame& f : stack) apply_inline(f.in, st);
+        for (const Frame& f : stack) { apply_inline(f.in, st); if (f.link >= 0) st.link = f.link; }
         return intern(st);
     }
     Para& para() {
@@ -377,6 +391,28 @@ struct Builder {
         }
         stack.push_back(f);
     }
+    // <a href=URL> / <a=URL>: a link span, in the sheet's "link" style or underlined in a link blue
+    void open_link(const char* s, int n) {
+        int i = 0;
+        while (i < n && is_space(s[i])) ++i;
+        if (i < n && s[i] == '=') ++i;
+        else if (n - i >= 4 && !std::strncmp(s + i, "href", 4)) {
+            i += 4;
+            while (i < n && is_space(s[i])) ++i;
+            if (i < n && s[i] == '=') ++i;
+        }
+        while (i < n && is_space(s[i])) ++i;
+        std::string v;
+        if (i < n && (s[i] == '"' || s[i] == '\'')) { const char q = s[i++]; while (i < n && s[i] != q) v.push_back(s[i++]); }
+        else while (i < n && !is_space(s[i])) v.push_back(s[i++]);
+        Frame f; f.tag = "a";
+        if (const char* def = sheet ? sheet->lookup("link", 4) : nullptr) parse_attrs(def, int(std::strlen(def)), &f.in, nullptr);
+        else { f.in.has_u = true; f.in.u = true; f.in.has_color = true;
+               f.in.rgba[0] = 0x4f / 255.f; f.in.rgba[1] = 0x8e / 255.f; f.in.rgba[2] = 0xf7 / 255.f; f.in.rgba[3] = 1.f; }
+        f.link = int(out.links.size());
+        out.links.push_back(v);
+        stack.push_back(f);
+    }
     void pop_frame(const char* tag, int tn) {
         for (int k = int(stack.size()) - 1; k >= 0; --k)
             if (keyis(tag, tn, stack[size_t(k)].tag.c_str()) && int(stack[size_t(k)].tag.size()) == tn) {
@@ -400,11 +436,12 @@ struct Builder {
         const bool inline_tag = known("b") || known("i") || known("u") || known("size") || known("color") ||
                                 known("font") || known("w") || known("s");
         if (close) {
-            if (inline_tag) { pop_frame(t, tn); return e + 1; }
+            if (inline_tag || known("a")) { pop_frame(t, tn); return e + 1; }
             if (known("p")) { end_para(); return e + 1; }
             return 0;
         }
         if (inline_tag) { push_frame(t, tn, body + tn, bn - tn); return e + 1; }
+        if (known("a")) { open_link(body + tn, bn - tn); return e + 1; }
         if (known("icon") || known("img")) { icon_tag(body + tn, bn - tn); return e + 1; }
         if (known("p")) { open_para_tag(body + tn, bn - tn); return e + 1; }
         if (known("br") || known("br/")) { line_break(); return e + 1; }
