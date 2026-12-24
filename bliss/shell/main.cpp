@@ -12096,10 +12096,12 @@ int main(int argc, char** argv) {
         bliss_graphics_preset(0);
         if (bliss_graphics_version() == v0 || world_graphics_get("preset") != 0 || world_graphics_get("render_scale") != 500 ||
             world_graphics_get("shadow_lights") != 0 || world_graphics_get("shafts") != 0 || world_graphics_get("frame_cap") != 30 ||
-            world_graphics_get("particles") != 350 || world_graphics_get("dynamic_res") != 1 || world_graphics_get("shading") != 0)
+            world_graphics_get("particles") != 350 || world_graphics_get("dynamic_res") != 1 || world_graphics_get("shading") != 0 ||
+            world_graphics_get("wear") != 0)
             return fail("preset Low did not fill its settings");
         bliss_graphics_preset(3);
-        if (world_graphics_get("shadow_lights") != 16 || world_graphics_get("cascade_size") != 4096 || world_graphics_get("frame_cap") != 0)
+        if (world_graphics_get("shadow_lights") != 16 || world_graphics_get("cascade_size") != 4096 || world_graphics_get("frame_cap") != 0 ||
+            world_graphics_get("wear") != 1)
             return fail("preset Ultra did not fill its settings");
         const i32 v1 = bliss_graphics_version();
         world_graphics_set("shadow_lights", 3);                  // the game: a lighting key is refused

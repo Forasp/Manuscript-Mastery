@@ -101,7 +101,7 @@ const BlissLighting = (() => {
       atmo: vec4<f32>,         // x light shafts, y time (s), z shaft steps, w how far to march them (the room)
       sky: vec4<f32>,          // the sky's colour now (linear): a .bmat "emissive_sky" glows with it
       ao: vec4<f32>,           // rgb the room's floor (never occluded), w 1: ambient occlusion on (aoT)
-      aa: vec4<f32>,           // x 1: specular anti-aliasing (lighting.specular_aa)
+      aa: vec4<f32>,           // x 1: specular anti-aliasing (lighting.specular_aa); y 1: the wear layer (graphics key wear)
       shd: vec4<f32>,          // cube shadow receiver (▸ Shadow acne): x normal offset (texels), y 1: the face's own
                                // normal, z slope: extra offset texels × tan(light angle), w depth bias (NDC)
       shd2: vec4<f32>,         // x terminator fade (0 off: the face's n·l under which its own shadow fades out),
@@ -225,7 +225,8 @@ const BlissLighting = (() => {
     struct Mat { base: vec4<f32>, emissive: vec4<f32>, params: vec4<f32>, uv: vec4<f32>, flags: vec4<f32>, layers: vec4<f32>,
                  atlas: vec4<f32>, extra: vec4<f32>, extra2: vec4<f32>,
                  r1a: vec4<f32>, r1b: vec4<f32>, r1c: vec4<f32>, r1d: vec4<f32>, r1e: vec4<f32>, r1f: vec4<f32>,
-                 r2a: vec4<f32>, r2b: vec4<f32>, r2c: vec4<f32>, r2d: vec4<f32>, r2e: vec4<f32>, r2f: vec4<f32> };
+                 r2a: vec4<f32>, r2b: vec4<f32>, r2c: vec4<f32>, r2d: vec4<f32>, r2e: vec4<f32>, r2f: vec4<f32>,
+                 w0: vec4<f32>, w1: vec4<f32>, w2: vec4<f32>, w3: vec4<f32>, w4: vec4<f32>, w5: vec4<f32>, w6: vec4<f32> };   // the wear layer: wearParams
     @group(1) @binding(0) var<uniform> M: Mat;
     // AN ATLAS (2026-11-26, docs/lighting.md ▸ Atlases): each layer is cols x rows tiles, so a
     // variant v is tile v % (cols·rows) of layer v / (cols·rows): a thousand variants (tiles) in one
@@ -277,12 +278,24 @@ const BlissLighting = (() => {
     @group(1) @binding(10) var tR2Base: texture_2d_array<f32>;   // ...and region 2's
     @group(1) @binding(11) var tR2Orm: texture_2d_array<f32>;
     @group(1) @binding(12) var tR2Emis: texture_2d_array<f32>;
+    @group(1) @binding(13) var tWear: texture_2d_array<f32>;     // the wear mask (▸ Wear): R grime, G scratches, B stains, A chips
+    @group(1) @binding(14) var smpW: sampler;                     // ...repeating
+    // a plane's wear coordinates (▸ Wear): p the position relative to F.org, o F.org, on the plane's two axes; inv repeats a
+    // metre, v stretched by st (drips), offset by the object's seed and turned by its quarter-turns
+    fn wearCoord(p: vec2<f32>, o: vec2<f32>, inv: f32, st: f32, off: vec2<f32>, turn: u32) -> vec2<f32> {
+      let k = vec2<f32>(inv, inv * st);
+      var c = p * k + fract(o * k) + off;
+      c = vec2<f32>(c.x, -c.y);                                 // (v runs down the world: a drip's head at the top)
+      if (turn == 1u) { c = vec2<f32>(-c.y, c.x); } else if (turn == 2u) { c = -c; } else if (turn == 3u) { c = vec2<f32>(c.y, -c.x); }
+      return c;
+    }
     struct MeshU { useTex: vec4<f32> };
     @group(2) @binding(0) var<uniform> MU: MeshU;
     @group(2) @binding(1) var tMesh: texture_2d<f32>;
     struct VOut { @builtin(position) @invariant pos: vec4<f32>, @location(0) n: vec3<f32>,
                   @location(1) c: vec3<f32>, @location(2) w: vec3<f32>, @location(3) uv: vec2<f32>,
-                  @location(4) @interpolate(flat) variant: u32, @location(5) @interpolate(flat) rvar: u32 };
+                  @location(4) @interpolate(flat) variant: u32, @location(5) @interpolate(flat) rvar: u32,
+                  @location(6) @interpolate(flat) seed: vec3<f32> };   // the wear's per-object offset (xy) and quarter-turn (z)
     @vertex fn vs(@location(0) aPos: vec3<f32>, @location(1) aNrm: vec3<f32>, @location(2) aUV: vec2<f32>,
                   @location(3) iPos: vec3<f32>, @location(4) iQuat: vec4<f32>,
                   @location(5) iScale: f32, @location(6) iCol: vec3<f32>, @location(10) iAxis: vec3<f32>,
@@ -291,6 +304,11 @@ const BlissLighting = (() => {
       // the packed record: bit 0 casts, bits 1..10 the variant, above 2048 the joint palette
       o.variant = (u32(iExtra) >> 1u) & 1023u;
       o.rvar = u32(iRegion);           // the regions' variants + 1 (0 none), base 4096: region 1, then region 2
+      // THE WEAR'S SEED (▸ Wear): a hash of where the object stands (a quarter-metre grid), so two copies of one panel wear apart
+      let wq = vec3<i32>(floor(iPos * 4.0));
+      var wh = bitcast<u32>(wq.x) * 73856093u ^ bitcast<u32>(wq.y) * 19349663u ^ bitcast<u32>(wq.z) * 83492791u;
+      wh = (wh ^ (wh >> 13u)) * 0x5bd1e995u; wh = wh ^ (wh >> 15u);
+      o.seed = vec3<f32>(f32(wh & 1023u) / 1024.0, f32((wh >> 10u) & 1023u) / 1024.0, f32((wh >> 20u) & 3u));
       /*SKIN_VS*/
       // per-axis scale (MeshRenderer.scale_x/y/z) on top of the uniform one; the normal takes the
       // inverse transpose of that scale (n / axis), so a box drawn 1 x 3 x 0.2 lights as that box
@@ -429,6 +447,37 @@ const BlissLighting = (() => {
       let gc = cross(dp1, dp2);                                 // the triangle's own normal, on ng's side
       var gn = ng;
       if (dot(gc, gc) > 1e-24) { gn = normalize(gc); if (dot(gn, ng) < 0.0) { gn = -gn; } }
+      // THE WEAR LAYER (2026-12-23, docs/lighting.md ▸ Wear): one shared mask, in WORLD space so it never lines up with the
+      // material's own tile, at two scales: L (grime R, stains B) and S (scratches G, chips A). Planar: along the surface's main
+      // axis (a wall, a ceiling); triplanar: the three, blended by the normal. A uniform branch: a material without wear, or the
+      // graphics key off, pays nothing. The coordinates are i.w (relative to F.org: small) plus F.org's own fraction of a
+      // repeat, so they stay exact kilometres out. On a wall the L layer is stretched down (drips)
+      var wL = vec4<f32>(0.0); var wS = vec4<f32>(0.0);
+      let wearOn = M.w0.x > 0.0 && F.aa.y > 0.5;
+      if (wearOn) {
+        let an = abs(ng);
+        let sOff = select(vec2<f32>(0.0), i.seed.xy, M.w5.z > 0.5);
+        let turn = select(0u, u32(i.seed.z), M.w5.z > 0.5);
+        let drip = 1.0 / (1.0 + 3.0 * M.w4.w);
+        if (M.w0.w > 0.5) {                                     // TRIPLANAR: three planes, blended by the normal (to the 4th)
+          var bw = an * an; bw = bw * bw; bw = bw / max(bw.x + bw.y + bw.z, 1e-5);
+          let lx = wearCoord(i.w.zy, F.org.zy, M.w0.y, drip, sOff, turn); let sx = wearCoord(i.w.zy, F.org.zy, M.w0.z, 1.0, sOff, turn);
+          let ly = wearCoord(i.w.xz, F.org.xz, M.w0.y, 1.0, sOff, turn);  let sy = wearCoord(i.w.xz, F.org.xz, M.w0.z, 1.0, sOff, turn);
+          let lz = wearCoord(i.w.xy, F.org.xy, M.w0.y, drip, sOff, turn); let sz = wearCoord(i.w.xy, F.org.xy, M.w0.z, 1.0, sOff, turn);
+          wL = textureSampleGrad(tWear, smpW, lx, 0, dpdx(lx), dpdy(lx)) * bw.x + textureSampleGrad(tWear, smpW, ly, 0, dpdx(ly), dpdy(ly)) * bw.y
+             + textureSampleGrad(tWear, smpW, lz, 0, dpdx(lz), dpdy(lz)) * bw.z;
+          wS = textureSampleGrad(tWear, smpW, sx, 0, dpdx(sx), dpdy(sx)) * bw.x + textureSampleGrad(tWear, smpW, sy, 0, dpdx(sy), dpdy(sy)) * bw.y
+             + textureSampleGrad(tWear, smpW, sz, 0, dpdx(sz), dpdy(sz)) * bw.z;
+        } else {                                                // PLANAR: the main axis's plane (y: a ceiling, a floor)
+          let isY = an.y > max(an.x, an.z); let isX = !isY && an.x > an.z;
+          let pr = select(select(i.w.xy, i.w.zy, isX), i.w.xz, isY);
+          let po = select(select(F.org.xy, F.org.zy, isX), F.org.xz, isY);
+          let cl = wearCoord(pr, po, M.w0.y, select(drip, 1.0, isY), sOff, turn);
+          let cs = wearCoord(pr, po, M.w0.z, 1.0, sOff, turn);
+          wL = textureSampleGrad(tWear, smpW, cl, 0, dpdx(cl), dpdy(cl));
+          wS = textureSampleGrad(tWear, smpW, cs, 0, dpdx(cs), dpdy(cs));
+        }
+      }
       var n = ng;
       var nmVar = 0.0;                                          // the normal map's spread inside this pixel (Toksvig)
       if (M.flags.y > 0.5) {
@@ -496,6 +545,27 @@ const BlissLighting = (() => {
           if (RF.z > 0.5) { e = e * re.rgb; }
           regEm = e;
         }
+      }
+      // THE WEAR, laid over the body (not a region's face): grime where the mask's R is above 1 - amount and in the crevices
+      // (the material's occlusion and the ambient occlusion here), stains tinting, scratches and chips at the edges (where the
+      // surface bends: the curvature from the same screen derivatives as the specular anti-aliasing) showing bare metal
+      if (wearOn && reg == 0u) {
+        var amt = M.w0.x;
+        if (M.w6.x > 0.5) { amt = amt * VE[u32(M.w5.w) + min(i.variant, u32(M.w6.x) - 1u)].x; }   // by the object's variant
+        let aoW = select(1.0, textureSampleLevel(aoT, smp, i.pos.xy * F.screen.zw, 0.0).r, F.ao.w > 0.5);
+        let cav = clamp((1.0 - ao * aoW) * 1.5, 0.0, 1.0) * M.w5.x;
+        let cover = 1.0 - amt;
+        let g = clamp(smoothstep(cover - 0.25, cover + 0.25, wL.r) * M.w1.w + cav * amt, 0.0, 1.0);
+        base = mix(base, M.w1.rgb, g * 0.8);
+        rough = mix(rough, M.w4.x, g); metal = metal * (1.0 - 0.6 * g);
+        let stn = smoothstep(0.05, 0.6, wL.b) * M.w2.w * amt;
+        base = mix(base, base * M.w2.rgb * 2.2, stn);
+        let scr = smoothstep(0.35, 0.7, wS.g) * M.w3.w * clamp(amt * 1.5, 0.0, 1.0);
+        let curv = sqrt(dot(dn1, dn1) + dot(dn2, dn2)) * inverseSqrt(max(dot(dp1, dp1) + dot(dp2, dp2), 1e-12));
+        let edge = smoothstep(2.0, 20.0, curv) * M.w5.y * amt;
+        let chip = select(0.0, step(1.0 - edge, wS.a), edge > 0.0);
+        let bare = max(scr, chip);
+        base = mix(base, M.w3.rgb, bare); rough = mix(rough, M.w4.y, bare); metal = mix(metal, M.w4.z, bare);
       }
       rough = clamp(rough, 0.05, 1.0);
       // ...widens the roughness by it (Kaplanyan, Hill, Patney & Lefohn 2016): a gilt title, a brass edge or a
@@ -1279,7 +1349,10 @@ const BlissLighting = (() => {
         { binding: 5, visibility: FR, sampler: {} },
         { binding: 6, visibility: FR, buffer: { type: 'read-only-storage' } },
         // material regions: region 1's base, ORM, emissive, then region 2's
-        ...[7, 8, 9, 10, 11, 12].map(b => ({ binding: b, visibility: FR, texture: { viewDimension: '2d-array' } })) ] });
+        ...[7, 8, 9, 10, 11, 12].map(b => ({ binding: b, visibility: FR, texture: { viewDimension: '2d-array' } })),
+        // the wear layer (▸ Wear): its mask, and a repeating sampler whatever the material's own wrap
+        { binding: 13, visibility: FR, texture: { viewDimension: '2d-array' } },
+        { binding: 14, visibility: FR, sampler: {} } ] });
       A.meshBGL = dev.createBindGroupLayout({ entries: [
         { binding: 0, visibility: FR, buffer: { type: 'uniform' } },
         { binding: 1, visibility: FR, texture: {} } ] });
@@ -1626,6 +1699,8 @@ const BlissLighting = (() => {
                    aoRadius: cfg.ao_radius > 0 ? Math.min(2, Math.max(0.05, +cfg.ao_radius)) : 0.4,
                    // SPECULAR ANTI-ALIASING (▸ Specular anti-aliasing): on at every preset; false turns it off
                    specAA: cfg.specular_aa === false || cfg.specular_aa === 0 ? 0 : 1,
+                   // THE WEAR LAYER (▸ Wear): the graphics settings' wear (0 none)
+                   wear: cfg.wear === 0 ? 0 : 1,
                    // THE DEPTH PREPASS (▸ Depth prepass): true always, false never (unless the AO needs it),
                    // "auto" (the default) when the view holds at least prepass_instances instances
                    prepass: cfg.depth_prepass === true || cfg.depth_prepass === 1 ? 1 : cfg.depth_prepass === false || cfg.depth_prepass === 0 ? 0 : 2,
@@ -1677,7 +1752,12 @@ const BlissLighting = (() => {
     // MATERIAL REGIONS (docs/lighting.md ▸ Material regions): the materials this one's regions draw with
     const R = regionMats(mat);
     const rve = R.map(r => r && Array.isArray(r.def.emissive_variants) ? r.def.emissive_variants.slice(0, 4096) : []);
-    const veF = new Float32Array(Math.max(1, ve.length + rve[0].length + rve[1].length) * 4);
+    const W = wearParams(d);
+    const wearTex = W.map ? wearMask(W.map) : null;
+    if (!wearTex) W.u[0] = 0;                            // (its mask not in yet: no wear until it is)
+    W.u[23] = ve.length + rve[0].length + rve[1].length;      // the by-variant amounts after the emissive colours
+    const veF = new Float32Array(Math.max(1, ve.length + rve[0].length + rve[1].length + W.byVariant.length) * 4);
+    W.byVariant.forEach((a, k) => { veF[(W.u[23] + k) * 4] = a; });
     const veInto = (list, strength, at, waits) => list.forEach((v, k) => {
       const c = waits ? [0, 0, 0] : c3(v, [0, 0, 0]).map(x => Math.pow(Math.max(0, x), 2.2));
       veF.set([c[0], c[1], c[2], num(Array.isArray(v) ? v[3] : undefined, strength)], (at + k) * 4);
@@ -1718,7 +1798,7 @@ const BlissLighting = (() => {
       typeof d.sheen === 'number' && isFinite(d.sheen) ? Math.max(0, Math.min(1, d.sheen)) : -1,
       Math.max(0, Math.min(1, num(d.sheen_tint, 1))), Math.max(0, Math.min(1, num(d.clearcoat, 0))),
       Math.max(0.03, Math.min(1, num(d.clearcoat_roughness, 0.1))), glassOpacity(d), 0, 0,
-      ...regionU(R[0], 0), ...regionU(R[1], 1) ]);
+      ...regionU(R[0], 0), ...regionU(R[1], 1), ...W.u ]);
     const ub = A.dev.createBuffer({ size: u.byteLength, usage: GPUBufferUsage.UNIFORM | GPUBufferUsage.COPY_DST });
     A.dev.queue.writeBuffer(ub, 0, u);
     const vb = A.dev.createBuffer({ size: veF.byteLength, usage: GPUBufferUsage.STORAGE | GPUBufferUsage.COPY_DST });
@@ -1735,9 +1815,44 @@ const BlissLighting = (() => {
       ...R.flatMap((r, j) => { const rt = (r && r.tex) || {};
         return [{ binding: 7 + 3 * j, resource: view(rt.base, true, A.whiteSrgb) },
                 { binding: 8 + 3 * j, resource: view(rt.orm, false, A.white) },
-                { binding: 9 + 3 * j, resource: view(rt.emissive, true, A.whiteSrgb) }]; }) ] });
+                { binding: 9 + 3 * j, resource: view(rt.emissive, true, A.whiteSrgb) }]; }),
+      { binding: 13, resource: view(wearTex, false, A.white) },          // the wear mask (linear: its channels are masks)
+      { binding: 14, resource: A.samplers.repeat } ] });
     bg.bufs = [ub, vb];                                 // destroyed when a newer version replaces it (materialBG)
     return bg;
+  }
+  // WEAR (2026-12-23, docs/lighting.md ▸ Wear): a .bmat's "wear" block, read into the material's uniform: 7 vec4s
+  //   A amount, 1 / scale, 1 / detail_scale, projection (0 planar, 1 triplanar)
+  //   B grime colour (linear), grime;  C stain colour, stains;  D scratch colour, scratches
+  //   E grime roughness, scratch roughness, scratch metal, drips (0 off, else how much a wall's stains run down)
+  //   F cavity, edges, seed (1 by object), the by-variant amounts' offset in VE;  G their count, 0, 0, 0
+  // and the by-variant amounts themselves (wear.by_variant: an object's MeshRenderer.variant picks its amount). No
+  // block, an amount of 0 or no map: amount 0, and the shader skips the whole layer (a uniform branch: no cost)
+  const WEAR_DEFAULTS = { scale: 3, detail_scale: 0.5, amount: 0.6, grime: 0.7, grime_color: [0.11, 0.095, 0.075], grime_rough: 0.95,
+                          stains: 0.5, stain_color: [0.32, 0.17, 0.08], drips: 0.6, scratches: 0.4, scratch_color: [0.62, 0.62, 0.6],
+                          scratch_rough: 0.35, scratch_metal: 1, cavity: 0.5, edges: 0.3 };
+  function wearParams(def) {
+    const w = def && def.wear && typeof def.wear === 'object' && !Array.isArray(def.wear) ? def.wear : null;
+    const out = { u: new Float32Array(28), byVariant: [], map: '' };
+    if (!w || typeof w.map !== 'string' || !w.map) return out;
+    const num = (v, d, lo, hi) => { const x = typeof v === 'number' && isFinite(v) ? v : d; return Math.min(hi, Math.max(lo, x)); };
+    const D = WEAR_DEFAULTS;
+    const lin = (v, d) => (Array.isArray(v) ? [0, 1, 2].map(k => num(v[k], d[k], 0, 1)) : d).map(x => Math.pow(x, 2.2));
+    const amount = num(w.amount, D.amount, 0, 1);
+    const tri = w.projection === 'triplanar' ? 1 : 0;
+    const g = lin(w.grime_color, D.grime_color), st = lin(w.stain_color, D.stain_color), sc = lin(w.scratch_color, D.scratch_color);
+    const byv = Array.isArray(w.by_variant) ? w.by_variant.slice(0, 4096).map(x => num(x, 1, 0, 1)) : [];
+    out.u.set([amount, 1 / num(w.scale, D.scale, 0.05, 1000), 1 / num(w.detail_scale, D.detail_scale, 0.01, 1000), tri,
+               g[0], g[1], g[2], num(w.grime, D.grime, 0, 1),
+               st[0], st[1], st[2], num(w.stains, D.stains, 0, 1),
+               sc[0], sc[1], sc[2], num(w.scratches, D.scratches, 0, 1),
+               num(w.grime_rough, D.grime_rough, 0.05, 1), num(w.scratch_rough, D.scratch_rough, 0.05, 1),
+               num(w.scratch_metal, D.scratch_metal, 0, 1), w.drips === false ? 0 : num(w.drips, D.drips, 0, 1),
+               num(w.cavity, D.cavity, 0, 1), num(w.edges, D.edges, 0, 1), w.seed === 'none' ? 0 : 1, 0,
+               byv.length, 0, 0, 0]);
+    out.byVariant = byv;
+    out.map = w.map;
+    return out;
   }
   // GLASS (docs/lighting.md ▸ Glass): .bmat "opacity" 0..1 (1, the default: opaque). Under 1 the
   // material draws in the blended pass, sorted far to near, writing no depth.
@@ -1754,11 +1869,20 @@ const BlissLighting = (() => {
     const get = n => (typeof n === 'string' && n && typeof BlissWebGPU !== 'undefined' && BlissWebGPU.material(n)) || null;
     return [get(names[0]), get(names[1])];
   }
+  // the WEAR MASK a material names (its .bmat's wear.map), loaded once for every material that names it, as an internal
+  // material "wear:<file>" whose base map it is (fetched at once and kept: loadMaterial ▸ the wear mask)
+  const wearMaskName = mat => { const w = mat && mat.def && mat.def.wear; return w && typeof w.map === 'string' ? w.map : ''; };
+  function wearMask(file) {
+    const m = typeof BlissWebGPU !== 'undefined' && BlissWebGPU.material ? BlissWebGPU.material('wear:' + file) : null;
+    return m && m.tex && m.tex.base ? m.tex.base : null;
+  }
   function materialBG(mat) {
     if (!mat) return A.matDefault;
     // ...rebuilt when it or a region it draws with changes (a region's maps landing later)
     const R = regionMats(mat);
-    const key = mat.version + ':' + (R[0] ? R[0].version + (R[0].tex ? 't' : '') : '-') + ':' + (R[1] ? R[1].version + (R[1].tex ? 't' : '') : '-');
+    const wm = wearMaskName(mat);
+    const key = mat.version + ':' + (R[0] ? R[0].version + (R[0].tex ? 't' : '') : '-') + ':' + (R[1] ? R[1].version + (R[1].tex ? 't' : '') : '-') +
+                ':' + (wm ? (wearMask(wm) ? 'w' : 'n') + CFG.wear : '-');
     if (!mat.advBG || mat.advVer !== key) {
       const old = mat.advBG;
       mat.advBG = materialBindGroup(mat); mat.advVer = key;
@@ -2217,6 +2341,7 @@ const BlissLighting = (() => {
     const aoOn = CFG.ssao === 1 && CFG.aoStrength > 0 && !!(A.aoPipe && A.aoBlurPipe && A.glassDepthPipe && A.meshPipeLE);
     fu[128] = lin(E[21] || 0); fu[129] = lin(E[22] || 0); fu[130] = lin(E[23] || 0); fu[131] = aoOn ? 1 : 0;
     fu[132] = CFG.specAA === 0 ? 0 : 1;                                // specular anti-aliasing
+    fu[133] = CFG.wear === 0 ? 0 : 1;                                  // the wear layer (▸ Wear)
     const SD = A.shadowDiag;                                           // the cube shadow receiver (▸ Shadow acne)
     fu[136] = SD.noff; fu[137] = SD.geo; fu[138] = SD.slopeOff; fu[139] = SD.zbias; fu[140] = SD.fade; fu[141] = SD.tanFix;
     fu.set(shiftM(_vp, ORG, _vpo), 144);                               // F.vpo, F.org (▸ Far from the origin)
@@ -3915,6 +4040,9 @@ self.onmessage = async ev => {
   // opts.lazy: wait for stream() to want it even though no frame has streamed yet (the player
   // shell registers its materials before the first frame: game.html ▸ loadAssets).
   function loadMaterial(name, def, urlFor, opts) {
+    // its WEAR MASK (▸ Wear), once for all the materials that name it: fetched now and kept (it is small and shared)
+    const wm = def && def.wear && typeof def.wear.map === 'string' && def.wear.map;
+    if (wm && !MS.has('wear:' + wm)) loadMaterial('wear:' + wm, { base_map: wm }, urlFor, { eager: true });
     const prev = MS.get(name);
     if (prev) for (const it of prev.items) it.cancel();
     // A LAMP'S GLASS CAN COME AFTER ITS SHADOW (2026-12-16): until a .bmat is in, its mesh casts, and what a map was drawn from
@@ -4251,6 +4379,7 @@ self.onmessage = async ev => {
   }
 
   return { init, prewarm, render, configure, invalidate, PASS_NAMES, setModel, frameInputs, loadMaterial, probeClusters, setDebug, shadowDiag, probeOcclusion, probeAO,
+           wearParams,
            glowWaits, stream, streamStats, shareDump, imagePathCompare, decodeWorkerCompare, fetchAsset, hurryAsset, assetStats, arrivals: () => ARRIVALS.slice(),
            holdStats: () => ({ holding: holdExtras(), urgentActive: URG.active, held: URG.held, booted: URG.booted, capped: URG.capped }), readSkin, noteSkin, sendSockets,
            // mip residency at run time (tests, the screenshot comparisons): { near (m; 0 off), budgetMB }

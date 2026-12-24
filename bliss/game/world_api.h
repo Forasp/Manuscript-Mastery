@@ -472,9 +472,10 @@ float world_light_wave_level(int entity);              // a light's multiplier n
 // "render_scale" (milli 250..2000), "dynamic_res" (0/1), "dyn_min" (milli), "lighting_model" (0 simple,
 // 1 advanced, -1 the project's), "shadow_lights" (0..32, -1 project), "shadow_size" (px, -1),
 // "cascade_size" (px, -1), "shafts" (march steps 0..32, -1), "particles" (milli density 0..2000),
-// "frame_cap" (fps; 0 the display's rate), "shading" (1 full, 0 simple), "ssao" (1 ambient occlusion, 0 none).
+// "frame_cap" (fps; 0 the display's rate), "shading" (1 full, 0 simple), "ssao" (1 ambient occlusion, 0 none),
+// "wear" (1 the materials' wear layers, 0 none: docs/lighting.md ▸ Wear).
 // THE LIGHTING IS THE ENGINE'S CHOICE (2026-12-02): the preset (the lighting tier) and the lighting keys
-// (lighting_model, shadow_lights, shadow_size, cascade_size, shafts, shading, ssao) are set by the shell's
+// (lighting_model, shadow_lights, shadow_size, cascade_size, shafts, shading, ssao, wear) are set by the shell's
 // auto-detect and first-run benchmark only. world_graphics_set refuses them; there is no world_graphics_preset.
 // A game's Settings screen may set the DISPLAY keys: render_scale, dynamic_res, dyn_min, particles, frame_cap.
 void world_graphics_set(const char* key, int value);       // display keys only (a lighting key is ignored)
