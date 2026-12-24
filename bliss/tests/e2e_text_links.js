@@ -5,7 +5,8 @@
 //   3. a click on a link whose value is not http(s) (javascript:, a game action) opens nothing, and the game still hears it
 //      (its value is the last link clicked);
 //   4. a press on a link released off it opens nothing.
-// Every wait is on a condition, never on a clock.
+// Every wait is on a condition, never on a clock. The editor's UI is drawn on #viewport, over the 3D view's #glview: the
+// cursor and the pointer's position are that canvas's.
 'use strict';
 const { chromium } = require('playwright');
 const { BASE } = require('./lib/env.js');
@@ -52,7 +53,7 @@ const { login } = require('./lib/login.js');
   await page.click('#play-btn');
   await until(() => Module._bliss_authoring() === 0, null, 'Play');
   await frames(3);
-  const origin = await page.evaluate(() => { const r = document.querySelector('canvas').getBoundingClientRect(); return [r.left, r.top]; });
+  const origin = await page.evaluate(() => { const r = document.getElementById('viewport').getBoundingClientRect(); return [r.left, r.top]; });
   // where each link is: scanned with the engine's own hover (the layout's fonts are this page's)
   const spots = await page.evaluate(n => {
     const R = [0, 1, 2, 3].map(k => Module._bliss_ui_rect(n, k));
@@ -71,9 +72,9 @@ const { login } = require('./lib/login.js');
 
   // 1. hover: the engine says so, and the cursor is a pointer
   await page.mouse.move(origin[0] + spots[0][0], origin[1] + spots[0][1]);
-  await until(n => Module._bliss_ui_link_hovered() === n && document.querySelector('canvas').style.cursor === 'pointer', node, 'the link hovered with a pointer cursor');
+  await until(n => Module._bliss_ui_link_hovered() === n && document.getElementById('viewport').style.cursor === 'pointer', node, 'the link hovered with a pointer cursor');
   await page.mouse.move(origin[0] + 900, origin[1] + 700);
-  await until(() => Module._bliss_ui_link_hovered() === -1 && document.querySelector('canvas').style.cursor !== 'pointer', null, 'the hover to end');
+  await until(() => Module._bliss_ui_link_hovered() === -1 && document.getElementById('viewport').style.cursor !== 'pointer', null, 'the hover to end');
   ok('a link under the pointer is hovered, with a pointer cursor; off it, not');
 
   // 2. a click on the https link: opened once, in a new tab, noopener, from the click
