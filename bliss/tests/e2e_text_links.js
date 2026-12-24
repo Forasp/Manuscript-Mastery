@@ -53,7 +53,10 @@ const { login } = require('./lib/login.js');
   await page.click('#play-btn');
   await until(() => Module._bliss_authoring() === 0, null, 'Play');
   await frames(3);
-  const origin = await page.evaluate(() => { const r = document.getElementById('viewport').getBoundingClientRect(); return [r.left, r.top]; });
+  const origin = await page.evaluate(() => { const r = document.getElementById('viewport').getBoundingClientRect(); return [r.left, r.top, r.width, r.height]; });
+  // a point on the canvas away from every link: its bottom-right corner, below the text (the node ends 360 px above the
+  // canvas's bottom). On the canvas, so the move is the canvas's own pointer event (off it, nothing ends the hover)
+  const away = [origin[0] + origin[2] - 20, origin[1] + origin[3] - 20];
   // where each link is: scanned with the engine's own hover (the layout's fonts are this page's)
   const spots = await page.evaluate(n => {
     const R = [0, 1, 2, 3].map(k => Module._bliss_ui_rect(n, k));
@@ -73,7 +76,7 @@ const { login } = require('./lib/login.js');
   // 1. hover: the engine says so, and the cursor is a pointer
   await page.mouse.move(origin[0] + spots[0][0], origin[1] + spots[0][1]);
   await until(n => Module._bliss_ui_link_hovered() === n && document.getElementById('viewport').style.cursor === 'pointer', node, 'the link hovered with a pointer cursor');
-  await page.mouse.move(origin[0] + 900, origin[1] + 700);
+  await page.mouse.move(away[0], away[1]);
   await until(() => Module._bliss_ui_link_hovered() === -1 && document.getElementById('viewport').style.cursor !== 'pointer', null, 'the hover to end');
   ok('a link under the pointer is hovered, with a pointer cursor; off it, not');
 
@@ -98,7 +101,7 @@ const { login } = require('./lib/login.js');
   // 4. pressed on a link, released off it: nothing
   await page.mouse.move(origin[0] + spots[0][0], origin[1] + spots[0][1]);
   await page.mouse.down();
-  await page.mouse.move(origin[0] + 900, origin[1] + 700);
+  await page.mouse.move(away[0], away[1]);
   await page.mouse.up();
   if (await page.evaluate(() => window.__opened.length) !== 1) fail('a press released off the link opened it');
   ok('a press released off the link opens nothing');
