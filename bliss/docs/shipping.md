@@ -69,8 +69,9 @@ else that uses the network can hold one with `BlissDownloads.slot(url, priority)
   the queue if it is waiting and frees its slot if it is in flight.
 - `BlissDownloads.stats()`: `inFlight`, `peak`, `queued` and the in-flight requests by source at the peak.
   With `?dllog=1` (or `window.BLISS_DOWNLOAD_LOG = true` before the page loads), `entries()` lists every
-  request with its queued, started and ended times, source, priority, status, bytes and whether it repeated
-  an earlier one. `tests/e2e_boot.js` fails if the pool's peak passes 64, cross-checks it against the
+  request with its queued, started and ended times, source, priority, status and bytes. A request that
+  repeats an earlier one counts as a `retry` if that one failed, else as a `duplicate` (a caller asking
+  again for a file it already has). `tests/e2e_boot.js` fails if the pool's peak passes 64, cross-checks it against the
   network's own count, and names every request the network saw outside the pool.
 
 ## Room by room

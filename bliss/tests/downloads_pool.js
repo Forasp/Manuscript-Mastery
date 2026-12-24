@@ -144,7 +144,12 @@ function makePage(extra) {
     fetch('http://h/r'); await ticks();
     ok(D.stats().inFlight === 64 && D.stats().queued === 1, 'the retry waits behind the full pool (no extra slot)');
     net.answer('http://h/fill/0', 500); await ticks();
-    ok(net.started[net.started.length - 1] === 'http://h/r' && D.stats().repeats === 1, 'it starts in the freed slot, counted as a repeat');
+    ok(net.started[net.started.length - 1] === 'http://h/r' && D.stats().retries === 1 && D.stats().duplicates === 0, 'it starts in the freed slot, counted as a retry');
+    // the same file asked for again after it came: a duplicate, not a retry
+    const { D: D3, fetch: f3, net: n3 } = makePage();
+    const g1 = f3('http://h/dup'); await ticks(); n3.answer('http://h/dup', 200, 'a'); await (await g1).arrayBuffer(); await ticks();
+    f3('http://h/dup'); await ticks();
+    ok(D3.stats().duplicates === 1 && D3.stats().retries === 0, 'a file asked for again after it came: a duplicate');
   }
 
   // 6. A BODY NOBODY READS frees its slot after the unread time, counted

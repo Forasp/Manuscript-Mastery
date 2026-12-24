@@ -20,7 +20,8 @@
 //
 // stats(): inFlight, peak, queued, and the in-flight requests by source at the peak; with the log on (?dllog=1,
 // window.BLISS_DOWNLOAD_LOG, or log(true)), entries() lists every request: queued, started and ended times, its
-// source, priority, status, bytes and whether it repeated an earlier request (a retry).
+// source, priority, status, bytes, and whether it repeated an earlier request: a retry (the earlier one failed) or
+// a duplicate (it had succeeded, or was still under way).
 (function () {
   'use strict';
   if (typeof window === 'undefined' || window.BlissDownloads) return;           // once, however many pages include it
@@ -34,8 +35,11 @@
   const active = new Set();
   let seq = 0;
   const st = { inFlight: 0, peak: 0, peakAt: 0, peakQueued: 0, peakBySource: {}, queued: 0, maxQueued: 0,
-               started: 0, finished: 0, failed: 0, aborted: 0, unread: 0, repeats: 0, direct: 0 };
-  const tries = new Map();                              // a request's key -> times started (a repeat: a retry)
+               started: 0, finished: 0, failed: 0, aborted: 0, unread: 0, retries: 0, duplicates: 0, direct: 0 };
+  // a request's key -> { n: times started, bad: whether the last one to end failed }. A repeat of one that failed or
+  // was aborted is a RETRY; a repeat of one that succeeded, or is still under way, is a DUPLICATE (a caller asking
+  // again for what it already has: a cache to add, not a fault of the network)
+  const tries = new Map();
   let logOn = false;
   try { logOn = !!window.BLISS_DOWNLOAD_LOG || /[?&]dllog=1\b/.test(location.search); } catch (e) {}
   const log = [];
@@ -79,8 +83,9 @@
     active.add(it);
     st.inFlight = active.size; st.started++;
     it.ts = now();
-    const n = (tries.get(it.key) || 0) + 1; tries.set(it.key, n);
-    if (n > 1) { it.repeat = n - 1; st.repeats++; }
+    const t = tries.get(it.key) || { n: 0, bad: false };
+    t.n++; tries.set(it.key, t);
+    if (t.n > 1) { it.repeat = t.n - 1; if (t.bad) { it.retry = true; st.retries++; } else st.duplicates++; }
     if (st.inFlight > st.peak) {
       st.peak = st.inFlight; st.peakAt = Math.round(it.ts); st.peakQueued = queue.length;
       const by = {};
@@ -88,7 +93,7 @@
       st.peakBySource = by;
     }
     if (logOn && log.length < LOG_MAX) log.push(it.rec = { id: it.id, url: it.url, src: it.src, prio: it.prio,
-      tq: Math.round(it.tq), ts: Math.round(it.ts), te: null, status: null, bytes: 0, repeat: it.repeat || 0 });
+      tq: Math.round(it.tq), ts: Math.round(it.ts), te: null, status: null, bytes: 0, repeat: it.repeat || 0, retry: !!it.retry });
     it.go();
   }
   function release(it, how) {
@@ -99,6 +104,7 @@
     st.inFlight = active.size;
     if (how === 'failed') st.failed++; else if (how === 'aborted') st.aborted++; else st.finished++;
     if (how === 'unread') st.unread++;
+    const t = tries.get(it.key); if (t) t.bad = how === 'failed' || how === 'aborted';
     if (it.rec) { it.rec.te = Math.round(now()); it.rec.end = how; it.rec.bytes = it.bytes || 0; }
     pump();
   }

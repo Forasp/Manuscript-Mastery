@@ -376,7 +376,7 @@ async function gateChecks(browser, base) {
       const s = dl.s;
       if (s.peak > MAX_INFLIGHT) r.fail(`the downloads pool had ${s.peak} in flight at once (more than ${MAX_INFLIGHT})`);
       else r.ok(`the downloads pool: at most ${s.peak} of ${s.max} in flight (at ${s.peakAt} ms: ${by(s.peakBySource)}; ` +
-                `${s.peakQueued} waiting then, ${s.maxQueued} at most); ${s.started} started, ${s.repeats} repeats (retries), ` +
+                `${s.peakQueued} waiting then, ${s.maxQueued} at most); ${s.started} started, ${s.retries} retries, ${s.duplicates} duplicates (a file asked for again), ` +
                 `${s.failed} failed, ${s.aborted} aborted, ${s.unread} bodies unread, ${s.direct} local`);
       // a body unread past its time frees its slot while the network may still be sending it: each one named, so a
       // network count over the pool's is explained, not silent
