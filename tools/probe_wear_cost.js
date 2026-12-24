@@ -42,7 +42,11 @@ const VIEWS = JSON.parse(arg('--views', 'null')) || [
   const errors = [];
   const rows = [];
   try {
-    const page = await (await browser.newContext({ viewport: { width: 1920, height: 1080 }, deviceScaleFactor: DPR })).newPage();
+    const ctx = await browser.newContext({ viewport: { width: 1920, height: 1080 }, deviceScaleFactor: DPR });
+    // straight into a game, past the title screen, as the game's own e2e tests do (tests/lib/e2e_game.js): otherwise the
+    // keeper's poses move nothing on screen and every view is the title's camera
+    await ctx.addInitScript(() => { try { localStorage.setItem('bliss:persist:mm.title', 'skip'); } catch (e) {} });
+    const page = await ctx.newPage();
     page.on('pageerror', e => errors.push('pageerror: ' + e.message));
     page.on('console', m => { if (m.type() === 'error' || /WGSL|pipeline|shader|advanced lighting unavailable/i.test(m.text())) errors.push(m.type() + ': ' + m.text()); });
     await page.goto(BASE + '/game.html?nolock=1');
@@ -59,6 +63,14 @@ const VIEWS = JSON.parse(arg('--views', 'null')) || [
       return -1;
     });
     if (pl < 0) throw new Error('no Librarian');
+    // the view must move with the keeper: a pose that changes nothing on screen (the title camera) is a failed probe
+    await page.evaluate(e => Module._bliss_object_set_pos_milli(e, 8000000, 0, -5500), pl);
+    await page.waitForTimeout(1500);
+    const shot0 = await page.screenshot();
+    await page.evaluate(e => Module._bliss_object_set_pos_milli(e, 7996000, 0, -3750), pl);
+    await page.waitForTimeout(1500);
+    const shot1 = await page.screenshot();
+    if (shot0.equals(shot1)) throw new Error('two poses drew the same picture: the view does not follow the keeper (still on the title screen?)');
     // the GPU timing hook (this page's own: the game's dynamic-resolution hook is replaced while it runs)
     await page.evaluate(() => {
       window.__gpu = [];
