@@ -56,7 +56,7 @@ def scratches(n, rng, count):
     for _ in range(count):
         cx, cy = centres[rng.integers(len(centres))] + rng.normal(0, n * 0.08, 2)
         ang = rng.normal(0.0, 0.45) + (np.pi / 2 if rng.random() < 0.12 else 0.0)
-        length = rng.uniform(n * 0.01, n * 0.06)
+        length = rng.uniform(n * 0.02, n * 0.11)
         val = rng.uniform(0.45, 1.0)
         steps = int(length * 1.5) + 1
         for t in np.linspace(0, 1, steps):
@@ -79,10 +79,10 @@ def main():
     n = a.size
     rng = np.random.default_rng(a.seed)
     grime = norm(fbm(n, 4, rng, 6))
-    marks = scratches(n, rng, int(1400 * (n / 1024) ** 2))
+    marks = scratches(n, rng, int(900 * (n / 1024) ** 2))
     stains = norm(fbm(n, 6, rng, 5, 0.6))
     stains = np.clip((stains - 0.55) * 2.6, 0, 1) ** 1.3          # sparse patches
-    chips = norm(fbm(n, 32, rng, 3, 0.7))
+    chips = norm(fbm(n, 16, rng, 4, 0.6))
     rgba = np.stack([grime, marks, stains, chips], -1)
     Image.fromarray((rgba * 255 + 0.5).astype(np.uint8), 'RGBA').save(a.out, optimize=True)
     print(f'wear mask: {a.out} ({n} x {n}, seed {a.seed})')

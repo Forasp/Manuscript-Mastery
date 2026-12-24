@@ -25,5 +25,17 @@
   ],
   "wrap": "repeat",
   "source": "Reaction Mass: a dark grille-and-panel ceiling grid, a few panels lit, no markings (Tripo Studio image, art/tools/rm_surfaces.py; tiles every 4 m)",
-  "cast_shadows": true
+  "cast_shadows": true,
+  "wear": {
+    "map": "wear_mask.png",
+    "amount": 0.65,
+    "scale": 3.0,
+    "detail_scale": 1.5,
+    "grime": 0.7,
+    "cavity": 0.9,
+    "stains": 0.45,
+    "drips": 0,
+    "scratches": 0.3,
+    "edges": 0.4
+  }
 }

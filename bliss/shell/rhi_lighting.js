@@ -555,11 +555,11 @@ const BlissLighting = (() => {
         let aoW = select(1.0, textureSampleLevel(aoT, smp, i.pos.xy * F.screen.zw, 0.0).r, F.ao.w > 0.5);
         let cav = clamp((1.0 - ao * aoW) * 1.5, 0.0, 1.0) * M.w5.x;
         let cover = 1.0 - amt;
-        let g = clamp(smoothstep(cover - 0.25, cover + 0.25, wL.r) * M.w1.w + cav * amt, 0.0, 1.0);
-        base = mix(base, M.w1.rgb, g * 0.8);
+        let g = clamp(smoothstep(cover - 0.4, cover + 0.4, wL.r) * M.w1.w + cav * amt, 0.0, 1.0);
+        base = mix(base, M.w1.rgb, g * 0.65);
         rough = mix(rough, M.w4.x, g); metal = metal * (1.0 - 0.6 * g);
         let stn = smoothstep(0.05, 0.6, wL.b) * M.w2.w * amt;
-        base = mix(base, base * M.w2.rgb * 2.2, stn);
+        base = mix(base, M.w2.rgb, stn * 0.75);                   // (laid on, as a rust or water stain is: a multiply only darkened)
         let scr = smoothstep(0.35, 0.7, wS.g) * M.w3.w * clamp(amt * 1.5, 0.0, 1.0);
         let curv = sqrt(dot(dn1, dn1) + dot(dn2, dn2)) * inverseSqrt(max(dot(dp1, dp1) + dot(dp2, dp2), 1e-12));
         let edge = smoothstep(2.0, 20.0, curv) * M.w5.y * amt;
