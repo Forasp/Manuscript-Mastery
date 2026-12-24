@@ -81,14 +81,15 @@ function makePage(extra) {
     fetch('http://h/w/e', { blissPriority: 2 });                          // 2: after c, d; before a, b
     fetch('http://h/w/f', { priority: 'low' });                           // -1: last
     fetch('http://h/w/g', { priority: 'high' });                          // 1: after e, before a
+    fetch('http://h/w/k', { method: 'POST', keepalive: true });           // keepalive: first in line
     await ticks();
     const order = D._queue().map(q => q.url.slice(-1)).join('');
-    ok(order === 'cdegabf', `the waiting order by priority, FIFO among equals: ${order} (want cdegabf)`);
+    ok(order === 'kcdegabf', `the waiting order by priority, FIFO among equals, a keepalive first: ${order} (want kcdegabf)`);
     ok(net.started.length === 64 && D.stats().inFlight === 64, 'no request in flight was pre-empted: still the same 64');
     // a slot frees: the highest waiting goes, never one already running
     net.answer('http://h/fill/7', 500);
     await ticks();
-    ok(net.started[64] === 'http://h/w/c', `a free slot goes to the head: ${net.started[64]}`);
+    ok(net.started[64] === 'http://h/w/k', `a free slot goes to the head: ${net.started[64]}`);
   }
 
   // 3. A SLOT IS HELD UNTIL THE BODY HAS ARRIVED; AN ERROR STATUS AND A BODILESS ONE FREE AT THEIR HEADERS

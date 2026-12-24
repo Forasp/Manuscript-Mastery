@@ -24,6 +24,9 @@
 (function () {
   'use strict';
   if (typeof window === 'undefined' || window.BlissDownloads) return;           // once, however many pages include it
+  // FIRST IN LINE: a keepalive request (one meant to outlive the page) and anything its caller marks TOP wait for the
+  // next free slot ahead of every other waiting request; still within the 64, still pre-empting nothing
+  const TOP = 1e9;
   const MAX = 64, UNREAD_MS = +window.BLISS_DOWNLOAD_UNREAD_MS || 15000;   // (the knob: tests)
   const netFetch = window.fetch.bind(window);
   const now = () => performance.now();
@@ -52,6 +55,7 @@
   function prioOf(init, priority) {
     if (typeof priority === 'number' && isFinite(priority)) return priority;
     if (init && typeof init.blissPriority === 'number' && isFinite(init.blissPriority)) return init.blissPriority;
+    if (init && init.keepalive) return TOP;
     if (init && init.priority === 'high') return 1;
     if (init && init.priority === 'low') return -1;
     return 0;
@@ -180,7 +184,7 @@
   }
   window.fetch = managedFetch;
   window.BlissDownloads = {
-    MAX, fetch: managedFetch, download: managedFetch, slot, imageSrc, stats,
+    MAX, TOP, fetch: managedFetch, download: managedFetch, slot, imageSrc, stats,
     log(on) { logOn = on !== false; return logOn; },
     entries() { return log.slice(); },
     // tests: the queue's order of waiting ids and priorities
