@@ -2271,7 +2271,9 @@ bool mm_frame(double now_ms, float dt) {
         } else if (g_title_notice) {
             // the notice has the keys until Continue (Enter, the pad's A, Esc or B, or a click on Continue); a click on its link is
             // the web shell's (it opens the page in a new tab) and leaves the notice up
-            if (m_ok || m_back || pressed(in, A.pause) || (ui_click >= 0 && ui_click == title_notice_button())) {
+            const int ok = title_notice_button();          // (a click on the button or on its word, a child of it)
+            const bool ok_clicked = ok >= 0 && ui_click >= 0 && (ui_click == ok || game::W_entities().parent(ui_click) == ok);
+            if (m_ok || m_back || pressed(in, A.pause) || ok_clicked) {
                 g_title_notice = false;
                 game::world_persist_set("mm.notice.seen", "1");
             }
