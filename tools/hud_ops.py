@@ -478,7 +478,7 @@ def hud_ops(op, obj, has_rich, has_fonts=False):
     # THE NOTICE (the director, 2026-12-23): over the title on a first visit, until Continue; a dim wash over the title and a card in
     # the middle. "opensource project" is a link the web shell opens in a new tab (src/mm_hud.cpp gives it the house's link style)
     panel('$title_notice', dict(FILL, **col('bg', (0.0, 0.0, 0.0), 0.55), border_a=0, visible=0), parent='$title', name='Title Notice')
-    panel('$title_notice_card', dict(c, offset_l=-d(400), offset_t=-d(250), offset_r=d(400), offset_b=d(250), radius=d(14),
+    panel('$title_notice_card', dict(c, offset_l=-d(400), offset_t=-d(215), offset_r=d(400), offset_b=d(215), radius=d(14),
                                      **col('bg', (0.039, 0.039, 0.055), 0.94), **col('border', BRASS, 0.38), border_w=1),
           parent='$title_notice', name='Title Notice Card')
     ntext('$title_notice_h', 'BEFORE YOU BEGIN', dict(TL, offset_l=d(36), offset_t=d(28), offset_r=d(764), offset_b=d(56), text_size=d(20),
@@ -487,15 +487,15 @@ def hud_ops(op, obj, has_rich, has_fonts=False):
               '<a href="https://github.com/Forasp/Manuscript-Mastery">opensource project</a> built on the Bliss Engine. At present, '
               'most of the art assets are AI Generated; however, we are working over time to replace the remaining AI content with '
               'the work from real humans. We hope you enjoy this game in whatever state you find it.')
-    nbox = dict(TL, offset_l=d(36), offset_t=d(76), offset_r=d(764), offset_b=d(400), text_size=d(24), **col('fg', TXT))
+    nbox = dict(TL, offset_l=d(36), offset_t=d(72), offset_r=d(764), offset_b=d(338), text_size=d(31), **col('fg', TXT))
     if has_rich:
-        op({'op': 'ui.add', 'parent': '$title_notice_card', 'type': 'rich', 'text': notice, 'as': '$title_notice_t',
+        op({'op': 'ui.add', 'parent': '$title_notice_card', 'type': 'rich', 'text': '<p=notice>' + notice, 'as': '$title_notice_t',
             'fields': rect(nbox)})
         op({'op': 'object.set', 'id': '$title_notice_t', 'name': 'Title Notice Text'})
     else:
         ntext('$title_notice_t', notice.replace('<a href="https://github.com/Forasp/Manuscript-Mastery">', '').replace('</a>', ''), nbox,
               parent='$title_notice_card', name='Title Notice Text')
-    panel('$title_notice_ok', dict(TL, offset_l=d(270), offset_t=d(418), offset_r=d(530), offset_b=d(474), radius=d(28),
+    panel('$title_notice_ok', dict(TL, offset_l=d(270), offset_t=d(352), offset_r=d(530), offset_b=d(408), radius=d(28),
                                    **col('bg', BRASS, 0.22), **col('border', BRASS, 1.0), border_w=1),
           parent='$title_notice_card', name='Title Notice Continue')
     ntext('$title_notice_okt', 'Continue', dict(TL, offset_l=0, offset_t=d(14), offset_r=d(260), offset_b=d(46), text_size=d(26),

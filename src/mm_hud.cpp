@@ -1725,6 +1725,7 @@ void hud_frame(int, HudState* h, float dt_ms) {
             make_hit(g_title_notice_ok = find_object("Title Notice Continue"));
             // (a link in the notice: the house's brass, underlined; the web shell opens it in a new tab)
             game::world_ui_text_style("link", "color=#D4B26A u");
+            game::world_ui_text_style("notice", "drop=0 indent=0 after=0 lh=1.3 font=Cormorant");   // (the house serif, as the menus' body)
             for (int k = 0; k < 7; ++k) make_hit(g_title_row_ids[k] = rows[k]);
             for (int k = 0; k < 3; ++k) make_hit(g_title_opt_ids[k] = opt[k]);
             make_hit(g_title_card_id = card);
