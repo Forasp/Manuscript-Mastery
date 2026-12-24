@@ -2213,7 +2213,10 @@ void hud_frame(int, HudState* h, float dt_ms) {
             set_lines(h->reader, body, 64);
         }
     }
-    if (read_close_look(p) >= 0) set_status(h->status, on_pad("[F] step back"));
+    if (read_close_look(p) >= 0) {                         // (its key in the key-badge bar, as a held book's "[F] close")
+        set_status(h->status, "");
+        play::reading_keys(on_pad("[F] step back"));
+    }
     bl.mark("hud.10_reading");
 }
 
