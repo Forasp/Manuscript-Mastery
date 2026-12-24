@@ -7,6 +7,7 @@
 #include <string>
 #include <vector>
 
+#include "../bliss/engine/ui/ui.h"
 #include "../bliss/game/world_api.h"
 #include "mm_menu_frame.h"
 #include "mm_touch.h"
@@ -232,10 +233,17 @@ void draw_centre(const Centre& c) {
 }
 
 // ---- under the room's name: what to do, and the spell chosen ----
-void draw_chips(const float extra[2]) {
+void draw_chips(const float extra[3]) {
     const float x = 46.f - extra[0];
     float y = 276.f - extra[1];
     if (g_pill_foot >= 0.f) y = std::fmax(y, g_pill_foot + 12.f);   // (a narrow screen: under the pill that stands under the band)
+    {   // (and under the room's role chips, which a small screen's text floor makes taller: the task line stood against them)
+        static int chip = -1, stamp = -1;
+        if (stamp != hud_stamp()) { stamp = hud_stamp(); chip = find_object("HUD Room Chip 0"); }
+        float r[4];
+        if (chip >= 0 && game::world_ui_get(chip, bliss::UIF_VISIBLE) > 0.5f && game::world_ui_rect(chip, r) && r[3] > 0.f)
+            y = std::fmax(y, (r[1] + r[3]) / extra[2] - extra[1] + 14.f);
+    }
     if (!g_goal.empty()) {
         constexpr float SIZE = 21.f, LINE = 25.6f, MOST = 430.f;
         const float cw = g_goal_count.empty() ? 0.f : 14.f + width_of(g_goal_count.c_str(), 20.f);

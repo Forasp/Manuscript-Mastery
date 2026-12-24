@@ -1238,6 +1238,7 @@ void hud_frame(int, HudState* h, float dt_ms) {
         enum { N_MENU, N_ALM, N_DIAL, N_HAND, N_MARK, N_RNAME, N_RFILL, N_RPROG, N_PERIOD, N_CLOCK, N_DATE, N_RUN, N_PAUSED,
                N_DIFF, N_DIFF_T, N_PAUSE, N_PCARD, N_PTITLE, N_CONTROLS, N_DIV, N_COUNT };
         static int med[6], med_g[6], chip[4], chip_t[4], res[5], res_i[5], res_t[5], res_g[5], pbtn[7], pbtn_t[7];
+        static float res_top[5], res_high[5];                       // the counters' authored tops and heights
         static int res_l[5], alm_edge = -1, med_ring[6];          // round 2 (art-ui's): the counters' words, the almanac's edge, the rings
         static int stamp = -1;
         const int st = hud_stamp();
@@ -1423,6 +1424,31 @@ void hud_frame(int, HudState* h, float dt_ms) {
                     ui(N(N_RUN), bliss::UIF_OFFSET_R, edge + dw + 6.f); ui(N(N_RUN), bliss::UIF_OFFSET_L, -edge - dw - 6.f - rw);
                     ui(N(N_PAUSED), bliss::UIF_OFFSET_R, edge + dw + 10.f + rw); ui(N(N_PAUSED), bliss::UIF_OFFSET_L, -edge - dw - 10.f - rw - pw);
                     ui(N(N_PAUSED), bliss::UIF_OFFSET_B, -(top + 18.f * gc));
+                    // THE COUNTERS UNDER THE RUN LINE (a phone on its side at a large UI scale): grown, the difficulty chip ran down over
+                    // the counters' row. The row keeps its authored place while the chip ends above it, and else stands 6 px under it
+                    static int res_stamp = -1;
+                    if (res_stamp != stamp) {
+                        res_stamp = stamp;
+                        for (int k = 0; k < 5; ++k) if (res[k] >= 0) {
+                            res_top[k] = game::world_ui_get(res[k], bliss::UIF_OFFSET_T);
+                            res_high[k] = -game::world_ui_get(res[k], bliss::UIF_OFFSET_B) - res_top[k];   // (the bottom is measured inward)
+                        }
+                    }
+                    float under = top + 18.f * gc + 6.f;
+                    // ...and where the row reaches left over the room's role chips (a narrow screen at UI scale 2), under them too
+                    float rr[4];
+                    if (res[0] >= 0 && res_high[0] > 0.f && game::world_ui_rect(res[0], rr) && rr[3] > 0.f) {
+                        const float per = rr[3] / res_high[0];
+                        for (int k = 0; k < 4; ++k) {
+                            float cr[4];
+                            if (chip[k] < 0 || game::world_ui_get(chip[k], bliss::UIF_VISIBLE) < 0.5f || !game::world_ui_rect(chip[k], cr)) continue;
+                            if (rr[0] < cr[0] + cr[2] + 8.f) under = std::fmax(under, (cr[1] + cr[3]) / per + 6.f);
+                        }
+                    }
+                    for (int k = 0; k < 5; ++k) if (res[k] >= 0) {
+                        const float t = std::fmax(res_top[k], under);
+                        ui(res[k], bliss::UIF_OFFSET_T, t); ui(res[k], bliss::UIF_OFFSET_B, -(t + res_high[k]));
+                    }
                 }
             }
             // the resources: teja, pamor, candle, lamp oil, renown
@@ -1432,6 +1458,21 @@ void hud_frame(int, HudState* h, float dt_ms) {
                 static int gain_gen = -1;                          // (a save loaded, a new run: its balances are no gain)
                 if (gain_gen != g_hands_scene_gen) { gain_gen = g_hands_scene_gen; hud_gains_forget(); }
                 const bool begun = rlib && rlib->tick_count > game::world_sim_hz() / 2;      // (a new game's first stores are no gain)
+                // (a small screen's text floor draws the counters larger than their boxes were made for, and "1 CANDLE" ran into
+                //  "1 LAMP OIL": where any count and its word no longer fit in its box, every word goes, and the icons say which is which)
+                // (measuring the words did not hold: the page draws them in small capitals, wider than they measure. So the rule is
+                //  the floor's: where it draws the counters' words larger than authored -- a phone, or a large UI scale on a short
+                //  screen -- the words go)
+                bool words = true;
+#if defined(MM_HAVE_TEXT_FLOOR)
+                {
+                    const float fl = std::fmax(game::world_ui_min_text_floor(), game::world_ui_min_text_px());
+                    // (CSS px per reference px from a counter's own box, 26 tall as authored: the HUD's parent is no UI node to measure)
+                    float rr[4];
+                    if (fl > 0.f && res[0] >= 0 && res_high[0] > 0.f && game::world_ui_rect(res[0], rr) && rr[3] > 0.f)
+                        words = 900.f / 1080.f * 17.f * rr[3] / res_high[0] >= fl * 0.98f;
+                }
+#endif
                 for (int k = 0; k < 5; ++k) {
                     const int key = ledger_key(cat.ledger, RESOURCES[k]);
                     const i32 have = key >= 0 ? ledger_balance(key) : 0;
@@ -1439,8 +1480,10 @@ void hud_frame(int, HudState* h, float dt_ms) {
                     if (res_l[k] >= 0) {                               // (round 2, art-ui's: the count, then its word just after it)
                         std::snprintf(t, sizeof(t), "%d", int(have));
                         set_text(res_t[k], t);
-                        set_text(res_l[k], k == 3 ? "lamp oil" : RESOURCES[k]);
-                        game::world_ui_set(res_l[k], bliss::UIF_OFFSET_L, 24.f + menu::width_of(t, 900.f / 1080.f * 17.f, menu::DISPLAY) + 6.f);
+                        const char* word = k == 3 ? "lamp oil" : RESOURCES[k];
+                        set_text(res_l[k], word);
+                        game::world_ui_set(res_l[k], bliss::UIF_OFFSET_L, 24.f + std::fmax(game::world_ui_text_width(res_t[k]), menu::width_of(t, 900.f / 1080.f * 17.f, menu::DISPLAY)) + 6.f);
+                        game::world_ui_set(res_l[k], bliss::UIF_VISIBLE, words ? 1.f : 0.f);
                     } else {
                         std::snprintf(t, sizeof(t), "%d  %s", int(have), k == 3 ? "lamp oil" : RESOURCES[k]);
                         set_text(res_t[k], t);
@@ -1697,7 +1740,7 @@ void hud_frame(int, HudState* h, float dt_ms) {
     //      panel-texts title_menu): rows idle, chosen (accent fill, full border) or locked (43 % text, its note) ----
     {
         static int root = -2, stamp = -1;
-        static int rows[7], row_t[7], row_n[7], card = -1, opt[3], opt_n[3], opt_l[3], cred = -1, cred_body = -1, card_note = -1, card_warn[2] = { -1, -1 };
+        static int rows[7], row_t[7], row_n[7], card = -1, opt[3], opt_n[3], opt_l[3], cred = -1, cred_body = -1, card_note = -1, card_warn[2] = { -1, -1 }, logo = -1;
         static bool shown = false, texts = false;
         const int st = hud_stamp();
         if (root == -2 || st != stamp) {
@@ -1723,6 +1766,10 @@ void hud_frame(int, HudState* h, float dt_ms) {
             // THE CARD, WIDER than the scene has it (Easy's and Normal's lines ran past its edge), and under its note two lines of
             // room for the warning that a save will be replaced. Canvas units; right and bottom are measured inward, so negated
             card_warn[0] = card_warn[1] = -1;
+            // the name's lockup: the title's picture at its top left (slice.bscene's unnamed "Panel" at 53.3, 58.3)
+            logo = -1;
+            if (root >= 0) for (int c = game::W_entities().first_child(root); c >= 0 && game::W_entities().is_object(c); c = game::W_entities().next_sibling(c))
+                if (std::fabs(game::world_ui_get(c, bliss::UIF_OFFSET_L) - 53.3f) < 0.5f && std::fabs(game::world_ui_get(c, bliss::UIF_OFFSET_T) - 58.3f) < 0.5f) { logo = c; break; }
             if (card >= 0) {
                 constexpr float W = 700.f / 1.2f;              // (the scene's: 560)
                 auto right = [](int e, float x) { if (e >= 0) game::world_ui_set(e, bliss::UIF_OFFSET_R, -x); };
@@ -1868,11 +1915,70 @@ void hud_frame(int, HudState* h, float dt_ms) {
                 rgb(row_t[k], bliss::UIF_FG_R, opened ? ink : txt, en ? 1.f : 0.43f);
             }
             if (card >= 0) game::world_ui_set(card, bliss::UIF_VISIBLE, cs >= 0 ? 1.f : 0.f);
-            if (card >= 0 && cs >= 0) {
-                // (one save is kept, and only the player's own press writes it: a new game's first save takes the old one's place)
-                const bool kept = game::world_file_size("mm/quick.sav") > 0;
-                game::world_ui_set(card, bliss::UIF_OFFSET_B, -(490.f + (kept ? 432.f : 372.f)) / 1.2f);
+            // (one save is kept, and only the player's own press writes it: a new game's first save takes the old one's place)
+            const bool kept = card >= 0 && cs >= 0 && game::world_file_size("mm/quick.sav") > 0;
+            if (card >= 0 && cs >= 0)
                 for (const int e : card_warn) if (e >= 0) game::world_ui_set(e, bliss::UIF_VISIBLE, kept ? 1.f : 0.f);
+            // THE TITLE ON A SHORT SCREEN (a phone on its side, or a large UI scale): the canvas shows 900 reference px of height
+            // at UI scale 1, and 900 / scale above it, so at 1.6 the rows ran past the bottom and the difficulty card's options
+            // with them -- a new game could not be begun. What the screen shows is measured (New Game's row, 46.7 px tall, against
+            // the title's full-screen rect); the rows, the card and the credits keep their places while they fit, and else move
+            // up (and the rows close up) and in from the right, never past a 24 px margin
+            {
+                float rb[4] = {}, tb[4] = {};
+                constexpr float ROW_H = 46.7f, STEP = 58.33f, TOP = 358.3f, M = 24.f;
+                if (rows[1] >= 0 && game::world_ui_rect(rows[1], rb) && game::world_ui_rect(root, tb) && rb[3] > 1.f) {
+                    const float per = rb[3] / ROW_H, Hr = tb[3] / per, Wr = tb[2] / per;
+                    int vis[7], n = 0;
+                    for (int k = 0; k < 6; ++k) if (rows[k] >= 0 && (k != 3 || coop_offered())) vis[n++] = k;
+                    // the name's lockup above them (authored 840 x 252 at 58.3 down, 48 over the rows): when the rows do not fit
+                    // under it, it stands at the top margin and grows smaller (its picture keeps its shape: the box keeps its own),
+                    // down to 96 tall; the rows close up to make room for that much, and only past it does the lockup shrink more
+                    constexpr float LOGO_W = 840.f, LOGO_H = 252.f, LOGO_T = 58.3f, LOGO_MIN = 96.f, GAP = 14.f;
+                    auto block = [&](float s) { return s * float(n > 0 ? n - 1 : 0) + ROW_H; };
+                    float top = TOP, step = STEP, lh = LOGO_H, lt = LOGO_T;
+                    if (top + block(step) + M > Hr) {
+                        lt = M;
+                        lh = Hr - M - block(step) - GAP - lt;
+                        if (lh < LOGO_MIN && n > 1) {
+                            step = std::fmax(ROW_H + 4.f, (Hr - M - GAP - lt - LOGO_MIN - ROW_H) / float(n - 1));
+                            lh = Hr - M - block(step) - GAP - lt;
+                        }
+                        lh = std::fmin(LOGO_H, lh);
+                        top = (lh > 40.f ? lt + lh + GAP : M);
+                    }
+                    lh = std::fmin(lh, (Wr - 53.3f - M) * LOGO_H / LOGO_W);   // (and no wider than the screen: a window held upright)
+                    if (logo >= 0) {
+                        const bool on = lh > 40.f;
+                        const float w = LOGO_W * std::fmax(lh, 1.f) / LOGO_H;
+                        game::world_ui_set(logo, bliss::UIF_VISIBLE, on ? 1.f : 0.f);
+                        game::world_ui_set(logo, bliss::UIF_OFFSET_T, lt);
+                        game::world_ui_set(logo, bliss::UIF_OFFSET_B, -(lt + std::fmax(lh, 1.f)));
+                        game::world_ui_set(logo, bliss::UIF_OFFSET_R, -(53.3f + w));
+                    }
+                    for (int i = 0; i < n; ++i) {
+                        const float t = top + step * float(i);
+                        game::world_ui_set(rows[vis[i]], bliss::UIF_OFFSET_T, t);
+                        game::world_ui_set(rows[vis[i]], bliss::UIF_OFFSET_B, -(t + ROW_H));
+                    }
+                    // (a window held upright, narrower than a row: the rows end at the margin, and the notes beside them -- "after an
+                    //  ending is tried", "Day 3 · Autumn" -- would run off the edge or over the row's name, so they are not shown)
+                    const bool room = Wr - M >= 566.7f;
+                    for (int k = 0; k < 7; ++k) {
+                        if (rows[k] >= 0) game::world_ui_set(rows[k], bliss::UIF_OFFSET_R, -(room ? 566.7f : std::fmax(300.f, Wr - M)));
+                        if (row_n[k] >= 0) game::world_ui_set(row_n[k], bliss::UIF_VISIBLE, room ? 1.f : 0.f);
+                    }
+                    // a panel at (x, y) w x h as authored, brought on screen: up, then in from the right
+                    auto place = [&](int e, float x, float y, float w, float h) {
+                        if (e < 0) return;
+                        x = std::fmax(M, std::fmin(x, Wr - M - w));
+                        y = std::fmax(M, std::fmin(y, Hr - M - h));
+                        game::world_ui_set(e, bliss::UIF_OFFSET_L, x); game::world_ui_set(e, bliss::UIF_OFFSET_R, -(x + w));
+                        game::world_ui_set(e, bliss::UIF_OFFSET_T, y); game::world_ui_set(e, bliss::UIF_OFFSET_B, -(y + h));
+                    };
+                    place(card, 600.f, 490.f / 1.2f, 720.f / 1.2f + 700.f / 1.2f - 600.f, (kept ? 432.f : 372.f) / 1.2f);
+                    place(cred, 600.f, 250.f, 633.3f, 533.3f);
+                }
             }
             for (int k = 0; k < 3; ++k) {
                 rgb(opt[k], bliss::UIF_BG_R, acc, k == cs ? 0.22f : 0.f);
