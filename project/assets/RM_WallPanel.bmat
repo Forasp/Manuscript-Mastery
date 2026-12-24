@@ -5,10 +5,10 @@
     1.0,
     1.0
   ],
-  "base_map": "KIT_MM_rm_ribbed_c_base.jpg",
-  "normal_map": "KIT_MM_rm_ribbed_c_normal.png",
+  "base_map": "KIT_MM_rm_wallpanel_base.jpg",
+  "normal_map": "KIT_MM_rm_wallpanel_normal.png",
   "normal_scale": 1.0,
-  "orm_map": "KIT_MM_rm_ribbed_c_orm.png",
+  "orm_map": "KIT_MM_rm_wallpanel_orm.png",
   "roughness": 1.0,
   "metallic": 1.0,
   "occlusion_strength": 1.0,
@@ -24,6 +24,6 @@
     0.5
   ],
   "wrap": "repeat",
-  "source": "Reaction Mass: the ribbed ceiling (Tripo Studio images, art/tools/rm_surfaces.py; tiles every 4 m), variant c",
+  "source": "Reaction Mass: worn, aged alloy hull panels with stencilled markings (Tripo Studio image, art/tools/rm_surfaces.py; tiles every 4 m)",
   "cast_shadows": true
 }

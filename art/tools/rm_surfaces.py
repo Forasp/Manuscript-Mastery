@@ -26,10 +26,15 @@ N, NM = 1024, 512                    # base 1024; the normal and ORM at 512
 BAND = 112
 # surface -> (its map name, the sources in variant order a b c (the deck has one: its sources' diamonds and plate joints differ), flatten, normal strength, rough lo-hi, metal (paint, bare))
 SURF = {
-    'concrete': ('rm_concrete', ['concrete2_0', 'concrete2_1', 'concrete2_3'], 0.55, 2.5, (0.7, 0.95), (0.0, 0.0)),
+    'concrete': ('rm_concrete', ['concrete2_0'], 0.55, 2.5, (0.7, 0.95), (0.0, 0.0)),
     'deckplate': ('rm_deckplate', ['deckplate_1'], 0.8, 3.0, (0.3, 0.85), (0.65, 0.65)),
-    'ribbed': ('rm_ribbed', ['ribbed_0', 'ribbed_1', 'ribbed_3'], 0.5, 3.5, (0.45, 0.9), (0.5, 0.5)),
+    'ribbed': ('rm_ribbed', ['ribbed_0'], 0.5, 3.5, (0.45, 0.9), (0.5, 0.5)),
     'gunmetal': ('rm_gunmetal', ['gunmetal_1', 'gunmetal_2', 'gunmetal_3'], 0.5, 2.0, (0.4, 0.85), (0.35, 0.95)),
+    # (concrete and ribbed keep variant a only: the buttress wears them; the room's walls and ceiling no longer do)
+    # (2026-12-23: worn, aged future tech in place of the concrete and the ribbed ceiling: stencilled alloy hull panels on the
+    #  walls, a dark grille grid with lit panels overhead)
+    'wallpanel': ('rm_wallpanel', ['wallpanel_0'], 0.55, 2.5, (0.45, 0.9), (0.3, 0.9)),
+    'ceilgrille': ('rm_ceilgrille', ['ceilgrille_0'], 0.5, 3.0, (0.4, 0.85), (0.45, 0.9)),
 }
 
 

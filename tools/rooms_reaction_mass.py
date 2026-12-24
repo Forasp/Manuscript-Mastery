@@ -46,7 +46,7 @@ CASE_SHIFT = 0.15
 WEARS = ['', '_Worn', '_Clean']   # art's three wears (as made, heavily worn, near-pristine): materials on a piece's main part, its other parts keep their own
 FRAME = 'SM_RM_PortraitFrame_T'
 PEDESTAL = 'SM_RM_Pedestal_T'
-L_WING, RUNNER_OFF = 7.0, 0.58   # a wing's length; a runner's middle from the aisle's (the walkway's edge: the banks lie outside it)
+L_WING = 7.0                      # a wing's length
 TABLE = {v['id']: v for v in json.load(open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'art', 'layouts',
                                                          'reaction-mass-volumes.json'), encoding='utf-8'))['volumes']}
 WING_DIR = {k: (math.cos(math.radians(a)), math.sin(math.radians(a))) for k, a in ((1, 180), (2, 135), (3, 90), (4, 45), (5, 0))}   # a part's wing, out from the hub
@@ -56,19 +56,21 @@ CEILING = 6.0                     # the wings' and hub's ceiling (layout z)
 # the wing's character (by the layout note's first word) -> its image (None: Fallen, no painting yet)
 PORTRAITS = {'Baldr': 'Baldr', 'Skadi': 'Skadi', 'Loki': 'Loki', 'Mimir': 'Mimir', 'Fallen': None}
 RESTYLE = {
-    'SM_Wall_Plaster_4m_6': {'mr': {'material': ['RM_Concrete', 'RM_Concrete_B_M', 'RM_Concrete_C', 'RM_Concrete_M', 'RM_Concrete_B', 'RM_Concrete_C_M']}},
-    'SM_Wall_Plaster_2m_Tall': {'mr': {'material': ['RM_Concrete', 'RM_Concrete_B_M', 'RM_Concrete_C', 'RM_Concrete_M', 'RM_Concrete_B', 'RM_Concrete_C_M']}},  # a list: one per piece, by place; each next to the
-    # last differs in variant and in mirror (_M: the tile's other half, flipped left to right)
+    # (2026-12-23, the author: worn, aged future tech, not concrete: stencilled alloy hull panels, one 4 m tile)
+    'SM_Wall_Plaster_4m_6': {'mr': {'material': 'RM_WallPanel'}},
+    'SM_Wall_Plaster_2m_Tall': {'mr': {'material': 'RM_WallPanel'}},
     # THE DOOR'S WALL. Its leaves are no part of their own: they are flat panels in the wall's main part (x +-1.2, 0 to 3.4 m, 13 cm
     # out), so they take the wall's concrete whatever the other parts wear (fp-tests' picture of #288: a door that read as wall).
     # way_out() hangs two real leaves over them. Part 1 is the panelling beside it, 2 the surround and its lintel, 3 the house's
     # strap hinges and 4 its name plate (both left out: the hinges would come through the leaves, the sign takes the plate's place)
-    'SM_Wall_Portal_P1_4m': {'mr': {'material': 'RM_Concrete'}, 'part_mr': {'SM_Wall_Portal_P1_4m-1': {'material': 'RM_Gunmetal'},
+    # (part 1, the house's wainscot beside the surround, is left out too: in gunmetal it stood 0.25 m past the surround either side
+    #  as two blocks against the plain walls, the author's v0.1.31 picture)
+    'SM_Wall_Portal_P1_4m': {'mr': {'material': 'RM_WallPanel'}, 'part_mr': {'SM_Wall_Portal_P1_4m-1': {'visible': 0},
                                                                              'SM_Wall_Portal_P1_4m-2': {'material': 'RM_Gunmetal'},
                                                                              'SM_Wall_Portal_P1_4m-3': {'visible': 0},
                                                                              'SM_Wall_Portal_P1_4m-4': {'visible': 0}}},
     'SM_Floor_Stone_4m': {'mr': {'material': 'RM_DeckPlate'}},      # one deck: the variants' diamonds and plate joints never lined up
-    'SM_Ceiling_Limewash_4m': {'mr': {'material': ['RM_CeilingPanel', 'RM_CeilingPanel_B', 'RM_CeilingPanel_C']}},
+    'SM_Ceiling_Limewash_4m': {'mr': {'material': 'RM_CeilingGrille'}},     # (2026-12-23: a dark grille grid, lit panels among it)
 }
 
 def worn(mesh, wear):
@@ -199,18 +201,20 @@ def build(S, R, bays, slots, books, special):
         # seated on the slope's middle stood inside it -- out of sight from everywhere): the plinth, the column, and the top's
         # slab to just under the slope's middle; the mess keeps off it as off any piece
         ped = R.piece(PEDESTAL, 'The Pedestal', lpos, lyaw, colliders=False)
-        for nm_, y0, y1, hx, z0, z1 in (('Plinth', 0.0, 0.22, 0.68, -0.68, 0.68), ('Column', 0.22, 0.96, 0.40, -0.40, 0.40),
-                                        ('Top', 0.96, 1.05, 0.48, -0.08, 0.38)):   # (the game's -Z is the slope)
+        # (2026-12-23: the new pedestal, 0.87 x 0.71 m, measured on its mesh: a stepped plinth to 0.2 m, a 0.41 m column, and its
+        #  desk from 0.78 m, the slab kept under the slope's low front edge at 0.895)
+        for nm_, y0, y1, hx, z0, z1 in (('Plinth', 0.0, 0.20, 0.385, -0.355, 0.355), ('Column', 0.20, 0.78, 0.21, -0.20, 0.18),
+                                        ('Top', 0.78, 0.88, 0.435, -0.34, 0.21)):   # (the game's -Z is the slope)
             S.obj(f'Pedestal {nm_}', (0, (y0 + y1) / 2, (z0 + z1) / 2),
                   {'Collider': {'shape': 1, 'half_x': hx, 'half_y': (y1 - y0) / 2, 'half_z': (z1 - z0) / 2}}, parent=ped, yaw=0)
         # THE SLOPE, A SLAB UNDER ITS FACE (the note lies on it), and THE NOTE LAID FLAT ON ITS MIDDLE, face up the slope, its text
         # upright to one standing before it (the lead, 2026-12-21: "seat it flat on the slope ... in view from the door side and
         # hidden from behind"); the card is made standing, face to -Z, its origin its foot (rigid_item)
-        tilt, mid, face = 28.6, (0.0, 0.993, 0.20), 0.005             # (its face's middle, measured on the mesh)
+        tilt, mid, face = 22.0, (0.0, 0.992, 0.07), 0.005             # (its plate's middle, measured on the mesh: 2026-12-23's pedestal)
         n = (0.0, math.cos(math.radians(tilt)), math.sin(math.radians(tilt)))
         sl = tuple(m - k * 0.022 for m, k in zip(mid, n))
         S.obj('Pedestal Slope', (-sl[0], sl[1], -sl[2]),             # (in the piece's game frame: the glb's X and Z flipped)
-              {'Collider': {'shape': 1, 'half_x': 0.40, 'half_y': 0.02, 'half_z': 0.14}}, parent=ped, rot=S.q_pitch(-tilt))
+              {'Collider': {'shape': 1, 'half_x': 0.40, 'half_y': 0.02, 'half_z': 0.28}}, parent=ped, rot=S.q_pitch(-tilt))
         R.avoid_proxies(PEDESTAL, lpos, lyaw)
         lay = S.q_mul(S.q_pitch(90 + tilt), S.q_roll(180))
         foot = S.q_rotate(lay, (0, S.CARD[1], 0))
@@ -276,17 +280,7 @@ def build(S, R, bays, slots, books, special):
         for d in (2.2, 5.2):
             R.piece('SM_RM_LightBar_4m' if d < 5 else 'SM_RM_LightBar', 'Light Bar', R.E(x + fx * d, y + fy * d, CEILING - 0.02), yaw + 90,
                     colliders=False, mr={'cast_shadows': 0})
-    # THE RED RUNNERS (the concepts: worn red inlays down each side of the aisle): a 12 cm strip each side of each wing's walkway,
-    # 1 cm proud of the deck, no collider (nothing trips on it). (12-22: at 1.05 m they lay under the wings' banks, and their
-    # red-inlay map, sampled on a 12 cm strip, was mostly dark steel: none showed. Now at the walkway's edge, plain worn red.)
-    for (x, y, _), yaw in wings:
-        fx, fy = math.sin(math.radians(yaw)), -math.cos(math.radians(yaw))
-        sx, sy = fy, -fx
-        for side in (-1, 1):
-            c = (x + fx * (L_WING / 2 + 0.05) + sx * side * RUNNER_OFF, y + fy * (L_WING / 2 + 0.05) + sy * side * RUNNER_OFF, 0.01)
-            S.obj('Floor Runner', R.E(*c), {'MeshRenderer': {'mesh': 'SM_Floor_Stone_2m', 'material': 'RM_Runner', 'scale_x': 0.06,
-                                                              'scale_y': 0.1, 'scale_z': L_WING / 2, 'cast_shadows': 0}},
-                  parent=R.root, yaw=yaw)
+    # (the red runners down each wing's aisle are gone: the author, 2026-12-23, "Remove them")
     if li is not None:
         px, py, _ = R.L['pieces'][li]['pos']
         R.piece('SM_RM_RingLight', 'Ring of Light', R.E(px, py, CEILING - 0.02), 0, colliders=False, mr={'cast_shadows': 0})   # (2 cm under: not in the ceiling's plane)

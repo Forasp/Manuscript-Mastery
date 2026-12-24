@@ -5,10 +5,10 @@
     1.0,
     1.0
   ],
-  "base_map": "KIT_MM_rm_ribbed_base.jpg",
-  "normal_map": "KIT_MM_rm_ribbed_normal.png",
+  "base_map": "KIT_MM_rm_ceilgrille_base.jpg",
+  "normal_map": "KIT_MM_rm_ceilgrille_normal.png",
   "normal_scale": 1.0,
-  "orm_map": "KIT_MM_rm_ribbed_orm.png",
+  "orm_map": "KIT_MM_rm_ceilgrille_orm.png",
   "roughness": 1.0,
   "metallic": 1.0,
   "occlusion_strength": 1.0,
@@ -24,6 +24,6 @@
     0.5
   ],
   "wrap": "repeat",
-  "source": "Reaction Mass: the ribbed ceiling (Tripo Studio images, art/tools/rm_surfaces.py; tiles every 4 m)",
+  "source": "Reaction Mass: a dark grille-and-panel ceiling grid, a few panels lit (Tripo Studio image, art/tools/rm_surfaces.py; tiles every 4 m)",
   "cast_shadows": true
 }
