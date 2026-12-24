@@ -426,8 +426,8 @@ void cast_effect(PlayerState* p, int pe, const SpellDef* s, int target) {
         else if (const ItemState* it = item_of(target); it && it->mode == IM_SLOTTED) slot = it->slot;
         if (slot < 0) slot = slot_on_aim(player_eye(p, pe), forward_of(u32(p->yaw), u32(p->pitch)), range);
         if (slot < 0 || !in_world(slot) || !within(slot)) { message(MSG_WARN, "Mark Shelf finds no shelf."); return; }
-        // (a slot in no row, or a row whose order is the puzzle's to find -- the Register Case, Wen's threads -- has nothing to mark;
-        //  every other row, of any rule, does: Shelf IDs)
+        // (a slot in no row, or a puzzle fixture's row of things that are not books, has nothing to mark; every row of books,
+        //  of any rule, does -- a puzzle's too, the Register Case, Wen's threads: Shelf IDs)
         if (!slot_in_row(slot)) {
             say(MSG_WARN, "mark_not_a_shelf", "Mark Shelf finds no shelf.");
             return;

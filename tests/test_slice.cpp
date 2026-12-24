@@ -6832,9 +6832,43 @@ static void shelf_id_rows() {
     CHECK(flett > 10 && a >= 0 && b >= 0 && reg >= 0);
     if (a < 0 || b < 0 || reg < 0) return;
     CHECK(slot_in_row(a) && slot_in_row(b));
-    CHECK(!slot_in_row(reg));
-    // the Register Case is read along and outlined as on every build before Shelf IDs (only Mark Shelf passes it by)
+    // A PUZZLE'S ROW OF BOOKS IS A ROW (the director, 2026-12-24): the Register Case is marked, glows and is outlined like any other;
+    // only a puzzle fixture holding things that are not books is passed by (row_puzzle). Every run of named places, listed
+    CHECK(slot_in_row(reg));
     CHECK(row_frame_kind(reg) >= 0);
+    {
+        struct Run { int places = 0, books = 0, puzzle = 0; };
+        std::map<std::string, Run> runs;
+        for (u32 i = 0, n = comps.instance_count(u32(T.slot)); i < n; ++i) {
+            const auto* s = static_cast<const SlotState*>(comps.instance_state(u32(T.slot), i));
+            const char* run = game::W_table().get_str(u32(s->run));
+            const char* rule = game::W_table().get_str(u32(s->rule));
+            if (!run || !*run || !rule || std::strncmp(rule, "id:", 3) || !std::strncmp(run, "flett-shelves.", 14)) continue;
+            Run& r = runs[run];
+            ++r.places;
+            const int it = item_named(rule + 3);
+            const ItemState* is = it >= 0 ? state_of<ItemState>(T.item, it) : nullptr;
+            const bool book = is && is->cat >= 0 && catalog().items[is->cat].is_book;
+            r.books += book;
+            r.puzzle += s->row_puzzle >= 500;
+            CHECK(book == (s->row_puzzle < 500));                      // (books: a row; anything else: passed by)
+        }
+        for (const auto& [run, r] : runs)
+            std::printf("  run %s: %d places, %d books, %d puzzle-only -> Mark Shelf %s\n", run.c_str(), r.places, r.books, r.puzzle,
+                        r.puzzle ? "passes it by" : "marks it");
+    }
+    {   // Mark Shelf on the Register Case: cast, marked; the shelf's glow is the mark's
+        learn("mark", 3);
+        go_to(reg);
+        ticks(1);
+        CHECK_EQ(mark_next(P(g_pl), reg), int(MARK_SHELF));
+        game::world_cmd_game(OP_CAST, g_pl, int(fact_hash("mark")), reg, 0, 0);
+        ticks(2);
+        CHECK(P(g_pl)->mark_slot >= 0 && same_shelf_row(P(g_pl)->mark_slot, reg));
+        CHECK_EQ(int(P(g_pl)->mark_what), int(MARK_SHELF));
+        P(g_pl)->mark_slot = -1;
+        P(g_pl)->mark_what = MARK_OLD;
+    }
     // the books the two places name, set there
     const auto book_of = [&](int slot) {
         const char* rule = game::W_table().get_str(u32(S(slot)->rule));

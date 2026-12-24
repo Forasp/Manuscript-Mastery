@@ -232,13 +232,18 @@ def rest_of(ref, mesh, mr=None):
         obj(f'~{i}', (0, 0, 0), {'MeshRenderer': dict({'mesh': part}, **(mr or {}))}, parent=ref)
 
 
+KIND_OF = {}                                         # a writing id's kind ('book', 'document'), filled once the books are read
+
+
 def obj(name, pos, comps=None, parent=None, ref=None, rot=None, yaw=None, active=None):
-    # (SHELF IDS: a named book's place in a run is a puzzle's row -- the Register Case, Wen's threads, the chart rail, the ink rack, the
-    #  cage -- unless it says otherwise: Bays.shelf_row's rows say row_puzzle 0, and are shelves like any other)
+    # (SHELF IDS: a run of named places holding BOOKS is a shelf row like any other -- Mark Shelf, its glow and outline, the
+    #  bookcase-wide upgrade, reading along -- puzzle or not (the director, 2026-12-24: the Register Case, Wen's threads). Only a run
+    #  whose places hold things that are not books (tablets, cords, offerings) is a puzzle fixture's row, row_puzzle 1, passed by)
     if comps and 'MMSlot' in comps:
         s = comps['MMSlot']
-        if str(s.get('rule', '')).startswith('id:') and s.get('run') and 'row_puzzle' not in s:
-            s['row_puzzle'] = 1
+        rule = str(s.get('rule', ''))
+        if rule.startswith('id:') and s.get('run'):
+            s['row_puzzle'] = 0 if KIND_OF.get(rule[3:]) == 'book' else 1
     if comps and 'MMSlot' in comps and parent:
         SLOT_ZONES.setdefault(parent, []).append((tuple(pos), float(comps['MMSlot'].get('radius', 0.12))))
     if comps and 'MMDoor' in comps:                   # (its spot kept clear of the mess: scatter, 1.5 m)
@@ -832,7 +837,7 @@ class Bays:
                             break                             # the row is full: on to the next
                         local = (round(cursor - t / 2, 4), r['top'], z_mid)
                     if first:
-                        obj(first[0], local, {'MMSlot': {'rule': first[1], 'room': '-', 'radius': round(pitch * 0.6, 3), 'row_puzzle': 1}},
+                        obj(first[0], local, {'MMSlot': {'rule': first[1], 'room': '-', 'radius': round(pitch * 0.6, 3)}},
                             parent=ref, yaw=0)
                         self.lead_at[first[0]] = (pos, yaw, local)     # where it stands (the Counting House's glow)
                         first = None
@@ -2487,8 +2492,7 @@ def build(books_by_room, spec):
         local = (x, y, round(-0.195 + book_half(b)[2], 4))
         nm = 'Register Slot'                          # shared: its rule says which (the string budget)
         obj(nm, local, {'MMSlot': {'rule': f"id:{b['id']}", 'run': 'vestibule.registers',
-                                   'order': n, 'radius': round(max(0.03, pitch * 0.5), 3), 'row_puzzle': 1}}, parent=rcr, yaw=0)   # spine out
-        # (row_puzzle: the registers' order is the puzzle -- no Mark Shelf: Shelf IDs, 2026-12-21)
+                                   'order': n, 'radius': round(max(0.03, pitch * 0.5), 3)}}, parent=rcr, yaw=0)   # spine out
         slots[f"Register {b['id']}"] = (at(rc, rcy, local), rcy)
     dkr, desk, dy = V.special('SM_CirculationDesk', 'Circulation Desk')
     # REFINING IS AT THE DESK (design ruling, 2026-11-28; writing c0ef92e4 crafting_panel.desk_hover): its use, "[LMB] refine"
@@ -2619,7 +2623,7 @@ def build(books_by_room, spec):
         z = round(-0.23 + (book_half(wens[f'wens-five-threads-{n}'])[2] if f'wens-five-threads-{n}' in wens else 0.077), 4)
         nm = f'Wen {n}'
         obj(nm, (x, 0.02, z), {'MMSlot': {'rule': f'id:wens-five-threads-{n}', 'run': 'bindery.wen', 'order': n - 1,
-                                              'radius': 0.05, 'row_puzzle': 1}}, parent=wsr, yaw=0)   # (their order is the puzzle)
+                                              'radius': 0.05}}, parent=wsr, yaw=0)   # (their order is the puzzle; books: a row for Mark Shelf)
         slots[nm] = (at(ws, wsy, (x, 0.02, z)), wsy)
     # the loft ladder: a portal within the room (writing: a ladder; the keeper does not climb)
     _, lad, lady = B.find('SM_Ladder_Fixed_3m')
@@ -3321,6 +3325,7 @@ def main():
         if rv:
             REVERB_ZONES[mesh] = {'at': box_at, 'reverb': dict(rv, half_x=half[0], half_y=half[1], half_z=half[2], fade=0.3)}
     books = load_books(a.writing)
+    KIND_OF.update({b['id']: b.get('kind', 'book') for b in books})
     print('slice books:', {r: len(v) for r, v in books.items()}, 'total', sum(len(v) for v in books.values()))
     token = os.environ.get('BLISS_API_TOKEN') or (open(a.token_file).read().strip() if a.token_file else '')
     H = {'Content-Type': 'application/json', 'Authorization': 'Bearer ' + token}
