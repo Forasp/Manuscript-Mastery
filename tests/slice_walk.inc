@@ -42,8 +42,6 @@ static void house_walk() {
         { "Room: Little Theatre", 2, "the stage's clock and dresser" },
         { "Room: Counting House", 0, "the west wing: under 0.8 m by the strongroom grille" },
         { "Room: Cellar Archive", 0, "a nook 0.9 m up, on a piece of furniture" },
-        // (FP-66, until cases 112 and 113 move onto ring 2's walked arc -- that change takes this line out)
-        { "Room: Flett's Shelves", 43, "ring 2's west arc between spiral 3's foot and spiral 2's well: the 1906s case cannot be walked to" },
     };
     auto& comps = game::W_comps();
     auto& ents = game::W_entities();
@@ -397,37 +395,42 @@ static void moved_table_check() {
         put_player3(242.f, 0.f, -5.f);
         ticks(10);
     }
-    // ---- FLETT'S THIRD SPIRAL'S HEAD (2026-12-19, v0.1.16: a keeper pushing on round its top treads stepped off over the room's
-    //      well at 8.2 m and fell to the 6 m gallery's underside, and on toward 3 m). Its last two treads are open, to step off onto the 9 m
-    //      ring, but this spiral stands across the ring's inner edge and their open side hangs over the well; a rail stands along it now
-    //      (art/layouts/flett-shelves.json). From treads 11, 12 and 13, walked and pushed every way: up onto the ring and down the stair are
-    //      fine, into the well is not ----
+    // ---- FLETT'S ONE SPIRAL'S LANDINGS (FP-66; 2026-12-19, v0.1.16: a keeper pushing on round a spiral's top treads stepped off over the
+    //      room's well and fell). One spiral from the ground to the 9 m ring now, three kit flights on one post at (2.5, -4.33), each turned
+    //      78 deg on from the one below; at each ring a landing in that gap and a railed bridge on to the ring (art/layouts/flett-shelves.json).
+    //      From each flight's last three treads and its landing, walked and pushed every way: up, down and over the bridge are fine, into
+    //      the well is not; and from each, the ring is reached ----
     {
-        const float mx = 7250.f, cx = -5.374f, cy = 5.374f;      // (the room's middle in the engine's x; the column in the layout's x, y)
-        int runs = 0, fell = 0, onto = 0;
-        for (const auto& tr : { std::array<float, 2>{ 311.f, 8.62f }, std::array<float, 2>{ 333.f, 8.83f }, std::array<float, 2>{ 355.f, 9.05f } })
-            for (int k = 0; k < 16; ++k) {
-                const float a = tr[0] * 3.14159265f / 180.f, lx = cx + 0.6f * std::cos(a), ly = cy + 0.6f * std::sin(a);
-                put_player3(mx - lx, tr[1], ly);
-                ticks(3);
-                const u32 yaw = u32(double(k) * 22.5 / 360.0 * 4294967296.0);
-                for (int t = 0; t < 50; ++t) {
-                    const int f = t < 20 ? 1 : 0, sd = t < 20 ? 0 : t < 35 ? 1 : -1;
-                    game::world_cmd_game(OP_INTENT, g_pl, pack_intent(f, sd, false), int(yaw), 0, 0);
-                    ticks(1);
+        const float mx = 7250.f, cx = 2.5f, cy = -4.33f;         // (the room's middle in the engine's x; the post in the layout's x, y)
+        for (int ring = 1; ring <= 3; ++ring) {
+            const float fy = -21.f + 24.f * float(ring - 1), h = 3.f * float(ring);   // (flight k's layout yaw; its ring's floor)
+            int runs = 0, fell = 0, onto = 0;
+            // (a flight's last tread stands at its yaw - 65 deg (layout bearing), the two before 22 deg back; its landing at yaw - 15)
+            for (const auto& tr : { std::array<float, 3>{ fy - 109.f, h - 0.38f, 0.6f }, std::array<float, 3>{ fy - 87.f, h - 0.17f, 0.6f },
+                                    std::array<float, 3>{ fy - 65.f, h + 0.05f, 0.6f }, std::array<float, 3>{ fy - 15.f, h + 0.05f, 0.6f } })
+                for (int k = 0; k < 16; ++k) {
+                    const float a = tr[0] * 3.14159265f / 180.f, lx = cx + tr[2] * std::cos(a), ly = cy + tr[2] * std::sin(a);
+                    put_player3(mx - lx, tr[1], ly);
+                    ticks(3);
+                    const u32 yaw = u32(double(k) * 22.5 / 360.0 * 4294967296.0);
+                    for (int t = 0; t < 50; ++t) {
+                        const int f = t < 20 ? 1 : 0, sd = t < 20 ? 0 : t < 35 ? 1 : -1;
+                        game::world_cmd_game(OP_INTENT, g_pl, pack_intent(f, sd, false), int(yaw), 0, 0);
+                        ticks(1);
+                    }
+                    game::world_cmd_game(OP_INTENT, g_pl, pack_intent(0, 0, false), int(yaw), 0, 0);
+                    ticks(30);
+                    ++runs;
+                    const float px = mx - X(g_pl, 0), py = X(g_pl, 2);
+                    const bool in_well = X(g_pl, 1) < h - 1.0f && std::hypot(px - cx, py - cy) > 1.0f && std::hypot(px, py) < 7.0f;
+                    if (in_well) std::printf("  FELL INTO FLETT'S WELL: ring %d, from %.0f deg facing %.1f, now %.2f %.2f %.2f\n", ring, tr[0], float(k) * 22.5f, X(g_pl, 0), X(g_pl, 1), X(g_pl, 2));
+                    fell += in_well;
+                    onto += X(g_pl, 1) > h - 0.1f && X(g_pl, 1) < h + 0.5f && std::hypot(px, py) > 7.0f;   // (over the bridge onto the ring)
                 }
-                game::world_cmd_game(OP_INTENT, g_pl, pack_intent(0, 0, false), int(yaw), 0, 0);
-                ticks(30);
-                ++runs;
-                const float px = mx - X(g_pl, 0), py = X(g_pl, 2);
-                const bool in_well = X(g_pl, 1) < 8.0f && std::hypot(px - cx, py - cy) > 1.0f && std::hypot(px, py) < 7.0f;
-                if (in_well) std::printf("  FELL INTO FLETT'S WELL: from tread at %.0f deg facing %.1f, now %.2f %.2f %.2f\n", tr[0], float(k) * 22.5f, X(g_pl, 0), X(g_pl, 1), X(g_pl, 2));
-                fell += in_well;
-                onto += X(g_pl, 1) > 8.9f && std::hypot(px, py) > 7.0f;   // (off the stair onto the 9 m ring)
-            }
-        std::printf("flett's third spiral's head: %d walks from its last three treads, %d into the well, %d onto the 9 m ring\n", runs, fell, onto);
-        CHECK_EQ(fell, 0);
-        CHECK(onto > 0);                                       // (the rail keeps the well side only: the way off its end is open)
+            std::printf("flett's one spiral, ring %d: %d walks from its last three treads and its landing, %d into the well, %d onto the ring\n", ring, runs, fell, onto);
+            CHECK_EQ(fell, 0);
+            CHECK(onto > 0);
+        }
         put_player3(242.f, 0.f, -5.f);
         ticks(10);
     }

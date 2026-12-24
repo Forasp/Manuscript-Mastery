@@ -11,6 +11,7 @@ project/data/rooms/act5.json's.
 from rooms_act1 import sock, card
 from rooms_act3b import slot, by_note
 import math
+import re
 import relayout_apply
 
 ROOMS = ('returns', 'lodestone-stack', 'flett-shelves', 'own-timeline-wing')
@@ -138,8 +139,15 @@ def flett_shelves(S, R, bays, slots, books, special):
     steps = sorted((p for p in R.L['pieces'] if 'Stair' in p['mesh'] or 'Spiral' in p['mesh']), key=lambda p: p['pos'][2])
     rings = sorted({round(R.L['pieces'][i]['pos'][2]) for i in cases})
     walk, d = {}, 1.0
+    # (where a landing-bridge comes on to a ring from the one spiral, the ring is come up on at the bridge's far end, not at the post)
+    def bridge_end(b):
+        L = float(re.search(r'_(\d+)p(\d+)m$', b['mesh']).group(0)[1:-1].replace('p', '.'))
+        t = math.radians(b['yaw'] + 180)              # (a layout yaw turns a piece's +X to the bearing yaw + 180: engine x = ox - x)
+        return math.atan2(b['pos'][1] + L * math.sin(t), b['pos'][0] + L * math.cos(t))
+    bridges = [p for p in R.L['pieces'] if p['mesh'].startswith('SM_Landing_Bridge')]
     for r in rings:
         come = ang(max((s for s in steps if s['pos'][2] < r - 0.5), key=lambda s: s['pos'][2], default=steps[0]))
+        come = next((bridge_end(b) for b in bridges if abs(b['pos'][2] - r) < 0.5), come)
         leave = [s for s in steps if r - 0.5 <= s['pos'][2] < r + 0.5]
         if leave:                                     # anticlockwise if that is the long way to the stair that leaves
             d = 1.0 if (ang(leave[0]) - come) % math.tau > math.pi else -1.0
