@@ -340,6 +340,10 @@ if(EMSCRIPTEN)
         COMMAND ${CMAKE_COMMAND} -E copy_if_different
                 ${CMAKE_CURRENT_SOURCE_DIR}/shell/bliss_audio.js
                 $<TARGET_FILE_DIR:bliss>/bliss_audio.js
+        # every network request through one pool of 64 slots, shared by both shells
+        COMMAND ${CMAKE_COMMAND} -E copy_if_different
+                ${CMAKE_CURRENT_SOURCE_DIR}/shell/bliss_downloads.js
+                $<TARGET_FILE_DIR:bliss>/bliss_downloads.js
         # the player page's diagnostics: messages, copy details, retrying fetch (docs/shipping.md)
         COMMAND ${CMAKE_COMMAND} -E copy_if_different
                 ${CMAKE_CURRENT_SOURCE_DIR}/shell/bliss_diag.js
@@ -404,6 +408,11 @@ else()
     enable_testing()
     add_test(NAME unit COMMAND bliss_tests)
     add_test(NAME smoke COMMAND bliss_smoke)
+    # the shell's downloads pool (shell/bliss_downloads.js): 64 slots, priority only a place in the queue
+    find_program(BLISS_NODE node)
+    if(BLISS_NODE)
+        add_test(NAME downloads_pool COMMAND ${BLISS_NODE} ${CMAKE_CURRENT_SOURCE_DIR}/tests/downloads_pool.js)
+    endif()
     # one scene holding a whole game's rooms under raised project caps (its own process)
     add_test(NAME scene_capacity COMMAND bliss_smoke --scene-capacity)
     # an abort in a native executable prints and exits; it never waits on a dialog (no_dialogs.h)

@@ -3629,7 +3629,8 @@ self.onmessage = async ev => {
       // High; the rest of the maps are Low, so the browser hands a free connection to what the screen needs first.
       // 2026-12-16 (mapPrio): the drawn rooms' base maps (prio <= 0) are High, every detail map Low.
       // ...and so is whatever a room ahead wants, of either queue (2026-12-17).
-      fetch(it.url, it.prio > 0 ? { priority: 'low' } : undefined).then(r => {
+      // (the downloads' pool, shell/bliss_downloads.js, orders it by the same priority: higher sooner, so the negative)
+      fetch(it.url, it.prio > 0 ? { priority: 'low', blissPriority: -it.prio } : { blissPriority: -it.prio }).then(r => {
         it.tGot = performance.now();                                   // the response's headers
         if (!r.ok) { const e = new Error('HTTP ' + r.status); e.status = r.status; throw e; }
         it.nBytes = +(r.headers && r.headers.get && r.headers.get('content-length')) || 0;
