@@ -3325,7 +3325,7 @@ def main():
         if rv:
             REVERB_ZONES[mesh] = {'at': box_at, 'reverb': dict(rv, half_x=half[0], half_y=half[1], half_z=half[2], fade=0.3)}
     books = load_books(a.writing)
-    KIND_OF.update({b['id']: b.get('kind', 'book') for b in books})
+    KIND_OF.update({b['id']: b.get('kind', 'book') for bs in books.values() for b in bs})
     print('slice books:', {r: len(v) for r, v in books.items()}, 'total', sum(len(v) for v in books.values()))
     token = os.environ.get('BLISS_API_TOKEN') or (open(a.token_file).read().strip() if a.token_file else '')
     H = {'Content-Type': 'application/json', 'Authorization': 'Bearer ' + token}
