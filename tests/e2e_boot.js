@@ -378,6 +378,10 @@ async function gateChecks(browser, base) {
       else r.ok(`the downloads pool: at most ${s.peak} of ${s.max} in flight (at ${s.peakAt} ms: ${by(s.peakBySource)}; ` +
                 `${s.peakQueued} waiting then, ${s.maxQueued} at most); ${s.started} started, ${s.repeats} repeats (retries), ` +
                 `${s.failed} failed, ${s.aborted} aborted, ${s.unread} bodies unread, ${s.direct} local`);
+      // a body unread past its time frees its slot while the network may still be sending it: each one named, so a
+      // network count over the pool's is explained, not silent
+      const unread = dl.log.filter(e => e.end === 'unread');
+      for (const e of unread) console.log(`  NOTE a body unread for 15 s, its slot freed at ${e.te} ms (the network may still be sending it): ${e.url.replace(srv.base, '')}`);
       const mine = new Set(dl.log.map(e => e.url));
       const PAGE_OWN = new Set(['document', 'script', 'stylesheet']);       // the page's own tags: not the shell's to route
       const bypass = page.net.seen.filter(e => !mine.has(e.url) && !PAGE_OWN.has(e.type) && !/^(data|blob):/.test(e.url));
@@ -389,7 +393,9 @@ async function gateChecks(browser, base) {
         network: { peak: page.net.peak, peakAt: page.net.peakAt, peakOpen: page.net.peakOpen, seen: page.net.seen }, bypass }, null, 1));
     }
     const atPeak = {}; for (const u of page.net.peakOpen) { const k = u.replace(srv.base, '').replace(/[^/]*$/, m => (m.match(/\.[a-z0-9]+(?=$|\?)/i) || [''])[0] || m); atPeak[k] = (atPeak[k] || 0) + 1; }
-    if (page.net.peak > MAX_INFLIGHT) r.fail(`${page.net.peak} requests in flight at once at the network (more than ${MAX_INFLIGHT}); then: ${by(atPeak)}`);
+    const freedUnread = dl ? dl.log.filter(e => e.end === 'unread').length : 0;
+    if (page.net.peak > MAX_INFLIGHT) r.fail(`${page.net.peak} requests in flight at once at the network (more than ${MAX_INFLIGHT}); then: ${by(atPeak)}` +
+                                             (freedUnread ? `; ${freedUnread} slots were freed with their bodies unread (named above)` : ''));
     else r.ok(`the network: at most ${page.net.peak} requests in flight at once (${by(atPeak)})`);
   } finally {
     await browser.close();
