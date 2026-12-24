@@ -6868,6 +6868,20 @@ static void shelf_id_rows() {
         CHECK_EQ(int(P(g_pl)->mark_what), int(MARK_SHELF));
         P(g_pl)->mark_slot = -1;
         P(g_pl)->mark_what = MARK_OLD;
+        // the Counting House's lead, a book first on its row in no run of its own: aimed at, its shelf is marked as anywhere on it
+        const int lead = E("The Earliest Place");
+        CHECK(lead >= 0 && !slot_in_row(lead));
+        if (lead >= 0) {
+            go_to(lead);
+            ticks(1);
+            game::world_cmd_game(OP_CAST, g_pl, int(fact_hash("mark")), lead, 0, 0);
+            ticks(2);
+            CHECK(P(g_pl)->mark_slot >= 0 && same_shelf_row(P(g_pl)->mark_slot, lead) && slot_in_row(P(g_pl)->mark_slot));
+            CHECK_EQ(int(P(g_pl)->mark_what), int(MARK_SHELF));
+            std::printf("  Mark Shelf on the Counting House's lead: its shelf marked (%d)\n", P(g_pl)->mark_slot);
+            P(g_pl)->mark_slot = -1;
+            P(g_pl)->mark_what = MARK_OLD;
+        }
     }
     // the books the two places name, set there
     const auto book_of = [&](int slot) {

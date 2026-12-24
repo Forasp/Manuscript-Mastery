@@ -428,9 +428,19 @@ void cast_effect(PlayerState* p, int pe, const SpellDef* s, int target) {
         if (slot < 0 || !in_world(slot) || !within(slot)) { message(MSG_WARN, "Mark Shelf finds no shelf."); return; }
         // (a slot in no row, or a puzzle fixture's row of things that are not books, has nothing to mark; every row of books,
         //  of any rule, does -- a puzzle's too, the Register Case, Wen's threads: Shelf IDs)
+        //  A place in no run of its own on a shelf that has one -- the Counting House's lead, first on its row -- marks that shelf
         if (!slot_in_row(slot)) {
-            say(MSG_WARN, "mark_not_a_shelf", "Mark Shelf finds no shelf.");
-            return;
+            int row = -1;
+            auto& sc = game::W_comps();
+            for (u32 i = 0, n = sc.instance_count(u32(T.slot)); i < n && row < 0; ++i) {
+                const int e = sc.instance_entity(u32(T.slot), i);
+                if (e != slot && same_shelf_row(e, slot) && slot_in_row(e)) row = e;
+            }
+            if (row < 0) {
+                say(MSG_WARN, "mark_not_a_shelf", "Mark Shelf finds no shelf.");
+                return;
+            }
+            slot = row;
         }
         const int next = mark_next(p, slot);
         if (next == MARK_OFF) {
