@@ -38,6 +38,8 @@ const IMG = /\/published\/.*\.(png|jpe?g|webp|avif)(\?|$)/i;
 
 async function boot(browser, variant, shots) {
   const ctx = await browser.newContext({ viewport: { width: 1600, height: 900 } });
+  // straight into a game, past the title screen, as the game's own e2e tests do (tests/lib/e2e_game.js)
+  await ctx.addInitScript(() => { try { localStorage.setItem('bliss:persist:mm.title', 'skip'); } catch (e) {} });
   const page = await ctx.newPage();
   const errors = [];
   page.on('pageerror', e => errors.push('pageerror: ' + e.message));
