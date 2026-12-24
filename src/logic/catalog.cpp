@@ -549,6 +549,7 @@ bool load_items(Catalog& cat, const JDoc& d, const JVal* arr, bool books, char* 
         if (!hold_parse(d.str(c, "hold"), &it.hold)) { std::snprintf(err, 256, "%s: hold is thin, small, fist, flat or wide", it.id); return false; }
         it.no_drop_cap = !d.flag(c, "drop_cap", true);
         it.no_title = !d.flag(c, "show_title", true);
+        it.fixed = d.flag(c, "fixed", false);
         it.torn = d.flag(c, "torn", false) || !std::strcmp(d.str(c, "condition"), "torn");
         for (const JVal* sv = d.first(d.get(c, "seasons")); sv; sv = d.next(sv)) {
             int sn;
