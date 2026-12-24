@@ -232,7 +232,18 @@ def rest_of(ref, mesh, mr=None):
         obj(f'~{i}', (0, 0, 0), {'MeshRenderer': dict({'mesh': part}, **(mr or {}))}, parent=ref)
 
 
+KIND_OF = {}                                         # a writing id's kind ('book', 'document'), filled once the books are read
+
+
 def obj(name, pos, comps=None, parent=None, ref=None, rot=None, yaw=None, active=None):
+    # (SHELF IDS: a run of named places holding BOOKS is a shelf row like any other -- Mark Shelf, its glow and outline, the
+    #  bookcase-wide upgrade, reading along -- puzzle or not (the director, 2026-12-24: the Register Case, Wen's threads). Only a run
+    #  whose places hold things that are not books (tablets, cords, offerings) is a puzzle fixture's row, row_puzzle 1, passed by)
+    if comps and 'MMSlot' in comps:
+        s = comps['MMSlot']
+        rule = str(s.get('rule', ''))
+        if rule.startswith('id:') and s.get('run'):
+            s['row_puzzle'] = 0 if KIND_OF.get(rule[3:]) == 'book' else 1
     if comps and 'MMSlot' in comps and parent:
         SLOT_ZONES.setdefault(parent, []).append((tuple(pos), float(comps['MMSlot'].get('radius', 0.12))))
     if comps and 'MMDoor' in comps:                   # (its spot kept clear of the mess: scatter, 1.5 m)
@@ -1226,6 +1237,47 @@ class Bays:
         if given or faced:
             print(f'  {room.id}: {given} free cases shared out, {faced} left free (in front of a shelved case, or one in front of them)')
         return frac_of, cases
+
+    def shelf_row(self, ref, lay, books, run, start=0):
+        """SHELF IDS (the director, 2026-12-21: "a shelf row should be able to hold any book regardless of call number, year, title ... we should
+        be able to manually specify which book goes into which spot"): one case's slots for `books`, in the order given, each its
+        own place -- rule id:<book>, run `run`, order start + k (its Shelf ID, "<run>#<order>", never shown) -- packed spine out by
+        thickness along the case's rows top to bottom, a book on the first row from where it stands that it fits (its height and
+        depth). No call number, year or title is read. Returns the books that did not fit."""
+        rows = sorted((r for r in lay['rows'] if r['form'] != 's' and r['slot_positions']), key=lambda r: -r['top'])
+        k, left = 0, []
+        at = 0
+        cursor = None
+        while k < len(books):
+            b = books[k]
+            placed = False
+            while at < len(rows):
+                r = rows[at]
+                xs = [sp[0] for sp in r['slot_positions']]
+                pitch = r['slot_pitch']
+                if cursor is None:
+                    cursor = xs[0] + pitch / 2
+                end = xs[-1] - pitch / 2
+                t = book_thickness(b)
+                if fits_row(b, r, lay) and cursor - t >= end - 1e-6:
+                    obj('Shelf Slot', (round(cursor - t / 2, 4), r['top'], r['slot_positions'][0][2]),
+                        {'MMSlot': {'rule': f"id:{b['id']}", 'run': run, 'order': start + k, 'radius': round(pitch * 0.6, 3),
+                                    'row_puzzle': 0, **slot_clear(r, lay, True, pitch)}}, parent=ref, yaw=0)
+                    cursor -= t + 0.004
+                    placed = True
+                    break
+                if not fits_row(b, r, lay):                 # (too tall or deep for this row: the next row down that it fits, the
+                    nxt = [j for j in range(at + 1, len(rows)) if fits_row(b, rows[j], lay)]   #  rows between left as they are)
+                    if not nxt:
+                        break
+                    at, cursor = nxt[0], None
+                    continue
+                at, cursor = at + 1, None                   # this row is full
+            if not placed:
+                left = books[k:]
+                break
+            k += 1
+        return left
 
     def landings(self, room, books, divisions):
         """THE LONG STAIR (writing: each landing case holds one division, going up, with its stratum bays):
@@ -2571,7 +2623,7 @@ def build(books_by_room, spec):
         z = round(-0.23 + (book_half(wens[f'wens-five-threads-{n}'])[2] if f'wens-five-threads-{n}' in wens else 0.077), 4)
         nm = f'Wen {n}'
         obj(nm, (x, 0.02, z), {'MMSlot': {'rule': f'id:wens-five-threads-{n}', 'run': 'bindery.wen', 'order': n - 1,
-                                              'radius': 0.05}}, parent=wsr, yaw=0)
+                                              'radius': 0.05}}, parent=wsr, yaw=0)   # (their order is the puzzle; books: a row for Mark Shelf)
         slots[nm] = (at(ws, wsy, (x, 0.02, z)), wsy)
     # the loft ladder: a portal within the room (writing: a ladder; the keeper does not climb)
     _, lad, lady = B.find('SM_Ladder_Fixed_3m')
@@ -3273,6 +3325,7 @@ def main():
         if rv:
             REVERB_ZONES[mesh] = {'at': box_at, 'reverb': dict(rv, half_x=half[0], half_y=half[1], half_z=half[2], fade=0.3)}
     books = load_books(a.writing)
+    KIND_OF.update({b['id']: b.get('kind', 'book') for bs in books.values() for b in bs})
     print('slice books:', {r: len(v) for r, v in books.items()}, 'total', sum(len(v) for v in books.values()))
     token = os.environ.get('BLISS_API_TOKEN') or (open(a.token_file).read().strip() if a.token_file else '')
     H = {'Content-Type': 'application/json', 'Authorization': 'Bearer ' + token}
