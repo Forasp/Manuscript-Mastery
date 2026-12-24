@@ -139,8 +139,16 @@ static void house_walk() {
             return false;
         };
         int cut = 0, shown = 0;
+        std::map<std::string, int> cut_by;                    // (every cut-off thing, counted by what holds it: a case, a table)
         const auto fault = [&](const char* what, int e) {
             ++cut;
+            {
+                const int up = ents.parent(e);
+                char k[160];
+                std::snprintf(k, sizeof(k), "%s (%.1f %.1f %.1f)", up > 0 ? object_name(up) : "-", up > 0 ? X(up, 0) : 0.f, up > 0 ? X(up, 1) : 0.f,
+                              up > 0 ? X(up, 2) : 0.f);
+                ++cut_by[k];
+            }
             if (++shown <= 5) std::printf("  CUT OFF: %s | %s %s at %.2f %.2f %.2f\n", room, what, object_name(e), X(e, 0), X(e, 1), X(e, 2));
         };
         bool door_cut = false;
@@ -254,6 +262,7 @@ static void house_walk() {
         bool known = false;
         const auto bare = [](const char* s) { return std::strncmp(s, "Room: ", 6) ? s : s + 6; };   // (the room's group, or a marker before)
         for (const auto& k : KNOWN) if (!std::strcmp(bare(k.room), bare(room))) { most = k.most; why = k.why; known = true; }
+        for (const auto& [k, n] : cut_by) std::printf("  cut off, by holder: %s | %s: %d\n", room, k.c_str(), n);
         std::printf("walk: %s, in by %s: %d places, %d doors, %d things cut off%s%s\n", room, visit.by.c_str(), int(places.size()), int(doors.size()), cut, (cut || narrow) && known ? " -- known: " : "", (cut || narrow) && known ? why : "");
         std::fflush(stdout);
         CHECK(!door_cut);

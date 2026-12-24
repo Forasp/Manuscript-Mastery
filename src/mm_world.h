@@ -140,6 +140,8 @@ bool same_shelf_row(int slot_a, int slot_b);
 // call-number shelf, or a named book's own place in a laid row), that is not a puzzle fixture's row of things that are not books (row_puzzle). Mark Shelf
 // and the hover's "Shelf" go by this, not by the rule's kind
 bool slot_in_row(int slot);
+int mark_row_slot(int slot);                                   // the row Mark Shelf takes at a slot, -1 none
+const char* mark_offer_at(const PlayerState* p, int slot);     // (tests) the hover's Mark Shelf words at a slot, "" none
 // the book next to `item` along its shelf row (dir +1 right, -1 left, as one faces the case), passing empty places and
 // things that are not books; -1 at the row's end or when `item` stands in no slot (reading along the shelf, mm_hands.cpp)
 int shelf_row_step(int item, int dir);

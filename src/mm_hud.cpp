@@ -245,7 +245,8 @@ const char* f_offer(const ItemDef* d, const Catalog::Look* L, int item) {
 const char* mark_offer(const FrameView& v, const PlayerState* p, int slot) {
     const SpellBook& b = catalog().spellbook;
     if (!p || slot < 0 || v.spell < 0 || v.spell >= b.spell_count || b.spells[v.spell].hash != fact_hash("mark")) return "";
-    if (!slot_in_row(slot)) return "";                       // (any row's slot, not a puzzle's: Shelf IDs)
+    slot = mark_row_slot(slot);                              // (any row of books, a puzzle's too; the cast takes the same: mm_bodies.cpp)
+    if (slot < 0) return "";
     switch (mark_next(p, slot)) {                              // (what the next cast here does)
     case MARK_CASE: return "   [RMB] mark its bookcase";
     case MARK_OFF: return p->mark_what == MARK_CASE ? "   [RMB] unmark it" : "   [RMB] unmark this shelf";
@@ -485,6 +486,13 @@ int reading_keys_line(char* out, int cap, int page, int pages, int step, bool pr
     add("[F] close");
     if (hard) add("[P] pin a passage");
     return n;
+}
+// (tests: what the hover offers for Mark Shelf at a slot, the spell chosen -- the words a keeper reads, "" when none)
+const char* mark_offer_at(const PlayerState* p, int slot) {
+    FrameView v;
+    const SpellBook& b = catalog().spellbook;
+    for (int i = 0; i < b.spell_count; ++i) if (b.spells[i].hash == fact_hash("mark")) v.spell = i;
+    return mark_offer(v, p, slot);
 }
 bool read_along(const PlayerState* p, int pe, int dir) {
     if (!p || p->reading < 0 || p->reading == p->held) return false;
@@ -849,6 +857,18 @@ void hud_frame(int, HudState* h, float dt_ms) {
         const int at = v.target >= 0 ? v.target : v.looked_at;
         if (const Catalog::Look* L = look_for(at); L && (L->name[0] || L->examine[0]))
             std::snprintf(line, sizeof(line), "%s%s", display_name(at), L->examine[0] ? "      [F] examine" : "");
+    }
+    // MARK SHELF OFFERED WHERE IT IS CAST (the director, 2026-12-24): aimed at a case's body, or at anything that is not a slot or a book,
+    // the cast takes the shelf nearest the aim (mm_bodies.cpp slot_on_aim) -- so the hover says so too
+    if (v.spell >= 0 && v.what != Q_ITEMS && v.what != Q_SLOTS && v.spell < catalog().spellbook.spell_count &&
+        catalog().spellbook.spells[v.spell].hash == fact_hash("mark") && !std::strstr(line, "[RMB]")) {
+        PlayerState* pm = const_cast<PlayerState*>(p);
+        const fp range = milli_fp(UM(spells_params(catalog().spellbook.spells[v.spell], spell_view(pm)).range));
+        const int at = slot_on_aim(player_eye(p, v.player), forward_of(u32(p->yaw), u32(p->pitch)), range);
+        if (const char* m = mark_offer(v, p, at); *m) {
+            const size_t len = std::strlen(line);
+            std::snprintf(line + len, sizeof(line) - len, "%s%s", len ? "" : "Shelf", m);
+        }
     }
     if (!line[0] && p->held >= 0 && v.target < 0)          // (a thing under the crosshair that full hands cannot take: why)
         if (const ItemState* it = state_of<ItemState>(T.item, v.looked_at); it && it->cat >= 0 && it->mode == IM_LOOSE) {

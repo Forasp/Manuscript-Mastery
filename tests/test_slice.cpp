@@ -6862,6 +6862,8 @@ static void shelf_id_rows() {
         go_to(reg);
         ticks(1);
         CHECK_EQ(mark_next(P(g_pl), reg), int(MARK_SHELF));
+        CHECK(std::strstr(mark_offer_at(P(g_pl), reg), "mark this shelf"));   // (the hover offers it, as on any shelf)
+        std::printf("  the Register Slot's hover offers:%s\n", mark_offer_at(P(g_pl), reg));
         game::world_cmd_game(OP_CAST, g_pl, int(fact_hash("mark")), reg, 0, 0);
         ticks(2);
         CHECK(P(g_pl)->mark_slot >= 0 && same_shelf_row(P(g_pl)->mark_slot, reg));
@@ -6874,6 +6876,8 @@ static void shelf_id_rows() {
         if (lead >= 0) {
             go_to(lead);
             ticks(1);
+            CHECK(std::strstr(mark_offer_at(P(g_pl), lead), "mark this shelf"));
+            std::printf("  the Earliest Place's hover offers:%s\n", mark_offer_at(P(g_pl), lead));
             game::world_cmd_game(OP_CAST, g_pl, int(fact_hash("mark")), lead, 0, 0);
             ticks(2);
             CHECK(P(g_pl)->mark_slot >= 0 && same_shelf_row(P(g_pl)->mark_slot, lead) && slot_in_row(P(g_pl)->mark_slot));
