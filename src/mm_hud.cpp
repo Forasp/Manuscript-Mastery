@@ -1853,16 +1853,109 @@ void hud_frame(int, HudState* h, float dt_ms) {
                     std::snprintf(key, sizeof(key), "title_menu.difficulty.%s.line", DK[k]);
                     set_text(opt_l[k], text_of(b, sizeof(b), key, DL[k]));
                 }
-                // the credits: writing's roles, a line each ({name}: the director's to fill)
+                // THE CREDITS (writing's credits): the title; each role, its heading to the left and its names beside it; the special
+                // thanks, each name with its note under it, smaller and dimmer, wrapped; the closing line. Laid out here in nodes of
+                // its own under the authored body (its 18 plain lines left empty), so no scene is re-authored; the card grows if
+                // the words outrun it. Canvas units (the scene's design px x 900/1080)
                 if (cred_body >= 0) {
-                    static char cr[2048];
-                    int n = 0;
-                    const Catalog& cat = catalog();
-                    for (int i = 0; i < cat.message_count && n < int(sizeof(cr)) - 200; ++i)
-                        if (!std::strncmp(cat.messages[i].key, "credits.", 8))
-                            n += std::snprintf(cr + n, sizeof(cr) - size_t(n), "%s\n", cat.messages[i].text);
-                    if (!n) std::snprintf(cr, sizeof(cr), "Manuscript Mastery\n");
-                    set_lines(cred_body, cr, 70);
+                    const float D = 900.f / 1080.f;
+                    static const float BRASS_C[3] = { 0.831f, 0.698f, 0.416f }, HI[3] = { 0.953f, 0.925f, 0.855f },
+                                       MID[3] = { 0.937f, 0.910f, 0.839f }, LO[3] = { 0.851f, 0.820f, 0.745f };
+                    auto& ents = game::W_entities();
+                    for (int c = ents.first_child(cred_body); c >= 0 && ents.is_object(c); c = ents.next_sibling(c))
+                        set_text(c, "");
+                    static int made_for = -1, nodes[40], made = 0;
+                    static float grown = 0.f;                  // how much taller than the scene's the card was made
+                    if (made_for != cred_body || (made && (!ents.is_object(nodes[0]) || ents.parent(nodes[0]) != cred_body))) {
+                        made_for = cred_body;
+                        made = 0;
+                        grown = 0.f;
+                    }
+                    int used = 0;
+                    const float W = (732.f - 28.f) * D, ROLE_R = 196.f * D, NAME_L = 214.f * D;
+                    float y = 0.f;
+                    // one line: [l, r) across the body, at y, h high; size, colour, font, weight, alignment
+                    auto line = [&](const char* s, float l, float r, float h, float size, const float* rgb, const char* font, float weight, int align) {
+                        if (used >= 40) return -1;
+                        if (used >= made) {
+                            const int e = game::world_ui_add(cred_body, bliss::UI_TEXT);
+                            if (e < 0) return -1;
+                            nodes[made++] = e;
+                        }
+                        const int e = nodes[used++];
+                        const float f[][2] = { { bliss::UIF_ANCHOR_MIN_X, 0.f }, { bliss::UIF_ANCHOR_MIN_Y, 0.f }, { bliss::UIF_ANCHOR_MAX_X, 0.f },
+                                               { bliss::UIF_ANCHOR_MAX_Y, 0.f }, { bliss::UIF_OFFSET_L, l }, { bliss::UIF_OFFSET_T, y },
+                                               { bliss::UIF_OFFSET_R, -r }, { bliss::UIF_OFFSET_B, -(y + h) }, { bliss::UIF_TEXT_SIZE, size },
+                                               { bliss::UIF_ALIGN, float(align) }, { bliss::UIF_BG_A, 0.f }, { bliss::UIF_INTERACTIVE, 0.f },
+                                               { bliss::UIF_FG_R, rgb[0] }, { bliss::UIF_FG_G, rgb[1] }, { bliss::UIF_FG_B, rgb[2] },
+                                               { bliss::UIF_FG_A, 1.f }, { bliss::UIF_TEXT_WEIGHT, weight }, { bliss::UIF_VISIBLE, 1.f } };
+                        for (const auto& kv : f) game::world_ui_set(e, int(kv[0]), kv[1]);
+                        game::world_ui_set_font(e, font);
+                        set_text(e, s);
+                        return e;
+                    };
+                    char t[256], key[64];
+                    if (*text_of(t, sizeof(t), "credits.title", "Manuscript Mastery")) { line(t, 0.f, W, 34.f * D, 24.f * D, HI, "Cormorant", 600.f, 1); y += 44.f * D; }
+                    for (int i = 0; i < 16; ++i) {
+                        char role[96], names[160];
+                        std::snprintf(key, sizeof(key), "credits.roles.%d.role", i);
+                        if (!*text_of(role, sizeof(role), key, "")) break;
+                        std::snprintf(key, sizeof(key), "credits.roles.%d.name", i);
+                        text_of(names, sizeof(names), key, "");
+                        line(role, 0.f, ROLE_R, 28.f * D, 15.f * D, BRASS_C, "Cinzel", 400.f, 2);
+                        line(names, NAME_L, W, 28.f * D, 20.f * D, MID, "Cormorant", 500.f, 0);
+                        y += 31.f * D;
+                    }
+                    if (*text_of(t, sizeof(t), "credits.thanks.heading", "")) {
+                        y += 16.f * D;
+                        line(t, 0.f, ROLE_R, 28.f * D, 15.f * D, BRASS_C, "Cinzel", 400.f, 2);
+                        for (int i = 0; i < 8; ++i) {
+                            char note[320];
+                            std::snprintf(key, sizeof(key), "credits.thanks.people.%d.name", i);
+                            if (!*text_of(t, sizeof(t), key, "")) break;
+                            std::snprintf(key, sizeof(key), "credits.thanks.people.%d.note", i);
+                            text_of(note, sizeof(note), key, "");
+                            line(t, NAME_L, W, 28.f * D, 20.f * D, MID, "Cormorant", 500.f, 0);
+                            y += 28.f * D;
+                            // the note, wrapped at a space to the names' column (measured as drawn; a font still loading measures
+                            // as its fallback, near enough), a step in from its name
+                            const float NL = NAME_L + 14.f * D, avail = W - NL - 12.f;
+                            const char* p = note;
+                            while (*p) {
+                                char seg[320];
+                                int take = int(std::strlen(p));
+                                for (;;) {
+                                    std::memcpy(seg, p, size_t(take));
+                                    seg[take] = 0;
+                                    const int e = line(seg, NL, W, 24.f * D, 17.f * D, LO, "Cormorant", 500.f, 0);
+                                    --used;                            // (measured, not yet kept)
+                                    float w = e >= 0 ? game::world_ui_text_width(e) : 0.f;
+                                    if (w <= 0.f) w = 0.5f * 17.f * D * float(take);
+                                    if (w <= avail) break;
+                                    int sp = take - 1;
+                                    while (sp > 0 && p[sp] != ' ') --sp;
+                                    if (sp <= 0) break;
+                                    take = sp;
+                                }
+                                line(seg, NL, W, 24.f * D, 17.f * D, LO, "Cormorant", 500.f, 0);
+                                y += 23.f * D;
+                                p += take;
+                                while (*p == ' ') ++p;
+                            }
+                            y += 8.f * D;
+                        }
+                    }
+                    if (*text_of(t, sizeof(t), "credits.closing", "")) { y += 14.f * D; line(t, 0.f, W, 28.f * D, 18.f * D, LO, "Cormorant", 500.f, 1); y += 28.f * D; }
+                    for (int k = used; k < made; ++k) { set_text(nodes[k], ""); game::world_ui_set(nodes[k], bliss::UIF_VISIBLE, 0.f); }
+                    // the card, taller by what the words outrun its body (half above, half below; never off the canvas's top)
+                    const float body_h = (620.f - 64.f) * D, over = y - body_h - grown;
+                    if (cred >= 0 && over > 0.f) {
+                        const float top = game::world_ui_get(cred, bliss::UIF_OFFSET_T), up = std::min(over * 0.5f, std::max(0.f, top - 24.f));
+                        game::world_ui_set(cred, bliss::UIF_OFFSET_T, top - up);
+                        game::world_ui_set(cred, bliss::UIF_OFFSET_B, game::world_ui_get(cred, bliss::UIF_OFFSET_B) - (over - up));
+                        game::world_ui_set(cred_body, bliss::UIF_OFFSET_B, game::world_ui_get(cred_body, bliss::UIF_OFFSET_B) - over);
+                        grown += over;
+                    }
                 }
             }
             const bool loading = title_loading();

@@ -65,6 +65,50 @@ CUT_EFFECTS = {'rewrites-card': 'design ruling 2026-11-27: never signed off', 'r
                'extends-reach': 'design ruling 2026-11-27: boon cut'}
 
 
+def credits_text(text, out, notes):
+    """THE CREDITS (writing/credits.txt, plain text so no name sits in code or the YAML): blocks parted by a blank line --
+    the roles ("Role: names" a line), the thanks (a heading ending ':', then each name with its note on the next line,
+    indented), the closing line. Into the messages as credits.roles.N.role/.name, credits.thanks.heading,
+    credits.thanks.people.N.name/.note and credits.closing (src/mm_hud.cpp lays the card out from them)."""
+    blocks, cur = [], []
+    for raw in text.replace('\r\n', '\n').split('\n'):
+        if raw.lstrip().startswith('#'):
+            continue
+        if not raw.strip():
+            if cur:
+                blocks.append(cur)
+            cur = []
+            continue
+        cur.append(raw.rstrip())
+    if cur:
+        blocks.append(cur)
+    if len(blocks) < 2:
+        notes.append(f'credits.txt: {len(blocks)} block(s); want the roles, (the thanks,) the closing line')
+        return
+    roles, closing = blocks[0], blocks[-1]
+    for i, line in enumerate(roles):
+        role, _, names = line.partition(':')
+        if not names.strip():
+            notes.append(f'credits.txt: role line without names: {line!r}')
+        out[f'credits.roles.{i}.role'] = role.strip()
+        out[f'credits.roles.{i}.name'] = names.strip()
+    if len(blocks) >= 3:
+        thanks = blocks[1]
+        out['credits.thanks.heading'] = thanks[0].strip().rstrip(':').strip()
+        k = -1
+        for line in thanks[1:]:
+            if line[:1] in (' ', '\t'):
+                if k < 0:
+                    notes.append(f'credits.txt: a note before any name: {line.strip()!r}')
+                    continue
+                key = f'credits.thanks.people.{k}.note'
+                out[key] = (out.get(key, '') + ' ' + line.strip()).strip()
+            else:
+                k += 1
+                out[f'credits.thanks.people.{k}.name'] = line.strip()
+    out['credits.closing'] = ' '.join(l.strip() for l in closing)
+
+
 class Source:
     """Files under writing/, from the working tree or from a git ref."""
 
@@ -547,12 +591,9 @@ def main():
         if isinstance(x, dict):
             for k, v in x.items():
                 flat(v, path + [str(k)], out)
-        elif isinstance(x, list):                    # a list's rows by index: credits' roles, the Controls' rows
+        elif isinstance(x, list):                    # a list's rows by index: the Controls' rows; credits' roles and thanks by field
             for i, v in enumerate(x):
-                if isinstance(v, dict) and 'role' in v:
-                    nm = str(v.get('name') or '')
-                    out['.'.join(path + [str(i)])] = str(v['role']) + ('' if not nm or nm == '{name}' else '   ' + nm)
-                elif isinstance(v, dict) and 'keys' in v:
+                if isinstance(v, dict) and 'keys' in v:
                     out['.'.join(path + [str(i)])] = fill_keys(str(v['keys'])) + '   ' + str(v.get('label', ''))
                 else:
                     flat(v, path + [str(i)], out)
@@ -569,6 +610,10 @@ def main():
                     looks['messages'][f'teach.{name}' + (f'.{i + 1}' if i else '')] = fill_keys(str(line))
         else:
             flat(doc, [], looks['messages'])
+            try:
+                credits_text(src.read('writing/credits.txt'), looks['messages'], notes)
+            except (OSError, subprocess.CalledProcessError):
+                notes.append('panel text: no writing/credits.txt (the Credits card shows its title alone)')
             # THE STAGED CARDS (writing's endings check G12-G14): each `card:` is a scene object's name; it reads its
             # `text` in full when looked at, under a name by its hand (never the authoring shorthand in the object's name)
             HAND_NAMES = {'flett': 'A card in pencil', 'green': 'A card in green ink'}
