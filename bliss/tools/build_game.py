@@ -329,6 +329,14 @@ def main():
         html = html.replace(aud_tag, "<script>\n" + open(aud_src, encoding="utf-8").read()
                             + "\n</script>", 1)
 
+    # ...the downloads' pool (shell/bliss_downloads.js: every request in 64 slots)
+    dl_tag = '<script src="bliss_downloads.js"></script>'
+    dl_src = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+                          "shell", "bliss_downloads.js")
+    if dl_tag in html and os.path.isfile(dl_src):
+        html = html.replace(dl_tag, "<script>\n" + open(dl_src, encoding="utf-8").read()
+                            + "\n</script>", 1)
+
     # ...and the player page's diagnostics (shell/bliss_diag.js: messages, copy details)
     diag_tag = '<script src="bliss_diag.js"></script>'
     diag_src = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),

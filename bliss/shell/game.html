@@ -2,6 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<!-- every network request through one pool of 64 slots (shell/bliss_downloads.js): first, before anything fetches -->
+<script src="bliss_downloads.js"></script>
 <!-- what a player sees when something goes wrong, and the details they can copy (docs/shipping.md > Robustness) -->
 <script src="bliss_diag.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
@@ -1056,12 +1058,16 @@ function paperDataUri(name) {
   return c.toDataURL('image/png');
 }
 
+// a sprite file's load takes a slot of the downloads' pool like every other request (an urgent one ahead of the rest)
+function spriteSrc(img, url, urgent) {
+  if (window.BlissDownloads) BlissDownloads.imageSrc(img, url, urgent ? 1 : 0); else img.src = url;
+}
 function spriteImageByName(name, urgent) {
   if (!SPRITE_IMG.has(name)) {
     const img = new Image();
     if (urgent) img.fetchPriority = 'high';          // ahead of the packs still coming (a document opened on a cold load)
     if (name.startsWith('@paper')) {             // the document view's placeholder paper
-      img.src = paperDataUri(name);
+      img.src = paperDataUri(name);                 // (a data: URI: no network)
       SPRITE_IMG.set(name, img);
       return img;
     }
@@ -1084,10 +1090,10 @@ function spriteImageByName(name, urgent) {
     let step = 0;
     img.onerror = () => {
       if (inline) { SPRITE_IMG.set(name, null); return; }   // embedded: no server
-      if (step++ === 0 && SPRITE_BASE) { img.src = shared; return; }
+      if (step++ === 0 && SPRITE_BASE) { spriteSrc(img, shared, urgent); return; }
       SPRITE_IMG.set(name, null);                    // missing art: draw nothing
     };
-    img.src = inline || (SPRITE_BASE + name + '.png');
+    if (inline) img.src = inline; else spriteSrc(img, SPRITE_BASE + name + '.png', urgent);
     SPRITE_IMG.set(name, img);
   }
   return SPRITE_IMG.get(name);

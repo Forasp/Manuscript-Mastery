@@ -364,9 +364,39 @@ async function gateChecks(browser, base) {
     await coldLetter(browser, srv.base);
     await gateChecks(browser, srv.base);
     // THE CAUSE, checked every run: the browser refuses requests only some of the time, but a shell
-    // that fires every asset at once does so every time; a bounded fetch queue never passes the cap
-    if (page.net.peak > MAX_INFLIGHT) r.fail(`${page.net.peak} requests in flight at once (more than ${MAX_INFLIGHT}): the shell does not queue its fetches`);
-    else r.ok(`at most ${page.net.peak} requests in flight at once`);
+    // that fires every asset at once does so every time. Every request goes through the downloads' pool
+    // (shell/bliss_downloads.js), exactly 64 slots: ITS OWN peak is the check; the network's count is the
+    // cross-check, and a request the network saw that the pool did not is a bypass, named.
+    const dl = await page.evaluate(() => window.BlissDownloads
+      ? { s: BlissDownloads.stats(), log: BlissDownloads.entries().map(e => Object.assign(e, { url: new URL(e.url, location.href).href })) }
+      : null).catch(() => null);
+    const by = o => Object.entries(o || {}).sort((a, b) => b[1] - a[1]).map(([k, v]) => `${k} ${v}`).join(', ');
+    if (!dl) r.fail('the downloads pool (BlissDownloads) is not on the page');
+    else {
+      const s = dl.s;
+      if (s.peak > MAX_INFLIGHT) r.fail(`the downloads pool had ${s.peak} in flight at once (more than ${MAX_INFLIGHT})`);
+      else r.ok(`the downloads pool: at most ${s.peak} of ${s.max} in flight (at ${s.peakAt} ms: ${by(s.peakBySource)}; ` +
+                `${s.peakQueued} waiting then, ${s.maxQueued} at most); ${s.started} started, ${s.retries} retries, ${s.duplicates} duplicates (a file asked for again), ` +
+                `${s.failed} failed, ${s.aborted} aborted, ${s.unread} bodies unread, ${s.direct} local`);
+      // a body unread past its time frees its slot while the network may still be sending it: each one named, so a
+      // network count over the pool's is explained, not silent
+      const unread = dl.log.filter(e => e.end === 'unread');
+      for (const e of unread) console.log(`  NOTE a body unread for 15 s, its slot freed at ${e.te} ms (the network may still be sending it): ${e.url.replace(srv.base, '')}`);
+      const mine = new Set(dl.log.map(e => e.url));
+      const PAGE_OWN = new Set(['document', 'script', 'stylesheet']);       // the page's own tags: not the shell's to route
+      const bypass = page.net.seen.filter(e => !mine.has(e.url) && !PAGE_OWN.has(e.type) && !/^(data|blob):/.test(e.url));
+      const kinds = {}; for (const e of bypass) kinds[e.type] = (kinds[e.type] || 0) + 1;
+      if (bypass.length) console.log(`  NOTE ${bypass.length} requests the network saw outside the pool (a bypass to close): ${by(kinds)}; ` +
+                                     bypass.slice(0, 8).map(e => e.url.replace(srv.base, '')).join(' '));
+      else r.ok('no request outside the downloads pool (the page\'s own document and script tags aside)');
+      if (SHOTS) fs.writeFileSync(path.join(SHOTS, 'boot_downloads.json'), JSON.stringify({ pool: s, poolLog: dl.log,
+        network: { peak: page.net.peak, peakAt: page.net.peakAt, peakOpen: page.net.peakOpen, seen: page.net.seen }, bypass }, null, 1));
+    }
+    const atPeak = {}; for (const u of page.net.peakOpen) { const k = u.replace(srv.base, '').replace(/[^/]*$/, m => (m.match(/\.[a-z0-9]+(?=$|\?)/i) || [''])[0] || m); atPeak[k] = (atPeak[k] || 0) + 1; }
+    const freedUnread = dl ? dl.log.filter(e => e.end === 'unread').length : 0;
+    if (page.net.peak > MAX_INFLIGHT) r.fail(`${page.net.peak} requests in flight at once at the network (more than ${MAX_INFLIGHT}); then: ${by(atPeak)}` +
+                                             (freedUnread ? `; ${freedUnread} slots were freed with their bodies unread (named above)` : ''));
+    else r.ok(`the network: at most ${page.net.peak} requests in flight at once (${by(atPeak)})`);
   } finally {
     await browser.close();
     srv.stop();
