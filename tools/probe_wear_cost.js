@@ -44,17 +44,18 @@ const VIEWS = JSON.parse(arg('--views', 'null')) || [
   try {
     const page = await (await browser.newContext({ viewport: { width: 1920, height: 1080 }, deviceScaleFactor: DPR })).newPage();
     page.on('pageerror', e => errors.push('pageerror: ' + e.message));
-    page.on('console', m => { if (m.type() === 'error' || /WGSL|pipeline|shader/i.test(m.text())) errors.push(m.type() + ': ' + m.text()); });
+    page.on('console', m => { if (m.type() === 'error' || /WGSL|pipeline|shader|advanced lighting unavailable/i.test(m.text())) errors.push(m.type() + ': ' + m.text()); });
     await page.goto(BASE + '/game.html?nolock=1');
     await page.waitForFunction(() => typeof inGame !== 'undefined' && inGame, null, { timeout: 180000 });
     await page.waitForTimeout(4000);
     const boot = await page.evaluate(() => ({ backend: GL.backend, timestamps: !!(BlissWebGPU && BlissWebGPU.hasTimestamps),
-                                              passes: (BlissLighting && BlissLighting.PASS_NAMES) || null }));
+                                              advanced: !!(BlissLighting && BlissLighting.ready), passes: (BlissLighting && BlissLighting.PASS_NAMES) || null }));
     console.log('booted:', JSON.stringify(boot));
     if (boot.backend !== 'webgpu') throw new Error('not WebGPU: ' + boot.backend);
+    if (!boot.advanced) { errors.push('the advanced lighting model is not running (its pipelines failed)'); throw new Error('advanced lighting not ready'); }
     if (!boot.timestamps) throw new Error('no GPU timestamps on this adapter: the cost cannot be measured here');
     const pl = await page.evaluate(() => {
-      for (let e = 0; e < 40000; e++) if (UTF8ToString(Module._bliss_object_name(e)) === 'Librarian') return e;
+      for (let e = 0, n = Module._bliss_high_index(); e < n; e++) if (UTF8ToString(Module._bliss_object_name(e)) === 'Librarian') return e;
       return -1;
     });
     if (pl < 0) throw new Error('no Librarian');
@@ -127,5 +128,5 @@ const VIEWS = JSON.parse(arg('--views', 'null')) || [
   fs.writeFileSync(path.join(OUT, 'wear_cost.txt'), lines.join('\n') + '\n');
   console.log(lines.join('\n'));
   console.log(errors.length ? 'page errors:\n  ' + errors.join('\n  ') : 'page errors: none');
-  process.exit(errors.some(e => /WGSL|pipeline|shader|pageerror/i.test(e)) ? 2 : 0);
-})().catch(e => { console.error(e); process.exit(1); });
+  process.exit(errors.some(e => /WGSL|pipeline|shader|pageerror|advanced lighting/i.test(e)) ? 2 : 0);
+})().catch(e => { console.error(e); process.exit(/advanced lighting/.test(String(e)) ? 2 : 1); });

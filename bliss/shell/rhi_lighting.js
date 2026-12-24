@@ -306,7 +306,7 @@ const BlissLighting = (() => {
       o.rvar = u32(iRegion);           // the regions' variants + 1 (0 none), base 4096: region 1, then region 2
       // THE WEAR'S SEED (▸ Wear): a hash of where the object stands (a quarter-metre grid), so two copies of one panel wear apart
       let wq = vec3<i32>(floor(iPos * 4.0));
-      var wh = bitcast<u32>(wq.x) * 73856093u ^ bitcast<u32>(wq.y) * 19349663u ^ bitcast<u32>(wq.z) * 83492791u;
+      var wh = ((bitcast<u32>(wq.x) * 73856093u) ^ (bitcast<u32>(wq.y) * 19349663u)) ^ (bitcast<u32>(wq.z) * 83492791u);   // (WGSL: no ^ beside * unparenthesised)
       wh = (wh ^ (wh >> 13u)) * 0x5bd1e995u; wh = wh ^ (wh >> 15u);
       o.seed = vec3<f32>(f32(wh & 1023u) / 1024.0, f32((wh >> 10u) & 1023u) / 1024.0, f32((wh >> 20u) & 3u));
       /*SKIN_VS*/
