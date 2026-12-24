@@ -36,6 +36,9 @@ SURF = {
     'wallpanel': ('rm_wallpanel', ['wallpanel_0'], 0.55, 2.5, (0.45, 0.9), (0.3, 0.9)),
     'ceilgrille': ('rm_ceilgrille', ['ceilgrille_0'], 0.5, 3.0, (0.4, 0.85), (0.45, 0.9)),
 }
+# surfaces whose image carries words (stencils, panel numbers): no cross-fade at the edges, which laid two copies of the words
+# over each other at every seam ("EMERGENCMERGENCY ONLY"); the image is used as Tripo made it, tile for tile
+NOWRAP = {'wallpanel', 'ceilgrille'}
 
 
 def blur(a, r):                                  # a wrapping Gaussian (the image tiles), in the Fourier domain
@@ -71,7 +74,7 @@ def build(src_dir, surface):
     name, srcs, flat, strength, rough, metal = SURF[surface]
     for v, s in zip('abc', srcs):
         rgb = np.asarray(Image.open(os.path.join(src_dir, s + '.png')).convert('RGB'), np.float32) / 255
-        rgb = resize(wrap(even_light(rgb, flat)), N)
+        rgb = resize(even_light(rgb, flat) if surface in NOWRAP else wrap(even_light(rgb, flat)), N)
         lum = rgb.mean(-1)
         sat = rgb.max(-1) - rgb.min(-1)
         small = resize(rgb, NM)
