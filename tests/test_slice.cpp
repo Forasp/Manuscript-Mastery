@@ -6947,6 +6947,13 @@ static void house_slot_ids() {
             if (rule && !std::strncmp(rule, "shelf:", 6)) {
                 if (++runless <= 8) std::printf("  (a shelf slot with no run: %s, rule \"%s\", on %s)\n", object_name(e), rule, object_name(parent));
             } else if (s->row_puzzle < 500 && rule && !std::strncmp(rule, "id:", 3)) {
+                // (a place on a row's shelf with no run of its own -- the Counting House's lead -- is marked with that row)
+                bool on_row = false;
+                for (u32 j = 0; j < n && !on_row; ++j) {
+                    const int o = comps.instance_entity(u32(T.slot), j);
+                    on_row = o != e && same_shelf_row(o, e) && slot_in_row(o);
+                }
+                if (on_row) continue;
                 const int re = room_at(world_pos(e));
                 if (++idless[re >= 0 ? object_name(re) : "-"] <= 3)
                     std::printf("  (an id: place on a case in no row and no puzzle's: %s, rule \"%s\", on %s)\n", object_name(e), rule ? rule : "", object_name(parent));
