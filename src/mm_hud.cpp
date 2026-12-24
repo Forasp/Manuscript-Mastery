@@ -83,7 +83,6 @@ int g_med_tip[6], g_med_tip_t[6], g_med_tip_d[6], g_med_badge[6], g_med_badge_t[
 int g_title_row_ids[7] = { -1, -1, -1, -1, -1, -1, -1 }, g_title_opt_ids[3] = { -1, -1, -1 }, g_pause_btn_ids[7] = { -1, -1, -1, -1, -1, -1, -1 };
 int g_title_card_id = -1, g_pause_card_id = -1;
 int g_title_notice_ok = -1;                  // the notice's Continue (title_notice_button)
-int title_notice_button() { return g_title_notice_ok; }
 // the five counters, and what each has gained or lost just now (logic/gain_note.h)
 const char* const RESOURCES[5] = { "teja", "pamor", "candle", "lamp_oil", "renown" };
 GainNote g_gain[5];
@@ -490,6 +489,7 @@ int reading_keys_line(char* out, int cap, int page, int pages, int step, bool pr
     if (hard) add("[P] pin a passage");
     return n;
 }
+int title_notice_button() { return g_title_notice_ok; }
 bool read_along(const PlayerState* p, int pe, int dir) {
     if (!p || p->reading < 0 || p->reading == p->held) return false;
     const int to = shelf_row_step(p->reading, dir);
