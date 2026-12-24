@@ -126,6 +126,7 @@ extern int g_hands_scene_gen;  // bumped on every scene load (mm_scene_new): the
 extern int g_reading_spread;  // the held book's layout as opened (mm_hud): 2 heading left / text right, 1 flowed, 0 not a two-page book
 extern int g_reading_pages;   // ...and its pages
 int find_object(const char* name);                // first object with this name, -1
+int read_close_look(const PlayerState* p);        // mm_player.cpp: a fixed thing read where it is (the camera goes to it), or -1
 template <class S> S* state_of(int type, int e);
 fp milli_fp(i32 m);
 i32 fp_milli(fp v);

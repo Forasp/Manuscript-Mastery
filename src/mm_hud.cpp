@@ -781,7 +781,9 @@ void hud_frame(int, HudState* h, float dt_ms) {
             // NAME + ACTION only (the director's HUD; writing 2026-11-28): a flighty book's or a Severed one's state is read, not hovered
             const char* extra = "";
             const Catalog::Look* L = d->is_book ? nullptr : catalog().look_of(1, it->cat);
-            if (p->held >= 0)                              // the stack of four: a loose book while one is held
+            if (d->fixed)                                  // (writing's `fixed`: never taken; F looks at it close)
+                std::snprintf(line, sizeof(line), "%s      [F] look closer", item_title(*d));
+            else if (p->held >= 0)                         // the stack of four: a loose book while one is held
                 std::snprintf(line, sizeof(line), "%s      [LMB] stack it", item_title(*d));
             else
                 std::snprintf(line, sizeof(line), "%s%s%s%s      [LMB] take%s%s", item_title(*d), cn[0] ? "   " : "", cn, extra,
@@ -1956,6 +1958,8 @@ void hud_frame(int, HudState* h, float dt_ms) {
     {
         const ItemState* it = state_of<ItemState>(T.item, p->reading);
         const ItemDef* d = (it && it->cat >= 0) ? &catalog().items[it->cat] : nullptr;
+        // A CLOSE LOOK (read_close_look): the camera is at the thing, its own words on it; no page, no panel, one key line
+        if (d && read_close_look(p) >= 0) d = nullptr;
         // the panel stays laid out and fades its plate in and out (a node made visible at run
         // time is not re-laid out by the solve until something authored changes)
         if (h->reader >= 0) {                                  // the reader's own plate (the journal borrows it in the HUD's colours)
@@ -2209,6 +2213,7 @@ void hud_frame(int, HudState* h, float dt_ms) {
             set_lines(h->reader, body, 64);
         }
     }
+    if (read_close_look(p) >= 0) set_status(h->status, on_pad("[F] step back"));
     bl.mark("hud.10_reading");
 }
 
