@@ -57,21 +57,30 @@ const { login } = require('./lib/login.js');
   // a point on the canvas away from every link: its bottom-right corner, below the text (the node ends 360 px above the
   // canvas's bottom). On the canvas, so the move is the canvas's own pointer event (off it, nothing ends the hover)
   const away = [origin[0] + origin[2] - 20, origin[1] + origin[3] - 20];
-  // where each link is: scanned with the engine's own hover (the layout's fonts are this page's)
-  const spots = await page.evaluate(n => {
+  // where each link is, BY WHAT IT SAYS: every point the engine's own hover finds on a link is pressed and released
+  // through the engine (no page handler runs, so nothing opens) and the link it hit read back; each link's spot is
+  // the middle of the points that hit it. (By spacing alone, a scan took the lower half of a tall link for the next.)
+  const WANT = ['https://example.org/first-visit?x=1', 'javascript:alert(1)', 'menu:open'];
+  const spots = await page.evaluate(([n, want]) => {
     const R = [0, 1, 2, 3].map(k => Module._bliss_ui_rect(n, k));
-    const found = [];
-    for (let y = R[1] + 2; y < R[1] + R[3] && found.length < 3; y += 3) {
+    const hits = {};
+    for (let y = R[1] + 2; y < R[1] + R[3]; y += 3) {
       for (let x = R[0] + 2; x < R[0] + R[2]; x += 4) {
         Module._bliss_ui_pointer_move(x, y);
-        if (Module._bliss_ui_link_hovered() === n) { if (!found.length || y - found[found.length - 1][1] > 20) found.push([x + 8, y + 4]); break; }
+        if (Module._bliss_ui_link_hovered() !== n) continue;
+        Module._bliss_ui_pointer_button(1, x, y); Module._bliss_ui_pointer_button(0, x, y);
+        Module._bliss_ui_link_take();                                    // (taken here: no page handler opens it)
+        const v = UTF8ToString(Module._bliss_ui_link_last());
+        (hits[v] = hits[v] || []).push([x, y]);
       }
     }
     Module._bliss_ui_pointer_move(-1e5, -1e5);
-    return found;
-  }, node);
-  if (spots.length !== 3) fail('found ' + spots.length + ' of the 3 links by hover: ' + JSON.stringify(spots));
-  ok('three links found under the pointer, one a line');
+    // the middle of each link's points: the median x and y of its hits (a link that wraps would need more)
+    const mid = a => { const s = a.slice().sort((p, q) => p - q); return s[s.length >> 1]; };
+    return want.map(v => hits[v] ? [mid(hits[v].map(h => h[0])), mid(hits[v].map(h => h[1]))] : null);
+  }, [node, WANT]);
+  if (spots.some(s => !s)) fail('not every link was found by hover: ' + JSON.stringify(spots));
+  ok('three links found under the pointer, each by what it says');
 
   // 1. hover: the engine says so, and the cursor is a pointer
   await page.mouse.move(origin[0] + spots[0][0], origin[1] + spots[0][1]);
