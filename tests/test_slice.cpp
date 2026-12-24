@@ -2452,9 +2452,11 @@ int main() {
             CHECK(I(note)->mode == IM_SLOTTED && slot0 >= 0);
             CHECK(catalog().items[I(note)->cat].fixed);
             go_to(note);
+            const int held0 = P(g_pl)->held;                  // (the keeper may already hold something: the letter)
+            CHECK(held0 != note);
             game::world_cmd_game(OP_GRAB, g_pl, note, 0, 0, 0);
             ticks(3);
-            CHECK_EQ(P(g_pl)->held, -1);                      // (never taken)
+            CHECK_EQ(P(g_pl)->held, held0);                   // (never taken)
             CHECK(I(note)->mode == IM_SLOTTED && I(note)->slot == slot0);
             game::world_cmd_game(OP_READ, g_pl, note, 0, 0, 0);
             ticks(2);
