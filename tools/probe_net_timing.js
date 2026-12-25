@@ -75,7 +75,9 @@ function peakOf(list, s, e) {           // the most intervals open at once (an e
   // the browser's records on the wall clock; the pool's too (page clock + timeOrigin)
   const net = [...R.values()].filter(r => r.url && r.start != null && !/^(data|blob):/.test(r.url));
   for (const r of net) { r.ws = r.start + mono2wall; r.we = r.end != null ? r.end + mono2wall : null; r.wd = r.lastData != null ? r.lastData + mono2wall : null; }
-  const P = pool.log.map(p => Object.assign({}, p, { ws: pool.origin + p.ts, we: p.te != null ? pool.origin + p.te : null }));
+  // (the pool logs a URL as its caller spelled it, often relative: resolved against the page, as the browser does)
+  const abs = u => { try { return new URL(u, BASE + '/game.html').href; } catch (e) { return u; } };
+  const P = pool.log.map(p => Object.assign({}, p, { url: abs(p.url), ws: pool.origin + p.ts, we: p.te != null ? pool.origin + p.te : null }));
   // match each network request to the pool slot for the same URL that was taken before it and is not yet matched
   const byUrl = new Map(); for (const p of P) { if (!byUrl.has(p.url)) byUrl.set(p.url, []); byUrl.get(p.url).push(p); }
   const unmatched = [];
