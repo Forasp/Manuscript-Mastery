@@ -134,6 +134,8 @@ const WATCH = () => {
     const tag = `${way}, ${mbps ? mbps + ' Mbps' : 'full speed'}`, file = `${way}_${mbps || 'full'}`;
     const ctx = await browser.newContext({ viewport: { width: 1280, height: 720 } });
     await ctx.addInitScript(NODES);
+    // (the first-visit notice, seen: its keys are the title's until Continue, and this run times the title's own presses)
+    await ctx.addInitScript(() => { try { localStorage.setItem('bliss:persist:mm.notice.seen', '1'); } catch (e) {} });
     const H = await ctx.newPage();
     H.on('pageerror', e => r.fail(`${tag}: page error: ${e.message}`));
     H.on('console', m => { if (m.type() === 'error') r.fail(`${tag}: console error: ${m.text().slice(0, 240)}`); });

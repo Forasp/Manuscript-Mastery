@@ -276,7 +276,7 @@ function audioFetchPump() {
     it.started = true;
     let transient = false;
     const tryUrls = urls => urls.reduce((p, url) => p.catch(() =>
-      fetch(url).then(r => {
+      fetch(url, { blissPriority: -(it.prio || 0) }).then(r => {      // (the downloads' pool: higher sooner)
         if (r.ok) return r.arrayBuffer();
         if (r.status === 408 || r.status === 429 || r.status >= 500) transient = true;
         else AUDIO.fetchMisses++;

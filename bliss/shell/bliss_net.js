@@ -168,8 +168,11 @@
     }
     // a typed code (any case, spaces, dashes) when it is one; a named room as it was given
     const roomOf = s => (CODE_RE.test(normCode(s)) ? normCode(s) : String(s || ''));
+    // SIGNALLING FIRST IN LINE (shell/bliss_downloads.js): a poll or post waits for the next free slot of the page's
+    // downloads ahead of every file still waiting, so a connection never stalls behind a burst of them
+    const sigFetch = (url, init) => fetch(url, Object.assign({ blissPriority: 1e9 }, init));
     async function getJSON(url, init) {
-      const r = await fetch(url, init);
+      const r = await sigFetch(url, init);
       let j = null;
       try { j = await r.json(); } catch (e) { j = null; }
       return { status: r.status, ok: r.ok, j };
@@ -226,7 +229,7 @@
         const timer = ctl ? setTimeout(() => ctl.abort(), SIG_POST_TIMEOUT_MS) : 0;
         try {
           if (fault === 'fail') throw new Error('(test) injected failure');
-          const res = await fetch(signalUrl, { method: 'POST', body: JSON.stringify(body), signal: ctl ? ctl.signal : undefined });
+          const res = await sigFetch(signalUrl, { method: 'POST', body: JSON.stringify(body), signal: ctl ? ctl.signal : undefined });
           if (res.ok) return;
           last = 'HTTP ' + res.status;
           // refused, not lost (a bad token, a malformed post): asking again gets the same answer
@@ -277,7 +280,7 @@
       const n = Math.min(MAX_SLOTS, 1 + [...S.conns.values()].filter(c => c.state !== 'gone').length);
       if (n === S.players) return;
       S.players = n;
-      fetch(signalUrl + '/state', { method: 'POST', body: JSON.stringify({ code: S.code, token: S.token, players: n }) })
+      sigFetch(signalUrl + '/state', { method: 'POST', body: JSON.stringify({ code: S.code, token: S.token, players: n }) })
         .then(res => res.json()).then(adoptIce).catch(() => {});   // (fresh relay credentials, for the next joiner)
     }
     function sigListen(room, handler) {
@@ -313,7 +316,7 @@
           const wait = pollTimeout;
           const timer = ctl ? setTimeout(() => ctl.abort(), wait) : 0;
           try {
-            const res = await fetch(`${signalUrl}?room=${encodeURIComponent(room)}&since=${p.seen}`, ctl ? { signal: ctl.signal } : undefined);
+            const res = await sigFetch(`${signalUrl}?room=${encodeURIComponent(room)}&since=${p.seen}`, ctl ? { signal: ctl.signal } : undefined);
             const j = await res.json();
             if (timer) clearTimeout(timer);
             pollTimeout = POLL_TIMEOUT_MS;                      // it answered: back to the short wait
@@ -1016,7 +1019,7 @@
       // the project's server forgets the room now rather than in half an hour (keepalive: a
       // closing page still sends it)
       if (wasHost && remote && S.token)
-        fetch(signalUrl + '/close', { method: 'POST', keepalive: true,
+        sigFetch(signalUrl + '/close', { method: 'POST', keepalive: true,
                                       body: JSON.stringify({ code: S.code, token: S.token }) }).catch(() => {});
       S.token = ''; S.code = '';
       if (wasHost) {

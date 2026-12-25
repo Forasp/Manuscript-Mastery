@@ -2486,6 +2486,40 @@ int main() {
         purity_check(); std::printf("mm_slice: %d checks, %d failed\n", g_checks, g_fail);
         return g_fail;
     }
+    // A CLOSE LOOK (the director's playtest, 2026-12-23: Reaction Mass's pedestal note "should probably just zoom the camera in when
+    // you inspect it, rather than picking up the note card"): F reads the fixed note where it lies, with the camera's close look on
+    // and no page; a grab leaves it in its place; F again ends it. Seconds
+    if (const char* cl = std::getenv("MM_SLICE_CLOSE_LOOK_ONLY"); cl && *cl == '1') {
+        CHECK(load_scene());
+        g_pl = E("Librarian");
+        ticks(10);
+        const int note = item_named("the-unfinished-shelves");
+        CHECK(note >= 0);
+        if (note >= 0) {
+            const int slot0 = I(note)->slot;
+            CHECK(I(note)->mode == IM_SLOTTED && slot0 >= 0);
+            CHECK(catalog().items[I(note)->cat].fixed);
+            go_to(note);
+            const int held0 = P(g_pl)->held;                  // (the keeper may already hold something: the letter)
+            CHECK(held0 != note);
+            game::world_cmd_game(OP_GRAB, g_pl, note, 0, 0, 0);
+            ticks(3);
+            CHECK_EQ(P(g_pl)->held, held0);                   // (never taken)
+            CHECK(I(note)->mode == IM_SLOTTED && I(note)->slot == slot0);
+            game::world_cmd_game(OP_READ, g_pl, note, 0, 0, 0);
+            ticks(2);
+            CHECK_EQ(P(g_pl)->reading, note);
+            CHECK_EQ(read_close_look(P(g_pl)), note);
+            CHECK(I(note)->mode == IM_SLOTTED && I(note)->slot == slot0);
+            game::world_cmd_game(OP_READ, g_pl, -1, 0, 0, 0);
+            ticks(2);
+            CHECK_EQ(P(g_pl)->reading, -1);
+            CHECK_EQ(read_close_look(P(g_pl)), -1);
+            std::printf("a close look: the pedestal note read where it lies, never taken, the look ended by F\n");
+        }
+        purity_check(); std::printf("mm_slice: %d checks, %d failed\n", g_checks, g_fail);
+        return g_fail;
+    }
     if (const char* ho = std::getenv("MM_SLICE_HOLD_ONLY"); ho && *ho == '1') {   // (the things that are no books, in the hands)
         hold_check();
         purity_check(); std::printf("mm_slice: %d checks, %d failed\n", g_checks, g_fail);

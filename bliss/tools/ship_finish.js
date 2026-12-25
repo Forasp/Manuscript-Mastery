@@ -42,7 +42,7 @@ function findTerser() {
   const rows = [];
   const note = (name, raw, shipped) => rows.push({ name, raw, shipped, gz: zlib.gzipSync(fs.readFileSync(path.join(DIR, name)), { level: 9 }).length });
   // 1. the shell's JS files
-  for (const name of ['rhi_webgpu.js', 'rhi_lighting.js', 'bliss_audio.js', 'bliss_net.js', 'photon_adapter.js', 'static_fetch.js']) {
+  for (const name of ['rhi_webgpu.js', 'rhi_lighting.js', 'bliss_audio.js', 'bliss_net.js', 'photon_adapter.js', 'static_fetch.js', 'bliss_downloads.js']) {
     const f = path.join(DIR, name);
     if (!fs.existsSync(f)) continue;
     const src = fs.readFileSync(f, 'utf8');

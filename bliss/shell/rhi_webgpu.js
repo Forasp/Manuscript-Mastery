@@ -245,7 +245,11 @@ const BlissWebGPU = (() => {
   // never read again, but was left for the collector, so thousands of decoded images (some 4-16 MB each)
   // stayed alive in the page and the GPU process at once. Closed after the copy, or when the copy is
   // skipped (the material was replaced while it waited). An <img> or canvas has no close(): left alone.
+  // A SHARED IMAGE (rhi_lighting ▸ one file, one fetch and one decode) counts its users: each one's close takes one off,
+  // and only the last lets it go
   const closeImg = x => {
+    if (x && x.__blissRefs > 1) { x.__blissRefs--; return; }
+    if (x && x.__blissOnClose) { const f = x.__blissOnClose; x.__blissOnClose = null; try { f(); } catch (e) {} }
     const h = x && HELD.map.get(x);
     if (h) { HELD.map.delete(x); HELD.bytes -= h.b; if (HELD.onRelease) HELD.onRelease(); }
     try { if (x && typeof x.close === 'function') x.close(); } catch (e) {}
@@ -904,11 +908,12 @@ const BlissWebGPU = (() => {
     const first = imgs.find(Boolean);
     // every image this call was given, and every resized copy it makes, closed once all its layer jobs
     // have run (or at once, if none will)
-    const owned = new Set(imgs.filter(Boolean));
+    // (a list, not a set: a file named for two layers is two uses of one shared image, and each closes it once)
+    const owned = imgs.filter(Boolean);
     let t = null;
     // ...and the array texture itself destroyed if the material never took it (released or replaced
     // before its last layer landed): left for the collector, each one held GPU memory for minutes
-    const release = () => { for (const x of owned) closeImg(x); owned.clear();
+    const release = () => { for (const x of owned) closeImg(x); owned.length = 0;
       if (t && mat.tex[slot] !== t) { const dead = t; S.device.queue.onSubmittedWorkDone().then(() => dead.destroy()); }
       t = null; };
     if (!first || S.materials.get(name) !== mat || !S.device) { release(); return; }
@@ -931,7 +936,7 @@ const BlissWebGPU = (() => {
           const from = bytes ? new ImageData(new Uint8ClampedArray(bytes.buffer, bytes.byteOffset, bytes.byteLength), src.width, src.height) : src;
           src = await createImageBitmap(from, { resizeWidth: w, resizeHeight: h, resizeQuality: 'high',
                                                ...(bytes ? { premultiplyAlpha: 'none', colorSpaceConversion: 'none' } : {}) });
-          owned.add(src);
+          owned.push(src);
         }
         srcs.push(src);
       }

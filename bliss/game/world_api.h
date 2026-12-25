@@ -141,6 +141,14 @@ void world_audio_set_muted(bool on);
 // bliss_ui_poll_event (shell/game.html does, for its menu). A scene must not
 // expect both.
 int  world_ui_poll_event(char* out, int cap);   // 0 = none, else length
+// LINKS in rich text (2026-12-23; rich_text.h: <a href=https://example.org>the words</a>, styled by a named style "link"
+// where the game defines one, world_ui_text_style): a click on one pushes the event "link:<node>" (world_ui_poll_event),
+// and world_ui_link_last gives the clicked link's value (copied into out; its length, 0 for none) and its node. A web shell
+// opens an http(s) value in a new browser tab itself, in the click's own handler (popup blockers allow nothing later);
+// any other value only reaches the game, so a link can name a game action too. A native build opens nothing: it logs.
+// world_ui_link_hovered: the rich node whose link is under the pointer, or -1 (the web shell shows a pointer cursor).
+int  world_ui_link_last(char* out, int cap, int* node);
+int  world_ui_link_hovered();
 // MAKE A UI NODE from game code (a scene authors most; a screen built at run time needs this): a
 // UiType preset (engine/ui/ui.h: UI_CANVAS with parent -1, UI_PANEL, UI_TEXT, UI_BUTTON, UI_INPUT,
 // UI_SCROLL, UI_RICH, UI_TEXTAREA) under `parent`. Returns the node (an object in the presentation

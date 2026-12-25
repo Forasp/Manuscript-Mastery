@@ -989,10 +989,19 @@ const BlissLighting = (() => {
   const WGSL_SHAFT_HEAD = /* wgsl */`
     // size: full w h, half w h; beams: the lights (indices into the light list) whose cone shows
     // in the air (SpotLight.beam), nbeam.x how many
-    struct SHU { inv: mat4x4<f32>, eye: vec4<f32>, size: vec4<f32>, beams: array<vec4<u32>, 2>, nbeam: vec4<f32> };
+    // invO, eyeO: the same, relative to F.org (▸ Far from the origin): the ambient occlusion's world points
+    struct SHU { inv: mat4x4<f32>, eye: vec4<f32>, size: vec4<f32>, beams: array<vec4<u32>, 2>, nbeam: vec4<f32>,
+                 invO: mat4x4<f32>, eyeO: vec4<f32> };
     fn worldAt(px: vec2<i32>, z: f32) -> vec3<f32> {
       let ndc = vec4<f32>((f32(px.x) + 0.5) / SH.size.x * 2.0 - 1.0, 1.0 - (f32(px.y) + 0.5) / SH.size.y * 2.0, z, 1.0);
       let h = SH.inv * ndc;
+      return h.xyz / h.w;
+    }
+    // the same point relative to F.org, so it stays exact far from the origin: vp's inverse holds the eye's kilometres,
+    // and in float32 its points come back rounded to millimetres, a step that stood in the occlusion as vertical bands
+    fn relAt(px: vec2<i32>, z: f32) -> vec3<f32> {
+      let ndc = vec4<f32>((f32(px.x) + 0.5) / SH.size.x * 2.0 - 1.0, 1.0 - (f32(px.y) + 0.5) / SH.size.y * 2.0, z, 1.0);
+      let h = SH.invO * ndc;
       return h.xyz / h.w;
     }`;
 
@@ -1009,7 +1018,7 @@ const BlissLighting = (() => {
     fn wAt(px: vec2<i32>) -> vec4<f32> {                         // the world point there (w 0: the sky)
       let q = clamp(px, vec2<i32>(0), vec2<i32>(SH.size.xy) - 1);
       let z = textureLoad(depthMS, q, 0);
-      return vec4<f32>(worldAt(q, z), select(1.0, 0.0, z >= 1.0));
+      return vec4<f32>(relAt(q, z), select(1.0, 0.0, z >= 1.0));
     }
     @fragment fn fs(i: VOut) -> @location(0) vec4<f32> {
       let full = vec2<i32>(i.pos.xy) * 2;
@@ -1021,7 +1030,7 @@ const BlissLighting = (() => {
       let dx = select(P - xb, xa - P, length(xa - P) < length(P - xb));
       let dy = select(P - yb, ya - P, length(ya - P) < length(P - yb));
       var n = normalize(cross(dx, dy));
-      let toEye = SH.eye.xyz - P;
+      let toEye = SH.eyeO.xyz - P;
       if (dot(n, toEye) < 0.0) { n = -n; }
       let R = AOU.x;
       let rpx = min(R * AOU.z / max(length(toEye), 0.1), 64.0);
@@ -1046,7 +1055,7 @@ const BlissLighting = (() => {
     fn distAt(h: vec2<i32>) -> f32 {
       let f = min(h * 2, vec2<i32>(SH.size.xy) - 1);
       let z = textureLoad(depthMS, f, 0);
-      return select(length(worldAt(f, z) - SH.eye.xyz), 1e9, z >= 1.0);
+      return select(length(relAt(f, z) - SH.eyeO.xyz), 1e9, z >= 1.0);
     }
     @fragment fn fs(i: VOut) -> @location(0) vec4<f32> {
       let h = vec2<i32>(i.pos.xy);
@@ -1496,7 +1505,7 @@ const BlissLighting = (() => {
         { binding: 0, visibility: FR, texture: { sampleType: 'depth', multisampled: true } },
         { binding: 1, visibility: FR, texture: { sampleType: 'unfilterable-float' } },
         { binding: 2, visibility: FR, buffer: { type: 'uniform' } } ] });
-      A.depthUB = dev.createBuffer({ size: 144, usage: GPUBufferUsage.UNIFORM | GPUBufferUsage.COPY_DST });
+      A.depthUB = dev.createBuffer({ size: 224, usage: GPUBufferUsage.UNIFORM | GPUBufferUsage.COPY_DST });
       const marchMod = dev.createShaderModule({ code: WGSL_SHAFT_MARCH });
       RP(p => { A.shaftPipe = p; }, {
         layout: dev.createPipelineLayout({ bindGroupLayouts: [A.frameBGL, A.depthBGL] }),
@@ -2411,8 +2420,11 @@ const BlissLighting = (() => {
     // THE DEPTH READ-BACK's uniforms (the light shafts, soft particles, the AO): the inverse view-projection,
     // the eye, the full and half sizes, the beams
     const writeDepthU = () => {
-      const su = A.depthU || (A.depthU = new Float32Array(36));
+      const su = A.depthU || (A.depthU = new Float32Array(56));
       if (!invert4(_vp, su)) su.fill(0, 0, 16);
+      { const t = A.depthInvO || (A.depthInvO = m4());                   // relative to ORG (vpo's inverse): the occlusion's points
+        if (invert4(_vpo, t)) su.set(t, 36); else su.fill(0, 36, 52);
+        su[52] = EYE[0] - ORG[0]; su[53] = EYE[1] - ORG[1]; su[54] = EYE[2] - ORG[2]; su[55] = 1; }
       su[16] = EYE[0]; su[17] = EYE[1]; su[18] = EYE[2]; su[19] = 1;
       su[20] = A.w; su[21] = A.h; su[22] = A.shaftW; su[23] = A.shaftH;
       new Uint32Array(su.buffer, 24 * 4, BEAM_MAX).set(beamOf);   // the beams' light indices
@@ -3229,7 +3241,7 @@ const BlissLighting = (() => {
   // assets — the project's .bmesh and .bmat files (2026-11-26: game.html fetched all 643 of the
   // slice's at once; asset_fetches, 8). Both obey the same rule; each counts its own.
   const makeQueue = (max, what) => ({ max, what, active: 0, queue: [], seq: 0, sorted: true,
-    stats: { requested: 0, loaded: 0, retries: 0, failed: 0, maxInFlight: 0, cancelled: 0 } });
+    stats: { requested: 0, loaded: 0, retries: 0, failed: 0, maxInFlight: 0, cancelled: 0, shared: 0, reused: 0 } });
   const TQ = makeQueue(6, 'texture');
   // lighting.asset_fetches (2026-12-16): a file holds its place until the page's own thread has taken it in, so on a slow
   // computer the number in flight, not the line, sets how many come a second; most so in a bundle, where the files come
@@ -3629,7 +3641,8 @@ self.onmessage = async ev => {
       // High; the rest of the maps are Low, so the browser hands a free connection to what the screen needs first.
       // 2026-12-16 (mapPrio): the drawn rooms' base maps (prio <= 0) are High, every detail map Low.
       // ...and so is whatever a room ahead wants, of either queue (2026-12-17).
-      fetch(it.url, it.prio > 0 ? { priority: 'low' } : undefined).then(r => {
+      // (the downloads' pool, shell/bliss_downloads.js, orders it by the same priority: higher sooner, so the negative)
+      fetch(it.url, it.prio > 0 ? { priority: 'low', blissPriority: -it.prio } : { blissPriority: -it.prio }).then(r => {
         it.tGot = performance.now();                                   // the response's headers
         if (!r.ok) { const e = new Error('HTTP ' + r.status); e.status = r.status; throw e; }
         it.nBytes = +(r.headers && r.headers.get && r.headers.get('content-length')) || 0;
@@ -3721,6 +3734,93 @@ self.onmessage = async ev => {
   // one request: { promise, prio, cancel() }; lower prio first. kind: 'bitmap' (default), 'json', 'buffer'
   function tqRequest(url, prio, label, kind, Q, d) {
     Q = Q || TQ;
+    if (Q === TQ && (kind || 'bitmap') === 'bitmap') return shareRequest(url, prio, label, d);
+    return tqWork(url, prio, label, kind, Q, d);
+  }
+  // ONE FILE, ONE FETCH AND ONE DECODE, HOWEVER MANY MATERIALS ASK (2026-12-24: a boot asked for 2,327 maps of 350 files,
+  // 1.1 GB through fetch for 71 MB of images: one wood's base map 171 times, every one fetched, decoded and copied
+  // again). A map asked for while the same file is waiting, coming or decoded and not yet let go of joins it:
+  //   * waiting or coming: one more user of the one request, which takes the best priority any user asks for; a user
+  //     cancelled before it starts leaves, and the request is cancelled only when every user has;
+  //   * decoded, still held (some material has not copied it to the GPU yet): it is handed over at once.
+  // The image counts its users (__blissRefs): every one closes it once it is copied (rhi_webgpu ▸ closeImg), and only
+  // the last close lets it go. Once it is gone the next ask fetches it anew (the browser's cache has its bytes).
+  const SHARE = new Map();                     // url -> { url, work, users: Set, state: 'waiting' | 'held', val }
+  const imgAlive = v => !!v && !(typeof v.width === 'number' && v.width === 0) && !(v.data && v.data.byteLength === 0) &&
+                        !(v.yuv && v.yuv.data && v.yuv.data.byteLength === 0);
+  function shareRequest(url, prio, label, d) {
+    let s = SHARE.get(url);
+    if (s && s.state === 'held' && !imgAlive(s.val)) { SHARE.delete(url); s = null; }   // closed some other way: fetch anew
+    if (s && s.state === 'waiting' && s.work.cancelled) { SHARE.delete(url); s = null; } // (its request was cancelled: never join it)
+    const h = { url, prio, d: d || 0, label: label || url, kind: 'bitmap', cancelled: false, done: false, shared: !!s,
+                tReq: performance.now(), tStart: 0, tGot: 0, tBody: 0, tDec: 0, tDone: 0 };
+    h.promise = new Promise(r => { h.resolve = r; });
+    TQ.stats.requested++;
+    if (s && s.state === 'held') {                             // decoded and not let go of yet: at once
+      TQ.stats.reused++;
+      s.val.__blissRefs = (s.val.__blissRefs || 1) + 1;
+      h.started = true; h.done = true; h.tStart = h.tGot = h.tBody = h.tDec = h.tDone = h.tReq;
+      h.cancel = () => {};
+      h.resolve(s.val);
+      return h;
+    }
+    if (!s) {
+      s = { url, users: new Set(), state: 'waiting', val: null };
+      s.work = tqWork(url, prio, label, 'bitmap', TQ, d);
+      TQ.stats.requested--;                                   // (counted once, as this user)
+      SHARE.set(url, s);
+      s.work.promise.then(val => shareSettle(s, val));
+    } else {
+      TQ.stats.shared++;
+      tqSetPrio(s.work, prio, d);                             // the best any user asks for
+    }
+    s.users.add(h); h.share = s;
+    Object.defineProperty(h, 'started', { get: () => h.done || s.work.started, set: () => {} });
+    h.cancel = () => {                                         // as a lone request: only one that has not started
+      if (h.cancelled || h.done || s.work.started) return;
+      h.cancelled = true; s.users.delete(h); TQ.stats.cancelled++;
+      h.resolve(null);
+      // the last user gone: the request is cancelled and the entry leaves AT ONCE, so a map asked for again before the
+      // cancelled request's promise settles starts its own (it used to join the cancelled one and get null: no map)
+      if (!s.users.size) { s.work.cancel(); if (SHARE.get(url) === s) SHARE.delete(url); }
+    };
+    return h;
+  }
+  function shareSettle(s, val) {
+    const users = [...s.users]; s.users.clear();
+    if (val && users.length && typeof val === 'object') {
+      s.state = 'held'; s.val = val;
+      val.__blissRefs = users.length;
+      val.__blissOnClose = () => { if (SHARE.get(s.url) === s) SHARE.delete(s.url); };
+    } else if (SHARE.get(s.url) === s) SHARE.delete(s.url);
+    const w = s.work;
+    for (const h of users) {
+      h.done = true;
+      h.tStart = w.tStart; h.tGot = w.tGot; h.tBody = w.tBody; h.tDec = w.tDec; h.tDone = w.tDone; h.nBytes = w.nBytes;
+      h.resolve(users.length ? val : null);
+    }
+  }
+  // A STALL DUMP (tools/probe_texture_share.js): every shared entry still waiting (its users, its request's state and age),
+  // the map queue's head, what is in flight and decoding, and the hold
+  function shareDump() {
+    const now = performance.now(), out = { now: Math.round(now), entries: [] };
+    for (const s of SHARE.values()) {
+      if (s.state !== 'waiting') continue;
+      const w = s.work;
+      out.entries.push({ url: s.url, users: s.users.size, prio: w.prio, started: !!w.started, cancelled: !!w.cancelled, tries: w.tries,
+                         ageMs: Math.round(now - w.tReq), sinceStartMs: w.tStart ? Math.round(now - w.tStart) : null,
+                         got: !!w.tGot, body: !!w.tBody, queued: TQ.queue.includes(w) });
+    }
+    out.held = [...SHARE.values()].filter(s => s.state === 'held').length;
+    out.tq = { active: TQ.active, max: TQ.max, queued: TQ.queue.filter(x => !x.cancelled).length,
+               head: TQ.queue.filter(x => !x.cancelled).slice(0, 8).map(x => ({ url: x.url, prio: x.prio, ageMs: Math.round(now - x.tReq) })) };
+    out.aq = { active: AQ.active, queued: AQ.queue.filter(x => !x.cancelled).length };
+    out.dq = { active: DQ.active, waiting: DQ.waiting.length };
+    out.hold = { urgentActive: URG.active, booted: URG.booted, capped: URG.capped, since: URG.since ? Math.round(now - URG.since) : 0,
+                 boot: typeof BOOT !== 'undefined' ? BOOT.stage : null };
+    return out;
+  }
+  function tqWork(url, prio, label, kind, Q, d) {
     const it = { url, prio, d: d || 0, label: label || url, kind: kind || 'bitmap', seq: Q.seq++, tries: 0, cancelled: false, started: false,
                  tReq: performance.now(), tStart: 0, tGot: 0, tBody: 0, tDec: 0, tDone: 0 };
     it.promise = new Promise(r => { it.resolve = r; });
@@ -3747,6 +3847,7 @@ self.onmessage = async ev => {
   // stays under 1 (bootHolds).
   const mapPrio = (prio, detail) => !detail ? prio : prio < 0 ? 0.25 : prio < 1 ? 0.5 : prio + 0.25;
   function tqSetPrio(it, prio, d) {
+    if (it.share) { if (!it.cancelled && !it.done) tqSetPrio(it.share.work, prio, d); return; }   // a shared map's user: its request
     if (it.started || it.cancelled) return;
     if (prio < it.prio) { it.prio = prio; TQ.sorted = false; }
     if (d !== undefined && d !== it.d) { it.d = d; TQ.sorted = false; }
@@ -4059,7 +4160,7 @@ self.onmessage = async ev => {
   function streamStats() {
     const by = { cold: [], loading: [], resident: [] };
     for (const e of MS.values()) by[e.state].push(e.name);
-    return { ...TQ.stats, inFlight: TQ.active, queued: TQ.queue.filter(x => !x.cancelled).length, view: viewStats(),
+    return { ...TQ.stats, sharing: SHARE.size, inFlight: TQ.active, queued: TQ.queue.filter(x => !x.cancelled).length, view: viewStats(),
              resident: by.resident.sort(), loading: by.loading.sort(), cold: by.cold.length, fetches: TQ.max,
              releaseMs: ST.releaseMs, popIn: popStats(), imagePath: { jpeg: PIX.jpeg, pixels: PIX.pixels, yuv: PIX.yuv, yuvLimited: PIX.yuvLimited || 0, bitmaps: PIX.bitmaps, fallback: PIX.fallback, on: PIX.on, yuvOn: PIX.yuvOn,
                           worker: { on: WK.on, up: !!(WK.w && !WK.broken), broken: WK.broken, done: WK.done, failed: WK.failed, inFlight: WK.jobs.size, given: WK.given, ms: Math.round(WK.ms) },
@@ -4150,7 +4251,7 @@ self.onmessage = async ev => {
   }
 
   return { init, prewarm, render, configure, invalidate, PASS_NAMES, setModel, frameInputs, loadMaterial, probeClusters, setDebug, shadowDiag, probeOcclusion, probeAO,
-           glowWaits, stream, streamStats, imagePathCompare, decodeWorkerCompare, fetchAsset, hurryAsset, assetStats, arrivals: () => ARRIVALS.slice(),
+           glowWaits, stream, streamStats, shareDump, imagePathCompare, decodeWorkerCompare, fetchAsset, hurryAsset, assetStats, arrivals: () => ARRIVALS.slice(),
            holdStats: () => ({ holding: holdExtras(), urgentActive: URG.active, held: URG.held, booted: URG.booted, capped: URG.capped }), readSkin, noteSkin, sendSockets,
            // mip residency at run time (tests, the screenshot comparisons): { near (m; 0 off), budgetMB }
            // without configure()'s other keys returning to their defaults

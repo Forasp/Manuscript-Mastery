@@ -1346,6 +1346,7 @@ void grab(PlayerState* p, int pe, int target) {
 void grab_item(PlayerState* p, int pe, int target, bool ignore_reach) {
     ItemState* it = item_of(target);
     if (!it || p->held >= 0) return;
+    if (const ItemDef* fd = def_of(it); fd && fd->fixed) return;   // (writing's `fixed`: never taken, F looks at it close)
     // CO-OP (writing/bible/forbidden.md): another fair copy can take a book out of the hands it has
     // hold of, mid-episode, and that ends the episode (a natural two-person carry). Never otherwise.
     if (it->mode == IM_HELD) {

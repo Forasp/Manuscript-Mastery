@@ -46,7 +46,7 @@ const path = require('path');
 const zlib = require('zlib');
 
 const REPO = path.join(__dirname, '..');
-const RUNTIME = ['bliss.js', 'bliss.wasm', 'rhi_webgpu.js', 'rhi_lighting.js', 'bliss_net.js', 'bliss_audio.js', 'bliss_diag.js'];
+const RUNTIME = ['bliss.js', 'bliss.wasm', 'rhi_webgpu.js', 'rhi_lighting.js', 'bliss_net.js', 'bliss_audio.js', 'bliss_diag.js', 'bliss_downloads.js'];
 const MARKER = '.bliss-export';
 const GZIP_EXTS = new Set(['.wasm', '.bsb', '.bmesh', '.json', '.bmat', '.ttf', '.otf', '.wav', '.txt', '.svg', '.glb', '.bin', '.bdp']);
 // a game's DATA PACK beside the wasm, when its build ships one (docs/shipping.md ▸ The data pack):
@@ -513,7 +513,8 @@ async function exportStatic({ project, engineDir, out, zip = null, packMb = null
     };
     if (gate) cfg.BLISS_GATE_PAGE = entry;                 // WebGPU failing in the game after all: back to the gate
     const head = '<script>\n' + Object.entries(cfg).map(([k, v]) => `window.${k} = ${JSON.stringify(v)};`).join('\n') +
-                 '\n</script>\n' + (layout === 'packs' ? '<script src="static_fetch.js"></script>\n' : '');
+                 '\n</script>\n' + (layout === 'packs' ? '<script src="bliss_downloads.js"></script>\n<script src="static_fetch.js"></script>\n' : '');
+    // (the downloads' pool before the pack reader, which wraps its fetch: a member answered from memory takes no slot)
     if (!/<head>/i.test(html)) throw new Error('export: game.html has no <head>');
     html = html.replace(/<head>/i, m => m + '\n' + head);
     fs.writeFileSync(path.join(outDir, playPage), html);

@@ -126,6 +126,7 @@ extern int g_hands_scene_gen;  // bumped on every scene load (mm_scene_new): the
 extern int g_reading_spread;  // the held book's layout as opened (mm_hud): 2 heading left / text right, 1 flowed, 0 not a two-page book
 extern int g_reading_pages;   // ...and its pages
 int find_object(const char* name);                // first object with this name, -1
+int read_close_look(const PlayerState* p);        // mm_player.cpp: a fixed thing read where it is (the camera goes to it), or -1
 template <class S> S* state_of(int type, int e);
 fp milli_fp(i32 m);
 i32 fp_milli(fp v);
@@ -322,6 +323,8 @@ bool title_loading();                      // a save asked from it is on its way
 int title_loading_row();                   // that row; -1 when it is not loading
 int title_loading_percent();               // how much of the room is in, 0 to 99; -1 not known yet
 bool title_credits();                      // the credits are open over it
+bool title_notice();                       // the first-visit notice is up over it
+int title_notice_button();                 // the notice's Continue (a UI node), -1 none
 bool title_row_enabled(int row);           // a row that can be chosen now
 // THE BOOK DROP'S HOPPER (the drop room): its lid is shut over what has come in, and opens at a press, for good
 int  open_container(int e);                // `e` is (a part of) the open Book Drop hopper or the opened Glass Case: which; else -1
