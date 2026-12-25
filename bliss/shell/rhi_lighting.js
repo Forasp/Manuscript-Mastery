@@ -989,10 +989,19 @@ const BlissLighting = (() => {
   const WGSL_SHAFT_HEAD = /* wgsl */`
     // size: full w h, half w h; beams: the lights (indices into the light list) whose cone shows
     // in the air (SpotLight.beam), nbeam.x how many
-    struct SHU { inv: mat4x4<f32>, eye: vec4<f32>, size: vec4<f32>, beams: array<vec4<u32>, 2>, nbeam: vec4<f32> };
+    // invO, eyeO: the same, relative to F.org (▸ Far from the origin): the ambient occlusion's world points
+    struct SHU { inv: mat4x4<f32>, eye: vec4<f32>, size: vec4<f32>, beams: array<vec4<u32>, 2>, nbeam: vec4<f32>,
+                 invO: mat4x4<f32>, eyeO: vec4<f32> };
     fn worldAt(px: vec2<i32>, z: f32) -> vec3<f32> {
       let ndc = vec4<f32>((f32(px.x) + 0.5) / SH.size.x * 2.0 - 1.0, 1.0 - (f32(px.y) + 0.5) / SH.size.y * 2.0, z, 1.0);
       let h = SH.inv * ndc;
+      return h.xyz / h.w;
+    }
+    // the same point relative to F.org, so it stays exact far from the origin: vp's inverse holds the eye's kilometres,
+    // and in float32 its points come back rounded to millimetres, a step that stood in the occlusion as vertical bands
+    fn relAt(px: vec2<i32>, z: f32) -> vec3<f32> {
+      let ndc = vec4<f32>((f32(px.x) + 0.5) / SH.size.x * 2.0 - 1.0, 1.0 - (f32(px.y) + 0.5) / SH.size.y * 2.0, z, 1.0);
+      let h = SH.invO * ndc;
       return h.xyz / h.w;
     }`;
 
@@ -1009,7 +1018,7 @@ const BlissLighting = (() => {
     fn wAt(px: vec2<i32>) -> vec4<f32> {                         // the world point there (w 0: the sky)
       let q = clamp(px, vec2<i32>(0), vec2<i32>(SH.size.xy) - 1);
       let z = textureLoad(depthMS, q, 0);
-      return vec4<f32>(worldAt(q, z), select(1.0, 0.0, z >= 1.0));
+      return vec4<f32>(relAt(q, z), select(1.0, 0.0, z >= 1.0));
     }
     @fragment fn fs(i: VOut) -> @location(0) vec4<f32> {
       let full = vec2<i32>(i.pos.xy) * 2;
@@ -1021,7 +1030,7 @@ const BlissLighting = (() => {
       let dx = select(P - xb, xa - P, length(xa - P) < length(P - xb));
       let dy = select(P - yb, ya - P, length(ya - P) < length(P - yb));
       var n = normalize(cross(dx, dy));
-      let toEye = SH.eye.xyz - P;
+      let toEye = SH.eyeO.xyz - P;
       if (dot(n, toEye) < 0.0) { n = -n; }
       let R = AOU.x;
       let rpx = min(R * AOU.z / max(length(toEye), 0.1), 64.0);
@@ -1046,7 +1055,7 @@ const BlissLighting = (() => {
     fn distAt(h: vec2<i32>) -> f32 {
       let f = min(h * 2, vec2<i32>(SH.size.xy) - 1);
       let z = textureLoad(depthMS, f, 0);
-      return select(length(worldAt(f, z) - SH.eye.xyz), 1e9, z >= 1.0);
+      return select(length(relAt(f, z) - SH.eyeO.xyz), 1e9, z >= 1.0);
     }
     @fragment fn fs(i: VOut) -> @location(0) vec4<f32> {
       let h = vec2<i32>(i.pos.xy);
@@ -1496,7 +1505,7 @@ const BlissLighting = (() => {
         { binding: 0, visibility: FR, texture: { sampleType: 'depth', multisampled: true } },
         { binding: 1, visibility: FR, texture: { sampleType: 'unfilterable-float' } },
         { binding: 2, visibility: FR, buffer: { type: 'uniform' } } ] });
-      A.depthUB = dev.createBuffer({ size: 144, usage: GPUBufferUsage.UNIFORM | GPUBufferUsage.COPY_DST });
+      A.depthUB = dev.createBuffer({ size: 224, usage: GPUBufferUsage.UNIFORM | GPUBufferUsage.COPY_DST });
       const marchMod = dev.createShaderModule({ code: WGSL_SHAFT_MARCH });
       RP(p => { A.shaftPipe = p; }, {
         layout: dev.createPipelineLayout({ bindGroupLayouts: [A.frameBGL, A.depthBGL] }),
@@ -2411,8 +2420,11 @@ const BlissLighting = (() => {
     // THE DEPTH READ-BACK's uniforms (the light shafts, soft particles, the AO): the inverse view-projection,
     // the eye, the full and half sizes, the beams
     const writeDepthU = () => {
-      const su = A.depthU || (A.depthU = new Float32Array(36));
+      const su = A.depthU || (A.depthU = new Float32Array(56));
       if (!invert4(_vp, su)) su.fill(0, 0, 16);
+      { const t = A.depthInvO || (A.depthInvO = m4());                   // relative to ORG (vpo's inverse): the occlusion's points
+        if (invert4(_vpo, t)) su.set(t, 36); else su.fill(0, 36, 52);
+        su[52] = EYE[0] - ORG[0]; su[53] = EYE[1] - ORG[1]; su[54] = EYE[2] - ORG[2]; su[55] = 1; }
       su[16] = EYE[0]; su[17] = EYE[1]; su[18] = EYE[2]; su[19] = 1;
       su[20] = A.w; su[21] = A.h; su[22] = A.shaftW; su[23] = A.shaftH;
       new Uint32Array(su.buffer, 24 * 4, BEAM_MAX).set(beamOf);   // the beams' light indices

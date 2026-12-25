@@ -809,6 +809,11 @@ A room's ambient and bounce fill used to reach every surface alike, so a prop's 
 support as if pasted there and the angle of a wall and floor read flat. **Screen-space ambient
 occlusion** darkens the ambient where geometry crowds it:
 
+- **Far from the origin.** Its world points are rebuilt from depth relative to the frame's origin point (the inverse of the
+  camera-relative projection, ▸ Far from the origin), not in world coordinates. Rebuilt from the plain inverse, a room
+  kilometres out got its points rounded to about a millimetre in float32, which tilted the normals of a flat wall in steps
+  and drew sharp vertical bands of false occlusion on it, floor to ceiling.
+
 - **The passes.** When it is on, the opaque view is drawn depth-only first (the same culled
   instances; skinned meshes are left out, so a moving figure neither occludes nor is occluded),
   and the scene pass loads that depth and draws with a less-equal test instead of clearing it. At
