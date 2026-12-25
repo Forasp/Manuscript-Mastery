@@ -41,6 +41,7 @@ const VIEWS = JSON.parse(arg('--views', 'null')) || [
   });
   const errors = [];
   const rows = [];
+  let maps = null;
   try {
     const ctx = await browser.newContext({ viewport: { width: 1920, height: 1080 }, deviceScaleFactor: DPR });
     // straight into a game, past the title screen, as the game's own e2e tests do (tests/lib/e2e_game.js): otherwise the
@@ -137,13 +138,27 @@ const VIEWS = JSON.parse(arg('--views', 'null')) || [
         console.log(`${name} ${NAMES[p]}: wear on ${row.on_total?.toFixed(3)} ms, off ${row.off_total?.toFixed(3)} ms, cost ${row.cost_ms} ms`);
       }
     }
+    // THE MAPS' FETCHES with wear on (texture sharing, docs/lighting.md ▸ One file, one fetch and one decode): every map file as it
+    // arrived, how many arrivals each had, and the wear mask's own (it should arrive once however many materials name it)
+    maps = await page.evaluate(() => {
+      const arr = (BlissLighting.arrivals ? BlissLighting.arrivals() : []).filter(a => a[1] === 'map');
+      const by = {};
+      for (const a of arr) by[a[2]] = (by[a[2]] || 0) + 1;
+      const s = BlissLighting.streamStats();
+      return { arrivals: arr.length, files: Object.keys(by).length, repeats: arr.length - Object.keys(by).length,
+               wear_mask: Object.entries(by).filter(([k]) => /wear_mask/.test(k)).map(([k, n]) => ({ file: k, arrivals: n })),
+               asked: s.requested, shared: s.shared, reused: s.reused, sharing_left: s.sharing };
+    });
+    console.log('maps: ' + JSON.stringify(maps));
   } finally {
     await browser.close();
   }
-  fs.writeFileSync(path.join(OUT, 'wear_cost.json'), JSON.stringify({ when: new Date().toISOString(), dpr: DPR, rounds: ROUNDS, rows, errors }, null, 1) + '\n');
+  fs.writeFileSync(path.join(OUT, 'wear_cost.json'), JSON.stringify({ when: new Date().toISOString(), dpr: DPR, rounds: ROUNDS, rows, maps, errors }, null, 1) + '\n');
   const lines = ['view | preset | GPU frame, wear on (ms) | wear off (ms) | cost (ms) | each run on / off',
                  '---|---|---|---|---|---'];
   for (const r of rows) lines.push(`${r.view} | ${r.preset} | ${r.on_total?.toFixed(3)} | ${r.off_total?.toFixed(3)} | ${r.cost_ms} | ${r.all_on.join(' ')} / ${r.all_off.join(' ')}`);
+  if (maps) lines.push('', `maps: ${maps.arrivals} arrivals of ${maps.files} files (${maps.repeats} repeats); wear mask: ` +
+                       (maps.wear_mask.map(w => `${w.file} x${w.arrivals}`).join(', ') || 'none') + `; asked ${maps.asked}, shared ${maps.shared}, reused ${maps.reused}`);
   fs.writeFileSync(path.join(OUT, 'wear_cost.txt'), lines.join('\n') + '\n');
   console.log(lines.join('\n'));
   console.log(errors.length ? 'page errors:\n  ' + errors.join('\n  ') : 'page errors: none');
