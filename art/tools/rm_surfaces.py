@@ -33,11 +33,13 @@ SURF = {
     # (concrete and ribbed keep variant a only: the buttress wears them; the room's walls and ceiling no longer do)
     # (2026-12-23: worn, aged future tech in place of the concrete and the ribbed ceiling: stencilled alloy hull panels on the
     #  walls, a dark grille grid with lit panels overhead)
-    'wallpanel': ('rm_wallpanel', ['wallpanel_0'], 0.55, 2.5, (0.45, 0.9), (0.3, 0.9)),
-    'ceilgrille': ('rm_ceilgrille', ['ceilgrille_0'], 0.5, 3.0, (0.4, 0.85), (0.45, 0.9)),
+    # (later: both remade clean, with no lettering at all, tiled at panel scale (4 m); wear comes from the material's wear
+    #  layer, in world space, not from the image)
+    'wallpanel': ('rm_wallpanel', ['wallpanel_1'], 0.55, 2.5, (0.45, 0.9), (0.3, 0.9)),
+    'ceilgrille': ('rm_ceilgrille', ['ceilgrille_1'], 0.5, 3.0, (0.4, 0.85), (0.45, 0.9)),
 }
-# surfaces whose image carries words (stencils, panel numbers): no cross-fade at the edges, which laid two copies of the words
-# over each other at every seam ("EMERGENCMERGENCY ONLY"); the image is used as Tripo made it, tile for tile
+# surfaces whose Tripo image already tiles (its edges meet): no cross-fade at the edges, which would only lay faded half-seams
+# and doubled rivet rows over each other near every tile edge; the image is used as Tripo made it, tile for tile
 NOWRAP = {'wallpanel', 'ceilgrille'}
 
 
