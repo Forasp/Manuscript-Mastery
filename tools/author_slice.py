@@ -323,7 +323,10 @@ class Room:
         if comps:
             c.update(comps)
         obj(name, pos, c, parent=parent or self.root, ref=ref, yaw=yaw, active=active)
-        if mesh in KIT_BAYS and parent is None:
+        # (a case shown only later, the Long Stair's upright case: none, its ends would stand from the start, inside the
+        #  landing-2 bay it is set beside; GitHub's EVERY HOME SLOT REACHABLE, 23 of that bay's places boxed in)
+        later = ((comps or {}).get('MMReveal') or {}).get('shown_at_start') == 0
+        if mesh in KIT_BAYS and parent is None and not later:
             self.__dict__.setdefault('kit_bays', []).append((mesh, pos, yaw))   # (run_ends(): each run's two ends)
         for i, part in enumerate(k['parts'][1:], 1):
             obj(f'~{i}', (0, 0, 0), {'MeshRenderer': dict({'mesh': part}, **dict(mr or {}, **((part_mr or {}).get(part, {}))))},
@@ -399,7 +402,7 @@ class Room:
     def run_ends(self):
         """THE KIT BOOKCASES' RUN ENDS (2026-12-23, the house remodel: the carved design's columns stand beyond its 1 m bay,
         on their own pieces): a plain bay with no bay beside it, 1 m along its own x, gets the end piece on that side (_EndL on
-        its +x, _EndR on its -x, at the bay's own place), the run's first and last; a toppled or a parented case gets none."""
+        its +x, _EndR on its -x, at the bay's own place), the run's first and last; a toppled, a parented or a later-shown case gets none."""
         bays = getattr(self, 'kit_bays', [])
         for mesh, pos, yaw in bays:
             for side, dx in (('L', 1.0), ('R', -1.0)):
