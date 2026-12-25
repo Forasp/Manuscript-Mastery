@@ -63,6 +63,11 @@ const VIEWS = JSON.parse(arg('--views', 'null')) || [
       return -1;
     });
     if (pl < 0) throw new Error('no Librarian');
+    // the new game starts with the letter of appointment in hand, held up in the middle of every picture: drop it here, at
+    // the start, before the keeper is moved to the views
+    await page.evaluate(() => { const c = document.querySelector('canvas'); if (c) { c.tabIndex = c.tabIndex >= 0 ? c.tabIndex : 0; c.focus(); } });
+    await page.keyboard.press('KeyG');
+    await page.waitForTimeout(1500);
     // the view must move with the keeper: a pose that changes nothing on screen (the title camera) is a failed probe
     await page.evaluate(e => Module._bliss_object_set_pos_milli(e, 8000000, 0, -5500), pl);
     await page.waitForTimeout(1500);
