@@ -2,6 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<!-- every network request through one pool of 64 slots (shell/bliss_downloads.js): first, before anything fetches -->
+<script src="bliss_downloads.js"></script>
 <!-- what a player sees when something goes wrong, and the details they can copy (docs/shipping.md > Robustness) -->
 <script src="bliss_diag.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
@@ -1056,12 +1058,16 @@ function paperDataUri(name) {
   return c.toDataURL('image/png');
 }
 
+// a sprite file's load takes a slot of the downloads' pool like every other request (an urgent one ahead of the rest)
+function spriteSrc(img, url, urgent) {
+  if (window.BlissDownloads) BlissDownloads.imageSrc(img, url, urgent ? 1 : 0); else img.src = url;
+}
 function spriteImageByName(name, urgent) {
   if (!SPRITE_IMG.has(name)) {
     const img = new Image();
     if (urgent) img.fetchPriority = 'high';          // ahead of the packs still coming (a document opened on a cold load)
     if (name.startsWith('@paper')) {             // the document view's placeholder paper
-      img.src = paperDataUri(name);
+      img.src = paperDataUri(name);                 // (a data: URI: no network)
       SPRITE_IMG.set(name, img);
       return img;
     }
@@ -1084,10 +1090,10 @@ function spriteImageByName(name, urgent) {
     let step = 0;
     img.onerror = () => {
       if (inline) { SPRITE_IMG.set(name, null); return; }   // embedded: no server
-      if (step++ === 0 && SPRITE_BASE) { img.src = shared; return; }
+      if (step++ === 0 && SPRITE_BASE) { spriteSrc(img, shared, urgent); return; }
       SPRITE_IMG.set(name, null);                    // missing art: draw nothing
     };
-    img.src = inline || (SPRITE_BASE + name + '.png');
+    if (inline) img.src = inline; else spriteSrc(img, SPRITE_BASE + name + '.png', urgent);
     SPRITE_IMG.set(name, img);
   }
   return SPRITE_IMG.get(name);
@@ -2642,6 +2648,32 @@ canvas.addEventListener('contextmenu', e => e.preventDefault());
 // A LIST IS DRAGGED BY WHAT LIES IN IT: a finger that lands on a scroll viewport with more than it shows presses nothing
 // yet ('list'). Moved, it scrolls it; lifted where it landed, it is the press and the release there.
 // THE PHONE'S KEYBOARD opens only for a field focused as a finger LIFTS, so a touch gives the field the focus then.
+// LINKS (UiSystem ▸ LINKS; rich_text.h <a href=...>): a click on a link span is read RIGHT AFTER bliss_ui_pointer_button(0, ..)
+// in the same pointer handler and opened in a new tab there. A popup blocker lets window.open through only inside the
+// click's own user gesture, so this can never wait for a frame. Only an http(s) URL is opened (javascript:, data:, file:
+// and the rest never are); any other value only reaches the game ("link:<node>" and world_ui_link_last).
+function blissOpenUrl(url) {
+  let u;
+  try { u = new URL(String(url)); } catch (e) { return false; }
+  if (u.protocol !== 'http:' && u.protocol !== 'https:') return false;
+  window.open(u.href, '_blank', 'noopener,noreferrer');
+  return true;
+}
+window.blissOpenUrl = blissOpenUrl;
+function uiLinkOpen() {
+  if (!Module._bliss_ui_link_take) return;
+  const v = UTF8ToString(Module._bliss_ui_link_take());
+  if (v) blissOpenUrl(v);
+}
+// a pointer cursor over a link (and back to what it was off one)
+let uiLinkCursorOn = false;
+function uiLinkCursor() {
+  if (!Module._bliss_ui_link_hovered) return;
+  const on = Module._bliss_ui_link_hovered() >= 0;
+  if (on === uiLinkCursorOn) return;
+  uiLinkCursorOn = on;
+  canvas.style.cursor = on ? 'pointer' : '';
+}
 const touchOwner = new Map();          // pointerId -> 'zone' | 'ui' | 'list' | 'ptr' | 'free'
 const touchList = new Map();           // pointerId -> { x, y: where it landed; lx, ly: last; moved }
 const TOUCH_SLOP = 10;                 // CSS px, as the zones' (input.h TAP_SLOP_PX)
@@ -2690,7 +2722,7 @@ function touchUp(e, cancel) {
   if (o === 'ui') {
     // a cancelled touch (the OS took it) is no click: let go somewhere nothing is
     if (cancel) { Module._bliss_ui_pointer_move(-1e5, -1e5); Module._bliss_ui_pointer_button(0, -1e5, -1e5); }
-    else Module._bliss_ui_pointer_button(0, x, y);
+    else { Module._bliss_ui_pointer_button(0, x, y); uiLinkOpen(); }
     uiTouchHeld--;
     if (!cancel) uiTextPointerDown(x, y);          // the focus and the caret
     uiTextPointerUp();
@@ -2704,6 +2736,7 @@ function touchUp(e, cancel) {
     Module._bliss_ui_pointer_button(1, l.x, l.y);
     uiTextPointerDown(l.x, l.y);
     Module._bliss_ui_pointer_button(0, l.x, l.y);
+    uiLinkOpen();
     uiTextPointerUp();
     return;
   }
@@ -2741,6 +2774,7 @@ canvas.addEventListener('pointermove', e => {
   if (axisCaptureMove(e)) return;
   if (plockHeld()) return;             // locked: the cursor stands still and hovers nothing
   Module._bliss_ui_pointer_move(e.offsetX, e.offsetY);
+  uiLinkCursor();
   uiTextPointerMove(e.offsetX, e.offsetY);
   // the cursor always: a mouse that travels is what takes the touch controls away
   Module._bliss_input_move(e.offsetX, e.offsetY);
@@ -2750,6 +2784,7 @@ canvas.addEventListener('pointerup', e => {
   if (e.pointerType === 'touch') { touchUp(e, false); return; }
   if (e.button === 0 && !plockHeld()) {
     const took = Module._bliss_ui_pointer_button(0, e.offsetX, e.offsetY);
+    uiLinkOpen();                        // (in this handler: the click's own user gesture)
     uiTextPointerUp();
     if (took) return;
   }

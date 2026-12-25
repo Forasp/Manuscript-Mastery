@@ -13,7 +13,7 @@ The dev server (`server/serve.py`) is not involved, and neither are any of its `
 index.html          the player page (shell/game.html), titled and iconed for the game
 static_fetch.js     answers the page's fetches from the packs (shell/static_fetch.js)
 bliss.js            the engine's loader, and the shell scripts:
-rhi_webgpu.js  rhi_lighting.js  bliss_net.js  bliss_audio.js
+rhi_webgpu.js  rhi_lighting.js  bliss_net.js  bliss_audio.js  bliss_downloads.js
 icon.svg|png        the page icon, when the project names one
 sprites/            sprites, as plain files (the shells draw them through <img>)
 data/dir-<hash>.json  every packed file: [pack, offset, length, gzipped, content type];
@@ -45,6 +45,34 @@ file, so no host re-encodes it.
 
 **What it needs from the host:** nothing but files. Served over `http(s)://`, not opened as
 `file://`, because browsers do not let a page `fetch()` from disk.
+
+
+## Downloads: one pool of 64
+
+Every network request the player page and the editor make goes through one pool of exactly 64 slots
+(`shell/bliss_downloads.js`, the first script on the page). It replaces the page's `fetch()`, so every
+caller is in it without asking: the wasm, the data pack, scenes, textures, meshes, sounds, fonts, and a
+static bundle's pack reads (`static_fetch.js` wraps the pool, so a member answered from memory takes no
+slot). A sprite's `<img>` takes its slot through `BlissDownloads.imageSrc(img, url, priority)`; anything
+else that uses the network can hold one with `BlissDownloads.slot(url, priority)`, which resolves to its
+`release()`.
+
+- **One waiting queue, first in, first out.** A priority (a number, higher sooner, 0 when none is given;
+  `fetch(url, { blissPriority })`, or the third argument of `BlissDownloads.download(url, init, priority)`;
+  a fetch's own `priority: 'high' | 'low'` counts as 1 / -1) only changes a request's place: it goes in
+  before the first waiting request of a lower priority, after the equal ones. **Nothing in flight is ever
+  pre-empted**, cancelled or paused for it: with all 64 busy, it waits for the next free slot.
+- **A slot is held until the body has arrived**, not only the headers. A response with no body, an opaque
+  one or an error status frees at its headers; a body nobody starts reading in 15 s frees its slot and is
+  counted (`unread`), with a warning naming it.
+- **A retry is a new request** and waits its turn, in no extra slot. A request whose signal aborts leaves
+  the queue if it is waiting and frees its slot if it is in flight.
+- `BlissDownloads.stats()`: `inFlight`, `peak`, `queued` and the in-flight requests by source at the peak.
+  With `?dllog=1` (or `window.BLISS_DOWNLOAD_LOG = true` before the page loads), `entries()` lists every
+  request with its queued, started and ended times, source, priority, status and bytes. A request that
+  repeats an earlier one counts as a `retry` if that one failed, else as a `duplicate` (a caller asking
+  again for a file it already has). `tests/e2e_boot.js` fails if the pool's peak passes 64, cross-checks it against the
+  network's own count, and names every request the network saw outside the pool.
 
 ## Room by room
 

@@ -262,17 +262,33 @@ async function gateChecks(browser, base) {
   const srv = await L.serve(WEB);
   const browser = await L.launch(EDGE);
   try {
-    const page = await L.watchedPage(browser, srv.base, '', '', r, { title: true });
+    const page = await L.watchedPage(browser, srv.base, '', '', r, { title: true, notice: true });   // (a first visit: the notice too)
 
     // ---- boot to the title (art's docs/ui/title-and-menus.md 1): New Game, then the difficulty card's Normal ----
     await page.waitForFunction(() => typeof inGame !== 'undefined' && inGame, null, { timeout: 180000 });
     {
-      const t = await game.ids(page, ['Title', 'Title Card']);
+      const t = await game.ids(page, ['Title', 'Title Card', 'Title Notice', 'Title Notice Continue']);
       let up = false;
       for (let k = 0; k < 120 && !up; k++) { await game.frames(page, 5); up = t.Title !== undefined && await game.shown(page, t.Title); }
       if (up && await game.waitHud(page, /NEW GAME/, 5)) r.ok('the title and main menu is up at boot (NEW GAME)');
       else r.fail('no title at boot');
-      if (SHOTS) { fs.mkdirSync(SHOTS, { recursive: true }); await page.screenshot({ path: path.join(SHOTS, 'title_menu.png') }); }
+      if (SHOTS) fs.mkdirSync(SHOTS, { recursive: true });
+      // A FIRST VISIT'S NOTICE (the director's words over the title, #302): up on a fresh profile; a pointer click on its Continue, as a
+      // player's, closes it and remembers it (bliss:persist:mm.notice.seen); then the title's own keys are the title's
+      if (t['Title Notice'] !== undefined && await game.shown(page, t['Title Notice'])) r.ok('a first visit shows the notice over the title');
+      else r.fail('no notice over the title on a first visit');
+      if (SHOTS) await page.screenshot({ path: path.join(SHOTS, 'title_notice.png') });
+      if (t['Title Notice Continue'] !== undefined) {
+        const [x, y] = await page.evaluate(e => { const c = document.querySelector('canvas').getBoundingClientRect();
+          return [c.left + Module._bliss_ui_rect(e, 0) + Module._bliss_ui_rect(e, 2) / 2, c.top + Module._bliss_ui_rect(e, 1) + Module._bliss_ui_rect(e, 3) / 2]; },
+          t['Title Notice Continue']);
+        await page.mouse.click(x, y);
+        await game.frames(page, 20);
+      }
+      const seen = await page.evaluate(() => { try { return localStorage.getItem('bliss:persist:mm.notice.seen'); } catch (e) { return null; } });
+      if (t['Title Notice'] !== undefined && !await game.shown(page, t['Title Notice']) && seen === '1') r.ok('a click on Continue closes the notice and remembers it');
+      else r.fail(`the notice did not close on a click on Continue (seen ${seen})`);
+      if (SHOTS) await page.screenshot({ path: path.join(SHOTS, 'title_menu.png') });
       await page.keyboard.press('Enter'); await game.frames(page, 6);
       if (t['Title Card'] !== undefined && await game.shown(page, t['Title Card'])) r.ok('New Game opens the difficulty card');
       else r.fail('New Game did not open the difficulty card');
@@ -364,9 +380,39 @@ async function gateChecks(browser, base) {
     await coldLetter(browser, srv.base);
     await gateChecks(browser, srv.base);
     // THE CAUSE, checked every run: the browser refuses requests only some of the time, but a shell
-    // that fires every asset at once does so every time; a bounded fetch queue never passes the cap
-    if (page.net.peak > MAX_INFLIGHT) r.fail(`${page.net.peak} requests in flight at once (more than ${MAX_INFLIGHT}): the shell does not queue its fetches`);
-    else r.ok(`at most ${page.net.peak} requests in flight at once`);
+    // that fires every asset at once does so every time. Every request goes through the downloads' pool
+    // (shell/bliss_downloads.js), exactly 64 slots: ITS OWN peak is the check; the network's count is the
+    // cross-check, and a request the network saw that the pool did not is a bypass, named.
+    const dl = await page.evaluate(() => window.BlissDownloads
+      ? { s: BlissDownloads.stats(), log: BlissDownloads.entries().map(e => Object.assign(e, { url: new URL(e.url, location.href).href })) }
+      : null).catch(() => null);
+    const by = o => Object.entries(o || {}).sort((a, b) => b[1] - a[1]).map(([k, v]) => `${k} ${v}`).join(', ');
+    if (!dl) r.fail('the downloads pool (BlissDownloads) is not on the page');
+    else {
+      const s = dl.s;
+      if (s.peak > MAX_INFLIGHT) r.fail(`the downloads pool had ${s.peak} in flight at once (more than ${MAX_INFLIGHT})`);
+      else r.ok(`the downloads pool: at most ${s.peak} of ${s.max} in flight (at ${s.peakAt} ms: ${by(s.peakBySource)}; ` +
+                `${s.peakQueued} waiting then, ${s.maxQueued} at most); ${s.started} started, ${s.retries} retries, ${s.duplicates} duplicates (a file asked for again), ` +
+                `${s.failed} failed, ${s.aborted} aborted, ${s.unread} bodies unread, ${s.direct} local`);
+      // a body unread past its time frees its slot while the network may still be sending it: each one named, so a
+      // network count over the pool's is explained, not silent
+      const unread = dl.log.filter(e => e.end === 'unread');
+      for (const e of unread) console.log(`  NOTE a body unread for 15 s, its slot freed at ${e.te} ms (the network may still be sending it): ${e.url.replace(srv.base, '')}`);
+      const mine = new Set(dl.log.map(e => e.url));
+      const PAGE_OWN = new Set(['document', 'script', 'stylesheet']);       // the page's own tags: not the shell's to route
+      const bypass = page.net.seen.filter(e => !mine.has(e.url) && !PAGE_OWN.has(e.type) && !/^(data|blob):/.test(e.url));
+      const kinds = {}; for (const e of bypass) kinds[e.type] = (kinds[e.type] || 0) + 1;
+      if (bypass.length) console.log(`  NOTE ${bypass.length} requests the network saw outside the pool (a bypass to close): ${by(kinds)}; ` +
+                                     bypass.slice(0, 8).map(e => e.url.replace(srv.base, '')).join(' '));
+      else r.ok('no request outside the downloads pool (the page\'s own document and script tags aside)');
+      if (SHOTS) fs.writeFileSync(path.join(SHOTS, 'boot_downloads.json'), JSON.stringify({ pool: s, poolLog: dl.log,
+        network: { peak: page.net.peak, peakAt: page.net.peakAt, peakOpen: page.net.peakOpen, seen: page.net.seen }, bypass }, null, 1));
+    }
+    const atPeak = {}; for (const u of page.net.peakOpen) { const k = u.replace(srv.base, '').replace(/[^/]*$/, m => (m.match(/\.[a-z0-9]+(?=$|\?)/i) || [''])[0] || m); atPeak[k] = (atPeak[k] || 0) + 1; }
+    const freedUnread = dl ? dl.log.filter(e => e.end === 'unread').length : 0;
+    if (page.net.peak > MAX_INFLIGHT) r.fail(`${page.net.peak} requests in flight at once at the network (more than ${MAX_INFLIGHT}); then: ${by(atPeak)}` +
+                                             (freedUnread ? `; ${freedUnread} slots were freed with their bodies unread (named above)` : ''));
+    else r.ok(`the network: at most ${page.net.peak} requests in flight at once (${by(atPeak)})`);
   } finally {
     await browser.close();
     srv.stop();

@@ -20,10 +20,10 @@
   "emissive_strength": 1.0,
   "emissive_map": "",
   "uv_scale": [
-    2.0,
-    2.0
+    0.5,
+    0.5
   ],
   "wrap": "repeat",
-  "source": "Reaction Mass: worn, aged alloy hull panels with stencilled markings (Tripo Studio image, art/tools/rm_surfaces.py; tiles every 1 m, whole tiles on every wall piece, so no word is cut)",
+  "source": "Reaction Mass: plain, clean alloy hull panels, no markings (Tripo Studio image, art/tools/rm_surfaces.py; tiles every 4 m, one tile a panel bay; wear from the wear layer)",
   "cast_shadows": true
 }

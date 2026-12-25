@@ -166,6 +166,9 @@ bool g_pause_open = false, g_controls_open = false;   // the pause card (Esc), P
 int g_title = -1;                    // -1 not yet decided, 0 gone, 1 up
 int g_title_sel = 1, g_title_card_sel = 1;
 bool g_title_card = false, g_title_credits = false;
+// THE NOTICE over the title on a first visit (the director, 2026-12-23): remembered in the browser's storage (mm.notice.seen),
+// never in the save; where storage can't be read it shows each visit. Only ever over the title, decided when the title is
+bool g_title_notice = false;
 int g_pause_sel = 0;
 bool g_bag_open = false, g_craft_open = false;        // the bag (B) and crafting (Y) panels
 // ANY MENU, PANEL, CARD OR TEXT FIELD UP ON THIS SCREEN: while one is, the mouse is the UI's (design ruling, 2026-12-10)
@@ -722,6 +725,14 @@ int g_hands_scene_gen = 0;
 // THE HELD READING VIEW'S LAYOUT for a thing (art's cut-outs, reading_<form>.png): its form by its mesh (SM_Vol_<Form>_<mm>);
 // a letter or any loose document (SM_Doc_*) is a single sheet of paper, reading_sheet (its back, reading_sheet_back, is
 // mm_hud's as the page turns), but for the few documents that are bound; "" when it has no mesh to say
+// A CLOSE LOOK (the director's playtest, 2026-12-23, Reaction Mass's pedestal note: "zoom the camera in when you inspect it, rather
+// than picking up the note card"): a fixed thing (writing's `fixed`) read where it is opens no held page and no hands; the camera
+// goes to it (close_look_camera). The thing read, or -1
+int read_close_look(const PlayerState* p) {
+    if (!p || p->reading < 0 || p->reading == p->held) return -1;
+    const ItemState* it = state_of<ItemState>(T.item, p->reading);
+    return it && it->cat >= 0 && catalog().items[it->cat].fixed ? p->reading : -1;
+}
 const char* reading_layout_of(int e) {
     auto& comps = game::W_comps();
     static int f_mesh = -2;
@@ -1317,11 +1328,17 @@ void hands_frame(int pe, const PlayerState* p, const float* eye, float yaw, floa
 // holds is the thing being read, it is on the screen as the page, and the small one in the hands is not drawn (the letter
 // stood beside its own sheet, the book lay under itself). Drawing only: they keep their pose and their place, so
 // they come back as they were on the frame the menu goes; a held lamp still lights the room
+// NO HANDS ON A SHEET, NONE ON A CLOSE LOOK (the director's playtest, 2026-12-23: the hands floated beside a note's card): a
+// sheet is read as its page alone, the hands put away as for a menu; and a fixed thing looked at close (read_close_look) has none
+bool hands_put_away(const PlayerState* p) {
+    if (!p || p->reading < 0) return false;
+    return !std::strncmp(reading_layout_of(p->reading), "reading_sheet", 13) || read_close_look(p) >= 0;
+}
 void hands_behind_menus(const PlayerState* p) {
     static int item = -1;                                  // the held thing not drawn now
     static bool hidden = false;
     const int hands = find_object("Keeper Hands");
-    const bool hide = menu_holds_screen(), page = p->held >= 0 && p->reading == p->held;
+    const bool hide = menu_holds_screen() || hands_put_away(p), page = p->held >= 0 && p->reading == p->held;
     if (hands < 0 || (!hide && !hidden && !page && item < 0)) { g_page_is_held = false; return; }
     auto& ents = game::W_entities();
     auto show = [&](int e, bool on) {
@@ -2164,7 +2181,12 @@ bool mm_frame(double now_ms, float dt) {
         const bool web = false;
 #endif
         g_title = (web && net_is_host() && std::strcmp(pref, "skip")) ? 1 : 0;
-        if (g_title) { game::world_cmd_game(OP_PAUSE, pe, 1, 0, 0, 0); g_title_sel = title_row_enabled(0) ? 0 : 1; }
+        if (g_title) {
+            game::world_cmd_game(OP_PAUSE, pe, 1, 0, 0, 0);
+            g_title_sel = title_row_enabled(0) ? 0 : 1;
+            char seen[8] = "";
+            g_title_notice = game::world_persist_get("mm.notice.seen", seen, int(sizeof(seen))) <= 0;
+        }
     }
     // THE PAD IN THE MENUS (First Playable, fp-engine 2026-12-08): while a menu holds the screen the engine's NAVIGATION
     // LAYER is on (world_nav_set_active, set below each frame): the D-pad / left stick, A and B (and the arrows, Enter
@@ -2210,7 +2232,7 @@ bool mm_frame(double now_ms, float dt) {
     // in the I press; the game hears world_save_import_taken and watches the import as save_import does
     {
         const bool welcome = net_is_host() && !g_import_wait && !g_title_loading &&
-                             ((g_title == 1 && !g_title_card && !g_title_credits && !sound_panel_open() && !coop_join_open()) ||
+                             ((g_title == 1 && !g_title_notice && !g_title_card && !g_title_credits && !sound_panel_open() && !coop_join_open()) ||
                               (g_title != 1 && g_pause_open && !sound_panel_open() && !g_controls_open));
         game::world_save_import_offer(welcome ? IMPORT_SLOT : "", "ImportSave");
         if (game::world_save_import_taken()) {
@@ -2245,6 +2267,15 @@ bool mm_frame(double now_ms, float dt) {
                 const bool in = game::world_regions_ready(&done, &total);
                 if (g_run.active) g_title_hold.begin(now_ms);             // (a New Game Plus run being begun: not the room's time)
                 else if (g_title_hold.over(now_ms, in, done, total)) close_title();
+            }
+        } else if (g_title_notice) {
+            // the notice has the keys until Continue (Enter, the pad's A, Esc or B, or a click on Continue); a click on its link is
+            // the web shell's (it opens the page in a new tab) and leaves the notice up
+            const int ok = title_notice_button();          // (a click on the button or on its word, a child of it)
+            const bool ok_clicked = ok >= 0 && ui_click >= 0 && (ui_click == ok || game::W_entities().parent(ui_click) == ok);
+            if (m_ok || m_back || pressed(in, A.pause) || ok_clicked) {
+                g_title_notice = false;
+                game::world_persist_set("mm.notice.seen", "1");
             }
         } else if (sound_panel_open()) {
             // Settings has the keys and the pointer (sound_panel_frame below). BACK TO THE TITLE: Esc or the pad's B here;
@@ -2434,6 +2465,12 @@ bool mm_frame(double now_ms, float dt) {
         crouch = in.held(A.crouch) || touch_crouched();
         sprint = (in.held(A.sprint) || touch_running()) && !crouch;
     }
+    // (a close look holds the body still; a step ends it, as F does)
+    if (read_close_look(p) >= 0 && (f || s)) {
+        static double look_close_sent = -1.0;
+        if (now_ms - look_close_sent > 300.0) { game::world_cmd_game(OP_READ, pe, -1, 0, 0, 0); look_close_sent = now_ms; }
+        f = s = 0;
+    }
     const int packed = pack_intent(f, s, crouch, sprint);
     const u32 yb = rad_to_bam(L.yaw), pb = rad_to_bam(L.pitch);
     const u32 dy = yb - L.last_yaw, dp = pb - L.last_pitch;
@@ -2462,10 +2499,42 @@ bool mm_frame(double now_ms, float dt) {
     if (!s_eye_set || std::fabs(eye_sim_y - s_eye_y) > 1.f) { s_eye_y = eye_sim_y; s_eye_set = true; }
     else s_eye_y += (eye_sim_y - s_eye_y) * (1.f - std::exp(-float(dt_ms) / 50.f));
     const float eye[3] = { rp[0], s_eye_y, rp[2] };
-    const float cp = std::cos(L.pitch), sp = std::sin(L.pitch), cy = std::cos(L.yaw), sy = std::sin(L.yaw);
+    // A CLOSE LOOK (read_close_look; the director's playtest, 2026-12-23): the camera eases in to a spot before the thing's face,
+    // looking square at it, and back out as it ends (~0.3 s each way). Presentation only: the body stays where it stood
+    static float s_look = 0.f, s_leye[3] = {}, s_lyaw = 0.f, s_lpitch = 0.f;
+    if (const int look = read_close_look(p); look >= 0) {
+        int body = -1;                                       // (its collider's box, at its middle: rigid_item's "body")
+        auto& ents = game::W_entities();
+        for (int c = ents.first_child(look); c >= 0 && ents.is_object(c); c = ents.next_sibling(c))
+            if (!std::strcmp(game::W_table().get_str(ents.name_idx(c)), "body")) { body = c; break; }
+        const float* mid = game::world_render_pos(body >= 0 ? body : look);
+        const Vec3fp nf = bliss::q_rotate(ents.world(look).rot, Vec3fp{ fp::from_int(0), fp::from_int(0), fp::from_int(-1) });   // (its face: -Z, standing)
+        float n[3] = { nf.x.to_float_presentation_only(), nf.y.to_float_presentation_only(), nf.z.to_float_presentation_only() };
+        const float nl = std::sqrt(n[0] * n[0] + n[1] * n[1] + n[2] * n[2]);
+        if (mid && nl > 1e-4f) {
+            for (float& x : n) x /= nl;
+            if ((eye[0] - mid[0]) * n[0] + (eye[1] - mid[1]) * n[1] + (eye[2] - mid[2]) * n[2] < 0.f) for (float& x : n) x = -x;   // (the side looked from)
+            const float d = 0.17f;                           // (a 12.5 cm card about two-thirds of the view's height at 50 degrees)
+            for (int k = 0; k < 3; ++k) s_leye[k] = mid[k] + n[k] * d;
+            s_lyaw = std::atan2(-n[0], -n[2]);
+            s_lpitch = std::asin(std::fmax(-1.f, std::fmin(1.f, n[1])));
+        }
+        s_look += (1.f - s_look) * (1.f - std::exp(-float(dt_ms) / 90.f));
+    } else {
+        s_look += (0.f - s_look) * (1.f - std::exp(-float(dt_ms) / 90.f));
+        if (s_look < 0.002f) s_look = 0.f;
+    }
+    float ceye[3] = { eye[0], eye[1], eye[2] }, cyaw = L.yaw, cpitch = L.pitch;
+    if (s_look > 0.f) {
+        const float t = s_look * s_look * (3.f - 2.f * s_look);   // (smoothstep)
+        for (int k = 0; k < 3; ++k) ceye[k] += (s_leye[k] - ceye[k]) * t;
+        cyaw += std::remainder(s_lyaw - cyaw, 6.2831853f) * t;
+        cpitch += (s_lpitch - cpitch) * t;
+    }
+    const float cp = std::cos(cpitch), sp = std::sin(cpitch), cy = std::cos(cyaw), sy = std::sin(cyaw);
     const float fwd[3] = { cp * sy, -sp, cp * cy };
     const float lead = 0.5f;          // player_camera_look_at's minimum distance
-    game::player_camera_look_at(eye[0] + fwd[0] * lead, eye[1] + fwd[1] * lead, eye[2] + fwd[2] * lead, L.yaw, L.pitch, lead);
+    game::player_camera_look_at(ceye[0] + fwd[0] * lead, ceye[1] + fwd[1] * lead, ceye[2] + fwd[2] * lead, cyaw, cpitch, lead);
     game::player_camera_apply();
     hands_frame(pe, p, eye, L.yaw, L.pitch, dt_ms);     // the keeper's hands at the eye, every body in its pace
     hands_behind_menus(p);
@@ -2923,6 +2992,7 @@ bool dev_mode() {
 int title_sel() { return g_title_sel; }
 int title_card() { return g_title_card ? g_title_card_sel : -1; }
 bool title_credits() { return g_title_credits; }
+bool title_notice() { return g_title == 1 && g_title_notice; }
 // a title row that can be chosen: Continue with a save, NG+ with a save (it begins only if that save's run has finished),
 // Join co-op (its code panel, mm_coop.cpp), Quit only on a desktop build
 bool title_row_enabled(int k) {

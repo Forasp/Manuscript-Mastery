@@ -5629,6 +5629,10 @@ static void captions_tick(double dt_ms);   // accessibility.inc
 static void docview_frame(double dt_ms);   // docview.inc
 BLISS_EXPORT void bliss_frame(double dt_ms) {
     g_nudge_n = 0;                           // world_render_nudge lasts one frame
+#ifndef __EMSCRIPTEN__
+    // a link clicked in a native build (UiSystem ▸ LINKS): there is no browser here to open it in; the game still hears it
+    if (const char* url = g_uisys.take_link_open()) std::printf("[bliss] a link was clicked: %s (not opened: no browser in this build)\n", url);
+#endif
     ++g_frames_run;
     captions_tick(dt_ms);                    // captions fade on display time
     const u64 tick_before = g_engine.current_tick();
@@ -7547,6 +7551,11 @@ BLISS_EXPORT int bliss_ui_pointer_button(int down, float x, float y) {
     return g_uisys.pointer_button(down != 0, x, y) ? 1 : 0;
 }
 BLISS_EXPORT int bliss_ui_pointer_over() { return g_uisys.pointer_over() ? 1 : 0; }
+// LINKS, the shell's half (UiSystem ▸ LINKS): right after bliss_ui_pointer_button(0, ..) in the same pointer handler, the
+// link that release clicked, once ("" none), for the shell to open; and whether a link is under the pointer (its node)
+BLISS_EXPORT const char* bliss_ui_link_take() { const char* v = g_uisys.take_link_open(); return v ? v : ""; }
+BLISS_EXPORT int bliss_ui_link_hovered() { return g_uisys.link_hovered(); }
+BLISS_EXPORT const char* bliss_ui_link_last() { return g_uisys.link_last(); }   // (the last clicked link's value: tools and tests)
 // Escape, offered to the game first (world_set_escape_handler): 1 = the game
 // used it (closed a window of its own), so the shell must not open its menu.
 namespace game { int world_escape_offer(); }
@@ -8159,6 +8168,14 @@ void world_ui_set_focus(int e) { g_uisys.set_focus(e); }
 int world_ui_hover() { return g_uisys.hovered(); }
 int world_ui_pressed() { return g_uisys.pressed(); }
 int world_ui_pressed_since() { return g_uisys.pressed_since(); }
+int world_ui_link_last(char* out, int cap, int* node) {
+    if (node) *node = g_uisys.link_last_node();
+    const char* v = g_uisys.link_last();
+    const int n = int(std::strlen(v));
+    if (out && cap > 0) { const int m = n < cap - 1 ? n : cap - 1; std::memcpy(out, v, usize(m)); out[m] = 0; }
+    return n;
+}
+int world_ui_link_hovered() { return g_uisys.link_hovered(); }
 void world_ui_beside_exclusive(int canvas) { g_uisys.set_beside_exclusive(canvas); }
 bool world_ui_rect(int e, float* out4) {
     const float* r = g_uisys.rect_of(e);
