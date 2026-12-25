@@ -79,9 +79,12 @@ function peakOf(list, s, e) {           // the most intervals open at once (an e
   // match each network request to the pool slot for the same URL that was taken before it and is not yet matched
   const byUrl = new Map(); for (const p of P) { if (!byUrl.has(p.url)) byUrl.set(p.url, []); byUrl.get(p.url).push(p); }
   const unmatched = [];
+  // (the nearest unused slot for that URL within 3 s either way: the page's and the browser's clocks need not agree to the ms)
+  const skew = [];
   for (const r of net.sort((a, b) => a.ws - b.ws)) {
-    const c = (byUrl.get(r.url) || []).find(p => !p.used && p.ws <= r.ws + 5 && r.ws - p.ws < 5000);
-    if (c) { c.used = true; r.slot = c; } else unmatched.push(r);
+    let c = null;
+    for (const p of byUrl.get(r.url) || []) if (!p.used && Math.abs(r.ws - p.ws) < 3000 && (!c || Math.abs(r.ws - p.ws) < Math.abs(r.ws - c.ws))) c = p;
+    if (c) { c.used = true; r.slot = c; skew.push(r.ws - c.ws); } else unmatched.push(r);
   }
   const m = net.filter(r => r.slot && r.we != null && r.slot.we != null);
   const relMinusEnd = m.map(r => r.slot.we - r.we);           // > 0: the pool released after the browser's own end
@@ -93,7 +96,8 @@ function peakOf(list, s, e) {           // the most intervals open at once (an e
     pool: pool.stats,
     browser_peak: { peak: browserPeak.peak, open_by_kind: kinds(browserPeak.open) },
     arrival_peak: { peak: seenPeak.peak, open_by_kind: kinds(seenPeak.open) },
-    requests: net.length, matched: m.length,
+    requests: net.length, matched: m.length, pool_slots: P.length,
+    browser_start_minus_slot_ms: { p5: pct(skew, 0.05), p50: pct(skew, 0.5), p95: pct(skew, 0.95) },
     pool_release_minus_browser_end_ms: { p5: pct(relMinusEnd, 0.05), p50: pct(relMinusEnd, 0.5), p95: pct(relMinusEnd, 0.95), max: pct(relMinusEnd, 1), released_before_end: relMinusEnd.filter(x => x < 0).length },
     last_data_minus_browser_end_ms: { p50: pct(dataMinusEnd, 0.5), max: pct(dataMinusEnd, 1), data_after_end: dataMinusEnd.filter(x => x > 0).length },
     event_arrival_lag_ms: { p50: pct(seenLag, 0.5), p95: pct(seenLag, 0.95), max: pct(seenLag, 1) },
