@@ -46,6 +46,8 @@ const VIEWS = JSON.parse(arg('--views', 'null')) || [
     // straight into a game, past the title screen, as the game's own e2e tests do (tests/lib/e2e_game.js): otherwise the
     // keeper's poses move nothing on screen and every view is the title's camera
     await ctx.addInitScript(() => { try { localStorage.setItem('bliss:persist:mm.title', 'skip'); } catch (e) {} });
+    // captions off (the accessibility settings' mode 0): a spoken line's caption box sat over the lower walls in the pictures
+    await ctx.addInitScript(() => { try { localStorage.setItem('bliss:a11y:' + location.pathname, JSON.stringify({ c: 0 })); } catch (e) {} });
     const page = await ctx.newPage();
     page.on('pageerror', e => errors.push('pageerror: ' + e.message));
     page.on('console', m => { if (m.type() === 'error' || /WGSL|pipeline|shader|advanced lighting unavailable/i.test(m.text())) errors.push(m.type() + ': ' + m.text()); });
