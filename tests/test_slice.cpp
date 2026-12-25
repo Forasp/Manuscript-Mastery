@@ -6949,6 +6949,22 @@ static void shelf_id_rows() {
         if (regs.size() == 2) CHECK(shelf_row_step(regs[0], 1) == regs[1] || shelf_row_step(regs[0], -1) == regs[1]);
     }
     std::printf("shelf ids: %s and %s put right in flett-shelves.1#0 and #1, read along to each other\n", catalog().items[I(ba)->cat].id, catalog().items[I(bb)->cat].id);
+    {   // EVERY FLETT BOOK HOME, NONE OUT OF ORDER (the #306 gate: 30 books in their own places read "out of order", the room at 97 %):
+        // a row of named places is in order when each book is in its own place, whatever the call numbers say
+        const int missing = shelve_room("flett-shelves");
+        ticks(5);
+        int mis = 0, flett_slots = 0;
+        for (u32 i = 0, n = comps.instance_count(u32(T.slot)); i < n; ++i) {
+            const auto* s = static_cast<const SlotState*>(comps.instance_state(u32(T.slot), i));
+            const char* run = game::W_table().get_str(u32(s->run));
+            if (!run || std::strncmp(run, "flett-shelves.", 14)) continue;
+            ++flett_slots;
+            mis += s->status == SLOT_MISORDERED;
+        }
+        std::printf("  flett shelved whole: %d missing, %d of %d places out of order, the room at %d %%\n", missing, mis, flett_slots, room_pct("flett-shelves"));
+        CHECK_EQ(missing, 0);
+        CHECK_EQ(mis, 0);                                      // (the room's 100 % takes its puzzles too: section 30 checks that)
+    }
 }
 static void house_slot_ids() {
     auto& comps = game::W_comps();
