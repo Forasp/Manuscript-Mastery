@@ -552,6 +552,12 @@ const BlissLighting = (() => {
       if (wearOn && reg == 0u) {
         var amt = M.w0.x;
         if (M.w6.x > 0.5) { amt = amt * VE[u32(M.w5.w) + min(i.variant, u32(M.w6.x) - 1u)].x; }   // by the object's variant
+        if (M.w6.y > 0.5) {                                     // along a line in the world (wear.along): from A's amount to B's
+          let gA = VE[u32(M.w5.w + M.w6.x)]; let gB = VE[u32(M.w5.w + M.w6.x) + 1u];
+          let ab = gB.xyz - gA.xyz;
+          let t = clamp(dot(i.w + (F.org.xyz - gA.xyz), ab) / max(dot(ab, ab), 1e-6), 0.0, 1.0);
+          amt = amt * mix(gA.w, gB.w, t);
+        }
         let aoW = select(1.0, textureSampleLevel(aoT, smp, i.pos.xy * F.screen.zw, 0.0).r, F.ao.w > 0.5);
         let cav = clamp((1.0 - ao * aoW) * 1.5, 0.0, 1.0) * M.w5.x;
         let cover = 1.0 - amt;
@@ -1756,8 +1762,9 @@ const BlissLighting = (() => {
     const wearTex = W.map ? wearMask(W.map) : null;
     if (!wearTex) W.u[0] = 0;                            // (its mask not in yet: no wear until it is)
     W.u[23] = ve.length + rve[0].length + rve[1].length;      // the by-variant amounts after the emissive colours
-    const veF = new Float32Array(Math.max(1, ve.length + rve[0].length + rve[1].length + W.byVariant.length) * 4);
+    const veF = new Float32Array(Math.max(1, ve.length + rve[0].length + rve[1].length + W.byVariant.length + (W.along ? 2 : 0)) * 4);
     W.byVariant.forEach((a, k) => { veF[(W.u[23] + k) * 4] = a; });
+    if (W.along) veF.set(W.along, (W.u[23] + W.byVariant.length) * 4);   // wear.along's two ends, after them
     const veInto = (list, strength, at, waits) => list.forEach((v, k) => {
       const c = waits ? [0, 0, 0] : c3(v, [0, 0, 0]).map(x => Math.pow(Math.max(0, x), 2.2));
       veF.set([c[0], c[1], c[2], num(Array.isArray(v) ? v[3] : undefined, strength)], (at + k) * 4);
@@ -1825,15 +1832,16 @@ const BlissLighting = (() => {
   //   A amount, 1 / scale, 1 / detail_scale, projection (0 planar, 1 triplanar)
   //   B grime colour (linear), grime;  C stain colour, stains;  D scratch colour, scratches
   //   E grime roughness, scratch roughness, scratch metal, drips (0 off, else how much a wall's stains run down)
-  //   F cavity, edges, seed (1 by object), the by-variant amounts' offset in VE;  G their count, 0, 0, 0
-  // and the by-variant amounts themselves (wear.by_variant: an object's MeshRenderer.variant picks its amount). No
+  //   F cavity, edges, seed (1 by object), the by-variant amounts' offset in VE;  G their count, along (1: set), 0, 0
+  // and the by-variant amounts themselves (wear.by_variant: an object's MeshRenderer.variant picks its amount), then
+  // wear.along's two ends as [x, y, z, amount] (the amount runs from one to the other along the line between them). No
   // block, an amount of 0 or no map: amount 0, and the shader skips the whole layer (a uniform branch: no cost)
   const WEAR_DEFAULTS = { scale: 3, detail_scale: 0.5, amount: 0.6, grime: 0.7, grime_color: [0.11, 0.095, 0.075], grime_rough: 0.95,
                           stains: 0.5, stain_color: [0.32, 0.17, 0.08], drips: 0.6, scratches: 0.4, scratch_color: [0.62, 0.62, 0.6],
                           scratch_rough: 0.35, scratch_metal: 1, cavity: 0.5, edges: 0.3 };
   function wearParams(def) {
     const w = def && def.wear && typeof def.wear === 'object' && !Array.isArray(def.wear) ? def.wear : null;
-    const out = { u: new Float32Array(28), byVariant: [], map: '' };
+    const out = { u: new Float32Array(28), byVariant: [], along: null, map: '' };
     if (!w || typeof w.map !== 'string' || !w.map) return out;
     const num = (v, d, lo, hi) => { const x = typeof v === 'number' && isFinite(v) ? v : d; return Math.min(hi, Math.max(lo, x)); };
     const D = WEAR_DEFAULTS;
@@ -1842,6 +1850,12 @@ const BlissLighting = (() => {
     const tri = w.projection === 'triplanar' ? 1 : 0;
     const g = lin(w.grime_color, D.grime_color), st = lin(w.stain_color, D.stain_color), sc = lin(w.scratch_color, D.scratch_color);
     const byv = Array.isArray(w.by_variant) ? w.by_variant.slice(0, 4096).map(x => num(x, 1, 0, 1)) : [];
+    const al = w.along && typeof w.along === 'object' ? w.along : null;
+    const pt = v => Array.isArray(v) && v.length === 3 && v.every(x => typeof x === 'number' && isFinite(x)) ? v : null;
+    const aA = al && pt(al.from), aB = al && pt(al.to);
+    const aAm = al && Array.isArray(al.amount) ? al.amount : [1, 1];
+    const along = aA && aB && (aA[0] !== aB[0] || aA[1] !== aB[1] || aA[2] !== aB[2])
+      ? [aA[0], aA[1], aA[2], num(aAm[0], 1, 0, 1), aB[0], aB[1], aB[2], num(aAm[1], 1, 0, 1)] : null;
     out.u.set([amount, 1 / num(w.scale, D.scale, 0.05, 1000), 1 / num(w.detail_scale, D.detail_scale, 0.01, 1000), tri,
                g[0], g[1], g[2], num(w.grime, D.grime, 0, 1),
                st[0], st[1], st[2], num(w.stains, D.stains, 0, 1),
@@ -1849,8 +1863,9 @@ const BlissLighting = (() => {
                num(w.grime_rough, D.grime_rough, 0.05, 1), num(w.scratch_rough, D.scratch_rough, 0.05, 1),
                num(w.scratch_metal, D.scratch_metal, 0, 1), w.drips === false ? 0 : num(w.drips, D.drips, 0, 1),
                num(w.cavity, D.cavity, 0, 1), num(w.edges, D.edges, 0, 1), w.seed === 'none' ? 0 : 1, 0,
-               byv.length, 0, 0, 0]);
+               byv.length, along ? 1 : 0, 0, 0]);
     out.byVariant = byv;
+    out.along = along;
     out.map = w.map;
     return out;
   }

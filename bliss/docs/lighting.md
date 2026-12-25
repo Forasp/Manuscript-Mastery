@@ -677,6 +677,7 @@ looks aged and uneven, and the panels' repeat stops showing, with no new texture
 | `edges` | `0.3` | chips where the surface bends (its curvature from the screen derivatives of its normal), showing the scratch colour |
 | `seed` | `"object"` | `"object"`: each object's position offsets the mask and turns it a quarter-turn or more, so two copies wear apart. `"none"`: they wear alike |
 | `by_variant` | `[]` | an amount by `MeshRenderer.variant` (× `amount`): an object is aged more or less by its variant. A variant past the list takes its last |
+| `along` | none | `{"from": [x, y, z], "to": [x, y, z], "amount": [a, b]}`: the amount (× `amount`, × `by_variant`) runs from `a` at `from` to `b` at `to`, along the line between them, per pixel in world space, and holds its end value past either end. One end of a room heavily aged and the other nearly clean, with no change to the scene. Ends that are not three numbers, or that are the same point, are none |
 
 - **Off costs nothing.** With no block, no map, an amount of 0 or the graphics key `wear` at 0, the shader skips the
   layer in a uniform branch. Every material from before draws exactly as it did (`tests/wear_params.js` reads every
@@ -687,6 +688,7 @@ looks aged and uneven, and the panels' repeat stops showing, with no new texture
   same four channels can replace it. It is read as data (linear), not colour.
 - **Far from the origin** the coordinates stay exact: they are the camera-relative position plus the origin's own
   fraction of a repeat (▸ Far from the origin).
+- **Per place:** `along`, a gradient in world space (two more entries after the by-variant amounts).
 - **Per object:** the seed and `by_variant`. There is no `MeshRenderer.wear` field: every one of the instance record's
   16 floats is taken, and a 17th would grow every draw's upload.
 - **The advanced model only.** The WebGL2 fallback draws no materials (▸ What WebGL2 leaves out), so it has no wear.

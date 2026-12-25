@@ -28,14 +28,30 @@
   "cast_shadows": true,
   "wear": {
     "map": "wear_mask.png",
-    "amount": 0.65,
+    "amount": 1.0,
     "scale": 3.0,
     "detail_scale": 1.5,
     "grime": 0.7,
     "cavity": 0.9,
-    "stains": 0.45,
+    "stains": 0.6,
     "drips": 0,
     "scratches": 0.3,
-    "edges": 0.4
+    "edges": 0.6,
+    "along": {
+      "from": [
+        8015.0,
+        0.0,
+        -5.85
+      ],
+      "to": [
+        7985.0,
+        0.0,
+        -5.85
+      ],
+      "amount": [
+        1.0,
+        0.2
+      ]
+    }
   }
 }

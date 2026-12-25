@@ -65,6 +65,22 @@ else bad('a material with no usable wear block is not off: ' + JSON.stringify(of
   else bad('by_variant: ' + JSON.stringify({ v: p.byVariant, n: p.u[24], big: big.byVariant.length }));
 }
 
+// 4b. along: two ends [x, y, z] and their amounts, clamped; a bad or zero-length line is none
+{
+  const a = wear({ wear: { map: 'm.png', along: { from: [8015, 0, -5], to: [7985, 0, -5], amount: [1, 0.25] } } });
+  const c = wear({ wear: { map: 'm.png', along: { from: [1, 2, 3], to: [4, 5, 6], amount: [2, -1] } } });
+  const none = [wear({ wear: { map: 'm.png', along: { from: [1, 2, 3], to: [1, 2, 3] } } }),
+                wear({ wear: { map: 'm.png', along: { from: [1, 2], to: [4, 5, 6] } } }),
+                wear({ wear: { map: 'm.png', along: { from: [1, 'x', 3], to: [4, 5, 6] } } }),
+                wear({ wear: { map: 'm.png' } })];
+  const nd = wear({ wear: { map: 'm.png', along: { from: [0, 0, 0], to: [1, 0, 0] } } });
+  if (JSON.stringify(a.along) === JSON.stringify([8015, 0, -5, 1, 7985, 0, -5, 0.25]) && a.u[25] === 1
+      && c.along[3] === 1 && c.along[7] === 0 && nd.along[3] === 1 && nd.along[7] === 1
+      && none.every(n => n.along === null && n.u[25] === 0))
+    ok('along: its ends and amounts (clamped, 1 if unset), the flag in the uniform; a bad or zero-length line is none');
+  else bad('along: ' + JSON.stringify({ a: a.along, f: a.u[25], c: c.along, nd: nd.along, none: none.map(n => n.along) }));
+}
+
 // 5. the project's materials: those without a wear block are off
 {
   const dir = process.argv[2] || path.join(__dirname, '..', '..', 'project', 'assets');
