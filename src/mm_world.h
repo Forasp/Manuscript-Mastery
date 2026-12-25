@@ -137,6 +137,12 @@ Vec3fp forward_of(u32 yaw_bam, u32 pitch_bam);      // unit, matches the engine 
 // A SHELF ROW (Mark Shelf, mm_hands.cpp): two slots on one shelf (the same case, the same height within 3 cm); the slot
 // nearest a ray (within 35 cm of it, out to `range`), -1 none
 bool same_shelf_row(int slot_a, int slot_b);
+// IN A SHELF ROW (Shelf IDs, 2026-12-21: any book in any spot of a row, "<run>#<order>"): a slot with a run, of any rule kind (a
+// call-number shelf, or a named book's own place in a laid row), that is not a puzzle fixture's row of things that are not books (row_puzzle). Mark Shelf
+// and the hover's "Shelf" go by this, not by the rule's kind
+bool slot_in_row(int slot);
+int mark_row_slot(int slot);                                   // the row Mark Shelf takes at a slot, -1 none
+const char* mark_offer_at(const PlayerState* p, int slot);     // (tests) the hover's Mark Shelf words at a slot, "" none
 // the book next to `item` along its shelf row (dir +1 right, -1 left, as one faces the case), passing empty places and
 // things that are not books; -1 at the row's end or when `item` stands in no slot (reading along the shelf, mm_hands.cpp)
 int shelf_row_step(int item, int dir);

@@ -821,16 +821,6 @@
    "yaw": 135
   },
   {
-   "mesh": "SM_Gallery_Round_R9_Well",
-   "pos": [
-    0,
-    0,
-    3
-   ],
-   "yaw": 225,
-   "note": "the well over the spiral below (build_props_9_24.WELL_VARIANTS)"
-  },
-  {
    "mesh": "SM_Gallery_Round_R9",
    "pos": [
     0,
@@ -934,16 +924,6 @@
     6
    ],
    "yaw": 90
-  },
-  {
-   "mesh": "SM_Gallery_Round_R9_Well",
-   "pos": [
-    0,
-    0,
-    6
-   ],
-   "yaw": 135,
-   "note": "the well over the spiral below (build_props_9_24.WELL_VARIANTS)"
   },
   {
    "mesh": "SM_Gallery_Round_R9",
@@ -1069,16 +1049,6 @@
     9
    ],
    "yaw": 0
-  },
-  {
-   "mesh": "SM_Gallery_Round_R9_Well_B",
-   "pos": [
-    0,
-    0,
-    9
-   ],
-   "yaw": 45,
-   "note": "the well over the spiral below (build_props_9_24.WELL_VARIANTS)"
   },
   {
    "mesh": "SM_Gallery_Round_R9",
@@ -1213,36 +1183,6 @@
    ],
    "yaw": -367.5,
    "note": "ring 3: the timeline climbs round the wall"
-  },
-  {
-   "mesh": "SM_Stair_Spiral_Iron",
-   "pos": [
-    5.374,
-    -5.374,
-    0
-   ],
-   "yaw": 0,
-   "note": "the spiral up to the next ring"
-  },
-  {
-   "mesh": "SM_Stair_Spiral_Iron",
-   "pos": [
-    -5.374,
-    -5.374,
-    3
-   ],
-   "yaw": 270,
-   "note": "the spiral up to the next ring"
-  },
-  {
-   "mesh": "SM_Stair_Spiral_Iron",
-   "pos": [
-    -5.374,
-    5.374,
-    6
-   ],
-   "yaw": 60,
-   "note": "the spiral up to the next ring"
   },
   {
    "mesh": "SM_Lectern",
@@ -1581,16 +1521,6 @@
     0,
     6
    ],
-   "yaw": 225,
-   "note": "the ring's inner rail"
-  },
-  {
-   "mesh": "SM_Gallery_Round_R9_Rail",
-   "pos": [
-    0,
-    0,
-    6
-   ],
    "yaw": 270,
    "note": "the ring's inner rail"
   },
@@ -1651,16 +1581,6 @@
     0,
     9
    ],
-   "yaw": 225,
-   "note": "the ring's inner rail"
-  },
-  {
-   "mesh": "SM_Gallery_Round_R9_Rail",
-   "pos": [
-    0,
-    0,
-    9
-   ],
    "yaw": 270,
    "note": "the ring's inner rail"
   },
@@ -1695,14 +1615,394 @@
    "note": "the ring's other cut end"
   },
   {
+   "mesh": "SM_Gallery_Round_R9",
+   "pos": [
+    0.0,
+    0.0,
+    3.0
+   ],
+   "yaw": 225.0,
+   "note": "the ring piece where a spiral's well was (the one spiral stands in the middle now)"
+  },
+  {
+   "mesh": "SM_Gallery_Round_R9",
+   "pos": [
+    0.0,
+    0.0,
+    6.0
+   ],
+   "yaw": 135.0,
+   "note": "the ring piece where a spiral's well was (the one spiral stands in the middle now)"
+  },
+  {
+   "mesh": "SM_Gallery_Round_R9",
+   "pos": [
+    0.0,
+    0.0,
+    9.0
+   ],
+   "yaw": 45.0,
+   "note": "the ring piece where a spiral's well was (the one spiral stands in the middle now)"
+  },
+  {
+   "mesh": "SM_Stair_Spiral_Iron",
+   "pos": [
+    2.5,
+    -4.33,
+    0.0
+   ],
+   "yaw": -21.0,
+   "note": "the one spiral from the ground to the 9 m ring: three kit flights on one post, each turned 78 deg on from the one below"
+  },
+  {
+   "mesh": "SM_Landing_Bridge_Iron_1p8m",
+   "pos": [
+    3.066,
+    -4.741,
+    3.006
+   ],
+   "yaw": 144.0,
+   "note": "ring 1: the bridge from the landing (0.7 m out, clear of the treads) on to the ring, along -36 deg from the post (layout bearing); the spiral's flights leave a 78 deg gap here; 6 mm proud of the ring's floor, where its end lies on it (two faces at one height flickered)"
+  },
+  {
+   "mesh": "SM_Railing_1p15m",
+   "pos": [
+    3.344,
+    -5.747,
+    3.0
+   ],
+   "yaw": -36.0,
+   "note": "rail: the one spiral's landings, bridges and the ring's edge round them"
+  },
+  {
+   "mesh": "SM_Railing_1p15m",
+   "pos": [
+    4.108,
+    -4.695,
+    3.0
+   ],
+   "yaw": -36.0,
+   "note": "rail: the one spiral's landings, bridges and the ring's edge round them"
+  },
+  {
+   "mesh": "SM_Railing_1p15m",
+   "pos": [
+    3.165,
+    -6.278,
+    3.0
+   ],
+   "yaw": 26.76,
+   "note": "rail: the one spiral's landings, bridges and the ring's edge round them"
+  },
+  {
+   "mesh": "SM_Railing_1p45m",
+   "pos": [
+    5.313,
+    -4.573,
+    3.0
+   ],
+   "yaw": 49.28,
+   "note": "rail: the one spiral's landings, bridges and the ring's edge round them"
+  },
+  {
+   "mesh": "SM_Railing_1p45m",
+   "pos": [
+    6.157,
+    -3.353,
+    3.0
+   ],
+   "yaw": 61.43,
+   "note": "rail: the one spiral's landings, bridges and the ring's edge round them"
+  },
+  {
+   "mesh": "SM_Stair_Spiral_Iron",
+   "pos": [
+    2.5,
+    -4.33,
+    3.0
+   ],
+   "yaw": 3.0,
+   "note": "the one spiral from the ground to the 9 m ring: three kit flights on one post, each turned 78 deg on from the one below"
+  },
+  {
+   "mesh": "SM_Landing_Bridge_Iron_2p25m",
+   "pos": [
+    3.185,
+    -4.476,
+    6.006
+   ],
+   "yaw": 168.0,
+   "note": "ring 2: the bridge from the landing (0.7 m out, clear of the treads) on to the ring, along -12 deg from the post (layout bearing); the spiral's flights leave a 78 deg gap here; 6 mm proud of the ring's floor, where its end lies on it (two faces at one height flickered)"
+  },
+  {
+   "mesh": "SM_Railing_1p7m",
+   "pos": [
+    4.07,
+    -5.328,
+    6.0
+   ],
+   "yaw": -12.0,
+   "note": "rail: the one spiral's landings, bridges and the ring's edge round them"
+  },
+  {
+   "mesh": "SM_Railing_1p7m",
+   "pos": [
+    4.34,
+    -4.057,
+    6.0
+   ],
+   "yaw": -12.0,
+   "note": "rail: the one spiral's landings, bridges and the ring's edge round them"
+  },
+  {
+   "mesh": "SM_Railing_1p15m",
+   "pos": [
+    3.174,
+    -6.273,
+    6.0
+   ],
+   "yaw": 26.84,
+   "note": "rail: the one spiral's landings, bridges and the ring's edge round them"
+  },
+  {
+   "mesh": "SM_Railing_1p15m",
+   "pos": [
+    4.083,
+    -5.723,
+    6.0
+   ],
+   "yaw": 35.51,
+   "note": "rail: the one spiral's landings, bridges and the ring's edge round them"
+  },
+  {
+   "mesh": "SM_Railing_0p85m",
+   "pos": [
+    5.825,
+    -3.943,
+    6.0
+   ],
+   "yaw": 55.9,
+   "note": "rail: the one spiral's landings, bridges and the ring's edge round them"
+  },
+  {
+   "mesh": "SM_Railing_0p85m",
+   "pos": [
+    6.302,
+    -3.124,
+    6.0
+   ],
+   "yaw": 63.63,
+   "note": "rail: the one spiral's landings, bridges and the ring's edge round them"
+  },
+  {
+   "mesh": "SM_Stair_Spiral_Iron",
+   "pos": [
+    2.5,
+    -4.33,
+    6.0
+   ],
+   "yaw": 27.0,
+   "note": "the one spiral from the ground to the 9 m ring: three kit flights on one post, each turned 78 deg on from the one below"
+  },
+  {
+   "mesh": "SM_Landing_Bridge_Iron_3p25m",
+   "pos": [
+    3.185,
+    -4.184,
+    9.006
+   ],
+   "yaw": 192.0,
+   "note": "ring 3: the bridge from the landing (0.7 m out, clear of the treads) on to the ring, along 12 deg from the post (layout bearing); the spiral's flights leave a 78 deg gap here; 6 mm proud of the ring's floor, where its end lies on it (two faces at one height flickered)"
+  },
+  {
+   "mesh": "SM_Railing_2p65m",
+   "pos": [
+    4.832,
+    -4.499,
+    9.0
+   ],
+   "yaw": 12.0,
+   "note": "rail: the one spiral's landings, bridges and the ring's edge round them"
+  },
+  {
+   "mesh": "SM_Railing_2p65m",
+   "pos": [
+    4.562,
+    -3.227,
+    9.0
+   ],
+   "yaw": 12.0,
+   "note": "rail: the one spiral's landings, bridges and the ring's edge round them"
+  },
+  {
+   "mesh": "SM_Railing_0p75m",
+   "pos": [
+    2.927,
+    -3.575,
+    9.0
+   ],
+   "yaw": 12.0,
+   "note": "rail: the one spiral's landings, bridges and the ring's edge round them"
+  },
+  {
+   "mesh": "SM_Railing_1p35m",
+   "pos": [
+    3.254,
+    -6.223,
+    9.0
+   ],
+   "yaw": 27.6,
+   "note": "rail: the one spiral's landings, bridges and the ring's edge round them"
+  },
+  {
+   "mesh": "SM_Railing_1p35m",
+   "pos": [
+    4.305,
+    -5.548,
+    9.0
+   ],
+   "yaw": 37.81,
+   "note": "rail: the one spiral's landings, bridges and the ring's edge round them"
+  },
+  {
+   "mesh": "SM_Railing_1p35m",
+   "pos": [
+    5.219,
+    -4.698,
+    9.0
+   ],
+   "yaw": 48.01,
+   "note": "rail: the one spiral's landings, bridges and the ring's edge round them"
+  },
+  {
+   "mesh": "SM_Railing_0p45m",
+   "pos": [
+    6.459,
+    -2.822,
+    9.0
+   ],
+   "yaw": 66.4,
+   "note": "rail: the one spiral's landings, bridges and the ring's edge round them"
+  },
+  {
+   "mesh": "SM_Railing_1p85m",
+   "pos": [
+    -6.053,
+    -3.495,
+    6.0
+   ],
+   "yaw": -60.0,
+   "note": "rail: the one spiral's landings, bridges and the ring's edge round them"
+  },
+  {
+   "mesh": "SM_Railing_1p85m",
+   "pos": [
+    -4.942,
+    -4.942,
+    6.0
+   ],
+   "yaw": -45.0,
+   "note": "rail: the one spiral's landings, bridges and the ring's edge round them"
+  },
+  {
+   "mesh": "SM_Railing_1p85m",
+   "pos": [
+    -3.495,
+    -6.053,
+    6.0
+   ],
+   "yaw": -30.0,
+   "note": "rail: the one spiral's landings, bridges and the ring's edge round them"
+  },
+  {
+   "mesh": "SM_Railing_1p85m",
+   "pos": [
+    -3.495,
+    6.053,
+    9.0
+   ],
+   "yaw": -150.0,
+   "note": "rail: the one spiral's landings, bridges and the ring's edge round them"
+  },
+  {
+   "mesh": "SM_Railing_1p85m",
+   "pos": [
+    -4.942,
+    4.942,
+    9.0
+   ],
+   "yaw": -135.0,
+   "note": "rail: the one spiral's landings, bridges and the ring's edge round them"
+  },
+  {
+   "mesh": "SM_Railing_1p85m",
+   "pos": [
+    -6.053,
+    3.495,
+    9.0
+   ],
+   "yaw": -120.0,
+   "note": "rail: the one spiral's landings, bridges and the ring's edge round them"
+  },
+  {
    "mesh": "SM_Railing_0p7m",
    "pos": [
-    -4.544,
-    5.12,
+    2.379,
+    -5.19,
+    2.78
+   ],
+   "yaw": 352.0,
+   "note": "the flight's last two treads, on their well side: the kit rail stops at tread 11 (fp-tests 2026-12-24: falls into the well)"
+  },
+  {
+   "mesh": "SM_Landing_Iron",
+   "pos": [
+    2.743,
+    -4.506,
+    3.113
+   ],
+   "yaw": 234.0,
+   "note": "ring 1: the landing between this flight's end and the next one's start, 0.3 to 0.7 m out along -36 deg from the post (the kit's iron spiral landing plate; its top at the ring's height); 3 mm over the last tread's top it overlaps"
+  },
+  {
+   "mesh": "SM_Railing_0p7m",
+   "pos": [
+    2.739,
+    -5.164,
+    5.78
+   ],
+   "yaw": 16.0,
+   "note": "the flight's last two treads, on their well side: the kit rail stops at tread 11 (fp-tests 2026-12-24: falls into the well)"
+  },
+  {
+   "mesh": "SM_Landing_Iron",
+   "pos": [
+    2.793,
+    -4.392,
+    6.113
+   ],
+   "yaw": 258.0,
+   "note": "ring 2: the landing between this flight's end and the next one's start, 0.3 to 0.7 m out along -12 deg from the post (the kit's iron spiral landing plate; its top at the ring's height); 3 mm over the last tread's top it overlaps"
+  },
+  {
+   "mesh": "SM_Railing_0p7m",
+   "pos": [
+    3.058,
+    -4.995,
     8.78
    ],
-   "yaw": 73.0,
-   "note": "the third spiral's last two treads, on their side over the room's well: their open edge is the way off onto the 9 m ring for the other spirals, but this one stands across the ring's inner edge and that side hangs over the well (fp-tests 2026-12-19: a fall there); the way off its end stays open"
+   "yaw": 40.0,
+   "note": "the flight's last two treads, on their well side: the kit rail stops at tread 11 (fp-tests 2026-12-24: falls into the well)"
+  },
+  {
+   "mesh": "SM_Landing_Iron",
+   "pos": [
+    2.793,
+    -4.268,
+    9.113
+   ],
+   "yaw": 282.0,
+   "note": "ring 3: the landing between this flight's end and the next one's start, 0.3 to 0.7 m out along 12 deg from the post (the kit's iron spiral landing plate; its top at the ring's height); 3 mm over the last tread's top it overlaps"
   }
  ],
  "portals": [

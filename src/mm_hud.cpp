@@ -87,7 +87,7 @@ int g_title_notice_ok = -1;                  // the notice's Continue (title_not
 const char* const RESOURCES[5] = { "teja", "pamor", "candle", "lamp_oil", "renown" };
 GainNote g_gain[5];
 static void make_hit(int e) { if (e >= 0) game::world_ui_set(e, bliss::UIF_INTERACTIVE, 1.f); }
-// A LINE'S NODES BY SLOT (the run panel's design C, the lead 2026-12-11): slot 0 the icon at the line's left end, slot 1 a
+// A LINE'S NODES BY SLOT (the run panel's design C, 2026-12-11): slot 0 the icon at the line's left end, slot 1 a
 // second icon just after it (a record's status ring, then its own icon), slot 2 a progress bar's track on a line of its
 // own (its fill the track's one child). Made under the line's UiText the first time wanted, hidden when not
 static const int LINE_SLOTS = 3;
@@ -230,7 +230,7 @@ void set_lines(int panel, const char* text, int width_chars) {
     }
 }
 
-// THE PROMPTS ON A PAD (First Playable, fp-engine 2026-12-08): the world's prompts and the status line name the keys
+// THE PROMPTS ON A PAD (First Playable, 2026-12-08): the world's prompts and the status line name the keys
 // ("[LMB] shelve it here", "[F] close the book"); with a pad in use (world_input_device) each bracketed key is said as
 // the pad's button for the same action (project.json, the director's Librarian layout: the open design questions, E2). One
 // pass over the text, so a button's name is never translated twice; a key with no entry is left as it is
@@ -246,9 +246,8 @@ const char* f_offer(const ItemDef* d, const Catalog::Look* L, int item) {
 const char* mark_offer(const FrameView& v, const PlayerState* p, int slot) {
     const SpellBook& b = catalog().spellbook;
     if (!p || slot < 0 || v.spell < 0 || v.spell >= b.spell_count || b.spells[v.spell].hash != fact_hash("mark")) return "";
-    const SlotState* s = state_of<SlotState>(T.slot, slot);
-    const SlotRule* r = s ? slot_rule(s->rule_idx) : nullptr;
-    if (!r || r->kind != RULE_SHELF) return "";
+    slot = mark_row_slot(slot);                              // (any row of books, a puzzle's too; the cast takes the same: mm_bodies.cpp)
+    if (slot < 0) return "";
     switch (mark_next(p, slot)) {                              // (what the next cast here does)
     case MARK_CASE: return "   [RMB] mark its bookcase";
     case MARK_OFF: return p->mark_what == MARK_CASE ? "   [RMB] unmark it" : "   [RMB] unmark this shelf";
@@ -353,11 +352,11 @@ static float g_unwritten_ms = 0.f;
 // AN UNWRITTEN VOLUME (Reaction Mass, the author 2026-12-19: "empty besides ... some fluctuating symbols representing the text that
 // will eventually fill the book"; the room's pedestal says the rest, so the pages carry no note of their own). Lines of
 // symbol-words, the same shape for the same volume; `step` changes a few of them (the view re-sets its text as time passes).
-// (every one in Space Grotesk's own cmap: game core's review read it; Greek capitals but Omega, and ʘ ○ ∴, are not)
+// (every one in Space Grotesk's own cmap: a review read it; Greek capitals but Omega, and ʘ ○ ∴, are not)
 static const char* const UNWRITTEN_GLYPHS[] = { "Ø", "Þ", "Ð", "Æ", "Œ", "§", "¶", "¤", "±", "×", "÷", "¦", "µ", "ß", "ŋ", "ħ",
                                                 "Ω", "∆", "◊", "≠", "≈", "∞", "V", "X", "K", "R", "T", "H", "N", "M" };
 static uint32_t unwritten_mix(uint32_t x) { x ^= x >> 16; x *= 0x7feb352du; x ^= x >> 15; x *= 0x846ca68bu; x ^= x >> 16; return x; }
-// A FIXED VOCABULARY (fp-engine, PR 244): the web shell caches each word's width, so the drifting words come from a few
+// A FIXED VOCABULARY (PR 244): the web shell caches each word's width, so the drifting words come from a few
 // hundred made once, never new strings: after the first second every change is a cache hit. 5 lengths x 48 words.
 static constexpr int UW_LENS = 5, UW_WORDS = 48;
 static char g_uw_vocab[UW_LENS][UW_WORDS][32];
@@ -412,14 +411,14 @@ void define_book_styles() {
     // an UNWRITTEN volume's page (Reaction Mass): lines of symbols that will not settle into words (unwritten_page)
     game::world_ui_text_style("unwritten", "align=center lh=1.7 after=10 drop=0 color=#3d6f8e font=Space Grotesk");
     // each hand writes in its own face and ink (project/data/wheel.json "hands"). The Commonplace Book is NOT written
-    // in the green hand: who writes green is inference only, never engineered (the lead, 2026-11-28)
+    // in the green hand: who writes green is inference only, never engineered (2026-11-28)
     const Catalog& cat = catalog();
     for (int i = 0; i < cat.hand_count; ++i) {
         const Catalog::Hand& hd = cat.hands[i];
         char name[32], style[160];
         std::snprintf(name, sizeof(name), "hand_%s", hd.id);
         const char* col = hd.color[0] ? hd.color : (!std::strcmp(hd.id, "green") ? "#2f7a3a" : "#5a4e42");
-        // UPRIGHT HANDS (art's project/assets/fonts.json "upright"; fp-art-ui 2026-12-13): a hand drawn upright is never
+        // UPRIGHT HANDS (art's project/assets/fonts.json "upright"; 2026-12-13): a hand drawn upright is never
         // slanted by a synthetic italic (the Green Hand's open-top 4 against Flett's closed one is a clue, C-21); the rest
         // (the printed owners, the unknown) keep the italic of a note in the margin
         static const char* const UPRIGHT[] = { "green", "pencil", "flett", "tull", "quist", "mekhitar", "jaladri", "yusuf", "wen",
@@ -488,6 +487,13 @@ int reading_keys_line(char* out, int cap, int page, int pages, int step, bool pr
     add("[F] close");
     if (hard) add("[P] pin a passage");
     return n;
+}
+// (tests: what the hover offers for Mark Shelf at a slot, the spell chosen -- the words a keeper reads, "" when none)
+const char* mark_offer_at(const PlayerState* p, int slot) {
+    FrameView v;
+    const SpellBook& b = catalog().spellbook;
+    for (int i = 0; i < b.spell_count; ++i) if (b.spells[i].hash == fact_hash("mark")) v.spell = i;
+    return mark_offer(v, p, slot);
 }
 int title_notice_button() { return g_title_notice_ok; }
 bool read_along(const PlayerState* p, int pe, int dir) {
@@ -583,7 +589,7 @@ int fact_hashes(const int32_t* idx, int n, uint32_t* out) {
 
 } // namespace
 
-// THE HEADING ON ITS OWN PAGE (design ruling, 2026-12-07, via the lead): a two-page book whose text fits one page opens with its heading
+// THE HEADING ON ITS OWN PAGE (design ruling, 2026-12-07): a two-page book whose text fits one page opens with its heading
 // block on the left page (the title -- its volume numeral and subtitle in the name --, the byline, the call number, the text's
 // own "# title", its "*as set down by...*" headnote, a "---" rule) and the text, with its drop cap, on the right. A text that
 // runs past a page keeps the heading first and flows left to right, as before. "Fits" is the reading view's own pagination:
@@ -806,7 +812,8 @@ void hud_frame(int, HudState* h, float dt_ms) {
             char place[200];
             const char* nm = place_name(v.target, place, sizeof(place));
             if (s->occupant < 0)
-                std::snprintf(line, sizeof(line), "%s      [LMB] %s%s", (r && r->kind == RULE_SHELF) ? "Shelf" : nm, hold_kind(p->held) ? "put it here" : "shelve it here",
+                std::snprintf(line, sizeof(line), "%s      [LMB] %s%s", ((r && r->kind == RULE_SHELF) || slot_in_row(v.target)) ? "Shelf" : nm,
+                              hold_kind(p->held) ? "put it here" : "shelve it here",
                               mark_offer(v, p, v.target));
         }
     } else if (v.target >= 0 && v.what == Q_USE) {
@@ -854,6 +861,18 @@ void hud_frame(int, HudState* h, float dt_ms) {
         const int at = v.target >= 0 ? v.target : v.looked_at;
         if (const Catalog::Look* L = look_for(at); L && (L->name[0] || L->examine[0]))
             std::snprintf(line, sizeof(line), "%s%s", display_name(at), L->examine[0] ? "      [F] examine" : "");
+    }
+    // MARK SHELF OFFERED WHERE IT IS CAST (the director, 2026-12-24): aimed at a case's body, or at anything that is not a slot or a book,
+    // the cast takes the shelf nearest the aim (mm_bodies.cpp slot_on_aim) -- so the hover says so too
+    if (v.spell >= 0 && v.what != Q_ITEMS && v.what != Q_SLOTS && v.spell < catalog().spellbook.spell_count &&
+        catalog().spellbook.spells[v.spell].hash == fact_hash("mark") && !std::strstr(line, "[RMB]")) {
+        PlayerState* pm = const_cast<PlayerState*>(p);
+        const fp range = milli_fp(UM(spells_params(catalog().spellbook.spells[v.spell], spell_view(pm)).range));
+        const int at = slot_on_aim(player_eye(p, v.player), forward_of(u32(p->yaw), u32(p->pitch)), range);
+        if (const char* m = mark_offer(v, p, at); *m) {
+            const size_t len = std::strlen(line);
+            std::snprintf(line + len, sizeof(line) - len, "%s%s", len ? "" : "Shelf", m);
+        }
     }
     if (!line[0] && p->held >= 0 && v.target < 0)          // (a thing under the crosshair that full hands cannot take: why)
         if (const ItemState* it = state_of<ItemState>(T.item, v.looked_at); it && it->cat >= 0 && it->mode == IM_LOOSE) {
@@ -904,7 +923,7 @@ void hud_frame(int, HudState* h, float dt_ms) {
     //      wider and brighter the further the shelf is out of view. Left or right, and above, each its own band: a shelf
     //      off to one side and above lights both, and they blend at the corner. Each fades in and out over 0.25 s. A shelf
     //      below the view (a low row at the keeper's feet) lights the bottom too, but faint and shallow: the held books stand
-    //      there (the lead, 2026-12-10: it had no hint at all). The old marks (h->edge_*) stay hidden ----
+    //      there (2026-12-10: it had no hint at all). The old marks (h->edge_*) stay hidden ----
     {
         float want[4] = { 0, 0, 0, 0 };                     // left, right, up, down: 0 none, else how far out (0..1]
         bool any = false;
@@ -923,7 +942,7 @@ void hud_frame(int, HudState* h, float dt_ms) {
                 while (right > 180.0) right -= 360.0;
                 while (right < -180.0) right += 360.0;
                 // a positive pitch looks DOWN (as the look sets it): the shelf's height in view is its elevation PLUS the
-                // pitch (the lead's shot of the director's build, 2026-11-28)
+                // pitch (a shot of the director's build, 2026-11-28)
                 double pitch = double(p->pitch) * (360.0 / 4294967296.0);
                 if (pitch > 180.0) pitch -= 360.0;
                 const double up = std::atan2(dy, std::sqrt(dx * dx + dz * dz)) * (180.0 / 3.14159265358979) + pitch;
@@ -1631,7 +1650,7 @@ void hud_frame(int, HudState* h, float dt_ms) {
                 if (art >= 0) ui(art, bliss::UIF_VISIBLE, settings && title_open() ? 1.f : 0.f);
             }
             ui(N(N_CONTROLS), bliss::UIF_VISIBLE, controls_open() ? 1.f : 0.f);
-            {   // PAUSE > CONTROLS ON A PAD (fp-engine, 2026-12-08): the card's lines are the keys (tools/hud_ops.py); with a
+            {   // PAUSE > CONTROLS ON A PAD (2026-12-08): the card's lines are the keys (tools/hud_ops.py); with a
                 // pad in use a sheet of the pad's buttons covers them (made at run time under the card, the card's colours)
                 static int sheet = -1, sheet_for = -1, sheet_stamp = -1;
                 const int card = N(N_CONTROLS);

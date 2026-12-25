@@ -294,7 +294,7 @@ void cast_effect(PlayerState* p, int pe, const SpellDef* s, int target) {
             state_of<LampState>(T.lamp, target)->lit = 0;
             return;
         }
-        // DOUSE COOLS A HOT STRAY'S WORK FOR GOOD (the lead, 2026-11-28; writing d3525626: once per work, like Quell
+        // DOUSE COOLS A HOT STRAY'S WORK FOR GOOD (2026-11-28; writing d3525626: once per work, like Quell
         // and Fasten): the one cast on (breadth: three, the major: every one in reach) and every volume of its work
         if (s->effect == SE_DOUSE) {
             auto hot = [](int e) {
@@ -426,8 +426,11 @@ void cast_effect(PlayerState* p, int pe, const SpellDef* s, int target) {
         else if (const ItemState* it = item_of(target); it && it->mode == IM_SLOTTED) slot = it->slot;
         if (slot < 0) slot = slot_on_aim(player_eye(p, pe), forward_of(u32(p->yaw), u32(p->pitch)), range);
         if (slot < 0 || !in_world(slot) || !within(slot)) { message(MSG_WARN, "Mark Shelf finds no shelf."); return; }
-        // (a case with a place for each thing, the Register Case's numbered slots: its order is the puzzle's to find, so nothing is marked)
-        if (const SlotRule* r = slot_rule(state_of<SlotState>(T.slot, slot)->rule_idx); !r || r->kind != RULE_SHELF) {
+        // (a slot in no row, or a puzzle fixture's row of things that are not books, has nothing to mark; every row of books,
+        //  of any rule, does -- a puzzle's too, the Register Case, Wen's threads: Shelf IDs)
+        //  A place in no run of its own on a shelf that has one -- the Counting House's lead, first on its row -- marks that shelf
+        slot = mark_row_slot(slot);
+        if (slot < 0) {
             say(MSG_WARN, "mark_not_a_shelf", "Mark Shelf finds no shelf.");
             return;
         }

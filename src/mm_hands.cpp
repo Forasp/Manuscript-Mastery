@@ -1929,6 +1929,26 @@ bool slot_fits(int slot, int item) {
     return (!s->clear_h || UM(h) <= s->clear_h) && (!s->clear_d || UM(d) <= s->clear_d) && (!s->clear_w || UM(w) <= s->clear_w);
 }
 
+bool slot_in_row(int slot) {
+    const SlotState* s = state_of<SlotState>(T.slot, slot);
+    if (!s || s->row_puzzle >= 500) return false;
+    const char* run = game::W_table().get_str(u32(s->run));
+    if (run && *run) return true;
+    const SlotRule* r = slot_rule(s->rule_idx);
+    return r && r->kind == RULE_SHELF;                    // (a shelf with no run: a scene from before the runs)
+}
+// THE ROW MARK SHELF TAKES at a slot: the slot itself in a row, else a row's slot on the same shelf (a book's place in no run of its
+// own -- the Counting House's lead -- is marked with its shelf), else -1 (no shelf: a puzzle fixture of things that are not books)
+int mark_row_slot(int slot) {
+    if (slot < 0 || !state_of<SlotState>(T.slot, slot)) return -1;
+    if (slot_in_row(slot)) return slot;
+    auto& comps = game::W_comps();
+    for (u32 i = 0, n = comps.instance_count(u32(T.slot)); i < n; ++i) {
+        const int e = comps.instance_entity(u32(T.slot), i);
+        if (e != slot && same_shelf_row(e, slot) && slot_in_row(e)) return e;
+    }
+    return -1;
+}
 bool same_shelf_row(int a, int b) {
     if (!state_of<SlotState>(T.slot, a) || !state_of<SlotState>(T.slot, b)) return false;
     auto& ents = game::W_entities();
