@@ -327,7 +327,8 @@ async function exportStatic({ project, engineDir, out, zip = null, packMb = null
       let def = {};
       try { def = JSON.parse(fs.readFileSync(path.join(stage, bm), 'utf8')); } catch (e) { def = {}; }
       const maps = ['base_map', 'normal_map', 'orm_map', 'emissive_map'].map(k => def[k])
-        .concat(...['base_maps', 'normal_maps', 'orm_maps', 'emissive_maps'].map(k => Array.isArray(def[k]) ? def[k] : []));
+        .concat(...['base_maps', 'normal_maps', 'orm_maps', 'emissive_maps'].map(k => Array.isArray(def[k]) ? def[k] : []))
+        .concat(def.wear && typeof def.wear.map === 'string' ? [def.wear.map] : []);   // the wear mask (docs/lighting.md ▸ Wear)
       return [bm, ...maps.filter(f => typeof f === 'string' && f).map(f => 'published/assets/' + f)];
     };
     const home = new Map();                           // file -> { order, room }
