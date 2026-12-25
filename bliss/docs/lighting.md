@@ -1316,6 +1316,24 @@ Measured in Edge 158:
   - Images settled after 1.9–2.1 s instead of 2.7–2.8 s.
   - Every material the awake start room draws is complete, every layer.
 
+### One file, one fetch and one decode
+
+Materials often name the same map (one wood's base map was named by 171 materials in one boot), so the
+texture queue shares it: a map asked for while the same file is waiting, coming, or decoded and not yet
+let go of joins that request or that image instead of fetching and decoding it again
+(`rhi_lighting.js` ▸ `shareRequest`).
+
+- **While it waits or comes**, every material asking is one more user of the one request. The request
+  takes the best priority any user asks for. A user cancelled before the fetch starts leaves, and the
+  request is cancelled only when every user has left.
+- **Once decoded**, the image counts its users (`__blissRefs`). Each material closes it once its copy is
+  on the GPU (`rhi_webgpu.js` ▸ `closeImg`), and only the last close lets it go. A material asking while
+  it is still held gets it at once. A file named for two layers of one material is two uses: two closes.
+- **Once it is gone**, the next ask fetches it anew (its bytes usually come from the browser's cache).
+  No decoded image is kept any longer than before.
+- `BlissLighting.streamStats()`: `requested` (every ask), `shared` (asks that joined a request),
+  `reused` (asks that joined a held image), `sharing` (files shared right now).
+
 ### Mip residency
 A resident material used to be uploaded whole, top mip and all, however far away its nearest use was. Now
 the top levels are kept only where they can be seen.

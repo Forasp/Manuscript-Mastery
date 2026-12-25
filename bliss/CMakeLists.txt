@@ -409,9 +409,11 @@ else()
     add_test(NAME unit COMMAND bliss_tests)
     add_test(NAME smoke COMMAND bliss_smoke)
     # the shell's downloads pool (shell/bliss_downloads.js): 64 slots, priority only a place in the queue
+    # and materials naming one map share one fetch and decode (shell/rhi_lighting.js), let go after the last copy
     find_program(BLISS_NODE node)
     if(BLISS_NODE)
         add_test(NAME downloads_pool COMMAND ${BLISS_NODE} ${CMAKE_CURRENT_SOURCE_DIR}/tests/downloads_pool.js)
+        add_test(NAME texture_share COMMAND ${BLISS_NODE} ${CMAKE_CURRENT_SOURCE_DIR}/tests/texture_share.js)
     endif()
     # one scene holding a whole game's rooms under raised project caps (its own process)
     add_test(NAME scene_capacity COMMAND bliss_smoke --scene-capacity)
