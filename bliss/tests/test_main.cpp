@@ -2795,6 +2795,93 @@ static void test_ui_rich_icon_relayout() {
     }
 }
 
+static void test_rich_links() {
+    TEST("rich text: <a href=..> is a link span: its value kept, styled as a link (or the sheet's \"link\"), found by link_at on its page");
+    RichBase b; b.size = 10; b.line_height = 1.f; b.para_after = 0;
+    RichLayout L;
+    rich_layout("Read <a href=\"https://example.org/a b\">the notice</a> or <a=go:menu>open the menu</a> now.", b, 1000.f, 1000.f,
+                nullptr, fixed_measure, nullptr, L);
+    CHECK(L.links.size() == 2 && L.links[0] == "https://example.org/a b" && L.links[1] == "go:menu");
+    CHECK(L.plain == "Read the notice or open the menu now.");
+    int link0 = -1, link1 = -1, plain = -1;
+    float lx = 0, ly = 0;
+    for (const RichFrag& f : L.frags) {
+        const RichStyle& st = L.styles[size_t(f.style)];
+        const std::string t = frag_text(L, f);
+        if (t.find("notice") != std::string::npos) { link0 = st.link; CHECK(st.underline && std::fabs(st.b - 0xf7 / 255.f) < 0.01f); lx = f.x + f.w * 0.5f; ly = f.y - 3.f; }
+        if (t.find("menu") != std::string::npos) link1 = st.link;
+        if (t.find("Read") != std::string::npos) { plain = st.link; CHECK(!st.underline); }
+    }
+    CHECK(link0 == 0 && link1 == 1 && plain == -1);
+    CHECK(L.link_at(0, lx, ly) == 0);                            // on the words
+    CHECK(L.link_at(0, 1.f, ly) == -1);                          // on "Read"
+    CHECK(L.link_at(0, lx, ly + 30.f) == -1);                    // below the line
+    CHECK(L.link_at(1, lx, ly) == -1);                           // no such page
+    // the game's own link style (a named "link"): its attributes, not the default
+    struct LinkSheet : RichStyleSheet {
+        const char* lookup(const char* n, int len) const override { return (len == 4 && !std::strncmp(n, "link", 4)) ? "color=#ff0000 b" : nullptr; }
+    } sheet;
+    RichLayout S;
+    rich_layout("A <a href=https://example.org>link</a>.", b, 1000.f, 1000.f, &sheet, fixed_measure, nullptr, S);
+    bool styled = false;
+    for (const RichFrag& f : S.frags)
+        if (S.styles[size_t(f.style)].link == 0) { const RichStyle& st = S.styles[size_t(f.style)]; styled = st.r > 0.99f && st.g < 0.01f && st.weight == 700 && !st.underline; }
+    CHECK(styled);
+    // an unclosed link runs to the end; a stray </a> is nothing
+    RichLayout U;
+    rich_layout("x </a> y <a=z>w", b, 1000.f, 1000.f, nullptr, fixed_measure, nullptr, U);
+    CHECK(U.links.size() == 1 && U.plain == "x y w");
+}
+
+static void test_ui_links() {
+    TEST("ui: a link in a rich node is hovered under the pointer, a press and release on it clicks it once (an event, its value, one open for the shell); a widget over it takes the point");
+    UiFixture f;
+    f.ui.set_measure(fixed_measure, nullptr);
+    int cv = f.ui.add(-1, UI_CANVAS);
+    f.ui.set(cv, UIF_SCALE_MODE, 0);
+    int page = f.ui.add(cv, UI_RICH);
+    f.ui.set(page, UIF_RICH_SIZE, 10); f.ui.set(page, UIF_RICH_LINE_HEIGHT, 1); f.ui.set(page, UIF_RICH_PARA_SPACE, 0);
+    f.ui.set_text(page, "First visit? <a href=https://example.org/notice>Read the notice</a>, then play.");
+    f.ui.solve(1000, 1000);
+    const RichLayout* L = f.ui.rich_layout_of(page);
+    const float* r = f.rect(page);
+    CHECK(L && r && L->links.size() == 1);
+    if (!L || !r) return;
+    float lx = 0, ly = 0, px = 0;
+    for (const RichFrag& fr : L->frags) {
+        if (L->styles[size_t(fr.style)].link == 0) { lx = r[0] + fr.x + fr.w * 0.5f; ly = r[1] + fr.y - 3.f; }
+        else if (frag_text(*L, fr).find("First") != std::string::npos) px = r[0] + fr.x + 2.f;
+    }
+    char ev[32];
+    while (f.ui.poll_event(ev, sizeof ev)) {}
+    // hover
+    CHECK(f.ui.pointer_move(lx, ly) && f.ui.link_hovered() == page);
+    CHECK(!f.ui.pointer_move(px, ly) && f.ui.link_hovered() == -1);
+    // a click: down and up on it
+    f.ui.pointer_move(lx, ly);
+    CHECK(f.ui.pointer_button(true, lx, ly));
+    CHECK(f.ui.take_link_open() == nullptr);                    // (nothing until the release)
+    CHECK(f.ui.pointer_button(false, lx, ly));
+    char want[32]; std::snprintf(want, sizeof want, "link:%d", page);
+    CHECK(f.ui.poll_event(ev, sizeof ev) > 0 && std::string(ev) == want);
+    const char* open = f.ui.take_link_open();
+    CHECK(open && std::string(open) == "https://example.org/notice");
+    CHECK(f.ui.take_link_open() == nullptr);                    // once
+    CHECK(std::string(f.ui.link_last()) == "https://example.org/notice" && f.ui.link_last_node() == page);
+    // pressed on it, released off it: no click
+    CHECK(f.ui.pointer_button(true, lx, ly));
+    f.ui.pointer_move(px, ly);
+    f.ui.pointer_button(false, px, ly);
+    CHECK(f.ui.poll_event(ev, sizeof ev) == 0 && f.ui.take_link_open() == nullptr);
+    // a button over the link takes the point: no hover, no click
+    int btn = f.ui.add(cv, UI_BUTTON);
+    f.ui.set(btn, UIF_ANCHOR_MIN_X, 0); f.ui.set(btn, UIF_ANCHOR_MIN_Y, 0); f.ui.set(btn, UIF_ANCHOR_MAX_X, 0); f.ui.set(btn, UIF_ANCHOR_MAX_Y, 0);
+    f.ui.set(btn, UIF_OFFSET_L, lx - 5); f.ui.set(btn, UIF_OFFSET_T, ly - 5); f.ui.set(btn, UIF_OFFSET_R, -(lx + 5)); f.ui.set(btn, UIF_OFFSET_B, -(ly + 5));
+    f.ui.solve(1000, 1000);
+    f.ui.pointer_move(lx, ly);
+    CHECK(f.ui.link_hovered() == -1 && f.ui.hovered() == btn);
+}
+
 static void test_ui_rich_node() {
     TEST("ui: a UiRichText node — unbounded text, pages, styles from a UiTextStyle, interned on save");
     UiFixture f;
@@ -4541,6 +4628,8 @@ int main() {
     test_rich_icon();
     test_rich_paragraph_styles();
     test_rich_pages();
+    test_rich_links();
+    test_ui_links();
     test_ui_rich_node();
     test_ui_rich_icon_relayout();
     test_ui_scaling();

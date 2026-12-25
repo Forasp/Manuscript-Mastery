@@ -390,6 +390,8 @@ def main():
             out['drop_cap'] = False
         if b.get('show_title') is False:            # an engraving, a plate: its words alone, no heading (Reaction Mass's note)
             out['show_title'] = False
+        if b.get('fixed') is True:                  # fixed in place: never taken, looked at close (Reaction Mass's note)
+            out['fixed'] = True
         if (b.get('physical') or {}).get('condition') == 'torn':
             out['torn'] = True                     # a station (the bindery press) or Mend makes it whole
         if b.get('teaches'):

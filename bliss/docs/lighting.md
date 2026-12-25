@@ -809,6 +809,11 @@ A room's ambient and bounce fill used to reach every surface alike, so a prop's 
 support as if pasted there and the angle of a wall and floor read flat. **Screen-space ambient
 occlusion** darkens the ambient where geometry crowds it:
 
+- **Far from the origin.** Its world points are rebuilt from depth relative to the frame's origin point (the inverse of the
+  camera-relative projection, ▸ Far from the origin), not in world coordinates. Rebuilt from the plain inverse, a room
+  kilometres out got its points rounded to about a millimetre in float32, which tilted the normals of a flat wall in steps
+  and drew sharp vertical bands of false occlusion on it, floor to ceiling.
+
 - **The passes.** When it is on, the opaque view is drawn depth-only first (the same culled
   instances; skinned meshes are left out, so a moving figure neither occludes nor is occluded),
   and the scene pass loads that depth and draws with a less-equal test instead of clearing it. At
@@ -1310,6 +1315,24 @@ Measured in Edge 158:
   - After: 201 requests, 0 failed, at most 6 in flight.
   - Images settled after 1.9–2.1 s instead of 2.7–2.8 s.
   - Every material the awake start room draws is complete, every layer.
+
+### One file, one fetch and one decode
+
+Materials often name the same map (one wood's base map was named by 171 materials in one boot), so the
+texture queue shares it: a map asked for while the same file is waiting, coming, or decoded and not yet
+let go of joins that request or that image instead of fetching and decoding it again
+(`rhi_lighting.js` ▸ `shareRequest`).
+
+- **While it waits or comes**, every material asking is one more user of the one request. The request
+  takes the best priority any user asks for. A user cancelled before the fetch starts leaves, and the
+  request is cancelled only when every user has left.
+- **Once decoded**, the image counts its users (`__blissRefs`). Each material closes it once its copy is
+  on the GPU (`rhi_webgpu.js` ▸ `closeImg`), and only the last close lets it go. A material asking while
+  it is still held gets it at once. A file named for two layers of one material is two uses: two closes.
+- **Once it is gone**, the next ask fetches it anew (its bytes usually come from the browser's cache).
+  No decoded image is kept any longer than before.
+- `BlissLighting.streamStats()`: `requested` (every ask), `shared` (asks that joined a request),
+  `reused` (asks that joined a held image), `sharing` (files shared right now).
 
 ### Mip residency
 A resident material used to be uploaded whole, top mip and all, however far away its nearest use was. Now

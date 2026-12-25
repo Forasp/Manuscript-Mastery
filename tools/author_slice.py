@@ -2219,7 +2219,10 @@ def place_book(room, b, pos, yaw, mesh=None, extra=None):
         # art's own sheet for it (SM_Doc_<Name>: its text set in the writer's hand, lying flat; art/tools/document_props.py),
         # sized from art's documents.json; else a generic card or letter bundle
         art = 'SM_Doc_' + ''.join(w[:1].upper() + w[1:] for w in b['id'].split('-'))
-        if art in KIT:
+        if b['id'] in SEAT_HALF:                          # A CARD A ROOM SEATS BY HAND (Reaction Mass's pedestal note): standing,
+            mesh = art if art in KIT else 'SM_CatalogueCard'   # as the catalogue card is, its own box; its own card where there is one
+            half = SEAT_HALF[b['id']]                     # (SM_Doc_TheUnfinishedShelves: the card with its words on its face)
+        elif art in KIT:
             mesh = art
             size = DOC_SIZES.get(b['id'], [0.15, 0.1, 0.0005])
             half = (round(size[0] / 2, 4), 0.004, round(size[1] / 2, 4))

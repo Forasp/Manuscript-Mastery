@@ -25,6 +25,11 @@
 //   <p ...> / <p=name ...>     paragraph attributes for the paragraph it opens (or a named
 //                              style's, overridden by the ones written here)
 //   <br>  <pagebreak>          a line break; start the next paragraph on a new page (also \f)
+//   <a href=URL>...</a>        a LINK (2026-12-23): the text between is one span, drawn in the link style (a named style
+//                              "link" where the game defines one -- its inline attributes, e.g. "color=#7aa8ff u" --
+//                              else underlined in #4f8ef7). <a=URL> is the same. The value is any text (quotes allowed);
+//                              a shell opens it in a new tab only if it is an http(s) URL, and the game hears every click
+//                              (UiSystem ▸ LINKS)
 //   <icon=NAME scale=1 tint=1> an INLINE ICON (2026-12-08): the sprite NAME (the name a UiImage or
 //                              SpriteRenderer takes), a square scale x the size in force, sitting on
 //                              the baseline like a glyph (a fifth of it below, as a descender). tint=1
@@ -82,6 +87,7 @@ struct RichStyle {
     bool italic = false, underline = false;
     float r = 1, g = 1, b = 1, a = 1;
     float spacing = 0.f;          // letter spacing, em
+    int link = -1;                // the link this text is part of: an index into RichLayout::links (-1 none)
 };
 
 // One piece of text placed on a page. Coordinates are reference px from the box's top-left;
@@ -138,8 +144,12 @@ struct RichLayout {
     std::vector<RichStyle> styles;
     std::vector<RichFrag> frags;
     std::vector<RichPage> pages;          // at least one, even for no text
+    std::vector<std::string> links;       // each <a href=...>'s value, by RichStyle::link
     int page_of_byte(int byte) const;     // the page showing plain-text byte `byte`
     const RichIcon* icon_at(int byte) const;   // the icon whose U+FFFC is at `byte`, or null
+    // the link under (x, y) on page `page` (reference px from the box's top-left), or -1: a link fragment whose box -- its
+    // width, from a little above the size in force over its baseline to a quarter below -- holds the point
+    int link_at(int page, float x, float y) const;
 };
 
 // Lay `markup` out in a box_w x box_h box (reference px), as many pages as it takes.

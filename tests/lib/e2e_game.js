@@ -270,9 +270,16 @@ async function watchedPage(browser, base, query, tag, r, opts = {}) {
   const ctx = await browser.newContext({ viewport: { width: 1280, height: 720 } });
   if (opts.lock) await ctx.addInitScript(LOCK_STUB);
   if (!opts.title) await ctx.addInitScript(() => { try { localStorage.setItem('bliss:persist:mm.title', 'skip'); } catch (e) {} });
+  // (the first-visit notice over the title, src/mm_player.cpp g_title_notice: seen, so the title's keys and clicks are the title's;
+  //  opts.notice keeps it, for a test of the notice itself)
+  else if (!opts.notice) await ctx.addInitScript(() => { try { localStorage.setItem('bliss:persist:mm.notice.seen', '1'); } catch (e) {} });
+  // the downloads' pool keeps its log (shell/bliss_downloads.js): what filled its slots, against what the network saw
+  await ctx.addInitScript(() => { window.BLISS_DOWNLOAD_LOG = true; });
   const page = await ctx.newPage();
   const t = tag ? tag + ': ' : '';
-  const net = { inflight: 0, peak: 0, last: Date.now() };
+  // every request the network saw: its url, kind and times; at the peak, the ones in flight
+  const net = { inflight: 0, peak: 0, last: Date.now(), t0: Date.now(), open: new Map(), seen: [], peakOpen: [] };
+  const netEnd = q => { const e = net.open.get(q); if (e) { e.te = Date.now() - net.t0; net.open.delete(q); } };
   page.on('pageerror', e => r.fail(t + 'page error: ' + e.message));
   page.on('console', m => {
     const s = m.text();
@@ -280,10 +287,15 @@ async function watchedPage(browser, base, query, tag, r, opts = {}) {
     else if (/layers failed to load/.test(s)) r.fail(t + 'texture array incomplete: ' + s.slice(0, 240));
   });
   if (opts.console) page.on('console', m => opts.console(m.text()));   // (every line, from before the page's first script)
-  page.on('request', () => { net.inflight++; net.last = Date.now(); if (net.inflight > net.peak) net.peak = net.inflight; });
-  page.on('requestfinished', () => { net.inflight--; net.last = Date.now(); });
+  page.on('request', q => {
+    net.inflight++; net.last = Date.now();
+    const e = { url: q.url(), type: q.resourceType(), ts: Date.now() - net.t0, te: null };
+    net.open.set(q, e); net.seen.push(e);
+    if (net.inflight > net.peak) { net.peak = net.inflight; net.peakAt = e.ts; net.peakOpen = [...net.open.values()].map(x => x.url); }
+  });
+  page.on('requestfinished', q => { net.inflight--; net.last = Date.now(); netEnd(q); });
   const polls = require('./signal_polls.js')(page, t, r);   // (a signal poll the game gave up itself: let off, counted)
-  page.on('requestfailed', q => { net.inflight--; net.last = Date.now(); if (!polls(q)) r.fail(`${t}request failed: ${q.url().replace(base, '')} (${(q.failure() || {}).errorText})`); });
+  page.on('requestfailed', q => { net.inflight--; net.last = Date.now(); netEnd(q); if (!polls(q)) r.fail(`${t}request failed: ${q.url().replace(base, '')} (${(q.failure() || {}).errorText})`); });
   page.on('response', q => { if (q.status() >= 400) r.fail(`${t}HTTP ${q.status()}: ${q.url().replace(base, '')}`); });
   page.net = net;
   page.quiet = async (ms, cap = 120000) => {
