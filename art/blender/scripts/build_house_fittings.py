@@ -10,7 +10,7 @@ SM_Lamp_Rose      the iron boss the chain comes out of: origin on the ceiling's 
 SM_Landing_Iron   the last step of the spiral up through the Vestibule's trapdoor: a plate from the top tread to the floor's edge.
                   Origin: the middle of the floor's edge at floor height; it runs out toward +Y, its top 11 cm under the floor, where
                   the spiral and its rail stop too, so the leaf closes over it
-SM_Landing_Bridge_Iron_2p3m, _2p75m, _3p75m  a spiral's landing and the short bridge on from it to a gallery ring, one
+SM_Landing_Bridge_Iron_1p8m, _2p25m, _3p25m  a spiral's landing and the short bridge on from it to a gallery ring, one
                   piece: 1.3 m wide, 0.15 m deep, the spiral's 4 cm tread plate on two channel stringers and cross ribs. Origin: the
                   middle of the near end (by the spiral's post), on the top face; it runs out along the game's +X (Blender -X), its far end square, laid
                   about 0.3 m onto the ring's deck. No rail: kit SM_Railing pieces go along both sides
@@ -83,7 +83,8 @@ def landing_iron(coll, W=0.9, D=0.4):
     return ob
 
 
-BRIDGES = {'SM_Landing_Bridge_Iron_2p3m': 2.30, 'SM_Landing_Bridge_Iron_2p75m': 2.75, 'SM_Landing_Bridge_Iron_3p75m': 3.75}
+# (0.5 m shorter than the first cut, 2.3/2.75/3.75: each starts 0.7 m from the spiral's post, clear of its top treads' headroom)
+BRIDGES = {'SM_Landing_Bridge_Iron_1p8m': 1.80, 'SM_Landing_Bridge_Iron_2p25m': 2.25, 'SM_Landing_Bridge_Iron_3p25m': 3.25}
 
 
 def landing_bridge(coll, name, L, W=1.3, D=0.15):
