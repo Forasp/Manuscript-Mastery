@@ -35,7 +35,7 @@ else bad('a material with no usable wear block is not off: ' + JSON.stringify(of
 {
   const u = U({ wear: { map: 'wear_mask.png' } });
   const want = [0.6, 1 / 3, 1 / 0.5, 0, lin(0.11), lin(0.095), lin(0.075), 0.7, lin(0.32), lin(0.17), lin(0.08), 0.5,
-                lin(0.62), lin(0.62), lin(0.6), 0.4, 0.95, 0.35, 1, 0.6, 0.5, 0.3, 1, 0, 0, 0, 1, 0];
+                lin(0.62), lin(0.62), lin(0.6), 0.4, 0.95, 0.35, 1, 0, 0.5, 0.3, 1, 0, 0, 0, 1, 0];
   const diff = want.map((w, k) => near(u[k], w) ? -1 : k).filter(k => k >= 0);
   if (!diff.length && wear({ wear: { map: 'wear_mask.png' } }).map === 'wear_mask.png') ok('a block with only its map: every default, colours linear');
   else bad('the defaults differ at ' + diff.map(k => `[${k}] ${u[k]} want ${want[k]}`).join('; '));

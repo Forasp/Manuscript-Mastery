@@ -656,7 +656,7 @@ Verified by `tests/e2e_glass.js` (Edge, the published player page):
 
 ### Wear — age without new textures
 
-A material's optional `"wear"` block lays grime, stains, drips, scratches and chipped edges over it. They come from one
+A material's optional `"wear"` block lays grime, stains, scratches and chipped edges over it, with no direction of its own: blotches as wide as they are tall, scratches level. They come from one
 shared mask texture, placed in **world space**, so they never line up with the material's own tile. A wall of one panel
 looks aged and uneven, and the panels' repeat stops showing, with no new texture set per worn variant.
 
@@ -671,11 +671,11 @@ looks aged and uneven, and the panels' repeat stops showing, with no new texture
 | `scale`, `detail_scale` | `3`, `0.5` | metres per repeat of the large layer (grime, stains) and the fine one (scratches, chips) |
 | `projection` | `"planar"` | `"planar"`: along the surface's main axis, one sample per layer (walls, ceilings, floors). `"triplanar"`: three, blended by the normal, for curved and angled surfaces |
 | `grime`, `grime_color`, `grime_rough` | `0.7`, `[0.11, 0.095, 0.075]`, `0.95` | strength, colour (display space), roughness |
-| `stains`, `stain_color`, `drips` | `0.5`, `[0.32, 0.17, 0.08]`, `0.6` | strength, tint, and how far a wall's large layer is stretched downward (0 or `false`: no drips) |
+| `stains`, `stain_color`, `drips` | `0.5`, `[0.32, 0.17, 0.08]`, `0` | strength, tint, and how far a wall's large layer is stretched downward into runs (0, the default, or `false`: none; it reads as streaks, so leave it off unless runs are wanted) |
 | `scratches`, `scratch_color`, `scratch_rough`, `scratch_metal` | `0.4`, `[0.62, 0.62, 0.6]`, `0.35`, `1` | bare marks: strength, colour, roughness, and how metallic they show |
 | `cavity` | `0.5` | more grime, and corrosion in the stain colour, where the material's occlusion (its ORM's R) and the ambient occlusion are dark: seams, round rivets, in corners |
 | `edges` | `0.3` | chips where the surface bends (its curvature from the screen derivatives of its normal), showing the scratch colour |
-| `seed` | `"object"` | `"object"`: each object's position offsets the mask and turns it a quarter-turn or more, so two copies wear apart. `"none"`: they wear alike |
+| `seed` | `"object"` | `"object"`: each object's position offsets the mask and turns it a half-turn or not, so two copies wear apart (never a quarter-turn: that would stand the mask's level scratches upright). `"none"`: they wear alike |
 | `scuffs`, `scuff_height` | `0`, `1` | scrapes and dirty scuff marks low on a wall: strength (0: none), and the world height (y, metres) under which they come, fading over 0.3 m either side |
 | `by_variant` | `[]` | an amount by `MeshRenderer.variant` (× `amount`): an object is aged more or less by its variant. A variant past the list takes its last |
 | `along` | none | `{"from": [x, y, z], "to": [x, y, z], "amount": [a, b]}`: the amount (× `amount`, × `by_variant`) runs from `a` at `from` to `b` at `to`, along the line between them, per pixel in world space, and holds its end value past either end. One end of a room heavily aged and the other nearly clean, with no change to the scene. Ends that are not three numbers, or that are the same point, are none |

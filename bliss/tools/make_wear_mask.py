@@ -3,7 +3,7 @@
 
 A tileable RGBA image, every channel a greyscale mask the shader reads in world space:
   R  grime   large soft blotches (dirt, soot, the look of age)
-  G  scratches  thin strokes, mostly near-horizontal, in clusters
+  G  scratches  thin strokes, all within 23 degrees of level (scrapes, not runs), in clusters
   B  stains  sparse patches with soft edges (water, rust, spills; stretched into drips on walls)
   A  chips   fine broken noise, thresholded at edges into chipped paint
 Every channel wraps at the image's edges, so the mask tiles with no seam. The same seed gives the same image.
@@ -55,7 +55,8 @@ def scratches(n, rng, count):
     centres = rng.random((12, 2)) * n
     for _ in range(count):
         cx, cy = centres[rng.integers(len(centres))] + rng.normal(0, n * 0.08, 2)
-        ang = rng.normal(0.0, 0.45) + (np.pi / 2 if rng.random() < 0.12 else 0.0)
+        ang = float(np.clip(rng.normal(0.0, 0.2), -0.4, 0.4))     # level-ish only: an upright stroke reads as a run
+        rng.random()                                                # (the old upright pick's draw: the other channels keep their noise)
         length = rng.uniform(n * 0.02, n * 0.11)
         val = rng.uniform(0.45, 1.0)
         steps = int(length * 1.5) + 1

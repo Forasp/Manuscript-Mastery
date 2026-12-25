@@ -281,7 +281,7 @@ const BlissLighting = (() => {
     @group(1) @binding(13) var tWear: texture_2d_array<f32>;     // the wear mask (▸ Wear): R grime, G scratches, B stains, A chips
     @group(1) @binding(14) var smpW: sampler;                     // ...repeating
     // a plane's wear coordinates (▸ Wear): p the position relative to F.org, o F.org, on the plane's two axes; inv repeats a
-    // metre, v stretched by st (drips), offset by the object's seed and turned by its quarter-turns
+    // metre, v stretched by st (drips), offset by the object's seed and turned by its half-turn (if any)
     fn wearCoord(p: vec2<f32>, o: vec2<f32>, inv: f32, st: f32, off: vec2<f32>, turn: u32) -> vec2<f32> {
       let k = vec2<f32>(inv, inv * st);
       var c = p * k + fract(o * k) + off;
@@ -295,7 +295,7 @@ const BlissLighting = (() => {
     struct VOut { @builtin(position) @invariant pos: vec4<f32>, @location(0) n: vec3<f32>,
                   @location(1) c: vec3<f32>, @location(2) w: vec3<f32>, @location(3) uv: vec2<f32>,
                   @location(4) @interpolate(flat) variant: u32, @location(5) @interpolate(flat) rvar: u32,
-                  @location(6) @interpolate(flat) seed: vec3<f32> };   // the wear's per-object offset (xy) and quarter-turn (z)
+                  @location(6) @interpolate(flat) seed: vec3<f32> };   // the wear's per-object offset (xy) and turn (z: 0 or 2 quarter-turns)
     @vertex fn vs(@location(0) aPos: vec3<f32>, @location(1) aNrm: vec3<f32>, @location(2) aUV: vec2<f32>,
                   @location(3) iPos: vec3<f32>, @location(4) iQuat: vec4<f32>,
                   @location(5) iScale: f32, @location(6) iCol: vec3<f32>, @location(10) iAxis: vec3<f32>,
@@ -308,7 +308,7 @@ const BlissLighting = (() => {
       let wq = vec3<i32>(floor(iPos * 4.0));
       var wh = ((bitcast<u32>(wq.x) * 73856093u) ^ (bitcast<u32>(wq.y) * 19349663u)) ^ (bitcast<u32>(wq.z) * 83492791u);   // (WGSL: no ^ beside * unparenthesised)
       wh = (wh ^ (wh >> 13u)) * 0x5bd1e995u; wh = wh ^ (wh >> 15u);
-      o.seed = vec3<f32>(f32(wh & 1023u) / 1024.0, f32((wh >> 10u) & 1023u) / 1024.0, f32((wh >> 20u) & 3u));
+      o.seed = vec3<f32>(f32(wh & 1023u) / 1024.0, f32((wh >> 10u) & 1023u) / 1024.0, f32(((wh >> 20u) & 1u) * 2u));   // a half-turn or none: a quarter-turn stood the mask's level scratches upright
       /*SKIN_VS*/
       // per-axis scale (MeshRenderer.scale_x/y/z) on top of the uniform one; the normal takes the
       // inverse transpose of that scale (n / axis), so a box drawn 1 x 3 x 0.2 lights as that box
@@ -1844,7 +1844,7 @@ const BlissLighting = (() => {
   // wear.along's two ends as [x, y, z, amount] (the amount runs from one to the other along the line between them). No
   // block, an amount of 0 or no map: amount 0, and the shader skips the whole layer (a uniform branch: no cost)
   const WEAR_DEFAULTS = { scale: 3, detail_scale: 0.5, amount: 0.6, grime: 0.7, grime_color: [0.11, 0.095, 0.075], grime_rough: 0.95,
-                          stains: 0.5, stain_color: [0.32, 0.17, 0.08], drips: 0.6, scratches: 0.4, scratch_color: [0.62, 0.62, 0.6],
+                          stains: 0.5, stain_color: [0.32, 0.17, 0.08], drips: 0, scratches: 0.4, scratch_color: [0.62, 0.62, 0.6],
                           scratch_rough: 0.35, scratch_metal: 1, cavity: 0.5, edges: 0.3, scuffs: 0, scuff_height: 1 };
   function wearParams(def) {
     const w = def && def.wear && typeof def.wear === 'object' && !Array.isArray(def.wear) ? def.wear : null;
