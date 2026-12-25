@@ -564,9 +564,16 @@ const BlissLighting = (() => {
         let g = clamp(smoothstep(cover - 0.4, cover + 0.4, wL.r) * M.w1.w + cav * amt, 0.0, 1.0);
         base = mix(base, M.w1.rgb, g * 0.65);
         rough = mix(rough, M.w4.x, g); metal = metal * (1.0 - 0.6 * g);
-        let stn = smoothstep(0.05, 0.6, wL.b) * M.w2.w * amt;
+        // stains, and corrosion in the crevices (the seams, round the rivets: the same occlusion as the cavity grime)
+        let stn = clamp(max(smoothstep(0.05, 0.6, wL.b), cav) * M.w2.w * amt, 0.0, 1.0);
         base = mix(base, M.w2.rgb, stn * 0.75);                   // (laid on, as a rust or water stain is: a multiply only darkened)
-        let scr = smoothstep(0.35, 0.7, wS.g) * M.w3.w * clamp(amt * 1.5, 0.0, 1.0);
+        var scr = smoothstep(0.35, 0.7, wS.g) * M.w3.w * clamp(amt * 1.5, 0.0, 1.0);
+        // SCUFFS low on a wall (wear.scuffs, under wear.scuff_height in world y): more scrapes, and scuff marks of dirt
+        if (M.w6.w > 0.0) {
+          let low = M.w6.w * amt * (1.0 - smoothstep(M.w6.z - 0.3, M.w6.z + 0.3, i.w.y + F.org.y));
+          scr = max(scr, smoothstep(0.15, 0.5, wS.g) * low);
+          base = mix(base, M.w1.rgb, smoothstep(0.45, 0.75, wS.a) * low * 0.6);
+        }
         let curv = sqrt(dot(dn1, dn1) + dot(dn2, dn2)) * inverseSqrt(max(dot(dp1, dp1) + dot(dp2, dp2), 1e-12));
         let edge = smoothstep(2.0, 20.0, curv) * M.w5.y * amt;
         let chip = select(0.0, step(1.0 - edge, wS.a), edge > 0.0);
@@ -1832,13 +1839,13 @@ const BlissLighting = (() => {
   //   A amount, 1 / scale, 1 / detail_scale, projection (0 planar, 1 triplanar)
   //   B grime colour (linear), grime;  C stain colour, stains;  D scratch colour, scratches
   //   E grime roughness, scratch roughness, scratch metal, drips (0 off, else how much a wall's stains run down)
-  //   F cavity, edges, seed (1 by object), the by-variant amounts' offset in VE;  G their count, along (1: set), 0, 0
+  //   F cavity, edges, seed (1 by object), the by-variant amounts' offset in VE;  G their count, along (1: set), scuff height, scuffs
   // and the by-variant amounts themselves (wear.by_variant: an object's MeshRenderer.variant picks its amount), then
   // wear.along's two ends as [x, y, z, amount] (the amount runs from one to the other along the line between them). No
   // block, an amount of 0 or no map: amount 0, and the shader skips the whole layer (a uniform branch: no cost)
   const WEAR_DEFAULTS = { scale: 3, detail_scale: 0.5, amount: 0.6, grime: 0.7, grime_color: [0.11, 0.095, 0.075], grime_rough: 0.95,
                           stains: 0.5, stain_color: [0.32, 0.17, 0.08], drips: 0.6, scratches: 0.4, scratch_color: [0.62, 0.62, 0.6],
-                          scratch_rough: 0.35, scratch_metal: 1, cavity: 0.5, edges: 0.3 };
+                          scratch_rough: 0.35, scratch_metal: 1, cavity: 0.5, edges: 0.3, scuffs: 0, scuff_height: 1 };
   function wearParams(def) {
     const w = def && def.wear && typeof def.wear === 'object' && !Array.isArray(def.wear) ? def.wear : null;
     const out = { u: new Float32Array(28), byVariant: [], along: null, map: '' };
@@ -1863,7 +1870,7 @@ const BlissLighting = (() => {
                num(w.grime_rough, D.grime_rough, 0.05, 1), num(w.scratch_rough, D.scratch_rough, 0.05, 1),
                num(w.scratch_metal, D.scratch_metal, 0, 1), w.drips === false ? 0 : num(w.drips, D.drips, 0, 1),
                num(w.cavity, D.cavity, 0, 1), num(w.edges, D.edges, 0, 1), w.seed === 'none' ? 0 : 1, 0,
-               byv.length, along ? 1 : 0, 0, 0]);
+               byv.length, along ? 1 : 0, num(w.scuff_height, D.scuff_height, -1e6, 1e6), num(w.scuffs, D.scuffs, 0, 1)]);
     out.byVariant = byv;
     out.along = along;
     out.map = w.map;

@@ -34,7 +34,7 @@
     "grime": 0.7,
     "cavity": 1.0,
     "stains": 0.85,
-    "drips": 0.8,
+    "drips": 0,
     "scratches": 0.55,
     "edges": 0.75,
     "along": {
@@ -52,6 +52,8 @@
         1.0,
         0.25
       ]
-    }
+    },
+    "scuffs": 0.9,
+    "scuff_height": 0.9
   }
 }

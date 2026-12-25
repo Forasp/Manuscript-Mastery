@@ -35,7 +35,7 @@ else bad('a material with no usable wear block is not off: ' + JSON.stringify(of
 {
   const u = U({ wear: { map: 'wear_mask.png' } });
   const want = [0.6, 1 / 3, 1 / 0.5, 0, lin(0.11), lin(0.095), lin(0.075), 0.7, lin(0.32), lin(0.17), lin(0.08), 0.5,
-                lin(0.62), lin(0.62), lin(0.6), 0.4, 0.95, 0.35, 1, 0.6, 0.5, 0.3, 1, 0, 0, 0, 0, 0];
+                lin(0.62), lin(0.62), lin(0.6), 0.4, 0.95, 0.35, 1, 0.6, 0.5, 0.3, 1, 0, 0, 0, 1, 0];
   const diff = want.map((w, k) => near(u[k], w) ? -1 : k).filter(k => k >= 0);
   if (!diff.length && wear({ wear: { map: 'wear_mask.png' } }).map === 'wear_mask.png') ok('a block with only its map: every default, colours linear');
   else bad('the defaults differ at ' + diff.map(k => `[${k}] ${u[k]} want ${want[k]}`).join('; '));
@@ -79,6 +79,13 @@ else bad('a material with no usable wear block is not off: ' + JSON.stringify(of
       && none.every(n => n.along === null && n.u[25] === 0))
     ok('along: its ends and amounts (clamped, 1 if unset), the flag in the uniform; a bad or zero-length line is none');
   else bad('along: ' + JSON.stringify({ a: a.along, f: a.u[25], c: c.along, nd: nd.along, none: none.map(n => n.along) }));
+}
+
+// 4c. scuffs: off by default; strength clamped, height taken
+{
+  const d0 = wear({ wear: { map: 'm.png' } }).u, d1 = wear({ wear: { map: 'm.png', scuffs: 3, scuff_height: 1.2 } }).u;
+  if (d0[27] === 0 && d0[26] === 1 && d1[27] === 1 && near(d1[26], 1.2)) ok('scuffs: off unless set, strength clamped to 1, its height');
+  else bad('scuffs: ' + JSON.stringify([d0[26], d0[27], d1[26], d1[27]]));
 }
 
 // 5. the project's materials: those without a wear block are off
