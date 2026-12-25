@@ -10,7 +10,7 @@
 //   * requests the browser saw that no pool slot covers (by URL and start time), with their initiator.
 //
 //   $env:BLISS_CHROMIUM = "${env:ProgramFiles(x86)}\Microsoft\Edge\Application\msedge.exe"
-//   node tools/probe_net_timing.js [http://127.0.0.1:8315] [OUT_DIR] [--seconds 60]
+//   node tools/probe_net_timing.js [http://127.0.0.1:8315] [OUT_DIR] [--seconds 60] [--tiers [--tier-view JSON --tier-away JSON]]
 'use strict';
 const fs = require('fs');
 const path = require('path');
@@ -24,6 +24,7 @@ const arg = (k, d) => { const i = process.argv.indexOf(k); return i > 0 ? proces
 const BASE = pos[0] || 'http://127.0.0.1:8315';
 const OUT = pos[1] || path.join(__dirname, '..', 'build', 'net-timing');
 const SECONDS = +arg('--seconds', 60);
+const TIERS = process.argv.includes('--tiers');
 
 const pct = (a, p) => { if (!a.length) return null; const s = a.slice().sort((x, y) => x - y); return +s[Math.min(s.length - 1, Math.floor(p * s.length))].toFixed(1); };
 function peakOf(list, s, e) {           // the most intervals open at once (an end at the same instant as a start closes first)
@@ -69,6 +70,42 @@ function peakOf(list, s, e) {           // the most intervals open at once (an e
   await page.goto(BASE + '/game.html?nolock=1');
   await page.waitForFunction(() => typeof inGame !== 'undefined' && inGame, null, { timeout: 180000 });
   await page.waitForTimeout(SECONDS * 1000);
+  // TIER-UPS LAND? (--tiers: after the network part) three dumps of every material's textures as drawn: at a view 10 s after
+  // arriving, 20 s later, and after going to another room and back. A material whose texture stays smaller than its own
+  // cap (maxDim, 0: none) while it is resident, the same in every dump, is one a player would see soft for good.
+  let tiers = null;
+  if (TIERS) {
+    const pl = await page.evaluate(() => { for (let e = 0, n = Module._bliss_high_index(); e < n; e++) if (UTF8ToString(Module._bliss_object_name(e)) === 'Librarian') return e; return -1; });
+    const go = ([x, y, z, yaw, pitch]) => page.evaluate(([e, x, y, z, yw, pt]) => {
+      Module._bliss_object_set_pos_milli(e, Math.round(x * 1000), Math.round(y * 1000), Math.round(z * 1000));
+      if (Module._mm_debug_look) Module._mm_debug_look(Math.round(yw * Math.PI / 180 * 1000), Math.round(-pt * Math.PI / 180 * 1000));
+    }, [pl, x, y, z, yaw, pitch]);
+    const dump = () => page.evaluate(() => {
+      const G = BlissWebGPU, s = BlissLighting.streamStats(), res = new Set(s.resident || []), out = {};
+      for (const n of G.materialNames()) {
+        const m = G.material(n); if (!m || !m.tex) continue;
+        const row = { cap: m.maxDim || 0, capSlot: m.maxDimSlot || {}, resident: res.has(n) };
+        for (const sl of ['base', 'normal', 'orm']) if (m.tex[sl]) row[sl] = Math.max(m.tex[sl].width, m.tex[sl].height);
+        if (row.base || row.normal) out[n] = row;
+      }
+      return { materials: out, waiting: (s.view && s.view.names) || [], waitingN: s.view ? s.view.waiting : null, inView: s.view ? s.view.n : null };
+    });
+    if (pl < 0) tiers = { error: 'no Librarian' };
+    else {
+      const VIEW = JSON.parse(arg('--tier-view', '[8009.5, 0, -5.85, 90, 0]')), AWAY = JSON.parse(arg('--tier-away', '[0, 0, -4, 0, 0]'));
+      await go(VIEW); await page.waitForTimeout(10000); const d1 = await dump();
+      await page.waitForTimeout(20000); const d2 = await dump();
+      await go(AWAY); await page.waitForTimeout(15000); await go(VIEW); await page.waitForTimeout(15000); const d3 = await dump();
+      // under its cap: a slot drawn smaller than the cap that applies to it (the native size is the most a cap-0 texture can be,
+      // so only capped slots can be told apart here: drawn below a non-zero cap)
+      const under = d => Object.entries(d.materials).flatMap(([n, r]) => ['base', 'normal', 'orm'].filter(sl => r[sl]).map(sl => {
+        const cap = sl === 'base' ? r.cap : (r.capSlot[sl] || r.cap); return cap > 0 && r[sl] < cap ? `${n}.${sl} ${r[sl]}<${cap}${r.resident ? '' : ' (loading)'}` : null; }).filter(Boolean));
+      const u1 = under(d1), u2 = under(d2), u3 = under(d3);
+      tiers = { view: VIEW, away: AWAY, in_view: [d1.inView, d2.inView, d3.inView], waiting: [d1.waitingN, d2.waitingN, d3.waitingN],
+                under_cap: { at_10s: u1, at_30s: u2, after_return: u3 },
+                stuck: u3.filter(x => u1.includes(x) && u2.includes(x) && !/loading/.test(x)), dumps: { d1, d2, d3 } };
+    }
+  }
   const pool = await page.evaluate(() => ({ origin: performance.timeOrigin, log: BlissDownloads.entries(), stats: BlissDownloads.stats() }));
   await browser.close();
 
@@ -104,8 +141,10 @@ function peakOf(list, s, e) {           // the most intervals open at once (an e
     last_data_minus_browser_end_ms: { p50: pct(dataMinusEnd, 0.5), max: pct(dataMinusEnd, 1), data_after_end: dataMinusEnd.filter(x => x > 0).length },
     event_arrival_lag_ms: { p50: pct(seenLag, 0.5), p95: pct(seenLag, 0.95), max: pct(seenLag, 1) },
     outside_pool: unmatched.map(r => ({ url: r.url.replace(BASE, ''), type: r.type, initiator: r.initiator, start_s: +((r.ws - pool.origin) / 1000).toFixed(2) })),
+    tiers: tiers ? Object.assign({}, tiers, { dumps: '(in tiers.json)' }) : null,
     errors,
   };
+  if (tiers && tiers.dumps) fs.writeFileSync(path.join(OUT, 'tiers.json'), JSON.stringify(tiers.dumps, null, 1) + '\n');
   function kinds(urls) { const k = {}; for (const u of urls) { const x = u.replace(BASE, '').replace(/[^/]*$/, s => (s.match(/\.[a-z0-9]+(?=$|\?)/i) || [s])[0]); k[x] = (k[x] || 0) + 1; } return k; }
   fs.writeFileSync(path.join(OUT, 'net_timing.json'), JSON.stringify(out, null, 1) + '\n');
   console.log(JSON.stringify(out, null, 1).slice(0, 6000));
