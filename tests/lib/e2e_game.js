@@ -287,6 +287,27 @@ async function watchedPage(browser, base, query, tag, r, opts = {}) {
     else if (/layers failed to load/.test(s)) r.fail(t + 'texture array incomplete: ' + s.slice(0, 240));
   });
   if (opts.console) page.on('console', m => opts.console(m.text()));   // (every line, from before the page's first script)
+  // OPEN AT ONCE, BY THE BROWSER'S OWN CLOCK (the DevTools protocol: requestWillBeSent .. loadingFinished / loadingFailed, each
+  // with the browser's timestamp). The counts above use when each event REACHED this script, which is 31 ms (p95 82, max 371)
+  // after the browser's own time: a request already finished still counted while the next one began, and a full pool of 64
+  // read 66 (tools/probe_net_timing.js: of 7,245 requests, none ended after its pool slot was freed). net.browserPeak() is
+  // the most open at once by the browser's timestamps, and which ones then.
+  net.cdp = new Map();
+  try {
+    const cdp = await ctx.newCDPSession(page);
+    await cdp.send('Network.enable');
+    cdp.on('Network.requestWillBeSent', e => { const x = net.cdp.get(e.requestId); if (x) return;      // (a redirect: the same request)
+      net.cdp.set(e.requestId, { url: e.request.url, s: e.timestamp * 1000, e: null }); });
+    const end = e => { const x = net.cdp.get(e.requestId); if (x && x.e == null) x.e = e.timestamp * 1000; };
+    cdp.on('Network.loadingFinished', end); cdp.on('Network.loadingFailed', end);
+  } catch (e) { net.cdpError = String(e && e.message || e); }
+  net.browserPeak = () => {
+    const list = [...net.cdp.values()].filter(x => !/^(data|blob):/.test(x.url));
+    const ev = []; for (const x of list) { ev.push([x.s, 1]); ev.push([x.e != null ? x.e : Infinity, -1]); }
+    ev.sort((a, b) => a[0] - b[0] || a[1] - b[1]);                  // (an end at the same instant as a start closes first)
+    let c = 0, peak = 0, at = null; for (const [t, d] of ev) { c += d; if (c > peak) { peak = c; at = t; } }
+    return { peak, open: at == null ? [] : list.filter(x => x.s <= at && (x.e == null || x.e > at)).map(x => x.url), requests: list.length };
+  };
   page.on('request', q => {
     net.inflight++; net.last = Date.now();
     const e = { url: q.url(), type: q.resourceType(), ts: Date.now() - net.t0, te: null };
