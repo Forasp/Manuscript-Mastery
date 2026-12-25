@@ -413,17 +413,24 @@ static void moved_table_check() {
                     put_player3(mx - lx, tr[1], ly);
                     ticks(3);
                     const u32 yaw = u32(double(k) * 22.5 / 360.0 * 4294967296.0);
-                    for (int t = 0; t < 50; ++t) {
-                        const int f = t < 20 ? 1 : 0, sd = t < 20 ? 0 : t < 35 ? 1 : -1;
+                    // (a fall, not a walk down: more than 0.5 m dropped while the keeper is off the spiral -- more than 1 m from its post --
+                    //  and over the well. Walking down the flights to the ring below or the floor is no fall; the bridges and the floor are flat)
+                    bool in_well = false;
+                    float last_y = X(g_pl, 1), dropped = 0.f;
+                    for (int t = 0; t < 80; ++t) {
+                        const int f = t < 20 ? 1 : 0, sd = t < 20 ? 0 : t < 35 ? 1 : t < 50 ? -1 : 0;
                         game::world_cmd_game(OP_INTENT, g_pl, pack_intent(f, sd, false), int(yaw), 0, 0);
                         ticks(1);
+                        const float qx = mx - X(g_pl, 0), qy = X(g_pl, 2), y = X(g_pl, 1);
+                        if (std::hypot(qx - cx, qy - cy) > 1.0f && std::hypot(qx, qy) < 7.0f) dropped += std::max(0.f, last_y - y);
+                        if (dropped > 0.5f && !in_well) {
+                            in_well = true;
+                            std::printf("  FELL INTO FLETT'S WELL: ring %d, from %.0f deg facing %.1f, at %.2f %.2f %.2f (tick %d)\n", ring, tr[0], float(k) * 22.5f, X(g_pl, 0), y, X(g_pl, 2), t);
+                        }
+                        last_y = y;
                     }
-                    game::world_cmd_game(OP_INTENT, g_pl, pack_intent(0, 0, false), int(yaw), 0, 0);
-                    ticks(30);
                     ++runs;
                     const float px = mx - X(g_pl, 0), py = X(g_pl, 2);
-                    const bool in_well = X(g_pl, 1) < h - 1.0f && std::hypot(px - cx, py - cy) > 1.0f && std::hypot(px, py) < 7.0f;
-                    if (in_well) std::printf("  FELL INTO FLETT'S WELL: ring %d, from %.0f deg facing %.1f, now %.2f %.2f %.2f\n", ring, tr[0], float(k) * 22.5f, X(g_pl, 0), X(g_pl, 1), X(g_pl, 2));
                     fell += in_well;
                     onto += X(g_pl, 1) > h - 0.1f && X(g_pl, 1) < h + 0.5f && std::hypot(px, py) > 7.0f;   // (over the bridge onto the ring)
                 }
