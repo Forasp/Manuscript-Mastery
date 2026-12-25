@@ -127,6 +127,9 @@ assert.equal((await call("PUT", "")).status, 405);
 
 // the ICE servers: STUN alone without the TURN key; the relay's list when it answers; STUN when it fails
 assert.deepEqual(await iceServers({}), [{ urls: ["stun:stun.cloudflare.com:3478"] }]);
+assert.deepEqual(await iceServers({ ICE_SERVERS: '[{"urls":"stun:127.0.0.1:9"}]', TURN_KEY_ID: "kid", TURN_KEY_API_TOKEN: "tok" }, async () => { throw new Error("asked"); }),
+  [{ urls: "stun:127.0.0.1:9" }]);                                // a local run's own list, nothing asked of Cloudflare
+assert.deepEqual(await iceServers({ ICE_SERVERS: "not json" }), [{ urls: ["stun:stun.cloudflare.com:3478"] }]);
 const turn = { iceServers: [{ urls: ["stun:stun.cloudflare.com:3478"] }, { urls: ["turn:turn.cloudflare.com:3478?transport=udp"], username: "u", credential: "c" }] };
 let seen;
 const ok = async (url, init) => { seen = { url, init }; return new Response(JSON.stringify(turn)); };

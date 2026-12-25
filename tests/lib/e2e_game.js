@@ -269,6 +269,7 @@ function withQuery(url) {
 async function watchedPage(browser, base, query, tag, r, opts = {}) {
   const ctx = await browser.newContext({ viewport: { width: 1280, height: 720 } });
   if (opts.lock) await ctx.addInitScript(LOCK_STUB);
+  if (opts.init) await ctx.addInitScript(opts.init);   // (a script of the test's own, before the page's first: e2e_coop_worker.js)
   if (!opts.title) await ctx.addInitScript(() => { try { localStorage.setItem('bliss:persist:mm.title', 'skip'); } catch (e) {} });
   // (the first-visit notice over the title, src/mm_player.cpp g_title_notice: seen, so the title's keys and clicks are the title's;
   //  opts.notice keeps it, for a test of the notice itself)
@@ -304,7 +305,8 @@ async function watchedPage(browser, base, query, tag, r, opts = {}) {
   };
   // (nolock=1: no pointer lock, ever, under a driver: design ruling 2026-11-28; opts.lock: lock=1, under LOCK_STUB only)
   const q = query || '';
-  await page.goto(withQuery(base + '/game.html' + q + (q.includes('?') ? '&' : '?') + (opts.lock ? 'lock=1' : 'nolock=1')));
+  // (opts.page: another page than the dev server's game.html -- an exported bundle's play page, e2e_coop_worker.js)
+  await page.goto(withQuery(base + '/' + (opts.page || 'game.html') + q + (q.includes('?') ? '&' : '?') + (opts.lock ? 'lock=1' : 'nolock=1')));
   if (opts.lock) {
     const real = await page.evaluate(() => !window.__pl || /\[native code\]/.test(Element.prototype.requestPointerLock.toString()) ||
                                            /\[native code\]/.test(Document.prototype.exitPointerLock.toString()));
