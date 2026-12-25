@@ -270,6 +270,9 @@ async function watchedPage(browser, base, query, tag, r, opts = {}) {
   const ctx = await browser.newContext({ viewport: { width: 1280, height: 720 } });
   if (opts.lock) await ctx.addInitScript(LOCK_STUB);
   if (!opts.title) await ctx.addInitScript(() => { try { localStorage.setItem('bliss:persist:mm.title', 'skip'); } catch (e) {} });
+  // (the first-visit notice over the title, src/mm_player.cpp g_title_notice: seen, so the title's keys and clicks are the title's;
+  //  opts.notice keeps it, for a test of the notice itself)
+  else if (!opts.notice) await ctx.addInitScript(() => { try { localStorage.setItem('bliss:persist:mm.notice.seen', '1'); } catch (e) {} });
   // the downloads' pool keeps its log (shell/bliss_downloads.js): what filled its slots, against what the network saw
   await ctx.addInitScript(() => { window.BLISS_DOWNLOAD_LOG = true; });
   const page = await ctx.newPage();
