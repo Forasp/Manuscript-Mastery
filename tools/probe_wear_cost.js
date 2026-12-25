@@ -120,6 +120,20 @@ const VIEWS = JSON.parse(arg('--views', 'null')) || [
             await page.waitForTimeout(1500);
             await page.screenshot({ path: path.join(OUT, `${name}_wear_${on ? 'on' : 'off'}.png`) });
           }
+          // THE TEXTURES AS DRAWN at this view: every material's maps, the GPU texture's size and the tier cap it was loaded
+          // with, so a picture softer than another can be traced to a map drawn smaller (tex_<view>.json)
+          const tex = await page.evaluate(() => {
+            const G = BlissWebGPU, out = [];
+            for (const n of G.materialNames()) {
+              const m = G.material(n); if (!m || !m.tex) continue;
+              const row = { name: n, maxDim: m.maxDim || 0, maxDimSlot: m.maxDimSlot || {}, version: m.version };
+              for (const s of ['base', 'normal', 'orm', 'emissive']) if (m.tex[s]) row[s] = [m.tex[s].width, m.tex[s].height, m.tex[s].mipLevelCount];
+              if (row.base || row.normal) out.push(row);
+            }
+            const ms = G.meshTexStats ? G.meshTexStats() : null;
+            return { materials: out.sort((a, b) => a.name < b.name ? -1 : 1), meshTex: ms };
+          });
+          fs.writeFileSync(path.join(OUT, `tex_${name}.json`), JSON.stringify(tex, null, 1) + '\n');
         }
         const runs = { on: [], off: [] };
         for (let r = 0; r < ROUNDS; r++) {
