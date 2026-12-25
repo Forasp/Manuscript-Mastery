@@ -11,6 +11,7 @@
 //   3. a material asking while the image is decoded and still held: handed over at once, no fetch; closed after both;
 //   4. after the last close: the next ask fetches anew and gets a live image;
 //   5. a user cancelled before the fetch starts leaves; the others still get the image; all cancelled: no fetch;
+//   5b. the last user cancelled and the file asked for again at once: a request of its own, not the cancelled one's null;
 //   6. a failed fetch: every user gets null (a layer filled from the first image, as before), and the next ask retries.
 'use strict';
 const fs = require('fs');
@@ -150,6 +151,24 @@ const allClosedOnce = imgs => imgs.every(i => i.closes === 1);
     await settle(P, 400);
     ok(P.net.fetches['http://h/d.png'] === 1 && P.uploads.some(u => u.mat === 'y' && u.alive), 'one user cancelled: the other still gets the image, fetched once');
     ok(!P.net.fetches['http://h/e.png'], 'every user cancelled before it started: never fetched');
+    ok(allClosedOnce(P.images) && P.BL.streamStats().sharing === 0, 'everything closed once, nothing left held');
+  }
+
+  // 5b. the last user cancels and, in the same moment, another material asks for the file: it gets its own request,
+  //     never the cancelled one's null
+  {
+    const P = makePage();
+    let open; P.net.gate = new Promise(r => { open = r; });
+    for (let i = 0; i < 6; i++) P.BL.loadMaterial('fill' + i, { base_map: 'fill' + i + '.png' }, f => 'http://h/' + f);
+    await sleep(5);
+    P.BL.loadMaterial('z', { base_map: 'e.png' }, f => 'http://h/' + f);
+    await sleep(5);
+    P.BL.loadMaterial('z', { base_map: 'other2.png' }, f => 'http://h/' + f);   // z, e.png's only user, leaves...
+    P.BL.loadMaterial('w', { base_map: 'e.png' }, f => 'http://h/' + f);        // ...and w asks for it at once
+    open(); P.net.gate = null;
+    await settle(P, 400);
+    ok(P.net.fetches['http://h/e.png'] === 1 && P.uploads.some(u => u.mat === 'w' && u.slot === 'base' && u.alive),
+       'a file asked for again just as its last user cancelled: fetched once, for the new asker, who gets a live image');
     ok(allClosedOnce(P.images) && P.BL.streamStats().sharing === 0, 'everything closed once, nothing left held');
   }
 

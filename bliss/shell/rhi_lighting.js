@@ -3739,6 +3739,7 @@ self.onmessage = async ev => {
   function shareRequest(url, prio, label, d) {
     let s = SHARE.get(url);
     if (s && s.state === 'held' && !imgAlive(s.val)) { SHARE.delete(url); s = null; }   // closed some other way: fetch anew
+    if (s && s.state === 'waiting' && s.work.cancelled) { SHARE.delete(url); s = null; } // (its request was cancelled: never join it)
     const h = { url, prio, d: d || 0, label: label || url, kind: 'bitmap', cancelled: false, done: false, shared: !!s,
                 tReq: performance.now(), tStart: 0, tGot: 0, tBody: 0, tDec: 0, tDone: 0 };
     h.promise = new Promise(r => { h.resolve = r; });
@@ -3767,7 +3768,9 @@ self.onmessage = async ev => {
       if (h.cancelled || h.done || s.work.started) return;
       h.cancelled = true; s.users.delete(h); TQ.stats.cancelled++;
       h.resolve(null);
-      if (!s.users.size) s.work.cancel();
+      // the last user gone: the request is cancelled and the entry leaves AT ONCE, so a map asked for again before the
+      // cancelled request's promise settles starts its own (it used to join the cancelled one and get null: no map)
+      if (!s.users.size) { s.work.cancel(); if (SHARE.get(url) === s) SHARE.delete(url); }
     };
     return h;
   }
@@ -3784,6 +3787,26 @@ self.onmessage = async ev => {
       h.tStart = w.tStart; h.tGot = w.tGot; h.tBody = w.tBody; h.tDec = w.tDec; h.tDone = w.tDone; h.nBytes = w.nBytes;
       h.resolve(users.length ? val : null);
     }
+  }
+  // A STALL DUMP (tools/probe_texture_share.js): every shared entry still waiting (its users, its request's state and age),
+  // the map queue's head, what is in flight and decoding, and the hold
+  function shareDump() {
+    const now = performance.now(), out = { now: Math.round(now), entries: [] };
+    for (const s of SHARE.values()) {
+      if (s.state !== 'waiting') continue;
+      const w = s.work;
+      out.entries.push({ url: s.url, users: s.users.size, prio: w.prio, started: !!w.started, cancelled: !!w.cancelled, tries: w.tries,
+                         ageMs: Math.round(now - w.tReq), sinceStartMs: w.tStart ? Math.round(now - w.tStart) : null,
+                         got: !!w.tGot, body: !!w.tBody, queued: TQ.queue.includes(w) });
+    }
+    out.held = [...SHARE.values()].filter(s => s.state === 'held').length;
+    out.tq = { active: TQ.active, max: TQ.max, queued: TQ.queue.filter(x => !x.cancelled).length,
+               head: TQ.queue.filter(x => !x.cancelled).slice(0, 8).map(x => ({ url: x.url, prio: x.prio, ageMs: Math.round(now - x.tReq) })) };
+    out.aq = { active: AQ.active, queued: AQ.queue.filter(x => !x.cancelled).length };
+    out.dq = { active: DQ.active, waiting: DQ.waiting.length };
+    out.hold = { urgentActive: URG.active, booted: URG.booted, capped: URG.capped, since: URG.since ? Math.round(now - URG.since) : 0,
+                 boot: typeof BOOT !== 'undefined' ? BOOT.stage : null };
+    return out;
   }
   function tqWork(url, prio, label, kind, Q, d) {
     const it = { url, prio, d: d || 0, label: label || url, kind: kind || 'bitmap', seq: Q.seq++, tries: 0, cancelled: false, started: false,
@@ -4216,7 +4239,7 @@ self.onmessage = async ev => {
   }
 
   return { init, prewarm, render, configure, invalidate, PASS_NAMES, setModel, frameInputs, loadMaterial, probeClusters, setDebug, shadowDiag, probeOcclusion, probeAO,
-           glowWaits, stream, streamStats, imagePathCompare, decodeWorkerCompare, fetchAsset, hurryAsset, assetStats, arrivals: () => ARRIVALS.slice(),
+           glowWaits, stream, streamStats, shareDump, imagePathCompare, decodeWorkerCompare, fetchAsset, hurryAsset, assetStats, arrivals: () => ARRIVALS.slice(),
            holdStats: () => ({ holding: holdExtras(), urgentActive: URG.active, held: URG.held, booted: URG.booted, capped: URG.capped }), readSkin, noteSkin, sendSockets,
            // mip residency at run time (tests, the screenshot comparisons): { near (m; 0 off), budgetMB }
            // without configure()'s other keys returning to their defaults

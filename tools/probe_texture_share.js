@@ -11,7 +11,11 @@
 //
 //   $env:BLISS_CHROMIUM = "${env:ProgramFiles(x86)}\Microsoft\Edge\Application\msedge.exe"
 //   node tools/probe_texture_share.js --a <folder: main's rhi_lighting.js + rhi_webgpu.js> --b <folder: the branch's>
-//        [--base http://127.0.0.1:8315] [--out build/texshare-probe] [--rounds 3]
+//        [--base http://127.0.0.1:8315] [--out build/texshare-probe] [--rounds 3] [--boots-a N --boots-b M]
+// --boots-a/--boots-b: that many boots of each, interleaved (6 B and 3 A: B A B B A B B A B) in place of --rounds.
+// A STALL: a boot whose start room is not in 30 s after it is in the game. Its row says stalled, and carries the shell's
+// stall dump (BlissLighting.shareDump(): every shared map still waiting, its users, its request's state and age, the
+// queues, the hold) and the download pool's state (BlissDownloads.stats(), its entries still open). Exit 3 on any stall.
 //        [--views '[["name", x, y, z, yaw, pitch], ...]']    (engine metres, degrees; "start": the boot's own view)
 // Exit 0 measured; 1 a failure (the variant did not load, the game did not boot); 2 a page error.
 'use strict';
@@ -26,6 +30,20 @@ const arg = (k, d) => { const i = process.argv.indexOf(k); return i > 0 ? proces
 const BASE = arg('--base', 'http://127.0.0.1:8315');
 const OUT = arg('--out', path.join(__dirname, '..', 'build', 'texshare-probe'));
 const ROUNDS = +arg('--rounds', 3);
+const BOOTS_A = arg('--boots-a', null), BOOTS_B = arg('--boots-b', null);
+// the boots in order: A B, B A, ... by rounds; or nA and nB spread evenly through each other
+function schedule() {
+  if (BOOTS_A === null && BOOTS_B === null) {
+    const out = []; for (let r = 0; r < ROUNDS; r++) for (const v of r % 2 === 0 ? ['A', 'B'] : ['B', 'A']) out.push([v, r]); return out;
+  }
+  const nA = +(BOOTS_A || 0), nB = +(BOOTS_B || 0), out = [];
+  let a = 0, b = 0;
+  while (a < nA || b < nB) {
+    if (b < nB && (a >= nA || (b + 1) / nB <= (a + 1) / nA)) out.push(['B', out.length]), b++;
+    else out.push(['A', out.length]), a++;
+  }
+  return out;
+}
 const DIRS = { A: arg('--a'), B: arg('--b') };
 for (const k of ['A', 'B']) if (!DIRS[k] || !fs.existsSync(path.join(DIRS[k], 'rhi_lighting.js')) || !fs.existsSync(path.join(DIRS[k], 'rhi_webgpu.js')))
   throw new Error(`--${k.toLowerCase()} must be a folder holding rhi_lighting.js and rhi_webgpu.js`);
@@ -40,6 +58,7 @@ async function boot(browser, variant, shots) {
   const ctx = await browser.newContext({ viewport: { width: 1600, height: 900 } });
   // straight into a game, past the title screen, as the game's own e2e tests do (tests/lib/e2e_game.js)
   await ctx.addInitScript(() => { try { localStorage.setItem('bliss:persist:mm.title', 'skip'); } catch (e) {} });
+  await ctx.addInitScript(() => { window.BLISS_DOWNLOAD_LOG = true; });   // (the pool's per-request log: a stall dump lists what is still open)
   const page = await ctx.newPage();
   const errors = [];
   page.on('pageerror', e => errors.push('pageerror: ' + e.message));
@@ -66,6 +85,28 @@ async function boot(browser, variant, shots) {
   await page.goto(BASE + '/game.html?nolock=1');
   await page.waitForFunction(() => typeof inGame !== 'undefined' && inGame, null, { timeout: 180000 });
   const quiet = async (ms, cap) => { const s = Date.now(); while ((net.inflight > 0 || Date.now() - net.last < ms) && Date.now() - s < cap) await page.waitForTimeout(250); };
+  // the start room within 30 s, or a stall: dump what the shell is still waiting on
+  const tIn = Date.now();
+  let stalled = false;
+  while (!(await page.evaluate(() => { const b = (BlissLighting.streamStats().popIn || {}).boot || {}; return b.start_room_ms != null; }))) {
+    if (Date.now() - tIn > 30000) { stalled = true; break; }
+    await page.waitForTimeout(500);
+  }
+  let dump = null;
+  if (stalled) {
+    dump = await page.evaluate(() => {
+      const d = {};
+      try { d.share = BlissLighting.shareDump ? BlissLighting.shareDump() : null; } catch (e) { d.share = String(e); }
+      try { const s = BlissLighting.streamStats(); d.stream = { inFlight: s.inFlight, queued: s.queued, sharing: s.sharing, failed: s.failed,
+                                                               boot: (s.popIn || {}).boot || null }; } catch (e) { d.stream = String(e); }
+      try { d.assets = BlissLighting.assetStats(); } catch (e) {}
+      try { if (window.BlissDownloads) { d.downloads = BlissDownloads.stats();
+            d.downloadsOpen = (BlissDownloads.entries ? BlissDownloads.entries() : []).filter(e => e.te == null).slice(0, 80);
+            d.downloadsWaiting = BlissDownloads._queue ? BlissDownloads._queue().slice(0, 40) : null; } } catch (e) { d.downloads = String(e); }
+      return d;
+    });
+    console.log(`STALL (${variant}): no start room 30 s in the game\n` + JSON.stringify(dump, null, 1));
+  }
   await quiet(4000, 120000);
   const m = await page.evaluate(() => {
     const s = BlissLighting.streamStats(), p = s.popIn || {}, b = p.boot || {};
@@ -73,7 +114,7 @@ async function boot(browser, variant, shots) {
              decoded: p.decodes ? p.decodes.decoded : null, first_view_ms: b.first_view_ms ?? null, start_room_ms: b.start_room_ms ?? null,
              gpu_peak_mb: +(window.__gpuPeak / 1048576).toFixed(1), held_left: s.sharing ?? null };
   });
-  const row = { variant, boot_s: +((Date.now() - t0) / 1000).toFixed(1), map_requests: net.maps, map_files: net.urls.size,
+  const row = { variant, stalled, stall_dump: dump, boot_s: +((Date.now() - t0) / 1000).toFixed(1), map_requests: net.maps, map_files: net.urls.size,
                 map_mb: +(net.bytes / 1048576).toFixed(1), ...m };
   if (shots) {
     const pl = await page.evaluate(() => {
@@ -126,14 +167,14 @@ async function compare(browser, a, b) {
   const rows = [];
   let fail = '';
   try {
-    for (let r = 0; r < ROUNDS; r++) {
-      for (const v of r % 2 === 0 ? ['A', 'B'] : ['B', 'A']) {
-        const row = await boot(browser, v, r === 0);
-        row.round = r;
-        rows.push(row);
-        console.log(JSON.stringify(row));
-        if (row.variant_has_share !== (v === 'B')) fail = `boot ${r} ${v}: the ${v === 'B' ? 'branch' : 'main'} shell did not load (served inline?)`;
-      }
+    const shot = new Set();
+    for (const [v, r] of schedule()) {
+      const row = await boot(browser, v, !shot.has(v));
+      shot.add(v);
+      row.round = r;
+      rows.push(row);
+      console.log(JSON.stringify(Object.assign({}, row, { stall_dump: row.stall_dump ? '(above)' : null })));
+      if (row.variant_has_share !== (v === 'B')) fail = `boot ${r} ${v}: the ${v === 'B' ? 'branch' : 'main'} shell did not load (served inline?)`;
     }
   } catch (e) { fail = String(e && e.stack || e); }
   const pics = {};
@@ -146,6 +187,8 @@ async function compare(browser, a, b) {
   const KEYS = ['map_requests', 'map_files', 'map_mb', 'asked', 'shared', 'reused', 'decoded', 'first_view_ms', 'start_room_ms', 'gpu_peak_mb', 'boot_s'];
   const lines = ['metric | A (main), median | B (shared), median | each boot A / B', '---|---|---|---'];
   for (const k of KEYS) lines.push(`${k} | ${med('A', k)} | ${med('B', k)} | ${rows.filter(x => x.variant === 'A').map(x => x[k]).join(' ')} / ${rows.filter(x => x.variant === 'B').map(x => x[k]).join(' ')}`);
+  const stalls = v => rows.filter(x => x.variant === v && x.stalled).length, boots = v => rows.filter(x => x.variant === v).length;
+  lines.push(`stalls (no start room in 30 s) | ${stalls('A')} of ${boots('A')} | ${stalls('B')} of ${boots('B')} |`);
   lines.push('', 'view | mean abs pixel difference (0-255) | pixels off by > 8 (%)', '---|---|---');
   for (const [n, p] of Object.entries(pics)) lines.push(`${n} | ${p.mean ?? p.size} | ${p.off_pct ?? ''}`);
   const errors = rows.flatMap(x => x.errors.map(e => `${x.variant}${x.round}: ${e}`));
@@ -154,5 +197,7 @@ async function compare(browser, a, b) {
   console.log(lines.join('\n'));
   console.log(errors.length ? 'page errors:\n  ' + errors.join('\n  ') : 'page errors: none');
   if (fail) console.log('FAIL: ' + fail);
-  process.exit(fail ? 1 : errors.some(e => /pageerror/.test(e)) ? 2 : 0);
+  const anyStall = rows.some(x => x.stalled);
+  if (anyStall) console.log(`STALLS: A ${stalls('A')} of ${boots('A')}, B ${stalls('B')} of ${boots('B')} (dumps in texture_share.json)`);
+  process.exit(fail ? 1 : errors.some(e => /pageerror/.test(e)) ? 2 : anyStall ? 3 : 0);
 })();
