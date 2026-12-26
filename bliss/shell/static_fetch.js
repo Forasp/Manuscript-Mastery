@@ -384,6 +384,7 @@
   }
 
   window.fetch = async function (input, init) {
+    const tAsk = performance.now();
     const method = (init && init.method) || (input && typeof input === 'object' && input.method) || 'GET';
     const url = typeof input === 'string' ? input : (input instanceof URL ? input.href : input && input.url);
     let u = null;
@@ -404,7 +405,8 @@
     } finally { memberInflight--; pump(); }
     if (m[3]) buf = await gunzip(buf);
     stats.members++; stats.bytes += buf.byteLength;
-    if (stats.reads.length < 50000) stats.reads.push([rel, m[0], m[1], m[2]]);
+    // [file, pack, offset, length, asked at, in at] (page ms): when it was read, against the boot's own marks
+    if (stats.reads.length < 50000) stats.reads.push([rel, m[0], m[1], m[2], Math.round(tAsk), Math.round(performance.now())]);
     return new Response(buf, { status: 200, headers: {
       'Content-Type': m[4] || 'application/octet-stream', 'Content-Length': String(buf.byteLength) } });
   };

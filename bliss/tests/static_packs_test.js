@@ -22,7 +22,7 @@ function page({ range = false } = {}) {
   const answer = (status, body, headers) => ({ status, ok: status < 300, headers: new Map(Object.entries(headers || {})),
                                               json: async () => body, arrayBuffer: async () => body });
   const win = { BLISS_STATIC: { dir: 'data/dir.json', packs: dir.sizes.map((_, p) => `data/${p}.pack`), boot_rooms: ['A'] },
-                dispatchEvent() {} };
+                dispatchEvent() {}, addEventListener() {} };
   win.fetch = async (url, init) => {
     if (/dir\.json/.test(url)) return answer(200, dir);
     const p = +/(\d+)\.pack/.exec(url)[1], rg = init && init.headers && /bytes=(\d+)-(\d+)/.exec(init.headers.Range || '');

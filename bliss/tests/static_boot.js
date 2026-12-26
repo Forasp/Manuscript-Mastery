@@ -53,6 +53,8 @@ async function staticBoot({ dir, range = true, ticks = 60, timeoutS = 120, shot 
           if (!b || (b.start_room_ms == null && !b.room_timed_out)) return;
           const st = window.BLISS_STATIC_STATS;
           window.__blissFirstRoom = { reads: st && st.reads ? st.reads.length : null, start_room_ms: b.start_room_ms,
+                                      // the moment itself on the page clock (the renderer's streamed_at + start_room)
+                                      ready_page_ms: b.start_room_ms != null && b.streamed_at_ms != null ? b.streamed_at_ms + b.start_room_ms : null,
                                       timed_out: !!b.room_timed_out, at: Math.round(performance.now()) };
           clearInterval(iv);
         } catch (e) {}
@@ -121,8 +123,15 @@ async function staticBoot({ dir, range = true, ticks = 60, timeoutS = 120, shot 
     // read that the list did not have, from the bundle's own layout (its directory's first_packs); --record-first-load writes it
     const allReads = (info.stats && info.stats.reads) || [];
     // the first load: the reads up to the first room's ready; the rest is streaming
-    const cut = info.firstRoom && typeof info.firstRoom.reads === 'number' ? info.firstRoom.reads : allReads.length;
-    const readList = allReads.slice(0, cut);
+    // ...by TIME when the reads carry it (static_fetch: [file, pack, offset, length, asked, in]) and the moment is known: a read
+    // in by the first room's ready is the first load. The count the poll saw is up to 50 ms (more under a long task) late, and
+    // reads that came in meanwhile were counted as the first load (a release gate's 9 of the next room's materials)
+    const ready = info.firstRoom && info.firstRoom.ready_page_ms;
+    const timed = ready != null && allReads.length && allReads.every(r => typeof r[5] === 'number');
+    const polled = info.firstRoom && typeof info.firstRoom.reads === 'number' ? info.firstRoom.reads : allReads.length;
+    const readList = timed ? allReads.filter(r => r[5] <= ready) : allReads.slice(0, polled);
+    const cut = readList.length;
+    const late = timed ? Math.max(0, polled - cut) : 0;
     const firstNames = new Set(readList.map(r => r[0]));
     const streamed = new Set(allReads.slice(cut).map(r => r[0]).filter(f => !firstNames.has(f))).size;
     let first = null;
@@ -148,12 +157,18 @@ async function staticBoot({ dir, range = true, ticks = 60, timeoutS = 120, shot 
         `(${res.ranged} ranged), ${(bytes / 1048576).toFixed(1)} MB` +
         (res.stats ? `; packs: ${res.stats.members} members read, ${res.stats.ranged} by range, ${res.stats.wholePacks} whole` : ''));
     log(info.firstRoom ? `  the first room ready at ${info.firstRoom.start_room_ms != null ? info.firstRoom.start_room_ms + ' ms' : 'its timeout'} ` +
-                         `(page ${info.firstRoom.at} ms): the first load is the ${cut} reads before it; ${streamed} more files streamed after it, not counted`
+                         `(page ${ready != null ? ready : info.firstRoom.at} ms): the first load is the ${cut} reads in by then${timed ? ' (by their times)' : ''}; ` +
+                         `${streamed} more files streamed after it, not counted` + (late ? `; ${late} came in between it and the poll that saw it (${info.firstRoom.at} ms)` : '')
                        : `  no first-room signal (no renderer): every read to tick ${info.tick} counted`);
     if (first) {
       log(`  first load: ${first.read} files read, ${first.unlisted} not in the first-load list` +
           (first.unlisted ? ` (${first.unlistedMB} MB; without Range they cost ${first.packs} more packs, ${first.costMB} MB):` : ''));
-      for (const n of first.names.slice(0, 40)) log('    ' + n);
+      // (with the reads' times: asked and in, against the first room's ready)
+      const at = new Map(readList.map(r => [r[0], r]));
+      for (const n of first.names.slice(0, 40)) {
+        const r = at.get(n);
+        log('    ' + n + (timed && r ? `  (asked ${r[4] - ready} ms, in ${r[5] - ready} ms from the first room's ready)` : ''));
+      }
       if (first.unlisted > 40) log(`    ... and ${first.unlisted - 40} more`);
     }
     for (const p of problems.slice(0, 20)) log('  ' + p);
