@@ -1666,6 +1666,18 @@
   ],
   "colliders": true
  },
+ "SM_Bookcase_Oversize_EndL": {
+  "parts": [
+   "SM_Bookcase_Oversize_EndL"
+  ],
+  "colliders": true
+ },
+ "SM_Bookcase_Oversize_EndR": {
+  "parts": [
+   "SM_Bookcase_Oversize_EndR"
+  ],
+  "colliders": true
+ },
  "SM_Bookcase_OwnTimelineWing_1": {
   "parts": [
    "SM_Bookcase_OwnTimelineWing_1"
@@ -1813,6 +1825,18 @@
  "SM_Bookcase_Standard": {
   "parts": [
    "SM_Bookcase_Standard"
+  ],
+  "colliders": true
+ },
+ "SM_Bookcase_Standard_EndL": {
+  "parts": [
+   "SM_Bookcase_Standard_EndL"
+  ],
+  "colliders": true
+ },
+ "SM_Bookcase_Standard_EndR": {
+  "parts": [
+   "SM_Bookcase_Standard_EndR"
   ],
   "colliders": true
  },
@@ -2184,8 +2208,7 @@
  },
  "SM_Chair": {
   "parts": [
-   "SM_Chair",
-   "SM_Chair-1"
+   "SM_Chair"
   ],
   "colliders": true
  },
@@ -2466,8 +2489,7 @@
  },
  "SM_Curtain_4m": {
   "parts": [
-   "SM_Curtain_4m",
-   "SM_Curtain_4m-1"
+   "SM_Curtain_4m"
   ],
   "colliders": true
  },
@@ -2820,8 +2842,7 @@
  },
  "SM_Door_D1": {
   "parts": [
-   "SM_Door_D1",
-   "SM_Door_D1-1"
+   "SM_Door_D1"
   ],
   "colliders": true
  },
@@ -3022,8 +3043,7 @@
  },
  "SM_Gallery_4m": {
   "parts": [
-   "SM_Gallery_4m",
-   "SM_Gallery_4m-1"
+   "SM_Gallery_4m"
   ],
   "colliders": true
  },
@@ -3704,8 +3724,7 @@
  },
  "SM_LibraryTable_4m": {
   "parts": [
-   "SM_LibraryTable_4m",
-   "SM_LibraryTable_4m-1"
+   "SM_LibraryTable_4m"
   ],
   "colliders": true
  },
@@ -4134,19 +4153,13 @@
  },
  "SM_PortalDoor_Leaf_L": {
   "parts": [
-   "SM_PortalDoor_Leaf_L",
-   "SM_PortalDoor_Leaf_L-1",
-   "SM_PortalDoor_Leaf_L-2",
-   "SM_PortalDoor_Leaf_L-3"
+   "SM_PortalDoor_Leaf_L"
   ],
   "colliders": true
  },
  "SM_PortalDoor_Leaf_R": {
   "parts": [
-   "SM_PortalDoor_Leaf_R",
-   "SM_PortalDoor_Leaf_R-1",
-   "SM_PortalDoor_Leaf_R-2",
-   "SM_PortalDoor_Leaf_R-3"
+   "SM_PortalDoor_Leaf_R"
   ],
   "colliders": true
  },
@@ -4493,8 +4506,7 @@
  },
  "SM_ReadingChair": {
   "parts": [
-   "SM_ReadingChair",
-   "SM_ReadingChair-1"
+   "SM_ReadingChair"
   ],
   "colliders": true
  },
@@ -4934,9 +4946,7 @@
  },
  "SM_Stair_Grand_3m": {
   "parts": [
-   "SM_Stair_Grand_3m",
-   "SM_Stair_Grand_3m-1",
-   "SM_Stair_Grand_3m-2"
+   "SM_Stair_Grand_3m"
   ],
   "colliders": true
  },
@@ -6793,24 +6803,21 @@
  "SM_Window_W2": {
   "parts": [
    "SM_Window_W2",
-   "SM_Window_W2-1",
-   "SM_Window_W2-2"
+   "SM_Window_W2-1"
   ],
   "colliders": true
  },
  "SM_Window_W3": {
   "parts": [
    "SM_Window_W3",
-   "SM_Window_W3-1",
-   "SM_Window_W3-2"
+   "SM_Window_W3-1"
   ],
   "colliders": true
  },
  "SM_Window_W4": {
   "parts": [
    "SM_Window_W4",
-   "SM_Window_W4-1",
-   "SM_Window_W4-2"
+   "SM_Window_W4-1"
   ],
   "colliders": true
  },

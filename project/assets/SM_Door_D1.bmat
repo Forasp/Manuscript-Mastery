@@ -5,10 +5,10 @@
     1.0,
     1.0
   ],
-  "base_map": "KIT_MM_oak_shelf_base.jpg",
-  "normal_map": "KIT_MM_oak_shelf_normal.png",
+  "base_map": "KIT_MM_SM_Door_D1_Baked_base.jpg",
+  "normal_map": "KIT_MM_SM_Door_D1_Baked_normal.png",
   "normal_scale": 1.0,
-  "orm_map": "KIT_MM_oak_shelf_orm.png",
+  "orm_map": "KIT_MM_SM_Door_D1_Baked_orm.png",
   "roughness": 1.0,
   "metallic": 1.0,
   "occlusion_strength": 1.0,
@@ -24,6 +24,6 @@
     1
   ],
   "wrap": "repeat",
-  "source": "model.glb : MM_oak_shelf",
+  "source": "model.glb : MM_SM_Door_D1_Baked",
   "cast_shadows": true
 }

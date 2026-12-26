@@ -9,21 +9,22 @@
   "normal_map": "",
   "normal_scale": 1.0,
   "orm_map": "",
-  "roughness": 0.550000011920929,
-  "metallic": 0.8500000238418579,
+  "roughness": 0.15000000596046448,
+  "metallic": 0.0,
   "occlusion_strength": 1.0,
   "emissive": [
-    0.0,
-    0.0,
-    0.0
+    1.0,
+    0.9779,
+    0.9164
   ],
-  "emissive_strength": 1.0,
+  "emissive_strength": 1.999633550643921,
   "emissive_map": "",
   "uv_scale": [
     1,
     1
   ],
   "wrap": "repeat",
-  "source": "model.glb : MM_iron",
-  "cast_shadows": true
+  "source": "model.glb : MM_glass_light",
+  "cast_shadows": false,
+  "emissive_sky": 1
 }

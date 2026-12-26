@@ -1,0 +1,29 @@
+{
+  "colliders": 1,
+  "source": "model.glb",
+  "origin": "authored",
+  "scale": 1.0,
+  "list": [
+    {
+      "name": "COL_Bookcase_Oversize_EndL",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.111244,
+        1.29636,
+        0.367826
+      ],
+      "pos": [
+        0.579378,
+        1.296737,
+        -0.36802
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  ]
+}
