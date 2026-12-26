@@ -180,7 +180,9 @@ def long_stair(S, R, bays, slots, books, special):
         slots[nm] = ((tpos[0] + w[0], tpos[1] + w[1], tpos[2] + w[2]), 0)    # the slot seats the book at its own pose
         S.SEAT_ROT[bid] = [round(c, 6) for c in trot]      # ... turned with the case (round 41's gate: authored upright, 6 not across)
         special[bid] = ('long-stair', 'slot', nm)
-    R.piece('SM_Bookcase_Standard', 'Landing Case (upright)', R.E(6.6, -7.85, 6.0), 180, comps={'MMReveal': {'shown_at_start': 0}})
+    # (set upright against landing 2's west wall, facing east, on open deck: at the south wall's 6.6 it stood inside the landing's
+    #  stratum-0 gallery bay once revealed, and no gap in that run takes a 1 m case)
+    R.piece('SM_Bookcase_Standard', 'Landing Case (upright)', R.E(7.85, -6.0, 6.0), 270, comps={'MMReveal': {'shown_at_start': 0}})
     # the seventh step (Tull's hidey-hole) and his spectacles on it: on its tread (1.50 m there; the block-out's mark, 0.17 m
     # lower, is inside the step's hull -- round 41's inside-statics check)
     si = next(i for i, p in enumerate(R.L['pieces']) if p['mesh'] == 'SM_Spectacles')
