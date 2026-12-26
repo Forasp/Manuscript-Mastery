@@ -1813,9 +1813,14 @@ void library_sim_tick(u64) {
             const ItemDef* d = (it && it->cat >= 0) ? &cat.items[it->cat] : nullptr;
             keys[j] = ShelfKey{};
             if (d) { keys[j].call = d->call; keys[j].has_div = d->has_div; keys[j].div_year = d->div_year; keys[j].set_index = d->set_index; }
-            ordered_in[j] = d && d->has_call && s->status == SLOT_CORRECT;
+            // A ROW OF NAMED PLACES (Shelf IDs, the director 2026-12-21: "manually specify which book goes into which spot"): each slot
+            // names its own book, so a book in its own place is in order by being there -- the call numbers are not asked (Flett's rows
+            // go by year, then call: the last of one series beside the first of the next read as out of order)
+            const SlotRule* sr = s ? slot_rule(s->rule_idx) : nullptr;
+            const bool by_call = !sr || sr->kind == RULE_SHELF;
+            ordered_in[j] = by_call && d && d->has_call && s->status == SLOT_CORRECT;
             if (!s || s->occupant < 0) full = false;
-            if (!ordered_in[j]) all_right = false;
+            if (by_call ? !ordered_in[j] : !(d && s->status == SLOT_CORRECT)) all_right = false;
         }
         const bool ordered = (run_state(keys, ordered_in, nullptr, run.n) & RUN_ORDERED) != 0;
         run.state = uint8_t((ordered ? RUN_ORDERED : 0) | (full ? RUN_FULL : 0) | (ordered && full && all_right ? RUN_COMPLETE : 0));

@@ -10,6 +10,10 @@ SM_Lamp_Rose      the iron boss the chain comes out of: origin on the ceiling's 
 SM_Landing_Iron   the last step of the spiral up through the Vestibule's trapdoor: a plate from the top tread to the floor's edge.
                   Origin: the middle of the floor's edge at floor height; it runs out toward +Y, its top 11 cm under the floor, where
                   the spiral and its rail stop too, so the leaf closes over it
+SM_Landing_Bridge_Iron_1p8m, _2p25m, _3p25m  a spiral's landing and the short bridge on from it to a gallery ring, one
+                  piece: 1.3 m wide, 0.15 m deep, the spiral's 4 cm tread plate on two channel stringers and cross ribs. Origin: the
+                  middle of the near end (by the spiral's post), on the top face; it runs out along the game's +X (Blender -X), its far end square, laid
+                  about 0.3 m onto the ring's deck. No rail: kit SM_Railing pieces go along both sides
 SM_Stair_Spiral_Rail  the stone spiral's handrail and baluster over one tread (22.5 degrees), with a collision that stops a body;
                   origin at the spiral's axis, laid for tread 0: piece k at height 0.1875 k, turned 22.5 k degrees
 SM_Stair_Straight_Rail  a balustrade for one side of SM_Stair_Straight, on its string. Origin: the stair's foot, on the rail's own line,
@@ -79,6 +83,34 @@ def landing_iron(coll, W=0.9, D=0.4):
     return ob
 
 
+# (0.5 m shorter than the first cut, 2.3/2.75/3.75: each starts 0.7 m from the spiral's post, clear of its top treads' headroom)
+BRIDGES = {'SM_Landing_Bridge_Iron_1p8m': 1.80, 'SM_Landing_Bridge_Iron_2p25m': 2.25, 'SM_Landing_Bridge_Iron_3p25m': 3.25}
+
+
+def landing_bridge(coll, name, L, W=1.3, D=0.15):
+    """The tread plate, a channel stringer down each side, an end plate at each end, cross ribs under it about every 0.6 m."""
+    bm = bmesh.new()
+    t, sw, h = 0.04, 0.06, W / 2
+    mm.add_box(bm, (0, -h, -t), (L, h, 0), IRON)                                   # the plate, its top the walking face
+    for y0, y1 in ((-h, -h + sw), (h - sw, h)):
+        mm.add_box(bm, (0, y0, -D), (L, y1, -t), IRON)                             # stringer web
+        mm.add_box(bm, (0, y0 - 0.012 if y0 < 0 else y0, -D), (L, y1 if y0 < 0 else y1 + 0.012, -D + 0.012), IRON)   # its flange, out
+    for x0, x1 in ((0, 0.03), (L - 0.03, L)):
+        mm.add_box(bm, (x0, -h + sw, -D + 0.02), (x1, h - sw, -t), IRON)          # end plates
+    n = max(1, round(L / 0.6))
+    for k in range(1, n):
+        x = L * k / n
+        mm.add_box(bm, (x - 0.02, -h + sw, -D + 0.04), (x + 0.02, h - sw, -t), IRON)   # cross ribs
+    for x in [L * (k + 0.5) / n for k in range(n)]:
+        for y in (-h + 0.03, h - 0.03):
+            mm.add_cylinder_between(bm, (x, y, 0), (x, y, 0.004), 0.012, 6, IRON)    # rivet heads along the edges
+    bmesh.ops.scale(bm, vec=(-1, 1, 1), verts=bm.verts)                                  # Blender -X is the game's +X
+    bmesh.ops.reverse_faces(bm, faces=bm.faces)
+    ob = bb.finish(name, bm, coll, smooth_angle=30)
+    mm.collider_box('COL_' + name[3:], (-L, -h, -D), (0, h, 0), coll)
+    return ob
+
+
 def stair_rail(coll):
     """The grand stair's balustrade, made for the straight one: a handrail, a baluster a step, a newel at each end. 0.64 m off the
     stair's middle its handrails leave 1.2 m between them, the treads' full width."""
@@ -132,21 +164,25 @@ def spiral_rail(coll):
 
 PIECES = (('SM_Lamp_Chain_1m', lamp_chain),) + tuple((n, lambda c, n=n, k=k: lamp_chain(c, k, n)) for n, k in SHORT.items()) + (('SM_Lamp_Rose', lamp_rose), ('SM_Landing_Iron', landing_iron),
           ('SM_Stair_Straight_Rail', stair_rail), ('SM_Stair_Spiral_Rail', spiral_rail))
+PIECES += tuple((n, lambda c, n=n, L=L: landing_bridge(c, n, L)) for n, L in BRIDGES.items())
 
 
 def main():
     mm.reset_scene()
     root = mm.collection('HouseFittings')
     out = {}
-    for name, fn in PIECES:
+    only = sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else []     # build just these pieces (and keep the .blend)
+    pieces = [(n, f) for n, f in PIECES if not only or n in only]
+    for name, fn in pieces:
         out[name] = mm.tri_count(fn(mm.collection(name, root)))
-    names = [n for n, _ in PIECES]
+    names = [n for n, _ in pieces]
     mm.export_tiled(names)
     for n in names:
         ob = bpy.data.objects[n]
         mm.bake_prop(ob, n, 512)
         mm.export_glb(ob.users_collection[0], n)
-    bpy.ops.wm.save_as_mainfile(filepath=os.path.join(mm.ART, 'blender', 'kit_house_fittings.blend'))
+    if not only:
+        bpy.ops.wm.save_as_mainfile(filepath=os.path.join(mm.ART, 'blender', 'kit_house_fittings.blend'))
     print('TRIS', out)
     return out
 
