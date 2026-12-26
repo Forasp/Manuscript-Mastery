@@ -17,6 +17,11 @@
                         the piece (D m of it, centred; the collider's whole depth if none); all baked as one set (SM_LibraryTable_4m: three trestles under the old top)
         --cut X0,X1,Z1  keep only the source's faces between X0 and X1 of its length and under Z1 of its height
                         (fractions): one end frame cut from a whole table, its top left behind
+        --box W,D,H     a new box in place of the old one: W wide (about the old middle), D deep from the back, H tall from
+                        the floor; the old colliders are clamped into it (SM_Carrel: lower side screens, so it never reads as a
+                        bookcase); the sockets stay where they were
+        --leather R,G,B a desk's writing surface (its up faces at the top of its COL_*Desk) in that leather colour: the grey
+                        texels there take it, keeping their own light and shade (SM_Carrel: the reading chair's green)
         --widen         a stair: the treads (and the balustrades on their edges) spread across the whole width of the
                         COL_*Ramp collider, so nobody walks on air beside them; a model that tapers or sits off-centre
                         is straightened, and what stands outside the balustrades (newels, a curled first step) moves out
@@ -51,6 +56,8 @@ GRADE = [float(v) for v in opt('--grade', '1,1').split(',')]
 LEGS, LEGD = ([float(v) for v in opt('--legs', '0').split(',')] + [0.0])[:2]
 CUT = [float(v) for v in opt('--cut').split(',')] if opt('--cut') else None
 WIDEN = '--widen' in argv
+BOX = [float(v) for v in opt('--box').split(',')] if opt('--box') else None
+LEATHER = [float(v) for v in opt('--leather').split(',')] if opt('--leather') else None
 sys.argv = [sys.argv[0], '--', SRC, PIECE] + [a for a in ('--flip', '--rot90') if a in argv]
 import fit_tripo_bookcase as F       # noqa: E402
 
@@ -153,6 +160,16 @@ def main():
     keep = [o for o in old if o.name.startswith(('COL_', 'SOCKET_'))]
     vis = [o for o in old if o.type == 'MESH' and o not in keep and 'LOD' not in o.name]
     lo, hi = box_of(vis)
+    if BOX:                                             # a new box: the colliders clamped into it, the sockets kept
+        cx = (lo.x + hi.x) / 2
+        lo, hi = Vector((cx - BOX[0] / 2, hi.y - BOX[1], lo.z)), Vector((cx + BOX[0] / 2, hi.y, lo.z + BOX[2]))
+        for o in keep:
+            if o.name.startswith('COL_') and o.type == 'MESH':
+                for v in o.data.vertices:
+                    w = o.matrix_world @ v.co
+                    w = Vector((min(max(w.x, lo.x), hi.x), min(max(w.y, lo.y), hi.y), min(max(w.z, lo.z), hi.z)))
+                    v.co = o.matrix_world.inverted() @ w
+                o.data.update()
     glass = None
     for o in vis:                                       # the old glass, kept as a part of its own
         gi = [i for i, m in enumerate(o.data.materials) if m and 'glass' in m.name.lower()]
@@ -289,11 +306,40 @@ def main():
         if GRADE != [1.0, 1.0]:                         # the palette: saturation and value scaled, the hue kept
             import colorsys
             import numpy as np
-            im = next(i for i in bpy.data.images if i.name.endswith('_basecolor'))
+            im = bpy.data.images[f'{PIECE}_basecolor']   # (the bake's; the source's own image ends the same way)
             a = np.empty(len(im.pixels), np.float32); im.pixels.foreach_get(a); a = a.reshape(-1, 4)
             mx, mn = a[:, :3].max(1), a[:, :3].min(1); g = (mx + mn) / 2
             a[:, :3] = (g[:, None] + (a[:, :3] - g[:, None]) * GRADE[0]) * GRADE[1]
             im.pixels.foreach_set(a.clip(0, 1).ravel()); im.update(); im.save()
+        if LEATHER:
+            import numpy as np
+            dz = max(box_of([o])[1].z for o in keep if o.name.startswith('COL_') and 'Desk' in o.name)
+            polys = {p.index for p in low.data.polygons if p.normal.z > 0.95 and abs(p.center.z - dz) < 0.03}
+            im, om = bpy.data.images[f'{PIECE}_basecolor'], bpy.data.images[f'{PIECE}_orm']   # (the bake's, not the source's)
+            n = im.size[0]
+            mask = F.raster_mask(low, n, polys)
+            a = np.empty(len(im.pixels), np.float32); im.pixels.foreach_get(a); a = a.reshape(n, n, 4)
+            o = np.empty(len(om.pixels), np.float32); om.pixels.foreach_get(o); o = o.reshape(n, n, 4)
+            rgb = a[..., :3]                            # (the bake's float pixels are linear: the grey is judged against its own
+            mx = rgb.max(-1)                            #  brightness, the colour given in display terms is made linear)
+            grey = mask & (mx > 0.004) & ((mx - rgb.min(-1)) < 0.25 * mx)
+            # the face raster stops short of the leather's own edge texels (a pale grey rim, widest at the right end, and the
+            # gutter beyond it): grow out from the leather through grey texels, stopping at the wood, which is red
+            cand = (mx > 0.004) & ((mx - rgb.min(-1)) < 0.3 * mx)
+            for _ in range(16 if grey.any() else 0):
+                g = grey.copy()
+                g[1:] |= grey[:-1]; g[:-1] |= grey[1:]; g[:, 1:] |= grey[:, :-1]; g[:, :-1] |= grey[:, 1:]
+                grey = g & cand
+            if grey.any():
+                lum = rgb[grey].mean(-1)
+                lin = np.array(LEATHER) ** 2.2
+                rel = np.clip(lum / np.median(lum[mask[grey]] if mask[grey].any() else lum), 0.6, 1.3)   # (the rim is paler)
+                rgb[grey] = np.clip(lin[None, :] * rel[:, None], 0, 1)
+                a[..., :3] = rgb
+                im.pixels.foreach_set(a.ravel()); im.update(); im.save()
+                o[grey, 1] = 0.6                        # leather, not a polished top: matt enough not to mirror the room
+                om.pixels.foreach_set(o.ravel()); om.update(); om.save()
+            print('KIT_LEATHER', PIECE, {'faces': len(polys), 'mask': int(mask.sum()), 'texels': int(grey.sum()), 'desk_z': round(dz, 3)}, flush=True)
         bpy.data.objects.remove(src, do_unlink=True)
         if MIRROR:
             low.data.transform(Matrix.Diagonal((-1, 1, 1, 1))); low.data.flip_normals()
