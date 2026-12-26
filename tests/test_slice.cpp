@@ -2145,6 +2145,7 @@ static void ending_try(const char* who, const char* id) {
 #include "slice_mark.inc"
 #include "slice_read_along.inc"
 #include "slice_shelf_fixtures.inc"
+#include "slice_row_fit.inc"
 #include "slice_looks.inc"
 #include "slice_moving.inc"
 #include "slice_doors.inc"
@@ -2660,6 +2661,7 @@ int main() {
         return g_fail;
     }
     if (const char* fx = std::getenv("MM_SLICE_SHELF_FIXTURES_OUT"); fx && *fx) return shelf_fixtures_write(fx);   // (#250's two saves: seconds)
+    if (const char* rf = std::getenv("MM_SLICE_ROW_FIT_ONLY"); rf && *rf == '1') return row_fit_check();   // (#279: every row holds its books: seconds)
     if (const char* os = std::getenv("MM_SLICE_OLD_SAVES_ONLY"); os && *os == '1') {   // (old saves alone: seconds, not a run)
         CHECK(load_scene());
         house_slot_ids();
