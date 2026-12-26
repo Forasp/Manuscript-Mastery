@@ -343,7 +343,7 @@ Record it again when the start changes, or when one of these says so:
   fewer files, and can pass with an old list.
 
 **The first load ends when the first room is ready** (the renderer's start room: `popIn.boot.start_room_ms`, or its
-timeout). Both the check and the recording count only what was read before that; what comes after is streaming, a room
+timeout). Both the check and the recording count only what was read before that, by each read's time (static_fetch keeps when each member was asked for and came in); what comes after is streaming, a room
 behind an open door coming in, and `static_boot.js` prints how many files streamed but never counts them against the
 list. A faster boot reaches the start room sooner and streams the next room within the same ticks, so a count to the
 tick alone would grow with every speed-up. A page with no such signal (no renderer) counts every read to the tick.
