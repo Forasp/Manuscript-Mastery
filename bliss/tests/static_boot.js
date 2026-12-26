@@ -8,6 +8,9 @@
 //   * an uncaught page error;
 //   * no boot within the time allowed, or a blank frame;
 //   * more than --max-unlisted files (3) read that the project's first-load list does not have, all of them named.
+//     THE FIRST LOAD ENDS when the first room is ready (the renderer's start room: popIn.boot.start_room_ms, or its
+//     timeout): what is read after that is streaming (a room behind an open door coming in), counted apart and never
+//     against the list. A page with no such signal (the simple model, no renderer) counts every read to the tick, as before.
 // Run it with the host answering Range (the packs are read member by member) and without
 // (--no-range: whole packs), as the two kinds of static host do.
 //
@@ -40,7 +43,22 @@ async function staticBoot({ dir, range = true, ticks = 60, timeoutS = 120, shot 
   const browser = await chromium.launch({ executablePath: require('./chromium_path.js') });
   const problems = [];
   try {
-    const page = await (await browser.newContext({ viewport: { width: 1280, height: 720 } })).newPage();
+    const ctx = await browser.newContext({ viewport: { width: 1280, height: 720 } });
+    // the moment the first room is ready, and how many members had been read by then (every page of a gated export too)
+    await ctx.addInitScript(() => {
+      const iv = setInterval(() => {
+        try {
+          if (typeof BlissLighting === 'undefined' || !BlissLighting.streamStats) return;
+          const b = (BlissLighting.streamStats().popIn || {}).boot;
+          if (!b || (b.start_room_ms == null && !b.room_timed_out)) return;
+          const st = window.BLISS_STATIC_STATS;
+          window.__blissFirstRoom = { reads: st && st.reads ? st.reads.length : null, start_room_ms: b.start_room_ms,
+                                      timed_out: !!b.room_timed_out, at: Math.round(performance.now()) };
+          clearInterval(iv);
+        } catch (e) {}
+      }, 50);
+    });
+    const page = await ctx.newPage();
     page.on('pageerror', e => problems.push('page error: ' + e.message));
     page.on('requestfailed', r => problems.push(`request failed: ${r.url()} (${r.failure() && r.failure().errorText})`));
     page.on('response', r => { if (r.status() >= 400) problems.push(`HTTP ${r.status()}: ${r.url()}`); });
@@ -78,6 +96,7 @@ async function staticBoot({ dir, range = true, ticks = 60, timeoutS = 120, shot 
       title: document.title,
       stats: window.BLISS_STATIC_STATS || null,
       backend: typeof BlissLighting !== 'undefined' && BlissLighting.backend ? String(BlissLighting.backend()) : null,
+      firstRoom: window.__blissFirstRoom || null,
     })).catch(() => ({}));
     // a frame that is not one colour (something was drawn)
     const png = await page.screenshot({ path: shot || undefined });
@@ -100,7 +119,12 @@ async function staticBoot({ dir, range = true, ticks = 60, timeoutS = 120, shot 
       requests: srv.requests.map(r => [r.path, r.range, r.status, r.bytes]) }));
     // THE FIRST-LOAD LIST (project.json export.first_load, docs/shipping.md > Packs and the first load): what this boot
     // read that the list did not have, from the bundle's own layout (its directory's first_packs); --record-first-load writes it
-    const readList = (info.stats && info.stats.reads) || [];
+    const allReads = (info.stats && info.stats.reads) || [];
+    // the first load: the reads up to the first room's ready; the rest is streaming
+    const cut = info.firstRoom && typeof info.firstRoom.reads === 'number' ? info.firstRoom.reads : allReads.length;
+    const readList = allReads.slice(0, cut);
+    const firstNames = new Set(readList.map(r => r[0]));
+    const streamed = new Set(allReads.slice(cut).map(r => r[0]).filter(f => !firstNames.has(f))).size;
     let first = null;
     try { first = firstLoad(JSON.parse(fs.readFileSync(bundleDirFile(dir), 'utf8')), readList); }
     catch (e) { /* a bundle of plain files has no packs */ }
@@ -116,13 +140,16 @@ async function staticBoot({ dir, range = true, ticks = 60, timeoutS = 120, shot 
         log(`  recorded ${seen.length} files to ${record}`);
       }
     }
-    const res = { ok: problems.length === 0, first, problems, bootMs, tick: info.tick, title: info.title, stats: info.stats,
+    const res = { ok: problems.length === 0, first, firstRoom: info.firstRoom || null, streamed, problems, bootMs, tick: info.tick, title: info.title, stats: info.stats,
                   requests: srv.requests.length, ranged: srv.requests.filter(r => r.status === 206).length,
                   bytes, colours: spread, range };
     log(`${res.ok ? 'OK' : 'FAIL'}: ${path.resolve(dir)} from a plain static host (range ${range ? 'on' : 'off'}): ` +
         `tick ${res.tick} after ${(bootMs / 1000).toFixed(1)} s, "${res.title}", ${res.requests} requests ` +
         `(${res.ranged} ranged), ${(bytes / 1048576).toFixed(1)} MB` +
         (res.stats ? `; packs: ${res.stats.members} members read, ${res.stats.ranged} by range, ${res.stats.wholePacks} whole` : ''));
+    log(info.firstRoom ? `  the first room ready at ${info.firstRoom.start_room_ms != null ? info.firstRoom.start_room_ms + ' ms' : 'its timeout'} ` +
+                         `(page ${info.firstRoom.at} ms): the first load is the ${cut} reads before it; ${streamed} more files streamed after it, not counted`
+                       : `  no first-room signal (no renderer): every read to tick ${info.tick} counted`);
     if (first) {
       log(`  first load: ${first.read} files read, ${first.unlisted} not in the first-load list` +
           (first.unlisted ? ` (${first.unlistedMB} MB; without Range they cost ${first.packs} more packs, ${first.costMB} MB):` : ''));

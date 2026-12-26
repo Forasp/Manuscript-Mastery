@@ -2,7 +2,10 @@
 # SPDX-FileCopyrightText: 2026 Forasp
 """Fit a Tripo bookcase model onto the kit's exact bay (themed bookcase families, 2026-12-05).
 
-    blender -b --factory-startup -P art/blender/scripts/fit_tripo_bookcase.py -- <src.glb> <Name> [tris] [--flip] [--rot90]
+    blender -b --factory-startup -P art/blender/scripts/fit_tripo_bookcase.py -- <src.glb> <Name> [tris] [--flip] [--rot90] [--rich]
+
+--rich: a one-bay design keeps its own stiles, pilasters and frieze round the opening (see carve), not only its plinth
+and crest; for a design whose character is on its front.
 
 Writes project/assets/models/SM_Bookcase_<Name>.glb and SM_Bookcase_<Name>_Oversize.glb, each the Tripo shell carved
 to the kit bay plus the kit's own interior (boards, back, nosings, cubbies), with the kit's colliders and sockets
@@ -35,8 +38,9 @@ NAME = argv[1]
 TRIS = int(argv[2]) if len(argv) > 2 and argv[2].isdigit() else 1500
 FLIP = '--flip' in argv
 ROT90 = '--rot90' in argv
+RICH = '--rich' in argv
 SIZE = 1024
-CAGE = 0.01
+CAGE = 0.08 if RICH else 0.01   # (--rich: the kit's side boards stand where the design has only its columns' backs, a few cm off)
 
 
 def import_src():
@@ -104,11 +108,61 @@ def fit(src, D):
     # a tall, narrow design: its own upper shelves would stand above the bay as a heavy block; keep the crest within
     # 0.45 m above the 2.25 m case by compressing the height (the body below 2.135 m is the kit's anyway)
     sz = min(sz, 2.70 / ext.z)
+    if RICH:
+        sz = s                                       # (--rich: true proportions; seat_crown() puts the crown on the case)
     sy = max(D / ext.y, min(s, (D + 0.3) / ext.y))
     m = Matrix.Diagonal((s, sy, sz, 1.0))
     src.data.transform(Matrix.Translation(-Vector(((lo.x + hi.x) / 2, hi.y, lo.z))))
     src.data.transform(m)
     src.data.update()
+
+
+def seat_crown(src, D):
+    """--rich: the design's crown (everything above its opening's top, the soffit: a ray up the middle, behind the front, meets
+    its shelves, then the soffit, then the crown's top) is set down on the kit case's top, the opening's top at 2.135 m, at its
+    true size; the body below is squeezed into the case's height (the kit's rows fill its opening), so the run ends' columns
+    keep their capitals."""
+    Hc = mm.spec()['bookcase']['carcass_height']
+    lo, hi, _ = bounds(src)
+    y = lo.y + (hi.y - lo.y) * 0.25
+    hits, z = [], lo.z + (hi.z - lo.z) * 0.5
+    while True:
+        ok, loc, *_ = src.ray_cast(Vector((0.0, y, z)), Vector((0, 0, 1)))
+        if not ok:
+            break
+        hits.append(loc.z); z = loc.z + 0.002
+    if len(hits) < 2:
+        print('KIT_CROWN no soffit found', hits, flush=True)
+        return
+    soffit = hits[-2]
+    pl = mm.spec()['bookcase']['plinth_height']
+    k = (Hc - pl) / (soffit - pl)
+    for v in src.data.vertices:                     # the body squeezed into the case (the ends' columns keep their capitals),
+        z = v.co.z                                  # the crown set on top at its own height, the plinth as it is
+        v.co.z = z - (soffit - Hc) if z >= soffit else (pl + (z - pl) * k if z > pl else z)
+    src.data.update()
+    print('KIT_CROWN', {'soffit': round(soffit, 3), 'crown_h': round(hi.z - soffit, 3), 'top_now': round(Hc + hi.z - soffit, 3)}, flush=True)
+    # its overhang held to 7 cm past the case's front, pressed back toward the wall (its true size overhung 0.2-0.27 m: a
+    # portal's curtain beside a case in the Memory Theatre came through it)
+    # (done after the carve, on the carved pieces and on a copy of the design they bake from: squashed before it, the crown's
+    #  slanted faces left the exact booleans nothing)
+    global CROWN_F, BAKE_SRC
+    front = min(v.co.y for v in src.data.vertices if v.co.z >= Hc - 0.02)
+    CROWN_F = min(1.0, (D + 0.07) / max(-front, 1e-6))
+    BAKE_SRC = src.copy(); BAKE_SRC.data = src.data.copy(); bpy.context.scene.collection.objects.link(BAKE_SRC)
+    crown_squash(BAKE_SRC)
+
+
+CROWN_F, BAKE_SRC = 1.0, None
+
+
+def crown_squash(ob):
+    Hc = mm.spec()['bookcase']['carcass_height']
+    if CROWN_F < 1.0:
+        for v in ob.data.vertices:
+            if v.co.z >= Hc - 0.02:
+                v.co.y *= CROWN_F
+        ob.data.update()
 
 
 def box_cutter(name, lo, hi):
@@ -127,7 +181,16 @@ def carve(shell, D, part):
     bc = mm.spec()['bookcase']
     ix, pl, Hc = bc['inner_width'] / 2, bc['plinth_height'], bc['carcass_height']
     cutters = [box_cutter('CUT_Back', (-3.0, 0.0, -1.0), (3.0, 2.0, 6.0))]
-    if part == 'bay':
+    if part == 'bay' and RICH:
+        # --rich (a one-bay design, 2026-12-23): the bay keeps the design's own stiles, pilasters and frieze round the
+        # opening, within the 1 m pitch; only the opening is cut (the kit's rows fill it) and whatever stands more than
+        # 0.03 m proud of the front between the plinth and the opening's top. Bays side by side meet at the pitch line,
+        # each with the inner half of its pilaster, so the joint reads as one pilaster
+        cutters += [box_cutter('CUT_Proud', (-0.499, -D - 4.0, pl), (0.499, -D - 0.03, Hc)),
+                    box_cutter('CUT_Bay', (-ix, -D - 2.0, pl), (ix, -0.002, Hc)),
+                    box_cutter('CUT_L', (-3.0, -4.0, -1.0), (-0.499, 1.0, 6.0)),
+                    box_cutter('CUT_R', (0.499, -4.0, -1.0), (3.0, 1.0, 6.0))]
+    elif part == 'bay':
         # the bay keeps the design's plinth and cornice/crest only; its sides are the kit's plain 0.03 m sides, so
         # bays run on at the 1 m pitch and the side ornament lives on the run-end pieces
         cutters += [box_cutter('CUT_Body', (-3.0, -4.0, pl), (3.0, 1.0, Hc)),
@@ -215,9 +278,10 @@ def raster_mask(low, size, polys):
     return mask
 
 
-def bake_from(src, low, name):
+def bake_from(src, low, name, keep_uv=False):
     """Selected-to-active bakes from the Tripo high mesh: base colour, roughness, metal (via emission), normal; ORM
-    packed R = 1 (no AO: no baked lighting), G = roughness, B = metal. Saves art/textures/baked/<name>_*.png."""
+    packed R = 1 (no AO: no baked lighting), G = roughness, B = metal. Saves art/textures/baked/<name>_*.png.
+    keep_uv: bake into the low mesh's own UVs (a shared layout, as the RM volumes' codex) instead of a fresh unwrap."""
     import numpy as np
     sc = bpy.context.scene
     sc.render.engine = 'CYCLES'
@@ -230,17 +294,18 @@ def bake_from(src, low, name):
     sc.render.bake.max_ray_distance = 0.6
     me = low.data
     interior = {p.index for p in me.polygons if p.material_index == 1}
-    while me.uv_layers:
-        me.uv_layers.remove(me.uv_layers[0])
-    me.uv_layers.new(name='UVMap')
-    bpy.ops.object.select_all(action='DESELECT')
-    low.select_set(True)
-    bpy.context.view_layer.objects.active = low
-    bpy.ops.object.mode_set(mode='EDIT')
-    bpy.ops.mesh.select_all(action='SELECT')
-    bpy.ops.uv.smart_project(angle_limit=math.radians(60), island_margin=0.01, correct_aspect=True)
-    bpy.ops.uv.pack_islands(rotate=True, margin=0.006)
-    bpy.ops.object.mode_set(mode='OBJECT')
+    if not keep_uv:
+        while me.uv_layers:
+            me.uv_layers.remove(me.uv_layers[0])
+        me.uv_layers.new(name='UVMap')
+        bpy.ops.object.select_all(action='DESELECT')
+        low.select_set(True)
+        bpy.context.view_layer.objects.active = low
+        bpy.ops.object.mode_set(mode='EDIT')
+        bpy.ops.mesh.select_all(action='SELECT')
+        bpy.ops.uv.smart_project(angle_limit=math.radians(60), island_margin=0.01, correct_aspect=True)
+        bpy.ops.uv.pack_islands(rotate=True, margin=0.006)
+        bpy.ops.object.mode_set(mode='OBJECT')
     tgt = bpy.data.materials.new(f'{name}_bake')
     tgt.use_nodes = True
     me.materials.clear()
@@ -321,6 +386,8 @@ def bake_from(src, low, name):
     # wood like the interior above (art/tools/fill_bake_misses.py did the same for the cases fitted before 2026-12-07)
     isl = raster_mask(low, SIZE, set(range(len(me.polygons))))
     miss = isl & (b[..., :3].sum(-1) < 0.03) & (o[..., 1] == 0) & (o[..., 2] == 0)
+    if RICH:                                         # (--rich's wider cage finds some metal or roughness where it finds no colour:
+        miss = isl & (b[..., :3].sum(-1) < 0.03)     #  black wood, a grey mirror in the room; no walnut is that black)
     if miss.any():
         good = b[isl & ~miss][..., :3]
         good = good[good.sum(1) > 0.24]
@@ -330,6 +397,11 @@ def bake_from(src, low, name):
         n[miss, :3] = (0.5, 0.5, 1.0)
         nrm.pixels[:] = n.ravel()
         print('BAKE', name, 'bake-miss texels filled', int(miss.sum()))
+    if RICH:                                         # (--rich's wider cage also lands on the columns' sides at a slant: normals laid
+        bad = isl & (n[..., 2] < 0.45)               #  near flat to the surface, which light as a grey mirror; those are made flat)
+        n[bad, :3] = (0.5, 0.5, 1.0)
+        nrm.pixels[:] = n.ravel()
+        print('BAKE', name, 'slanted normal texels flattened', int(bad.sum()))
     orm.pixels[:] = o.ravel()
     base.pixels[:] = b.ravel()
     for p in me.polygons:
@@ -355,6 +427,7 @@ def build_end(src, D, side, suffix):
     shell.data = src.data.copy()
     bpy.context.scene.collection.objects.link(shell)
     carve(shell, D, 'end' + side)
+    crown_squash(shell)
     if mm.tri_count(shell) < 60:
         bpy.data.objects.remove(shell, do_unlink=True)
         return None
@@ -366,7 +439,7 @@ def build_end(src, D, side, suffix):
     lo, hi, _ = bounds(shell)
     mm.collider_box(f'COL_Bookcase_{NAME}_End{side}{suffix}', tuple(lo), tuple(hi), coll)
     size0, SIZE = SIZE, 512
-    bake_from(src, shell, shell.name)
+    bake_from(BAKE_SRC or src, shell, shell.name)
     SIZE = size0
     mm.make_lod(shell, 0.3)
     p = mm.export_glb(coll, shell.name)
@@ -381,12 +454,15 @@ def build(variant, suffix):
     src = import_src()
     orient(src)
     fit(src, D)
+    if RICH:
+        seat_crown(src, D)
     ends = [e for e in (build_end(src, D, 'L', suffix), build_end(src, D, 'R', suffix)) if e]
     shell = src.copy()
     shell.data = src.data.copy()
     shell.name = 'SHELL'
     bpy.context.scene.collection.objects.link(shell)
     carve(shell, D, 'bay')
+    crown_squash(shell)
     interior = kit_interior(variant, coll)
     budget = TRIS - mm.tri_count(interior)
     decimate(shell, max(budget, 400))
@@ -407,9 +483,11 @@ def build(variant, suffix):
             if o.name.startswith('COL_Bookcase_'):
                 part = o.name.split('_', 3)[-1]
                 o.name = f'COL_Bookcase_{NAME}{suffix}_{part}'
-    bake_from(src, vis, vis.name)
+    bake_from(BAKE_SRC or src, vis, vis.name)
     lod = mm.make_lod(vis, 400 / max(mm.tri_count(vis), 1))
     bpy.data.objects.remove(src, do_unlink=True)
+    if BAKE_SRC:
+        bpy.data.objects.remove(BAKE_SRC, do_unlink=True)
     p = mm.export_glb(coll, vis.name)
     return {'name': vis.name, 'tris': mm.tri_count(vis), 'lod1': mm.tri_count(lod), 'glb': p, 'ends': ends}
 

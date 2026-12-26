@@ -1957,12 +1957,22 @@
   {
    "mesh": "SM_Landing_Iron",
    "pos": [
-    2.743,
-    -4.506,
+    2.6666,
+    -4.6112,
     3.113
    ],
    "yaw": 234.0,
-   "note": "ring 1: the landing between this flight's end and the next one's start, 0.3 to 0.7 m out along -36 deg from the post (the kit's iron spiral landing plate; its top at the ring's height); 3 mm over the last tread's top it overlaps"
+   "note": "ring 1: the landing, 0.3 to 0.7 m out along -36 deg from the post: the flight-side one of two kit iron landing plates side by side, 0.26 m apart, so together they reach the last tread and the next flight with no sliver between (the far one 3 mm higher, so the overlap does not flicker)"
+  },
+  {
+   "mesh": "SM_Landing_Iron",
+   "pos": [
+    2.8194,
+    -4.4008,
+    3.116
+   ],
+   "yaw": 234.0,
+   "note": "ring 1: the landing, 0.3 to 0.7 m out along -36 deg from the post: the far-side one of two kit iron landing plates side by side, 0.26 m apart, so together they reach the last tread and the next flight with no sliver between (the far one 3 mm higher, so the overlap does not flicker)"
   },
   {
    "mesh": "SM_Railing_0p7m",
@@ -1977,12 +1987,22 @@
   {
    "mesh": "SM_Landing_Iron",
    "pos": [
-    2.793,
-    -4.392,
+    2.766,
+    -4.5192,
     6.113
    ],
    "yaw": 258.0,
-   "note": "ring 2: the landing between this flight's end and the next one's start, 0.3 to 0.7 m out along -12 deg from the post (the kit's iron spiral landing plate; its top at the ring's height); 3 mm over the last tread's top it overlaps"
+   "note": "ring 2: the landing, 0.3 to 0.7 m out along -12 deg from the post: the flight-side one of two kit iron landing plates side by side, 0.26 m apart, so together they reach the last tread and the next flight with no sliver between (the far one 3 mm higher, so the overlap does not flicker)"
+  },
+  {
+   "mesh": "SM_Landing_Iron",
+   "pos": [
+    2.82,
+    -4.2648,
+    6.116
+   ],
+   "yaw": 258.0,
+   "note": "ring 2: the landing, 0.3 to 0.7 m out along -12 deg from the post: the far-side one of two kit iron landing plates side by side, 0.26 m apart, so together they reach the last tread and the next flight with no sliver between (the far one 3 mm higher, so the overlap does not flicker)"
   },
   {
    "mesh": "SM_Railing_0p7m",
@@ -1997,12 +2017,22 @@
   {
    "mesh": "SM_Landing_Iron",
    "pos": [
-    2.793,
-    -4.268,
+    2.82,
+    -4.3952,
     9.113
    ],
    "yaw": 282.0,
-   "note": "ring 3: the landing between this flight's end and the next one's start, 0.3 to 0.7 m out along 12 deg from the post (the kit's iron spiral landing plate; its top at the ring's height); 3 mm over the last tread's top it overlaps"
+   "note": "ring 3: the landing, 0.3 to 0.7 m out along 12 deg from the post: the flight-side one of two kit iron landing plates side by side, 0.26 m apart, so together they reach the last tread and the next flight with no sliver between (the far one 3 mm higher, so the overlap does not flicker)"
+  },
+  {
+   "mesh": "SM_Landing_Iron",
+   "pos": [
+    2.766,
+    -4.1408,
+    9.116
+   ],
+   "yaw": 282.0,
+   "note": "ring 3: the landing, 0.3 to 0.7 m out along 12 deg from the post: the far-side one of two kit iron landing plates side by side, 0.26 m apart, so together they reach the last tread and the next flight with no sliver between (the far one 3 mm higher, so the overlap does not flicker)"
   }
  ],
  "portals": [

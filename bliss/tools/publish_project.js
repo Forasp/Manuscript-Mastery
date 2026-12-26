@@ -127,7 +127,8 @@ async function publish({ project, out = null, engine = null,
       try { def = JSON.parse(fs.readFileSync(path.join(assetDir, id + '.bmat'), 'utf8')); } catch (e) { continue; }
       const files = ['base_map', 'normal_map', 'orm_map', 'emissive_map'].map(k => def[k])
         .concat(...['base_maps', 'normal_maps', 'orm_maps', 'emissive_maps']
-          .map(k => Array.isArray(def[k]) ? def[k] : []));            // variants
+          .map(k => Array.isArray(def[k]) ? def[k] : []))             // variants
+        .concat(def.wear && typeof def.wear.map === 'string' ? [def.wear.map] : []);   // the wear layer's mask (docs/lighting.md ▸ Wear)
       for (const f of files) {
         if (typeof f === 'string' && f && path.basename(f) === f && fs.existsSync(path.join(assetDir, f)))
           copyIfChanged(path.join(assetDir, f), path.join(dst, f));

@@ -260,7 +260,7 @@ const count = (pg, ms) => pg.evaluate(([src, ms]) => (new Function('return ' + s
       budget: Module._bliss_shadow_budget(), gw: glcanvas.width, slots: BlissLighting.cubeSlots, cubes: BlissLighting.config.cubes }));
     const tier = first.bench && first.bench.to >= 0 ? first.bench.to : 1, tierLights = [0, 4, 8, 16][tier];
     const lightingStored = Object.keys((before.stored && before.stored.display) || {}).concat(Object.keys(before.stored || {}))
-      .filter(k => ['shadow_lights', 'shadow_size', 'cascade_size', 'shafts', 'lighting_model', 'shading', 'ssao'].includes(k));
+      .filter(k => ['shadow_lights', 'shadow_size', 'cascade_size', 'shafts', 'lighting_model', 'shading', 'ssao', 'wear'].includes(k));
     if (after.detected !== before.detected || !after.restored || after.detect !== first.detect.preset ||
         after.s.render_scale !== 800 || after.s.frame_cap !== 120 || after.s.dynamic_res !== 0 || after.gw !== 1024 ||
         after.s.preset !== tier || after.s.shadow_lights !== tierLights || after.budget !== tierLights || after.cubes !== tierLights ||

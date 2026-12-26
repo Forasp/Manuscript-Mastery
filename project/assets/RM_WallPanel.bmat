@@ -25,5 +25,35 @@
   ],
   "wrap": "repeat",
   "source": "Reaction Mass: plain, clean alloy hull panels, no markings (Tripo Studio image, art/tools/rm_surfaces.py; tiles every 4 m, one tile a panel bay; wear from the wear layer)",
-  "cast_shadows": true
+  "cast_shadows": true,
+  "wear": {
+    "map": "wear_mask.png",
+    "amount": 1.0,
+    "scale": 3.0,
+    "detail_scale": 1.5,
+    "grime": 0.7,
+    "cavity": 1.0,
+    "stains": 0.85,
+    "drips": 0,
+    "scratches": 0.55,
+    "edges": 0.75,
+    "along": {
+      "from": [
+        8015.0,
+        0.0,
+        -5.85
+      ],
+      "to": [
+        7985.0,
+        0.0,
+        -5.85
+      ],
+      "amount": [
+        1.0,
+        0.25
+      ]
+    },
+    "scuffs": 0.9,
+    "scuff_height": 0.9
+  }
 }

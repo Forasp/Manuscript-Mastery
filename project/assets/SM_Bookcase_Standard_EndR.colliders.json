@@ -1,0 +1,29 @@
+{
+  "colliders": 1,
+  "source": "model.glb",
+  "origin": "authored",
+  "scale": 1.0,
+  "list": [
+    {
+      "name": "COL_Bookcase_Standard_EndR",
+      "source": "box",
+      "shape": "box",
+      "half": [
+        0.110395,
+        1.296238,
+        0.308707
+      ],
+      "pos": [
+        -0.578943,
+        1.29678,
+        -0.309032
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  ]
+}

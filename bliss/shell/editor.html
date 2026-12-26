@@ -6610,7 +6610,8 @@ async function materialImageResolver(def) {
   // the local-folder (guest) mode has no URLs: read each map once, hand out blob: URLs
   const urls = {};
   for (const f of ['base_map', 'normal_map', 'orm_map', 'emissive_map'].map(k => def[k])
-                    .concat(...['base_maps', 'normal_maps', 'orm_maps', 'emissive_maps'].map(k => Array.isArray(def[k]) ? def[k] : [])))
+                    .concat(...['base_maps', 'normal_maps', 'orm_maps', 'emissive_maps'].map(k => Array.isArray(def[k]) ? def[k] : []))
+                    .concat(def.wear && typeof def.wear.map === 'string' ? [def.wear.map] : []))   // (the wear mask)
     if (f && !urls[f]) urls[f] = await projectImageUrlAsync(f);
   return f => urls[f] || null;
 }

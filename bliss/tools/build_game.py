@@ -184,6 +184,9 @@ def main():
         names = [d.get(k) or "" for k in ("base_map", "normal_map", "orm_map", "emissive_map")]
         for k in ("base_maps", "normal_maps", "orm_maps", "emissive_maps"):     # variants
             names += [f for f in (d.get(k) or []) if isinstance(f, str)]
+        w = d.get("wear")                                                       # the wear layer's mask (docs/lighting.md ▸ Wear)
+        if isinstance(w, dict) and isinstance(w.get("map"), str):
+            names.append(w["map"])
         for f in names:
             src = os.path.join(os.path.dirname(p), f)
             ext = os.path.splitext(f)[1].lower()

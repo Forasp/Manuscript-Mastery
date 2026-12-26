@@ -342,6 +342,12 @@ Record it again when the start changes, or when one of these says so:
   3** (`--max-unlisted N`). Run it on the renderer players get: a WebGL2 boot does not stream textures, reads far
   fewer files, and can pass with an old list.
 
+**The first load ends when the first room is ready** (the renderer's start room: `popIn.boot.start_room_ms`, or its
+timeout). Both the check and the recording count only what was read before that; what comes after is streaming, a room
+behind an open door coming in, and `static_boot.js` prints how many files streamed but never counts them against the
+list. A faster boot reaches the start room sooner and streams the next room within the same ticks, so a count to the
+tick alone would grow with every speed-up. A page with no such signal (no renderer) counts every read to the tick.
+
 **Sounds the recording cannot have.** A sound with numbered takes (`name_01.ogg`, `name_02.ogg`) is usually played by a
 random pick, and nobody walks or turns a page during a recorded boot. So the export adds to the list itself:
 - **every take of a set**, when the list has one of them;

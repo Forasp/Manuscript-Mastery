@@ -110,13 +110,14 @@ async function matEdit(page, what) {
     window.__matSave = { def: m.def, tex: Object.assign({}, m.tex) };
     if (what === 'metal') m.def = Object.assign({}, m.def, { metallic: 0 });
     else {
-      if (!m.tex[what]) return 'no ' + what + ' map on ' + name;
+      if (!m.tex[what]) return 'skip';                                // (that map not loaded: nothing to drop)
       delete m.tex[what];
       if (what === 'base') m.def = Object.assign({}, m.def, { base_color: [0.71, 0.73, 0.72] });   // (the base map's mean colour)
     }
     m.version++;
     return 'ok';
   }, [MAT, what]);
+  if (ok === 'skip') { console.log(`  ${what} map: none loaded on ${MAT}, the step is the base`); return async () => {}; }
   if (ok !== 'ok') throw new Error(ok);
   return () => page.evaluate(name => {
     const m = BlissWebGPU.material(name), s = window.__matSave;

@@ -312,8 +312,9 @@ def way_out(S, R):
                   {'MeshRenderer': {'mesh': 'SM_RM_Door_D1_T', 'scale_x': 1.005, 'scale_y': 3.4 / 2.39, 'cast_shadows': 0}},
                   parent=R.root, yaw=q['yaw'] + turn)
             # (and a dark slab behind each, its face 15 cm out: the leaves' worn outline let the wall's pale panel show round them)
+            # (the house's remodelled leaf, one part now, at half its depth: the old leaf's slab part it used is gone)
             S.obj('Way Out Backing', R.E(x + rx * hinge + fx * 0.11, y + ry * hinge + fy * 0.11, 0.0),
-                  {'MeshRenderer': {'mesh': 'SM_PortalDoor_Leaf_L-1', 'material': 'RM_Gunmetal', 'scale_x': 1.008, 'cast_shadows': 0}},
+                  {'MeshRenderer': {'mesh': 'SM_PortalDoor_Leaf_L', 'material': 'RM_Gunmetal', 'scale_x': 1.008, 'scale_z': 0.55, 'cast_shadows': 0}},
                   parent=R.root, yaw=q['yaw'] + turn)
         # the sign: the case's plaque part (its middle 2.31 m up and 0.406 m out from its origin) at 2.5 times its size, on the
         # lintel's face. The lintel stands 31 cm out and its keystone 39: the sign sat 16 cm out, inside it, and never showed

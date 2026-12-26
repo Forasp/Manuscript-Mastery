@@ -406,13 +406,18 @@ async function gateChecks(browser, base) {
                                      bypass.slice(0, 8).map(e => e.url.replace(srv.base, '')).join(' '));
       else r.ok('no request outside the downloads pool (the page\'s own document and script tags aside)');
       if (SHOTS) fs.writeFileSync(path.join(SHOTS, 'boot_downloads.json'), JSON.stringify({ pool: s, poolLog: dl.log,
-        network: { peak: page.net.peak, peakAt: page.net.peakAt, peakOpen: page.net.peakOpen, seen: page.net.seen }, bypass }, null, 1));
+        network: { peak: page.net.peak, peakAt: page.net.peakAt, peakOpen: page.net.peakOpen, seen: page.net.seen, browser: page.net.browserPeak() }, bypass }, null, 1));
     }
-    const atPeak = {}; for (const u of page.net.peakOpen) { const k = u.replace(srv.base, '').replace(/[^/]*$/, m => (m.match(/\.[a-z0-9]+(?=$|\?)/i) || [''])[0] || m); atPeak[k] = (atPeak[k] || 0) + 1; }
+    // the network's count BY THE BROWSER'S OWN TIMESTAMPS (tests/lib/e2e_game.js > net.browserPeak): the event-arrival count
+    // (page.net.peak) runs late by tens of ms, so it is printed beside it but not judged
+    const bp = page.net.browserPeak();
+    if (page.net.cdpError || !bp.requests) r.fail('the browser\'s own network events were not recorded: ' + (page.net.cdpError || 'none seen'));
+    const atPeak = {}; for (const u of bp.open) { const k = u.replace(srv.base, '').replace(/[^/]*$/, m => (m.match(/\.[a-z0-9]+(?=$|\?)/i) || [''])[0] || m); atPeak[k] = (atPeak[k] || 0) + 1; }
     const freedUnread = dl ? dl.log.filter(e => e.end === 'unread').length : 0;
-    if (page.net.peak > MAX_INFLIGHT) r.fail(`${page.net.peak} requests in flight at once at the network (more than ${MAX_INFLIGHT}); then: ${by(atPeak)}` +
-                                             (freedUnread ? `; ${freedUnread} slots were freed with their bodies unread (named above)` : ''));
-    else r.ok(`the network: at most ${page.net.peak} requests in flight at once (${by(atPeak)})`);
+    const also = `; by the events' arrival here ${page.net.peak}` + (dl ? `, the pool ${dl.s.peak}` : '');
+    if (bp.peak > MAX_INFLIGHT) r.fail(`${bp.peak} requests open at once in the browser (more than ${MAX_INFLIGHT}); then: ${by(atPeak)}${also}` +
+                                       (freedUnread ? `; ${freedUnread} slots were freed with their bodies unread (named above)` : ''));
+    else r.ok(`the network: at most ${bp.peak} requests open at once in the browser (${by(atPeak)})${also}`);
   } finally {
     await browser.close();
     srv.stop();

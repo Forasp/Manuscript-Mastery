@@ -29,17 +29,18 @@ struct GraphicsSettings {
     i32 shading = 1;          // 1 full (metals reflect the room, sheen, clearcoat); 0 simple: the ambient as it
                               // was before 2026-11-28, no sheen lobe, no clearcoat (docs/lighting.md ▸ Graphics quality)
     i32 ssao = 1;             // 1: screen-space ambient occlusion (the project's lighting.ao_*); 0 none (Low)
+    i32 wear = 1;             // 1: the materials' wear layers (docs/lighting.md ▸ Wear); 0 none (Low)
 };
 static GraphicsSettings g_gfx;
 static i32 g_gfx_version = 1;    // the shell re-applies when it changes
 static i32 g_gfx_detected = -1;  // the preset the shell's auto-detect chose (-1 none yet)
 static const char* const GFX_KEYS[] = { "preset", "render_scale", "dynamic_res", "dyn_min", "lighting_model", "shadow_lights",
-                                        "shadow_size", "cascade_size", "shafts", "particles", "frame_cap", "shading", "ssao" };
+                                        "shadow_size", "cascade_size", "shafts", "particles", "frame_cap", "shading", "ssao", "wear" };
 static constexpr int GFX_N = int(sizeof(GFX_KEYS) / sizeof(GFX_KEYS[0]));
 static i32* gfx_field(int k) { return reinterpret_cast<i32*>(&g_gfx) + k; }
 // the lighting keys (the engine's, internal): preset, lighting_model, shadow_lights, shadow_size, cascade_size,
-// shafts, shading, ssao. The rest (render_scale, dynamic_res, dyn_min, particles, frame_cap) are display keys.
-static bool gfx_lighting_key(int k) { return k == 0 || (k >= 4 && k <= 8) || k == 11 || k == 12; }
+// shafts, shading, ssao, wear. The rest (render_scale, dynamic_res, dyn_min, particles, frame_cap) are display keys.
+static bool gfx_lighting_key(int k) { return k == 0 || (k >= 4 && k <= 8) || k == 11 || k == 12 || k == 13; }
 static int gfx_key(const char* key) {
     if (!key) return -1;
     for (int k = 0; k < GFX_N; ++k) if (!std::strcmp(GFX_KEYS[k], key)) return k;
@@ -61,18 +62,19 @@ static i32 gfx_clamp(int k, i32 v) {
     case 10: return v <= 0 ? 0 : c(v, 15, 240);
     case 11: return v ? 1 : 0;
     case 12: return v ? 1 : 0;
+    case 13: return v ? 1 : 0;
     }
     return v;
 }
 // THE PRESETS. Low keeps the advanced model (the game's lamps are its light) but draws a quarter
 // of the pixels and no cube shadows, shafts or most particles, at 30 fps; Ultra is the project's
 // best with bigger maps and full pixels.
-//                          preset scale dyn  min  model lights cube cascade shafts particles cap shading ssao
+//                          preset scale dyn  min  model lights cube cascade shafts particles cap shading ssao wear
 static const i32 GFX_PRESETS[4][GFX_N] = {
-    /* Low    */ {  0,  500, 1,  400, -1,   0,  256,  512,   0,  350,  30,  0,  0 },
-    /* Medium */ {  1,  750, 1,  500, -1,   4,  256, 1024,   8,  650,  60,  1,  1 },
-    /* High   */ {  2, 1000, 0,  700, -1,   8,  512, 2048,  16, 1000,   0,  1,  1 },
-    /* Ultra  */ {  3, 1000, 0,  700, -1,  16, 1024, 4096,  24, 1000,   0,  1,  1 },
+    /* Low    */ {  0,  500, 1,  400, -1,   0,  256,  512,   0,  350,  30,  0,  0,  0 },
+    /* Medium */ {  1,  750, 1,  500, -1,   4,  256, 1024,   8,  650,  60,  1,  1,  1 },
+    /* High   */ {  2, 1000, 0,  700, -1,   8,  512, 2048,  16, 1000,   0,  1,  1,  1 },
+    /* Ultra  */ {  3, 1000, 0,  700, -1,  16, 1024, 4096,  24, 1000,   0,  1,  1,  1 },
 };
 static void gfx_preset(int p) {
     if (p < 0 || p > 3) return;
@@ -132,7 +134,9 @@ BLISS_EXPORT int bliss_graphics_detected() { return g_gfx_detected; }
 // the whole set restored as it was saved (the shell's localStorage), preset included, one version step
 BLISS_EXPORT void bliss_graphics_restore(int preset, int scale, int dyn, int dyn_min, int model, int lights, int cube,
                                          int cascade, int shafts, int particles, int cap, int shading, int ssao) {
-    const i32 v[GFX_N] = { preset, scale, dyn, dyn_min, model, lights, cube, cascade, shafts, particles, cap, shading, ssao };
+    // (wear: the preset's, as saved sets from before it hold no wear; a custom set keeps what it has)
+    const i32 wear = preset >= 0 && preset <= 3 ? GFX_PRESETS[preset][13] : g_gfx.wear;
+    const i32 v[GFX_N] = { preset, scale, dyn, dyn_min, model, lights, cube, cascade, shafts, particles, cap, shading, ssao, wear };
     for (int k = 0; k < GFX_N; ++k) *gfx_field(k) = gfx_clamp(k, v[k]);
     ++g_gfx_version;
 }

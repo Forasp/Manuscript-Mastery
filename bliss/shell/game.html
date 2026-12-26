@@ -3953,7 +3953,7 @@ function measureSafeArea() {
 //   frame_cap     frames a second; 0 is the display's own rate (the browser's vsync)
 //   the lighting  model, shadow lights and map sizes, shafts: BlissLighting.setModel's config
 const GFX_KEYS = ['preset', 'render_scale', 'dynamic_res', 'dyn_min', 'lighting_model', 'shadow_lights',
-                  'shadow_size', 'cascade_size', 'shafts', 'particles', 'frame_cap', 'shading', 'ssao'];
+                  'shadow_size', 'cascade_size', 'shafts', 'particles', 'frame_cap', 'shading', 'ssao', 'wear'];
 const GFX_STORE = 'bliss:graphics:' + location.pathname;
 const GFX = { version: -1, scale: 1, cur: 1, dyn: false, dynMin: 0.5, cap: 0, prev: 0,
               ema: 0, refresh: 1000 / 60, nextEval: 0, holdUp: 0, back: 3000, upAt: -1e9, lowAt: -1e9, booted: false,
@@ -4161,6 +4161,7 @@ function gfxApply() {
     if (s.shafts >= 0) cfg.shaft_steps = s.shafts;
     cfg.shading = s.shading === 0 ? 0 : 1;              // simple shading on Low (docs/lighting.md ▸ Graphics quality)
     cfg.ssao = s.ssao === 0 ? 0 : 1;                    // ambient occlusion off on Low (docs/lighting.md ▸ Ambient occlusion)
+    cfg.wear = s.wear === 0 ? 0 : 1;                    // the materials' wear layers off on Low (docs/lighting.md ▸ Wear)
     // the player may drop an advanced game to the simple model; a simple game's content is not
     // authored for the advanced one (no lamps, no materials), so it stays simple
     const proj = projectCfg('lighting_model');
