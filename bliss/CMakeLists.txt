@@ -438,6 +438,12 @@ else()
              -P ${CMAKE_CURRENT_SOURCE_DIR}/tests/data_pack_test.cmake)
     # the importer's material map formats (tools/mesh_compiler.py --map-format / --base-format)
     add_test(NAME mesh_compiler_maps COMMAND ${Python3_EXECUTABLE} "${CMAKE_CURRENT_SOURCE_DIR}/tests/mesh_compiler_maps.py")
+    # the materials' wear block, read as the advanced model reads it (no browser; skipped without node)
+    find_program(BLISS_NODE_TEST NAMES node node.exe HINTS "$ENV{EMSDK_NODE}")
+    if(BLISS_NODE_TEST)
+        add_test(NAME wear_params COMMAND "${BLISS_NODE_TEST}" "${CMAKE_CURRENT_SOURCE_DIR}/tests/wear_params.js"
+                 "${CMAKE_CURRENT_SOURCE_DIR}/../project/assets")
+    endif()
     # captions, reduced motion, readable text: and none of it sim state
     add_test(NAME accessibility COMMAND bliss_smoke --accessibility)
     add_test(NAME ui_text_area COMMAND bliss_smoke --ui-text-area)

@@ -654,6 +654,48 @@ Verified by `tests/e2e_glass.js` (Edge, the published player page):
 - a cloud of motes behind a dark pane is veiled by it, the same cloud in front of one is not (with
   the old order, both read the same and the check fails).
 
+### Wear — age without new textures
+
+A material's optional `"wear"` block lays grime, stains, scratches and chipped edges over it, with no direction of its own: blotches as wide as they are tall, scratches level. They come from one
+shared mask texture, placed in **world space**, so they never line up with the material's own tile. A wall of one panel
+looks aged and uneven, and the panels' repeat stops showing, with no new texture set per worn variant.
+
+```json
+"wear": { "map": "wear_mask.png", "amount": 0.6, "scale": 3, "detail_scale": 0.5 }
+```
+
+| key | default | |
+|---|---|---|
+| `map` | (required) | the mask: **R** grime, **G** scratches, **B** stains, **A** chips. A material without it has no wear |
+| `amount` | `0.6` | 0..1: how much of the surface is worn. Grime covers where R is above 1 − amount |
+| `scale`, `detail_scale` | `3`, `0.5` | metres per repeat of the large layer (grime, stains) and the fine one (scratches, chips) |
+| `projection` | `"planar"` | `"planar"`: along the surface's main axis, one sample per layer (walls, ceilings, floors). `"triplanar"`: three, blended by the normal, for curved and angled surfaces |
+| `grime`, `grime_color`, `grime_rough` | `0.7`, `[0.11, 0.095, 0.075]`, `0.95` | strength, colour (display space), roughness |
+| `stains`, `stain_color`, `drips` | `0.5`, `[0.32, 0.17, 0.08]`, `0` | strength, tint, and how far a wall's large layer is stretched downward into runs (0, the default, or `false`: none; it reads as streaks, so leave it off unless runs are wanted) |
+| `scratches`, `scratch_color`, `scratch_rough`, `scratch_metal` | `0.4`, `[0.62, 0.62, 0.6]`, `0.35`, `1` | bare marks: strength, colour, roughness, and how metallic they show |
+| `cavity` | `0.5` | more grime, and corrosion in the stain colour, where the material's occlusion (its ORM's R) and the ambient occlusion are dark: seams, round rivets, in corners |
+| `edges` | `0.3` | chips where the surface bends (its curvature from the screen derivatives of its normal), showing the scratch colour |
+| `seed` | `"object"` | `"object"`: each object's position offsets the mask and turns it a half-turn or not, so two copies wear apart (never a quarter-turn: that would stand the mask's level scratches upright). `"none"`: they wear alike |
+| `scuffs`, `scuff_height` | `0`, `1` | scrapes and dirty scuff marks low on a wall: strength (0: none), and the world height (y, metres) under which they come, fading over 0.3 m either side |
+| `by_variant` | `[]` | an amount by `MeshRenderer.variant` (× `amount`): an object is aged more or less by its variant. A variant past the list takes its last |
+| `along` | none | `{"from": [x, y, z], "to": [x, y, z], "amount": [a, b]}`: the amount (× `amount`, × `by_variant`) runs from `a` at `from` to `b` at `to`, along the line between them, per pixel in world space, and holds its end value past either end. One end of a room heavily aged and the other nearly clean, with no change to the scene. Ends that are not three numbers, or that are the same point, are none |
+
+- **Off costs nothing.** With no block, no map, an amount of 0 or the graphics key `wear` at 0, the shader skips the
+  layer in a uniform branch. Every material from before draws exactly as it did (`tests/wear_params.js` reads every
+  `.bmat` in the project and checks it). Low turns it off; Medium and up keep it.
+- **The mask** is loaded once for every material that names it, at once and kept (an internal material
+  `wear:<file>`). Until it is in, the wear is not drawn. `bliss/tools/make_wear_mask.py OUT.png` makes a tileable
+  default (1024², seeded noise: grime blotches, scratch strokes, stain patches, chip noise). A hand-made mask in the
+  same four channels can replace it. It is read as data (linear), not colour.
+- **Far from the origin** the coordinates stay exact: they are the camera-relative position plus the origin's own
+  fraction of a repeat (▸ Far from the origin).
+- **Per place:** `along`, a gradient in world space (two more entries after the by-variant amounts).
+- **Per object:** the seed and `by_variant`. There is no `MeshRenderer.wear` field: every one of the instance record's
+  16 floats is taken, and a 17th would grow every draw's upload.
+- **The advanced model only.** The WebGL2 fallback draws no materials (▸ What WebGL2 leaves out), so it has no wear.
+- The mask is sampled at two scales with explicit gradients: 2 samples planar, 6 triplanar, plus one of the ambient
+  occlusion, on wear materials only.
+
 ### Per-axis scale — one mesh, any proportions
 `MeshRenderer.scale_x`, `scale_y`, `scale_z` (milli, default 1000) stretch a mesh along its own
 x, y and z, on top of `vis_scale`. One mesh drawn at many proportions (a ghost marker the shape
