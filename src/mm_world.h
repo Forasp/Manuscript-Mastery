@@ -180,6 +180,14 @@ bool room_unlocked_idx(int room_idx);
 enum DoorShut : int { DOOR_OPEN = 0, DOOR_LOCKED, DOOR_PRICED };
 DoorShut door_shut(int door, const Amounts** price = nullptr);
 const char* door_reason(int door, char* out, size_t cap);   // why it is locked
+// THE AUTOSAVE (mm_player.cpp; the director, 2026-12-26): the quick save, made on a room change, the upgrade tree closed after a step
+// was bought, and a milestone. g_upgrades_bought counts steps bought (mm_bodies.cpp, OP_UPGRADE). autosave_enable: on by default
+// (the native slice turns it off but for its own section); autosave_count: autosaves made since the program began
+extern int g_upgrades_bought;
+void autosave_enable(bool on);
+int autosave_count();
+extern int g_saves_made;                     // every quick save written (the player's own, Save and quit's, the autosave's)
+void save_and_quit(int body);                // the pause card's Save and quit
 // the room's unlock rule tried now (and its cost paid): true when it is, or now is, unlocked -- every door into it asks
 bool room_try_unlock(int room_idx);
 // a ledger key's balance
