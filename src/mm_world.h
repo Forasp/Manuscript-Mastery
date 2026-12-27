@@ -180,6 +180,7 @@ bool room_unlocked_idx(int room_idx);
 enum DoorShut : int { DOOR_OPEN = 0, DOOR_LOCKED, DOOR_PRICED };
 DoorShut door_shut(int door, const Amounts** price = nullptr);
 const char* door_reason(int door, char* out, size_t cap);   // why it is locked
+int renown_short(int cond_root);                            // the renown a condition still wants (0: met, or not asked)
 // THE AUTOSAVE (mm_player.cpp; the director, 2026-12-26): the quick save, made on a room change, the upgrade tree closed after a step
 // was bought, and a milestone. g_upgrades_bought counts steps bought (mm_bodies.cpp, OP_UPGRADE). autosave_enable: on by default
 // (the native slice turns it off but for its own section); autosave_count: autosaves made since the program began

@@ -22,6 +22,18 @@ static void doors_check() {
     }
     std::printf("doors: %d locked, %d that open for a price, %d open; %d locked ones have no line of their own\n", locked, priced, open, mute);
     CHECK(locked > 10 && open >= 1);                            // (a new game: nearly all are still shut)
+    // ---- A RENOWN DOOR SAYS WHAT IT WANTS (the director, 2026-12-26): "Need [X] more Renown to open.", the renown still needed ----
+    {
+        static const struct { const char* door; int renown; } RD[] = { { "Hearth Hall Door", 5 }, { "Scriptorium Door", 2 } };
+        for (const auto& rd : RD) {
+            char why[480], want[64];
+            std::snprintf(want, sizeof(want), "Need %d more Renown to open.", rd.renown - int(ledger_balance(LK_RENOWN)));
+            door_reason(E(rd.door), why, sizeof(why));
+            std::printf("doors: %s says \"%s\"\n", rd.door, why);
+            CHECK(!std::strcmp(why, want));
+            CHECK(!std::strstr(why, "know you"));
+        }
+    }
     // ---- the Reading Room's: the hover, and the count going down ----
     const int door = E("Reading Room Doors");
     const auto hover = [&]() {

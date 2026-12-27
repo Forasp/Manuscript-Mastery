@@ -8093,6 +8093,12 @@ canvas.addEventListener('pointermove', e => {
   uiLinkCursor();
   if (over) e.stopImmediatePropagation();
 }, true);
+// leaving the view ends the UI's hover, as in shell/game.html (not mid-drag)
+canvas.addEventListener('pointerleave', e => {
+  if (!engineReady || !Module._bliss_play_mode() || e.buttons || plockHeld()) return;
+  Module._bliss_ui_pointer_move(-1e5, -1e5);
+  uiLinkCursor();
+}, true);
 canvas.addEventListener('pointerup', e => {
   if (!engineReady || !Module._bliss_play_mode() || plockHeld()) return;
   uiTextPointerUp();

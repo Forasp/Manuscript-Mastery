@@ -1770,6 +1770,11 @@ static void test_one_key_one_action() {
         }
     CHECK(codes > 60);
     std::printf("input: %d keys and buttons, each its own action's\n", codes);
+    // THE GAMEPAD'S MENU BUTTON PAUSES (issue 156: Pause > Controls said "Menu  pause", and the press went nowhere): it is the
+    // Pause action's, as Escape is, so it opens and closes the pause card and backs out of the title's cards as Esc does
+    bool esc = false, menu = false;
+    for (const auto& s : seen) if (s.second == "Pause") { esc = esc || s.first == "Escape"; menu = menu || s.first == "PadMenu"; }
+    CHECK(esc && menu);
 }
 
 int main() {
