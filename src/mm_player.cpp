@@ -2101,11 +2101,16 @@ static int place_looked_at(const float* eye, const float* fwd, float reach_m, fl
 // the save). Still never as the tab closes or reloads, nor after a lost device or an error, and no recovery slot (2026-12-15)
 namespace {
 constexpr double AUTOSAVE_GAP_MS = 20000.0;
+// A HOUSE JUST TAKEN UP SETTLES FIRST (fp-tests, e2e_save_asked on 827f134f: Continue, and the save changed by itself 6 s later):
+// after a load, a new game or anything else that stopped it, the room and the milestones are only looked at for this long of play,
+// never acted on -- the keeper set down in the saved room, a room's restoration counted again, are no move and no milestone
+constexpr double AUTOSAVE_SETTLE_MS = 4000.0;
 struct Autosave {
     bool on = true, pending = false, forced = false, tree_was_open = false;
     int room = -1, bought_at_open = 0, saves = 0;
     long long sig = -1;                    // the milestones as they stood (-1: not yet looked at)
-    double clock_ms = 0.0, next_ok_ms = 0.0;      // (the frames' own time, dt summed: the gap is play time, not the wall's)
+    double clock_ms = 0.0, next_ok_ms = 0.0, settled_at_ms = -1.0;
+    unsigned long long tick = 0;                  // the sim's tick last frame: a jump (a world loaded under it) settles again      // (the frames' own time, dt summed: the gap is play time, not the wall's)
 } g_as;
 long long milestone_sig() {
     long long s = objective_serial();
@@ -2119,6 +2124,11 @@ long long milestone_sig() {
 void autosave_frame(float dt_ms, int pe) {
     g_as.clock_ms += double(dt_ms);
     const double now_ms = g_as.clock_ms;
+    {
+        const unsigned long long t = game::world_current_tick();
+        if (t < g_as.tick || t > g_as.tick + 64) g_as.settled_at_ms = -1.0;     // (a load: the world's tick is the save's)
+        g_as.tick = t;
+    }
     const LibraryState* lib = library();
     const bool can = g_as.on && g_title != 1 && !g_title_loading && lib && lib->started && !lib->turning && g_load_watch <= 0 &&
                      !replay_playing() && !g_run.active && net_is_host() && pe >= 0;
@@ -2128,6 +2138,16 @@ void autosave_frame(float dt_ms, int pe) {
         g_as.sig = -1;
         g_as.tree_was_open = g_upgrade_open;
         g_as.bought_at_open = g_upgrades_bought;
+        g_as.settled_at_ms = -1.0;
+        return;
+    }
+    if (g_as.settled_at_ms < 0.0) { g_as.settled_at_ms = now_ms + AUTOSAVE_SETTLE_MS; g_as.pending = g_as.forced = false; }
+    if (now_ms < g_as.settled_at_ms) {                 // (settling: only looked at)
+        g_as.room = room_idx_at(world_pos(pe));
+        g_as.sig = milestone_sig();
+        g_as.tree_was_open = g_upgrade_open;
+        g_as.bought_at_open = g_upgrades_bought;
+        g_as.pending = g_as.forced = false;
         return;
     }
     const int r = room_idx_at(world_pos(pe));

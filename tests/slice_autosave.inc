@@ -66,6 +66,26 @@ static void autosave_check() {
     save_and_quit(g_pl);
     ticks(2);
     CHECK_EQ(g_saves_made, q0 + 1);
+    // ---- a world taken up (Continue) saves nothing by itself: fp-tests' e2e_save_asked on 827f134f, the save changed 6 s after a
+    //      Continue. The keeper is put in another room first, so the load sets it down in a different one from the frame before ----
+    {
+        put_player3(X(vest, 0), 0.f, X(vest, 2));
+        ticks(250);
+        const int len = bliss_serialize();
+        const std::vector<unsigned char> save(bliss_serialized(), bliss_serialized() + (len > 0 ? len : 0));
+        put_player3(X(reading, 0), 0.f, X(reading, 2));
+        ticks(250);                                          // (its own room change saved, and the gap over)
+        const int l0 = g_saves_made;
+        CHECK(bliss_deserialize_now(save.data(), int(save.size())) != 0);
+        g_pl = E("Librarian");
+        save_after_load(MM_SAVE_VERSION);
+        ticks(80);                                           // (8 s of play after the load)
+        std::printf("autosave: a world taken up, %d saved in the 8 s after\n", g_saves_made - l0);
+        CHECK_EQ(g_saves_made, l0);
+        put_player3(X(reading, 0), 0.f, X(reading, 2));      // (and once settled, a room changed saves as ever)
+        ticks(3);
+        CHECK_EQ(g_saves_made, l0 + 1);
+    }
     // ---- and never with it off (the rest of the slice): a room changed, nothing written ----
     autosave_enable(false);
     ticks(250);
