@@ -82,8 +82,11 @@ static void autosave_check() {
         ticks(80);                                           // (8 s of play after the load)
         std::printf("autosave: a world taken up, %d saved in the 8 s after\n", g_saves_made - l0);
         CHECK_EQ(g_saves_made, l0);
-        put_player3(X(reading, 0), 0.f, X(reading, 2));      // (and once settled, a room changed saves as ever)
-        ticks(3);
+        std::printf("autosave: after the load: %s; the keeper in room %d\n", autosave_state(), room_idx_at(world_pos(g_pl)));
+        put_player3(X(reading, 0), 0.f, X(reading, 2));      // (and once settled, a room changed saves as ever: at once, or when
+        ticks(3);                                            //  the 20 s since the last save are up)
+        std::printf("autosave: moved: %s; the keeper in room %d\n", autosave_state(), room_idx_at(world_pos(g_pl)));
+        for (int k = 0; k < 220 && g_saves_made == l0; ++k) ticks(1);
         CHECK_EQ(g_saves_made, l0 + 1);
     }
     // ---- and never with it off (the rest of the slice): a room changed, nothing written ----

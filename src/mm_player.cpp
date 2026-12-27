@@ -2975,6 +2975,12 @@ int g_upgrades_bought = 0;
 int g_saves_made = 0;                              // (quick_save: every save written, the player's and the autosave's)
 void autosave_enable(bool on) { g_as.on = on; }
 int autosave_count() { return g_as.saves; }
+const char* autosave_state() {                     // (tests: what it is watching)
+    static char s[200];
+    std::snprintf(s, sizeof(s), "on %d, room %d, pending %d, forced %d, clock %.0f, next %.0f, settled at %.0f, tick %llu", int(g_as.on), g_as.room,
+                  int(g_as.pending), int(g_as.forced), g_as.clock_ms, g_as.next_ok_ms, g_as.settled_at_ms, g_as.tick);
+    return s;
+}
 
 
 // SAVE AND QUIT (the playtest, 2026-12-11: "save and quit when I click with mouse does nothing" -- it saved and said so in a line

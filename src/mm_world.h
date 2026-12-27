@@ -186,6 +186,7 @@ const char* door_reason(int door, char* out, size_t cap);   // why it is locked
 extern int g_upgrades_bought;
 void autosave_enable(bool on);
 int autosave_count();
+const char* autosave_state();                // (tests) what it is watching, in a line
 extern int g_saves_made;                     // every quick save written (the player's own, Save and quit's, the autosave's)
 void save_and_quit(int body);                // the pause card's Save and quit
 // the room's unlock rule tried now (and its cost paid): true when it is, or now is, unlocked -- every door into it asks
