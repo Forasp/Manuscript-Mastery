@@ -44,6 +44,10 @@ GUNMETAL = {'material': 'RM_Gunmetal'}
 CASES = [f'SM_RM_Bookcase_{d}' for d in 'ABCDE']   # art's Tripo cases, fitted to the kit bay (its rows, sockets, colliders; plaque part -1)
 CASE_SHIFT = 0.15
 WEARS = ['', '_Worn', '_Clean']   # art's three wears (as made, heavily worn, near-pristine): materials on a piece's main part, its other parts keep their own
+# EACH WING'S CASES BY THE ROOM'S WEAR GRADIENT (the author, 2026-12-24, on the walls: "heavier in the left wing, going from heavier
+# to lighter as we go from Baldr towards Fallen"): a part's chapters 1..5 in turn, Baldr mostly heavily worn, Fallen mostly near-pristine
+WING_WEARS = {1: ['_Worn', '_Worn', '', '_Worn', '_Worn'], 2: ['_Worn', '', '_Worn', '', '_Worn'], 3: ['', '_Worn', '', '_Clean', ''],
+              4: ['_Clean', '', '_Clean', '', '_Clean'], 5: ['_Clean', '_Clean', '', '_Clean', '_Clean']}
 FRAME = 'SM_RM_PortraitFrame_T'
 PEDESTAL = 'SM_RM_Pedestal_T'
 L_WING = 7.0                      # a wing's length
@@ -157,7 +161,7 @@ def build(S, R, bays, slots, books, special):
         pos, yaw = R.E(*lp_), p['yaw']
         plaque = f"RM_Plaque_{unicodedata.normalize('NFKD', part).encode('ascii', 'ignore').decode()}_{n}"   # (its chapter's title, lit)
         k_ = len(cases)
-        case, wear = CASES[k_ % len(CASES)], WEARS[(k_ * 2) % len(WEARS)]   # (five designs, three wears, in turn: no neighbours alike)
+        case, wear = CASES[k_ % len(CASES)], WING_WEARS[PART_N[part]][(n - 1) % 5]   # (five designs in turn: no neighbours alike)
         ref = R.piece(case, f'{part} {ROMAN[n]}: {title}', pos, yaw, comps=worn(case, wear), part_mr={f'{case}-1': {'material': plaque}})
         cases.append((lp_, yaw))
         vols = by_ch.get((PART_N[part], n), [])

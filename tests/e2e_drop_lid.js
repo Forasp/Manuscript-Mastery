@@ -102,6 +102,16 @@ const r = L.reporter();
       await shot('5_taken');
       if (await held() === seventh) r.ok(`${how}: a press takes the Seventh's register out of the hopper`);
       else r.fail(`${how}: the hands hold ${await held()}, not the Seventh's register (${seventh})`);
+      if (how === 'a gamepad') {
+        // THE MENU BUTTON PAUSES (issue 156): one press opens the pause card, one more closes it; each press counts once
+        const menu = async () => { await H.evaluate(() => { window.__pad[9] = 1; }); await game.frames(H, 4);
+          await H.evaluate(() => { window.__pad[9] = 0; }); await game.frames(H, 12); };
+        await menu();
+        await shot('6_menu_pause');
+        if (await shown('HUD Pause Card')) r.ok('a gamepad: the Menu button opens the pause card'); else r.fail('a gamepad: the Menu button did not open the pause card');
+        await menu();
+        if (!(await shown('HUD Pause Card'))) r.ok('a gamepad: a second Menu press closes it'); else r.fail('a gamepad: a second Menu press left the pause card up');
+      }
       if (how === 'a click') {
         const t1 = await turn();
         await H.keyboard.press('Escape'); await until(() => shown('HUD Pause Card'), 60);
