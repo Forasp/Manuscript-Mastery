@@ -3965,7 +3965,7 @@ const GFX_KEYS = ['preset', 'render_scale', 'dynamic_res', 'dyn_min', 'lighting_
 const GFX_STORE = 'bliss:graphics:' + location.pathname;
 const GFX = { version: -1, scale: 1, cur: 1, dyn: false, dynMin: 0.5, cap: 0, prev: 0,
               ema: 0, refresh: 1000 / 60, nextEval: 0, holdUp: 0, back: 3000, upAt: -1e9, lowAt: -1e9, booted: false,
-              detect: null, bench: null, resizes: 0, draws: 0,
+              detect: null, bench: null, resizes: 0, hudResizes: 0, draws: 0,
               gpuT: [], gpu: null, gpuEvery: 4, gpuHooked: false };
 // GPU TIME (2026-12-02): what the GPU itself spends on a frame, from the renderer's pass timestamps where the
 // device has them (BlissWebGPU.hasTimestamps). Every 4th drawn frame is timed (every frame while the benchmark
@@ -4294,7 +4294,7 @@ function gfxGpuSlow(gpu, frame, want) { return gpu === null ? null : gpu > want 
 window.blissGraphics = { get: gfxAll, get detect() { return GFX.detect; }, get bench() { return GFX.bench; }, get restored() { return !!GFX.restored; },
                          get scale() { return GFX.cur; }, get cap() { return GFX.cap; },
                          get pace() { return { refresh: GFX.pacer.refresh, every: GFX.pacer.every(GFX.cap), interval: gfxWant() }; }, get draws() { return GFX.draws; },
-                         get resizes() { return GFX.resizes; }, get frameMs() { return GFX.ema; }, store: GFX_STORE,
+                         get resizes() { return GFX.resizes; }, get hudResizes() { return GFX.hudResizes; }, get frameMs() { return GFX.ema; }, store: GFX_STORE,
                          // the GPU's own time a frame (ms; null with no timestamps), and a stand-in for it (tests)
                          get gpuMs() { return gfxGpuMs(); }, gpuOverride(ms) { window.BLISS_GPU_OVERRIDE = ms === null ? undefined : +ms; },
                          // the GPU in use ({ vendor, architecture, name, builtIn }) and the line for a player on a built-in one
@@ -4306,7 +4306,10 @@ function resize() {
   // the 3D picture at the graphics settings' render scale (stretched by CSS); the overlay at full
   const gw = Math.max(1, Math.round(w * GFX.cur)), gh = Math.max(1, Math.round(h * GFX.cur));
   if (glcanvas.width !== gw || glcanvas.height !== gh) { glcanvas.width = gw; glcanvas.height = gh; GFX.resizes++; }
-  canvas.width = w; canvas.height = h;
+  // the overlay only when its size changed: setting a canvas's size, even to the same, clears it and makes its pixels
+  // anew, and dynamic resolution calls this on every step of the 3D picture's scale
+  const ow = Math.trunc(w), oh = Math.trunc(h);
+  if (canvas.width !== ow || canvas.height !== oh) { canvas.width = ow; canvas.height = oh; GFX.hudResizes++; }
   // BOTH SHOWN AT THE SIZE THEY ARE DRAWN FOR: 100vh is not innerHeight where a phone's browser shows its toolbars, and
   // a picture stretched to it puts a touch beside what it points at
   for (const c of [glcanvas, canvas]) { c.style.width = innerWidth + 'px'; c.style.height = innerHeight + 'px'; }

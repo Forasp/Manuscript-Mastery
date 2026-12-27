@@ -207,6 +207,7 @@ const count = (pg, ms) => pg.evaluate(([src, ms]) => (new Function('return ' + s
     });
     await g.waitForFunction(() => GFX.version === Module._bliss_graphics_version() && GFX.dyn && GFX.scale === 1, null, { timeout: 5000, polling: 50 });
     await g.waitForTimeout(1500);
+    const res0 = await g.evaluate(() => [blissGraphics.resizes, blissGraphics.hudResizes]);
     const timed5 = await g.evaluate(() => blissGraphics.gpuMs);
     if (timed5 !== null) {
       // CPU-bound: the frames are long, the GPU is not the slow part; the scale must stay
@@ -243,6 +244,10 @@ const count = (pg, ms) => pg.evaluate(([src, ms]) => (new Function('return ' + s
     else ok(`with ${why5} (${dLow.ms.toFixed(1)} ms frames) dynamic resolution walked down to its floor, 0.5 (${dLow.gw} px wide)`);
     if (!(dHigh.scale >= 1 - 1e-6 && dHigh.gw === 1280)) bad(`with quick frames again it only climbed to ${dHigh.scale.toFixed(2)} (${dHigh.gw} px)`);
     else ok('with quick frames again it climbed back to the full scale (1280 px)');
+    // every step resized the 3D picture; the overlay (drawn at full size) kept its size, so it was never made anew
+    const res1 = await g.evaluate(() => [blissGraphics.resizes, blissGraphics.hudResizes]);
+    if (!(res1[0] > res0[0] && res1[1] === res0[1])) bad(`dynamic resolution: ${res1[0] - res0[0]} picture resizes, ${res1[1] - res0[1]} overlay resizes (want some, and 0)`);
+    else ok(`dynamic resolution resized the picture ${res1[0] - res0[0]} times and the overlay 0 times`);
 
     // ---- 6. persistence ----
     await g.evaluate(tier => { Module._bliss_graphics_preset(tier);                         // the first run's tier, as chosen
