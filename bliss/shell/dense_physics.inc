@@ -1,10 +1,10 @@
-// ---- THE HOUSE AT 35K VOLUMES (bliss_smoke --house-physics; ctest house_physics; 2026-11-28) -----
+// ---- THE HOUSE AT 35K VOLUMES (bliss_smoke --dense-physics; ctest dense_physics; 2026-11-28) -----
 // ---------------------------------------------------------------------------------------------
 // Included by shell/main.cpp before main(). Manuscript Mastery's rooms at 1,000+ books each, 30-40k
 // rigid volumes in the house: the advanced model's pass now gathers a QUERY world of every live
 // collider and steps a SOLVER world of only what can change (physics_gather ▸ THE QUERY WORLD AND
 // THE SOLVER'S), with THE POSE CACHE posing what rests. What this proves, on ROOMS x BOOKS
-// (BLISS_HOUSE_ROOMS / _BOOKS, default 40 x 1000: 40,000 rigid books and their colliders):
+// (BLISS_DENSE_ROOMS / _BOOKS, default 40 x 1000: 40,000 rigid books and their colliders):
 //   1. SAME BITS: one scripted session — a book pulled out by the hold and thrown, a shelf woken
 //      by impulses, a kinematic cart driven through a row of books (a body woken at once, and the
 //      ring round it), a drawer on a slider joint with books on it pulled out, a body nested in
@@ -22,13 +22,13 @@
 //      tick and the physics zone are printed for each run (not asserted: a loaded machine is not a
 //      failure).
 // Its own process: the caps are fixed at boot, so the budgeted run is its own process too
-// (BLISS_HOUSE_BUDGET=1, run by the lane as a child: the parent compares its printed digests).
+// (BLISS_DENSE_BUDGET=1, run by the lane as a child: the parent compares its printed digests).
 
-static int house_physics_run(int mode, u64* hashes_out, u64* queries_out, int ticks, double* ms_out,
+static int dense_physics_run(int mode, u64* hashes_out, u64* queries_out, int ticks, double* ms_out,
                              double* phys_out, u32* solver_max, u32* live_bodies, int* rest_solver) {
     using namespace game;
     auto envi = [](const char* k, int d) { const char* v = std::getenv(k); return v ? std::atoi(v) : d; };
-    const int ROOMS = envi("BLISS_HOUSE_ROOMS", 40), BOOKS = envi("BLISS_HOUSE_BOOKS", 1000);
+    const int ROOMS = envi("BLISS_DENSE_ROOMS", 40), BOOKS = envi("BLISS_DENSE_BOOKS", 1000);
     const int PER_SHELF = 50, CASE_COLS = 5, TIERS = 4;
     const double dt = 1000.0 / 30.0;
     static i32 rooms[256];
@@ -258,7 +258,7 @@ static int house_physics_run(int mode, u64* hashes_out, u64* queries_out, int ti
     for (i32 b : books) {
         const fp y = g_entities.world(b).pos.y;
         if (y < -fp::from_ratio(10, 1000)) {
-            std::fprintf(stderr, "house physics: mode %d: %s ended below the floor (y %.3f)\n", mode,
+            std::fprintf(stderr, "dense physics: mode %d: %s ended below the floor (y %.3f)\n", mode,
                          g_table.get_str(g_entities.name_idx(b)), double(y.raw) / 4294967296.0);
             return 8;
         }
@@ -270,8 +270,8 @@ static int house_physics_run(int mode, u64* hashes_out, u64* queries_out, int ti
     for (int t = SNAP_AT; t < ticks; ++t) {
         script(t);
         tick_once();
-        if (g_state_hash != hashes_out[t]) { std::fprintf(stderr, "house physics: mode %d: the snapshot resumed off the run at tick %d\n", mode, t); return 3; }
-        if (queries(t) != queries_out[t]) { std::fprintf(stderr, "house physics: mode %d: a query answered off the run after the snapshot, tick %d\n", mode, t); return 4; }
+        if (g_state_hash != hashes_out[t]) { std::fprintf(stderr, "dense physics: mode %d: the snapshot resumed off the run at tick %d\n", mode, t); return 3; }
+        if (queries(t) != queries_out[t]) { std::fprintf(stderr, "dense physics: mode %d: a query answered off the run after the snapshot, tick %d\n", mode, t); return 4; }
     }
     // A SAVE LOADS AS IF NEVER SAVED (2026-12-03: the co-op soak's quick load moved books). What a game
     // keeps (world_serialize), taken with a book held on the spring (tick 12) and with books in flight,
@@ -293,17 +293,17 @@ static int house_physics_run(int mode, u64* hashes_out, u64* queries_out, int ti
         build();
         for (int t = 0; t < save_at; ++t) { script(t); tick_once(); }
         const int sl = serialize_world();
-        if (sl <= 0) { std::fprintf(stderr, "house physics: mode %d: world_serialize failed at tick %d\n", mode, save_at); return 5; }
+        if (sl <= 0) { std::fprintf(stderr, "dense physics: mode %d: world_serialize failed at tick %d\n", mode, save_at); return 5; }
         const std::vector<u8> save(g_ser.begin(), g_ser.begin() + sl);
         std::vector<u64> kept;
         for (int t = save_at; t < ticks; ++t) { script(t); tick_once(); kept.push_back(digest()); }
         build();
-        if (!bliss_deserialize_now(save.data(), sl)) { std::fprintf(stderr, "house physics: mode %d: the save from tick %d did not load: %s\n", mode, save_at, g_ser_error); return 6; }
+        if (!bliss_deserialize_now(save.data(), sl)) { std::fprintf(stderr, "dense physics: mode %d: the save from tick %d did not load: %s\n", mode, save_at, g_ser_error); return 6; }
         for (int t = save_at; t < ticks; ++t) {
             script(t);
             tick_once();
             if (digest() != kept[usize(t - save_at)]) {
-                std::fprintf(stderr, "house physics: mode %d: a save from tick %d loaded and ran off the run that never saved, at tick %d\n", mode, save_at, t);
+                std::fprintf(stderr, "dense physics: mode %d: a save from tick %d loaded and ran off the run that never saved, at tick %d\n", mode, save_at, t);
                 return 7;
             }
         }
@@ -1271,12 +1271,12 @@ static const char* carry_check() {
     return nullptr;
 }
 
-static int house_physics() {
+static int dense_physics() {
     using namespace game;
     auto envi = [](const char* k, int d) { const char* v = std::getenv(k); return v ? std::atoi(v) : d; };
-    const int ROOMS = envi("BLISS_HOUSE_ROOMS", 40), BOOKS = envi("BLISS_HOUSE_BOOKS", 1000);
-    const int TICKS = envi("BLISS_HOUSE_TICKS", 120);
-    const bool budget = envi("BLISS_HOUSE_BUDGET", 0) != 0;
+    const int ROOMS = envi("BLISS_DENSE_ROOMS", 40), BOOKS = envi("BLISS_DENSE_BOOKS", 1000);
+    const int TICKS = envi("BLISS_DENSE_TICKS", 120);
+    const bool budget = envi("BLISS_DENSE_BUDGET", 0) != 0;
     const int objects = ROOMS * (BOOKS + BOOKS / 50 + 4) + 64;
     auto pow2 = [](int v) { int p = 1024; while (p < v) p <<= 1; return p; };
     bliss_set_cap("entities", pow2(objects + objects / 4));
@@ -1291,22 +1291,22 @@ static int house_physics() {
         bliss_set_cap("physics_colliders", pow2(4 * (BOOKS + BOOKS / 50 + 16)));
         bliss_set_cap("physics_pairs", 16384);
     }
-    const int sim_mb = envi("BLISS_HOUSE_SIM_MB", 768);
-    if (!bliss_init_config(16, sim_mb, 16, 4, 1) || !bliss_init()) { std::fprintf(stderr, "house physics: init failed\n"); return 1; }
+    const int sim_mb = envi("BLISS_DENSE_SIM_MB", 768);
+    if (!bliss_init_config(16, sim_mb, 16, 4, 1) || !bliss_init()) { std::fprintf(stderr, "dense physics: init failed\n"); return 1; }
     bliss_set_physics_model(1);
     bliss_set_sim_hz(30);
     if (!budget) {
-        if (const char* why = collider_offset_check()) { std::fprintf(stderr, "house physics: %s\n", why); return 1; }
-        if (const char* why = parked_check()) { std::fprintf(stderr, "house physics: parked: %s\n", why); return 1; }
-        if (const char* why = drop_check()) { std::fprintf(stderr, "house physics: drop: %s\n", why); return 1; }
-        if (const char* why = built_stamp_check()) { std::fprintf(stderr, "house physics: built: %s\n", why); return 1; }
-        if (const char* why = depen_cap_check()) { std::fprintf(stderr, "house physics: depen: %s\n", why); return 1; }
-        if (const char* why = carry_check()) { std::fprintf(stderr, "house physics: carry: %s\n", why); return 1; }
-        if (const char* why = push_check()) { std::fprintf(stderr, "house physics: push: %s\n", why); return 1; }
-        if (const char* why = freeze_check()) { std::fprintf(stderr, "house physics: freeze: %s\n", why); return 1; }
-        if (const char* why = stored_read_check()) { std::fprintf(stderr, "house physics: stored read: %s\n", why); return 1; }
-        if (const char* why = island_turns_check(std::getenv("BLISS_PUSH_VERBOSE") != nullptr)) { std::fprintf(stderr, "house physics: island: %s\n", why); return 1; }
-        if (const char* why = body_cap_check(std::getenv("BLISS_PUSH_VERBOSE") != nullptr)) { std::fprintf(stderr, "house physics: body cap: %s\n", why); return 1; }
+        if (const char* why = collider_offset_check()) { std::fprintf(stderr, "dense physics: %s\n", why); return 1; }
+        if (const char* why = parked_check()) { std::fprintf(stderr, "dense physics: parked: %s\n", why); return 1; }
+        if (const char* why = drop_check()) { std::fprintf(stderr, "dense physics: drop: %s\n", why); return 1; }
+        if (const char* why = built_stamp_check()) { std::fprintf(stderr, "dense physics: built: %s\n", why); return 1; }
+        if (const char* why = depen_cap_check()) { std::fprintf(stderr, "dense physics: depen: %s\n", why); return 1; }
+        if (const char* why = carry_check()) { std::fprintf(stderr, "dense physics: carry: %s\n", why); return 1; }
+        if (const char* why = push_check()) { std::fprintf(stderr, "dense physics: push: %s\n", why); return 1; }
+        if (const char* why = freeze_check()) { std::fprintf(stderr, "dense physics: freeze: %s\n", why); return 1; }
+        if (const char* why = stored_read_check()) { std::fprintf(stderr, "dense physics: stored read: %s\n", why); return 1; }
+        if (const char* why = island_turns_check(std::getenv("BLISS_PUSH_VERBOSE") != nullptr)) { std::fprintf(stderr, "dense physics: island: %s\n", why); return 1; }
+        if (const char* why = body_cap_check(std::getenv("BLISS_PUSH_VERBOSE") != nullptr)) { std::fprintf(stderr, "dense physics: body cap: %s\n", why); return 1; }
     }
     std::vector<u64> h[3], q[3];
     double ms[3] = {}, phys[3] = {};
@@ -1316,8 +1316,8 @@ static int house_physics() {
     for (int m = 0; m < modes; ++m) {
         const int mode = budget ? 1 : m;
         h[m].assign(usize(TICKS), 0); q[m].assign(usize(TICKS), 0);
-        const int rc = house_physics_run(mode, h[m].data(), q[m].data(), TICKS, &ms[m], &phys[m], &smax[m], &live[m], &rest[m]);
-        if (rc) { std::fprintf(stderr, "house physics: run %d failed (%d)\n", mode, rc); return 1; }
+        const int rc = dense_physics_run(mode, h[m].data(), q[m].data(), TICKS, &ms[m], &phys[m], &smax[m], &live[m], &rest[m]);
+        if (rc) { std::fprintf(stderr, "dense physics: run %d failed (%d)\n", mode, rc); return 1; }
     }
     u64 dh = HASH_SEED, dq = HASH_SEED;
     for (int t = 0; t < TICKS; ++t) { dh = (dh ^ h[0][usize(t)]) * 1099511628211ULL; dq = (dq ^ q[0][usize(t)]) * 1099511628211ULL; }
@@ -1331,21 +1331,21 @@ static int house_physics() {
     }
     for (int m = 1; m < 3; ++m)
         for (int t = 0; t < TICKS; ++t) {
-            if (h[m][usize(t)] != h[0][usize(t)]) { std::fprintf(stderr, "house physics: mode %d's hash left the full gather's at tick %d\n", m, t); return 1; }
-            if (q[m][usize(t)] != q[0][usize(t)]) { std::fprintf(stderr, "house physics: mode %d's queries left the full gather's at tick %d\n", m, t); return 1; }
+            if (h[m][usize(t)] != h[0][usize(t)]) { std::fprintf(stderr, "dense physics: mode %d's hash left the full gather's at tick %d\n", m, t); return 1; }
+            if (q[m][usize(t)] != q[0][usize(t)]) { std::fprintf(stderr, "dense physics: mode %d's queries left the full gather's at tick %d\n", m, t); return 1; }
         }
-    if (bliss_physics_stat(18) != 0) { std::fprintf(stderr, "house physics: %d pose-cache hits differed from a fresh pose\n", bliss_physics_stat(18)); return 1; }
+    if (bliss_physics_stat(18) != 0) { std::fprintf(stderr, "dense physics: %d pose-cache hits differed from a fresh pose\n", bliss_physics_stat(18)); return 1; }
     // at rest, only the furniture the solver always steps: the drawer (jointed) and what lies on it, the tray
     // and its rider (nested)
-    if (rest[1] < 0 || rest[1] > 8) { std::fprintf(stderr, "house physics: an awake room at rest stepped %d bodies\n", rest[1]); return 1; }
+    if (rest[1] < 0 || rest[1] > 8) { std::fprintf(stderr, "dense physics: an awake room at rest stepped %d bodies\n", rest[1]); return 1; }
     // THE BUDGETED PROCESS: the same session, the solver sized for what moves
     char cmd[1024];
-    std::snprintf(cmd, sizeof(cmd), "\"%s\" --house-physics", g_argv0);
+    std::snprintf(cmd, sizeof(cmd), "\"%s\" --dense-physics", g_argv0);
 #if defined(_WIN32)
-    _putenv_s("BLISS_HOUSE_BUDGET", "1");
+    _putenv_s("BLISS_DENSE_BUDGET", "1");
     FILE* child = _popen(cmd, "r");
 #else
-    setenv("BLISS_HOUSE_BUDGET", "1", 1);
+    setenv("BLISS_DENSE_BUDGET", "1", 1);
     FILE* child = popen(cmd, "r");
 #endif
     char line[512];
@@ -1362,8 +1362,8 @@ static int house_physics() {
 #else
     if (child) pclose(child);
 #endif
-    if (!got) { std::fprintf(stderr, "house physics: the budgeted run printed no digests\n"); return 1; }
-    if (bh != dh || bq != dq) { std::fprintf(stderr, "house physics: the budgeted run's bits differ (%016llx %016llx vs %016llx %016llx)\n", bh, bq, (unsigned long long)dh, (unsigned long long)dq); return 1; }
+    if (!got) { std::fprintf(stderr, "dense physics: the budgeted run printed no digests\n"); return 1; }
+    if (bh != dh || bq != dq) { std::fprintf(stderr, "dense physics: the budgeted run's bits differ (%016llx %016llx vs %016llx %016llx)\n", bh, bq, (unsigned long long)dh, (unsigned long long)dq); return 1; }
     std::printf("house physics OK: %d rooms x %d books (%u live bodies in the awake rooms at most); %d ticks at 30 Hz, the same "
                 "hash and the same answers to every query, tick for tick, with the solver gathering everything and "
                 "stepping only what can change, with every pose-cache hit recomputed (%d hits, 0 different), and with the "

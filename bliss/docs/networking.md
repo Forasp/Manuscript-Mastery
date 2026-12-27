@@ -237,7 +237,7 @@ the host alone should do on `world_net_is_host()`.
   is ever sent.
 - **Size.** 20,000 resting rigid bodies in 32 rooms is a 19.2 MB snapshot, 70 %
   zeros, and a 2.2 MB package; one room of 1,000, 0.96 MB and 0.12 MB
-  (`bliss_smoke --library-stress`, `docs/scale.md`). **A large indoor scene**
+  (`bliss_smoke --scale-stress`, `docs/scale.md`). **A large indoor scene**
   (41,363 objects, 2026-11-28, four Edge peers on one machine, a
   project's own four-peer suite): a 9.2 MB snapshot, a **3.3 MB** package, written in
   41–90 ms and loaded in 59–112 ms; a joiner is then 0–2 ticks behind and in play

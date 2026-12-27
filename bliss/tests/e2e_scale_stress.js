@@ -1,9 +1,9 @@
 #!/usr/bin/env node
 // THE WHOLE LIBRARY, IN EDGE (2026-11-26; docs/scale.md). The browser half of
-// bliss_smoke --library-stress: what a player's frame costs when every book on every shelf is a
+// bliss_smoke --scale-stress: what a player's frame costs when every book on every shelf is a
 // small DYNAMIC body (the scale target: 200-1000 items a room, 32 rooms).
 //
-//   BLISS_PORT=8318 BLISS_CHROMIUM=<edge> node tests/e2e_library_stress.js [--out results.json]
+//   BLISS_PORT=8318 BLISS_CHROMIUM=<edge> node tests/e2e_scale_stress.js [--out results.json]
 //
 // A scratch copy of the `bighall` fixture project (its octavo book mesh and 16-layer cover array,
 // advanced lighting), physics_model advanced at 30 Hz, the caps and heaps the scale needs, and two
@@ -280,6 +280,6 @@ if (process.env.LIB_DRY) {
   if (real.length) await fail('page errors:\n  ' + real.join('\n  '));
   ok('no page errors');
   if (OUTFILE) fs.writeFileSync(OUTFILE, JSON.stringify(results, null, 2));
-  console.log('E2E LIBRARY STRESS: ALL PASS');
+  console.log('E2E SCALE STRESS: ALL PASS');
   await browser.close();
 })();

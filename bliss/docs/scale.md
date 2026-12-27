@@ -9,11 +9,11 @@ features make it fit, and what a project sets for it.
 The numbers come from two tests. Their fixture is the densest resting case the engine has: thin
 boxes packed upright, face to face, on shelves (the fixture calls them books).
 
-- `bliss_smoke --library-stress [budget]` (ctest `library_stress`, `library_stress_budget`):
+- `bliss_smoke --scale-stress [budget]` (ctest `scale_stress`, `scale_stress_budget`):
   native. Env: `BLISS_STRESS_ROOMS` (32), `_BOOKS` (625 a room), `_ONE_ROOM` (1000), `_HZ` (30).
   `BLISS_STRESS_POOLS=1` prints the sim heap pool by pool; `BLISS_STRESS_ZONES=1` every profiler
   zone of a tick; `BLISS_STRESS_NO_TOUCH=1` leaves out the barrier check below.
-- `tests/e2e_library_stress.js`: Edge with WebGPU, the same scenes published from a scratch copy
+- `tests/e2e_scale_stress.js`: Edge with WebGPU, the same scenes published from a scratch copy
   of the `bighall` fixture and played in `game.html`. `LIB_BUDGET=0` measures without the awake
   budgets; `LIB_ATLAS=0` draws with a plain 16-layer texture array instead of an atlas.
 
@@ -43,7 +43,7 @@ Both measure two scenes at 30 Hz:
 Draw calls were never the problem. Instancing already groups by (mesh, material), so 1000 or
 20,000 bodies of one mesh and one texture array are one draw per pass. Past 256 variants a room
 the material needs several variants to a layer: an atlas turns `variant` into a tile, and 4 x 4
-tiles over 64 layers is 1,024 variants, still one draw. `e2e_library_stress` draws 256 variants
+tiles over 64 layers is 1,024 variants, still one draw. `e2e_scale_stress` draws 256 variants
 from one 4 x 4 atlas material.
 
 ## Before and after (Edge, WASM)
@@ -67,7 +67,7 @@ their own numbers are in `docs/physics.md` ▸ Waking a room and in the section 
 | **sim heap in use** | **138.8 MB** (physics 94.1) | **65.5 MB** (physics 20.8) | 65.6 MB (physics 21.0) |
 | string table | 16,384 cap: past it refused | grows from 4,096 to 20,523 | the same |
 
-Native, all (`--library-stress budget`): A at rest 0.39 ms/tick (gather 0.10, solver 0.16,
+Native, all (`--scale-stress budget`): A at rest 0.39 ms/tick (gather 0.10, solver 0.16,
 contacts 0.03, hash 0.08); B one room 0.98 ms/tick; B with every room held awake past the budget
 (4,096 stepped) 3.8 ms/tick. Before: 1.79, 1.9 and 40.4 (every room stepped).
 
@@ -93,7 +93,7 @@ The ones that matter here:
   4,096) / `strings_kb` (256) and grows past them, up to `strings_max` (4,194,304) /
   `strings_max_kb` (262,144); a full table says so once, with the cap to raise. The stress test's
   20,482 names take the boot table of 4,096 to 32,768 in four steps, and the replay hash is the
-  one a table booted at 32,768 gives (`be942f5ec2c204e5`, `--library-stress budget`). Payloads
+  one a table booted at 32,768 gives (`be942f5ec2c204e5`, `--scale-stress budget`). Payloads
   live in chunks that are never moved or freed, so a pointer that `get_str` handed out stays
   good; indices, dedup and the written blob are exactly a big table's. Capacity is never
   serialized or hashed. `bliss_table_count()` / `bliss_table_bytes()` say how full it is.
@@ -121,11 +121,11 @@ passes are now bounded by what is awake. Nothing to turn on: a dormant Region se
 | the render rows (`cache_world`) | every MeshRenderer, every tick | only the rows whose object's world changed (`EntityPool::world_stamp`) |
 | the entity view (`bliss_entity_view`, every frame) | every object's pose and facing, every frame | only the rows whose object's world changed |
 
-Nothing is computed differently, only not recomputed: the replay hashes of `--library-stress` and
-`--library-stress budget` are the ones a build before the barrier gives (`e40613fb1d6b746c`,
+Nothing is computed differently, only not recomputed: the replay hashes of `--scale-stress` and
+`--scale-stress budget` are the ones a build before the barrier gives (`e40613fb1d6b746c`,
 `e3e7d6ae1a494e9c`, with `BLISS_STRESS_NO_TOUCH=1`), and every pinned smoke hash passes. The
 barrier checks itself: `EntityPool::worlds_match_full()` (`bliss_worlds_match_full()`) composes
-every object from scratch and compares. `--library-stress` and `e2e_library_stress` call it, and
+every object from scratch and compares. `--scale-stress` and `e2e_scale_stress` call it, and
 move a body in a sleeping room by hand to see the write land. `bliss_compose_visited()` and
 `bliss_compose_skipped()` report the last compose. `bliss_tests` ▸ sealed subtrees writes through
 every path, inside and outside a sealed room and past the barrier's list.
@@ -183,7 +183,7 @@ cascades.
 
 Rooms of 1,000+ books, 30-40k rigid volumes: the solver now steps only what moves
 (`docs/physics.md` ▸ Stepping what moves), so the caps a project of that size sets are these.
-`bliss_smoke --house-physics` runs 40 × 1,000 in them.
+`bliss_smoke --dense-physics` runs 40 × 1,000 in them.
 
 | cap | for 35-40k volumes | why |
 |---|---|---|

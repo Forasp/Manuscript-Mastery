@@ -90,7 +90,7 @@ for t in tests/e2e_*.js; do node "$t"; done # browser end-to-end suites
 
 `ctest` runs `unit`, `smoke`, `scene_capacity` (one scene under raised caps),
 `no_dialogs` (`bliss_smoke --abort-test` must print and exit 3; ctest counts
-that as a pass), `library_stress` and `library_stress_budget` (20,000 small
+that as a pass), `scale_stress` and `scale_stress_budget` (20,000 small
 dynamic bodies in 32 rooms, 31 of them dormant: tick cost, join package,
 budgets), `physics_scale` and `wake_scale` (dense resting stacks, and waking
 them inside the tick). See docs/scale.md.

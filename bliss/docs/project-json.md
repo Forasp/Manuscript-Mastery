@@ -334,7 +334,7 @@ gathered. So the solver need not be sized for the whole scene. `physics_bodies`,
 `physics_colliders` and `physics_pairs` size it for what can be in the world
 **at once** (unset: the pools' sizes, as before, so nothing moves for a project
 that sets none). Measured on 32 rooms of 625 small resting bodies (`bliss_smoke
---library-stress`), colliders 32768 and pairs 65536: the solver took **94.1 MB**;
+--scale-stress`), colliders 32768 and pairs 65536: the solver took **94.1 MB**;
 with `physics_bodies` 4096, `physics_colliders` 8192, `physics_pairs` 16384 (four
 players in four rooms of 1000 bodies) it takes **20.8 MB**, and the whole sim
 heap in use goes from 137.6 to 64.4 MB. Past a budget the gather stops, in

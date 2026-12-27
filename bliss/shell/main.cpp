@@ -2609,7 +2609,7 @@ static void q_local_fill(u32 k) {
 // layout change (attach, detach, a restore), the tree's structure, the frozen set, an object turned
 // on or off, the change log overrun, a ConvexHull or ColliderOffset edited, the model — rebuilds it
 // whole, as before. g_full_walks (bliss_set_full_walks) rebuilds every gather: the A/B that
-// bliss_smoke --house-physics holds this to, bit for bit.
+// bliss_smoke --dense-physics holds this to, bit for bit.
 static bool g_q_primed = false, g_q_bodies = false, g_q_pass_owed = false, g_q_full_now = true, g_q_dirty_all = false;
 // THE PHYSICS LAYOUT (2026-12-03): the layout versions of the types the query world is made of, folded.
 // Another type's attach or detach (a held book's Attach, a light, a sound) no longer rebuilds it whole.
@@ -9040,7 +9040,7 @@ Vec3fp world_rb_angular_velocity(int e) {
     return rb_look(e, r, RES_WHY_ANGULAR) ? v3raw(r.wx, r.wy, r.wz) : Vec3fp{};
 }
 // BLISS_TRACE_THAW=1 (2026-12-06, round 41's slotted books found thawed): every thaw of a frozen body, its tick and
-// entity, on stderr; the engine itself never thaws one (house_physics' freeze_check), so the line names the game's call
+// entity, on stderr; the engine itself never thaws one (dense_physics' freeze_check), so the line names the game's call
 static void rb_trace_thaw(int e, const char* how) {
 #ifdef __EMSCRIPTEN__
     // never getenv on the web: it makes emscripten declare a global `var ENV`, and game.html's own
@@ -9704,7 +9704,7 @@ static int scene_capacity() {
     return 0;
 }
 
-// ---- A WHOLE WORLD OF SMALL BODIES (bliss_smoke --library-stress; ctest library_stress) ---------
+// ---- A WHOLE WORLD OF SMALL BODIES (bliss_smoke --scale-stress; ctest scale_stress) ---------
 // The scale target (2026-11-26): 200-1000 items a room, 32 rooms, ~20,000 items, every one a
 // small DYNAMIC body on a shelf (an item with a RigidBody, the ADVANCED model), drawn from one
 // mesh with a per-item material variant (the fixture calls them books and their variants
@@ -9717,7 +9717,7 @@ static int scene_capacity() {
 //      room awake and the rest dormant (regions), then every room held awake for comparison
 // It checks only what must hold (the scenes build; dormant rooms step and draw nothing; a replay
 // of the same bytes gives the same hash) and PRINTS the numbers; docs/scale.md keeps them.
-static int library_stress(bool budget) {
+static int scale_stress(bool budget) {
     using namespace game;
     auto envi = [](const char* k, int d) { const char* v = std::getenv(k); return v ? std::atoi(v) : d; };
     const int ROOMS = envi("BLISS_STRESS_ROOMS", 32), BOOKS = envi("BLISS_STRESS_BOOKS", 625);
@@ -9745,7 +9745,7 @@ static int library_stress(bool budget) {
         bliss_set_cap("physics_pairs", envi("BLISS_STRESS_PHYS_PAIRS", 16384));
     }
     const int sim_mb = envi("BLISS_STRESS_SIM_MB", 512);
-    if (!bliss_init_config(16, sim_mb, 16, 4, 1) || !bliss_init()) { std::fprintf(stderr, "library stress: init failed\n"); return 1; }
+    if (!bliss_init_config(16, sim_mb, 16, 4, 1) || !bliss_init()) { std::fprintf(stderr, "scale stress: init failed\n"); return 1; }
     bliss_set_physics_model(1);
     bliss_set_sim_hz(HZ);
     const double dt = 1000.0 / HZ;
@@ -9761,7 +9761,7 @@ static int library_stress(bool budget) {
         std::printf("  pools %.1f MB, per-entity lookups %.1f MB (%u types x %u entities x 4 B)\n", total / MB, lookup / MB,
                     g_comps.type_count(), ENTITY_CAP);
     }
-    auto fail = [](const char* w) { std::fprintf(stderr, "library stress: %s\n", w); return 1; };
+    auto fail = [](const char* w) { std::fprintf(stderr, "scale stress: %s\n", w); return 1; };
 
     static i32 rooms[256];
     i32 player = -1;
@@ -9868,7 +9868,7 @@ static int library_stress(bool budget) {
     // ---- A: one room, 1000 books ----
     build("One room", 1, ONE_ROOM, false);
     world_region_set_control(rooms[0], REGION_AWAKE);
-    std::printf("library stress, %d Hz, advanced physics%s\nA. one room, %d dynamic books placed awake on %d shelves:\n",
+    std::printf("scale stress, %d Hz, advanced physics%s\nA. one room, %d dynamic books placed awake on %d shelves:\n",
                 HZ, budget ? ", the solver sized for what is awake (physics_bodies/_colliders/_pairs)" : "",
                 ONE_ROOM, (ONE_ROOM + PER_SHELF - 1) / PER_SHELF);
     const Run a_settle = run(30);
@@ -9976,12 +9976,12 @@ static int library_stress(bool budget) {
     };
     const u64 h1 = replay(), h2 = replay();
     if (!h1 || h1 != h2) return fail("replaying the library's snapshot gave a different hash");
-    std::printf("library stress OK: replay hash %016llx twice\n", (unsigned long long)h1);
+    std::printf("scale stress OK: replay hash %016llx twice\n", (unsigned long long)h1);
     return 0;
 }
 static const char* g_argv0 = "bliss_smoke";   // the lanes that run themselves as a child process
 #include "physics_scale.inc"     // bliss_smoke --physics-scale (and its lane below)
-#include "house_physics.inc"     // bliss_smoke --house-physics: the house at 35k volumes
+#include "dense_physics.inc"     // bliss_smoke --dense-physics: the house at 35k volumes
 #include "residency_test.inc"     // bliss_smoke --residency: only occupied rooms keep their physics
 #include "web_perf.inc"          // bliss_smoke --web-perf
 #include "input_settings.inc"    // bliss_smoke --input-settings
@@ -10004,10 +10004,10 @@ int main(int argc, char** argv) {
     // click away (ctest no_dialogs; a debug build used to stop at "Debug Error! abort() has been called")
     if (argc > 1 && !std::strcmp(argv[1], "--abort-test")) { std::fprintf(stderr, "aborting on purpose\n"); std::abort(); }
     if (argc > 1 && !std::strcmp(argv[1], "--regions-perf")) return regions_perf();
-    if (argc > 1 && !std::strcmp(argv[1], "--library-stress")) return library_stress(argc > 2 && !std::strcmp(argv[2], "budget"));
+    if (argc > 1 && !std::strcmp(argv[1], "--scale-stress")) return scale_stress(argc > 2 && !std::strcmp(argv[2], "budget"));
     g_argv0 = argv[0];
     if (argc > 1 && !std::strcmp(argv[1], "--physics-scale")) return physics_scale();
-    if (argc > 1 && !std::strcmp(argv[1], "--house-physics")) return house_physics();
+    if (argc > 1 && !std::strcmp(argv[1], "--dense-physics")) return dense_physics();
     if (argc > 1 && !std::strcmp(argv[1], "--residency")) return residency_test();
     if (argc > 2 && !std::strcmp(argv[1], "--save-size")) return save_size_tool(argv[2], argc > 3 ? std::atoi(argv[3]) : 150);
     if (argc > 1 && !std::strcmp(argv[1], "--wake-scale")) return wake_scale();
@@ -10047,7 +10047,7 @@ int main(int argc, char** argv) {
     std::printf("%s\n", bliss_stats_json());
     {
         // THE STATS JSON IS WHOLE (2026-11-28): it fits its buffer and closes, whatever the zones.
-        // A page parses it every frame (e2e_library_stress); cut at 4096 it threw and the loop died.
+        // A page parses it every frame (e2e_scale_stress); cut at 4096 it threw and the loop died.
         const char* s = bliss_stats_json();
         const usize len = std::strlen(s);
         if (len < 2 || len >= sizeof(g_stats_json) - 1 || s[len - 1] != '}' || !std::strstr(s, "\"prof_dropped\":0}")) {
@@ -12052,7 +12052,7 @@ int main(int argc, char** argv) {
         }
         // DETACHED IS GONE (2026-12-03: every book ever held kept its Attach, and the pool filled): ten
         // thousand attaches and detaches leave the pool as it was (that none rebuilds the physics query world:
-        // --house-physics' parked check)
+        // --dense-physics' parked check)
         {
             const u32 before = g_comps.instance_count(AT);
             if (g_comps.has(AT, bk)) { std::fprintf(stderr, "attach: world_detach left the Attach component on\n"); return 1; }

@@ -99,7 +99,7 @@ origin, in the object's own frame, scaled with it: `offset_x`, `offset_y`, `offs
 units). A small prop whose origin is its base carries its box half its height up on the prop
 itself instead of on a child object, which is one object fewer a prop. It is
 composed as a child's local position is, so the two pose the box alike (`bliss_smoke
---house-physics` drops one of each and they come to rest together). The advanced model and every
+--dense-physics` drops one of each and they come to rest together). The advanced model and every
 physics query honour it. The simple model's collision pass does not, as with capsules and hulls.
 Registered last, and `hash_only_if_present`: a world without one hashes as before.
 
@@ -316,7 +316,7 @@ which cap to raise; `bliss_physics_stat(10)` reports it.
 Measured on 32 regions of 625 resting bodies with one awake: the advanced model's buffers took
 94 MB of the sim heap sized for every region, and 21 MB with `physics_bodies` 4096,
 `physics_colliders` 8192, `physics_pairs` 16384. On 40 regions of 1,000 bodies
-(`bliss_smoke --house-physics`), 138.5 MB at the pool's own sizes and 28.9 MB with
+(`bliss_smoke --dense-physics`), 138.5 MB at the pool's own sizes and 28.9 MB with
 `physics_bodies` 2048 and `physics_pairs` 16384. `docs/scale.md` has the whole case.
 
 ## Stepping what moves (2026-11-28, measured at 35k bodies)
@@ -354,14 +354,14 @@ and a region bigger than the budget had bodies left out of the world. The pass n
   afresh every tick.
 
 **Determinism.** Nothing is computed differently, only not computed. Every pinned and replayed
-hash in `bliss_smoke` (the default run, `--scene-capacity`, `--library-stress`,
+hash in `bliss_smoke` (the default run, `--scene-capacity`, `--scale-stress`,
 `--physics-scale`, `--wake-scale`, `--web-perf`, `--saves`) is the one the engine gave before, and
-the rigid goldens in `bliss_tests` are unchanged. The one changed lane is `--library-stress budget`
+the rigid goldens in `bliss_tests` are unchanged. The one changed lane is `--scale-stress budget`
 with every region held awake. Before, the gather stopped at `physics_bodies` 4096 and left 16,000
 sleeping bodies out of the world. Now all 20,000 are in it and none is stepped, so that phase's
 hash differs, and the lane now checks the new behaviour.
 
-**The proof** is `bliss_smoke --house-physics` (ctest `house_physics`), on 40 regions × 1,000 bodies.
+**The proof** is `bliss_smoke --dense-physics` (ctest `dense_physics`), on 40 regions × 1,000 bodies.
 One scripted session:
 
 - a body pulled out of its row by the hold and thrown;
@@ -435,7 +435,7 @@ advanced-model replay values must be re-pinned once. Nothing else moves:
 - the rigid goldens (they hash the solver, not the components);
 - the save format and the snapshot format (a digest is derived, never stored).
 
-**The proof** is `bliss_smoke --house-physics` and `--web-perf`, both comparing every tick with
+**The proof** is `bliss_smoke --dense-physics` and `--web-perf`, both comparing every tick with
 `g_full_walks`, which rebuilds the query world and walks every contact list each tick. The state
 hash and every query's answer must agree bit for bit.
 
@@ -491,7 +491,7 @@ out and keeps its entity ids (`docs/residency.md`). Physics' side of it:
    put back with `has_last` unset is settled in place on its first pass.
 4. **A joint with a stored end waits** (1 covers it).
 
-`bliss_smoke --house-physics` holds 1, 3 and 4 with the parked check:
+`bliss_smoke --dense-physics` holds 1, 3 and 4 with the parked check:
 - two boxes rest touching across two Regions, a slider joint from A to B;
 - with B's region dormant, B is stored (detached, taken out of the region's tree, parked);
 - A must not move and must keep its contact with B;
@@ -514,7 +514,7 @@ the order to a joiner.
   - The entry is found by binary search over the region's keys, which now carry each entry's offset.
 - **Counters:** `bliss_residency_unpacks(i)` counts unpacks by caller: the last tick's for 0–6, all of them for 7–13. 14–16 count reads, cache hits and offset misses. `bliss_residency_unpack_name(i)` names the callers.
 - **Trace:** `BLISS_TRACE_UNPACK=1` prints each unpack, with its tick, entity, region and caller.
-- **Check:** `--house-physics`' stored-read check runs with the bytes packed out of the heap and with them kept in it. It holds:
+- **Check:** `--dense-physics`' stored-read check runs with the bytes packed out of the heap and with them kept in it. It holds:
   - live and stored answers equal, the cached and the old unpack-every-call path agreeing;
   - verbs on a stored body seen at once;
   - the same after a load and a second store;
@@ -549,7 +549,7 @@ world; raise project.json "caps": {"physics_colliders": ...} to at least 1021
   now reads as moved and wakes, as a stepped one always did. Kinematic bodies are left as built, and
   so is the simple model. **The hash changed, once, with this reason:** every advanced-model tick and
   replay hash differs from the build before. Nothing pinned moves: the simple-model pins and the
-  rigid goldens hold, and no game pins an advanced-model hash. Proof: `--house-physics` ▸ built.
+  rigid goldens hold, and no game pins an advanced-model hash. Proof: `--dense-physics` ▸ built.
 - **A trap worth knowing for any game code**: the arguments of one function call are evaluated in
   an unspecified order (right to left on the MSVC ABI, left to right in WebAssembly).
   `f(rng.next(), rng.next())` builds a different world on each compiler. Draw random numbers one
@@ -641,7 +641,7 @@ game code, left upward at 11 m/s and flew 3.6 m. Now every body woken from sleep
 old overlap, woken by a push, leaves at the push's speed" pushes a thin box 50 mm into a static top:
 0.98 m/s at most now, 3.9 m/s with no limit on the push-out. The rigid goldens, the smoke pins,
 `--physics-scale` and `--wake-scale` are unchanged. Hashes move only where a pushed sleeper's
-`sleep_ticks` now holds the bit for its first solved tick (`--house-physics`'s own digest).
+`sleep_ticks` now holds the bit for its first solved tick (`--dense-physics`'s own digest).
 
 **What it leaves alone.** A body that was never asleep never carries the bit. Piles landing, stacks
 resting and impacts are solved exactly as before: the rigid goldens, the simple-model pins and
@@ -668,7 +668,7 @@ another region, in 12 ticks.
   still resolved in full.
 - **The default.** `RbConfig`'s default is 0 (no limit), so the rigid goldens hold. Every
   advanced-model game's hashes move with the shell's setting.
-- **The proof.** `--house-physics` ▸ depen. Three pairs of bodies are put 25–30 mm into each other:
+- **The proof.** `--dense-physics` ▸ depen. Three pairs of bodies are put 25–30 mm into each other:
   - one set down from above, both awake;
   - one teleported into a sleeper;
   - one from the side.
