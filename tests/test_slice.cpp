@@ -5704,6 +5704,12 @@ int main() {
         if (bal("renown") < 5) {
             through("Hearth Hall Door");
             CHECK(!flag("hearth-open"));                      // the door does not know you yet
+            // ... and says what it wants, in the director's words (2026-12-26): the renown still needed, nothing else
+            char why[480], want[64];
+            std::snprintf(want, sizeof(want), "Need %d more Renown to open.", int(5 - bal("renown")));
+            door_reason(E("Hearth Hall Door"), why, sizeof(why));
+            if (std::strcmp(why, want)) std::printf("  (the Hearth Hall door says \"%s\", want \"%s\")\n", why, want);
+            CHECK(!std::strcmp(why, want));
             grant("renown", 5 - bal("renown"));
         }
         through("Hearth Hall Door");

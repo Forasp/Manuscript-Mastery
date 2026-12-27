@@ -136,6 +136,8 @@ float plate_h(int lines, bool keys) { return 12.f + float(lines) * P_LINE + (key
 std::string g_prompt;                                     // (the aim's prompt: draw_prompt; the pill stands above it on a narrow screen)
 float g_pill[4] = {};                                     // the held pill as last drawn (tests)
 float g_pill_foot = -1.f;                                 // the held pill's bottom this frame, when it stands under the band (-1 not)
+float g_low_now = -1.f, g_low_last = -1.f;                // the top of what stands on the bottom edge (prompt plate, held pill), this frame and the last (-1 none)
+void low_at(float top) { g_low_now = g_low_now < 0.f ? top : std::fmin(g_low_now, top); }
 void draw_held(const float extra[3]) {
     Line l;
     split(g_held.c_str(), &l);
@@ -153,6 +155,7 @@ void draw_held(const float extra[3]) {
     in_lines(l.title, SIZE, MOST - 2 * PAD - keys, 1, t);
     const float tw = width_of(t[0].c_str(), SIZE), w = PAD + tw + keys + PAD, x = MIDDLE - w / 2.f;
     g_pill[0] = x; g_pill[1] = TOP; g_pill[2] = w; g_pill[3] = HIGH;
+    low_at(TOP);
     panel(x, TOP, w, HIGH, plate(31.f));
     label(x + PAD, TOP, tw + 16.f, HIGH, t[0].c_str(), SIZE, TEXT_HI, LEFT, BODY, 1.f, 600);
     float at = x + PAD + tw;
@@ -307,6 +310,7 @@ void draw_prompt(const float extra[3], const std::string& text, float a, bool ov
     const float x = MIDDLE - w / 2.f;
     constexpr float SIZE = P_SIZE, LINE = P_LINE, KEYS = P_KEYS, GAP = P_GAP;
     g_plate[0] = x; g_plate[1] = y; g_plate[2] = w; g_plate[3] = h;
+    low_at(y);
     Box pb = plate(16.f);
     pb.bg_a *= a; pb.border_a *= a;
     panel(x, y, w, h, pb);
@@ -405,6 +409,7 @@ void frame(float dt_ms, bool page, bool menu) {
     for (int k = 0; k < 3; ++k) g_screen[k] = extra[k];
     g_pill_foot = -1.f;
     g_read_band = -1.f;
+    g_low_last = g_low_now; g_low_now = -1.f;
     if (!page) {
         if (!g_held.empty()) draw_held(extra);             // (first: on a narrow screen the chips and the cards stand under it)
         draw_chips(extra);
@@ -425,12 +430,14 @@ void frame(float dt_ms, bool page, bool menu) {
 const char* debug_text() { return g_said.c_str(); }
 const float* debug_plate() { return g_plate; }
 bool narrow_now() { return narrow(g_screen); }
-float captions_band() {          // the captions' foot, as a part of the screen's height: just above the tallest prompt plate
+float captions_band() {          // the captions' foot, as a part of the screen's height: just above the prompt plate
     if (g_read_band > 0.f) return g_read_band;            // (a book open: between it and its key plate, reading_room)
-    // (the prompt may stand above the held pill on the edge: the captions above both, held or not, so they never jump)
-    const float top = -g_screen[1], bottom = 1080.f + g_screen[1],
-                plate_top = bottom - P_EDGE - plate_h(2, true) - P_STACK - P_PILL - 10.f;
-    const float f = (plate_top - top) / (bottom - top);
+    // JUST ABOVE THE PLATE (the director, 2026-12-26: the prompt stays compact at the very bottom, the captions sit right above it,
+    // not up near the middle): their foot 10 units over whatever stands on the bottom edge this frame -- the prompt's plate, or the
+    // held pill under it -- or the last frame's, when this one has not drawn yet; with nothing there, over where a one-line plate stands
+    const float top = -g_screen[1], bottom = 1080.f + g_screen[1];
+    const float low = g_low_now >= 0.f ? g_low_now : g_low_last >= 0.f ? g_low_last : bottom - P_EDGE - plate_h(1, true);
+    const float f = (low - 10.f - top) / (bottom - top);
     return f > 0.6f && f < 1.f ? f : 0.86f;
 }
 float debug_pill_foot() { return g_pill_foot; }
