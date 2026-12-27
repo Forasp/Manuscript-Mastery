@@ -2553,13 +2553,6 @@
   ],
   "colliders": true
  },
- "SM_Doc_TheUnfinishedShelves": {
-  "parts": [
-   "SM_Doc_TheUnfinishedShelves",
-   "SM_Doc_TheUnfinishedShelves-1"
-  ],
-  "colliders": true
- },
  "SM_Doc_ACardOnTheChair": {
   "parts": [
    "SM_Doc_ACardOnTheChair",
@@ -2809,6 +2802,13 @@
   "parts": [
    "SM_Doc_TheTwelveClocks",
    "SM_Doc_TheTwelveClocks-1"
+  ],
+  "colliders": true
+ },
+ "SM_Doc_TheUnfinishedShelves": {
+  "parts": [
+   "SM_Doc_TheUnfinishedShelves",
+   "SM_Doc_TheUnfinishedShelves-1"
   ],
   "colliders": true
  },
@@ -5195,6 +5195,223 @@
   ],
   "colliders": false
  },
+ "SM_Trim_AshStack": {
+  "parts": [
+   "SM_Trim_AshStack",
+   "SM_Trim_AshStack-1"
+  ],
+  "colliders": false
+ },
+ "SM_Trim_AutomatonWorkshop": {
+  "parts": [
+   "SM_Trim_AutomatonWorkshop",
+   "SM_Trim_AutomatonWorkshop-1"
+  ],
+  "colliders": false
+ },
+ "SM_Trim_Bedroom": {
+  "parts": [
+   "SM_Trim_Bedroom",
+   "SM_Trim_Bedroom-1"
+  ],
+  "colliders": false
+ },
+ "SM_Trim_Bindery": {
+  "parts": [
+   "SM_Trim_Bindery",
+   "SM_Trim_Bindery-1"
+  ],
+  "colliders": false
+ },
+ "SM_Trim_CatalogueHall": {
+  "parts": [
+   "SM_Trim_CatalogueHall",
+   "SM_Trim_CatalogueHall-1"
+  ],
+  "colliders": false
+ },
+ "SM_Trim_CellarArchive": {
+  "parts": [
+   "SM_Trim_CellarArchive",
+   "SM_Trim_CellarArchive-1"
+  ],
+  "colliders": false
+ },
+ "SM_Trim_Chandlery": {
+  "parts": [
+   "SM_Trim_Chandlery",
+   "SM_Trim_Chandlery-1"
+  ],
+  "colliders": false
+ },
+ "SM_Trim_ChapelOfRites": {
+  "parts": [
+   "SM_Trim_ChapelOfRites",
+   "SM_Trim_ChapelOfRites-1"
+  ],
+  "colliders": false
+ },
+ "SM_Trim_ChronicleStacks": {
+  "parts": [
+   "SM_Trim_ChronicleStacks",
+   "SM_Trim_ChronicleStacks-1"
+  ],
+  "colliders": false
+ },
+ "SM_Trim_CipherCabinet": {
+  "parts": [
+   "SM_Trim_CipherCabinet",
+   "SM_Trim_CipherCabinet-1"
+  ],
+  "colliders": false
+ },
+ "SM_Trim_CountingHouse": {
+  "parts": [
+   "SM_Trim_CountingHouse",
+   "SM_Trim_CountingHouse-1"
+  ],
+  "colliders": false
+ },
+ "SM_Trim_DreamGallery": {
+  "parts": [
+   "SM_Trim_DreamGallery",
+   "SM_Trim_DreamGallery-1"
+  ],
+  "colliders": false
+ },
+ "SM_Trim_HearthHall": {
+  "parts": [
+   "SM_Trim_HearthHall",
+   "SM_Trim_HearthHall-1"
+  ],
+  "colliders": false
+ },
+ "SM_Trim_KeepersQuarters": {
+  "parts": [
+   "SM_Trim_KeepersQuarters",
+   "SM_Trim_KeepersQuarters-1"
+  ],
+  "colliders": false
+ },
+ "SM_Trim_LeadStack": {
+  "parts": [
+   "SM_Trim_LeadStack",
+   "SM_Trim_LeadStack-1"
+  ],
+  "colliders": false
+ },
+ "SM_Trim_LensRoom": {
+  "parts": [
+   "SM_Trim_LensRoom",
+   "SM_Trim_LensRoom-1"
+  ],
+  "colliders": false
+ },
+ "SM_Trim_LittleTheatre": {
+  "parts": [
+   "SM_Trim_LittleTheatre",
+   "SM_Trim_LittleTheatre-1"
+  ],
+  "colliders": false
+ },
+ "SM_Trim_LodestoneStack": {
+  "parts": [
+   "SM_Trim_LodestoneStack",
+   "SM_Trim_LodestoneStack-1"
+  ],
+  "colliders": false
+ },
+ "SM_Trim_LongStair": {
+  "parts": [
+   "SM_Trim_LongStair",
+   "SM_Trim_LongStair-1"
+  ],
+  "colliders": false
+ },
+ "SM_Trim_LoopStack": {
+  "parts": [
+   "SM_Trim_LoopStack",
+   "SM_Trim_LoopStack-1"
+  ],
+  "colliders": false
+ },
+ "SM_Trim_MapGallery": {
+  "parts": [
+   "SM_Trim_MapGallery",
+   "SM_Trim_MapGallery-1"
+  ],
+  "colliders": false
+ },
+ "SM_Trim_MemoryTheatre": {
+  "parts": [
+   "SM_Trim_MemoryTheatre",
+   "SM_Trim_MemoryTheatre-1"
+  ],
+  "colliders": false
+ },
+ "SM_Trim_MusicRoom": {
+  "parts": [
+   "SM_Trim_MusicRoom",
+   "SM_Trim_MusicRoom-1"
+  ],
+  "colliders": false
+ },
+ "SM_Trim_Orrery": {
+  "parts": [
+   "SM_Trim_Orrery",
+   "SM_Trim_Orrery-1"
+  ],
+  "colliders": false
+ },
+ "SM_Trim_OwnTimelineWing": {
+  "parts": [
+   "SM_Trim_OwnTimelineWing",
+   "SM_Trim_OwnTimelineWing-1"
+  ],
+  "colliders": false
+ },
+ "SM_Trim_ReadingRoom": {
+  "parts": [
+   "SM_Trim_ReadingRoom",
+   "SM_Trim_ReadingRoom-1"
+  ],
+  "colliders": false
+ },
+ "SM_Trim_Returns": {
+  "parts": [
+   "SM_Trim_Returns",
+   "SM_Trim_Returns-1"
+  ],
+  "colliders": false
+ },
+ "SM_Trim_Scriptorium": {
+  "parts": [
+   "SM_Trim_Scriptorium",
+   "SM_Trim_Scriptorium-1"
+  ],
+  "colliders": false
+ },
+ "SM_Trim_StillRoom": {
+  "parts": [
+   "SM_Trim_StillRoom",
+   "SM_Trim_StillRoom-1"
+  ],
+  "colliders": false
+ },
+ "SM_Trim_TabletVault": {
+  "parts": [
+   "SM_Trim_TabletVault",
+   "SM_Trim_TabletVault-1"
+  ],
+  "colliders": false
+ },
+ "SM_Trim_Vestibule": {
+  "parts": [
+   "SM_Trim_Vestibule",
+   "SM_Trim_Vestibule-1"
+  ],
+  "colliders": false
+ },
  "SM_TuningFork": {
   "parts": [
    "SM_TuningFork"
@@ -6492,16 +6709,14 @@
  "SM_Wall_Arch_A2G_4m_6": {
   "parts": [
    "SM_Wall_Arch_A2G_4m_6",
-   "SM_Wall_Arch_A2G_4m_6-1",
-   "SM_Wall_Arch_A2G_4m_6-2"
+   "SM_Wall_Arch_A2G_4m_6-1"
   ],
   "colliders": true
  },
  "SM_Wall_Arch_A2_4m_6": {
   "parts": [
    "SM_Wall_Arch_A2_4m_6",
-   "SM_Wall_Arch_A2_4m_6-1",
-   "SM_Wall_Arch_A2_4m_6-2"
+   "SM_Wall_Arch_A2_4m_6-1"
   ],
   "colliders": true
  },
@@ -6515,8 +6730,7 @@
  "SM_Wall_Clerestory_W3_4m_9": {
   "parts": [
    "SM_Wall_Clerestory_W3_4m_9",
-   "SM_Wall_Clerestory_W3_4m_9-1",
-   "SM_Wall_Clerestory_W3_4m_9-2"
+   "SM_Wall_Clerestory_W3_4m_9-1"
   ],
   "colliders": true
  },
@@ -6536,8 +6750,7 @@
  "SM_Wall_Door_D1_4m_6": {
   "parts": [
    "SM_Wall_Door_D1_4m_6",
-   "SM_Wall_Door_D1_4m_6-1",
-   "SM_Wall_Door_D1_4m_6-2"
+   "SM_Wall_Door_D1_4m_6-1"
   ],
   "colliders": true
  },
@@ -6551,8 +6764,7 @@
  "SM_Wall_Door_D1_Panelled_4m_9": {
   "parts": [
    "SM_Wall_Door_D1_Panelled_4m_9",
-   "SM_Wall_Door_D1_Panelled_4m_9-1",
-   "SM_Wall_Door_D1_Panelled_4m_9-2"
+   "SM_Wall_Door_D1_Panelled_4m_9-1"
   ],
   "colliders": true
  },
@@ -6565,8 +6777,7 @@
  },
  "SM_Wall_Lancet_W4_4m_9": {
   "parts": [
-   "SM_Wall_Lancet_W4_4m_9",
-   "SM_Wall_Lancet_W4_4m_9-1"
+   "SM_Wall_Lancet_W4_4m_9"
   ],
   "colliders": true
  },
@@ -6578,16 +6789,14 @@
  },
  "SM_Wall_Limewash_4m_9": {
   "parts": [
-   "SM_Wall_Limewash_4m_9",
-   "SM_Wall_Limewash_4m_9-1"
+   "SM_Wall_Limewash_4m_9"
   ],
   "colliders": true
  },
  "SM_Wall_Limewash_Clerestory_W3_4m_9": {
   "parts": [
    "SM_Wall_Limewash_Clerestory_W3_4m_9",
-   "SM_Wall_Limewash_Clerestory_W3_4m_9-1",
-   "SM_Wall_Limewash_Clerestory_W3_4m_9-2"
+   "SM_Wall_Limewash_Clerestory_W3_4m_9-1"
   ],
   "colliders": true
  },
@@ -6608,16 +6817,14 @@
  "SM_Wall_Panelled_4m_6": {
   "parts": [
    "SM_Wall_Panelled_4m_6",
-   "SM_Wall_Panelled_4m_6-1",
-   "SM_Wall_Panelled_4m_6-2"
+   "SM_Wall_Panelled_4m_6-1"
   ],
   "colliders": true
  },
  "SM_Wall_Panelled_4m_9": {
   "parts": [
    "SM_Wall_Panelled_4m_9",
-   "SM_Wall_Panelled_4m_9-1",
-   "SM_Wall_Panelled_4m_9-2"
+   "SM_Wall_Panelled_4m_9-1"
   ],
   "colliders": true
  },
@@ -6647,15 +6854,13 @@
  },
  "SM_Wall_Plaster_4m_6": {
   "parts": [
-   "SM_Wall_Plaster_4m_6",
-   "SM_Wall_Plaster_4m_6-1"
+   "SM_Wall_Plaster_4m_6"
   ],
   "colliders": true
  },
  "SM_Wall_Plaster_4m_9": {
   "parts": [
-   "SM_Wall_Plaster_4m_9",
-   "SM_Wall_Plaster_4m_9-1"
+   "SM_Wall_Plaster_4m_9"
   ],
   "colliders": true
  },
