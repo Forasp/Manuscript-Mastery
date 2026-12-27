@@ -70,6 +70,8 @@ const r = L.reporter();
     await until(() => shown('Title Card'), 60);
     await H.keyboard.press('Enter');
     await played();
+    // (a later day than the first, so a row left as it was -- "Day 1 · Autumn" -- cannot pass for this save's: fp-tests, 2026-12-27)
+    await H.evaluate(() => Module._mm_debug_hours(30)); await game.frames(H, 20);
     await H.keyboard.press('Escape'); await until(() => shown('HUD Pause Card'), 60);
     await clickOn('HUD Pause Button 3');
     if (!(await until(() => shown('Title'), 300))) throw new Error('Save and quit did not come back to the title');
@@ -81,7 +83,7 @@ const r = L.reporter();
         const note = await H.evaluate(e => { const p = Module._bliss_ui_text(e); return p ? UTF8ToString(p) : ''; }, ids['Title Row 0 Note']);
         const saveNote = await H.evaluate(() => { try { return localStorage.getItem('bliss:persist:mm.save_note') || ''; } catch (e) { return ''; } });
         const [d, s] = saveNote.split('|');
-        if (d && note.includes(`Day ${d}`) && s && note.toLowerCase().includes(s.toLowerCase())) r.ok(`Save and quit: the Continue row reads "${note}" (the save note ${saveNote})`);
+        if (d && +d > 1 && note.includes(`Day ${d}`) && s && note.toLowerCase().includes(s.toLowerCase())) r.ok(`Save and quit: the Continue row reads "${note}" (the save note ${saveNote})`);
         else r.fail(`Save and quit: the Continue row reads "${note}", the save note is "${saveNote}"`);
     }
     const t0 = seconds(await run());                          // (the run's time as it was saved)

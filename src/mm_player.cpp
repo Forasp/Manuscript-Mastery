@@ -1572,7 +1572,8 @@ const char* g_title_failed = nullptr;             // why the last one asked did 
 // shows it at once, as it always has, and loads the save under it; there is nothing to wait for
 bool g_behind_is_save = false;
 // nullptr: saved; else why not, in a sentence (said on the HUD here, and in the shell's message: page_hook)
-const char* quick_save() {
+// `quiet`: no "Saved." (the autosave after a silent puzzle: its note would tell the player that something happened)
+const char* quick_save(bool quiet = false) {
     static char why[160];
     auto no = [&](const char* w) { std::snprintf(why, sizeof(why), "%s", w); message(MSG_WARN, "%s", why); return static_cast<const char*>(why); };
     // the save is the host's (GDD §4.9): a joiner's world is a copy, and the engine refuses its writes
@@ -1599,7 +1600,7 @@ const char* quick_save() {
         game::world_persist_set("mm.save_note", note);
     }
     game::world_persist_flush();
-    message(MSG_INFO, "Saved.");
+    if (!quiet) message(MSG_INFO, "Saved.");
     ++g_saves_made;
     return nullptr;
 }
@@ -2108,17 +2109,24 @@ constexpr double AUTOSAVE_SETTLE_MS = 4000.0;
 struct Autosave {
     bool on = true, pending = false, forced = false, tree_was_open = false;
     int room = -1, bought_at_open = 0, saves = 0;
-    long long sig = -1;                    // the milestones as they stood (-1: not yet looked at)
+    long long sig = -1, quiet_sig = -1;    // the milestones as they stood (-1: not yet looked at); the silent puzzles apart
+    bool quiet = false;                    // only a silent puzzle moved: the save says nothing
     double clock_ms = 0.0, next_ok_ms = 0.0, settled_at_ms = -1.0;
     unsigned long long tick = 0;                  // the sim's tick last frame: a jump (a world loaded under it) settles again      // (the frames' own time, dt summed: the gap is play time, not the wall's)
 } g_as;
-long long milestone_sig() {
-    long long s = objective_serial();
+// (`silent`: the silent puzzles only -- solved, they save as any milestone does, but with no "Saved.": a silent puzzle says nothing,
+//  and the note would be a word about it; test_world's silent lamp puzzle on fdca4439)
+long long milestone_sig(bool silent) {
     const Catalog& cat = catalog();
-    for (int i = 0; i < cat.room_count; ++i)
-        if (const RoomState* r = room_state_idx(i)) s = s * 31 + (r->unlocked ? 17 : 0) + __builtin_popcount(unsigned(r->milestones));
+    long long s = 0;
+    if (!silent) {
+        s = objective_serial();
+        for (int i = 0; i < cat.room_count; ++i)
+            if (const RoomState* r = room_state_idx(i)) s = s * 31 + (r->unlocked ? 17 : 0) + __builtin_popcount(unsigned(r->milestones));
+    }
     if (const LibraryState* lib = library())
-        for (int i = 0; i < cat.puzzle_count; ++i) s += (u32(lib->solved_bits[i >> 5]) >> (i & 31) & 1u) ? (i + 1) * 7919LL : 0;
+        for (int i = 0; i < cat.puzzle_count; ++i)
+            if ((cat.puzzles[i].tier == TIER_SILENT) == silent) s += (u32(lib->solved_bits[i >> 5]) >> (i & 31) & 1u) ? (i + 1) * 7919LL : 0;
     return s;
 }
 void autosave_frame(float dt_ms, int pe) {
@@ -2135,7 +2143,7 @@ void autosave_frame(float dt_ms, int pe) {
     if (!can) {                                    // (what changes while it may not save is not saved later: it is looked at afresh)
         g_as.pending = g_as.forced = false;
         g_as.room = -1;
-        g_as.sig = -1;
+        g_as.sig = g_as.quiet_sig = -1;
         g_as.tree_was_open = g_upgrade_open;
         g_as.bought_at_open = g_upgrades_bought;
         g_as.settled_at_ms = -1.0;
@@ -2144,7 +2152,8 @@ void autosave_frame(float dt_ms, int pe) {
     if (g_as.settled_at_ms < 0.0) { g_as.settled_at_ms = now_ms + AUTOSAVE_SETTLE_MS; g_as.pending = g_as.forced = false; }
     if (now_ms < g_as.settled_at_ms) {                 // (settling: only looked at)
         g_as.room = room_idx_at(world_pos(pe));
-        g_as.sig = milestone_sig();
+        g_as.sig = milestone_sig(false);
+        g_as.quiet_sig = milestone_sig(true);
         g_as.tree_was_open = g_upgrade_open;
         g_as.bought_at_open = g_upgrades_bought;
         g_as.pending = g_as.forced = false;
@@ -2152,16 +2161,20 @@ void autosave_frame(float dt_ms, int pe) {
     }
     const int r = room_idx_at(world_pos(pe));
     if (r >= 0) { if (g_as.room >= 0 && r != g_as.room) g_as.pending = true; g_as.room = r; }
-    const long long sig = milestone_sig();
-    if (g_as.sig != -1 && sig != g_as.sig) g_as.forced = true;
+    const long long sig = milestone_sig(false), qsig = milestone_sig(true);
+    const bool loud = g_as.sig != -1 && sig != g_as.sig, hush = g_as.quiet_sig != -1 && qsig != g_as.quiet_sig;
+    if (loud || hush) { g_as.quiet = !g_as.forced && !g_as.pending && !loud; g_as.forced = true; }
     g_as.sig = sig;
+    g_as.quiet_sig = qsig;
     if (g_upgrade_open && !g_as.tree_was_open) g_as.bought_at_open = g_upgrades_bought;
     if (!g_upgrade_open && g_as.tree_was_open && g_upgrades_bought != g_as.bought_at_open) g_as.forced = true;
     g_as.tree_was_open = g_upgrade_open;
     if (!(g_as.forced || (g_as.pending && now_ms >= g_as.next_ok_ms))) return;
     g_as.pending = g_as.forced = false;
     g_as.next_ok_ms = now_ms + AUTOSAVE_GAP_MS;
-    if (!quick_save()) ++g_as.saves;               // ("Saved.", quietly; or why not, once)
+    const bool quiet = g_as.quiet;
+    g_as.quiet = false;
+    if (!quick_save(quiet)) ++g_as.saves;          // ("Saved.", quietly -- or nothing after a silent puzzle; or why not, once)
 }
 }  // namespace
 bool mm_frame(double now_ms, float dt) {
