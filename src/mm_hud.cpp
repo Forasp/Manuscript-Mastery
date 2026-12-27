@@ -1919,7 +1919,10 @@ void hud_frame(int, HudState* h, float dt_ms) {
                             y += 28.f * D;
                             // the note, wrapped at a space to the names' column (measured as drawn; a font still loading measures
                             // as its fallback, near enough), a step in from its name
-                            const float NL = NAME_L + 14.f * D, avail = W - NL - 12.f;
+                            // (the words are drawn at least at the screen's text floor, so on a small screen they come out larger than
+                            //  authored: 1280x720 drew this note a quarter wider than it measured and past the card's edge. The width
+                            //  taken is the larger of the measured and an estimate from the drawn size, 0.45 em a character)
+                            const float NL = NAME_L + 14.f * D, avail = W - NL - 20.f, grow = hud_text_grow(cred, 17.f * D);   // (the card's parent: the title, the whole screen)
                             const char* p = note;
                             while (*p) {
                                 char seg[320];
@@ -1930,7 +1933,7 @@ void hud_frame(int, HudState* h, float dt_ms) {
                                     const int e = line(seg, NL, W, 24.f * D, 17.f * D, LO, "Cormorant", 500.f, 0);
                                     --used;                            // (measured, not yet kept)
                                     float w = e >= 0 ? game::world_ui_text_width(e) : 0.f;
-                                    if (w <= 0.f) w = 0.5f * 17.f * D * float(take);
+                                    w = std::fmax(w, 0.45f * 17.f * D * grow * float(take));
                                     if (w <= avail) break;
                                     int sp = take - 1;
                                     while (sp > 0 && p[sp] != ' ') --sp;
