@@ -133,6 +133,7 @@ def still_room(S, R, bays, slots, books, special):
         if n == 2:
             S.obj('The Still', S.at(pos, 0, sock('SM_Alembic', 'SOCKET_Receiver')), {'MMUse': {'use': 'still', 'kind': 1, 'radius': 0.7}},
                   parent=R.root)
+            R.still_at = pos
             S.decal('Alembic Crack', (pos[0], 0.9, pos[2] - 0.32), [-0.7071, 0, 0, 0.7071], 'MM_Decals_Multiply', 5, (0.25, 0.3, 0.5),
                     parent=R.root, reveal=1)
     # the lemon-juice writing on the plaster above the range (north wall), shown by the three fires
@@ -307,6 +308,13 @@ def place_extras(S, rooms, rng, floors):
         p = S.scatter(rng, SR, floors[SR.id], 1)[0]
         S.rigid_item(SR, name, f'still-room.herb-{herb}', 'SM_CandleBundle', {'mesh': 'SM_CandleBundle', 'tint_r': 0.5, 'tint_g': 0.9, 'tint_b': 0.4},
                      p, rng.uniform(0, 360), (0.06, 0.03, 0.12), 0.05, radius=0.12)
+    # THE LENS-SPIRIT, FOUND (the director, 2026-12-26: no findable thing is crafted): a stoppered flask at the cracked alembic's foot,
+    # toward the room (still-room.lens-spirit solves as it is taken up)
+    sa = getattr(SR, 'still_at', None)
+    if sa is not None:
+        S.rigid_item(SR, 'A Flask of Lens-Spirit', 'still-room.lens-spirit-flask', 'SM_OilJar',
+                     {'mesh': 'SM_OilJar', 'tint_r': 0.85, 'tint_g': 0.95, 'tint_b': 1.05},
+                     (sa[0] + 0.45, S.FLOOR_LIFT, sa[2] - 0.7), 0, (0.05, 0.08, 0.05), 0.3, radius=0.12)
     for letter, p in zip(sorted(BELL), S.scatter(rng, CC, floors[CC.id], 26)):
         S.rigid_item(CC, f'Letter-card {letter}', f'cipher-cabinet.card-{letter}', 'SM_CatalogueCard', {'mesh': 'SM_CatalogueCard'},
                      p, rng.uniform(0, 360), S.CARD, 0.01, radius=0.1, flat=True)

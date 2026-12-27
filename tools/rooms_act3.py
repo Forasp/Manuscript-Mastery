@@ -108,6 +108,7 @@ def hearth_hall(S, R, bays, slots, books, special):
     ox_, oy_, oz_ = sock('SM_Hearth_Great', 'SOCKET_Hob')
     S.obj('The Girdle', S.at(hpos, hyaw, (ox_, 0.9, oz_ - 0.4)), {'MMUse': {'use': 'girdle', 'kind': 1, 'radius': 1.4}}, parent=R.root)
     card(S, R, 'Bannocks on the Girdle', S.at(hpos, hyaw, (ox_ + 0.3, 0.95, oz_ - 0.35)), hyaw, False, tint=(1.3, 1.0, 0.6))
+    R.girdle_at = S.at(hpos, hyaw, (ox_ - 0.25, 0.95, oz_ - 0.35))     # (the bannocks, found there: place_extras)
     # the buttery: its shelves (art's stand-in, now the kit's drawer cabinet), the salt bin, the hook
     bpos, byaw = R.buttery = swap(S, R, 'SM_ThreadCabinet', 'SM_DrawerCabinet_1m', 'Buttery Shelves')
     R.piece('SM_SaltBin', 'Salt Bin', S.at(bpos, byaw, (1.3, 0, -0.3)), byaw,
@@ -228,6 +229,13 @@ def place_extras(S, rooms, rng, floors):
     for n, p in enumerate(spots[len(things):], 1):
         S.rigid_item(HH, 'A Feast Lamp', f'hearth-hall.feast-lamp-{n}', 'SM_OilLamp_Desk', {'mesh': 'SM_OilLamp_Desk'},
                      p, rng.uniform(0, 360), (0.06, 0.12, 0.06), 0.5, radius=0.12)
+    # THE BANNOCKS, FOUND ON THE GIRDLE (the director, 2026-12-26: no findable thing is crafted; hearth-hall.bannocks solves as they are
+    # taken up -- "a gift, not a key")
+    ga = getattr(HH, 'girdle_at', None)
+    if ga is not None:
+        S.rigid_item(HH, 'Bannocks', 'hearth-hall.bannock-round', 'SM_LeatherOffcut',
+                     {'mesh': 'SM_LeatherOffcut', 'tint_r': 1.3, 'tint_g': 1.0, 'tint_b': 0.6}, ga, 0,
+                     (0.09, 0.02, 0.09), 0.3, radius=0.15)   # (no draw from rng: every later placement keeps its place)
     # the buttery's stores, on the floor at its foot (round 41: laid for the 1.5 m thread cabinet's top, they stood 0.18 m
     # inside the 2.25 m drawer cabinet art put there instead -- a solid box, no shelf inside to hold them)
     sp, sy = HH.buttery

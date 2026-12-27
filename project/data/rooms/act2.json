@@ -304,6 +304,13 @@
       "kind": "letter-card",
       "name": "Letter-card J",
       "weight": 0.01
+    },
+    {
+      "id": "still-room.lens-spirit-flask",
+      "kind": "spirit",
+      "name": "A Flask of Lens-Spirit",
+      "weight": 0.3,
+      "text": "A stoppered flask, clear as a held breath. Somebody distilled it and never used it."
     }
   ],
   "uses": [
@@ -455,43 +462,7 @@
       ]
     }
   ],
-  "recipes": [
-    {
-      "id": "still-room.lens-spirit",
-      "name": "Lens-spirit",
-      "station": "still",
-      "needs": {
-        "all": [
-          {
-            "knows": "recipe-lens-spirit"
-          },
-          {
-            "flag": "alembic-mended"
-          },
-          {
-            "light": "Alembic Fire 2",
-            "is": "on"
-          },
-          {
-            "not": {
-              "flag": "lens-spirit"
-            }
-          }
-        ]
-      },
-      "refuse": "The still is cold, its alembic missing.\nHolt's recipe would say the rest.",
-      "cost": {
-        "pressed_flower": 2,
-        "salt": 1
-      },
-      "text": "Two pressed flowers and a measure of salt, heated slowly: a spirit that makes glass honest.",
-      "effects": [
-        {
-          "flag": "lens-spirit"
-        }
-      ]
-    }
-  ],
+  "recipes": [],
   "doors": [
     {
       "id": "keepers-quarters.loft-ladder",
@@ -699,9 +670,12 @@
       "prompt": "Three copper alembics on the range. The middle one is cracked.",
       "solved_text": "Lens-spirit, clear as a held breath.",
       "when": {
-        "flag": "lens-spirit"
+        "holding": "still-room.lens-spirit-flask"
       },
       "effects": [
+        {
+          "flag": "lens-spirit"
+        },
         {
           "grant": {
             "teja": 2

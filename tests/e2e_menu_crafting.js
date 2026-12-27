@@ -139,10 +139,10 @@ const PAD = () => {
     check(Math.hypot(went[0] - at[0], went[2] - at[2]) < 0.05, 'the keeper stands still under it');
     // ---- recipes: one learned, then all ----
     await key('KeyY', 12);
-    await carry(0, ['recipe-candle']); await key('KeyY', 15); await clickOn(/^Recipes$/);
-    const first = RECIPES.find(x => x.id === 'chandlery.candle');
+    await carry(0, ['recipe-mended-book']); await key('KeyY', 15); await clickOn(/^Recipes$/);
+    const first = RECIPES.find(x => x.id === 'bindery.mend');
     check(!!(await find(word(first.name))), 'a recipe learned is a row of its own');
-    check(!!(await find(/^Wax \d+ \/ \d+$/)), 'with what it takes, against what there is');
+    check(!!(await find(/^Paste \d+ \/ \d+$/)), 'with what it takes, against what there is');
     check(!!(await find(new RegExp('^' + (RECIPES.length - 1) + ' more recipes, not yet learned'))), 'the rest are a count');
     await unsaid('recipes', RECIPES.filter(x => x !== first).map(x => x.name));
     await shot('05_recipes_one');
@@ -153,7 +153,7 @@ const PAD = () => {
     // (a recipe told by a book read, or by a thing found, is not learned this way)
     const taught = RECIPES.filter(x => x.needs && !JSON.stringify(x.needs).includes('"read"'));
     const missing = []; for (const x of taught) if (!(await find(word(x.name.replace(/[.*+?]/g, '\\$&'))))) missing.push(x.name);
-    check(taught.length >= 4 && !missing.length, `the ${taught.length} recipes taught by a fact are rows`, missing.join(', '));
+    check(taught.length >= 2 && !missing.length, `the ${taught.length} recipes taught by a fact are rows`, missing.join(', '));
     check(!!(await find(new RegExp('^' + (RECIPES.length - taught.length) + ' more recipes, not yet learned'))), 'the others are still a count');
     await unsaid('recipes', RECIPES.filter(x => !taught.includes(x)).map(x => x.name));
     await shot('06_recipes_most'); await onScreen('recipes');

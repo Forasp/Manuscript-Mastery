@@ -189,6 +189,13 @@
       "name": "A Glass Blank",
       "weight": 0.2,
       "text": "An unground disc of good glass."
+    },
+    {
+      "id": "hearth-hall.bannock-round",
+      "kind": "food",
+      "name": "Bannocks",
+      "weight": 0.3,
+      "text": "Bannocks of bere meal, still warm on the girdle."
     }
   ],
   "uses": [
@@ -268,55 +275,6 @@
     }
   ],
   "recipes": [
-    {
-      "id": "hearth-hall.bannocks",
-      "name": "Bannocks",
-      "station": "girdle",
-      "inputs": [
-        {
-          "item": "hearth-hall.bere-meal"
-        },
-        {
-          "item": "hearth-hall.buttermilk"
-        }
-      ],
-      "consume": true,
-      "needs": {
-        "all": [
-          {
-            "flag": "hearth-lit"
-          },
-          {
-            "any": [
-              {
-                "read": "a-kitchen-book-of-the-northern-isles"
-              },
-              {
-                "read": "for-you-if-you-ever-eat"
-              }
-            ]
-          },
-          {
-            "not": {
-              "flag": "bannocks-baked"
-            }
-          }
-        ]
-      },
-      "refuse": "The girdle is cold, the hearth unlit.\nSomebody wrote down a recipe.",
-      "cost": {
-        "salt": 1
-      },
-      "text": "Bere meal, salt and buttermilk, on the girdle over a low fire: bannocks, the way somebody was taught at home.",
-      "effects": [
-        {
-          "flag": "bannocks-baked"
-        },
-        {
-          "activate": "Bannocks on the Girdle"
-        }
-      ]
-    },
     {
       "id": "lens-room.stratum-lens",
       "name": "A stratum lens",
@@ -619,9 +577,12 @@
       "prompt": "A card on the buttery hook, tied with green thread: a recipe, for you, if you ever eat.",
       "solved_text": "Bannocks, warm. Nothing in the satchel changes. It was a gift, not a key.",
       "when": {
-        "flag": "bannocks-baked"
+        "holding": "hearth-hall.bannock-round"
       },
       "effects": [
+        {
+          "flag": "bannocks-baked"
+        },
         {
           "grant": {
             "teja": 2
