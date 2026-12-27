@@ -15,8 +15,9 @@ standing in while the game's systems are built, and will be replaced.
 
 **If the game runs slowly or you want to report a bug:** open the game with
 `?details=1` at the end of its address (https://manuscriptmastery.app/?details=1).
-A report comes up over the game; press **Copy details** and paste it into an
-issue. Its **Graphics** line names the graphics card the browser gave the game,
+A report comes up over the game; press **Report on GitHub** to open a new issue
+with the report already filled in (you sign in to GitHub and say what happened),
+or press **Copy details** and paste it into an issue yourself. Its **Graphics** line names the graphics card the browser gave the game,
 the graphics setting it picked and why. It holds nothing personal, and **Keep
 playing** closes it. On a laptop with two graphics cards the browser may use the
 slower, built-in one: in Windows, Settings > System > Display > Graphics, choose

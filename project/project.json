@@ -198,7 +198,12 @@
   },
   "web": {
     "boot_sprites": ["title_keyart", "title_lockup"],
-    "turn_notice": "Turn your phone on its side to play."
+    "turn_notice": "Turn your phone on its side to play.",
+    "report": {
+      "url": "https://github.com/Forasp/Manuscript-Mastery/issues/new",
+      "template": "bug_report.yml",
+      "label": "Report on GitHub"
+    }
   },
   "heaps": {
     "persistent": 8,

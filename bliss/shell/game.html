@@ -63,7 +63,7 @@
     document.getElementById('loadnote').textContent = window.BLISS_GAME_TITLE;
   // the project's look for the shell's messages (project.json "web": { "theme" }), when the page
   // carries it; a dev-server page applies it once the published index is read
-  if (typeof BlissDiag !== 'undefined' && window.BLISS_WEB) BlissDiag.theme(window.BLISS_WEB.theme);
+  if (typeof BlissDiag !== 'undefined' && window.BLISS_WEB) { BlissDiag.theme(window.BLISS_WEB.theme); BlissDiag.reportTo(window.BLISS_WEB.report); }
   // the turn notice: in a shipped page from the first moment, on a dev server once the index is read (bootSprites)
   window.turnNotice = web => {
     const words = web && typeof web.turn_notice === 'string' ? web.turn_notice : '', n = document.getElementById('turnnote');
@@ -194,6 +194,7 @@ function webgpuGate() {
     if (gateFallback()) return new Promise(() => {});      // leaving: the boot goes no further
     const web = projectCfg('web') || {};
     if (web.theme && typeof BlissDiag !== 'undefined') BlissDiag.theme(web.theme);
+    if (typeof BlissDiag !== 'undefined' && BlissDiag.reportTo) BlissDiag.reportTo(web.report);   // (the report button: none without it)
     if (GL.backend !== 'webgl2' || !GPU_FALLBACK || projectCfg('lighting_model') !== 'advanced' ||
         web.require_webgpu === false || typeof BlissDiag === 'undefined') return;
     return new Promise(go => BlissDiag.show('nowebgpu', {

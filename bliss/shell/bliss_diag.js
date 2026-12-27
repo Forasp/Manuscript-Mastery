@@ -6,6 +6,8 @@
 //   * a "Copy details" button: the build, the browser and its version, the GPU, the renderer, the
 //     memory, and the last few hundred log lines. Scrubbed: no query strings (room codes), no
 //     e-mail addresses, nothing typed. Never sent anywhere: the player copies it;
+//   * with project.json "web": { "report" }, a button that opens a new issue on the project's tracker with the
+//     same report filled in (cut to fit a URL), the whole report on the clipboard too (reportLink);
 //   * fetchRetry: a fetch that retries a dropped or refused request with backoff;
 //   * in a release page (window.BLISS_SHIPPED, or ?diag=1), an uncaught error or rejected promise
 //     shows the error message instead of leaving a stopped game behind.
@@ -139,7 +141,13 @@
       try { await navigator.clipboard.writeText(text); said.textContent = 'Copied. Paste it into your report.'; }
       catch (e) { ta.value = text; ta.style.display = 'block'; ta.select(); said.textContent = 'Select all and copy the text below.'; }
     };
-    row.append(copy, said);
+    row.append(copy);
+    if (reportCfg) {                                     // (project.json "web": { "report" }: none, no button)
+      const rep = document.createElement('button'); rep.textContent = reportCfg.label || 'Report a bug'; rep.dataset.action = 'report';
+      rep.onclick = () => report(kind === 'details' ? '' : 'Bug: ' + (o.title || 'Something went wrong'), ta, said);
+      row.appendChild(rep);
+    }
+    row.appendChild(said);
     box.append(row, ta);
     el.appendChild(box);
     document.body.appendChild(el);
@@ -149,6 +157,58 @@
   }
   function hide() { if (shown) { shown.el.remove(); shown = null; } }
   const reload = { id: 'reload', label: 'Reload', primary: true, run: () => location.reload() };
+  // ---- A REPORT TO THE PROJECT'S TRACKER (project.json "web": { "report": { "url", "template", "label" } }) ----
+  // A link to a new issue, its form's `details` field filled from the query (as GitHub's issue forms are), opened in a
+  // new tab: the player signs in there, says what happened and submits. Nothing is sent from here, and the link holds
+  // nothing Copy details doesn't (the same scrubbed report). A URL past about 8 KB is refused, so the report is cut to
+  // REPORT_MAX characters encoded: the header and the errors whole, then the log from its newest line back, and a line
+  // saying how many were left out. The whole report goes on the clipboard at the same moment.
+  const REPORT_MAX = 6000;
+  let reportCfg = null;
+  function reportTo(cfg) {
+    reportCfg = cfg && typeof cfg === 'object' && typeof cfg.url === 'string' && /^https:\/\//.test(cfg.url) ? cfg : null;
+  }
+  function reportLink(title, text) {
+    if (!reportCfg) return null;
+    const full = text === undefined ? details() : String(text);
+    const u = reportCfg.url;
+    const base = u + (u.includes('?') ? '&' : '?') + (reportCfg.template ? 'template=' + encodeURIComponent(reportCfg.template) + '&' : '') +
+                 (title ? 'title=' + encodeURIComponent(title) + '&' : '') + 'details=';
+    const at = full.indexOf('\nLog (last ');
+    let head = at < 0 ? full : full.slice(0, at);
+    const log = at < 0 ? [] : full.slice(at + 1).split('\n').slice(1);
+    const enc = x => encodeURIComponent(x).length;
+    const tail = n => '\n\n(' + n + ' older log lines left out here; the full report is on the clipboard)';
+    let room = REPORT_MAX - base.length - enc(tail(log.length)) - enc('\n\nLog (newest 000 of 000 lines):');
+    while (head.length && enc(head) > room) head = head.slice(0, Math.floor(head.length * 0.9));   // (only ten long errors do this)
+    room -= enc(head);
+    const kept = [];
+    for (let i = log.length - 1; i >= 0; i--) {
+      const c = enc('\n' + log[i]);
+      if (c > room) break;
+      room -= c; kept.unshift(log[i]);
+    }
+    let body = head;
+    if (log.length) {
+      body += '\n\nLog (newest ' + kept.length + ' of ' + log.length + ' lines):' + (kept.length ? '\n' + kept.join('\n') : '');
+      if (kept.length < log.length) body += tail(log.length - kept.length);
+    }
+    return base + encodeURIComponent(body);
+  }
+  // open the link (from a message's button, or from the game: BlissDiag.report() with no message up)
+  function report(title, ta, said) {
+    if (!reportCfg) return false;
+    const text = details(), url = reportLink(title || '', text);
+    try { const c = navigator.clipboard && navigator.clipboard.writeText(text); if (c && c.catch) c.catch(() => {}); } catch (e) { /* refused */ }
+    let w = null;
+    try { w = global.open(url, '_blank'); } catch (e) { w = null; }
+    if (w) { try { w.opener = null; } catch (e) { /* cross-origin already */ } }
+    if (said) said.textContent = w ? 'The report opens in a new tab. The full report is on your clipboard too.'
+                                   : 'The new tab was blocked. Open the address below to report it.';
+    if (!w && ta) { ta.value = url; ta.style.display = 'block'; ta.select(); }
+    note('warn', ['[diag] report link opened: ' + (w ? 'yes' : 'blocked') + ', ' + url.length + ' characters']);
+    return !!w;
+  }
   // THE PROJECT'S LOOK: project.json "web": { "theme": { "background", "text", "accent", "backdrop", "font" } }
   function theme(t) {
     if (!t || typeof t !== 'object') return;
@@ -608,7 +668,7 @@
   }
 
   global.BlissDiag = {
-    show, hide, fatal, details, fetchRetry, theme, record, reload, cache, mem, appMemory,
+    show, hide, fatal, details, fetchRetry, theme, record, reload, cache, mem, appMemory, reportTo, reportLink, report,
     get shown() { return shown ? shown.kind : null; },
     setGpu(info) { facts.gpu = info; },
     setBackend(b) { facts.backend = b; },
