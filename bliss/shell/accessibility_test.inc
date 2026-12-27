@@ -54,6 +54,13 @@ static int accessibility_test() {
     if (bliss_captions_y() < 0.97f) return fail("world_captions_band did not move the band");
     world_captions_band(0.f);
     if (bliss_captions_y() != band) return fail("world_captions_band(0) did not give the project's band back");
+    if (bliss_captions_top() != 0.f) return fail("a caption top was set before any was asked for");
+    world_captions_top(0.3f);
+    if (bliss_captions_top() < 0.299f || bliss_captions_top() > 0.301f) return fail("world_captions_top did not set the top");
+    world_captions_top(5.f);
+    if (bliss_captions_top() > 0.9f) return fail("world_captions_top was not held under 0.9");
+    world_captions_top(0.f);
+    if (bliss_captions_top() != 0.f) return fail("world_captions_top(0) did not give the project's back");
     const int id = world_caption("[a hum, steady]", CAPTION_KEY, 20000, -1);
     world_caption_end(id);
     for (int k = 0; k < 30; ++k) bliss_frame(16.0);
