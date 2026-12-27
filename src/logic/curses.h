@@ -53,7 +53,8 @@ enum CurseTrigger : uint8_t {
 enum CurseRemedy : uint8_t {
     RM_NONE = 0,      // runs its course (a duration) or lasts while its trigger holds
     RM_SHELVE,        // correct placement breaks it
-    RM_WARD,          // only a ward (crafted) breaks it — not yet implemented: data may say so
+    RM_WARD,          // a counter breaks it (a spell, or a thing carried in the bag: CurseDef::counter); there are no crafted wards
+                      // (the director, 2026-12-26). "ward" and "mend" in the data read as this
 };
 
 struct CurseDef {

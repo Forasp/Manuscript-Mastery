@@ -101,7 +101,7 @@ upgrades:
   gleam.breadth: { effect: "Reach 50 ft: across the room", card: "reach | 50 ft | 30 ft | 50 ft" }
   gleam.major: { effect: "The glow shows through shelves", card: "star | A glow that shows through shelves" }
   sift.reach: { effect: "Reach 50 ft", card: "reach | 50 ft | 35 ft | 50 ft" }
-  sift.ease: { effect: "No chalk needed (3 teja)", card: "ease | No chalk | 3 teja + 1 chalk | 3 teja" }
+  sift.ease: { effect: "Costs 2 teja", card: "ease | Lighter | 3 teja | 2 teja" }
   sift.breadth: { effect: "Reach 80 ft: the whole room", card: "reach | 80 ft | 50 ft | 80 ft" }
   sift.major: { effect: "Shows each stray’s home by its band colour", card: "star | Each home by its band colour" }
   gather.reach: { effect: "Reach 20 ft", card: "reach | 20 ft | 15 ft | 20 ft" }
@@ -204,7 +204,6 @@ consumables:
   binding_thread: { name: "Binding Thread", line: "A hank of linen thread, for the press and for some workings." }
   wax: { name: "Wax", line: "A cake of beeswax." }
   salt: { name: "Salt", line: "A measure of coarse salt. Some workings want it." }
-  chalk: { name: "Chalk", line: "A stick of white chalk. Some workings want it." }
   paste: { name: "Paste", line: "A fingerful of binder’s paste." }
   leather: { name: "Leather", line: "A soft leather offcut, for patching." }
   wick: { name: "Wick", line: "A hank of wick, for dipping." }

@@ -3,7 +3,8 @@
 // One key space so every cost, reward and condition names an amount the same way:
 //   keys 0..7   the lore currency's facets ("wahyu" by default; PLAN leaves one-vs-facets open,
 //               so up to eight are supported and the data names them)
-//   keys 8..15  consumables (candle, lamp oil, ink, binding thread, wax, salt, chalk)
+//   keys 8..19  consumables (candle, lamp oil, ink, binding thread, wax, salt, -, paste, ...: the data names them; key 14 was
+//               chalk, cut 2026-12-26 and left unnamed, so later keys and older saves keep their places)
 //   key  16     renown
 // Integers, saturating, never negative. A spend is all-or-nothing.
 #pragma once

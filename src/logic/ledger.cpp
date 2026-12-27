@@ -23,7 +23,8 @@ bool Amounts::add(int k, int32_t a) {
 void ledger_default_names(LedgerNames& n) {
     std::memset(&n, 0, sizeof(n));
     std::snprintf(n.name[LK_ASPECT0], sizeof(n.name[0]), "wahyu");
-    static const char* const CONS[9] = { "candle", "lamp_oil", "ink", "binding_thread", "wax", "salt", "chalk", "paste", "leather" };
+    // (key 14 was chalk: cut, 2026-12-26. Its key stays, unnamed, so the keys after it and every older save keep their places)
+    static const char* const CONS[9] = { "candle", "lamp_oil", "ink", "binding_thread", "wax", "salt", "", "paste", "leather" };
     for (int i = 0; i < 9; ++i) std::snprintf(n.name[LK_CONSUMABLE0 + i], sizeof(n.name[0]), "%s", CONS[i]);
     std::snprintf(n.name[LK_RENOWN], sizeof(n.name[0]), "renown");
     n.aspects = 1;

@@ -450,8 +450,7 @@
    ],
    "effect": "sift",
    "cost": {
-    "teja": 3,
-    "chalk": 1
+    "teja": 3
    },
    "range": 10,
    "duration_ticks": 300,
@@ -471,7 +470,7 @@
     },
     {
      "id": "sift.ease",
-     "name": "Without chalk",
+     "name": "Lighter",
      "requires": [
       "sift.reach"
      ],
@@ -480,7 +479,7 @@
      },
      "set": {
       "cost": {
-       "teja": 3
+       "teja": 2
       }
      }
     },
