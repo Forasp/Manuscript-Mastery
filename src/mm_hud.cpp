@@ -1856,12 +1856,20 @@ void hud_frame(int, HudState* h, float dt_ms) {
             }
             // (laid out again whenever the card's width on screen changes: done once with the title's other words, the wrap
             //  was fitted to the first layout's size and kept after a resize, so 1280x720 drew a note past the card's edge)
-            static float cred_w = -1.f;
+            //  and again when the text floor changes: the small-screen floor is set after this in the same frame (mm_play_moments),
+            //  so the layout at a new width saw the old floor, grew nothing, and was never redone)
+            static float cred_w = -1.f, cred_fl = -1.f;
             static int cred_for = -1;                       // (and once for each title: a scene loaded again finds new nodes)
             float crr[4];
             const float cred_now = cred >= 0 && game::world_ui_rect(cred, crr) ? crr[2] : 0.f;
-            if (cred_now != cred_w || cred_for != cred_body) {
+#if defined(MM_HAVE_TEXT_FLOOR)
+            const float fl_now = std::fmax(game::world_ui_min_text_floor(), game::world_ui_min_text_px());
+#else
+            const float fl_now = 0.f;
+#endif
+            if (cred_now != cred_w || fl_now != cred_fl || cred_for != cred_body) {
             cred_w = cred_now;
+            cred_fl = fl_now;
             cred_for = cred_body;
             // THE CREDITS (writing's credits): the title; each role, its heading to the left and its names beside it; the special
             // thanks, each name with its note under it, smaller and dimmer, wrapped; the closing line. Laid out here in nodes of
@@ -1944,7 +1952,7 @@ void hud_frame(int, HudState* h, float dt_ms) {
                         }
 #endif
                         const float NL = NAME_L + 14.f * D, avail = W - NL - 20.f;
-                        if (i == 0) std::printf("[credits] laid out for a card %.0f px wide: the notes' text grown x%.2f, %.0f units a line\n", cred_w, grow, avail);
+                        if (i == 0) std::printf("[credits] laid out for a card %.0f px wide, text floor %.0f px: the notes' text grown x%.2f, %.0f units a line\n", cred_w, cred_fl, grow, avail);
                         const char* p = note;
                         while (*p) {
                             char seg[320];
