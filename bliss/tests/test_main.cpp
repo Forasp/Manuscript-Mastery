@@ -554,18 +554,18 @@ static void test_save_file() {
     // a save-shaped payload: records that repeat, and some noise
     std::vector<u8> pay;
     for (int i = 0; i < 6000; ++i) { pay.push_back(u8(i % 7)); pay.push_back(u8((i * 37) >> 3)); pay.push_back(0); pay.push_back(0); }
-    const std::vector<u8> f = save_file_encode(pay.data(), pay.size(), "mm", "Chapter 3 \xc2\xb7 12 h 04 m", 1764000000000ull);
+    const std::vector<u8> f = save_file_encode(pay.data(), pay.size(), "demo", "Chapter 3 \xc2\xb7 12 h 04 m", 1764000000000ull);
     SaveFileInfo info; std::vector<u8> back;
     CHECK(save_file_decode(f.data(), f.size(), &info, &back) == SAVEF_OK && back == pay);
-    CHECK(info.packed && f.size() < pay.size() && info.game == "mm" && info.label == "Chapter 3 \xc2\xb7 12 h 04 m");
+    CHECK(info.packed && f.size() < pay.size() && info.game == "demo" && info.label == "Chapter 3 \xc2\xb7 12 h 04 m");
     CHECK(info.saved_at_ms == 1764000000000ull && info.raw_len == pay.size() && info.version == SAVE_FILE_VERSION);
-    CHECK(save_file_encode(pay.data(), pay.size(), "mm", "Chapter 3 \xc2\xb7 12 h 04 m", 1764000000000ull) == f);   // deterministic
+    CHECK(save_file_encode(pay.data(), pay.size(), "demo", "Chapter 3 \xc2\xb7 12 h 04 m", 1764000000000ull) == f);   // deterministic
     // incompressible bytes are stored, not packed
     std::vector<u8> noise(2000); u32 x = 12345; for (auto& b : noise) { x = x * 1103515245u + 12345u; b = u8(x >> 24); }
     const std::vector<u8> g = save_file_encode(noise.data(), noise.size(), "", "", 0);
     CHECK(save_file_decode(g.data(), g.size(), &info, &back) == SAVEF_OK && back == noise && !info.packed);
     // tiny and empty
-    const std::vector<u8> e = save_file_encode(nullptr, 0, "mm", "", 0);
+    const std::vector<u8> e = save_file_encode(nullptr, 0, "demo", "", 0);
     CHECK(save_file_decode(e.data(), e.size(), &info, &back) == SAVEF_OK && back.empty());
     // every single flipped bit of the packed file is caught (the magic's flips: not a save)
     int caught = 0, total = 0;
@@ -588,7 +588,7 @@ static void test_save_file() {
     CHECK(save_file_decode(nv.data(), nv.size(), nullptr, nullptr) == SAVEF_NEWER);
     // another game's
     save_file_decode(f.data(), f.size(), &info, nullptr);
-    CHECK(save_check_game(info, "mm") == SAVEF_OK && save_check_game(info, "other") == SAVEF_OTHER_GAME && save_check_game(info, "") == SAVEF_OK);
+    CHECK(save_check_game(info, "demo") == SAVEF_OK && save_check_game(info, "other") == SAVEF_OTHER_GAME && save_check_game(info, "") == SAVEF_OK);
     CHECK(std::strstr(save_file_error_text(SAVEF_OTHER_GAME), "different game") != nullptr);
 }
 
@@ -2576,17 +2576,17 @@ static void test_rich_icon() {
     TEST("rich text: <icon=NAME scale= tint=> is an inline sprite: U+FFFC in the plain text, its own fragment, a square of the size in force");
     RichBase b; b.size = 10.f;                      // fixed_measure: 5 px per byte
     RichLayout L;
-    rich_layout("Spend <icon=icon_res_pamor> pamor and <size=20><icon=\"icon res teja\" scale=1.5 tint=0></size>teja",
+    rich_layout("Spend <icon=icon_res_gold> gold and <size=20><icon=\"icon res silver\" scale=1.5 tint=0></size>silver",
                 b, 1000.f, 1000.f, nullptr, fixed_measure, nullptr, L);
-    CHECK(L.plain == "Spend \xEF\xBF\xBC pamor and \xEF\xBF\xBCteja");
+    CHECK(L.plain == "Spend \xEF\xBF\xBC gold and \xEF\xBF\xBCsilver");
     CHECK(L.icons.size() == 2);
     const RichIcon* a = L.icons.size() > 0 ? &L.icons[0] : nullptr;
     const RichIcon* c = L.icons.size() > 1 ? &L.icons[1] : nullptr;
-    CHECK(a && a->name == "icon_res_pamor" && a->scale == 1.f && a->tint && a->byte == 6);
-    CHECK(c && c->name == "icon res teja" && c->scale == 1.5f && !c->tint);
+    CHECK(a && a->name == "icon_res_gold" && a->scale == 1.f && a->tint && a->byte == 6);
+    CHECK(c && c->name == "icon res silver" && c->scale == 1.5f && !c->tint);
     CHECK(L.icon_at(6) == a && !L.icon_at(7));
     int icons = 0;
-    float ax = -1, aw = -1, pamor_x = -1, cw = -1;
+    float ax = -1, aw = -1, gold_x = -1, cw = -1;
     for (const RichFrag& f : L.frags) {
         if (f.flags & RICH_FRAG_ICON) {
             ++icons;
@@ -2594,12 +2594,12 @@ static void test_rich_icon() {
             if (f.start == 6) { ax = f.x; aw = f.w; }
             else cw = f.w;
         }
-        if (frag_text(L, f).find("pamor") != std::string::npos) pamor_x = f.x;
+        if (frag_text(L, f).find("gold") != std::string::npos) gold_x = f.x;
     }
     CHECK(icons == 2);
     CHECK(std::fabs(aw - 10.f) < 0.01f);            // a square the size in force (10 px), not three bytes of text
     CHECK(std::fabs(cw - 30.f) < 0.01f);            // scale 1.5 x size 20
-    CHECK(ax > 0.f && pamor_x > ax + aw);           // the text after it runs on past it (a space between)
+    CHECK(ax > 0.f && gold_x > ax + aw);           // the text after it runs on past it (a space between)
     // a taller icon makes its line taller: the next line drops further than a plain line would
     RichLayout T, U;
     b.align = RICH_LEFT;
