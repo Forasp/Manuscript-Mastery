@@ -2779,6 +2779,14 @@ canvas.addEventListener('pointermove', e => {
   // the cursor always: a mouse that travels is what takes the touch controls away
   Module._bliss_input_move(e.offsetX, e.offsetY);
 });
+// The pointer leaving the canvas ends the UI's hover (a link's underline and the pointer cursor with it): no move comes
+// after the last one inside, so the hover stayed where the pointer left. Not while a button is held (a drag that runs off
+// the edge keeps its widget) nor under a lock (the cursor is not there).
+canvas.addEventListener('pointerleave', e => {
+  if (!engineReady || e.pointerType === 'touch' || e.buttons || plockHeld()) return;
+  Module._bliss_ui_pointer_move(-1e5, -1e5);
+  uiLinkCursor();
+});
 canvas.addEventListener('pointerup', e => {
   if (!engineReady) return;
   if (e.pointerType === 'touch') { touchUp(e, false); return; }
