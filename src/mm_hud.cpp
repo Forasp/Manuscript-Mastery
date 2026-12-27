@@ -1066,7 +1066,7 @@ void hud_frame(int, HudState* h, float dt_ms) {
         // book in hand and the cursed books in the satchel (it counts as held), by writing's label for the kind
         {
             static const char* const KIND_KEY[CK_KIND_COUNT] = { "", "flees", "heavy", "darkens", "repels", "", "", "", "grants",
-                                                                 "possesses", "scatters", "attracts", "whispers", "auto-sort", "", "" };
+                                                                 "possesses", "scatters", "attracts", "whispers", "auto-sort" };
             auto curse_of = [&](int item) {
                 const ItemState* it = state_of<ItemState>(T.item, item);
                 if (!it || it->cat < 0 || catalog().items[it->cat].curse < 0) return;
