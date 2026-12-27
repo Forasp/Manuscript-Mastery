@@ -217,7 +217,7 @@ const W = { timeout: 180000 };                         // (the re-cut house, ~15
             if (after === before) r.ok(`...and nothing was saved (${after})`);
             else r.fail(`...but this page saved: before ${before}, after ${after}`);
             await J2.keyboard.press('Digit5');                    // the 5 key: the player's own save
-            if (await game.waitHud(J2, /librarian's/, 10)) r.ok('the 5 key: the refusal line (this house was the librarian\'s)');
+            if (await game.waitHud(J2, /Only the librarian keeps the save/, 10)) r.ok('the 5 key: the joiner\'s refusal line');
             else r.fail(`the 5 key: no refusal line; the HUD says ${JSON.stringify((await game.hud(J2)).filter(s => /sav/i.test(s)))}`);
             if (await kept() === before) r.ok('...and still nothing saved');
             else r.fail('the 5 key saved the librarian\'s house on the second joiner\'s page');
