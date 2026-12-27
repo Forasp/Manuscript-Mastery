@@ -1922,7 +1922,18 @@ void hud_frame(int, HudState* h, float dt_ms) {
                             // (the words are drawn at least at the screen's text floor, so on a small screen they come out larger than
                             //  authored: 1280x720 drew this note a quarter wider than it measured and past the card's edge. The width
                             //  taken is the larger of the measured and an estimate from the drawn size, 0.45 em a character)
-                            const float NL = NAME_L + 14.f * D, avail = W - NL - 20.f, grow = hud_text_grow(cred, 17.f * D);   // (the card's parent: the title, the whole screen)
+                            //  The floor is in CSS px on screen; the card's own rect gives this screen's scale (CSS px per design unit):
+                            //  the title's full-screen parent gave none, and the first fix grew nothing)
+                            float grow = 1.f;
+#if defined(MM_HAVE_TEXT_FLOOR)
+                            {
+                                float rr[4];
+                                const float fl = std::fmax(game::world_ui_min_text_floor(), game::world_ui_min_text_px());
+                                if (fl > 0.f && cred >= 0 && game::world_ui_rect(cred, rr) && rr[2] > 0.f)
+                                    grow = std::fmax(1.f, fl / (17.f * D * rr[2] / (760.f * D)));   // (the card: 760 design units wide, the scene's)
+                            }
+#endif
+                            const float NL = NAME_L + 14.f * D, avail = W - NL - 20.f;
                             const char* p = note;
                             while (*p) {
                                 char seg[320];
