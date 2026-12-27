@@ -61,6 +61,8 @@ jobs:
         run: build\native\bliss\bliss_tests.exe
       - name: "Reaction Mass's text whole and in order (every word, no volume ending mid-sentence)"
         run: python tests/test_reaction_mass_text.py
+      - name: The report link (the details report in a new issue, scrubbed, under a URL's limit)
+        run: node bliss/tests/report_link_test.js
       - name: Smoke run (engine + game compiled in)
         run: build\native\bliss\bliss_smoke.exe
       - name: No abort dialogs (--abort-test must exit 3)
