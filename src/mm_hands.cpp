@@ -953,6 +953,18 @@ static int wants_shelved(int root) {
 // WHY IT IS SHUT ("Locked." told nobody anything), the first of: writing's own line for the door (messages `door.<id>`); what opening it
 // wants (the action's refusal); the puzzle whose place the door itself is -- with, off Hard, how many volumes of the book it waits for are
 // still missing. "Locked." only where nothing is written
+// THE RENOWN STILL WANTING (the director, 2026-12-26: a locked renown door says "Need [X] more Renown to open.", none of "it does
+// not know you yet"): what its condition asks of renown, at its root or under an all-of, less what the house has; 0 when that is met
+int renown_short(int root) {
+    const CondPool& P = catalog().conds;
+    if (root < 0 || root >= P.node_count) return 0;
+    const CondNode& n = P.nodes[root];
+    if (n.op == C_LEDGER && n.a == LK_RENOWN) return std::max(0, int(n.b - ledger_balance(LK_RENOWN)));
+    if (n.op != C_ALL) return 0;
+    int most = 0;
+    for (int k = 0; k < n.kid_count; ++k) most = std::max(most, renown_short(P.kids[n.first_kid + k]));
+    return most;
+}
 const char* door_reason(int target, char* out, size_t cap) {
     out[0] = 0;
     DoorState* d = state_of<DoorState>(T.door, target);
@@ -966,7 +978,13 @@ const char* door_reason(int target, char* out, size_t cap) {
     if (const char* own = cat.message_text(id, ""); *own) { std::snprintf(out, cap, "%s", own); return out; }
     std::snprintf(id, sizeof(id), "open:%s", dd.id);
     const int ai = cat.find_action_hash(fact_hash(id));
-    if (ai >= 0 && cat.actions[ai].refuse[0] && !needs_hold(cat.actions[ai])) { std::snprintf(out, cap, "%s", cat.actions[ai].refuse); return out; }
+    if (ai >= 0 && !needs_hold(cat.actions[ai])) {
+        if (const int x = renown_short(cat.actions[ai].needs); x > 0) {
+            std::snprintf(out, cap, "Need %d more Renown to open.", x);   // (the director's words)
+            return out;
+        }
+        if (cat.actions[ai].refuse[0]) { std::snprintf(out, cap, "%s", cat.actions[ai].refuse); return out; }
+    }
     const LibraryState* lib = library();
     for (int i = 0; i < cat.puzzle_count; ++i) {
         const PuzzleDef& pz = cat.puzzles[i];

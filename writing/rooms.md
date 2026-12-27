@@ -78,75 +78,61 @@ doors:
 
 ## Puzzle ids (machine-readable)
 
-The puzzle ids the room design names; writing/tools/validate_books.py checks books against them.
+The puzzle ids built in the game's room data (`project/data/rooms/*.json` "puzzles"; the graybox's `gb.*` test puzzles left out).
+writing/tools/validate_books.py checks a book's `puzzles` against the ids in this file.
 
 - `ash-stack.bank`
 - `ash-stack.cooling`
+- `ash-stack.salt-north`
+- `ash-stack.salt-south`
 - `ash-stack.the-cool-letter`
-- `automaton-workshop.clock-wall`
 - `automaton-workshop.impossible-hour`
 - `automaton-workshop.returns-model`
 - `bindery.five-threads`
 - `bindery.hidden-niche`
 - `bindery.press`
 - `bindery.satchel`
-- `bindery.wen-1`
+- `bindery.skylight`
 - `catalogue-hall.both-names`
 - `catalogue-hall.circle`
-- `catalogue-hall.circle-centre`
 - `catalogue-hall.reassemble`
 - `cellar-archive.can-filled`
 - `cellar-archive.chest-117`
 - `cellar-archive.flooded-aisle`
 - `cellar-archive.high-window`
-- `cellar-archive.iron-door-plate`
-- `cellar-archive.pump-housing`
-- `cellar-archive.water-can`
 - `chandlery.dipping-rack`
 - `chandlery.four-flames`
 - `chandlery.good-spares`
-- `chandlery.mould-shelf`
-- `chandlery.rack-board`
+- `chandlery.hearth`
 - `chapel-of-rites.candles`
 - `chapel-of-rites.rite-for-the-missing`
 - `chapel-of-rites.shrine`
-- `chronicle-stacks.chair-drawer`
+- `chronicle-stacks.lamps`
 - `chronicle-stacks.letters-in-order`
 - `chronicle-stacks.the-bundle`
 - `chronicle-stacks.the-cage`
-- `cipher-cabinet.desk`
 - `cipher-cabinet.jaladri-lock`
 - `cipher-cabinet.seventh-note`
 - `cipher-cabinet.twenty-six`
-- `class.div-class.div`
 - `counting-house.balance`
 - `counting-house.earliest-survey`
 - `counting-house.green-tallies`
-- `date.year`
 - `dream-gallery.blank-panel`
 - `dream-gallery.sleeping-lock`
 - `dream-gallery.the-woken`
-- `epilogue.md`
-- `facts.yaml`
 - `flett-shelves.by-year`
-- `flett-shelves.lectern`
 - `flett-shelves.the-lamp`
 - `hearth-hall.bannocks`
-- `hearth-hall.buttery-hook`
 - `hearth-hall.festival-table`
 - `hearth-hall.lay-the-hearth`
-- `keepers-bedroom.bedside-shelf`
-- `keepers-bedroom.door-frame`
+- `house.bridge`
+- `house.turning`
 - `keepers-bedroom.made`
 - `keepers-bedroom.wake-novel`
-- `keepers-bedroom.washstand`
 - `keepers-quarters.desk`
 - `keepers-quarters.kettle`
-- `keepers-quarters.kitchen-table`
 - `keepers-quarters.oilskin`
 - `keepers-quarters.sea-chest`
-- `keepers-quarters.study-wall`
-- `lead-stack.clerks-desk`
 - `lead-stack.level`
 - `lead-stack.margin-folio`
 - `lead-stack.release`
@@ -155,9 +141,7 @@ The puzzle ids the room design names; writing/tools/validate_books.py checks boo
 - `lens-room.quists-shelf`
 - `little-theatre.footlights`
 - `little-theatre.portraits`
-- `little-theatre.prompt-desk`
 - `little-theatre.stage-the-wake`
-- `lodestone-stack.desk`
 - `lodestone-stack.filings-door`
 - `lodestone-stack.the-hum`
 - `long-stair.seventh-step`
@@ -168,55 +152,86 @@ The puzzle ids the room design names; writing/tools/validate_books.py checks boo
 - `loop-stack.year-turns`
 - `map-gallery.drawer-four`
 - `map-gallery.globe-date`
-- `map-gallery.globe-plate`
 - `map-gallery.one-coast`
 - `memory-theatre.lost-speech`
 - `memory-theatre.pencil-card`
 - `memory-theatre.theatre-complete`
-- `memory-theatre.window-locus`
-- `music-room.dais-drawer`
 - `music-room.drowned-peal`
-- `music-room.gramophone-nook`
 - `music-room.key-rack`
 - `music-room.quiet-tune`
 - `orrery.set-the-arms`
 - `orrery.turning`
 - `orrery.under-the-sky`
-- `params.toward`
-- `reaction-mass.pedestal`
-- `reading-room.desk-window`
+- `reading-room.dusk-line`
 - `reading-room.gallery-reach`
+- `reading-room.hearth`
 - `reading-room.lamp-writing`
 - `reading-room.lectern-case`
 - `reading-room.passage`
-- `returns.chair`
-- `returns.door-slot`
 - `returns.hold-the-wheel`
-- `returns.ledger-stand`
+- `returns.last-beat`
+- `returns.offer-turn-together`
 - `returns.register-lock`
-- `returns.slot-ledge`
-- `returns.slot-plate`
+- `returns.together-beat`
 - `returns.turn-together`
 - `returns.write-back`
 - `scriptorium.damaged-key`
 - `scriptorium.four-inks`
 - `scriptorium.fourth-seat`
-- `scriptorium.ink-rack`
-- `set.index`
 - `still-room.keepers-drawers`
 - `still-room.lens-spirit`
 - `still-room.three-alembics`
-- `tablet-vault.arch-board`
 - `tablet-vault.cords`
-- `tablet-vault.end-tray`
 - `tablet-vault.lamp`
-- `tablet-vault.lamp-niche`
 - `tablet-vault.trays`
-- `vestibule.desk-lamp`
 - `vestibule.drop-wakes`
 - `vestibule.first-fresh-note`
-- `vestibule.letter-rack`
-- `vestibule.porters-coat`
 - `vestibule.primer-door`
-- `vestibule.register-1`
 - `vestibule.register-gap`
+- `vestibule.trapdoor-opens`
+
+## Places and props (machine-readable; not puzzles)
+
+Named places in the rooms that are not puzzles: a document's `home_slot` (a slot in the room scene, under its own object name),
+or a prop or fitting the room text names. None of them gates progress; the puzzles and objectives that use them are listed above
+or in facts.yaml.
+
+- `automaton-workshop.clock-wall` (home of `the-twelve-clocks`)
+- `bindery.wen-1`
+- `catalogue-hall.circle-centre` (home of `the-card-at-the-centre`)
+- `cellar-archive.iron-door-plate` (home of `the-iron-door-plates`)
+- `cellar-archive.pump-housing` (home of `the-sump-notice`)
+- `cellar-archive.water-can`
+- `chandlery.mould-shelf` (home of `the-good-spares-label`)
+- `chandlery.rack-board`
+- `chronicle-stacks.chair-drawer`
+- `cipher-cabinet.desk` (home of `the-seventh-sheet`)
+- `flett-shelves.lectern` (home of `the-record-of-the-eleventh-world`)
+- `hearth-hall.buttery-hook` (home of `for-you-if-you-ever-eat`)
+- `keepers-bedroom.bedside-shelf` (home of `the-furnishings-list`)
+- `keepers-bedroom.door-frame` (home of `the-keepers-room-card`)
+- `keepers-bedroom.washstand` (home of `aired-on-the-second`)
+- `keepers-quarters.kitchen-table` (home of `for-the-relief`)
+- `keepers-quarters.study-wall` (home of `the-study-chart`)
+- `lead-stack.clerks-desk` (home of `the-clerks-release`)
+- `little-theatre.prompt-desk` (home of `the-property-list`)
+- `lodestone-stack.desk` (home of `the-commissioners-minority-report`)
+- `map-gallery.globe-plate` (home of `the-great-globe-makers-plate`)
+- `memory-theatre.window-locus` (home of `where-id-put-you`)
+- `music-room.dais-drawer`
+- `music-room.gramophone-nook` (home of `the-test-pressing`)
+- `reaction-mass.pedestal` (home of `the-unfinished-shelves`)
+- `reading-room.desk-window`
+- `returns.chair` (home of `a-card-on-the-chair`)
+- `returns.door-slot` (home of `the-register-begun`)
+- `returns.ledger-stand` (home of `the-ledger-of-returns`)
+- `returns.slot-ledge` (home of `the-last-green-card`)
+- `returns.slot-plate` (home of `the-slot-plate`)
+- `scriptorium.ink-rack` (home of `the-four-inks-card`)
+- `tablet-vault.arch-board` (home of `the-tray-keepers-rule`)
+- `tablet-vault.end-tray` (home of `the-first-keepers-count`)
+- `tablet-vault.lamp-niche` (home of `the-longest-note`)
+- `vestibule.desk-lamp`
+- `vestibule.letter-rack` (home of `letter-of-appointment`)
+- `vestibule.porters-coat`
+- `vestibule.register-1`
