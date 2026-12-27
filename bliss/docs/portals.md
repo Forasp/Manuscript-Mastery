@@ -168,13 +168,13 @@ slot's `AudioListener`. A game does the same from its own frame code (AudioListe
   carried A → B (it becomes B's), the host's pet walking to it by game code and coming through the
   door beside it, every joiner tick hash equal to the host's. Ears and reverb zone follow the
   door, a small zone wins inside its box, a dormant room's one-shot is dropped.
-* `tests/e2e_rooms_coop.js` (player shell, three Edge pages): a published three-room scene; J1 goes
+* `tests/e2e_regions_coop.js` (player shell, three Edge pages): a published three-room scene; J1 goes
   A → B by game command and B → C by the engine command; each peer hears its own room and has its
   own reverb (B's authored impulse on J1); J2 drops in while B is dormant and finds B's clock where
   it stopped; the host's pet (Follower + TestPet) sits in the same place on all three pages; the
   host carries an item A → B and the pet comes through beside it on every peer; hashes equal and
   the tripwire silent throughout.
-* `tests/e2e_rooms_audio.js` (editor): rooms authored with editor ops; signal measured through a
+* `tests/e2e_regions_audio.js` (editor): rooms authored with editor ops; signal measured through a
   reverb slot; a door's crossfade sampled mid-fade (both slots partly up); B's authored impulse;
   a vault's zone inside B; an awake room the listener is not in stays inaudible; a dormant room's
   one-shot dropped; a live wet edit followed.

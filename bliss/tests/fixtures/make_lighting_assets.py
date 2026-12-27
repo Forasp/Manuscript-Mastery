@@ -14,7 +14,7 @@ Writes into tests/fixtures/projects/candlelit/assets/:
   brass.bmat                                 a metal, no maps (factors only)
   rune.bmat + rune_emissive.png              a glowing sigil (emissive map, strength 6)
   flame.bmat, wax.bmat                       a candle's flame (emissive, no map) and its stick
-  covers.bmat + cover_0..3.png              VARIANTS: four base maps, one per MeshRenderer.variant
+  faces.bmat + face_0..3.png              VARIANTS: four base maps, one per MeshRenderer.variant
 
 and tests/fixtures/assets/kit_piece.glb: a kit-style export (origin at the base, a scaled
 parent node, two materials, plus COL_ / _LOD1 / SOCKET_ nodes the importer must skip).
@@ -309,15 +309,15 @@ def main():
     bmat("probe", base_color=[0.8, 0.8, 0.8], normal_map="probe_normal.png", roughness=0.9)
     # VARIANTS: one material, four covers; MeshRenderer.variant picks one per object
     for k in range(4):
-        cover(k).save(os.path.join(OUT, f"cover_{k}.png"))
+        cover(k).save(os.path.join(OUT, f"face_{k}.png"))
     # per variant: a gilt frame on cover 1 (its ORM's metal channel), glowing bands on covers 2
     # and 3 (their emissive layers), coloured per variant by emissive_variants
     for k in range(4):
-        cover_orm(k).save(os.path.join(OUT, f"cover_{k}_orm.png"))
-        cover_glow(k).save(os.path.join(OUT, f"cover_{k}_emissive.png"))
-    bmat("covers", base_maps=[f"cover_{k}.png" for k in range(4)], roughness=0.7, wrap="clamp",
-         orm_maps=[f"cover_{k}_orm.png" for k in range(4)], metallic=1.0,
-         emissive_maps=[f"cover_{k}_emissive.png" for k in range(4)],
+        cover_orm(k).save(os.path.join(OUT, f"face_{k}_orm.png"))
+        cover_glow(k).save(os.path.join(OUT, f"face_{k}_emissive.png"))
+    bmat("faces", base_maps=[f"face_{k}.png" for k in range(4)], roughness=0.7, wrap="clamp",
+         orm_maps=[f"face_{k}_orm.png" for k in range(4)], metallic=1.0,
+         emissive_maps=[f"face_{k}_emissive.png" for k in range(4)],
          emissive_variants=[[0, 0, 0, 0], [0, 0, 0, 0], [1, 0.72, 0.3, 6], [0.45, 0.7, 1, 6]])
     # the kit piece's source (imported by e2e_lighting through /api/import_mesh, not here)
     with open(os.path.join(HERE, "assets", "kit_piece.glb"), "wb") as f:

@@ -44,7 +44,7 @@ const frames = (page, n) => page.evaluate(k => new Promise(r => {
   await page.goto(BASE + '/editor.html');
   await page.waitForSelector(`[data-open="${PROJECT}"]`, { timeout: 30000 });
   await page.click(`[data-open="${PROJECT}"]`);
-  await projectOpened(page, 'Reading Room');
+  await projectOpened(page, 'Lamp Room');
   await page.evaluate(() => loadServerScene('window_room.bscene'));
   await projectOpened(page, 'Window Room');
   const gpu = await page.evaluate(() => GL.backend === 'webgpu');

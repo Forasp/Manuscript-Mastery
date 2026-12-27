@@ -80,7 +80,7 @@ const frames = (page, n) => page.evaluate(k => new Promise(r => {
   await login(api);
 
   // ---- 1. an advanced project renders advanced ---------------------------------
-  await openProject(page, PROJECT, 'Reading Room');
+  await openProject(page, PROJECT, 'Lamp Room');
   await page.waitForFunction(() => GL.backend === 'webgpu' || GL.backend === 'webgl2', null, { timeout: 20000 });
   const backend = await page.evaluate(() => GL.backend);
   const gpu = backend === 'webgpu';
@@ -117,13 +117,13 @@ const frames = (page, n) => page.evaluate(k => new Promise(r => {
   if (L.slots !== 4) bad(`${L.slots} shadow slots handed out, budget 4 (25 lights ask)`); else ok('25 lights ask for shadows, 4 get cubes');
   if (L.flicker < 20) bad(`only ${L.flicker} lights flicker`); else ok(`${L.flicker} candles flicker on the wall clock`);
   if (gpu) {
-    const want = ['brass', 'covers', 'flame', 'lit_crate', 'probe', 'rune', 'stone', 'wax'];
+    const want = ['brass', 'faces', 'flame', 'lit_crate', 'probe', 'rune', 'stone', 'wax'];
     if (want.some(w => !L.mats.includes(w))) bad(`materials loaded: ${L.mats}`); else ok(`${want.length} materials loaded (${L.mats.join(', ')})`);
     // ---- 8. variants: one bucket, four layers, a variant per book ----
-    await page.waitForFunction(() => { const m = BlissWebGPU.material('covers');
+    await page.waitForFunction(() => { const m = BlissWebGPU.material('faces');
       return m && m.layers && m.layers.base === 4 && m.layers.orm === 4 && m.layers.emissive === 4; },
                                null, { timeout: 20000 }).catch(() => {});
-    const lay = await page.evaluate(() => BlissWebGPU.material('covers').layers);
+    const lay = await page.evaluate(() => BlissWebGPU.material('faces').layers);
     if (lay.base !== 4 || lay.orm !== 4 || lay.emissive !== 4 || lay.normal)
       bad(`covers layers ${JSON.stringify(lay)}, want base/orm/emissive 4 and a shared normal`);
     else ok('per-variant layers: base, ORM (gilt) and emissive (bands) are 4-layer arrays; the normal map is shared');
@@ -132,12 +132,12 @@ const frames = (page, n) => page.evaluate(k => new Promise(r => {
       const dl = Module._bliss_render_draw_list() >> 2, dm = Module._bliss_render_draw_materials() >> 2;
       const H = Module.HEAP32, F = Module.HEAPF32, ip = Module._bliss_render_instances() >> 2;
       const cmds = [];
-      for (let c = 0; c < H[dl]; c++) if (tableStr(H[dm + c]) === 'covers') {
+      for (let c = 0; c < H[dl]; c++) if (tableStr(H[dm + c]) === 'faces') {
         const first = H[dl + 2 + c * 3], count = H[dl + 3 + c * 3];
         const variants = []; for (let k = first; k < first + count; k++) variants.push(F[ip + k * Module._bliss_render_instance_floats() + 11] >> 1);
         cmds.push({ count, variants: variants.sort() });
       }
-      const m = BlissWebGPU.material('covers');
+      const m = BlissWebGPU.material('faces');
       return { cmds, layers: m && m.baseLayers, wrap: m && m.def.wrap };
     });
     if (V.cmds.length !== 1 || V.cmds[0].count !== 4 || V.cmds[0].variants.join() !== '0,1,2,3')
@@ -322,7 +322,7 @@ const frames = (page, n) => page.evaluate(k => new Promise(r => {
   if (!pub.ok || idx.lighting_model !== 'advanced' || !(idx.materials || []).includes('stone'))
     bad(`published index: ${JSON.stringify({ ok: pub.ok, m: idx.lighting_model, mats: idx.materials })}`);
   else ok(`publish: index says advanced and lists ${idx.materials.length} materials`);
-  const bld = await (await api.post(BASE + '/api/build', { data: { project: PROJECT, scene: 'reading_room.bscene' },
+  const bld = await (await api.post(BASE + '/api/build', { data: { project: PROJECT, scene: 'lamp_room.bscene' },
                                                           timeout: 300000 })).json().catch(e => ({ ok: false, log: e.message }));
   if (!bld.ok) console.log('  SKIP — /api/build: ' + String(bld.log || bld.error || '').split('\n')[0]);
   else {

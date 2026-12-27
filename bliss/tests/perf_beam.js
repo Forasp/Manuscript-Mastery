@@ -42,8 +42,8 @@ process.on('exit', () => scratch.cleanup());
   await projectOpened(page, 'Hall');
   await page.waitForFunction(() => GL.backend === 'webgpu' || GL.backend === 'webgl2', null, { timeout: 30000 });
   if (await page.evaluate(() => GL.backend) !== 'webgpu') { console.log('[perf_beam] no WebGPU; SKIP'); await browser.close(); process.exit(0); }
-  await page.waitForFunction(() => { const m = BlissWebGPU.material('hall_covers');
-    return m && m.layers && m.layers.base === 16 && meshIds.SM_Book_Octavo_LOD1 !== undefined; }, null, { timeout: 60000 }).catch(() => {});
+  await page.waitForFunction(() => { const m = BlissWebGPU.material('hall_faces');
+    return m && m.layers && m.layers.base === 16 && meshIds.SM_Slab_S_LOD1 !== undefined; }, null, { timeout: 60000 }).catch(() => {});
   const adapter = await page.evaluate(() => GL.adapterInfo || null);
   const d = AT.map((v, k) => v - EYE[k]), dist = Math.hypot(...d), f = d.map(x => x / dist);
   const cam = { target: AT, yaw: Math.atan2(f[0], f[2]), pitch: Math.asin(-f[1]), dist };

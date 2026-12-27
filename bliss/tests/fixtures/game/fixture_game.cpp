@@ -48,7 +48,7 @@
 //               RegionOccupant (it keeps the room it stands in awake) and has ears (an
 //               AudioListener, switched on only on its own peer: TestEars).
 //   portals     op 250 (mm/room-audio-coop): `entity` goes through the Portal `a`, carrying `b`
-//               (-1 none) — a portal teleport as a GAME command (e2e_rooms_coop). The engine's
+//               (-1 none) — a portal teleport as a GAME command (e2e_regions_coop). The engine's
 //               own command (world_cmd_portal) is the other road.
 //   TestPet     (hashed) a PET that follows its Follower leader (a cat, a companion):
 //               pads after it on the floor plane at `speed` until `stop` away, integer milli maths

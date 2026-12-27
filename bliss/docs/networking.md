@@ -426,7 +426,7 @@ handler calls `world_portal_traverse`. A late joiner's package carries dormant r
 a companion) is game simulation like any avatar — its own on_tick in fixed point, so it is the same
 on every peer and in every package — and a `Follower` component brings it through every door its
 leader takes (docs/portals.md ▸ Followers). `bliss_smoke` ▸ rooms x drop-in and
-`tests/e2e_rooms_coop.js`.
+`tests/e2e_regions_coop.js`.
 
 Everything a game keeps across a join must live in component state — the
 snapshot is the component state. A C++ static is invisible to it (it was

@@ -73,8 +73,8 @@
       <c n="ParticleEmitter" on="1000" rate="14000" lifetime="3500" speed="250" spread="8000" gravity="50" drag="600" turbulence="150" size="40" size_end="300" col_r="550" col_g="520" col_b="500" col_end_r="420" col_end_g="420" col_end_b="450" alpha="350" alpha_end="0" shape="0" extent="0" blend="0" lit="1000" max="64000" emissive="0"/>
     </o>
   </o>
-  <o name="Cursed Book" pos="-2000 150 3000" rot="0 0 0 1000" scale="1000">
-    <c n="MeshRenderer" mesh="crate" tint_r="1000" tint_g="1000" tint_b="1000" vis_scale="150" visible="1000" material="covers" cast_shadows="1000" variant="0"/>
+  <o name="Marked Slab" pos="-2000 150 3000" rot="0 0 0 1000" scale="1000">
+    <c n="MeshRenderer" mesh="crate" tint_r="1000" tint_g="1000" tint_b="1000" vis_scale="150" visible="1000" material="faces" cast_shadows="1000" variant="0"/>
   </o>
   <o name="Wisps" pos="-2000 400 3000" rot="0 0 0 1000" scale="1000">
     <c n="ParticleEmitter" on="1000" rate="18000" lifetime="2500" speed="400" spread="60000" gravity="100" drag="800" turbulence="500" size="80" size_end="20" col_r="450" col_g="200" col_b="750" col_end_r="100" col_end_g="600" col_end_b="500" alpha="900" alpha_end="0" shape="1000" extent="400" blend="1000" lit="0" max="128000" emissive="2000"/>
@@ -88,7 +88,7 @@
   <o name="Tea Stain" pos="1800 920 -3000" rot="0 0 0 1000" scale="1000">
     <c n="Decal" on="1000" material="" size_x="500" size_y="300" size_z="500" opacity="800" mode="0" variant="0" angle_fade="500" col_r="620" col_g="450" col_b="280"/>
   </o>
-  <o name="Fallen Page" pos="-1500 0 -1000" rot="0 296 0 955" scale="1000">
-    <c n="Decal" on="1000" material="covers" size_x="600" size_y="300" size_z="800" opacity="1000" mode="1000" variant="2000" angle_fade="500" col_r="1000" col_g="1000" col_b="1000"/>
+  <o name="Fallen Sheet" pos="-1500 0 -1000" rot="0 296 0 955" scale="1000">
+    <c n="Decal" on="1000" material="faces" size_x="600" size_y="300" size_z="800" opacity="1000" mode="1000" variant="2000" angle_fade="500" col_r="1000" col_g="1000" col_b="1000"/>
   </o>
 </scene>

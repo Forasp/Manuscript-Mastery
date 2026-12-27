@@ -36,8 +36,8 @@ function roomsScene() {
   let serial = 0;
   const ids = {};
   const o = (name, pos, comps, kids) => ({ name, pos, comps, kids: kids || [] });
-  const book = (name, pos) => o(name, pos, { MeshRenderer: { mesh: 'SM_Book_Octavo', tint_r: 1000, tint_g: 1000, tint_b: 1000,
-    vis_scale: 915, visible: 1000, material: 'hall_covers', cast_shadows: 1000, variant: 3000 } });
+  const book = (name, pos) => o(name, pos, { MeshRenderer: { mesh: 'SM_Slab_S', tint_r: 1000, tint_g: 1000, tint_b: 1000,
+    vis_scale: 915, visible: 1000, material: 'hall_faces', cast_shadows: 1000, variant: 3000 } });
   const lamp = (name, pos) => o(name, pos, { PointLight: { on: 1000, intensity: 1400, col_r: 1000, col_g: 680, col_b: 400,
     range: 6000, flicker: 0, flicker_speed: 0, shadows: 1000, bounce: 250 } });
   const env = (r, amb) => ({ sky_r: 420, sky_g: 300, sky_b: 260, sky_texture: '', sky_tint_r: 1000, sky_tint_g: 1000, sky_tint_b: 1000,

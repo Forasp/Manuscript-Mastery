@@ -157,7 +157,7 @@ async function checks(label, pg, full) {
   const done = code => { proj.cleanup(); Promise.all(browsers.map(b => b.close().catch(() => {}))).then(() => process.exit(code)); };
   try {
     fs.writeFileSync(path.join(proj.dir, 'assets', 'pale.bmat'), JSON.stringify({ bmat: 1, base_color: [0.85, 0.85, 0.85],
-      base_map: 'cover_0.png', roughness: 1, metallic: 0 }, null, 2) + '\n');
+      base_map: 'face_0.png', roughness: 1, metallic: 0 }, null, 2) + '\n');
     for (const f of fs.readdirSync(path.join(proj.dir, 'scenes'))) fs.rmSync(path.join(proj.dir, 'scenes', f));
     fs.writeFileSync(path.join(proj.dir, 'scenes', 'fx.bscene'), SCENE);
     const pjPath = path.join(proj.dir, 'project.json');

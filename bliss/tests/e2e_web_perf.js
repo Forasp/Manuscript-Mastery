@@ -32,7 +32,7 @@ function houseScene() {
     for (let b = 0; b < BOOKS; b++) {
       const x = -12000 + (b % PER_ROW) * 1000, z = -12000 + Math.floor(b / PER_ROW) * 1500;
       out.push(`    <o name="R${r} book ${b}" pos="${x} 1000 ${z}" rot="0 0 0 1000" scale="1000">`,
-               `      <c n="MeshRenderer" mesh="SM_Book_Octavo" tint_r="1000" tint_g="1000" tint_b="1000" vis_scale="915" visible="1000" material="hall_covers" cast_shadows="1000" variant="${(b % 4) * 1000}"/>`,
+               `      <c n="MeshRenderer" mesh="SM_Slab_S" tint_r="1000" tint_g="1000" tint_b="1000" vis_scale="915" visible="1000" material="hall_faces" cast_shadows="1000" variant="${(b % 4) * 1000}"/>`,
                '    </o>');
     }
     out.push('  </o>');

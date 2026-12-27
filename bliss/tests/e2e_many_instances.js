@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // BOOKS AT SCALE (2026-11-28, docs/lighting.md ▸ Small props at scale): 50,000 books in one awake hall, Edge.
 //
-//   BLISS_PORT=8312 node tests/e2e_books.js [--out results.json] [--frames 40]
+//   BLISS_PORT=8312 node tests/e2e_many_instances.js [--out results.json] [--frames 40]
 //
 // The bighall fixture (3,000 books) opened in an editor booted for a 50,000-book project's caps, then
 // 47,000 more books added in tall double-sided stacks down the hall. Every book is a MeshRenderer of one
@@ -68,7 +68,7 @@ function orbit(eye, at) {
     await page.goto(BASE + '/editor.html?project=' + encodeURIComponent(scratch.name));     // booted for its caps
     await projectOpened(page, 'Hall', 120000);
     if (await page.evaluate(() => GL.backend) !== 'webgpu') { console.log('[books] no WebGPU here; SKIP'); await browser.close(); process.exit(0); }
-    await page.waitForFunction(() => { const m = BlissWebGPU.material('hall_covers'); return m && m.layers && meshIds.SM_Book_Octavo_LOD1 !== undefined; },
+    await page.waitForFunction(() => { const m = BlissWebGPU.material('hall_faces'); return m && m.layers && meshIds.SM_Slab_S_LOD1 !== undefined; },
       null, { timeout: 60000 }).catch(() => {});
     await page.evaluate(() => { document.body.classList.add('gamemode'); Module._bliss_select_clear(); pollSelection(true);
       Module._bliss_set_authoring(0); resize();
@@ -116,7 +116,7 @@ function orbit(eye, at) {
     const made = await page.evaluate(more => {
       let seed = 20261128;
       const rnd = () => { seed = (seed * 1103515245 + 12345) >>> 0; return (seed >>> 8) / 16777216; };
-      const BOOKS = [['SM_Book_Octavo', 0.032, 0.55], ['SM_Book_Quarto', 0.05, 0.3], ['SM_Book_Folio', 0.07, 0.15]];
+      const BOOKS = [['SM_Slab_S', 0.032, 0.55], ['SM_Slab_M', 0.05, 0.3], ['SM_Slab_L', 0.07, 0.15]];
       const pick = () => { let r = rnd(); for (const b of BOOKS) { if (r < b[2]) return b; r -= b[2]; } return BOOKS[0]; };
       const ops = [{ op: 'object.create', name: 'Stacks', pos: [0, 0, 0], as: '$stacks' }];
       let n = 0, stack = 0;
@@ -129,7 +129,7 @@ function orbit(eye, at) {
           while (n < more) { const [m, th] = pick(); const s = 0.9 + 0.2 * rnd(), w = th * s;
             if (bx + w > 0.95) break;
             ops.push({ op: 'object.create', name: 'B' + n, pos: [bx + w / 2, 0.06 + sh * 0.34, face * 0.12],
-              components: { MeshRenderer: { mesh: m, material: 'hall_covers', variant: Math.floor(rnd() * 16), vis_scale: s } }, parent: tag });
+              components: { MeshRenderer: { mesh: m, material: 'hall_faces', variant: Math.floor(rnd() * 16), vis_scale: s } }, parent: tag });
             bx += w + 0.002; n++; }
         }
         stack++;
@@ -177,6 +177,6 @@ function orbit(eye, at) {
     if (errors.length) bad('page errors: ' + errors.slice(0, 3).join(' | ')); else ok('no page error');
   } catch (e) { bad(e.stack || String(e)); }
   finally { await browser.close(); if (OUTFILE) fs.writeFileSync(OUTFILE, JSON.stringify(out, null, 1)); }
-  console.log(failures ? `e2e_books: ${failures} FAILED` : 'e2e_books: all passed');
+  console.log(failures ? `e2e_many_instances: ${failures} FAILED` : 'e2e_many_instances: all passed');
   process.exit(failures ? 1 : 0);
 })();

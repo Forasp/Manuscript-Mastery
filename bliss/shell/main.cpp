@@ -9770,7 +9770,7 @@ static int scale_stress(bool budget) {
     // every body named, a collider, a dynamic RigidBody and the one body mesh with its cover variant
     auto build = [&](const char* scene, int nregions, int bodies, bool asleep) {
         scene_new(scene);
-        const i32 body_mesh = i32(g_table.add_str("SM_Book_Octavo"));
+        const i32 body_mesh = i32(g_table.add_str("SM_Slab_S"));
         for (int r = 0; r < nregions; ++r) {
             regions[r] = g_entities.create(EntityPool::ROOT);
             std::snprintf(nm, sizeof(nm), "Region %02d", r);
@@ -13882,7 +13882,7 @@ int main(int argc, char** argv) {
     // ---- ROOMS x DROP-IN (docs/portals.md): co-op across portal doors ---------------------
     // Three big rooms 250 m apart in ONE scene (docs/decisions.md ▸ Regions), joined by Portal doors. Only occupied
     // rooms are awake; a dormant room's clock stops where it was. The host is in A, a second
-    // player in B (two awake rooms; real peers in real browsers are e2e_rooms_coop's); the
+    // player in B (two awake rooms; real peers in real browsers are e2e_regions_coop's); the
     // second goes B -> C by the engine's portal command, from the stream; a late joiner arrives
     // while B is dormant; the host carries a book A -> B (the book changes room); the peer comes
     // back C -> B. The joiner must hash like the host at every tick and end on the host's world.

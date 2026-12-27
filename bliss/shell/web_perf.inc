@@ -56,7 +56,7 @@ static int web_perf() {
     auto build = [&]() {
         scene_new("Web perf house");
         books.clear(); shelves.clear();
-        const i32 mesh_a = i32(g_table.add_str("SM_Book_Octavo")), mesh_b = i32(g_table.add_str("SM_Book_Folio"));
+        const i32 mesh_a = i32(g_table.add_str("SM_Slab_S")), mesh_b = i32(g_table.add_str("SM_Slab_L"));
         for (int r = 0; r < ROOMS; ++r) {
             rooms[r] = g_entities.create(EntityPool::ROOT);
             std::snprintf(nm, sizeof(nm), "Room %02d", r);

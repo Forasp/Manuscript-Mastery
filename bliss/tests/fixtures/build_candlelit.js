@@ -28,8 +28,8 @@ const WORK_DIR = path.join(REPO, 'projects', WORK);
 const PROJECT = {
   name: 'candlelit',
   title: 'Candlelit',
-  default_scene: 'reading_room.bscene',
-  scenes: ['reading_room.bscene', 'plain.bscene', 'window_room.bscene'],
+  default_scene: 'lamp_room.bscene',
+  scenes: ['lamp_room.bscene', 'plain.bscene', 'window_room.bscene'],
   sim_hz: 10,
   lighting_model: 'advanced',
   lighting: { shadow_lights: 4, cube_size: 512, cascade_size: 1024 },
@@ -47,7 +47,7 @@ const qyx = (yaw, pitch) => {            // yaw about Y, then pitch about the tu
   return [cy * sp, sy * cp, -sy * sp, cy * cp];
 };
 
-function readingRoom() {
+function lampRoom() {
   const ops = [
     obj('Camera', [0, 6, 14], { Camera: { enabled: 1, player: 0, dist: 14, height: 6 } }),
     obj('Environment', [0, 0, 0], { Environment: {
@@ -71,9 +71,9 @@ function readingRoom() {
     obj('Brass Orb', [2.5, 0.6, 2.5], mesh('crate', 'brass', { vis_scale: 0.6 })),
     obj('Iron-bound Chest', [-2.5, 0.7, 2], mesh('lit_crate', null, { vis_scale: 0.7 })),   // its imported material
     // VARIANTS: four books, one mesh, one material (covers), one draw bucket — a cover each
-    obj('Books', [0.5, 0, 6], null, { as: '$books' }),
-    ...[0, 1, 2, 3].map(k => obj('Book ' + (k + 1), [k * 0.7, 0.3, 0],
-        mesh('crate', 'covers', { vis_scale: 0.3, variant: k }), { parent: '$books' })),
+    obj('Slabs', [0.5, 0, 6], null, { as: '$slabs' }),
+    ...[0, 1, 2, 3].map(k => obj('Slab ' + (k + 1), [k * 0.7, 0.3, 0],
+        mesh('crate', 'faces', { vis_scale: 0.3, variant: k }), { parent: '$slabs' })),
     obj('Candles', [0, 0, 0], null, { as: '$candles' }),
   ];
   // 24 candles: an outer ring of 14, an inner ring of 10, each on a pedestal
@@ -174,7 +174,7 @@ function windowRoom() {
       drag: 0.6, turbulence: 0.15, size: 0.04, size_end: 0.3, col_r: 0.55, col_g: 0.52, col_b: 0.5,
       col_end_r: 0.42, col_end_g: 0.42, col_end_b: 0.45, alpha: 0.35, alpha_end: 0, blend: 0, lit: 1, max: 64 } },
       { parent: '$table' }),
-    obj('Cursed Book', [-2, 0.15, 3], mesh('crate', 'covers', { vis_scale: 0.15, variant: 0 })),
+    obj('Marked Slab', [-2, 0.15, 3], mesh('crate', 'faces', { vis_scale: 0.15, variant: 0 })),
     obj('Wisps', [-2, 0.4, 3], { ParticleEmitter: { rate: 18, lifetime: 2.5, speed: 0.4, spread: 60, gravity: 0.1,
       drag: 0.8, turbulence: 0.5, size: 0.08, size_end: 0.02, col_r: 0.45, col_g: 0.2, col_b: 0.75,
       col_end_r: 0.1, col_end_g: 0.6, col_end_b: 0.5, alpha: 0.9, alpha_end: 0, shape: 1, extent: 0.4,
@@ -185,7 +185,7 @@ function windowRoom() {
       size_x: 2.5, size_y: 0.5, size_z: 2.5 } }),
     obj('Tea Stain', [1.8, 0.92, -3], { Decal: { mode: 0, col_r: 0.62, col_g: 0.45, col_b: 0.28, opacity: 0.8,
       size_x: 0.5, size_y: 0.3, size_z: 0.5 } }),
-    obj('Fallen Page', [-1.5, 0, -1], { Decal: { mode: 1, material: 'covers', variant: 2, opacity: 1,
+    obj('Fallen Sheet', [-1.5, 0, -1], { Decal: { mode: 1, material: 'faces', variant: 2, opacity: 1,
       size_x: 0.6, size_y: 0.3, size_z: 0.8 } }, { rot: [0, Math.sin(0.3), 0, Math.cos(0.3)] }),
     { op: 'scene.finish' },
   ];
@@ -198,7 +198,7 @@ function windowRoom() {
   fs.cpSync(path.join(OUT, 'assets'), path.join(WORK_DIR, 'assets'), { recursive: true });
   fs.writeFileSync(path.join(WORK_DIR, 'project.json'), JSON.stringify({ ...PROJECT, name: WORK }, null, 2) + '\n');
   try {
-    for (const [id, title, ops] of [['reading_room', 'Reading Room', readingRoom()], ['plain', 'Plain', plain()],
+    for (const [id, title, ops] of [['lamp_room', 'Lamp Room', lampRoom()], ['plain', 'Plain', plain()],
                                      ['window_room', 'Window Room', windowRoom()]]) {
       const s = await openSession({ engine: ENGINE, project: WORK, scene: id, create: title });
       s.apply([{ op: 'scene.new', name: title }, ...ops]);

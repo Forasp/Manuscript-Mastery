@@ -113,7 +113,7 @@ const { cloneProject } = require('./lib/scratch_project.js');
   }
   const gpu = MJ.backend === 'webgpu';
   if (gpu) {
-    await waitFor(J, () => { const m = BlissWebGPU.material('covers'); return m && m.baseLayers === 4; }, null, 'the covers texture array');
+    await waitFor(J, () => { const m = BlissWebGPU.material('faces'); return m && m.baseLayers === 4; }, null, 'the covers texture array');
     await waitFor(J, () => BlissWebGPU.lastModel === 'advanced', null, 'an advanced frame');
     ok('joiner: the covers material arrived as a 4-layer array; frames are drawn by the advanced model');
   } else ok('SKIP gpu: ' + MJ.backend + ' draws the simple model by rule');

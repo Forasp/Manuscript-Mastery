@@ -1,11 +1,11 @@
 #!/usr/bin/env node
 // WHAT SSAO AND SPECULAR AA COST AMONG MANY BOOKS (2026-11-30, docs/lighting.md ▸ What they cost), Edge.
 //
-//   BLISS_PORT=8312 node tests/perf_ssao_books.js [--w 1920 --h 1080] [--frames 40] [--out results.json] [--shots dir]
+//   BLISS_PORT=8312 node tests/perf_ssao_dense.js [--w 1920 --h 1080] [--frames 40] [--out results.json] [--shots dir]
 //
 // The bighall fixture (3,000 books) opened in an editor booted for a 50,000-book project's caps, measured,
-// then 47,000 more books added in tall double-sided stacks (as tests/e2e_books.js) and measured again.
-// Lighting as e2e_books, with small casters 0.3 (the books' shadow rule). At each count and view, four
+// then 47,000 more books added in tall double-sided stacks (as tests/e2e_many_instances.js) and measured again.
+// Lighting as e2e_many_instances, with small casters 0.3 (the books' shadow rule). At each count and view, four
 // configurations alternated twice: all off, the depth prepass alone, SSAO on, specular AA on, SSAO and AA; the GPU's own pass timestamps
 // (median over the frames): the total, gpu.ao (the AO's depth prepass, AO pass and blur) and gpu.scene.
 // A measuring tool, not a pass/fail test: it fails only on a WebGPU or page error, or if gpu.ao is not
@@ -66,7 +66,7 @@ const med = a => { const s = a.filter(x => x != null).sort((x, y) => x - y); ret
     await page.goto(BASE + '/editor.html?project=' + encodeURIComponent(scratch.name));
     await projectOpened(page, 'Hall', 120000);
     if (await page.evaluate(() => GL.backend) !== 'webgpu') { console.log('[ssao-books] no WebGPU here; SKIP'); await browser.close(); process.exit(0); }
-    await page.waitForFunction(() => { const m = BlissWebGPU.material('hall_covers'); return m && m.layers && meshIds.SM_Book_Octavo_LOD1 !== undefined; },
+    await page.waitForFunction(() => { const m = BlissWebGPU.material('hall_faces'); return m && m.layers && meshIds.SM_Slab_S_LOD1 !== undefined; },
       null, { timeout: 60000 }).catch(() => {});
     await page.evaluate(() => { document.body.classList.add('gamemode'); Module._bliss_select_clear(); pollSelection(true);
       Module._bliss_set_authoring(0); resize();
@@ -127,7 +127,7 @@ const med = a => { const s = a.filter(x => x != null).sort((x, y) => x - y); ret
     const made = await page.evaluate(more => {
       let seed = 20261128;
       const rnd = () => { seed = (seed * 1103515245 + 12345) >>> 0; return (seed >>> 8) / 16777216; };
-      const BOOKS = [['SM_Book_Octavo', 0.032, 0.55], ['SM_Book_Quarto', 0.05, 0.3], ['SM_Book_Folio', 0.07, 0.15]];
+      const BOOKS = [['SM_Slab_S', 0.032, 0.55], ['SM_Slab_M', 0.05, 0.3], ['SM_Slab_L', 0.07, 0.15]];
       const pick = () => { let r = rnd(); for (const b of BOOKS) { if (r < b[2]) return b; r -= b[2]; } return BOOKS[0]; };
       const ops = [{ op: 'object.create', name: 'Stacks', pos: [0, 0, 0], as: '$stacks' }];
       let n = 0, stack = 0;
@@ -140,7 +140,7 @@ const med = a => { const s = a.filter(x => x != null).sort((x, y) => x - y); ret
           while (n < more) { const [m, th] = pick(); const s = 0.9 + 0.2 * rnd(), w = th * s;
             if (bx + w > 0.95) break;
             ops.push({ op: 'object.create', name: 'B' + n, pos: [bx + w / 2, 0.06 + sh * 0.34, face * 0.12],
-              components: { MeshRenderer: { mesh: m, material: 'hall_covers', variant: Math.floor(rnd() * 16), vis_scale: s } }, parent: tag });
+              components: { MeshRenderer: { mesh: m, material: 'hall_faces', variant: Math.floor(rnd() * 16), vis_scale: s } }, parent: tag });
             bx += w + 0.002; n++; }
         }
         stack++;
@@ -157,6 +157,6 @@ const med = a => { const s = a.filter(x => x != null).sort((x, y) => x - y); ret
     if (errors.length) bad('page errors: ' + errors.slice(0, 3).join(' | '));
   } catch (e) { bad(e.stack || String(e)); }
   finally { await browser.close(); if (OUTFILE) fs.writeFileSync(OUTFILE, JSON.stringify(out, null, 1)); }
-  console.log(failures ? `perf_ssao_books: ${failures} FAILED` : 'perf_ssao_books: done');
+  console.log(failures ? `perf_ssao_dense: ${failures} FAILED` : 'perf_ssao_dense: done');
   process.exit(failures ? 1 : 0);
 })();

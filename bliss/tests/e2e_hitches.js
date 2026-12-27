@@ -47,11 +47,11 @@ function scene() {
   const rooms = [];
   for (let r = 0; r < ROOMS; r++) {
     const kids = [];
-    kids.push(o(`R${r} floor`, [0, -500, 0], { MeshRenderer: { mesh: 'SM_Book_Octavo', tint_r: 600, tint_g: 600, tint_b: 600,
+    kids.push(o(`R${r} floor`, [0, -500, 0], { MeshRenderer: { mesh: 'SM_Slab_S', tint_r: 600, tint_g: 600, tint_b: 600,
       vis_scale: 12000, visible: 1000, material: '', cast_shadows: 1000, variant: 0 } }));
     for (let k = 0; k < BOOKS; k++)
       kids.push(o(`R${r} book ${k}`, [-4000 + (k % 20) * 400, 1000 + Math.floor(k / 20) * 400, -3000],
-        { MeshRenderer: { mesh: 'SM_Book_Octavo', tint_r: 1000, tint_g: 1000, tint_b: 1000, vis_scale: 1000, visible: 1000,
+        { MeshRenderer: { mesh: 'SM_Slab_S', tint_r: 1000, tint_g: 1000, tint_b: 1000, vis_scale: 1000, visible: 1000,
                           material: `cover_r${r}`, cast_shadows: 1000, variant: (k % VARIANTS) * 1000 } }));
     for (let k = 0; k < PROPS; k++)
       kids.push(o(`R${r} prop ${k}`, [-4000 + (k % 10) * 800, 0, 1000 + Math.floor(k / 10) * 800],
@@ -125,7 +125,7 @@ const INIT = () => {
     execFileSync(process.env.PYTHON || 'python', [path.join(__dirname, 'fixtures', 'make_streaming_assets.py'), A,
       String(ROOMS), String(VARIANTS), String(SIZE)], { stdio: 'inherit' });
     for (let r = 0; r < ROOMS; r++) for (let k = 0; k < PROPS; k++) {
-      fs.copyFileSync(path.join(A, 'SM_Book_Octavo.bmesh'), path.join(A, propName(r, k) + '.bmesh'));
+      fs.copyFileSync(path.join(A, 'SM_Slab_S.bmesh'), path.join(A, propName(r, k) + '.bmesh'));
       fs.writeFileSync(path.join(A, propName(r, k) + '.bmat'), JSON.stringify({ bmat: 1,
         base_color: [0.3 + 0.05 * (k % 10), 0.4, 0.3 + 0.05 * r], roughness: 0.7, metallic: 0 }) + '\n');
     }

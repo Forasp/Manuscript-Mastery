@@ -83,15 +83,15 @@ async function openProject(page, name, sceneTitle) {
     await browser.close(); process.exit(0);
   }
   // everything loaded: the cover array, every mesh and its levels
-  await page.waitForFunction(() => { const m = BlissWebGPU.material('hall_covers');
-    return m && m.layers && m.layers.base === 16 && meshIds.SM_Book_Octavo_LOD1 !== undefined && meshIds.SM_Bookcase_LOD1 !== undefined; },
+  await page.waitForFunction(() => { const m = BlissWebGPU.material('hall_faces');
+    return m && m.layers && m.layers.base === 16 && meshIds.SM_Slab_S_LOD1 !== undefined && meshIds.SM_Rack_LOD1 !== undefined; },
     null, { timeout: 60000 }).catch(() => {});
   const S0 = await page.evaluate(() => ({
     model: BlissLighting.model, budget: Module._bliss_shadow_budget(), updates: Module._bliss_shadow_updates(),
     near: Module._bliss_camera_clip(0), instances: Module._bliss_rendered_instances(),
     lods: Object.keys(meshIds).filter(n => /_LOD\d+$/.test(n)).sort(),
     listed: assetItems.filter(a => a.type === 'model3d' && /_LOD\d+$/.test(a.name)).map(a => a.name),
-    layers: BlissWebGPU.material('hall_covers') && BlissWebGPU.material('hall_covers').layers,
+    layers: BlissWebGPU.material('hall_faces') && BlissWebGPU.material('hall_faces').layers,
     adapter: GL.adapterInfo || null }));
   console.log(`[bigroom] ${JSON.stringify(S0)}`);
   if (S0.model !== 'advanced') die('the hall did not open on the advanced model');
