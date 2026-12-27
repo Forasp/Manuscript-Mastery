@@ -57,6 +57,7 @@
    { "id": "enter-lodestone-stack", "room": "lodestone-stack", "entrance": true, "dwell_ms": 1000, "lines": ["vo_flett_lodestone_stack_2"] },
    { "id": "enter-flett-shelves", "room": "flett-shelves", "entrance": true, "dwell_ms": 1000, "lines": ["vo_flett_flett_shelves_2"] },
    { "id": "enter-keepers-bedroom", "room": "keepers-bedroom", "entrance": true, "dwell_ms": 1000, "lines": ["vo_flett_keepers_bedroom_1"] },
+   { "id": "enter-reaction-mass", "room": "reaction-mass", "entrance": true, "dwell_ms": 1000, "lines": ["vo_flett_reaction_mass_1"] },
    { "id": "outer-doors", "room": "vestibule", "near": ["Outer Doors"], "radius_mm": 3000, "dwell_ms": 2000,
      "lines": ["vo_flett_vestibule_1", { "line": "vo_flett_vestibule_2", "later": true }] },
    { "id": "knife-lines", "room": "bindery", "near": ["Bindery Workbench"], "radius_mm": 2500, "dwell_ms": 2000,
