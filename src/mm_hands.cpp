@@ -73,22 +73,16 @@ bool forbidden_unlocked(const ItemDef* d, int* room_out = nullptr, const PlayerS
     return dst.room >= 0 && room_unlocked_idx(dst.room);
 }
 
-// a body carrying an extends-reach boon (the lamplighter's pole) reaches a metre further
-i32 reach_bonus(const PlayerState* p) {
-    PlayerState* q = const_cast<PlayerState*>(p);
-    const CurseView cv{ q->curse_def, q->curse_src, q->curse_ticks };
-    return curse_has_kind(cv, catalog().curses, catalog().curse_count, CK_EXTEND_REACH) ? UM(1000) : 0;
-}
 
 bool in_reach(const PlayerState* p, int pe, int target, i32 extra_milli) {
     const fp d = bliss::fp_length(world_pos(target) - player_eye(p, pe));
-    return d <= milli_fp(p->reach + extra_milli + reach_bonus(p));
+    return d <= milli_fp(p->reach + extra_milli);
 }
 
 // an ITEM is in reach by the nearest of it, not only by its origin (one end of a book lying down): what the hands' ray
 // offers within reach (mm_physics_simple.cpp raycast, its box) is never then refused
 bool item_in_reach(const PlayerState* p, int pe, int target, const ItemState* it) {
-    return in_reach(p, pe, target, it->radius) || item_box_distance(target, player_eye(p, pe)) <= milli_fp(p->reach + reach_bonus(p));
+    return in_reach(p, pe, target, it->radius) || item_box_distance(target, player_eye(p, pe)) <= milli_fp(p->reach);
 }
 
 void every_body_drop_source(int item) {
@@ -117,14 +111,6 @@ void claim(const Amounts& a, int32_t scale_milli, const char* what) {
             len += std::snprintf(line + len, sizeof(line) - size_t(len), "%s+%d %s", len ? ", " : "", got.amount[i],
                                  catalog().ledger.name[got.key[i]]);
     if (len) message(MSG_GAIN, "%s: %s", what, line);
-}
-
-void light_room_lamps(int room_idx) {
-    auto& comps = game::W_comps();
-    for (u32 i = 0, n = comps.instance_count(u32(T.lamp)); i < n; ++i) {
-        auto* l = static_cast<LampState*>(comps.instance_state(u32(T.lamp), i));
-        if (l->room_idx == room_idx) l->lit = 1;
-    }
 }
 
 // A BOOK'S OWN PLACE (design ruling, 2026-11-27: "highlight the shelf row ... a gentle sound ... right shelf but wrong slot,
@@ -610,7 +596,7 @@ void drop_here(PlayerState* p, int pe, int item, u32 yaw = 0, u32 pitch = 0) {
     }
     if (p && (yaw || pitch)) {
         const Vec3fp eye = player_eye(p, pe), dir = forward_of(yaw, pitch);
-        const fp far_ = milli_fp(p->reach + reach_bonus(p)), hit = physics().cast_static(eye, dir, far_), clear = milli_fp(UM(150));
+        const fp far_ = milli_fp(p->reach), hit = physics().cast_static(eye, dir, far_), clear = milli_fp(UM(150));
         if (hit < far_) { at = eye + dir * (hit > clear ? hit - clear : fp::from_int(0)); moved = true; }
     }
     // THIS SIDE OF THE WALL, OVER A FLOOR (late-join's set-down trace on 541ddb57: the keeper 0.9 m from a Hearth Hall
@@ -1652,9 +1638,6 @@ void item_release_from(int item, int pe, bool into_bag) {
         }
         const ItemDef* d = def_of(it);
         if (d && d->curse >= 0) curse_remove_source(cv, item, d->curse);
-        // and a carried boon that works on the body (the lamplighter's reach) is set down with it
-        if (d && d->boon >= 0 && catalog().curses[d->boon].trigger == TR_CARRY && catalog().curses[d->boon].kind == CK_EXTEND_REACH)
-            curse_remove_source(cv, item, d->boon);
     }
     if (it->mode == IM_HELD) {
         it->holder = -1;
@@ -1689,7 +1672,6 @@ void item_apply_curse_trigger(int item, int pe, int trigger) {
         if (!which && (trigger == TR_OPEN || trigger == TR_READ_COMPLETE) && !(it->mode == IM_HELD && it->holder == pe))
             continue;                                      // a curse acts only in the hand that holds it
         if (!which && body_carries(p, c.counter)) continue; // its counter item is in this body's bag
-        if (which && (it->flags & IF_BOON_USED) && c.kind == CK_LIGHT_ROOM) continue;
         CurseView cv{ p->curse_def, p->curse_src, p->curse_ticks };
         // ITS OWN SOUND AS IT TAKES HOLD (audio-coverage: every kind was silent): once, here (the per-tick pulls would
         // repeat it every tick; the cues have no cooldown)
@@ -1701,9 +1683,7 @@ void item_apply_curse_trigger(int item, int pe, int trigger) {
         switch (c.kind) {
         case CK_HEAVY:
         case CK_DARKEN:
-        case CK_LIGHTEN:
         case CK_POSSESS:
-        case CK_EXTEND_REACH:
             curse_add(cv, ci, item, T10(c.duration_ticks));
             break;
         case CK_SCATTER:
@@ -1716,19 +1696,6 @@ void item_apply_curse_trigger(int item, int pe, int trigger) {
         case CK_AUTO_SORT:
             auto_sort_around(item, c.count);
             break;
-        case CK_REVEAL_SLOT:                              // the hatch, the drawer it has been describing
-            if (c.target[0] && !(it->flags & IF_BOON_USED)) {
-                const Effect fx{ FX_ACTIVATE, catalog().names.find(c.target), 0 };
-                if (fx.target >= 0) apply_effect_list(&fx, 1);
-            }
-            it->flags |= IF_BOON_USED;
-            break;
-        case CK_LIGHT_ROOM: {
-            const SlotState* s = state_of<SlotState>(T.slot, it->slot);
-            light_room_lamps(s && s->room_idx >= 0 ? s->room_idx : room_idx_at(world_pos(item)));
-            it->flags |= IF_BOON_USED;
-            break;
-        }
         case CK_FLEE:
         case CK_REPEL:
             it->curse_active = 1000;

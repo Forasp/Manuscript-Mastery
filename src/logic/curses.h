@@ -24,12 +24,10 @@ enum CurseKind : uint8_t {
     CK_HEAVY,         // carrying it slows its holder; it lags in the hand (body effect)
     CK_DARKEN,        // the room's lamps go dark for a while (body effect, room-wide)
     CK_REPEL,         // pushes other loose items away from itself (item effect)
-    // boons
-    CK_LIGHTEN,       // its holder moves faster and carries heavy things lightly (body effect)
-    CK_LIGHT_ROOM,    // every lamp in its room is lit (instant room effect)
+    // (5 and 6 were the boons lightens and lights-room, cut by design ruling 2026-11-27; the numbers below are kept as they were)
     // in the writing stream's vocabulary (writing/books/SCHEMA.md) but not built yet: the data
     // loads and is carried, the runtime does nothing with it (kind_name says which)
-    CK_UNIMPLEMENTED,
+    CK_UNIMPLEMENTED = 7,
     CK_GRANTS,        // a boon that grants an ability or a spell part (`ability`), on reading
     CK_POSSESS,       // the fourth Closed Stack (GDD §4.10): it periodically DRIVES its body (below)
     // rooms 4-8 (writing/books/SCHEMA.md)
@@ -37,8 +35,7 @@ enum CurseKind : uint8_t {
     CK_ATTRACT,       // carried: loose books within `radius` are drawn toward it (item effect)
     CK_WHISPER,       // open or carried: books read within `radius` of it go soft and teach nothing
     CK_AUTO_SORT,     // shelved (a boon): sets up to `count` neighbours in its run into shelf order
-    CK_EXTEND_REACH,  // carried (a boon): the hands and the spells reach a metre further (body effect)
-    CK_REVEAL_SLOT,   // shelved (a boon): shows the object named `target` (writing's params.slot)
+    // (the boons extends-reach and reveals-slot came here: cut, design ruling 2026-11-27)
     CK_KIND_COUNT
 };
 enum CurseTrigger : uint8_t {
@@ -63,7 +60,7 @@ struct CurseDef {
     CurseRemedy remedy = RM_NONE;
     bool boon = false;
     int32_t duration_ticks = 0;   // body effects: 0 = while the trigger holds (carry) / until removed
-    int32_t magnitude = 1000;     // milli: speed multiplier for heavy/lighten; push speed (m/s) for flee/repel
+    int32_t magnitude = 1000;     // milli: speed multiplier for heavy; push speed (m/s) for flee/repel
     int32_t radius = 0;           // milli-METRES, for flee/repel (the game scales to units)
     char text[320] = {};          // what the HUD says when it takes hold (96 cut writing's lines: the director's playtest 27d)
     char kind_name[24] = {};      // the data's own name for the kind ("flees", "auto-sort" ...)
@@ -82,7 +79,6 @@ struct CurseDef {
     bool phased = true;
     char toward[96] = {};         // an object it leans the keeper toward (a needle finding north)
     char counter[96] = {};        // "ends: counter:<item>": carried in the bag, the item stops it
-    char target[96] = {};         // CK_REVEAL_SLOT: the object it shows (writing's params.slot)
     int32_t count = 6;            // CK_AUTO_SORT: how many neighbours it sets in order
     int32_t hints[4] = { -1, -1, -1, -1 };   // facts that hint its remedy (catalogue fact indices)
     int hint_count = 0;
@@ -92,7 +88,7 @@ bool curse_kind_parse(const char* s, CurseKind* out);
 bool curse_trigger_parse(const char* s, CurseTrigger* out);
 bool curse_remedy_parse(const char* s, CurseRemedy* out);
 inline bool curse_is_body_effect(CurseKind k) {
-    return k == CK_HEAVY || k == CK_DARKEN || k == CK_LIGHTEN || k == CK_POSSESS || k == CK_EXTEND_REACH;
+    return k == CK_HEAVY || k == CK_DARKEN || k == CK_POSSESS;
 }
 enum : uint8_t { POSSESS_WALK = 1, POSSESS_GRAB = 2, POSSESS_DROP = 4, POSSESS_UNSHELVE = 8, POSSESS_THROW = 16 };
 bool possess_act_parse(const char* s, uint8_t* bit);
@@ -116,8 +112,7 @@ int curse_remove_source(CurseView& b, int32_t src, int def_index = -1);
 bool curse_has_kind(const CurseView& b, const CurseDef* defs, int ndefs, CurseKind k);
 // One tick: timed entries count down and expire. Returns how many expired.
 int curse_tick(CurseView& b);
-// The holder's walk-speed multiplier, milli: heavy curses multiply in, lighten boons cancel
-// heavy and add their own bonus. Never below 100 (cozy: a curse slows, it never stops you).
+// The holder's walk-speed multiplier, milli: heavy curses multiply in. Never below 100 (cozy: a curse slows, it never stops you).
 int32_t curse_speed_milli(const CurseView& b, const CurseDef* defs, int ndefs);
 // SIMULACRA: copy the host's curses into a fresh body (split), and back (merge).
 void curse_split(const CurseView& host, CurseView& sim);

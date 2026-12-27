@@ -101,19 +101,11 @@ int curse_tick(CurseView& b) {
 
 int32_t curse_speed_milli(const CurseView& b, const CurseDef* defs, int ndefs) {
     int64_t m = 1000;
-    bool lighten = false;
-    int64_t bonus = 1000;
     for (int i = 0; i < CURSE_SLOTS; ++i) {
         const int d = b.def[i] - 1;
-        if (d < 0 || d >= ndefs) continue;
-        if (defs[d].kind == CK_LIGHTEN) { lighten = true; if (defs[d].magnitude > bonus) bonus = defs[d].magnitude; }
-    }
-    for (int i = 0; i < CURSE_SLOTS; ++i) {
-        const int d = b.def[i] - 1;
-        if (d < 0 || d >= ndefs || defs[d].kind != CK_HEAVY || lighten) continue;
+        if (d < 0 || d >= ndefs || defs[d].kind != CK_HEAVY) continue;
         m = m * defs[d].magnitude / 1000;
     }
-    if (lighten) m = m * bonus / 1000;
     if (m < 100) m = 100;
     if (m > 4000) m = 4000;
     return int32_t(m);
