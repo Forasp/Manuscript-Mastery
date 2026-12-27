@@ -46,17 +46,18 @@ function applyHeaps(M, h) {
 // project's persistent and sim heaps and keeps the rest small: what a compile or a publish
 // boots with.
 // PHYSICS RESIDENCY (docs/residency.md): a game with "residency": {"physics": true} sizes its physics
-// pools for the rooms occupied at once, not the house. A TOOL builds every room at once (the scene
-// compiler, a publish, the server's authoring and runs), so it boots with the house's: the stored types'
-// pools (colliders, RigidBody) at "house_colliders" / "house_bodies" (default 65,536 each) and the sim
-// heap grown by what those pools take. The game itself never needs them: its .bsb load builds every
-// room straight into its stored record.
+// pools for the regions occupied at once, not the whole scene. A TOOL builds every region at once (the scene
+// compiler, a publish, the server's authoring and runs), so it boots with pools for all of them: the stored
+// types' pools (colliders, RigidBody) at "all_regions_colliders" / "all_regions_bodies" (default 65,536 each)
+// and the sim heap grown by what those pools take. The game itself never needs them: its .bsb load builds
+// every region straight into its stored record. (The keys' first names, "house_colliders" / "house_bodies",
+// are still read when the new ones are absent.)
 function toolBootFor(pj) {
   const rz = pj && pj.residency;
   if (!rz || !rz.physics || !pj.caps) return { caps: pj && pj.caps, extraSimMb: 0 };
   const caps = JSON.parse(JSON.stringify(pj.caps));
-  const hc = Math.max(+caps.colliders || 0, +rz.house_colliders || 65536);
-  const hb = Math.max(+(caps.components || {}).RigidBody || 0, +rz.house_bodies || 65536);
+  const hc = Math.max(+caps.colliders || 0, +(rz.all_regions_colliders || rz.house_colliders) || 65536);
+  const hb = Math.max(+(caps.components || {}).RigidBody || 0, +(rz.all_regions_bodies || rz.house_bodies) || 65536);
   const extra = (hc - (+caps.colliders || 0)) * (142 + 26 + 4 * 3) + (hb - (+(caps.components || {}).RigidBody || 0)) * 518;
   caps.colliders = hc;
   caps.collider_pairs = Math.max(+caps.collider_pairs || 0, hc * 2);
