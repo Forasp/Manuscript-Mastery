@@ -120,7 +120,7 @@ static void autosave_check() {
         quick_save_now();
         ticks(1);
         std::printf("autosave: a save asked there says \"%s\"\n", message_text(0, &kind));
-        CHECK(std::strstr(message_text(0, &kind), "was the librarian's") != nullptr);
+        CHECK(std::strstr(message_text(0, &kind), "Only the librarian keeps the save.") != nullptr);
         CHECK_EQ(g_saves_made, f0);
         CHECK(load_scene());                                 // (a house of its own again: a scene load clears it)
         g_pl = E("Librarian");

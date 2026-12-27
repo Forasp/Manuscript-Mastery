@@ -1577,10 +1577,9 @@ const char* quick_save(bool quiet = false) {
     static char why[160];
     auto no = [&](const char* w) { std::snprintf(why, sizeof(why), "%s", w); message(MSG_WARN, "%s", why); return static_cast<const char*>(why); };
     // the save is the host's (GDD §4.9): a joiner's world is a copy, and the engine refuses its writes
-    if (!net_is_host()) return no("Only the librarian keeps the save.");
-    // A FORMER JOINER'S PAGE (the multiplayer session's check of the autosave): its host has left, so it is "host" again, but the
-    // world is still the librarian's and the engine refuses its writes until it builds one of its own (world_net_foreign_world)
-    if (game::world_net_foreign_world()) return no("This house was the librarian's: it can't be saved here.");
+    // and a FORMER joiner's page is the same (its host has left, so it is "host" again, but the world is still the librarian's and the
+    // engine refuses its writes until it builds one of its own): the same line
+    if (!net_is_host() || game::world_net_foreign_world()) return no("Only the librarian keeps the save.");
     const int n = game::world_serialize();
     char err[160];
     std::snprintf(err, sizeof(err), "Could not save: %s", n > 0 ? "the browser refused to write it." : game::world_serial_error());
