@@ -10,12 +10,12 @@ The numbers come from two tests. Their fixture is the densest resting case the e
 boxes packed upright, face to face, on shelves (the fixture calls them books).
 
 - `bliss_smoke --scale-stress [budget]` (ctest `scale_stress`, `scale_stress_budget`):
-  native. Env: `BLISS_STRESS_ROOMS` (32), `_BOOKS` (625 a room), `_ONE_ROOM` (1000), `_HZ` (30).
+  native. Env: `BLISS_STRESS_REGIONS` (32), `_BODIES` (625 a region), `_ONE_REGION` (1000), `_HZ` (30).
   `BLISS_STRESS_POOLS=1` prints the sim heap pool by pool; `BLISS_STRESS_ZONES=1` every profiler
   zone of a tick; `BLISS_STRESS_NO_TOUCH=1` leaves out the barrier check below.
 - `tests/e2e_scale_stress.js`: Edge with WebGPU, the same scenes published from a scratch copy
-  of the `bighall` fixture and played in `game.html`. `LIB_BUDGET=0` measures without the awake
-  budgets; `LIB_ATLAS=0` draws with a plain 16-layer texture array instead of an atlas.
+  of the `bighall` fixture and played in `game.html`. `SCALE_BUDGET=0` measures without the awake
+  budgets; `SCALE_ATLAS=0` draws with a plain 16-layer texture array instead of an atlas.
 
 Both measure two scenes at 30 Hz:
 

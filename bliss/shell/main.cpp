@@ -9705,40 +9705,40 @@ static int scene_capacity() {
 }
 
 // ---- A WHOLE WORLD OF SMALL BODIES (bliss_smoke --scale-stress; ctest scale_stress) ---------
-// The scale target (2026-11-26): 200-1000 items a room, 32 rooms, ~20,000 items, every one a
-// small DYNAMIC body on a shelf (an item with a RigidBody, the ADVANCED model), drawn from one
-// mesh with a per-item material variant (the fixture calls them books and their variants
-// covers). Its own process: caps are fixed at boot.
+// The scale target (2026-11-26): 200-1000 items a region, 32 regions, ~20,000 items, every one a
+// small DYNAMIC body on a rack (an item with a RigidBody, the ADVANCED model), drawn from one
+// mesh with a per-item material variant (the fixture's one mesh and its
+// cover variants). Its own process: caps are fixed at boot.
 // Two scenes, each measured for what a session pays: the sim step (and its physics and hash
 // zones), the snapshot and the world save, the late joiner's package, the render list and its
 // draw calls, the sim heap.
-//   A  one room, 1000 books, placed AWAKE (the worst case: everything settles at once), then at rest
-//   B  the library: BLISS_STRESS_ROOMS (32) rooms x BLISS_STRESS_BOOKS (625) books, one occupied
-//      room awake and the rest dormant (regions), then every room held awake for comparison
-// It checks only what must hold (the scenes build; dormant rooms step and draw nothing; a replay
+//   A  one region, 1000 bodies, placed AWAKE (the worst case: everything settles at once), then at rest
+//   B  the dense scene: BLISS_STRESS_REGIONS (32) regions x BLISS_STRESS_BODIES (625) bodies, one occupied
+//      region awake and the rest dormant, then every region held awake for comparison
+// It checks only what must hold (the scenes build; dormant regions step and draw nothing; a replay
 // of the same bytes gives the same hash) and PRINTS the numbers; docs/scale.md keeps them.
 static int scale_stress(bool budget) {
     using namespace game;
     auto envi = [](const char* k, int d) { const char* v = std::getenv(k); return v ? std::atoi(v) : d; };
-    const int ROOMS = envi("BLISS_STRESS_ROOMS", 32), BOOKS = envi("BLISS_STRESS_BOOKS", 625);
-    const int ONE_ROOM = envi("BLISS_STRESS_ONE_ROOM", 1000), HZ = envi("BLISS_STRESS_HZ", 30);
-    const int PER_SHELF = 50, SHELF_TIERS = 4, CASE_COLS = 5;
-    const int max_books = ROOMS * BOOKS > ONE_ROOM ? ROOMS * BOOKS : ONE_ROOM;
-    const int shelves_per_room = (BOOKS + PER_SHELF - 1) / PER_SHELF + 1;
-    const int objects = max_books + ROOMS * (shelves_per_room + 2) + 64;
+    const int REGIONS = envi("BLISS_STRESS_REGIONS", 32), BODIES = envi("BLISS_STRESS_BODIES", 625);
+    const int ONE_REGION = envi("BLISS_STRESS_ONE_REGION", 1000), HZ = envi("BLISS_STRESS_HZ", 30);
+    const int PER_RACK = 50, RACK_TIERS = 4, RACK_COLS = 5;
+    const int max_bodies = REGIONS * BODIES > ONE_REGION ? REGIONS * BODIES : ONE_REGION;
+    const int racks_per_region = (BODIES + PER_RACK - 1) / PER_RACK + 1;
+    const int objects = max_bodies + REGIONS * (racks_per_region + 2) + 64;
     auto pow2 = [](int v) { int p = 1024; while (p < v) p <<= 1; return p; };
     bliss_set_cap("entities", pow2(objects + objects / 4));
     bliss_set_cap("colliders", pow2(objects));
     bliss_set_cap("collider_pairs", pow2(objects * 2));
-    bliss_set_cap("renders", pow2(max_books + 256));
-    // the string table is left at the engine's boot size (4096 entries, 256 KB): the library's
+    bliss_set_cap("renders", pow2(max_bodies + 256));
+    // the string table is left at the engine's boot size (4096 entries, 256 KB): the dense scene's
     // 20,482 names GROW it (datatable.h ▸ THE TABLE GROWS)
     bliss_set_cap("scene_kb", 65536);
     bliss_set_cap("save_kb", envi("BLISS_STRESS_SAVE_KB", 65536));
-    bliss_set_cap("component:RigidBody", pow2(max_books + 64));
-    bliss_set_cap("component:MeshRenderer", pow2(max_books + 64));
+    bliss_set_cap("component:RigidBody", pow2(max_bodies + 64));
+    bliss_set_cap("component:MeshRenderer", pow2(max_bodies + 64));
     // `budget`: the advanced model sized for what can be awake at once (four players in four
-    // rooms of 1000 books), not for the whole library (caps physics_bodies / _colliders / _pairs)
+    // regions of 1000 bodies), not for the whole dense scene (caps physics_bodies / _colliders / _pairs)
     if (budget) {
         bliss_set_cap("physics_bodies", envi("BLISS_STRESS_PHYS_BODIES", 4096));
         bliss_set_cap("physics_colliders", envi("BLISS_STRESS_PHYS_COLLIDERS", 8192));
@@ -9763,24 +9763,24 @@ static int scale_stress(bool budget) {
     }
     auto fail = [](const char* w) { std::fprintf(stderr, "scale stress: %s\n", w); return 1; };
 
-    static i32 rooms[256];
+    static i32 regions[256];
     i32 player = -1;
     char nm[48];
-    // a room: a floor, CASE_COLS x SHELF_TIERS shelves a bookcase row, PER_SHELF books a shelf;
-    // every book named, a collider, a dynamic RigidBody and the one book mesh with its cover variant
-    auto build = [&](const char* scene, int nrooms, int books, bool asleep) {
+    // a region: a floor, RACK_COLS x RACK_TIERS racks a rack row, PER_RACK bodies a rack;
+    // every body named, a collider, a dynamic RigidBody and the one body mesh with its cover variant
+    auto build = [&](const char* scene, int nregions, int bodies, bool asleep) {
         scene_new(scene);
-        const i32 book_mesh = i32(g_table.add_str("SM_Book_Octavo"));
-        for (int r = 0; r < nrooms; ++r) {
-            rooms[r] = g_entities.create(EntityPool::ROOT);
-            std::snprintf(nm, sizeof(nm), "Room %02d", r);
-            g_entities.set_name_idx(rooms[r], g_table.add_str(nm));
-            g_entities.local(rooms[r]).pos = { fp::from_int(r * 80), fp_zero, fp_zero };
-            g_comps.attach(u32(T_REGION), rooms[r]);
-            g_comps.set_field(u32(T_REGION), rooms[r], 4, 30000);
-            g_comps.set_field(u32(T_REGION), rooms[r], 6, 30000);
+        const i32 body_mesh = i32(g_table.add_str("SM_Book_Octavo"));
+        for (int r = 0; r < nregions; ++r) {
+            regions[r] = g_entities.create(EntityPool::ROOT);
+            std::snprintf(nm, sizeof(nm), "Region %02d", r);
+            g_entities.set_name_idx(regions[r], g_table.add_str(nm));
+            g_entities.local(regions[r]).pos = { fp::from_int(r * 80), fp_zero, fp_zero };
+            g_comps.attach(u32(T_REGION), regions[r]);
+            g_comps.set_field(u32(T_REGION), regions[r], 4, 30000);
+            g_comps.set_field(u32(T_REGION), regions[r], 6, 30000);
             auto box = [&](int x, int y, int z, int hx, int hy, int hz) {
-                const i32 e = g_entities.create(rooms[r]);
+                const i32 e = g_entities.create(regions[r]);
                 g_entities.set_name_idx(e, g_table.add_str(nm));
                 g_entities.local(e).pos = { fp::from_ratio(x, 1000), fp::from_ratio(y, 1000), fp::from_ratio(z, 1000) };
                 g_comps.attach(u32(T_COLLIDER), e);
@@ -9790,21 +9790,21 @@ static int scale_stress(bool budget) {
                 g_comps.set_field(u32(T_COLLIDER), e, 5, hz);
                 return e;
             };
-            std::snprintf(nm, sizeof(nm), "Room %02d floor", r);
+            std::snprintf(nm, sizeof(nm), "Region %02d floor", r);
             box(0, -50, 0, 25000, 50, 25000);
-            for (int b = 0, s = 0; b < books; ++s) {
-                const int col = s % CASE_COLS, tier = (s / CASE_COLS) % SHELF_TIERS, row = s / (CASE_COLS * SHELF_TIERS);
+            for (int b = 0, s = 0; b < bodies; ++s) {
+                const int col = s % RACK_COLS, tier = (s / RACK_COLS) % RACK_TIERS, row = s / (RACK_COLS * RACK_TIERS);
                 const int sx = col * 2200 - 4400, sy = 300 + tier * 400, sz = row * 1500 - 6000;
-                std::snprintf(nm, sizeof(nm), "Room %02d shelf %02d", r, s);
+                std::snprintf(nm, sizeof(nm), "Region %02d rack %02d", r, s);
                 box(sx, sy, sz, 900, 10, 120);
-                for (int k = 0; k < PER_SHELF && b < books; ++k, ++b) {
-                    std::snprintf(nm, sizeof(nm), "Room %02d shelf %02d book %02d", r, s, k);
+                for (int k = 0; k < PER_RACK && b < bodies; ++k, ++b) {
+                    std::snprintf(nm, sizeof(nm), "Region %02d rack %02d body %02d", r, s, k);
                     const i32 e = box(sx - 850 + k * 34, sy + 10 + 110 + 1, sz, 15, 110, 80);
                     g_comps.attach(u32(T_RIGIDBODY), e);
                     g_comps.set_field(u32(T_RIGIDBODY), e, 0, 450);
                     g_comps.set_field(u32(T_RIGIDBODY), e, 9, asleep ? 1000 : 0);
                     g_comps.attach(u32(T_MESH), e);
-                    g_comps.set_field(u32(T_MESH), e, 0, book_mesh);
+                    g_comps.set_field(u32(T_MESH), e, 0, body_mesh);
                     g_comps.set_field(u32(T_MESH), e, 8, ((b * 7) % 1000) * 1000);     // its cover
                 }
             }
@@ -9865,12 +9865,12 @@ static int scale_stress(bool budget) {
                     m.awake);
     };
 
-    // ---- A: one room, 1000 books ----
-    build("One room", 1, ONE_ROOM, false);
-    world_region_set_control(rooms[0], REGION_AWAKE);
-    std::printf("scale stress, %d Hz, advanced physics%s\nA. one room, %d dynamic books placed awake on %d shelves:\n",
+    // ---- A: one region, 1000 bodies ----
+    build("One region", 1, ONE_REGION, false);
+    world_region_set_control(regions[0], REGION_AWAKE);
+    std::printf("scale stress, %d Hz, advanced physics%s\nA. one region, %d dynamic bodies placed awake on %d racks:\n",
                 HZ, budget ? ", the solver sized for what is awake (physics_bodies/_colliders/_pairs)" : "",
-                ONE_ROOM, (ONE_ROOM + PER_SHELF - 1) / PER_SHELF);
+                ONE_REGION, (ONE_REGION + PER_RACK - 1) / PER_RACK);
     const Run a_settle = run(30);
     print_run("first 30 ticks (settling)", a_settle);
     int a_ticks = 30;
@@ -9879,23 +9879,23 @@ static int scale_stress(bool budget) {
     const Run a_rest = run(60);
     print_run("at rest", a_rest);
     const Bytes a_b = bytes();
-    std::printf("  all asleep after %d ticks; snapshot %d B (%.1f KB/book), save %d B, join package %d B; sim heap %.1f MB "
+    std::printf("  all asleep after %d ticks; snapshot %d B (%.1f KB/body), save %d B, join package %d B; sim heap %.1f MB "
                 "used, physics buffers %.1f MB\n",
-                a_asleep_at, a_b.snap, a_b.snap / 1024.0 / ONE_ROOM, a_b.save, a_b.pkg, heap_used(),
+                a_asleep_at, a_b.snap, a_b.snap / 1024.0 / ONE_REGION, a_b.save, a_b.pkg, heap_used(),
                 bliss_physics_heap_bytes() / double(MB));
-    if (a_rest.bodies != ONE_ROOM || a_rest.drawn != ONE_ROOM) return fail("room A did not build whole");
+    if (a_rest.bodies != ONE_REGION || a_rest.drawn != ONE_REGION) return fail("region A did not build whole");
 
-    // ---- B: the library ----
-    build("Library", ROOMS, BOOKS, true);
-    for (int r = 0; r < ROOMS; ++r) world_region_set_control(rooms[r], REGION_AUTO);
-    std::printf("B. the library: %d rooms x %d books = %d dynamic books (placed asleep), %u objects, %u strings "
-                "(the table booted at %u, grew %u times to %u), %u colliders\n", ROOMS, BOOKS, ROOMS * BOOKS,
+    // ---- B: the dense scene ----
+    build("Many regions", REGIONS, BODIES, true);
+    for (int r = 0; r < REGIONS; ++r) world_region_set_control(regions[r], REGION_AUTO);
+    std::printf("B. the dense scene: %d regions x %d bodies = %d dynamic bodies (placed asleep), %u objects, %u strings "
+                "(the table booted at %u, grew %u times to %u), %u colliders\n", REGIONS, BODIES, REGIONS * BODIES,
                 g_entities.object_count(), g_table.count(), TABLE_ENTRIES, g_table.grown(), g_table.capacity(),
                 g_comps.instance_count(u32(T_COLLIDER)));
-    if (g_table.refused() || g_table.count() <= TABLE_ENTRIES) return fail("the string table did not grow to the library");
+    if (g_table.refused() || g_table.count() <= TABLE_ENTRIES) return fail("the string table did not grow to the dense scene");
     bliss_frame(dt);
     const Run b_one = run(60);
-    print_run("1 room occupied, the rest dormant", b_one);
+    print_run("1 region occupied, the rest dormant", b_one);
     std::printf("  the query world: %d gathers rebuilt whole, %d brought up to date (%d colliders re-posed in all)\n",
                 bliss_physics_stat(20), bliss_physics_stat(21), bliss_physics_stat(22));
     if (std::getenv("BLISS_STRESS_ZONES")) {     // every zone of one more tick, the costliest first
@@ -9907,62 +9907,62 @@ static int scale_stress(bool budget) {
         bliss_set_profiling(0);
     }
     int dormant = 0;
-    for (int r = 0; r < ROOMS; ++r) dormant += world_region_awake(rooms[r]) ? 0 : 1;
-    // THE WRITE BARRIER (EntityPool ▸ SEALED SUBTREES): the composes skip the sleeping rooms, and
+    for (int r = 0; r < REGIONS; ++r) dormant += world_region_awake(regions[r]) ? 0 : 1;
+    // THE WRITE BARRIER (EntityPool ▸ SEALED SUBTREES): the composes skip the sleeping regions, and
     // every world transform is still what a full pass gives
-    std::printf("  the compose visited %u objects and skipped %u sleeping rooms (of %u objects)\n",
+    std::printf("  the compose visited %u objects and skipped %u sleeping regions (of %u objects)\n",
                 g_entities.last_composed(), g_entities.last_skipped(), g_entities.object_count());
     if (!g_entities.worlds_match_full()) return fail("a skipped compose left a world transform behind");
-    if (ROOMS > 1 && g_entities.last_skipped() < u32(ROOMS - 1)) return fail("the sleeping rooms were composed anyway");
-    // a write INTO a sleeping room still lands: a book there moved by hand (a game's teleport,
+    if (REGIONS > 1 && g_entities.last_skipped() < u32(REGIONS - 1)) return fail("the sleeping regions were composed anyway");
+    // a write INTO a sleeping region still lands: a body there moved by hand (a game's teleport,
     // an editor op) has its world, and its render row, the next tick
     // (BLISS_STRESS_NO_TOUCH=1 leaves it out: the same ticks as a build before the barrier, for
     // comparing replay hashes across the change)
-    if (ROOMS > 1 && !std::getenv("BLISS_STRESS_NO_TOUCH")) {
-        i32 far_book = -1;
-        for (u32 i = 0; i < g_comps.instance_count(u32(T_RIGIDBODY)) && far_book < 0; ++i) {
+    if (REGIONS > 1 && !std::getenv("BLISS_STRESS_NO_TOUCH")) {
+        i32 far_body = -1;
+        for (u32 i = 0; i < g_comps.instance_count(u32(T_RIGIDBODY)) && far_body < 0; ++i) {
             const i32 e = g_comps.instance_entity(u32(T_RIGIDBODY), i);
-            if (world_region_of(e) == rooms[ROOMS - 1]) far_book = e;
+            if (world_region_of(e) == regions[REGIONS - 1]) far_body = e;
         }
-        const fp y0 = g_entities.world(far_book).pos.y;
-        g_entities.local(far_book).pos.y = g_entities.local_c(far_book).pos.y + fp::from_int(1);
+        const fp y0 = g_entities.world(far_body).pos.y;
+        g_entities.local(far_body).pos.y = g_entities.local_c(far_body).pos.y + fp::from_int(1);
         bliss_frame(dt);
         bliss_render_instances();
-        if (g_entities.world(far_book).pos.y != y0 + fp::from_int(1) || !g_entities.worlds_match_full())
-            return fail("a write into a sleeping room did not reach its world transform");
-        g_entities.local(far_book).pos.y = g_entities.local_c(far_book).pos.y - fp::from_int(1);   // put it back
+        if (g_entities.world(far_body).pos.y != y0 + fp::from_int(1) || !g_entities.worlds_match_full())
+            return fail("a write into a sleeping region did not reach its world transform");
+        g_entities.local(far_body).pos.y = g_entities.local_c(far_body).pos.y - fp::from_int(1);   // put it back
         bliss_frame(dt);
-        if (g_entities.world(far_book).pos.y != y0 || !g_entities.worlds_match_full())
-            return fail("putting the book back did not reach its world transform");
-        std::printf("  a book moved by hand in a sleeping room reached its world transform and went back\n");
+        if (g_entities.world(far_body).pos.y != y0 || !g_entities.worlds_match_full())
+            return fail("putting the body back did not reach its world transform");
+        std::printf("  a body moved by hand in a sleeping region reached its world transform and went back\n");
     }
     const Bytes b_b = bytes();
-    if (const char* dump = std::getenv("BLISS_STRESS_DUMP")) {       // the library's snapshot, for a look at its bytes
+    if (const char* dump = std::getenv("BLISS_STRESS_DUMP")) {       // the dense scene's snapshot, for a look at its bytes
         const int n = bliss_snapshot_write();
         if (FILE* f = std::fopen(dump, "wb")) { std::fwrite(g_bsav, 1, usize(n), f); std::fclose(f); }
     }
-    std::printf("  %d rooms dormant; snapshot %d B (%.1f KB/book), save %d B, join package %d B; sim heap %.1f MB used, "
-                "physics buffers %.1f MB\n", dormant, b_b.snap, b_b.snap / 1024.0 / (ROOMS * BOOKS), b_b.save, b_b.pkg,
+    std::printf("  %d regions dormant; snapshot %d B (%.1f KB/body), save %d B, join package %d B; sim heap %.1f MB used, "
+                "physics buffers %.1f MB\n", dormant, b_b.snap, b_b.snap / 1024.0 / (REGIONS * BODIES), b_b.save, b_b.pkg,
                 heap_used(), bliss_physics_heap_bytes() / double(MB));
-    // a nudge wakes the occupied room's books: a whole room settling while the rest sleep
+    // a nudge wakes the occupied region's bodies: a whole region settling while the rest sleep
     for (u32 i = 0; i < g_comps.instance_count(u32(T_RIGIDBODY)); ++i) {
         const i32 e = g_comps.instance_entity(u32(T_RIGIDBODY), i);
-        if (world_region_of(e) == rooms[0]) world_rb_add_impulse(e, { fp_zero, fp::from_ratio(1, 1000), fp_zero });
+        if (world_region_of(e) == regions[0]) world_rb_add_impulse(e, { fp_zero, fp::from_ratio(1, 1000), fp_zero });
     }
     const Run b_wake = run(30);
-    print_run("the occupied room's books woken", b_wake);
-    if (!g_entities.worlds_match_full()) return fail("after the room settled, a world transform was left behind");
-    for (int r = 0; r < ROOMS; ++r) world_region_set_control(rooms[r], REGION_AWAKE);
+    print_run("the occupied region's bodies woken", b_wake);
+    if (!g_entities.worlds_match_full()) return fail("after the region settled, a world transform was left behind");
+    for (int r = 0; r < REGIONS; ++r) world_region_set_control(regions[r], REGION_AWAKE);
     bliss_frame(dt);
     const Run b_all = run(20);
-    print_run("every room held awake (asleep)", b_all);
-    // the budget is what MOVES (2026-11-28, physics_gather ▸ THE QUERY WORLD AND THE SOLVER'S): every room's
-    // books asleep in awake rooms are all in the world, and none of them is stepped, so 20,000 of them stay
+    print_run("every region held awake (asleep)", b_all);
+    // the budget is what MOVES (2026-11-28, physics_gather ▸ THE QUERY WORLD AND THE SOLVER'S): every region's
+    // bodies asleep in awake regions are all in the world, and none of them is stepped, so 20,000 of them stay
     // well inside a physics_bodies of 4096 (before, the gather stopped at the budget and left the rest out)
     if (budget && (bliss_physics_stat(10) & 1) != 0) return fail("20,000 sleeping bodies ran into physics_bodies");
-    if (b_all.bodies != ROOMS * BOOKS) return fail("a live body was left out of the world");
-    if (bliss_physics_stat(15) > 64) return fail("the sleeping rooms' bodies were stepped");
-    if (dormant != ROOMS - 1 || b_one.drawn != BOOKS) return fail("the dormant rooms were not left out");
+    if (b_all.bodies != REGIONS * BODIES) return fail("a live body was left out of the world");
+    if (bliss_physics_stat(15) > 64) return fail("the sleeping regions' bodies were stepped");
+    if (dormant != REGIONS - 1 || b_one.drawn != BODIES) return fail("the dormant regions were not left out");
 
     // replay: the same bytes, the same hash
     bliss_snapshot_write();
@@ -9975,13 +9975,13 @@ static int scale_stress(bool budget) {
         return (u64(bliss_state_hash_hi()) << 32) | bliss_state_hash_lo();
     };
     const u64 h1 = replay(), h2 = replay();
-    if (!h1 || h1 != h2) return fail("replaying the library's snapshot gave a different hash");
+    if (!h1 || h1 != h2) return fail("replaying the dense scene's snapshot gave a different hash");
     std::printf("scale stress OK: replay hash %016llx twice\n", (unsigned long long)h1);
     return 0;
 }
 static const char* g_argv0 = "bliss_smoke";   // the lanes that run themselves as a child process
 #include "physics_scale.inc"     // bliss_smoke --physics-scale (and its lane below)
-#include "dense_physics.inc"     // bliss_smoke --dense-physics: the house at 35k volumes
+#include "dense_physics.inc"     // bliss_smoke --dense-physics: a dense scene of 40 regions x 1,000 bodies
 #include "residency_test.inc"     // bliss_smoke --residency: only occupied rooms keep their physics
 #include "web_perf.inc"          // bliss_smoke --web-perf
 #include "input_settings.inc"    // bliss_smoke --input-settings
