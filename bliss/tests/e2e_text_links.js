@@ -1,6 +1,7 @@
 // E2E: LINKS in rich text (rich_text.h <a href=...>, UiSystem ▸ LINKS), in the editor's Play mode, which gives the UI the
 // pointer exactly as shell/game.html does. window.open is stubbed: the test records what would have opened.
-//   1. a pointer over a link's words is a hover (the engine says so, and the cursor is a pointer);
+//   1. a pointer over a link's words is a hover (the engine says so, and the cursor is a pointer), which ends off it and
+//      when the pointer leaves the view;
 //   2. a real click on an https link opens it once, in a new tab, with noopener -- from the click's own handler;
 //   3. a click on a link whose value is not http(s) (javascript:, a game action) opens nothing, and the game still hears it
 //      (its value is the last link clicked);
@@ -88,6 +89,18 @@ const { login } = require('./lib/login.js');
   await page.mouse.move(away[0], away[1]);
   await until(() => Module._bliss_ui_link_hovered() === -1 && document.getElementById('viewport').style.cursor !== 'pointer', null, 'the hover to end');
   ok('a link under the pointer is hovered, with a pointer cursor; off it, not');
+  // ...and leaving the canvas from the link ends it too (no move comes after the last one inside: pointerleave)
+  const outside = await page.evaluate(() => {
+    const r = document.getElementById('viewport').getBoundingClientRect();
+    return r.top >= 4 ? [r.left + r.width / 2, r.top - 3] : r.left >= 4 ? [r.left - 3, r.top + r.height / 2]
+         : r.bottom <= innerHeight - 4 ? [r.left + r.width / 2, r.bottom + 3] : r.right <= innerWidth - 4 ? [r.right + 3, r.top + r.height / 2] : null;
+  });
+  if (!outside) fail('set-up: the view fills the page, so the pointer cannot leave it');
+  await page.mouse.move(origin[0] + spots[0][0], origin[1] + spots[0][1]);
+  await until(n => Module._bliss_ui_link_hovered() === n, node, 'the link hovered again');
+  await page.mouse.move(outside[0], outside[1], { steps: 1 });
+  await until(() => Module._bliss_ui_link_hovered() === -1 && document.getElementById('viewport').style.cursor !== 'pointer', null, 'the hover to end as the pointer leaves the view');
+  ok('leaving the view from a link ends the hover and the pointer cursor');
 
   // 2. a click on the https link: opened once, in a new tab, noopener, from the click
   await page.mouse.click(origin[0] + spots[0][0], origin[1] + spots[0][1]);
