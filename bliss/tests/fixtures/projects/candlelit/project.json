@@ -1,9 +1,9 @@
 {
   "name": "candlelit",
   "title": "Candlelit",
-  "default_scene": "reading_room.bscene",
+  "default_scene": "lamp_room.bscene",
   "scenes": [
-    "reading_room.bscene",
+    "lamp_room.bscene",
     "plain.bscene",
     "window_room.bscene"
   ],

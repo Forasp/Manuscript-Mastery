@@ -15,7 +15,7 @@
 // is added on the command line, each with the proxy to drop a book on:
 //
 //   node tests/mesh_colliders.js [--engine build/web/bliss.js] [model.glb=SurfaceRegex ...]
-//   node tests/mesh_colliders.js art/SM_Bookcase_Standard.glb=Shelf1 art/SM_ReadingDesk.glb=Top
+//   node tests/mesh_colliders.js art/SM_Rack_Standard.glb=Shelf1 art/SM_ReadingDesk.glb=Top
 //
 // Needs a web build (bliss.js runs under node) and a python with Pillow ($BLISS_PYTHON or python).
 'use strict';

@@ -915,7 +915,7 @@ saves far more than the extra geometry pass costs. So the prepass also runs **on
 - Its time is in `gpu.ao` (with the AO passes when those run). `BlissLighting.stats.prepass` says
   whether it ran this frame.
 
-Measured by `tests/perf_ssao_books.js` (the bighall fixture, 3,000 small props then 50,000; three views;
+Measured by `tests/perf_ssao_dense.js` (the bighall fixture, 3,000 small props then 50,000; three views;
 24 shadowed lamps, shafts; small casters 0.3). Five interleaved rounds, each configuration compared with
 the same round's all-off, the GPU's own pass timestamps tagged to the configuration that drew them.
 The run was on the laptop's **integrated GPU** (AMD RDNA2, the one headless Edge is offered while the
@@ -1014,7 +1014,7 @@ at quarter resolution, and the composite adds it back.
 
 ### Budget — measured
 
-`tests/fixtures/projects/candlelit` ▸ reading_room: 32 point/spot lights (25 ask for
+`tests/fixtures/projects/candlelit` ▸ lamp_room: 32 point/spot lights (25 ask for
 shadows, 4 get cubes), a moon with cascades, 7 materials, 128 objects; 1920×1046, 4× MSAA.
 GPU throughput (40 frames submitted, then the queue drained; WebGPU timestamps read as 0
 in this browser build):
@@ -1192,7 +1192,7 @@ variant (and its trim and number plate material regions, above). What keeps that
 - **Draw buckets** are found through a small hash table, not a search over up to 256 buckets per
   instance.
 
-**Measured: 50,000 small props in ONE awake hall** (`tests/e2e_books.js`: the bighall fixture and 47,000
+**Measured: 50,000 small props in ONE awake hall** (`tests/e2e_many_instances.js`: the bighall fixture and 47,000
 more in tall double-sided stacks, 1920 × 1080, 24 shadowed lights, Edge, a mid-to-high-end laptop
 GPU; ms):
 

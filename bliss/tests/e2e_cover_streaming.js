@@ -35,7 +35,7 @@ function scene() {
     const kids = [];
     for (let b = 0; b < BOOKS; b++)
       kids.push(o(`R${r} book ${b}`, [-6000 + (b % 12) * 1000, 1000, -3000 + Math.floor(b / 12) * 1500], {
-        MeshRenderer: { mesh: 'SM_Book_Octavo', tint_r: 1000, tint_g: 1000, tint_b: 1000, vis_scale: 915, visible: 1000,
+        MeshRenderer: { mesh: 'SM_Slab_S', tint_r: 1000, tint_g: 1000, tint_b: 1000, vis_scale: 915, visible: 1000,
                         material: matName(r), cast_shadows: 1000, variant: ((b * 7) % LAYERS) * 1000 } }));
     kids.push(o(`R${r} lamp`, [0, 3000, 0], { PointLight: { on: 1000, intensity: 1400, col_r: 1000, col_g: 900, col_b: 800,
       range: 9000, flicker: 0, flicker_speed: 0, shadows: 0, bounce: 250 } }));
@@ -76,8 +76,8 @@ function scene() {
   const proj = cloneProject('bighall', 'covers');
   cleanup = () => { proj.cleanup(); for (const b of browsers) b.close().catch(() => {}); };
   const A = path.join(proj.dir, 'assets');
-  const src = fs.readdirSync(A).filter(f => /^hall_cover_\d+\.png$/.test(f)).sort();
-  const base = JSON.parse(fs.readFileSync(path.join(A, 'hall_covers.bmat'), 'utf8'));
+  const src = fs.readdirSync(A).filter(f => /^hall_face_\d+\.png$/.test(f)).sort();
+  const base = JSON.parse(fs.readFileSync(path.join(A, 'hall_faces.bmat'), 'utf8'));
   for (let r = 0; r < ROOMS; r++) {
     const maps = [];
     for (let i = 0; i < LAYERS; i++) {

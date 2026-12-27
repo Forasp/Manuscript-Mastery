@@ -54,7 +54,7 @@ const parts = (name, stem, n, pos, extra = {}, more = {}) => {
 };
 
 const SHELVES = [0.06, 0.52, 0.98, 1.44, 1.9];
-const BOOKS = [['SM_Book_Octavo', 0.032, 0.55], ['SM_Book_Quarto', 0.05, 0.3], ['SM_Book_Folio', 0.07, 0.15]];
+const BOOKS = [['SM_Slab_S', 0.032, 0.55], ['SM_Slab_M', 0.05, 0.3], ['SM_Slab_L', 0.07, 0.15]];
 const pickBook = () => { let r = rnd(); for (const b of BOOKS) { if (r < b[2]) return b; r -= b[2]; } return BOOKS[0]; };
 
 function hall() {
@@ -76,7 +76,7 @@ function hall() {
   for (const [floor, y] of [['Ground', 0], ['Gallery', 3.5]]) {
     for (let i = 0; i < 9; i++, cases++) {
       const tag = `$case${cases}`;
-      ops.push(obj(`${floor} Case ${i + 1}`, [-8 + 2 * i, y, -5], mesh('SM_Bookcase'), { as: tag, rot: qy(180) }));
+      ops.push(obj(`${floor} Rack ${i + 1}`, [-8 + 2 * i, y, -5], mesh('SM_Rack'), { as: tag, rot: qy(180) }));
       const want = Math.round(left / (18 - cases));
       left -= want;
       let shelf = 0, x = -0.95, k = 0;
@@ -85,15 +85,15 @@ function hall() {
         const s = 0.9 + 0.2 * rnd();
         const w = thick * s;
         if (x + w > 0.95) { shelf = (shelf + 1) % SHELVES.length; x = -0.95; continue; }
-        ops.push(obj(`Book ${cases + 1}.${k + 1}`, [x + w / 2, SHELVES[shelf], -0.045],
-          mesh(m, { material: 'hall_covers', variant: Math.floor(rnd() * 16), vis_scale: s }), { parent: tag }));
+        ops.push(obj(`Slab ${cases + 1}.${k + 1}`, [x + w / 2, SHELVES[shelf], -0.045],
+          mesh(m, { material: 'hall_faces', variant: Math.floor(rnd() * 16), vis_scale: s }), { parent: tag }));
         x += w + 0.002; k++;
       }
     }
   }
   // READING TABLES: five down the hall, one at each end of the gallery
   const tables = [[-6, 0, 1.2], [-3, 0, 1.2], [0, 0, 1.2], [3, 0, 1.2], [6, 0, 1.2], [-8.25, 3.5, 2], [8.25, 3.5, 2]];
-  tables.forEach((p, i) => ops.push(obj(`Table ${i + 1}`, p, mesh('SM_ReadingTable'), { rot: i >= 5 ? qy(90) : [0, 0, 0, 1] })));
+  tables.forEach((p, i) => ops.push(obj(`Table ${i + 1}`, p, mesh('SM_Table'), { rot: i >= 5 ? qy(90) : [0, 0, 0, 1] })));
   // 40 CANDLES, every one asking for a shadow (the budget gives the nearest 24 a cube)
   const candle = (name, p, light) => [
     ...parts(name, 'SM_Candle', 3, p),

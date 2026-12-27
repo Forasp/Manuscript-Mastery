@@ -185,7 +185,7 @@ def bookcase():
     for y in SHELVES:
         parts.append(bx(-w / 2 + t, y - t, -d, w / 2 - t, y, -t))
     lod1 = merge(bx(-w / 2, 0, -d, w / 2, h, 0))
-    return [("SM_Bookcase", [(merge(*parts), 0)]), ("SM_Bookcase_LOD1", [(lod1, 0)])], [
+    return [("SM_Rack", [(merge(*parts), 0)]), ("SM_Rack_LOD1", [(lod1, 0)])], [
         mat("Walnut", (0.32, 0.2, 0.13), 0.6)]
 
 
@@ -214,7 +214,7 @@ def book(name, thick, tall, deep):
         spine_i += [b, b + 2, b + 1, b, b + 3, b + 2]
     lod0 = merge(*boards, pages, (spine_p, spine_n, spine_u, spine_i))
     lod1 = uvmap(bx(-thick / 2, 0, -deep - thick / 4, thick / 2, tall, 0), SPINE)
-    return [(name, [(lod0, 0)]), (name + "_LOD1", [(lod1, 0)])], [mat("Cover", (1, 1, 1), 0.75)]
+    return [(name, [(lod0, 0)]), (name + "_LOD1", [(lod1, 0)])], [mat("Face", (1, 1, 1), 0.75)]
 
 
 def candle():
@@ -231,7 +231,7 @@ def table():
     """a reading table, 1.8 × 0.8, 0.75 high; origin on the floor at its centre"""
     top = bx(-0.9, 0.71, -0.4, 0.9, 0.75, 0.4)
     legs = [bx(x - 0.04, 0, z - 0.04, x + 0.04, 0.71, z + 0.04) for x in (-0.82, 0.82) for z in (-0.32, 0.32)]
-    return [("SM_ReadingTable", [(merge(top, *legs), 0)])], [mat("Walnut", (0.32, 0.2, 0.13), 0.6)]
+    return [("SM_Table", [(merge(top, *legs), 0)])], [mat("Walnut", (0.32, 0.2, 0.13), 0.6)]
 
 
 def lamp():
@@ -296,11 +296,11 @@ def main():
     os.makedirs(OUT, exist_ok=True)
     for f in os.listdir(OUT):
         os.remove(os.path.join(OUT, f))
-    pieces = {"SM_HallShell": hall_shell(), "SM_Gallery": gallery(), "SM_Bookcase": bookcase(),
-              "SM_Book_Octavo": book("SM_Book_Octavo", 0.032, 0.24, 0.17),
-              "SM_Book_Quarto": book("SM_Book_Quarto", 0.05, 0.28, 0.21),
-              "SM_Book_Folio": book("SM_Book_Folio", 0.07, 0.36, 0.26),
-              "SM_Candle": candle(), "SM_ReadingTable": table(), "SM_Lamp": lamp()}
+    pieces = {"SM_HallShell": hall_shell(), "SM_Gallery": gallery(), "SM_Rack": bookcase(),
+              "SM_Slab_S": book("SM_Slab_S", 0.032, 0.24, 0.17),
+              "SM_Slab_M": book("SM_Slab_M", 0.05, 0.28, 0.21),
+              "SM_Slab_L": book("SM_Slab_L", 0.07, 0.36, 0.26),
+              "SM_Candle": candle(), "SM_Table": table(), "SM_Lamp": lamp()}
     for stem, (nodes, mats) in pieces.items():
         print(stem)
         compile_piece(stem, nodes, mats)
@@ -315,8 +315,8 @@ def main():
     patch_bmat("SM_HallShell-1", normal_map="oak_normal.png", uv_scale=[8, 8])
     # THE COVERS: one material for every book blank, sixteen variants (MeshRenderer.variant)
     for k in range(16):
-        cover(k).save(os.path.join(OUT, f"hall_cover_{k}.png"))
-    bmat("hall_covers", base_maps=[f"hall_cover_{k}.png" for k in range(16)], roughness=0.75, wrap="clamp")
+        cover(k).save(os.path.join(OUT, f"hall_face_{k}.png"))
+    bmat("hall_faces", base_maps=[f"hall_face_{k}.png" for k in range(16)], roughness=0.75, wrap="clamp")
     n = len([f for f in os.listdir(OUT)])
     print(f"bighall fixture assets -> {OUT} ({n} files)")
 

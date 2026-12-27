@@ -35,7 +35,7 @@ const SPACING = 250000;                          // regions 250 m apart (separat
 // the fixture's 16 cover layers as 4 x 4 grids, 256 covers in one material, each body its own tile.
 // SCALE_ATLAS=0: the fixture's plain 16-layer cover array, a layer a cover.
 const ATLAS = process.env.SCALE_ATLAS !== '0';
-const COVERS = ATLAS ? 'atlas_covers' : 'hall_covers', NCOVERS = ATLAS ? 256 : 16;
+const COVERS = ATLAS ? 'atlas_covers' : 'hall_faces', NCOVERS = ATLAS ? 256 : 16;
 const GPU_ARGS = ['--enable-unsafe-webgpu', '--enable-gpu', '--ignore-gpu-blocklist', '--use-angle=d3d11',
                   '--disable-gpu-vsync', '--disable-frame-rate-limit'];
 
@@ -65,7 +65,7 @@ function denseScene(sceneName, nregions, bodies, asleep) {
       const sn = String(s).padStart(2, '0');
       box(`Region ${rn} rack ${sn}`, sx, sy, sz, 900, 10, 120);
       for (let k = 0; k < PER_RACK && b < bodies; ++k, ++b, ++nbodies) {
-        const mr = c('MeshRenderer', { mesh: 'SM_Book_Octavo', tint_r: 1000, tint_g: 1000, tint_b: 1000, vis_scale: 915,
+        const mr = c('MeshRenderer', { mesh: 'SM_Slab_S', tint_r: 1000, tint_g: 1000, tint_b: 1000, vis_scale: 915,
           visible: 1000, material: COVERS, cast_shadows: 1000, variant: ((b * 7) % NCOVERS) * 1000 });
         const rb = c('RigidBody', { mass: 450, start_asleep: asleep ? 1000 : 0 });
         box(`Region ${rn} rack ${sn} body ${String(k).padStart(2, '0')}`, sx - 850 + k * 34, sy + 10 + 110 + 1, sz,
@@ -87,7 +87,7 @@ const B = denseScene('Many regions', REGIONS, BODIES, true);
 fs.writeFileSync(path.join(scratch.dir, 'scenes', 'one_region.bscene'), A.xml);
 fs.writeFileSync(path.join(scratch.dir, 'scenes', 'dense.bscene'), B.xml);
 if (ATLAS) {
-  const hall = JSON.parse(fs.readFileSync(path.join(scratch.dir, 'assets', 'hall_covers.bmat'), 'utf8'));
+  const hall = JSON.parse(fs.readFileSync(path.join(scratch.dir, 'assets', 'hall_faces.bmat'), 'utf8'));
   fs.writeFileSync(path.join(scratch.dir, 'assets', 'atlas_covers.bmat'),
                    JSON.stringify({ ...hall, atlas: [4, 4], atlas_pad: 0 }, null, 2) + '\n');
 }
@@ -156,7 +156,7 @@ if (process.env.SCALE_DRY) {
     await until(g, () => GL.backend && GL.backend !== 'webgpu-pending', null, 'the renderer backend to be chosen');
     const backend = await g.evaluate(() => GL.backend);
     if (backend !== 'webgpu') { console.log(`[scale] ${backend}, not WebGPU: the advanced model does not run here; SKIP`); await browser.close(); process.exit(0); }
-    await until(g, c => typeof meshIds !== 'undefined' && meshIds.SM_Book_Octavo !== undefined &&
+    await until(g, c => typeof meshIds !== 'undefined' && meshIds.SM_Slab_S !== undefined &&
                          typeof BlissWebGPU !== 'undefined' && BlissWebGPU.material(c) && BlissWebGPU.material(c).layers,
                 COVERS, 'the body mesh and its cover array');
     // instrument the page's own loop. A frame that ran sim ticks is timed per tick (the sim's
