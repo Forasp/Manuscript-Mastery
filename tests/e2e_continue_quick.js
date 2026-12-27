@@ -76,6 +76,14 @@ const r = L.reporter();
     await H.waitForTimeout(2000);
     const first = await saved();
     if (first === 'none') throw new Error('Save and quit saved nothing');
+    {   // THE CONTINUE ROW SAYS THE SAVE'S DAY (fp-tests' after-ending shots: "Day 1 · Autumn" on Day 11, Spring): back on the title
+        // the row reads the save note as Save and quit wrote it -- the title first showed with no save at all, so a stale row is blank
+        const note = await H.evaluate(e => { const p = Module._bliss_ui_text(e); return p ? UTF8ToString(p) : ''; }, ids['Title Row 0 Note']);
+        const saveNote = await H.evaluate(() => { try { return localStorage.getItem('bliss:persist:mm.save_note') || ''; } catch (e) { return ''; } });
+        const [d, s] = saveNote.split('|');
+        if (d && note.includes(`Day ${d}`) && s && note.toLowerCase().includes(s.toLowerCase())) r.ok(`Save and quit: the Continue row reads "${note}" (the save note ${saveNote})`);
+        else r.fail(`Save and quit: the Continue row reads "${note}", the save note is "${saveNote}"`);
+    }
     const t0 = seconds(await run());                          // (the run's time as it was saved)
     console.log(`  (the player's save: ${first}, the run at ${t0} s)`);
     if (t0 < 3) throw new Error(`the run was saved at ${t0} s: too early to tell from a house not begun`);
