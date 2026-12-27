@@ -91,7 +91,7 @@ static void craft_check() {
     for (int i = 0; i < k; ++i) CHECK(!std::strstr(r[i].station, "Station"));
     int keys[16];
     const int mats = material_keys(keys, 16);
-    CHECK_EQ(mats, 12);
+    CHECK_EQ(mats, 11);                                      // (12 keys, chalk's left unnamed: cut, 2026-12-26)
     for (int i = 0; i < mats; ++i) { std::printf("craft: %s %d\n", material_name(keys[i]), int(ledger_balance(keys[i]))); CHECK(!std::strchr(material_name(keys[i]), '_')); }
     library_set_flag("oak-copper");
     recipe_rows(P(g_pl), g_pl, r, 16, &left);
