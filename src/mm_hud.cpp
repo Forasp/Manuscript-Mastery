@@ -1774,7 +1774,14 @@ void hud_frame(int, HudState* h, float dt_ms) {
         // (Settings opened from the title draws in the title's place: the title screen stood over it, so the panel that
         //  had the keys could not be seen -- the live build's "frozen" title)
         const bool want = title_open() && !sound_panel_open() && root >= 0;
-        if (root >= 0 && want != shown) { game::world_ui_set(root, bliss::UIF_VISIBLE, want ? 1.f : 0.f); shown = want; }
+        if (root >= 0 && want != shown) {
+            game::world_ui_set(root, bliss::UIF_VISIBLE, want ? 1.f : 0.f);
+            shown = want;
+            // ITS WORDS READ AFRESH EACH TIME IT OPENS (fp-tests' after-ending shots: Save and quit came back to "Day 1 · Autumn" on
+            // Day 11, Spring): the Continue row's day and season are the save note as it is now, not as it was when the title first
+            // showed -- Save and quit, an autosave or an import has written it since
+            if (want) texts = false;
+        }
         if (want) {
             static const float acc[3] = { 0.831f, 0.698f, 0.416f }, ink[3] = { 0.082f, 0.075f, 0.059f }, txt[3] = { 0.937f, 0.910f, 0.839f };
             auto rgb = [](int e, int f, const float* c, float a) {
