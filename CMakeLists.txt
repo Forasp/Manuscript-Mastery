@@ -219,6 +219,16 @@ if(NOT EMSCRIPTEN)
     target_link_libraries(mm_slice bliss_engine)
     add_dependencies(mm_slice bliss_serial_tables)
     add_test(NAME mm_slice COMMAND mm_slice)
+    # CAN THE GAME BE FINISHED? A headless playthrough bot over the slice scene: a New Game on Normal driven to the
+    # Turning and NG+ by game commands alone, goal-directed over the data's conditions (tests/completability.cpp).
+    # Long: not a ctest; tools/bot-tests.ps1 runs it in chunks.
+    add_executable(mm_complete tests/completability.cpp ${BLISS_SHELL_SOURCES})
+    target_compile_definitions(mm_complete PRIVATE BLISS_NO_SMOKE_MAIN
+        MM_PROJECT_DIR="${CMAKE_CURRENT_SOURCE_DIR}/project")
+    target_include_directories(mm_complete PRIVATE "${BLISS_SERIAL_DIR}" "${CMAKE_CURRENT_SOURCE_DIR}/src"
+                               "${CMAKE_CURRENT_SOURCE_DIR}/bliss")
+    target_link_libraries(mm_complete bliss_engine)
+    add_dependencies(mm_complete bliss_serial_tables)
     # THE MODEL THE GAME DRAWS IS THE ONE THE ROOMS WERE LAID OUT FOR: each tiled model has its plain one's sockets, and no book
     # in a slot of its own is cut by its furniture's dividers (the Register Case was drawn in an older design): exit 1 naming them
     add_test(NAME mm_tiled_models COMMAND ${Python3_EXECUTABLE} "${CMAKE_CURRENT_SOURCE_DIR}/tests/test_tiled_models.py")
