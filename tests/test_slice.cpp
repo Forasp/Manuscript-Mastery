@@ -2148,6 +2148,7 @@ static void ending_try(const char* who, const char* id) {
 #include "slice_row_fit.inc"
 #include "slice_looks.inc"
 #include "slice_moving.inc"
+#include "slice_wake.inc"
 #include "slice_doors.inc"
 #include "slice_craft.inc"
 #include "slice_journal.inc"
@@ -2528,6 +2529,11 @@ int main() {
     }
     if (const char* lk = std::getenv("MM_SLICE_LOOKS_ONLY"); lk && *lk == '1') {   // (what a puzzle's thing says, before and after)
         looks_check();
+        purity_check(); std::printf("mm_slice: %d checks, %d failed\n", g_checks, g_fail);
+        return g_fail;
+    }
+    if (const char* wk = std::getenv("MM_SLICE_WAKE_ONLY"); wk && *wk == '1') {   // (the waking lines: only in the bedroom)
+        wake_check();
         purity_check(); std::printf("mm_slice: %d checks, %d failed\n", g_checks, g_fail);
         return g_fail;
     }
