@@ -922,6 +922,7 @@ const BlissWebGPU = (() => {
     const list = imgs.map(x => x || first);
     const w = list[0].width, h = list[0].height;
     const n = Math.min(list.length, S.device.limits.maxTextureArrayLayers || 256);
+    if (n < list.length) console.warn(`[bliss] material "${name}": ${list.length} ${slot} layers, more than the GPU's ${n}: only the first ${n} are kept`);
     const levels = mipLevels(w, h);
     t = S.device.createTexture({ size: [w, h, n], format: 'rgba8unorm', mipLevelCount: levels,
       viewFormats: ['rgba8unorm-srgb'],
@@ -1004,7 +1005,11 @@ const BlissWebGPU = (() => {
             BlissDiag.setGpu({ vendor: ai.vendor, architecture: ai.architecture, device: ai.device, description: ai.description });
         } catch (e) { /* no info: fine */ }
         const wantTs = adapter.features.has('timestamp-query');
-        const device = await adapter.requestDevice({ requiredFeatures: wantTs ? ['timestamp-query'] : [] });
+        // the adapter's whole texture-array depth (the default limit is 256 layers; a material's variant array past it
+        // was cut to 256 without a word). Asking for what the adapter itself reports cannot fail.
+        const maxLayers = (adapter.limits && adapter.limits.maxTextureArrayLayers) || 256;
+        const device = await adapter.requestDevice({ requiredFeatures: wantTs ? ['timestamp-query'] : [],
+                                                     requiredLimits: { maxTextureArrayLayers: maxLayers } });
         S.device = device;
         S.hasTimestamps = wantTs;
         // what the page may know of the GPU (vendor, architecture): the graphics auto-detect reads it
