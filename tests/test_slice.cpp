@@ -74,6 +74,13 @@ unsigned char* bliss_snapshot_buffer();
 int bliss_snapshot_restore(int byte_len);
 unsigned bliss_current_tick();
 int bliss_render_region_wanted(int e);
+int bliss_net_host(int delay);
+void bliss_net_stop();
+int bliss_net_package_write(int slot, int resync);
+unsigned char* bliss_net_package_ptr();
+unsigned char* bliss_net_package_reserve(int len);
+int bliss_net_package_load(int len);
+int bliss_net_foreign_world();
 }
 
 using namespace mm;

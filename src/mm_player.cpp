@@ -2142,7 +2142,7 @@ void autosave_frame(float dt_ms, int pe) {
     }
     const LibraryState* lib = library();
     const bool can = g_as.on && g_title != 1 && !g_title_loading && lib && lib->started && !lib->turning && g_load_watch <= 0 &&
-                     !replay_playing() && !g_run.active && net_is_host() && !game::world_net_foreign_world() && pe >= 0;
+                     !replay_playing() && !g_run.active && net_is_host() && game::world_net_may_save() && pe >= 0;
     if (!can) {                                    // (what changes while it may not save is not saved later: it is looked at afresh)
         g_as.pending = g_as.forced = false;
         g_as.room = -1;
