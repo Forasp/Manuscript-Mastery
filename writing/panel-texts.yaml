@@ -350,21 +350,9 @@ recipes:
   bindery.satchel-mend:
     name: "The satchel, mended"
     line: "Makes the satchel hold again, with binding thread, paste and a leather patch."
-  chandlery.candle:
-    name: "A candle"
-    line: "One candle, from a measure of wax and a wick, dipped and hung to cool."
   scriptorium.copy-key:
     name: "A key, copied"
     line: "A key drawn on a blank key-card, in iron-gall ink."
-  scriptorium.oak-copper:
-    name: "Oak-and-copper ink"
-    line: "Brown Tuscan ink, from a pot of iron-gall with oak gall and copper filings worked in."
-  still-room.lens-spirit:
-    name: "Lens-spirit"
-    line: "A spirit that cleans glass, distilled from two pressed flowers and a measure of salt."
-  hearth-hall.bannocks:
-    name: "Bannocks"
-    line: "Bannocks on the girdle, from bere meal, buttermilk and a measure of salt."
   lens-room.stratum-lens:
     name: "A stratum lens"
     line: "A stratum lens, ground from a glass blank and cleaned in lens-spirit."
@@ -772,9 +760,6 @@ crafting_menu:
   done: "Made"
   # what a learned recipe's station wants besides its materials
   waits:
-    chandlery.candle: "The vat is cold."
-    still-room.lens-spirit: "The still wants a whole alembic, and a fire under it."
-    hearth-hall.bannocks: "The girdle wants a lit hearth under it."
     lens-room.stratum-lens: "It wants lens-spirit from the Still Room, to clean it."
   more: "{n} more recipes, not yet learned. The house has them somewhere."
   more_one: "1 more recipe, not yet learned. The house has it somewhere."

@@ -56,8 +56,8 @@ static void craft_check() {
     int left = 0;
     CHECK_EQ(recipe_rows(P(g_pl), g_pl, r, 16, &left), 0);
     const int total = left;
-    CHECK(total >= 8);
-    learn("recipe-candle", 0);
+    CHECK(total >= 4);                                       // (the copy-key, the lens, the mend, the satchel: no findable thing is made, 2026-12-26)
+    learn("recipe-mended-book", 0);
     CHECK_EQ(recipe_rows(P(g_pl), g_pl, r, 16, &left), 1);
     CHECK_EQ(left, total - 1);
     const auto shown = [&](const RecipeRow& x) {
@@ -66,13 +66,13 @@ static void craft_check() {
         std::printf(" %s\n", x.waits);
     };
     shown(r[0]);
-    CHECK(!std::strcmp(r[0].name, "A candle") && r[0].station[0] && r[0].room == catalog().find_room("chandlery"));
-    CHECK(r[0].need_count == 2 && !r[0].needs[0].thing && !r[0].ready && !r[0].done && r[0].waits[0]);      // (the vat is cold)
+    CHECK(!std::strcmp(r[0].name, "A torn book, mended") && r[0].station[0] && r[0].room == catalog().find_room("bindery"));
+    CHECK(r[0].need_count >= 2 && !r[0].ready && !r[0].done);
     Amounts give;
-    give.add(ledger_key(catalog().ledger, "wax"), 3);
+    give.add(ledger_key(catalog().ledger, "paste"), 3);
     ledger_grant(give);
     recipe_rows(P(g_pl), g_pl, r, 16, &left);
-    for (int k = 0; k < r[0].need_count; ++k) if (!std::strcmp(r[0].needs[k].name, material_name(ledger_key(catalog().ledger, "wax")))) CHECK(r[0].needs[k].have == 3 && r[0].needs[k].need == 1);
+    for (int k = 0; k < r[0].need_count; ++k) if (!std::strcmp(r[0].needs[k].name, material_name(ledger_key(catalog().ledger, "paste")))) CHECK(r[0].needs[k].have >= 3 && r[0].needs[k].need == 1);
     // every recipe, learned: named, placed, its needs said
     for (int a = 0; a < catalog().action_count; ++a) CHECK(catalog().actions[a].kind != ACT_RECIPE || catalog().actions[a].name[0]);
     auto& comps = game::W_comps();
@@ -80,7 +80,7 @@ static void craft_check() {
         auto* it = static_cast<ItemState*>(comps.instance_state(u32(T.item), i));
         it->flags |= IF_READ | IF_FOUND;
     }
-    for (const char* f : { "recipe-lens-spirit", "recipe-stratum-lens", "recipe-mended-book" }) learn(f, 0);
+    for (const char* f : { "recipe-stratum-lens", "recipe-mended-book" }) learn(f, 0);
     const int k = recipe_rows(P(g_pl), g_pl, r, 16, &left);
     CHECK(k == total && left == 0);
     for (int i = 0; i < k; ++i) {
@@ -93,7 +93,7 @@ static void craft_check() {
     const int mats = material_keys(keys, 16);
     CHECK_EQ(mats, 11);                                      // (12 keys, chalk's left unnamed: cut, 2026-12-26)
     for (int i = 0; i < mats; ++i) { std::printf("craft: %s %d\n", material_name(keys[i]), int(ledger_balance(keys[i]))); CHECK(!std::strchr(material_name(keys[i]), '_')); }
-    library_set_flag("oak-copper");
+    library_set_flag("press-open");                          // (the key copied: that one made)
     recipe_rows(P(g_pl), g_pl, r, 16, &left);
     int done = 0;
     for (int i = 0; i < k; ++i) done += r[i].done && !r[i].ready && !r[i].waits[0];

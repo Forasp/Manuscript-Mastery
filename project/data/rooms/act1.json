@@ -297,13 +297,22 @@
     },
     {
       "id": "chandlery.wicks",
-      "limit": 4,
-      "text": "A hank of wicks from the rack.",
+      "limit": 5,
+      "needs": {
+        "not": {
+          "flag": "candles"
+        }
+      },
+      "refuse": "The rack is bare now.",
+      "text": "Candles hang on the rack, dipped and left to cure. You take one down.",
       "effects": [
         {
           "grant": {
-            "wick": 1
+            "candle": 1
           }
+        },
+        {
+          "flag": "candles"
         }
       ]
     },
@@ -342,13 +351,9 @@
     {
       "id": "chandlery.tree-0",
       "limit": 1,
-      "needs": {
-        "flag": "candles"
-      },
       "cost": {
         "candle": 1
       },
-      "refuse": "A holder for a candle of this world.\nYou have dipped none yet.",
       "text": "Beeswax: it burns the colour beeswax burns.",
       "effects": [
         {
@@ -360,14 +365,7 @@
       "id": "chandlery.tree-I",
       "limit": 1,
       "needs": {
-        "all": [
-          {
-            "flag": "candles"
-          },
-          {
-            "read": "wax-of-the-first-bees"
-          }
-        ]
+        "read": "wax-of-the-first-bees"
       },
       "cost": {
         "candle": 1
@@ -384,19 +382,12 @@
       "id": "chandlery.tree-II",
       "limit": 1,
       "needs": {
-        "all": [
+        "any": [
           {
-            "flag": "candles"
+            "read": "of-sparks"
           },
           {
-            "any": [
-              {
-                "read": "of-sparks"
-              },
-              {
-                "holding": "hearth-hall.solingen-tallow"
-              }
-            ]
+            "holding": "hearth-hall.solingen-tallow"
           }
         ]
       },
@@ -415,14 +406,7 @@
       "id": "chandlery.tree-III",
       "limit": 1,
       "needs": {
-        "all": [
-          {
-            "flag": "candles"
-          },
-          {
-            "read": "lumen-wick-specification"
-          }
-        ]
+        "read": "lumen-wick-specification"
       },
       "cost": {
         "candle": 1
@@ -490,38 +474,6 @@
   ],
   "recipes": [
     {
-      "id": "chandlery.candle",
-      "name": "A candle",
-      "station": "chandlery",
-      "needs": {
-        "all": [
-          {
-            "knows": "recipe-candle"
-          },
-          {
-            "light": "Vat Fire",
-            "is": "on"
-          }
-        ]
-      },
-      "refuse": "The vat is cold, or the dipping unknown.\nThe Chandler's Year would say.",
-      "cost": {
-        "wax": 1,
-        "wick": 1
-      },
-      "text": "One measure of wax, one wick, dipped and hung to cool: a candle.",
-      "effects": [
-        {
-          "grant": {
-            "candle": 1
-          }
-        },
-        {
-          "flag": "candles"
-        }
-      ]
-    },
-    {
       "id": "scriptorium.copy-key",
       "name": "A key, copied",
       "station": "scriptorium",
@@ -560,36 +512,6 @@
         },
         {
           "flag": "cipher-card"
-        }
-      ]
-    },
-    {
-      "id": "scriptorium.oak-copper",
-      "name": "Oak-and-copper ink",
-      "station": "scriptorium",
-      "needs": {
-        "all": [
-          {
-            "read": "etruscan-grammar"
-          },
-          {
-            "not": {
-              "flag": "oak-copper"
-            }
-          }
-        ]
-      },
-      "refuse": "The Tuscan ink is named somewhere,\nin a grammar's colophon.",
-      "cost": {
-        "ink": 1
-      },
-      "text": "Oak gall and copper filings in the iron-gall: the ink goes the brown of old Volterra.",
-      "effects": [
-        {
-          "activate": "Tuscan Oak-and-Copper Ink"
-        },
-        {
-          "flag": "oak-copper"
         }
       ]
     }
@@ -860,7 +782,7 @@
       "tier": "explicit",
       "room": "chandlery",
       "prompt_object": "Dipping Rack",
-      "prompt": "Vats of cold wax and a rack of hanging wicks. The Chandler's Year would tell you how.",
+      "prompt": "A rack of candles, dipped and hung to cure. Somebody kept the vats going.",
       "solved_text": "Your first candle, still soft at the tip.",
       "when": {
         "flag": "candles"

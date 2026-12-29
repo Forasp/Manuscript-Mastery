@@ -317,8 +317,10 @@ def scriptorium(S, R, bays, slots, books, special):
             S.obj('Fourth Seat', S.at(sdpos, sdy, (st[0], 0.45, st[2])),
                   {'MMUse': {'use': 'scriptorium.fourth-seat', 'kind': 0, 'radius': 0.6}}, parent=R.root)
             card(S, R, 'Green Note on the Desk', S.at(sdpos, sdy, (st[0], 0.757, -0.1)), sdy, False, tint=(0.55, 0.9, 0.6), flat=True)
-    hidden_item(S, R, 'Tuscan Oak-and-Copper Ink', 'scriptorium.ink-oak-copper', 'SM_Inkwell', S.at(sdpos, sdy, (0.25, 0.93, 0.3)), 0,
-                (0.035, 0.03, 0.035), 0.3)
+    # (found, not made: the director, 2026-12-26, "I don't want to be crafting any findable resources for anything")
+    # (on the desk's flat back ridge, its top at 1.0: the writing slope below it rises to 1.0 at the back, and 0.93 was inside it)
+    S.rigid_item(R, 'Tuscan Oak-and-Copper Ink', 'scriptorium.ink-oak-copper', 'SM_Inkwell', {'mesh': 'SM_Inkwell'}, S.at(sdpos, sdy, (0.25, 1.035, 0.308)), 0,
+                 (0.035, 0.03, 0.035), 0.3, radius=0.12)
     # the ink rack: four wells, one per stratum (the well that never dries)
     ir, irpos, iry = R.special('SM_InkRack', 'Ink Rack')
     for k, (s, ink) in enumerate((('0', 'iron-gall'), ('I', 'cuttlefish'), ('II', 'oak-copper'), ('III', 'lumen'))):

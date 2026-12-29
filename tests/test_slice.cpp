@@ -1532,81 +1532,21 @@ static void floor_rooms() {
 // THE HEARTH HALL'S BANNOCKS (hinted): bere meal, salt and buttermilk on the girdle, the recipe read. The hearth lit before
 // (section 15, or MM_SLICE_JUMP=hearth-hall alone)
 static void hearth_bannocks() {
-    // hearth-hall.bannocks (hinted): bere meal, salt and buttermilk on the girdle, the recipe read
+    // hearth-hall.bannocks (hinted): the bannocks found warm on the girdle, taken up ("a gift, not a key"; found, not made: the
+    // director, 2026-12-26). The salt bin still gives its salt
     use(E("Salt Bin"));
     CHECK(bal("salt") >= 1);
-    const int girdle = E("The Girdle"), meal = item_named("hearth-hall.bere-meal"), milk = item_named("hearth-hall.buttermilk");
-    // A CROWDED STATION (round 41: the station took the first 16 loose things in reach, whatever they were): 40 loose things
-    // earlier in entity order than the meal laid round the girdle first; it must still find the two it can use
-    {
-        auto& comps = game::W_comps();
-        const i32 meal_k = comps.instance_index(u32(T.item), meal);
-        int crowd = 0;
-        for (u32 i = 0, m = comps.instance_count(u32(T.item)); i < m && crowd < 40 && i32(i) < meal_k; ++i) {
-            const int ie = comps.instance_entity(u32(T.item), i);
-            const auto* st = static_cast<const ItemState*>(comps.instance_state(u32(T.item), i));
-            if (ie == meal || ie == milk || st->mode != IM_LOOSE || !in_world(ie) || room_of(ie) != room_of(girdle)) continue;
-            const float a = float(crowd) * 0.157f, r = 0.35f + 0.012f * float(crowd);
-            item_to_room_of(ie, girdle);
-            physics().teleport(ie, world_pos(girdle) + Vec3fp{ milli_fp(mu(r * std::cos(a))), milli_fp(mu(0.15f)), milli_fp(mu(r * std::sin(a))) },
-                               game::W_entities().world(ie).rot);
-            ++crowd;
-        }
-        ticks(10);
-        std::printf("  (girdle crowded: %d loose things earlier in entity order than the meal laid in its reach)\n", crowd);
-    }
-    set_by(girdle, meal);
-    set_by(girdle, milk);
-    // EVERY CANDIDATE AT ONCE (round 41's two re-gates, the first runs to reach this: the girdle never baked; it can be
-    // the keeper out of reach, the meal or milk off the girdle or not loose, the recipe's needs (the fire, the read,
-    // already baked), the salt): printed at each use while it has not baked
-    const int recipe_book = item_named("for-you-if-you-ever-eat"), kitchen = item_named("a-kitchen-book-of-the-northern-isles");
-    auto girdle_diag = [&](const char* when) {
-        if (flag("bannocks-baked")) return;
-        const UseState* gu = U(girdle);
-        const int ai = catalog().find_action_hash(fact_hash("hearth-hall.bannocks"));
-        std::printf("  (girdle %s: the last word \"%s\"; the keeper %.2f m from it (reach %.2f + its radius %.2f); salt %d, hearth-lit %d, "
-                    "needs %d; the recipe read %d, the kitchen book read %d; held %d, reading %d)\n", when, message_text(0, nullptr), dist(g_pl, girdle),
-                    float(P(g_pl)->reach) / 1000.f, gu ? float(gu->radius) / 1000.f : -1.f, int(bal("salt")), int(flag("hearth-lit")),
-                    ai >= 0 ? int(world_cond(catalog().actions[ai].needs)) : -1,
-                    recipe_book >= 0 ? int((I(recipe_book)->flags & IF_READ) != 0) : -1, kitchen >= 0 ? int((I(kitchen)->flags & IF_READ) != 0) : -1,
-                    int(P(g_pl)->held), int(P(g_pl)->reading));
-        {   // WHAT LIES IN THE GIRDLE'S REACH (the jump-in: both inputs 0.64-0.71 m off, loose, yet "Nothing on the press makes
-            // anything yet."; the station took the first 16 loose things in reach): how many, and where the meal and milk fall
-            auto& comps = game::W_comps();
-            int n = 0, at_meal = -1, at_milk = -1;
-            std::string first;
-            for (u32 i = 0, m = comps.instance_count(u32(T.item)); i < m; ++i) {
-                const int ie = comps.instance_entity(u32(T.item), i);
-                const auto* st = static_cast<const ItemState*>(comps.instance_state(u32(T.item), i));
-                if (!in_world(ie) || (st->flags & IF_SPENT) || (st->mode != IM_LOOSE && st->mode != IM_FALLING)) continue;
-                if (dist(ie, girdle) > (gu ? float(gu->radius) / 1000.f : 1.4f)) continue;
-                if (ie == meal) at_meal = n;
-                if (ie == milk) at_milk = n;
-                if (n < 24) { first += n ? ", " : ""; first += catalog().items[st->cat].id; }
-                ++n;
-            }
-            std::printf("    (in its reach, loose: %d; the meal %d-th, the buttermilk %d-th (the old station took the first 16); %s)\n",
-                        n, at_meal, at_milk, first.c_str());
-        }
-        for (int it : { meal, milk })
-            std::printf("    %s: in the world %d, mode %d, flags 0x%x, %.2f m from the girdle (at %.2f %.2f %.2f; the girdle %.2f %.2f %.2f), room %d (the girdle's %d)\n",
-                        catalog().items[I(it)->cat].id, int(in_world(it)), int(I(it)->mode), unsigned(I(it)->flags), dist(it, girdle),
-                        X(it, 0), X(it, 1), X(it, 2), X(girdle, 0), X(girdle, 1), X(girdle, 2), room_of(it), room_of(girdle));
-    };
-    girdle_diag("set by it, before any use");
-    use(girdle);
-    girdle_diag("used before the recipe is read");
-    CHECK(!flag("bannocks-baked"));                       // nobody's recipe read yet
-    read_book(recipe_book);
-    girdle_diag("the recipe read, before the use");
-    use(girdle);
-    ticks(2);
-    girdle_diag("used with the recipe read");
+    const int round_ = item_named("hearth-hall.bannock-round");
+    CHECK(round_ >= 0 && active(round_));
+    CHECK(!flag("bannocks-baked"));
+    while (P(g_pl)->held >= 0) { game::world_cmd_game(OP_PLACE, g_pl, -1, 0, 0, 0); ticks(3); }
+    use(round_);
+    ticks(3);
+    std::printf("  (the bannocks: held %d, theirs %d; %.2f m from the girdle)\n", int(P(g_pl)->held), round_, dist(round_, E("The Girdle")));
+    CHECK(P(g_pl)->held == round_);
     CHECK(flag("bannocks-baked"));
     CHECK(solved("hearth-hall.bannocks"));
-    CHECK(active(E("Bannocks on the Girdle")));
-    CHECK((I(meal)->flags & IF_SPENT) && (I(milk)->flags & IF_SPENT));
+    while (P(g_pl)->held >= 0) { game::world_cmd_game(OP_PLACE, g_pl, -1, 0, 0, 0); ticks(3); }
 }
 
 // ---- 27. the Loop Stack: Fasten (no ribbon); the New Year's page; the bare sill; the year turns ----
@@ -4859,27 +4799,23 @@ int main() {
         CHECK(room_open("chandlery"));
     }
     }   // (SECTION_BLOCK)
-    SECTION_BLOCK(40, "chandlery.dipping-rack (explicit): Kindle the vat's coals, the reci...") {
-    // ---- chandlery.dipping-rack (explicit): Kindle the vat's coals, the recipe read, one candle ----
+    SECTION_BLOCK(40, "chandlery.dipping-rack (explicit): a dipped candle taken from the r...") {
+    // ---- chandlery.dipping-rack (explicit): a dipped candle taken from the rack (found, not made: the director, 2026-12-26) ----
     {
-        const int station = E("Wax Vat Station");
         const i32 candles = bal("candle");
+        CHECK(!flag("candles"));
         use(E("Dipping Rack"));
-        use(E("Wax Vat (old wax)"));
-        CHECK_EQ(bal("wick"), 1);
-        CHECK_EQ(bal("wax"), 1);
-        use(station);
-        CHECK(!flag("candles"));                              // the vat is cold and the dipping unknown
-        use(E("Vat Fire"));
-        CHECK(!L(E("Vat Fire"))->lit);                        // no match lights it: it wants Kindle
-        kindle(E("Vat Fire"));
-        CHECK(L(E("Vat Fire"))->lit);
-        read_book(item_named("the-dipping-book"));
-        use(station);
         ticks(2);
         CHECK(flag("candles"));
         CHECK_EQ(bal("candle"), candles + 1);
         CHECK(solved("chandlery.dipping-rack"));
+        use(E("Dipping Rack"));                               // one, not a supply: the rack is bare now
+        ticks(2);
+        CHECK_EQ(bal("candle"), candles + 1);
+        use(E("Vat Fire"));
+        CHECK(!L(E("Vat Fire"))->lit);                        // no match lights it: it wants Kindle
+        kindle(E("Vat Fire"));
+        CHECK(L(E("Vat Fire"))->lit);
     }
     }   // (SECTION_BLOCK)
     SECTION_BLOCK(41, "chandlery.good-spares (hinted): the brazier under the mould shelf,...") {
@@ -5244,12 +5180,8 @@ int main() {
     SECTION_BLOCK(49, "scriptorium.four-inks (silent): one ink of each stratum in the rack...") {
     // ---- scriptorium.four-inks (silent): one ink of each stratum in the rack (one from the Bindery, one made) ----
     {
-        read_book(item_named("etruscan-grammar"));
         const int oak = item_named("scriptorium.ink-oak-copper");
-        CHECK(!active(oak));
-        use(E("Scribes' Desk Station"));
-        ticks(2);
-        CHECK(active(oak));
+        CHECK(active(oak));                                   // found on the desk, not made (the director, 2026-12-26)
         for (const char* ink : { "scriptorium.ink-iron-gall", "scriptorium.ink-cuttlefish", "scriptorium.ink-oak-copper", "scriptorium.ink-lumen" })
             CHECK(shelve(ink));
         ticks(2);
@@ -5452,25 +5384,30 @@ int main() {
         CHECK(room_of(g_pl) == E("Room: Still Room"));
         ticks(2);
         CHECK(room_open("still-room"));
-        // still-room.lens-spirit (explicit): the cracked alembic mended, the recipe read, two flowers and salt
-        const int still = E("The Still");
+        // still-room.lens-spirit (explicit): the flask of lens-spirit found at the cracked alembic's foot, taken up (found, not
+        // made: the director, 2026-12-26); the alembic mended still, by Mend
         use(E("Drying Racks"));
         use(E("Salt Crock"));
         CHECK_EQ(bal("pressed_flower"), 2);
         CHECK(bal("salt") >= 1);
-        use(still);
-        CHECK(!flag("lens-spirit"));
         use(E("Alembic 2"));
         CHECK(!flag("alembic-mended"));                       // Mend not known yet
         learn("mend", 3);
         use(E("Alembic 2"));
         CHECK(flag("alembic-mended") && !active(E("Alembic Crack")));
-        read_book(item_named("the-art-of-distilling-simples"));
         kindle(E("Alembic Fire 2"));
-        use(still);
-        ticks(2);
-        CHECK(flag("lens-spirit"));
-        CHECK(solved("still-room.lens-spirit"));
+        {
+            const int flask = item_named("still-room.lens-spirit-flask");
+            CHECK(flask >= 0 && active(flask));
+            CHECK(!flag("lens-spirit"));
+            while (P(g_pl)->held >= 0) { game::world_cmd_game(OP_PLACE, g_pl, -1, 0, 0, 0); ticks(3); }
+            use(flask);
+            ticks(3);
+            CHECK(P(g_pl)->held == flask);
+            CHECK(flag("lens-spirit"));
+            CHECK(solved("still-room.lens-spirit"));
+            while (P(g_pl)->held >= 0) { game::world_cmd_game(OP_PLACE, g_pl, -1, 0, 0, 0); ticks(3); }
+        }
         // still-room.three-alembics (silent): all three running, the lemon-juice writing comes up
         CHECK(!active(E("Lemon-Juice Writing")));
         kindle(E("Alembic Fire 1"));
