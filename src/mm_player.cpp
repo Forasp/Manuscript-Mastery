@@ -151,9 +151,8 @@ const char* item_icon(const ItemDef& d) {
 const char* bag_icon(const ItemDef& d, const ItemState& it) {
     if (d.curse >= 0 && d.curse < catalog().curse_count && !(it.flags & IF_DISPELLED)) {
         static const char* const KIND[CK_KIND_COUNT] = {
-            nullptr, "curse.flee", "curse.heavy", "curse.darken", "curse.repel", "boon.lighten", "boon.light_room", nullptr,
-            "boon.grants", "curse.possess", "curse.scatter", "curse.attract", "curse.whisper", "boon.auto_sort", "boon.extend_reach",
-            "boon.reveal_slot" };
+            nullptr, "curse.flee", "curse.heavy", "curse.darken", "curse.repel", nullptr, nullptr, nullptr,
+            "boon.grants", "curse.possess", "curse.scatter", "curse.attract", "curse.whisper", "boon.auto_sort" };
         const int k = int(catalog().curses[d.curse].kind);
         if (k > 0 && k < int(CK_KIND_COUNT) && KIND[k]) return KIND[k];
     }

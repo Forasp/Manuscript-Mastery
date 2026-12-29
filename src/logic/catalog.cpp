@@ -365,13 +365,11 @@ bool load_curses(Catalog& cat, const JDoc& d, const JVal* arr, char* err) {
         if (!fact_list(cat, d, d.get(c, "hints"), k.hints, 4, &k.hint_count, err, k.id)) return false;
         if (!curse_trigger_parse(d.str(c, "trigger"), &k.trigger)) { std::snprintf(err, 256, "curse %s: unknown trigger \"%s\"", k.id, d.str(c, "trigger")); return false; }
         if (d.get(c, "remedy") && !curse_remedy_parse(d.str(c, "remedy"), &k.remedy)) { std::snprintf(err, 256, "curse %s: unknown remedy", k.id); return false; }
-        k.boon = k.kind == CK_LIGHTEN || k.kind == CK_LIGHT_ROOM || k.kind == CK_GRANTS || d.flag(c, "boon", false);
+        k.boon = k.kind == CK_GRANTS || d.flag(c, "boon", false);
         k.duration_ticks = int32_t(d.num(c, "duration_ticks", 0));
         k.magnitude = int32_t(d.milli(c, "magnitude", 1000));
         k.radius = int32_t(d.milli(c, "radius", 0));
         if (const char* rem = d.str(c, "remedy", ""); !std::strncmp(rem, "counter:", 8)) copy(k.counter, sizeof(k.counter), rem + 8);
-        copy(k.target, sizeof(k.target), d.str(c, "slot"));
-        if (k.target[0]) cat.names.intern(k.target);          // the object a reveals-slot boon shows
         k.count = int32_t(d.num(c, "count", 6));
         if (k.kind == CK_SCATTER && k.magnitude == 1000 && !d.get(c, "magnitude")) k.magnitude = 3000;   // m/s: further than you think
         if ((k.kind == CK_SCATTER || k.kind == CK_ATTRACT || k.kind == CK_WHISPER) && !k.radius) k.radius = 2000;
