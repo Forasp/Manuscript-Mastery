@@ -603,6 +603,17 @@ refused:
   step (▸ lighting.md, The auto-detect and the benchmark);
 - the JS and engine heaps, the tick, the recent errors and the last 300 log lines.
 
+**Report a bug** (`project.json` `"web": { "report": { "url", "template", "label" } }`): a button beside Copy details,
+on every message and on `?details=1`, that opens a new tab at the tracker's new-issue address with its form's `details`
+field filled from the query (GitHub's issue forms fill a field from the query parameter named after its `id`). The
+player signs in there, says what happened and submits; nothing is sent from the page, no token, no server. A URL past
+about 8 KB is refused, so the report in the link is cut to 6,000 characters encoded: the header lines and the errors
+whole, then the log from its newest line back, and a line saying how many older lines were left out. At the same
+moment the whole report goes on the clipboard. The title is "Bug: " and the message's title for an error, empty for
+`?details=1`. If the new tab is blocked, the address shows in the message's text box. The scrubbing above is the only
+gate: the link carries nothing Copy details doesn't. A game can open it with no message up: `BlissDiag.report()`.
+Without a `report` block there is no button.
+
 **On demand** (2026-12-17): `?details=1` on the page shows the report over the running game, with Keep
 playing to close it (nothing is saved, the game goes on), so a player with a slow game can send the same
 report as one with an error. On a built-in GPU it adds the line for a laptop with two GPUs (Windows'

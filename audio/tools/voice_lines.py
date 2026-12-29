@@ -40,7 +40,7 @@ KBPS = 32
 LUFS = -20.0
 PHRASE, PHRASE_BYTES = 110, 150          # the engine's caption holds 160 bytes
 SETTINGS = f"opus {KBPS}k mono {LUFS} LUFS, phrases {PHRASE}, 1"
-TEXTS = ("act1/act1.yaml", "act2/act2.yaml", "act3/act3.yaml", "act4/act4.yaml", "second/second.yaml")
+TEXTS = ("act1/act1.yaml", "act2/act2.yaml", "act3/act3.yaml", "act4/act4.yaml", "second/second.yaml", "rm/rm.yaml")
 # A compressed clip is random bytes, and now and then they spell a word that tools/prepush_scan.py refuses. It is encoded
 # again a hair louder or softer (dB, far under what can be heard), which gives it other bytes
 NUDGE_DB = {"vo_flett_chandlery_4": 0.1}

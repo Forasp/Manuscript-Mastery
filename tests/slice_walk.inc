@@ -35,7 +35,6 @@ static void house_walk() {
     // (what is known and not yet mended: room, how many things at most, why. Only ever shorter)
     static const struct { const char* room; int most; const char* why; } KNOWN[] = {
         { "Room: Reading Room", 314, "the gallery's east end: the second stair fills the walkway" },
-        { "Room: Still Room", 1, "the Seed Press: a bookcase before its doorway" },
         { "Room: Memory Theatre", 210, "the stage has no steps" },
         { "Room: Keepers' Study", 354, "the upper floor's ladder cannot be climbed" },
         { "Room: Catalogue Hall", 778, "the galleries are broken off over the doors" },

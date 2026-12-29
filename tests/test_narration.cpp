@@ -85,7 +85,7 @@ struct House {
 
 void test_data(const Catalog& cat) {
     const VoiceData& d = cat.voice;
-    NCHECK(d.lines.size() == 258);
+    NCHECK(d.lines.size() == 259);                                       // (258, and Reaction Mass's since 2026-12-26)
     std::vector<int> reached(d.lines.size(), 0);
     int places = 0, works = 0, events = 0, seconds = 0, longest = 0;
     for (const VoiceGroup& g : d.groups) {
@@ -104,7 +104,7 @@ void test_data(const Catalog& cat) {
         for (const VoiceCue& c : l.cues) if (int(c.text.size()) > longest) longest = int(c.text.size());
     }
     NCHECK(longest <= 160);                                              // the engine's caption
-    NCHECK(works == 87 && places == 45 && events == 7 && seconds == 11);
+    NCHECK(works == 87 && places == 46 && events == 7 && seconds == 11);
     std::vector<int> volumes(d.groups.size(), 0);
     for (int i = 0; i < cat.item_count; ++i) if (d.group_of_item(i) >= 0) ++volumes[size_t(d.group_of_item(i))];
     for (size_t g = 0; g < d.groups.size(); ++g)
@@ -539,14 +539,14 @@ void test_entrances(const Catalog& cat) {
         NCHECK(std::find(cat.voice.quiet_rooms.begin(), cat.voice.quiet_rooms.end(), G.room) == cat.voice.quiet_rooms.end());
         for (const VoiceGroup& O : cat.voice.groups) NCHECK(&O == &G || !O.entrance || O.room != G.room);      // one a room
     }
-    NCHECK(entrances == 28);
+    NCHECK(entrances == 29);
     // EVERY ROOM SPEAKS AS THE KEEPER COMES IN. Not: the Vestibule, where the game begins and the letter's line is that speech;
-    // the keeper's own wing, silent on purpose; two rooms that have no line for it yet; and Reaction Mass, the author's own
-    // novel, which has no recorded line (no new speeches are recorded for now)
+    // the keeper's own wing, silent on purpose; and two rooms that have no line for it yet. (Reaction Mass, the author's own
+    // novel, has its line since 2026-12-26: the director chose the words)
     for (int r = 0; r < cat.room_count; ++r) {
         if (cat.rooms[r].test) continue;
         const std::string id = cat.rooms[r].id;
-        const bool silent = id == "vestibule" || id == "own-timeline-wing" || id == "loop-stack" || id == "returns" || id == "reaction-mass";
+        const bool silent = id == "vestibule" || id == "own-timeline-wing" || id == "loop-stack" || id == "returns";
         const bool speaks = std::any_of(cat.voice.groups.begin(), cat.voice.groups.end(), [&](const VoiceGroup& G) { return G.entrance && G.room == r; });
         if (speaks == silent) std::printf("  narration: %s %s\n", id.c_str(), silent ? "speaks, and is listed as silent" : "has no speech for coming in (voice_rules.json: a place with \"entrance\")");
         NCHECK(speaks != silent);
