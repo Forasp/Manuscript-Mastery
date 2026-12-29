@@ -84,8 +84,10 @@ def hull(bm, pts, mat):
 
 
 # ---------------------------------------------------------------- walls --
-def build_wall(name, W, H, holes=(), panelled=False, coll=None, cornice=True):
-    """ba.wall + wainscot, plus a plaster cornice under the top on tall walls."""
+def build_wall(name, W, H, holes=(), panelled=False, coll=None, cornice=False):
+    """ba.wall + wainscot. The string courses and cornice are not baked in (#252: they crossed the lancets' glass, were
+    missing over the portals, and a 6 m piece under a 3 m top-up put its cornice at 5.65 m): each room's trim is one piece
+    of its own, from its layout (tools/trim_plan.py, build_trim.py). cornice=True makes the old baked bands."""
     bm = bmesh.new()
     ba.wall(bm, W, H, holes)
     if panelled:

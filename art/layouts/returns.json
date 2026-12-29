@@ -717,6 +717,16 @@
    ],
    "yaw": 180,
    "note": "the ledger stand by the slot: a plain sloped desk"
+  },
+  {
+   "mesh": "SM_Trim_Returns",
+   "pos": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0,
+   "note": "the room's wall trim, cut round its openings and decks (build_trim.py, #252); rebuild it when they move"
   }
  ],
  "portals": [
