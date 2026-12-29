@@ -115,7 +115,7 @@ struct ComponentTypeDef {
     // byte by byte — eight times fewer mixes for a thousand RigidBody states a tick. Only for
     // types no pinned hash covers (an old type's hash would move); set_hash_words switches it.
     bool hash_words = false;
-    // TRACKED STATE (2026-11-28, the house at 35k volumes): the mutable accessors (state,
+    // TRACKED STATE (2026-11-28, a dense scene at 35k bodies): the mutable accessors (state,
     // instance_state, set_field, attach, a lifecycle callback) stamp the instance's WRITE SERIAL,
     // and the tick hash folds one digest per instance — the hash of its state, kept from the last
     // tick that computed it and recomputed only when the instance was written since. A resting
@@ -253,7 +253,7 @@ public:
     u32 layout_version() const { return layout_ver_; }
     // ONE TYPE'S LAYOUT (2026-12-03): bumped only by an attach, detach or clear of that type, so a
     // system that reads a few types (physics: Collider, RigidBody, ...) is not rebuilt by another's
-    // churn (a held book's Attach coming and going)
+    // churn (a held body's Attach coming and going)
     u32 type_layout_version(u32 t) const { return t < type_count_ ? pools_[t].layout : 0; }
 
     // PRESENTATION HOOKS. On by default; off is for a run with nothing to

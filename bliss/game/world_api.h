@@ -383,7 +383,7 @@ void world_sprite_tint(int entity, int r, int g, int b);
 // `material` field takes it — a prop that darkens when damaged). Runtime only, like the
 // tint: "" goes back to the authored one. 2026-11-25.
 void world_mesh_material(int entity, const char* name);
-// ONE MATERIAL AHEAD (2026-12-13; a held book's sharp cover): a material nothing draws yet, asked for before a
+// ONE MATERIAL AHEAD (2026-12-13; a held body's sharp material): a material nothing draws yet, asked for before a
 // world_mesh_material swap to it, so the swap never shows it bare. world_material_prefetch: wanted now (its .bmat
 // and its maps, near), for 4 s from the last call (call it again while aiming or hovering). world_material_ready:
 // its maps are in (swap now). world_material_published: the page can fetch it (it is in the published index; a
@@ -443,7 +443,7 @@ int world_light_flash(int entity, float x, float y, float z, float r, float g, f
 // easing back to steady over `ms` (a spell that drinks the light). Again: it starts over.
 void world_light_gutter(int entity, float depth, int ms);
 // A GLOW (2026-12-13): a STEADY point light, at (x, y, z) or riding `entity` (-1: none) offset by (x, y, z), on until
-// world_light_glow_off, eased in and out over fade_ms (a shelf a held book goes home to, warm inside its compartment).
+// world_light_glow_off, eased in and out over fade_ms (a rack slot a held body goes home to, warm inside it).
 // Pass the handle it returned to move or recolour the same glow (-1: a new one); returns -1 when all 16 are burning.
 // Colour display-space, intensity as a PointLight's, range in metres; no shadow. Presentation only. Advanced model.
 int world_light_glow(int handle, int entity, float x, float y, float z, float r, float g, float b,
@@ -458,7 +458,7 @@ void world_light_glow_off(int handle);
 void world_grade(const char* key, float value, int ms);
 void world_grade_reset(int ms);                       // every key home over ms
 float world_grade_get(const char* key);               // where it is now (-1 unknown key)
-// The lamp wave: every point / spot light dims to `level` (0 out) in a wave over distance from
+// The light wave: every point / spot light dims to `level` (0 out) in a wave over distance from
 // (x, y, z): those from_m away or more first, those to_m or nearer last, duration_ms apart, each
 // over fade_ms. world_light_wave_delay_ms is the pure schedule (when it reaches a point; -1 no
 // wave): game code switches a lamp's own state (its flame, its glow) on that beat, in ticks.
@@ -1165,15 +1165,15 @@ const char* world_serial_error();
 // the i-th scene the data was made in ("" past the last)
 const char* world_serial_scene(const unsigned char* bytes, int len, int i);
 // STABLE KEYS (2026-12-11: the director, "saves are not backwards compatible"): an object's stable id is the path of
-// names with a count among same-named siblings, so when a game's scene has many siblings of one name (a house's 30,000
-// "Book"s, its "Shelf Slot"s) a book added, removed or reordered moves every later sibling's saved state onto another.
+// names with a count among same-named siblings, so when a game's scene has many siblings of one name (a dense scene's 30,000
+// same-named bodies, its rack slots) a body added, removed or reordered moves every later sibling's saved state onto another.
 // A game may name an object's identity itself: the function returns a key unique among its siblings ("item:<catalogue
 // id>"), or "" / nullptr for none, and is asked as a scene's stable ids are made (its components are on by then). A keyed
 // object's id is its parent's and its key; unkeyed siblings are counted as before (their ids do not change), and a key
 // two siblings share is ignored for both. A save written before an object was keyed still finds it: while one is applied,
 // each keyed object's old id (the path of names and the count) is known too. Set it once, before the first scene.
 void world_set_uid_key_fn(const char* (*key_of)(int e));
-// A RENAME, ONCE (2026-12-11: art numbered a house's 117 same-named "Lamp"s "Lamp 1".."Lamp N"): an object renamed
+// A RENAME, ONCE (2026-12-11: art numbered a scene's 117 same-named "Lamp"s "Lamp 1".."Lamp N"): an object renamed
 // in a later build has a new id, and a save from before names it by its old one. The function returns, for an object that
 // was renamed, its OLD name and its OLD count among its same-named siblings (*old_count), or nullptr. While any save is
 // applied (either format), that old id -- under the object's parent's id now -- is entered too, unless another object

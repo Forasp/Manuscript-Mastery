@@ -1,7 +1,7 @@
-// E2E (mm/integration): THE ADVANCED LIGHTING MODEL IN A JOINED PEER.
+// E2E (cross-feature): THE ADVANCED LIGHTING MODEL IN A JOINED PEER.
 //
-// mm/mp-latejoin hands a late joiner the host's world in a join package; mm/lighting-advanced
-// draws lights, shadows and materials from that world on each client. Nobody could write this
+// Late join hands a joiner the host's world in a join package; the advanced lighting model
+// draws lights, shadows and materials from that world on each client. Neither feature tests this
 // alone: a joiner's world is not one its own page loaded, so everything the advanced model
 // needs must arrive another way — the model and the light settings from the published index
 // (presentation, per client), the PointLights and MeshRenderer materials from the package
@@ -14,7 +14,7 @@
 //   3. both cameras put at one pose, the joiner's light list is the host's light for light
 //      (kind, position, range, colour, entity), its shadow passes the same, and its frame is
 //      not blank.
-// THE SHADOW BUDGET IS EACH PLAYER'S OWN (docs/lighting.md ▸ Graphics quality): since mm/graphics-quality it
+// THE SHADOW BUDGET IS EACH PLAYER'S OWN (docs/lighting.md ▸ Graphics quality): since the graphics presets it
 // comes from the machine's graphics preset (the auto-detect and first-run benchmark pick one per device), not
 // from the host, and is never sim state. Two pages may pick different presets (this suite once saw "host 4,
 // joiner 8": Medium against High), so both peers are pinned to one preset before their lights are compared,

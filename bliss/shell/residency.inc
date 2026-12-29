@@ -42,7 +42,7 @@ static std::vector<ResidencyRegion> g_res_regions;      // one per Region, found
 static bool g_res_verify = false;                   // a test's check: every load re-recorded and compared
 struct ResidencyStats { u64 stores = 0, loads = 0, bytes = 0, verify_fail = 0, refused = 0, transfers = 0, takes = 0; double last_load_ms = 0, last_store_ms = 0; };
 static ResidencyStats g_res_stat;
-// STORED-RECORD UNPACKS (2026-12-07, the lead after round 41's tick growth: a world_rb_* look at a stored room's
+// STORED-RECORD UNPACKS (2026-12-07, after a tick growth: a world_rb_* look at a stored room's
 // body unpacked the whole room, every call). Counted by what asked: the world_rb_* look, or a save/snapshot
 // ("other"). `now` counts since the physics pass began this tick; the pass moves it to `last`.
 // BLISS_TRACE_UNPACK=1: every unpack on stderr, its tick, entity, room and caller.
@@ -384,7 +384,7 @@ static void residency_unparse(ResidencyRegion& R, std::vector<ResEntry>& ent) {
     for (const ResEntry& x : ent) if (x.e != last) { ++R.objects; last = x.e; }
 }
 // PORTAL TRANSFERS (design ruling: rooms never touch; things change rooms only through a portal — a carried,
-// bagged or thrown book, Novel, a player mid-portal). Checked once a tick at the boundary, only when the
+// bagged or thrown body, a carried object, a player mid-portal). Checked once a tick at the boundary, only when the
 // tree's structure changed since the last check, from sim state alone, so every peer moves the same
 // entries on the same tick:
 //   IN: a live physics instance now under a STORED room joins that room's record (detached, parked);
@@ -461,7 +461,7 @@ static void residency_transfers() {
     if (!touched.empty()) region_gate_dirty();
 }
 
-// THE CANONICAL ORDER (2026-12-03, game core's gate: a quick save loaded diverged a tick later): with
+// THE CANONICAL ORDER (2026-12-03, a merge gate: a quick save loaded diverged a tick later): with
 // residency on, the stored types' pools are kept in ENTITY order, so the order the solver gathers in
 // depends only on which instances are in the pools, not on the history of stores, loads and attaches
 // that put them there — a world loaded from a save has the same order as the run that never saved.
@@ -514,13 +514,13 @@ static void residency_repark(const ResidencyRegion& R) {
     }
 }
 
-// ---- BOOT WITHOUT THE WHOLE HOUSE: the .bsb loader builds a room's physics into its record ----
+// ---- BOOT WITHOUT THE WHOLE SCENE: the .bsb loader builds a room's physics into its record ----
 // With residency on, every component of a stored type under a Region is built as attach would build
 // it (zeroes, defaults, on_attach, each field set with its clamp) into a staging buffer, never a pool;
 // its entity references are fixed up with the loader's own; at the end of the load each room's
 // staged entries become its record (the same writer and format as a store), the room is STORED and
 // its objects parked. A room comes into the pools on its first occupied tick, like any stored room.
-// THE STAGED STATES, ONE ARENA (fp-engine's native load of slice.bsb, 2026-12-11: a vector per entry was ~83 ms of the object
+// THE STAGED STATES, ONE ARENA (a native load of a large .bsb, 2026-12-11: a vector per entry was ~83 ms of the object
 // loop for 79502 entries): each entry an offset into g_res_bytes. A pointer into it is good only until the next entry is staged
 struct ResidencyStaged { i32 region, e; u32 t; u32 size; usize off; };
 static std::vector<ResidencyStaged> g_res_staged;
@@ -556,7 +556,7 @@ static void residency_stage_finish(const i32* by_serial) {
     // before its baseline is taken
     if (T_RIGIDBODY >= 0)
         for (ResidencyStaged& s : g_res_staged) if (s.t == u32(T_RIGIDBODY)) rb_stamp_state(s.e, res_st(s));
-    // ROOM BY ROOM, EACH ROOM'S ENTRIES BY OBJECT AND TYPE (fp-engine's native load of slice.bsb, 2026-12-11: 79502 entries;
+    // ROOM BY ROOM, EACH ROOM'S ENTRIES BY OBJECT AND TYPE (a native load of a large .bsb, 2026-12-11: 79502 entries;
     // a stable_sort of the entries themselves was ~55 ms and the records, written a few bytes at a time, ~105): an index
     // sorted instead (ties in staging order, as the stable sort kept them), and each room's record sized once and written
     // in place. The same bytes in the same order
@@ -664,9 +664,9 @@ static u8* residency_stored_state(i32 e, u32 t) {
     const usize q = residency_entry_at(R, e, t);
     return q ? R.rec.data() + q + 20 : nullptr;
 }
-// A GAME VERB ON A STORED ROOM'S BODY (2026-12-03, late-join's quick-load drift: 242 books in rooms nobody
+// A GAME VERB ON A STORED ROOM'S BODY (2026-12-03, a late-join quick-load drift: 242 bodies in rooms nobody
 // stood in): world_rb_freeze, teleport, set_velocity, impulse... found no instance in the pools and did
-// nothing, so a book shelved into a stored room (Recall, a joiner's GOTO-and-shelve) stayed where it was,
+// nothing, so a body racked into a stored room (a game's recall, a joiner's GOTO-and-place) stayed where it was,
 // its game record said "in the slot". A verb does what it does with residency off: into the record.
 // residency_stored_edit: f(state) on an aligned copy of (e, t)'s stored state, written back, the room's
 // digest and Region digest taken again (sim state: every peer runs the same verb on the same tick) and its

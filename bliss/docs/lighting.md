@@ -1486,7 +1486,7 @@ rooms are predicted by the region boundary's own rule.
 - **Within a priority, the biggest on screen first** (2026-12-18). `bliss_render_asset_dist` gives
   each listed mesh its nearest use, in the mesh's own units (distance over scale). The page divides
   that by the mesh's reach from the index's `mesh_info`, and the asset queue takes the meshes fewest
-  radii away first: a room's walls and bookcases before the books on them. Materials keep their
+  radii away first: a room's walls and racks before the small bodies on them. Materials keep their
   place ahead of the meshes. A mesh waiting in the queue moves when the player comes much nearer.
   The export orders each room's meshes by reach too, the largest first, so a room's first pack
   holds what fills the view.
@@ -1666,7 +1666,7 @@ driver shader cache, which is where moving pipeline creation to the boot counts.
 `tests/e2e_hitches.js` counts frame intervals; on a machine loaded by other work it can see long
 frames that are not the page's, so rerun it alone before believing a failure.
 
-## Moments: the grade and the lamp wave
+## Moments: the grade and the light wave
 Two presentation pieces for a game's set pieces: an ending, a pause, a reveal.
 `shell/render_moment.inc` holds both. They run on the presentation clock: neither is sim state,
 neither is hashed, and a peer may see them a frame apart. Never read them back into the sim.
@@ -1691,17 +1691,17 @@ player on the Simple setting sees the same moments).
 Text, HUD and menus are drawn over the 3D canvas and are not graded. Coloured text on
 a card over the picture keeps its colour.
 
-### The lamp wave
+### The light wave
 
 `world_light_wave(x, y, z, from_m, to_m, duration_ms, fade_ms, level)` dims every point and spot
 light (not the sun, not a flash) to `level` (0 is out) in a wave over distance from a point:
 - the lights `from_m` away or more go first, those `to_m` or nearer last, `duration_ms` apart;
 - each fades over `fade_ms`;
-- with `from_m > to_m` the lamps go out from the far rooms toward you.
+- with `from_m > to_m` the lights go out from the far regions toward you.
 
 `world_light_wave_clear(ms)` brings every light back. `world_light_wave_level(light)` is a light's
 multiplier now. `world_light_wave_delay_ms(x, y, z)` is the pure schedule (no clock): when the wave
-reaches a point. Game code uses it to switch a lamp's own state (its flame mesh, its glow) on the
+reaches a point. Game code uses it to switch a light's own prop state (its flame mesh, its glow) on the
 same beat, in ticks.
 
 ### Presets (the editor's asset browser ▸ Effects)

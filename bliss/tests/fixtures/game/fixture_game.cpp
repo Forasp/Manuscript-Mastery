@@ -37,7 +37,7 @@
 //               (world_save_load_world), KeyE exports "slot1" as "my_save.bsave", KeyI imports a
 //               file into "slot2", KeyU sets the player's UI scale to 1.5, KeyO back to 1.
 //               `saves` counts KeyS presses.
-//   TestCarry   (unique, hashed) FIRST-PERSON CARRYING (mm/integration): under the pointer lock
+//   TestCarry   (unique, hashed) FIRST-PERSON CARRYING: under the pointer lock
 //               the "LookX"/"LookY" axes aim a hand (op 247 sends the look, milli); KeyG grabs the
 //               rigid body the look ray hits (op 248, world_rb_hold), KeyR lets go (249); the
 //               hand moves every tick (world_rb_hold_move). A frame hook puts the camera at the
@@ -47,7 +47,7 @@
 //               inside the tick, so the e2e can check every peer made the same one. It is a
 //               RegionOccupant (it keeps the room it stands in awake) and has ears (an
 //               AudioListener, switched on only on its own peer: TestEars).
-//   portals     op 250 (mm/room-audio-coop): `entity` goes through the Portal `a`, carrying `b`
+//   portals     op 250 (room audio in co-op): `entity` goes through the Portal `a`, carrying `b`
 //               (-1 none) — a portal teleport as a GAME command (e2e_regions_coop). The engine's
 //               own command (world_cmd_portal) is the other road.
 //   TestPet     (hashed) a PET that follows its Follower leader (a cat, a companion):
@@ -276,7 +276,7 @@ void look_frame(i32, void* st, float) {
     l->key_i = ki;
 }
 
-// ---- TestPad (mm/input-gamepad: a controls screen and a pad-driven menu) -----------------
+// ---- TestPad (gamepad input: a controls screen and a pad-driven menu) -----------------
 struct PadState {
     i32 enabled = 1000, menu = 0, focused = -1, accepted = -1, fwd = 0, look_y = 0, throttle = 0, prev = 0, frames = 0, clicks = 0;
     float fy = 0.f;
@@ -332,7 +332,7 @@ void pad_frame(i32, void* st, float) {
     } else p->focused = -1;
 }
 
-// ---- TestSave (mm/durable-saves: a save-and-quit screen) ---------------------------------
+// ---- TestSave (durable saves: a save-and-quit screen) ---------------------------------
 struct SaveScreenState { i32 enabled = 1000, saves = 0; bool k[8] = {}; };
 const FieldDef SAVESCREEN_FIELDS[] = { { "enabled", 1000, 0, 1000, 1000 }, { "saves", 0, 0, 2000000000, 1 } };
 void save_screen_frame(i32, void* st, float) {
@@ -360,8 +360,8 @@ void save_screen_frame(i32, void* st, float) {
     }
 }
 
-// ---- TestCarry (mm/integration: pointer-lock look x a held rigid body) ------------
-// What a first-person carrying game does, split the way the house rules demand:
+// ---- TestCarry (pointer-lock look x a held rigid body) ------------
+// What a first-person carrying game does, split the way the engine's rules demand:
 //   on_frame (PRESENTATION): while the pointer is locked, sums the "LookX"/"LookY" axes into a
 //     yaw/pitch (degrees), points the camera along them from the object's position (the eye),
 //     and SENDS the look direction as a game command (milli ints): op 247. KeyG asks to grab

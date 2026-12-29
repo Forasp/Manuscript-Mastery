@@ -72,7 +72,7 @@ const { login } = require('./lib/login.js');
   await page.waitForTimeout(150);
   const filtered = await page.locator('#comp-list .crow').evaluateAll(rs =>
     rs.map(r => r.querySelector('.n').textContent.trim().replace(/^[▸▾]\s*/, '')));
-  // every type whose name holds "collider" (Collider, and ColliderOffset since mm/collider-offset), and
+  // every type whose name holds "collider" (Collider, and ColliderOffset since it was added), and
   // only those: fewer than the whole list, Collider among them
   if (!filtered.includes('Collider') || filtered.length >= truth.length ||
       !filtered.every(n => /collider/i.test(n)))

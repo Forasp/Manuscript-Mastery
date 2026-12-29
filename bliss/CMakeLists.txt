@@ -426,7 +426,7 @@ else()
     add_test(NAME dense_physics COMMAND bliss_smoke --dense-physics)
     add_test(NAME residency COMMAND bliss_smoke --residency)
     add_test(NAME wake_scale COMMAND bliss_smoke --wake-scale)
-    # the house's scale (41k objects): the "only what changed" paths are the full walks' bytes
+    # a dense scene's scale (41k objects): the "only what changed" paths are the full walks' bytes
     add_test(NAME web_perf COMMAND bliss_smoke --web-perf)
     # the player's pad tuning and rebinds are never sim state; the D-pad driver for UI screens
     add_test(NAME input_settings COMMAND bliss_smoke --input-settings)

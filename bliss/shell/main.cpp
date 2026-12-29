@@ -593,8 +593,8 @@ static const FieldDef CONVEXHULL_FIELDS[] = {
     { "points", 0, 0, 0, 0, FIELD_STRING },
 };
 // COLLIDER OFFSET (2026-11-28): the Collider on the same object sits this far from the object's
-// origin, in the object's own frame (milli units, scaled with it) — a book whose origin is its base,
-// standing on a shelf, with its box centred half its height up, on the book itself rather than on a
+// origin, in the object's own frame (milli units, scaled with it) — a body whose origin is its base,
+// standing on a rack, with its box centred half its height up, on the body itself rather than on a
 // child object. The advanced model and every physics query honour it; the simple model's collision
 // pass does not (as with capsules and hulls).
 struct ColliderOffsetState {
@@ -1164,7 +1164,7 @@ static void net_release_hold_if_shared() {
 }
 
 // A COMMAND ON THE WIRE: [type u8][entity i32][...]. The entity was 16 bits until 2026-11-30: a
-// world past 65,535 objects (the re-cut house, 172k) sent every command for a body above that to a
+// world past 65,535 objects (the re-cut dense scene, 172k) sent every command for a body above that to a
 // truncated id, in sessions only (solo commands are not serialized), so nothing a player did took
 // effect while anyone else was in, and every peer agreed on it. 32 bits, so -1 survives too.
 static constexpr u32 CMD_HEAD = 5;
@@ -2197,8 +2197,8 @@ static u32* g_rb_touch_pairs = nullptr;      // this pass's touching solver pair
 static u8* g_passive = nullptr;              // ENTITY_CAP
 // Parsed hulls, keyed by (string-table index, world scale): a pure function of the scene's data,
 // so a cache, not state. Emptied whenever the string table is (a new scene). HOW MANY (2026-11-30):
-// it held 64, and a hull past the 64th distinct one read as its box. The slice reached 64 when every
-// grand stair, spiral tread, chair and lectern had its hull: its stairs became blocks again. Now
+// it held 64, and a hull past the 64th distinct one read as its box. A large scene reached 64 when every
+// stair, spiral tread, chair and desk had its hull: its stairs became blocks again. Now
 // project.json "caps": {"physics_hulls": ...} (default 1024, about 4.9 KB each), found through a hash
 // index rather than a walk of the list. GROWN, NOT RESERVED (2026-11-30): reserving 1024 on the sim
 // heap took 5 MB from every project and left bliss_smoke --scene-capacity's solver without room; a
@@ -2221,7 +2221,7 @@ static u32 hull_slot(u32 str, i64 scale) {
 }
 static u32 g_rb_touch_n = 0;
 
-// THE QUERY WORLD AND THE SOLVER'S (2026-11-28, the house at 35k volumes). The pass gathers two
+// THE QUERY WORLD AND THE SOLVER'S (2026-11-28, the dense scene at 35k bodies). The pass gathers two
 // worlds. The QUERY world is every live collider, posed exactly as the solver poses it (the body's
 // COM, then the collider about it): the physics queries read it, in attach order, so they answer
 // as they always did. The SOLVER world (g_rbw) is only what can change this tick: the bodies that
@@ -2612,7 +2612,7 @@ static void q_local_fill(u32 k) {
 // bliss_smoke --dense-physics holds this to, bit for bit.
 static bool g_q_primed = false, g_q_bodies = false, g_q_pass_owed = false, g_q_full_now = true, g_q_dirty_all = false;
 // THE PHYSICS LAYOUT (2026-12-03): the layout versions of the types the query world is made of, folded.
-// Another type's attach or detach (a held book's Attach, a light, a sound) no longer rebuilds it whole.
+// Another type's attach or detach (a held body's Attach, a light, a sound) no longer rebuilds it whole.
 static u32 phys_layout() {
     u64 h = 1469598103934665603ULL;
     for (i32 t : { T_COLLIDER, T_RIGIDBODY, T_CONVEXHULL, T_COLLIDEROFFSET, T_JOINT })
@@ -2927,7 +2927,7 @@ static void q_build_full(bool bodies, bool pass, bool regions) {
 // must answer (an object turned on or off, a collider joining or leaving the world). A MARK LEFT
 // BEHIND (2026-11-30): giving up part way used to leave the colliders it had marked so far marked,
 // and q_build_full did not clear them; a marked collider is never listed again, so from then on it
-// kept its pose as it was when it was marked while its body moved on (a settling book's collider a
+// kept its pose as it was when it was marked while its body moved on (a settling body's collider a
 // few raw units behind it, a static moved again not moved at all) until the next rebuild. Both now
 // clear what they marked.
 static bool q_update(bool regions) {
@@ -2935,9 +2935,9 @@ static bool q_update(bool regions) {
     const u32 nq = g_qb_n;
     g_q_full_now = false;
     // A QUERY'S LIST IS THE PASS'S (2026-11-30): a query between a write and the pass (a ray the game
-    // casts after it wakes a book) brings the world up to date and moves the serial on; the bodies it
+    // casts after it wakes a body) brings the world up to date and moves the serial on; the bodies it
     // found written are still the pass's to look at, so they are kept until a pass has. They used to be
-    // dropped: the woken book was never looked at, so never stepped, and sat with its wake set until a
+    // dropped: the woken body was never looked at, so never stepped, and sat with its wake set until a
     // rebuild stepped it (a joiner's first tick is one: the packed-room curse checks' desync).
     if (!g_qb_cand_owed) g_qb_cand.clear();
     else for (u32 b : g_qb_cand) g_qb_flag[b] |= QB_DIRTY;
@@ -3225,7 +3225,7 @@ static void physics_gather(bool bodies, bool pass) {
             }
             return;
         }
-        // FEW SOURCES (a book in the hand): each source stabs the query world's x order, and the wide
+        // FEW SOURCES (a body in the hand): each source stabs the query world's x order, and the wide
         // colliders (floors, walls) are asked one by one
         for (u32 s = 0; s < n; ++s) {
             const Vec3fp sl = box[2 * s] - mv, sh = box[2 * s + 1] + mv;
@@ -3288,7 +3288,7 @@ static void physics_gather(bool bodies, bool pass) {
     //     built: has_last unset), or that kept a turn or a hold target, and that nothing reaches, has
     //     exactly what the pass would write written here — rb_step does not touch a passive body that
     //     pairs with nothing (a kinematic one it calls awake and still), and the write-back is then
-    //     all bookkeeping. So waking a room of 10,000 books steps none of them.
+    //     all bookkeeping. So waking a region of 10,000 bodies steps none of them.
     for (u32 b : g_qb_prev) {
         if (!(g_qb_flag[b] & QB_SETTLE) || in_now(i32(b))) continue;
         const i32 e = g_qb_ent[b];
@@ -3310,7 +3310,7 @@ static void physics_gather(bool bodies, bool pass) {
     }
     // 4f. the solver's bodies, in attach order (physics_bodies is their budget now: what moves)
     std::sort(g_qb_prev.begin(), g_qb_prev.end());
-    // MORE THAN physics_bodies TO STEP (2026-12-06, round 41's Of Sparks: a pushed book kept 3.35 m/s and
+    // MORE THAN physics_bodies TO STEP (2026-12-06, a pushed body kept 3.35 m/s and
     // moved 0.00 m, never asleep): the budget went in attach order, so the same last bodies were left out
     // every tick, for good — not stepped, not written, their velocity kept. Over the budget, the bodies the
     // game touched this tick (held, woken, pushed, forced) go first, then the ones left out longest (their
@@ -3910,7 +3910,7 @@ BLISS_EXPORT int bliss_object_reparent_keep_world(int e, int parent) {
 // only reads: no hash and no state changes with it on.
 static bool g_hparts_on = false;
 // FOCUS TYPES (up to HFOCUS_SLOTS, 2026-11-30): each one's instances are kept one by one. A desync
-// shows as two or three types at once (a player's body and its game state; a book's body and its
+// shows as two or three types at once (a player's body and its game state; a held body's rigid body and its
 // item), so a test focuses all of them and names the entities that differ (bliss_hash_focus_set).
 static constexpr u32 HFOCUS_SLOTS = 4;
 static i32 g_hfocus_types[HFOCUS_SLOTS] = { -1, -1, -1, -1 };
@@ -4387,7 +4387,7 @@ BLISS_EXPORT int bliss_bsb_write() {
     // objects into a staging buffer FIRST (the remapped table must be
     // complete before it serializes ahead of them)
     // THE STAGING BUFFER IS MADE AT THE FIRST WRITE (2026-12-08, the web memory walk): a player never
-    // writes a scene (the editor and the tests do), and it was scene_kb (48 MB in Manuscript Mastery)
+    // writes a scene (the editor and the tests do), and it was scene_kb (48 MB in a large project)
     // of wasm memory held from boot for nothing. Kept once made: an editor writes again and again.
     if (!g_bsb_stage) g_bsb_stage = static_cast<u8*>(std::calloc(g_bsb_cap ? g_bsb_cap : 1, 1));
     if (!g_bsb_stage) { std::printf("[bliss] bsb write: no room for the scene_kb staging buffer\n"); return 0; }
@@ -5307,7 +5307,7 @@ BLISS_EXPORT int bliss_compose_visited() { return int(g_entities.last_composed()
 BLISS_EXPORT int bliss_compose_skipped() { return int(g_entities.last_skipped()); }
 BLISS_EXPORT int bliss_worlds_match_full() { return g_entities.worlds_match_full() ? 1 : 0; }
 // TEST ONLY: 1 puts every live body and collider in the solver every pass, as the pass did before
-// 2026-11-28 (the A/B the house-scale fixture compares bit for bit); 0, the default, steps what can change
+// 2026-11-28 (the A/B the dense-scene fixture compares bit for bit); 0, the default, steps what can change
 BLISS_EXPORT void bliss_set_physics_full_gather(int on) { g_rb_full_gather = on != 0; }
 // TEST ONLY: 1 recomputes every pose-cache hit and counts a difference (bliss_physics_stat 18)
 BLISS_EXPORT void bliss_set_physics_pose_check(int on) { g_qpose_check = on != 0; }
@@ -5328,7 +5328,7 @@ BLISS_EXPORT int bliss_physics_stat(int i) {
     case 12: return int(g_rb_col_cap);
     case 13: return int(g_rb_pair_budget);
     case 14: return int(s.deferred);       // awake bodies the settle budget left for a later tick (10-13: the awake budgets)
-    // 2026-11-28 (the house at 35k): stat 0 is the live bodies (every one in an awake room); the
+    // 2026-11-28 (the dense scene at 35k): stat 0 is the live bodies (every one in an awake room); the
     // solver steps only what can change (physics_gather ▸ THE QUERY WORLD AND THE SOLVER'S)
     case 15: return int(g_rb_solver_bodies);  // bodies the last pass stepped
     case 16: return int(g_rb_solver_cols);    // colliders it stepped
@@ -5665,7 +5665,7 @@ BLISS_EXPORT void bliss_frame(double dt_ms) {
     if (g_net.active() && !g_sim_held) {
         BLISS_PROF_SCOPE("net.catch_up");
         const double t0 = prof_now_ms();
-        // FAR BEHIND, A BIGGER BUDGET (2026-11-30). 12 ms a frame kept a late joiner on the house
+        // FAR BEHIND, A BIGGER BUDGET (2026-11-30). 12 ms a frame kept a late joiner on the dense scene
         // 30-50 s in catch-up: its ticks cost 4-10 ms on a loaded machine, so 1-3 fit a frame, while
         // the host added 15-20 a second. A full tick window (the rest of the stream waits in the
         // shell's queue behind it) means far behind: a peer that is not playing yet (a joiner
@@ -5815,10 +5815,10 @@ BLISS_EXPORT int bliss_net_host(int delay) {
     LockstepConfig c;
     c.player_count = 1; c.local_player = 0; c.input_delay = u8(delay); c.open = true;
     g_net.start(c, g_engine.current_tick());
-    // ORDERS IN FLIGHT (2026-11-28, e2e_coop4 in the house). The session opens between frames,
+    // ORDERS IN FLIGHT (2026-11-28, e2e_coop4 in the dense scene). The session opens between frames,
     // when the first joiner arrives, and the host's player may have given orders solo since the
     // last tick: they wait in the pending list. Run from there on the next tick they would be in
-    // no blob, so in no package and no stream, and the joiner's world would lack them (a test house
+    // no blob, so in no package and no stream, and the joiner's world would lack them (a test scene
     // showed the player and a carried item elsewhere on the joiner until a resync). They go into
     // the host's own blob instead, the way bliss_net_stop hands a session's back: one tick, every peer.
     if (g_pending_count) {
@@ -5945,7 +5945,7 @@ static void scene_requests_drop();
 // snapshot of a scene AS BUILT, once, when it loads one (not an additive one), before any tick:
 // a joiner boots the same published scene as the host, so the two baselines are the same bytes,
 // and a join package can be the host's world as a delta against it (engine/core/delta.h) —
-// what play changed, not the whole house. Its id (a hash) goes in the joiner's hello; a host
+// what play changed, not the whole scene. Its id (a hash) goes in the joiner's hello; a host
 // whose baseline has the same id sends a delta, any other a full package.
 static std::vector<u8> g_net_baseline;
 static u64 g_net_baseline_hash = 0;
@@ -6412,10 +6412,10 @@ static int g_rendered = 0;
 // DRAW_BUCKETS_MAX was 64 when a bucket was a mesh. A bucket is a (mesh, material) pair
 // since 2026-11-25, and a scene of many materials reaches 64 quickly — a bucket past the
 // cap is not drawn at all, so the cap went up rather than becoming a new way to vanish.
-// 256 -> 2048 (2026-12-07): the slice's Vestibule alone is 227 pairs and it and a neighbour awake at a
+// 256 -> 2048 (2026-12-07): the dense scene's entry region alone is 227 pairs and it and a neighbour awake at a
 // door ~315, so the buckets filled in attach order and whatever was attached LAST lost its bucket: the
-// Keeper Hands (instance 47,096 of 47,100), and with them every Attach whose target is the hands (a
-// held letter fell back to its sim pose 0.8 m out). The whole house is ~1,190 pairs. An instance a
+// player's hands (instance 47,096 of 47,100), and with them every Attach whose target is the hands (a
+// held letter fell back to its sim pose 0.8 m out). The whole dense scene is ~1,190 pairs. An instance a
 // full table still turns away is COUNTED (bliss_render_bucket_drops) and said once on stderr.
 static constexpr u32 DRAW_BUCKETS_MAX = 2048;
 static int g_draw_list[1 + DRAW_BUCKETS_MAX * 3];
@@ -7230,8 +7230,8 @@ BLISS_EXPORT float* bliss_render_instances() {
     anim_begin_list();                       // the skinned instances' poses, rebuilt with the list
     attach_begin_list();                     // ...and what rides their sockets
     const bool regions = region_gate();      // a dormant region is not drawn (nor shadows anything)
-    // ONLY THE AWAKE ROOMS' INSTANCES are visited (mesh_live_instances): the house is 40k
-    // meshes of which one room's ~2k can draw. In attach order, as the walk over every
+    // ONLY THE AWAKE REGIONS' INSTANCES are visited (mesh_live_instances): the dense scene is 40k
+    // meshes of which one region's ~2k can draw. In attach order, as the walk over every
     // instance was, so the buckets and the records are the same.
     u32 nlive = 0;
     const u32* live = regions ? mesh_live_instances(&nlive) : nullptr;
@@ -7370,7 +7370,7 @@ BLISS_EXPORT const float* bliss_render_drawn_pose(int e) {
 #include "render_region_grade.inc"      // a region's grade: grades the day's ambient, exposure, fog
 #include "render_lights.inc"
 #include "render_fx.inc"        // flashes, gutters, directed bursts, heat shimmer (spells, magic)
-#include "render_moment.inc"    // the grade (saturation, exposure, tint, edges, ghost) and the lamp wave
+#include "render_moment.inc"    // the grade (saturation, exposure, tint, edges, ghost) and the light wave
 #include "render_outline.inc"    // a bright line round an object's silhouette
 #include "render_stream.inc"     // which materials the drawn rooms need (texture streaming)
 
@@ -8230,7 +8230,7 @@ int world_net_input_delay() { return g_net.active() ? int(g_net.config().input_d
 bool world_predict_local() { return g_predict_local; }
 // THE DRAW NUDGE: up to 8 entities (each with its subtree) drawn offset by a vector this frame, cleared at
 // the next frame's start. The game's local prediction moves its camera ahead of the sim's body; what rides
-// that body (the book in hand) is nudged by the same amount so it stays in front of the eyes.
+// that body (the body in hand) is nudged by the same amount so it stays in front of the eyes.
 void world_render_nudge(int entity, float dx, float dy, float dz) {
     if (entity < 0 || g_nudge_n >= NUDGE_MAX) return;
     g_nudge_e[g_nudge_n] = entity; g_nudge_d[g_nudge_n][0] = dx; g_nudge_d[g_nudge_n][1] = dy; g_nudge_d[g_nudge_n][2] = dz; ++g_nudge_n;
@@ -8290,7 +8290,7 @@ const float* world_entity_view() { return bliss_entity_view(); }
 // A MESH-drawn object's pose blended between the last two sim ticks, from the renderer's
 // own instance records (false: the object draws no mesh).
 // The object's one MeshRenderer instance by the component system's own entity index — it was
-// a walk of every MeshRenderer, which at the house's 40k objects was half of a busy frame
+// a walk of every MeshRenderer, which at the dense scene's 40k objects was half of a busy frame
 // (game code asks this per sound, per marker, per held thing).
 static bool mesh_render_pose(int entity, float* pos3, float* quat4) {
     i32 idx = g_comps.instance_index(u32(T_MESH), entity);
@@ -8877,7 +8877,7 @@ void world_ui_nav_include(int e, bool on) { g_uinav.include(e, on); }
 bool world_ui_insert_text(const char* s) { return s && g_uisys.insert_text(s); }
 bool world_ui_key(int k) { return g_uisys.key(k, false, false); }
 int world_local_player() { return g_net.active() ? int(g_net.config().local_player) : 0; }
-// Drop-in (mm/mp-latejoin): config().player_count is only who was present at the session's
+// Drop-in (late join): config().player_count is only who was present at the session's
 // origin tick; peers join and leave after it. The live roster is the answer, the same one
 // world_net_present_count gives (and world_local_player is world_net_local_slot).
 int world_player_count() { return g_net.active() ? int(g_net.member_count()) : 1; }
@@ -9039,7 +9039,7 @@ Vec3fp world_rb_angular_velocity(int e) {
     RigidBodyState r;
     return rb_look(e, r, RES_WHY_ANGULAR) ? v3raw(r.wx, r.wy, r.wz) : Vec3fp{};
 }
-// BLISS_TRACE_THAW=1 (2026-12-06, round 41's slotted books found thawed): every thaw of a frozen body, its tick and
+// BLISS_TRACE_THAW=1 (2026-12-06, slotted bodies found thawed): every thaw of a frozen body, its tick and
 // entity, on stderr; the engine itself never thaws one (dense_physics' freeze_check), so the line names the game's call
 static void rb_trace_thaw(int e, const char* how) {
 #ifdef __EMSCRIPTEN__
@@ -9074,7 +9074,7 @@ bool world_rb_kinematic(int e) {
 // SERIALIZED state — a snapshot, a save and a late joiner carry them exactly.
 void world_rb_freeze(int e, const Vec3fp& pos, const Quatfp& rot) {
     if (!g_entities.is_object(e)) return;
-    // the body: in the pools, or in its stored room's record (late-join's drift: a book shelved into a
+    // the body: in the pools, or in its stored room's record (late-join's drift: a body racked into a
     // stored room was left on the floor)
     const bool there = rb_edit(e, [&](RigidBodyState* r) {
         r->kinematic = 1000;
@@ -9231,11 +9231,11 @@ void world_rb_hold_move(int e, const Vec3fp& target, const Quatfp* rot) {
     r->htx = target.x.raw; r->hty = target.y.raw; r->htz = target.z.raw;
     if (rot) { r->hqx = rot->x.raw; r->hqy = rot->y.raw; r->hqz = rot->z.raw; r->hqw = rot->w.raw; }
 }
-// A LET-GO LEAVES WITH THE HAND (2026-12-03, late-join's drop probe: a book flung 33 m and under the
-// floor). The hold is a stiff spring: a book pulled up off a heap chases the hand at up to 26 m/s for a
+// A LET-GO LEAVES WITH THE HAND (2026-12-03, late-join's drop probe: a body flung 33 m and under the
+// floor). The hold is a stiff spring: a body pulled up off a heap chases the hand at up to 26 m/s for a
 // few ticks before it settles, and a drop in those ticks let it go with the spring's speed. Let go, a
 // held body keeps the hand's velocity (the target's move this tick, at most HAND_MAX: a teleport of the
-// keeper is not a swing) and at most LET_GO_SLIP more, and a gentle spin. A throw sets its own velocity
+// player is not a swing) and at most LET_GO_SLIP more, and a gentle spin. A throw sets its own velocity
 // after this (world_rb_throw).
 void world_rb_release(int e) {
     RigidBodyState* r = g_entities.is_object(e) ? rigidbody_of(e) : nullptr;
@@ -9433,8 +9433,8 @@ static void smoke_scene() {
 
 // ---- REGIONS: WHAT A SLEEPING ROOM COSTS (bliss_smoke --regions-perf) -------------------------
 // Its own process, because it needs caps the smoke's other lanes do not (caps are fixed at boot):
-// eleven library rooms of 300 books, each book a rigid body with a mesh, 60 m apart. Measured:
-// the tick and the render list with every room awake (books asleep on their shelves), with ten
+// eleven regions of 300 bodies, each body a rigid body with a mesh, 60 m apart. Measured:
+// the tick and the render list with every region awake (bodies asleep on their racks), with ten
 // rooms dormant and one occupied, and with that one room alone in the scene — the difference
 // between the last two is what ten dormant rooms cost.
 static int regions_perf() {
@@ -9475,7 +9475,7 @@ static int regions_perf() {
                     const i32 b = box(sx - 580 + k * 34, sy + 10 + 110, 0, 15, 110, 80);
                     g_comps.attach(u32(T_RIGIDBODY), b);
                     g_comps.set_field(u32(T_RIGIDBODY), b, 0, 450);
-                    g_comps.set_field(u32(T_RIGIDBODY), b, 9, k >= 2 ? 1000 : 0);   // two loose per shelf
+                    g_comps.set_field(u32(T_RIGIDBODY), b, 9, k >= 2 ? 1000 : 0);   // two loose per rack
                     g_comps.attach(u32(T_MESH), b);
                     g_comps.set_field(u32(T_MESH), b, 0, body_mesh);
                 }
@@ -9500,7 +9500,7 @@ static int regions_perf() {
         *render_ms = rend / ticks;
         return tick_ms / ticks;
     };
-    // 1. every room awake (held), the loose books settled first
+    // 1. every room awake (held), the loose bodies settled first
     build(11);
     for (int r = 0; r < 11; ++r) world_region_set_control(regions[r], REGION_AWAKE);
     double r_all = 0, r_ten = 0, r_one = 0, r_settle = 0;
@@ -9565,9 +9565,9 @@ static int scene_capacity() {
     const char* why = nullptr;
     auto fail = [&](const char* w) { why = w; std::fprintf(stderr, "scene capacity: %s\n", w); return 1; };
     static i32 regions[64];
-    // 31 rooms: a floor, 9 shelves, 260 books each; every object named uniquely; 160 books a
+    // 31 regions: a floor, 9 racks, 260 bodies each; every object named uniquely; 160 bodies a
     // room joined to the one before (an object reference each, disabled joints: the solver is
-    // not the point), 20 books a room loose rigid bodies
+    // not the point), 20 bodies a region loose rigid bodies
     scene_new("All regions");
     char nm[48];
     for (int r = 0; r < REGIONS; ++r) {
@@ -9602,7 +9602,7 @@ static int scene_capacity() {
                 const i32 b = box(nm, sx - 2900 + k * 200, 430, sz, 15, 110, 80);
                 if (idx < LINKED && prev >= 0) {
                     g_comps.attach(u32(T_JOINT), b);
-                    g_comps.set_field(u32(T_JOINT), b, 1, prev);      // connected: the book before
+                    g_comps.set_field(u32(T_JOINT), b, 1, prev);      // connected: the body before
                     g_comps.set_field(u32(T_JOINT), b, 8, 0);         // disabled
                 }
                 if (idx >= BODIES - LOOSE) {
@@ -10141,7 +10141,7 @@ int main(int argc, char** argv) {
     // Collider as ordinary components, compounds, the gather and the write-back through the
     // transforms, the joints, the hold and the queries through world_api.h — and that all of it
     // is lockstep state: a replay is identical, and a snapshot or a save taken MID-SETTLE, while
-    // twenty books are still finding their places, resumes hash-exact.
+    // twenty bodies are still finding their places, resumes hash-exact.
     {
         using namespace game;
         bliss_set_physics_model(1);
@@ -10160,8 +10160,8 @@ int main(int argc, char** argv) {
             return e;
         };
         static i32 bodies[20];
-        // THE BOOKCASE (the same one bliss_tests settles, now made of scene objects): a floor, a
-        // two-shelf case, five books standing and a pile of five lying on each shelf, dropped
+        // THE RACK (the same one bliss_tests settles, now made of scene objects): a floor, a
+        // two-level rack, five bodies standing and a pile of five lying on each level, dropped
         // 2 mm with seeded jitter.
         auto build = [&](u64 seed) {
             scene_new("Rack");
@@ -10251,8 +10251,8 @@ int main(int argc, char** argv) {
             }
         }
         // 4. A SAVE MID-SETTLE (world_serialize: what a game keeps), laid over a freshly built
-        //    bookcase. The tick counter is not part of a save, so the comparison is every
-        //    sim_hashed component byte plus every book's transform.
+        //    rack. The tick counter is not part of a save, so the comparison is every
+        //    sim_hashed component byte plus every body's transform.
         auto digest = [&]() {
             u64 h = g_comps.hash(HASH_SEED);
             for (int i = 0; i < 20; ++i) {
@@ -10280,7 +10280,7 @@ int main(int argc, char** argv) {
         }
         // 5. THE GAME'S CONSTRAINTS through the components and world_api.h: a door hinged to the
         //    world by a Joint on a hinge object, limited 0..100°, pushed open (turning about +Y); a drawer on a
-        //    slider pulled out to its stop; a book picked off the floor by the hold, carried into
+        //    slider pulled out to its stop; a body picked off the floor by the hold, carried into
         //    a wall (pinned, never through), and thrown.
         scene_new("Constraints");
         mkbox("Floor", EntityPool::ROOT, 0, -50, 0, 4000, 50, 4000, 0);
@@ -10324,7 +10324,7 @@ int main(int argc, char** argv) {
         }
         const Vec3fp hinge_w = g_entities.world(hinge).pos;
         const int drawer_x = fp_to_milli(g_entities.world(drawer).pos.x);
-        // the hold: grab the book where a ray from above meets it, lift it to 1 m, drag it into the wall
+        // the hold: grab the body where a ray from above meets it, lift it to 1 m, drag it into the wall
         WorldPhysHit hit;
         const bool ray = world_phys_raycast({ M(-1000), fp::from_int(3), fp_zero }, { fp_zero, -fp_one, fp_zero },
                                             fp::from_int(10), ~0u, &hit);
@@ -10360,8 +10360,8 @@ int main(int argc, char** argv) {
                          why, max_door_deg, drawer_x, lift_err, pinned_x, thrown_vx, sweep_y);
             return 1;
         }
-        // 6. FREEZE / THAW (2026-11-25): a book in its slot is collidable but not movable. Twelve
-        //    books are frozen into the slots of a board; one is thawed, carried out by the hold,
+        // 6. FREEZE / THAW (2026-11-25): a body in its slot is collidable but not movable. Twelve
+        //    bodies are frozen into the slots of a board; one is thawed, carried out by the hold,
         //    dropped on the floor and snapped back. Its neighbours must never move a bit, nothing
         //    but it may ever be awake (no wake cascade), the snap must land it EXACTLY on the slot,
         //    and a snapshot and a save taken mid-carry must resume exactly.
@@ -10438,7 +10438,7 @@ int main(int argc, char** argv) {
         if (rack_snap_len <= 0 || !smoke_load(rack_snap_len)) { std::fprintf(stderr, "racking: snapshot failed\n"); return 1; }
         bool snap_exact = true;
         for (int t = 11; t < 60; ++t) { rack_script(t); bliss_frame(100.0); snap_exact = snap_exact && rack_digest() == sdig[t]; }
-        // the save, laid over a freshly built (and frozen) shelf
+        // the save, laid over a freshly built (and frozen) rack
         rack_build();
         bool save_exact = rack_save_len > 0 && bliss_deserialize_now(rack_save.data(), rack_save_len);
         for (int t = 11; t < 60 && save_exact; ++t) { rack_script(t); bliss_frame(100.0); save_exact = rack_digest() == sdig[t]; }
@@ -10452,7 +10452,7 @@ int main(int argc, char** argv) {
         if (swhy) {
             std::fprintf(stderr, "racking: %s (max awake %d, floor y %d)\n", swhy, rack_max_awake, floor_y); return 1;
         }
-        // 7. THE BOOKCASE AT 30 Hz, the rate a first-person project runs: the substeps drop to 7
+        // 7. THE RACK AT 30 Hz, the rate a first-person project runs: the substeps drop to 7
         bliss_set_sim_hz(30);
         build(42);
         int asleep30 = -1;
@@ -10536,7 +10536,7 @@ int main(int argc, char** argv) {
             std::printf("hulls OK: a prism hull held on a 20° hull ramp (moved %d mm), a hexagonal hull dropped and lay flat "
                         "(y %d milli), a ray met its top face\n", slid, drop_y);
         }
-        // 9. COST through the whole engine path: many books on shelves (start_asleep), twenty of
+        // 9. COST through the whole engine path: many bodies on racks (start_asleep), twenty of
         //    them knocked loose
         scene_new("Many regions");
         mkbox("Floor", EntityPool::ROOT, 0, -50, 0, 20000, 50, 20000, 0);
@@ -10550,7 +10550,7 @@ int main(int argc, char** argv) {
                                     15, 110, 80, 0);
                 g_comps.attach(u32(T_RIGIDBODY), b);
                 g_comps.set_field(u32(T_RIGIDBODY), b, 0, 450);
-                g_comps.set_field(u32(T_RIGIDBODY), b, 9, k >= 2 ? 1000 : 0);   // two loose per shelf
+                g_comps.set_field(u32(T_RIGIDBODY), b, 9, k >= 2 ? 1000 : 0);   // two loose per rack
             }
         }
         scene_finish();
@@ -10566,7 +10566,7 @@ int main(int argc, char** argv) {
         const double a = bliss_now_ms();
         for (int t = 0; t < 20; ++t) bliss_frame(100.0);
         const double asleep_ms = (bliss_now_ms() - a) / 20;
-        // ...and the same library SHELVED: every book frozen into its place, as the game keeps them
+        // ...and the same scene RACKED: every body frozen into its place, as a game keeps them
         int nfrozen = 0;
         for (u32 i = 0; i < g_comps.instance_count(u32(T_RIGIDBODY)); ++i) {
             const i32 b = g_comps.instance_entity(u32(T_RIGIDBODY), i);
@@ -11232,7 +11232,7 @@ int main(int argc, char** argv) {
 
     // ---- 2026-12-07: DRAW BUCKETS PAST 256 --------------------------------------
     // The buckets fill in attach order, so the instance attached LAST is the first a full table
-    // turns away: the slice's Keeper Hands (47,096th of 47,100 meshes) and, through them, a letter
+    // turns away: the dense scene's player hands (47,096th of 47,100 meshes) and, through them, a letter
     // Attached to the hands, which fell back to its own transform. 600 kinds of mesh, the last the
     // hands with a letter at their origin: every one drawn, none turned away, the letter at the
     // hands. Then a table overfilled: exactly the excess is counted, and the cap is still the cap.
@@ -11904,11 +11904,11 @@ int main(int argc, char** argv) {
     }
 
     // ---- 2026-11-26: ATTACHING TO A SOCKET (render_attach.inc, docs/animation.md ▸ Attaching) --
-    // A book drawn at a cat's SOCKET_Mouth: placed at the cat's drawn transform (its yaw and its
+    // A body drawn at a cat's SOCKET_Mouth: placed at the cat's drawn transform (its yaw and its
     // scale) times the socket's bind pose times the offset; listed for the shell to pose, with the
     // cat's animation record once it plays; at the cat's origin for "" or an unknown socket; at
     // its own place when detached, when the cat is not drawn, or when the cat's room sleeps; the
-    // book's own (hashed) transform never moves, and the tick hash is the same with it or without.
+    // body's own (hashed) transform never moves, and the tick hash is the same with it or without.
     {
         const u32 AT = u32(T_ATTACH);
         if (T_ATTACH < 0) { std::fprintf(stderr, "attach: no Attach type\n"); return 1; }
@@ -11942,7 +11942,7 @@ int main(int argc, char** argv) {
             }
         };
         auto frames = [&](int k) { for (int i = 0; i < k; ++i) bliss_frame(16.6667); };
-        // the book's drawn instance: the draw command for its mesh (one instance)
+        // the body's drawn instance: the draw command for its mesh (one instance)
         auto body_inst = [&]() -> const float* {
             bliss_render_instances();
             for (int c = 0; c < g_draw_list[0]; ++c)
@@ -12017,7 +12017,7 @@ int main(int argc, char** argv) {
         if (!at(o, 1.f, 0.f, 2.f)) { std::fprintf(stderr, "attach: an unknown socket is not the cat's origin\n"); return 1; }
         g_comps.set_field(AT, body, 2, i32(g_table.add_str("SOCKET_Mouth")));
         game::world_attach_offset(body, 0.f, 0.f, 0.1f, 0.f, 0.f, 90.f);
-        // the cat's room asleep: the cat is not drawn, the book (in its own room) is, at its own place
+        // the cat's room asleep: the cat is not drawn, the body (in its own region) is, at its own place
         world_region_set_control(region, REGION_DORMANT);
         frames(12);
         o = body_inst();
@@ -12050,7 +12050,7 @@ int main(int argc, char** argv) {
             std::fprintf(stderr, "attach: detached, the body is at %.3f %.3f %.3f\n",
                          o ? double(o[0]) : -99.0, o ? double(o[1]) : -99.0, o ? double(o[2]) : -99.0); return 1;
         }
-        // DETACHED IS GONE (2026-12-03: every book ever held kept its Attach, and the pool filled): ten
+        // DETACHED IS GONE (2026-12-03: every body ever held kept its Attach, and the pool filled): ten
         // thousand attaches and detaches leave the pool as it was (that none rebuilds the physics query world:
         // --dense-physics' parked check)
         {
@@ -12184,7 +12184,7 @@ int main(int argc, char** argv) {
 
     // ---- 2026-11-28: MOMENTS (render_moment.inc, docs/lighting.md ▸ Moments) ----
     // The grade eases from where it is to its target, starting on the next frame drawn, clamped;
-    // reset brings every key home. The lamp wave dims the far lights first and the near last on
+    // reset brings every key home. The light wave dims the far lights first and the near last on
     // its schedule (world_light_wave_delay_ms is that schedule), and clearing brings them back.
     // Neither moves the tick hash.
     {
@@ -12257,7 +12257,7 @@ int main(int argc, char** argv) {
         if (run(false) != run(true)) return fail("the tick hash differs with a moment playing");
         bliss_set_lighting_model(0);
         world_scene_new("moments_done"); world_scene_finish();
-        std::printf("moments OK: the grade eases from its first frame (half way 0.675), clamps, resets; the lamp wave "
+        std::printf("moments OK: the grade eases from its first frame (half way 0.675), clamps, resets; the light wave "
                     "puts out the far lamp first and the near one last on its schedule, clears back; tick hash untouched\n");
     }
 
@@ -12819,10 +12819,10 @@ int main(int argc, char** argv) {
     }
 
     // ---- 2026-12-11: A GAME'S OWN KEYS FOR ITS OBJECTS' STABLE IDS (world_set_uid_key_fn; b2e031c) --------
-    // A shelf of same-named "Book"s (keyed) and "Slot"s (not): a keyed book's id is its key's; an unkeyed sibling's numbering
+    // A rack of same-named "Body"s (keyed) and "Slot"s (not): a keyed body's id is its key's; an unkeyed sibling's numbering
     // is what it was with no key function; a key two siblings share falls back to the name and count for both; a keyed save
-    // finds each book by its key across a reorder (and does NOT hand an unkeyed sibling's record to a keyed one); a save
-    // from before the keys (format 1) still finds the books and its references (a slot re-parented under one)
+    // finds each body by its key across a reorder (and does NOT hand an unkeyed sibling's record to a keyed one); a save
+    // from before the keys (format 1) still finds the bodies and its references (a slot re-parented under one)
     {
         static std::unordered_map<i32, std::string> keys;
         auto key_fn = [](int e) -> const char* { const auto f = keys.find(i32(e)); return f == keys.end() ? "" : f->second.c_str(); };
@@ -12857,7 +12857,7 @@ int main(int argc, char** argv) {
         Rack a = build({ "a", "b", "c" });
         const u64 named_bodies[3] = { g_entities.uid(a.bodies[0]), g_entities.uid(a.bodies[1]), g_entities.uid(a.bodies[2]) };
         const u64 slot_uids[2] = { g_entities.uid(a.slot0), g_entities.uid(a.slot1) };
-        // 2. keyed: the books' ids are their keys', the slots' unchanged
+        // 2. keyed: the bodies' ids are their keys', the slots' unchanged
         game::world_set_uid_key_fn(key_fn);
         Rack k = build({ "a", "b", "c" });
         if (g_entities.uid(k.slot0) != slot_uids[0] || g_entities.uid(k.slot1) != slot_uids[1]) why = "an unkeyed sibling's id changed with keys on";
@@ -12870,16 +12870,16 @@ int main(int argc, char** argv) {
         static std::vector<u8> kb;
         Rack r1 = build({ "a", "", "b" });
         g_entities.local(key_at(r1, "b")).pos.x = fp::from_int(5);
-        g_entities.local(r1.bodies[1]).pos.x = fp::from_int(9);                 // the unkeyed Book (count 1)
+        g_entities.local(r1.bodies[1]).pos.x = fp::from_int(9);                 // the unkeyed Body (count 1)
         g_entities.update_world();
         if (!why && (save(kb) <= 0 || fmt_of(kb) != 2)) why = "a world saved with a key function is not format 2";
-        // reordered: keyed "a" (no record of its own) now sits at count 1, where the unkeyed Book's record was made
+        // reordered: keyed "a" (no record of its own) now sits at count 1, where the unkeyed Body's record was made
         Rack r2 = build({ "", "a", "b" });
         if (!why && !bliss_deserialize_now(kb.data(), int(kb.size()))) why = "the keyed save did not load";
         if (!why && g_entities.local(key_at(r2, "b")).pos.x != fp::from_int(5)) why = "the keyed save did not find body b after a reorder";
         if (!why && (g_entities.local(key_at(r2, "a")).pos.x == fp::from_int(9) || g_entities.local(key_at(r2, "b")).pos.x == fp::from_int(9)))
             why = "an unkeyed sibling's record was handed to a keyed body (the legacy ids applied to a keyed save)";
-        // 5. a save from before the keys (format 1), with a reference: slot1 re-parented under book b
+        // 5. a save from before the keys (format 1), with a reference: slot1 re-parented under body b
         static std::vector<u8> lb;
         game::world_set_uid_key_fn(nullptr);
         Rack l1 = build({ "a", "b", "c" });
@@ -12901,7 +12901,7 @@ int main(int argc, char** argv) {
         smoke_scene();
     }
 
-    // A LOAD WAITS FOR ITS SCENE (2026-11-28, the co-op soak: a game's quick load gave the house
+    // A LOAD WAITS FOR ITS SCENE (2026-11-28, the co-op soak: a game's quick load gave the scene
     // as built, every change gone). The documented load is world_scene_go then world_deserialize,
     // in one frame. A shell that fetches the scene takes the request after that frame and builds
     // it frames later; the deserialize must wait for it, or it is laid over the old world and the
@@ -13358,7 +13358,7 @@ int main(int argc, char** argv) {
         g_engine.reset_sim();
     }
 
-    // ---- DROP-IN WITH AN ORDER IN FLIGHT (2026-11-28, e2e_coop4 in the house) ----------------
+    // ---- DROP-IN WITH AN ORDER IN FLIGHT (2026-11-28, e2e_coop4 in the dense scene) ----------------
     // The first joiner opens the session: bliss_net_host runs between frames, and an order the
     // host's player gave solo since the last tick is still pending. It used to run on the host's
     // next tick and nowhere else (in no blob, so in no package and no stream), and the joiner's
@@ -13558,7 +13558,7 @@ int main(int argc, char** argv) {
                     "(world_net_status / _error / _room_code / _error_text)\n", fp.c_str());
     }
 
-    // ---- A COMMAND ON THE WIRE: entities past 16 bits (the re-cut house: 172k objects) ----------
+    // ---- A COMMAND ON THE WIRE: entities past 16 bits (the re-cut dense scene: 172k objects) ----------
     // Solo commands are never serialized, so only a session ever showed it: every command for a body
     // above 65,535 went to a truncated id on every peer, agreed by all, and nothing a player did worked.
     {
@@ -13697,11 +13697,11 @@ int main(int argc, char** argv) {
         g_engine.reset_sim();
     }
 
-    // ---- CROSS-FEATURE (mm/integration): A LATE JOINER ARRIVES MID-SETTLE ---------------------
-    // mp-latejoin's join package x physics-advanced's rigid bodies. The host's bookcase is still
-    // falling into place when the package is written (most books awake, velocities and contacts
-    // live), a peer hook drops a rigid "visitor" onto the books at a deterministic tick, and the
-    // host's player keeps poking books by game command. The joiner loads the package, replays the
+    // ---- CROSS-FEATURE: A LATE JOINER ARRIVES MID-SETTLE ---------------------
+    // mp-latejoin's join package x physics-advanced's rigid bodies. The host's rack is still
+    // falling into place when the package is written (most bodies awake, velocities and contacts
+    // live), a peer hook drops a rigid "visitor" onto the bodies at a deterministic tick, and the
+    // host's player keeps poking bodies by game command. The joiner loads the package, replays the
     // stream, and must produce the host's hash at EVERY tick, and the host's final world. Any
     // solver state kept outside the snapshot (a C++ static, a warm-start cache) fails this.
     {
@@ -13726,12 +13726,12 @@ int main(int argc, char** argv) {
                     if (g_entities.alive(i32(e)) && !std::strcmp(g_table.get_str(g_entities.name_idx(i32(e))), nm)) return i32(e);
                 return -1;
             }
-            // the host's player pokes a book (a, b, c = impulse, milli N s)
+            // the host's player pokes a body (a, b, c = impulse, milli N s)
             static void cmd(int op, int e, int a, int b, int c, int, int, int, int) {
                 if (op == 234 && g_entities.alive(e))
                     world_rb_add_impulse(e, { fp::from_ratio(a, 1000), fp::from_ratio(b, 1000), fp::from_ratio(c, 1000) });
             }
-            // a joining peer's visitor: a rigid body made INSIDE the tick, dropped on the books.
+            // a joining peer's visitor: a rigid body made INSIDE the tick, dropped on the bodies.
             // It stays when the peer leaves (an object the peer brought, now part of the world).
             static void peer(int slot, bool joined, unsigned long long) {
                 if (!joined || T_RIGIDBODY < 0 || !g_physics_model) return;
@@ -13769,7 +13769,7 @@ int main(int argc, char** argv) {
                 const int x = -400 + (k % 8) * 100 + int(rng.next_bounded(21)) - 10;
                 const int y = 450 + (k / 8) * 260 + int(rng.next_bounded(41));
                 const int mass = 350 + int(rng.next_bounded(300));
-                xbodies[k] = XJoin::box(nm, x, y, 0, 30, 110, 80);    // dropped onto the shelf, a row on a row
+                xbodies[k] = XJoin::box(nm, x, y, 0, 30, 110, 80);    // dropped onto the rack, a row on a row
                 g_comps.attach(u32(T_RIGIDBODY), xbodies[k]);
                 g_comps.set_field(u32(T_RIGIDBODY), xbodies[k], 0, mass);
             }
@@ -13884,7 +13884,7 @@ int main(int argc, char** argv) {
     // rooms are awake; a dormant room's clock stops where it was. The host is in A, a second
     // player in B (two awake rooms; real peers in real browsers are e2e_regions_coop's); the
     // second goes B -> C by the engine's portal command, from the stream; a late joiner arrives
-    // while B is dormant; the host carries a book A -> B (the book changes room); the peer comes
+    // while B is dormant; the host carries a body A -> B (the body changes region); the peer comes
     // back C -> B. The joiner must hash like the host at every tick and end on the host's world.
     {
         using namespace game;
@@ -14023,7 +14023,7 @@ int main(int argc, char** argv) {
                 world_audio_play_clip("smoke_step", 0, 250000, 1000, 0);
                 dormant_checked = bliss_audio_dormant_skipped() == dormant_before + 1;
             }
-            // the host carries the book A -> B
+            // the host carries the body A -> B
             if (f == 90) { const int carried[1] = { rm_body }; world_cmd_portal(host, rm_door[0], carried, 1); }
             // and the peer comes back C -> B
             if (f == 140) world_cmd_portal(avatar, rm_door[3]);
@@ -14044,7 +14044,7 @@ int main(int argc, char** argv) {
             if (f > 5000) { std::fprintf(stderr, "regions: the host stalled\n"); return 1; }
         }
         // where things are: the peer arrived 1.6 m in front of C's door, at its height above B's
-        // door, facing into C; the book went with the host and now belongs to room B
+        // door, facing into C; the body went with the host and now belongs to region B
         const int ax = world_get_world_pos_milli(avatar, 0), ay = world_get_world_pos_milli(avatar, 1),
                   az = world_get_world_pos_milli(avatar, 2);
         const int hx = world_get_world_pos_milli(host, 0), hz = world_get_world_pos_milli(host, 2);
@@ -14064,7 +14064,7 @@ int main(int argc, char** argv) {
         }
         // the peer: C -> B arrives in front of "Door B to C" (6, 0, 11) of B: z = 11 - 1.6
         if (ax != 256000 || ay != 1600 || az != 9400 || hx != 250000 || hz != 9400 ||
-            world_region_of(rm_body) != rm_region[1] || bx != 252000 || bz != 12400) {   // the book kept its place relative to the host: (2, -0.6, 3) from it
+            world_region_of(rm_body) != rm_region[1] || bx != 252000 || bz != 12400) {   // the body kept its place relative to the host: (2, -0.6, 3) from it
             std::fprintf(stderr, "regions: poses (avatar %d %d %d, host %d %d, body %d %d in region %d)\n",
                          ax, ay, az, hx, hz, bx, bz, world_region_of(rm_body)); return 1;
         }
@@ -14128,7 +14128,7 @@ int main(int argc, char** argv) {
     }
 
     // ---- REGIONS (2026-11-26, the design ruling: ONLY OCCUPIED ROOMS SIMULATE AND RENDER) -----------
-    // engine/scene/region.h. Three rooms 100 m apart in one scene, a bookcase of twenty books in
+    // engine/scene/region.h. Three rooms 100 m apart in one scene, a rack of twenty bodies in
     // each. What must hold: a room that goes dormant mid-settle is frozen to the bit and, woken,
     // carries on exactly as if no time had passed in it — its hash stream is the uninterrupted
     // run's, shifted by the sleep — while the room beside it never notices; the simple model's
@@ -14156,7 +14156,7 @@ int main(int argc, char** argv) {
                 g_comps.set_field(u32(T_COLLIDER), e, 5, hz);
                 return e;
             }
-            // a room: a Region 100 m along X per index, with the bookcase bliss_tests settles in it
+            // a room: a Region 100 m along X per index, with the rack bliss_tests settles in it
             static void region(int r) {
                 char nm[32]; std::snprintf(nm, sizeof(nm), "Region %c", 'A' + r);
                 regions[r] = g_entities.create(EntityPool::ROOT);
@@ -14314,7 +14314,7 @@ int main(int argc, char** argv) {
         }
 
         // 2b. A SAVE TAKEN WHILE A SLEEPS (world_serialize: what a game keeps), laid over a freshly
-        //     built world: A comes back dormant with its books frozen mid-fall, B where it was,
+        //     built world: A comes back dormant with its bodies frozen mid-fall, B where it was,
         //     and both carry on onto the same streams (the tick counter is not part of a save).
         //     Contact lists are not save data: B's come back at its first pass, A's when it wakes.
         RZ::build();
@@ -14536,9 +14536,9 @@ int main(int argc, char** argv) {
         bliss_set_lighting_model(0);
 
         // 6. A LATE JOINER ARRIVES WHILE ROOM A SLEEPS MID-SETTLE, and then the occupant walks
-        //    through portals by game command: a book thrown into the sleeping room (it hangs
-        //    there), the player into A (A wakes, B sleeps, the book falls), then on to C (whose
-        //    books, untouched since the scene began, finally drop). Every tick hash the joiner
+        //    through portals by game command: a body thrown into the sleeping region (it hangs
+        //    there), the player into A (A wakes, B sleeps, the body falls), then on to C (whose
+        //    bodies, untouched since the scene began, finally drop). Every tick hash the joiner
         //    makes must be the host's.
         struct RJoin {
             static void cmd(int op, int e, int a, int b, int c, int d, int, int, int) {
@@ -14649,7 +14649,7 @@ int main(int argc, char** argv) {
         g_engine.reset_sim();
     }
 
-    // ---- LIBRARY SCALE (2026-11-26): a thousand resting books cost (almost) nothing; a pull wakes
+    // ---- DENSE SCALE (2026-11-26): a thousand resting bodies cost (almost) nothing; a pull wakes
     //      only what it touches (shell/physics_scale.inc)
     if (physics_scale_lane()) return 1;
     smoke_scene();

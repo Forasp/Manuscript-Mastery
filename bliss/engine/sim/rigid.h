@@ -266,7 +266,7 @@ struct RbConfig {
     fp depen_speed = fp::from_ratio(10, 100);   // m/s
     fp depen_slop = fp::from_ratio(1, 1000);    // m
     u32 depen_ticks = 20;                       // still overlapping after this many ticks: jammed (≤ 255)
-    // ANY OLD OVERLAP, NO FASTER THAN THIS (2026-12-04, late-join's set-down trace: a held letter set down into
+    // ANY OLD OVERLAP, NO FASTER THAN THIS (2026-12-04, a late-join set-down trace: a held letter set down into
     // a neighbour flung both 19 m in 12 ticks). An awake body, or one teleported into place, never carries
     // RB_OVERLAP_SLOW, so whatever it overlapped at the start of a substep came out in that substep: depth / h,
     // 30 mm at 210 substeps a second is 6 m/s, more for deeper. Every contact's overlap at the start of a

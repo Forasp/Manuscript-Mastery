@@ -388,9 +388,9 @@ static void test_sealed_subtrees() {
     pool.update_world();
     CHECK(pool.last_skipped() == 0 && pool.worlds_match_full());
 
-    // PAST THE LIST: a library built in one go writes more objects than the barrier lists. The
+    // PAST THE LIST: a scene built in one go writes more objects than the barrier lists. The
     // compose walks everything, and after it one write in a sealed room must still be seen
-    // (the unlisted marks used to stay set and hide the next write: a 20,000-book library)
+    // (the unlisted marks used to stay set and hide the next write: a 20,000-body scene)
     constexpr u32 BIG = 12000;
     u8* big_region = static_cast<u8*>(heaps.sim().alloc(EntityPool::storage_bytes(BIG + 8)));
     static EntityPool big;
@@ -429,11 +429,11 @@ static void test_change_log() {
     CHECK(pool.change_count() == 19);                 // the first compose: everything
     u64 pos = pool.change_count();
     u32 st = pool.compose_count();
-    pool.local(bodies[3]).pos = at(40);                 // one book
+    pool.local(bodies[3]).pos = at(40);                 // one body
     pool.update_world();
     CHECK(logged(pos) == std::vector<i32>{ bodies[3] } && logged(pos) == stamped(st));
     pos = pool.change_count(); st = pool.compose_count();
-    pool.local(rack).pos = at(2);                     // the shelf: it and every book under it
+    pool.local(rack).pos = at(2);                     // the rack: it and every body under it
     pool.local(other).pos = at(9);
     pool.update_world();
     CHECK(logged(pos).size() == 18 && logged(pos) == stamped(st));
@@ -4544,7 +4544,7 @@ static void test_names_version() {
     pool.set_active(b, false);
     pool.update_world();
     CHECK(pool.reparent(b, EntityPool::ROOT));
-    CHECK(pool.names_version() == n);                                              // moving a book keeps every name
+    CHECK(pool.names_version() == n);                                              // moving a body keeps every name
     pool.set_name_idx(b, 7);
     CHECK(pool.names_version() != n); n = pool.names_version();
     pool.set_name_idx(b, 7);

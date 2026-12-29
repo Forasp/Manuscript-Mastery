@@ -244,7 +244,7 @@ void world_attach_offset(int entity, float x, float y, float z, float rx_deg, fl
     A->rot_x = m(rx_deg); A->rot_y = m(ry_deg); A->rot_z = m(rz_deg);
 }
 // DETACHED IS GONE (2026-12-03): the component is taken off, not left switched off. It was kept with
-// on = 0, so every book ever held kept one and the Attach pool (256) filled in a half-hour of play.
+// on = 0, so every body ever held kept one and the Attach pool (256) filled in a half-hour of play.
 // The next world_attach makes a fresh one.
 void world_detach(int entity) {
     if (T_ATTACH >= 0 && g_entities.is_object(entity) && g_comps.has(u32(T_ATTACH), entity))

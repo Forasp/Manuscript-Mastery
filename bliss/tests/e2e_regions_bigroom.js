@@ -1,22 +1,22 @@
-// E2E (mm/integration2 cross-feature): ROOMS THAT SLEEP x BIG-ROOM RENDERING x ROOM AUDIO x DROP-IN.
+// E2E (cross-feature): ROOMS THAT SLEEP x BIG-ROOM RENDERING x ROOM AUDIO x DROP-IN.
 //
-// Four branches meet here: mm/regions (dormant rooms), mm/bigrooms (culling, LOD, shadow cache,
-// the first active Environment), mm/room-audio-coop (portals, per-room reverb) and drop-in
-// multiplayer. A scratch copy of the `bighall` fixture project (advanced lighting, books with a
+// Four features meet here: regions (dormant rooms), big-room rendering (culling, LOD, shadow cache,
+// the first active Environment), room audio in co-op (portals, per-room reverb) and drop-in
+// multiplayer. A scratch copy of the `bighall` fixture project (advanced lighting, bodies with a
 // level-of-detail mesh) gets a two-room scene: rooms A and B, 250 m apart, each a Region with its
-// own Environment, shadowed PointLights, books, an ambience bed and its own reverb. Then, waiting
+// own Environment, shadowed PointLights, bodies, an ambience bed and its own reverb. Then, waiting
 // on conditions only, in the player shell (game.html), two browsers:
 //
-//   1. the host alone in A: B is dormant, so B's lights are not in the light list, its books are
+//   1. the host alone in A: B is dormant, so B's lights are not in the light list, its bodies are
 //      not drawn, its Environment is not the one used, its bed never starts and its reverb is not
 //      the one heard
 //   2. a late joiner drops in WHILE B IS DORMANT: the same lights, instances, Environment and room
 //      state as the host, B's bed silent there too, and the same tick hashes
 //   3. the host walks A -> B through a portal (a game command): B wakes and its reverb is the one
 //      it was authored with (a dormant room KEPT its reverb); B's lights join the list on both
-//   4. the joiner's avatar follows: A sleeps, and on both peers only B's lights, B's books and B's
+//   4. the joiner's avatar follows: A sleeps, and on both peers only B's lights, B's bodies and B's
 //      Environment remain
-//   5. LOD on B's books after the portal: from one camera pose, both peers draw B's books at two
+//   5. LOD on B's bodies after the portal: from one camera pose, both peers draw B's bodies at two
 //      levels of detail, the same counts per level, and the same shadow passes
 //   6. every step: tick hashes equal, the desync tripwire silent, no page errors
 //
@@ -29,7 +29,7 @@ const { BASE } = require('./lib/env.js');
 const { login } = require('./lib/login.js');
 const { cloneProject } = require('./lib/scratch_project.js');
 
-const ROWS = 10, COLS = 20;                     // B's books: 200
+const ROWS = 10, COLS = 20;                     // B's bodies: 200
 const A_BODIES = 6;
 
 function roomsScene() {
@@ -266,7 +266,7 @@ function roomsScene() {
   await reverbIs(J, R[1], 0.3, "the joiner's reverb is B's");
   ok("A dormant: its lamps, bodies and Environment are gone on both; the joiner's reverb crossfaded to B's");
 
-  // ---- 5. LOD on B's books, after the portal -----------------------------------------------------
+  // ---- 5. LOD on B's bodies, after the portal -----------------------------------------------------
   const POSE = [246, 1, -7.5, 0.6, 0.15, 2];          // close over B's front rows, the far rows beyond
   const lodOf = async p => {
     await p.evaluate(pose => { Module._bliss_camera_follow(-1); Module._bliss_camera_look_at(...pose); }, POSE);

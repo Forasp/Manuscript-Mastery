@@ -1,4 +1,4 @@
-// ---- ONE MATERIAL AHEAD, PROVED (bliss_smoke --material-prefetch; 2026-12-13, FP-12) ----------------------------
+// ---- ONE MATERIAL AHEAD, PROVED (bliss_smoke --material-prefetch; 2026-12-13) ----------------------------
 // Included by shell/main.cpp before main(). Through the world API a game calls (render_stream.inc):
 //   1. a shell that does not stream (native): every material is ready and published;
 //   2. world_material_prefetch puts a material nothing draws into both wants lists, near and now (priority 0);

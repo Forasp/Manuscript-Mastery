@@ -54,7 +54,7 @@
   const KEEPALIVE_MS = 1000;
   const TIMEOUT_MS = 6000;
   const JOIN_GRACE_MS = 30000;
-  // FLOW CONTROL, host → each joiner (2026-11-28: a house's package is megabytes and growing).
+  // FLOW CONTROL, host → each joiner (2026-11-28: a large scene's package is megabytes and growing).
   // A DataChannel keeps what it has not sent yet in its own buffer, and Chromium CLOSES a channel
   // whose buffer passes 16 MB. So everything for one joiner — package chunks, the relayed stream,
   // our own packets, control messages — goes through ONE ordered queue of its own: at most
@@ -986,7 +986,7 @@
       else drainOutbox();
       // CAUGHT UP, AT THIS PAGE'S PACE (2026-11-30). Packets are fed as they arrive, so after a frame
       // of F ms about F*hz ticks are waiting even for a page that is keeping up. Judged against
-      // input_delay + 1 alone, a joiner whose frames ran long (a 54k-object house, four pages on one
+      // input_delay + 1 alone, a joiner whose frames ran long (a 54k-object scene, four pages on one
       // machine) never looked caught up, and spent 10-50 s in catch-up. The slack is told to the
       // host, whose admission check allows for it.
       const slack = frameSlack();

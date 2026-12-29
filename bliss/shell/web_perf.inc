@@ -1,7 +1,7 @@
-// ---- WEB PERFORMANCE AT THE HOUSE'S SCALE (bliss_smoke --web-perf; 2026-11-28) -------------------
+// ---- WEB PERFORMANCE AT A DENSE SCENE'S SCALE (bliss_smoke --web-perf; 2026-11-28) -------------------
 // ---------------------------------------------------------------------------------------------
-// Included by shell/main.cpp before main(). A real game's house (2026-11-28) is ~41k objects in 32
-// rooms, one awake at a time; profiled in Edge, a furnished room's frame was 20-35 ms, and most
+// Included by shell/main.cpp before main(). A real game's scene (2026-11-28) is ~41k objects in 32
+// regions, one awake at a time; profiled in Edge, a furnished room's frame was 20-35 ms, and most
 // of it was walks over every object to find the few that changed:
 //   * world_render_pos / world_render_quat scanned every MeshRenderer for the one asked about
 //     (game code asks per sound, per marker, per held thing) — now the entity's instance index;
@@ -10,8 +10,8 @@
 //   * the entity view and the render floats walked every object / mesh to find changed stamps,
 //     and the tick's roll copied every row — now the EntityPool's CHANGE LOG and a moved-row list;
 //   * the render list walked every MeshRenderer to skip the dormant ones — now the awake list.
-// What this proves, on a house of ROOMS x BOOKS (default 32 x 1250, that house's scale):
-//   1. SAME BYTES: one scripted session (the player walking room to room, books and a shelf
+// What this proves, on a scene of REGIONS x BODIES (default 32 x 1250 bodies, that scene's scale):
+//   1. SAME BYTES: one scripted session (the player walking room to room, bodies and a rack
 //      moving, a mesh detached and attached, an object made and one destroyed, a snapshot
 //      restored, four rooms moved at once to overrun the log) is run with the shortcuts and
 //      again with g_full_walks (the walks they replaced). Every frame the tick hash, the entity
@@ -51,7 +51,7 @@ static int web_perf() {
     static std::vector<i32> bodies, racks;
     i32 player = -1;
     char nm[64];
-    // the house: ROOMS rooms 80 m apart, each a Region with its shelves and its books (a mesh each,
+    // the scene: ROOMS regions 80 m apart, each a Region with its racks and its bodies (a mesh each,
     // two meshes and four covers between them, so the render list has several buckets)
     auto build = [&]() {
         scene_new("Web perf scene");
@@ -114,23 +114,23 @@ static int web_perf() {
             // ---- the script ----
             const int region = f < 40 ? 0 : f < 170 ? 5 : f < 200 ? REGIONS - 1 : 0;
             g_entities.local(player).pos = { fp::from_int(region * 80), fp_one, fp::from_int(2 + (f % 7)) };
-            for (int k = 0; k < 50; ++k) {                              // books in the player's room move
+            for (int k = 0; k < 50; ++k) {                              // bodies in the player's room move
                 const i32 e = body(region, k * 23 + f);
                 if (!g_entities.alive(e)) continue;                      // the one destroyed at frame 100
                 Transform& t = g_entities.local(e);
                 t.pos.y = fp::from_ratio(121 + ((f * 13 + k) % 40), 1000);
             }
-            {                                                            // ...and a shelf (its books follow)
+            {                                                            // ...and a rack (its bodies follow)
                 Transform& t = g_entities.local(racks[usize(region) * usize(racks_per_region)]);
                 t.pos.x = fp::from_ratio(-4400 + (f % 9) * 10, 1000);
             }
-            if (f == 80) {                                               // a mesh off one book, onto a new object
+            if (f == 80) {                                               // a mesh off one body, onto a new object
                 g_comps.detach(u32(T_MESH), body(5, 7));
                 made = g_entities.create(regions[5]);
                 g_comps.attach(u32(T_MESH), made);
                 g_comps.set_field(u32(T_MESH), made, 0, g_comps.get_field(u32(T_MESH), body(5, 8), 0));
             }
-            if (f == 100) bliss_object_destroy(body(5, 9));               // a book destroyed
+            if (f == 100) bliss_object_destroy(body(5, 9));               // a body destroyed
             if (f == 120) { const int n = bliss_snapshot_write(); snap.assign(g_bsav, g_bsav + n); }
             if (f == 150) {                                              // ...and the world put back as it was
                 std::memcpy(g_bsav, snap.data(), snap.size());

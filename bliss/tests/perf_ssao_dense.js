@@ -1,11 +1,11 @@
 #!/usr/bin/env node
-// WHAT SSAO AND SPECULAR AA COST AMONG MANY BOOKS (2026-11-30, docs/lighting.md ▸ What they cost), Edge.
+// WHAT SSAO AND SPECULAR AA COST AMONG MANY SMALL BODIES (2026-11-30, docs/lighting.md ▸ What they cost), Edge.
 //
 //   BLISS_PORT=8312 node tests/perf_ssao_dense.js [--w 1920 --h 1080] [--frames 40] [--out results.json] [--shots dir]
 //
-// The bighall fixture (3,000 books) opened in an editor booted for a 50,000-book project's caps, measured,
-// then 47,000 more books added in tall double-sided stacks (as tests/e2e_many_instances.js) and measured again.
-// Lighting as e2e_many_instances, with small casters 0.3 (the books' shadow rule). At each count and view, four
+// The bighall fixture (3,000 bodies) opened in an editor booted for a 50,000-body project's caps, measured,
+// then 47,000 more bodies added in tall double-sided stacks (as tests/e2e_many_instances.js) and measured again.
+// Lighting as e2e_many_instances, with small casters 0.3 (the bodies' shadow rule). At each count and view, four
 // configurations alternated twice: all off, the depth prepass alone, SSAO on, specular AA on, SSAO and AA; the GPU's own pass timestamps
 // (median over the frames): the total, gpu.ao (the AO's depth prepass, AO pass and blur) and gpu.scene.
 // A measuring tool, not a pass/fail test: it fails only on a WebGPU or page error, or if gpu.ao is not

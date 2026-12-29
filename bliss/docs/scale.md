@@ -7,7 +7,7 @@ rooms someone is in are awake (`docs/regions.md`). This page is what that costs,
 features make it fit, and what a project sets for it.
 
 The numbers come from two tests. Their fixture is the densest resting case the engine has: thin
-boxes packed upright, face to face, on shelves (the fixture calls them books).
+boxes packed upright, face to face, on racks.
 
 - `bliss_smoke --scale-stress [budget]` (ctest `scale_stress`, `scale_stress_budget`):
   native. Env: `BLISS_STRESS_REGIONS` (32), `_BODIES` (625 a region), `_ONE_REGION` (1000), `_HZ` (30).
@@ -19,7 +19,7 @@ boxes packed upright, face to face, on shelves (the fixture calls them books).
 
 Both measure two scenes at 30 Hz:
 
-- **A.** One room, 1000 bodies placed **awake** on 20 shelves. Every body settles at once, then
+- **A.** One room, 1000 bodies placed **awake** on 20 racks. Every body settles at once, then
   rests.
 - **B.** 32 rooms × 625 bodies, placed asleep. The avatar's room is awake; the other 31 are
   dormant.
@@ -144,7 +144,7 @@ and wrote through it later would not be seen. Nothing in the engine does; keep i
 
 ## Only what changed, at 41k objects (2026-11-28)
 
-A real game's house (41,362 objects, 32 rooms, one awake) still took 14–30 ms a frame
+A large project's scene (41,362 objects, 32 regions, one awake) still took 14–30 ms a frame
 in its busiest rooms in Edge. The section above bounds the passes by what is awake, but several
 paths still walked every object or every mesh to find the few that changed, and two of them were
 asked thousands of times a frame by game code. Each is now bounded by what changed, and each
@@ -158,16 +158,16 @@ falls back to the full walk whenever it cannot trust its shortcut:
 | the tick's roll (`prev = curr`) | a copy of every row | only the rows the refresh wrote (a moved-row list; every row when it overran) |
 | the render list (`bliss_render_instances`) | every MeshRenderer, asked the frozen test | the awake rooms' meshes: a list in shell memory, rebuilt with the frozen set or the pools' layout |
 
-The proof is `bliss_smoke --web-perf` (ctest `web_perf`). It runs a scripted session on a 32 × 1250
-house twice: with the shortcuts, and with `g_full_walks`, which makes every shortcut take the walk
-it replaced. The session walks rooms, moves books and a shelf, moves a mesh, makes and destroys
+The proof is `bliss_smoke --web-perf` (ctest `web_perf`). It runs a scripted session on 32 regions × 1,250
+bodies twice: with the shortcuts, and with `g_full_walks`, which makes every shortcut take the walk
+it replaced. The session walks rooms, moves bodies and a rack, moves a mesh, makes and destroys
 objects, restores a snapshot and overruns the log. Every frame must give the same tick hash,
 entity view, render rows (prev and curr) and render list, bit for bit. `tests/e2e_web_perf.js`
 does the same comparison in an Edge page, through the test-only export `bliss_set_full_walks`.
 The counters `bliss_view_stat`, `bliss_cache_world_stat`, `bliss_region_gate_stat` and
 `bliss_mesh_live_stat` say which path ran.
 
-| the house, Edge (interleaved A/B, same load) | before (409f138) | now |
+| the 41,362-object scene, Edge (interleaved A/B, same load) | before (409f138) | now |
 |---|---|---|
 | frame, the four busiest rooms (median) | 13.9–29.6 ms | **1.6–2.9 ms** |
 | `bliss_frame` (tick + compose), per frame | 9.5–25.9 ms | **0.27–0.37 ms** |
@@ -175,25 +175,25 @@ The counters `bliss_view_stat`, `bliss_cache_world_stat`, `bliss_region_gate_sta
 | boot: first lit frame / all assets in | 6.1–6.8 s / 16.9–17.8 s | 6.1–6.4 s / 12.0–12.8 s |
 | native (`--web-perf`): entity view / render list / 400 `world_render_pos` / 8000 `world_region_frozen` | 0.61 / 0.45 / 7.7 / 1.17 ms | 0.018 / 0.058 / 0.02 / 0.03 ms |
 
-Draw calls are unchanged (89–272). The volumes are already instanced: 1,433 listed instances
+Draw calls are unchanged (89–272). The small bodies are already instanced: 1,433 listed instances
 are 106 (mesh, material) commands, drawn once in the scene pass and once in each of 3 sun
 cascades.
 
-## The house at 35k volumes (2026-11-28)
+## A scene of 35k bodies (2026-11-28)
 
-Rooms of 1,000+ books, 30-40k rigid volumes: the solver now steps only what moves
+Regions of 1,000+ bodies, 30-40k rigid bodies: the solver now steps only what moves
 (`docs/physics.md` ▸ Stepping what moves), so the caps a project of that size sets are these.
 `bliss_smoke --dense-physics` runs 40 × 1,000 in them.
 
-| cap | for 35-40k volumes | why |
+| cap | for 35-40k bodies | why |
 |---|---|---|
-| `component:RigidBody` | 40,960 (or the next power of two over the volumes) | every volume is a body; a body's state is 504 B (20 MB at 40,960) |
-| `colliders` | 65,536 | one a volume (the game slims each volume to one) and the rooms' statics |
+| `component:RigidBody` | 40,960 (or the next power of two over the bodies) | every small body has a RigidBody; a body's state is 504 B (20 MB at 40,960) |
+| `colliders` | 65,536 | one a body (a project can slim each body to one) and the regions' statics |
 | `physics_colliders` | the live colliders of the rooms awake at once (16,384 holds four rooms of 3,000) | the query world holds every collider in an awake room |
 | `physics_bodies` | 2,048 | what moves in a tick, not what sleeps |
 | `physics_pairs` | 16,384 | the solver's pairs |
-| `entities` | 2^18 at five objects a volume, 2^17 at two | |
-| `save_kb` | 24,576 or more | the unpacked snapshot is about 0.45 KB a volume (17.7 MB for 40,000) |
+| `entities` | 2^18 at five objects a body, 2^17 at two | |
+| `save_kb` | 24,576 or more | the unpacked snapshot is about 0.45 KB a body (17.7 MB for 40,000) |
 | `heaps.sim` | 192 MB holds it | 40 × 1,000: 105 MB used with the budgets above, 214 MB with the solver at the pool's size |
 
 ## 120k objects (2026-11-28)

@@ -1403,8 +1403,8 @@ void rb_step(RbWorld& W, const RbConfig& C) {
     // staying awake the half-second a body coming to rest needs (2026-11-27: waking a room of
     // racked bodies without moving them costs a tick, not a settle). Moving at all resets the count as ever.
     // Any body woken from sleep carries RB_OVERLAP_SLOW: what it overlapped while it slept is OLD overlap,
-    // whether the wake was a nudge or a push (2026-11-28, the curse stress run: a book authored 5 cm into a
-    // case, pushed away at 0.8 m/s by a curse, had the whole 5 cm pushed out in one substep and left at
+    // whether the wake was a nudge or a push (2026-11-28, a stress run: a body authored 5 cm into a
+    // rack, pushed away at 0.8 m/s by a game force, had the whole 5 cm pushed out in one substep and left at
     // 11 m/s). Only a still wake is RB_REST_WOKEN (its first solved tick decides whether it sleeps again).
     auto rest_count = [&](const RbBody& b) {
         const bool still = b.v == V0 && b.w == V0 && b.force == V0 && b.torque == V0 && !b.hold;
@@ -1498,10 +1498,10 @@ void rb_step(RbWorld& W, const RbConfig& C) {
             u32 sel = 0;
             i32 split = -1;
             u32 part = 0;
-            // (2026-12-06, round 41's Of Sparks: an island that did not fit was split only when it came
-            // first, so behind a held book's island — first every tick, its wait the highest — the
-            // chandlery's pile of 201 never fitted, was never split, and stood still for good with the
-            // curse's speed kept. Now the first island that does not fit fills what is left of the
+            // (2026-12-06: an island that did not fit was split only when it came
+            // first, so behind a held body's island — first every tick, its wait the highest — the
+            // a pile of 201 never fitted, was never split, and stood still for good with the
+            // pushed speed kept. Now the first island that does not fit fills what is left of the
             // budget; and a part is its longest-waiting bodies, not always its lowest indices.)
             for (u32 k = 0; k < nk && sel < budget; ++k) {
                 const i32 r = i32(S.bkeys[k] & 0xffffffffu);

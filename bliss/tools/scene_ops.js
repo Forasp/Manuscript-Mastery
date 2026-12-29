@@ -557,7 +557,7 @@ function createSession(M, opts = {}) {
   // Apply a batch and return the ops that put the scene back. The inverse is
   // REVERSED so undoing replays it in the opposite order.
   // WHAT A BATCH DOES TO THE HIERARCHY (the editor's undo, 2026-12-11: every Ctrl+Z rebuilt the whole tree -- 128,309
-  // objects in Manuscript Mastery's slice, seconds a press -- to undo one object.set). A batch of field writes alone
+  // objects in a game's slice, seconds a press -- to undo one object.set). A batch of field writes alone
   // (object.set, component.set, ui.set, scene.set) leaves the tree as it was unless an object.set renamed an object or
   // turned it on or off; anything else (create, destroy, re-parent, instantiate, attach, detach, a macro) is structural.
   // applyUndoableScoped is applyUndoable plus `structural`: the editor rebuilds its tree only when it is true

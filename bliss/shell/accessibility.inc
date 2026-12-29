@@ -4,7 +4,7 @@
 // kept by the shell in the browser (bliss:a11y:<page>), never sim state, never hashed, never on
 // the wire — two peers with different settings stay in lockstep (bliss_smoke --accessibility).
 //
-// CAPTIONS: the game names its sound events ("[a whisper from the held book]", "[a bell, low]");
+// CAPTIONS: the game names its sound events ("[a whisper from the held body]", "[a bell, low]");
 // the engine keeps the few on screen, oldest first, drops a repeat into the line already showing,
 // says where an event came from relative to the camera (left, right, behind) and fades each out;
 // the shell draws them in a band ABOVE the bottom edge (project.json "captions": { "y" } — the

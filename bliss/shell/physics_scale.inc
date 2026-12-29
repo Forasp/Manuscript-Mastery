@@ -1,10 +1,10 @@
 // ---- PHYSICS AT SCALE (bliss_smoke --physics-scale; 2026-11-26: 200–1000 dynamic bodies a room)
 // ---------------------------------------------------------------------------------------------
-// Included by shell/main.cpp before main(). The fixture is one room of racks whose shelves are
-// packed with thin upright boxes ("books": the densest resting case we know), every one a rigid body (advanced model) or a collider (simple model), placed
+// Included by shell/main.cpp before main(). The fixture is one room of racks whose levels are
+// packed with thin upright boxes (small bodies: the densest resting case we know), every one a rigid body (advanced model) or a collider (simple model), placed
 // at rest. What it measures and proves:
-//   * the steady state — every book asleep on its shelf — per tick, in both models;
-//   * a book PULLED from between two others with the hold: what wakes, what it costs, and that
+//   * the steady state — every body asleep on its rack — per tick, in both models;
+//   * a body PULLED from between two others with the hold: what wakes, what it costs, and that
 //     the neighbours stay where they stood;
 //   * determinism: the pull replayed gives the same hash every tick.
 // Its own process: the caps (colliders, pairs, objects) are fixed at boot.
@@ -31,9 +31,9 @@ static i32 ps_box(i32 parent, int x, int y, int z, int hx, int hy, int hz) {
     return e;
 }
 
-// The library: CASES bookcases 1.2 m apart, SHELVES boards each (2 m long, 0.3 m deep), PER books
-// a shelf, 30 mm thick and packed face to face (`gap_um` apart), standing at rest on the board.
-// `bodies`: every book a RigidBody (450 g), placed asleep.
+// The scene: UNITS racks 1.2 m apart, RACKS boards each (2 m long, 0.3 m deep), PER bodies
+// a board, 30 mm thick and packed face to face (`gap_um` apart), standing at rest on the board.
+// `bodies`: every body a RigidBody (450 g), placed asleep.
 static void ps_build(bool bodies, int gap_um) {
     scene_new("Scene at scale");
     PsScene::nbodies = 0;
@@ -41,7 +41,7 @@ static void ps_build(bool bodies, int gap_um) {
     g_entities.set_name_idx(PsScene::floor_e, g_table.add_str("Floor"));
     for (int c = 0; c < PsScene::UNITS; ++c) {
         const int cz = c * 1200 - 1800;
-        // each bookcase one root object, its boards and books under it (a scene registers a
+        // each rack one root object, its boards and bodies under it (a scene registers a
         // bounded number of roots, and a save finds objects by their path of names)
         const i32 casee = g_entities.create(EntityPool::ROOT);
         char cnm[24];
@@ -79,7 +79,7 @@ static void ps_build(bool bodies, int gap_um) {
     g_engine.reset_sim();
 }
 
-// The book in the middle of case 0's lowest shelf, and its two neighbours.
+// The body in the middle of rack 0's lowest board, and its two neighbours.
 static int ps_mid() { return PsScene::PER / 2; }
 
 struct PsPull {
@@ -89,7 +89,7 @@ struct PsPull {
     u64 digest = 0;
 };
 
-// Pull the middle book of the lowest shelf straight out of the shelf (+z, 0.5 m/s for 0.4 s) with
+// Pull the middle body of the lowest board straight out of the rack (+z, 0.5 m/s for 0.4 s) with
 // the hold, keep it held out there, and run on until everything else is asleep again.
 static PsPull ps_pull(int ticks_after) {
     using namespace game;
@@ -160,7 +160,7 @@ static int physics_scale() {
     if (!bliss_init_config(16, 256, 16, 4, 1) || !bliss_init()) { std::fprintf(stderr, "init failed\n"); return 1; }
     bliss_set_sim_hz(10);
 
-    // ADVANCED: 1000 rigid books asleep on their shelves, packed face to face
+    // ADVANCED: 1000 rigid bodies asleep on their racks, packed face to face
     bliss_set_physics_model(1);
     ps_build(true, 0);
     for (int t = 0; t < 3; ++t) bliss_frame(100.0);
@@ -178,7 +178,7 @@ static int physics_scale() {
     const PsPull p2 = ps_pull(60);
     const bool replay_ok = p1.digest == p2.digest;
 
-    // SIMPLE: the same library, every book a collider (the simple model has no bodies)
+    // SIMPLE: the same scene, every body a collider (the simple model has no bodies)
     bliss_set_physics_model(0);
     ps_build(false, 0);
     for (int t = 0; t < 3; ++t) bliss_frame(100.0);
@@ -197,7 +197,7 @@ static int physics_scale() {
     return replay_ok ? 0 : 1;
 }
 
-// ---- A WOKEN SHELF, A WOKEN ROOM (bliss_smoke --wake-scale; 2026-11-27) ---------------------
+// ---- A WOKEN RACK, A WOKEN ROOM (bliss_smoke --wake-scale; 2026-11-27) ---------------------
 // A scripted event, a tremor, a co-op mishap: `count` sleeping bodies woken at once, by the game's wake
 // alone or with a small random push each (deterministic). Timed per tick at 30 Hz until all of
 // them sleep again; the tick budget is 33 ms.
@@ -235,14 +235,14 @@ static PsWake ps_wake(int count, bool push, int max_ticks) {
     return out;
 }
 
-// ---- the bliss_smoke LANE (default caps: 1000 books and 21 boards fit COLLIDER_CAP 1024) ---------
+// ---- the bliss_smoke LANE (default caps: 1000 bodies and 21 boards fit COLLIDER_CAP 1024) ---------
 static int physics_scale_lane() {
     using namespace game;
     const char* why = nullptr;
     char buf[160];
     bliss_set_physics_model(1);
     bliss_set_sim_hz(10);
-    // 1. AT REST: a thousand sleeping books make no pair and change nothing, tick after tick
+    // 1. AT REST: a thousand sleeping bodies make no pair and change nothing, tick after tick
     ps_build(true, 0);
     for (int t = 0; t < 3; ++t) bliss_frame(100.0);
     int asleep = 0;
@@ -253,7 +253,7 @@ static int physics_scale_lane() {
     else if (bliss_physics_stat(2) != 0 || bliss_physics_stat(9) != 0) why = "a sleeping scene made pairs";
     else if (g_comps.hash(HASH_SEED) != w0) why = "a sleeping scene changed";
     const int snap_rest = bliss_snapshot_write();
-    // 2. A BOOK PULLED FROM BETWEEN TWO OTHERS: the two it touches wake, nothing else; they stay
+    // 2. A BODY PULLED FROM BETWEEN TWO OTHERS: the two it touches wake, nothing else; they stay
     //    where they stood; everything sleeps again; the same pull replays to the same hashes
     ps_build(true, 0);
     for (int t = 0; t < 3; ++t) bliss_frame(100.0);
@@ -326,8 +326,8 @@ static int physics_scale_lane() {
         }
     }
     // 3b. A WOKEN ROOM (2026-11-27), at 30 Hz under the default settle budget. Woken by the game with
-    //     nothing pushing: every book sleeps again within a few ticks, where it stood. Pushed by a
-    //     tremor: the room settles in turns, every book upright on its shelf; a snapshot taken
+    //     nothing pushing: every body sleeps again within a few ticks, where it stood. Pushed by a
+    //     tremor: the room settles in turns, every body upright on its rack; a snapshot taken
     //     mid-settle resumes exact (the queue is state), and the settle replays.
     bliss_set_sim_hz(30);
     ps_build(true, 0);
@@ -385,7 +385,7 @@ static int physics_scale_lane() {
     }
     bliss_set_sim_hz(10);
 
-    // 4. THE SIMPLE MODEL: the same library of colliders, at rest, makes no contact pair
+    // 4. THE SIMPLE MODEL: the same scene of colliders, at rest, makes no contact pair
     bliss_set_physics_model(0);
     ps_build(false, 0);
     for (int t = 0; t < 3; ++t) bliss_frame(100.0);

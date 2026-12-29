@@ -32,8 +32,8 @@ static constexpr u16 SER_FORMAT = 2;
 // is its own, and entering the keyed objects' old-style ids too would hand its record to whichever keyed sibling now
 // sits at that count (a reorder between save and load)
 static constexpr u16 SER_FORMAT_KEYED = 2;
-// A SAVE'S ZERO RUNS PACKED (2026-12-04: the re-cut house's quick saves were 11.8-13.7 MB). A body
-// the solver has stepped differs from the house as built in its last pose (has_last, lp*, lq*) and so is
+// A SAVE'S ZERO RUNS PACKED (2026-12-04: a re-cut large scene's quick saves were 11.8-13.7 MB). A body
+// the solver has stepped differs from the scene as built in its last pose (has_last, lp*, lq*) and so is
 // written whole, 532 bytes of which those 60 are all that is not zero: 29,580 bodies, 16 MB. The file is the
 // save's bytes with every run of zeros packed (the residency records' packing, res_pack): 'BSVZ', the
 // unpacked size, the packed bytes. A save written before this (no 'BSVZ') reads as it always did.
@@ -1037,17 +1037,17 @@ static bool g_deser_pending = false;
 static int g_deser_status = 0;            // 0 none / pending, 1 applied, -1 refused
 static void deserialize_pending() {
     if (!g_deser_pending) return;
-    // A LOAD WAITS FOR ITS SCENE (2026-11-28, the co-op soak: a quick load gave the house as
+    // A LOAD WAITS FOR ITS SCENE (2026-11-28, the co-op soak: a quick load gave the scene as
     // built). A game loads by world_scene_go then world_deserialize, in one frame; a shell that
     // fetches the scene builds it frames later, so the bytes were laid over the OLD world at the
     // next frame and the new build then replaced them. Requests made before it — still pending,
     // or taken and not yet settled — are performed first.
     if (scene_requests_outstanding()) return;
     g_deser_pending = false;
-    // A SAVE IS LAID ONLY OVER A WORLD BUILT AFRESH (2026-12-04, late-join's soak A: 21 books moved after a
+    // A SAVE IS LAID ONLY OVER A WORLD BUILT AFRESH (2026-12-04, a late-join soak: 21 bodies moved after a
     // quick save came back where they had been moved). A save holds only what differs from the world AS
     // BUILT; laid over a world that has run since, everything changed since the save that the save does not
-    // name (a book untouched at the save, dropped after it) keeps its change, silently. That happens when the
+    // name (a body untouched at the save, dropped after it) keeps its change, silently. That happens when the
     // load's world_scene_go did not build (the shell's fetch or build failed, or no scene was asked). Refused,
     // loudly: the game says the load failed, the world is as it was.
     if (g_world_ran) {
@@ -1068,7 +1068,7 @@ BLISS_EXPORT const u8* bliss_serialized() { return g_ser.data(); }
 BLISS_EXPORT int bliss_deserialize_now(const u8* data, int len) { return (data && len > 0 && deserialize_world(data, u32(len))) ? 1 : 0; }
 BLISS_EXPORT const char* bliss_serial_error() { return g_ser_error; }
 
-// WHAT FILLS A SAVE (2026-12-04: the re-cut house's quick saves are 11.8-13.7 MB): a save's
+// WHAT FILLS A SAVE (2026-12-04: a re-cut large scene's quick saves are 11.8-13.7 MB): a save's
 // sections and, per component type, its records' bytes and, per field, how many records hold something
 // other than zero there. Printed (a page sees it on the console). data == null: the last save written.
 // Returns the bytes the save would be with its zero runs packed (the residency records' packing).

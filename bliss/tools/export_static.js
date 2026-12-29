@@ -400,7 +400,7 @@ async function exportStatic({ project, engineDir, out, zip = null, packMb = null
         log(`warning: ${Math.round(gone.length / list.length * 100)} % of the first-load list no longer exists: record it again (docs/shipping.md > Packs and the first load)`);
     }
     // A ROOM'S BIG THINGS FIRST (2026-12-18): within a room, its meshes by reach (the index's mesh_info), the largest first,
-    // after its scenes and materials, so its first pack holds what fills the view and the loose books come last
+    // after its scenes and materials, so its first pack holds what fills the view and the loose small bodies come last
     const meshInfo = idx.mesh_info || {};
     const within = r => {
       const m = /^published\/assets\/(.+)\.bmesh$/.exec(r), info = m && meshInfo[m[1]];

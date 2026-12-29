@@ -222,7 +222,7 @@ reads none of them. Reference: `docs/lighting.md`, `docs/atmosphere.md`.
 | `small_caster` | 0 | 0..2 (metres) | a caster whose bounding radius is under this casts no sun shadow, and into a lamp's cube only within `small_caster_reach` of it: small props on racks (docs/lighting.md ▸ Small props at scale); 0: off |
 | `small_caster_reach` | 1.5 | 0..20 (metres) | how near a lamp a small caster still casts into its cube |
 | `ao_strength` | 0.8 | 0..2 | screen-space ambient occlusion's depth (docs/lighting.md ▸ Ambient occlusion); 0: off. The player's graphics `ssao` switches it per machine (off on Low) |
-| `ao_radius` | 0.4 | 0.05..2 (metres) | how far the occlusion reaches: a book's foot, a shelf's underside |
+| `ao_radius` | 0.4 | 0.05..2 (metres) | how far the occlusion reaches: a small body's foot, a rack's underside |
 | `depth_prepass` | "auto" | "auto"/true/false | draw the view's depth first so each pixel is shaded once: a large saving where many objects overlap on screen (docs/lighting.md ▸ Depth prepass); auto: from `prepass_instances` in view |
 | `prepass_instances` | 1000 | 1..1000000 | with `depth_prepass` "auto": the instances in view from which the prepass is drawn |
 | `specular_aa` | true | true/false | widen the roughness where a surface turns faster than a pixel shows, so gilt, brass and bumpy glazes stop sparkling at a distance (docs/lighting.md ▸ Specular anti-aliasing) |
@@ -370,7 +370,7 @@ The project's own fonts, which its UI names by family (2026-11-27):
 | `weight` | `"100 900"` | the weights the file answers: the full axis of a variable `[wght]` font by default; `"400"` for a static one |
 | `style` | `"normal"` | `"italic"` for an italic file |
 | `features` | none | OpenType features to turn on in this family, as tags: `["lnum"]` for lining figures, `["lnum", "tnum"]` for lining figures of one width, `"cv05=2"` for a feature with a value. They hold for all text in the family, measured and drawn. A feature the font lacks does nothing. To have both looks, list the file twice under two family names |
-| `after_boot` | `false` | `true`: not waited for at boot. The player page fetches and registers it once the first frame is up, and rich text lays out again when it lands. A static export keeps it out of the boot pack. For faces the first view does not show (a book's pages, a margin hand) |
+| `after_boot` | `false` | `true`: not waited for at boot. The player page fetches and registers it once the first frame is up, and rich text lays out again when it lands. A static export keeps it out of the boot pack. For faces the first view does not show (a document's pages, a margin hand) |
 
 - **Each shell registers every entry with `FontFace`** under its family before the UI uses
   it. The player page starts them with its boot assets and waits for them at most 4 s (an

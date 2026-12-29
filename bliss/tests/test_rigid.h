@@ -88,10 +88,10 @@ inline Quatfp yaw_milli_deg(i64 mdeg) {
     return q_from_axis_angle({ fp_zero, fp_one, fp_zero }, fp_rad_to_bam(fp::from_ratio(mdeg, 1000) * FP_PI / fp::from_int(180)));
 }
 
-// THE BOOKCASE: a floor, a two-shelf case, and twenty books — on each shelf five standing
-// upright side by side and a pile of five lying flat. Each book is dropped 2 mm above where it
+// THE RACK: a floor, a two-board rack, and twenty bodies — on each board five standing
+// upright side by side and a pile of five lying flat. Each body is dropped 2 mm above where it
 // rests, with a seeded few millimetres of jitter and a few degrees of yaw, so nothing starts
-// perfectly aligned. Returns the shelf top heights (milli) through `tops`.
+// perfectly aligned. Returns the board top heights (milli) through `tops`.
 struct BodyInfo { u32 body; bool standing; i64 rest_y; i64 x, z; };
 inline u32 build_rack(World& W, BodyInfo* bodies, u64 seed) {
     Pcg32 rng; rng.seed(seed, 7);
@@ -101,7 +101,7 @@ inline u32 build_rack(World& W, BodyInfo* bodies, u64 seed) {
     auto jit = [&](i64 span) { return i64(rng.next_bounded(u32(span * 2 + 1))) - span; };
     W.add_static_box(V(0, -50, 0), V(2000, 50, 2000));                // floor, top at 0
     const i64 tops[2] = { 310, 810 };
-    W.add_static_box(V(0, 300, 0), V(500, 10, 150));                  // shelf boards
+    W.add_static_box(V(0, 300, 0), V(500, 10, 150));                  // rack boards
     W.add_static_box(V(0, 800, 0), V(500, 10, 150));
     W.add_static_box(V(-510, 500, 0), V(10, 500, 150));               // sides
     W.add_static_box(V(510, 500, 0), V(10, 500, 150));
@@ -148,7 +148,7 @@ inline void test_rigid_math() {
     CHECK(fp_abs(c.com.x).raw < 16 && fp_abs(c.com.y).raw < 16);
     const double iyy2 = 2 * (1.0 / 12 * (0.04 + 0.04)) + 2 * 1.0 * 0.01;
     CHECK(std::fabs(D(c.inv_inertia.r[1].y) - 1 / iyy2) < 1e-3);
-    // a book-sized tensor survives inversion (its raw determinant would be fp grain)
+    // a small-body-sized tensor survives inversion (its raw determinant would be fp grain)
     RbPart bk; bk.shape = box(15, 110, 80);
     const RbMass b = rb_mass_properties(M(400), &bk, 1);
     const double bxx = 0.4 / 3 * (0.11 * 0.11 + 0.08 * 0.08);
@@ -206,7 +206,7 @@ inline void test_rigid_narrowphase() {
     CHECK(!rb_ray_shape(box(100, 100, 100), o, V(0, 1000, 0), { fp_zero, fp_one, fp_zero }, fp::from_int(10), &t, &nn));
 }
 
-// THE RISK, retired first: twenty books on two shelves settle, stay where books belong, and go
+// THE RISK, retired first: twenty bodies on two boards settle, stay where bodies belong, and go
 // to sleep — and the whole thing is a pure function of its inputs.
 // The engine's own settings for a tick rate (shell/main.cpp ▸ physics_advanced_tick): about 200
 // substeps a second, asleep after half a second still.
@@ -247,14 +247,14 @@ inline void test_rigid_rack(int hz = 10) {
     }
     std::printf("  rack: worst rest-height error %.2f mm, worst drift %.2f mm, worst up.y %.4f\n",
                 worst_y * 1000, worst_xz * 1000, worst_tilt);
-    CHECK(worst_y < 0.003);          // every book within 3 mm of its resting height
+    CHECK(worst_y < 0.003);          // every body within 3 mm of its resting height
     CHECK(worst_xz < 0.010);         // and within a centimetre of where it was put
-    CHECK(worst_tilt > 0.995);       // standing books stand; piles lie flat
+    CHECK(worst_tilt > 0.995);       // standing bodies stand; piles lie flat
     // asleep means still: a hundred more ticks move nothing at all
     const u64 h = W.hash();
     for (int t = 0; t < 10 * hz; ++t) W.step();
     CHECK(W.hash() == h);
-    // asleep is passive (2026-11-26, library scale): no pair is made, nothing is swept or
+    // asleep is passive (2026-11-26, dense-scene scale): no pair is made, nothing is swept or
     // reported — the caller keeps the resting contacts exactly as they were
     u32 swept = 0;
     for (u32 i = 0; i < W.w.ncols; ++i) swept += W.cols[i].swept;
@@ -272,7 +272,7 @@ inline void test_rigid_determinism(int hz = 10) {
     bool same = true;
     for (int t = 0; t < 80; ++t) { B.step(); same = same && B.hash() == ha[t]; }
     CHECK(same);
-    // RESTORE MID-SETTLE: at tick 4 the books are still falling into place. Keep ONLY the
+    // RESTORE MID-SETTLE: at tick 4 the bodies are still falling into place. Keep ONLY the
     // persistent state (pose, velocity, sleep), build a fresh world from the same scene, lay it
     // over, and the rest of the run must hash identically — nothing the solver needs may live
     // anywhere but there.
@@ -333,7 +333,7 @@ inline void test_rigid_joints_hold() {
         j.axa = V(1000, 0, 0); j.axb = V(1000, 0, 0);
         j.limited = 1; j.lo = fp_zero; j.hi = M(300);
     }
-    // a book held 0.5 m up by the hold spring, the target then dragged sideways INTO a wall
+    // a body held 0.5 m up by the hold spring, the target then dragged sideways INTO a wall
     W.add_static_box(V(-1000, 500, 0), V(50, 500, 500));                  // wall face at x = -0.95
     const u32 held = W.add_body(box(15, 110, 80), V(-500, 300, 0), Quatfp::identity(), M(400));
     RbBody& hb = W.bodies[held];
@@ -443,7 +443,7 @@ inline void test_rigid_bench() {
 }
 
 // GOLDEN: the solver's bytes, pinned. These three were produced IDENTICALLY by clang native
-// (x64, MSVC ABI) and by emscripten (wasm32) on 2026-11-25 — the bookcase over 12 ticks, a
+// (x64, MSVC ABI) and by emscripten (wasm32) on 2026-11-25 — the rack over 12 ticks, a
 // 100-box pile over 8, and 2000 random box-box manifolds — so a compiler that disagrees about
 // any of it fails here rather than desyncing two peers. Like the fp golden hash: a change to the
 // solver that moves them is a change to every advanced-model game's simulation; re-record them
@@ -484,13 +484,13 @@ inline void test_rigid_golden() {
     CHECK(h == 0xfc757b9bb886b8cdULL);
 }
 
-// FAST THROWS (design ruling, 2026-11-25: no CCD — game code caps throw speed). How fast can a book hit a
-// shelf board and still be stopped? A contact is only resolved toward the near face while the
-// book's centre has not crossed the board's mid-plane, so per substep it may travel less than
-// the two half-thicknesses together: v_max ≈ (t_board + t_book) / 2 × sim_hz × substeps. This
+// FAST THROWS (design ruling, 2026-11-25: no CCD — game code caps throw speed). How fast can a body hit a
+// rack board and still be stopped? A contact is only resolved toward the near face while the
+// body's centre has not crossed the board's mid-plane, so per substep it may travel less than
+// the two half-thicknesses together: v_max ≈ (t_board + t_body) / 2 × sim_hz × substeps. This
 // measures it at a 30 Hz project's settings (7 substeps: 210 a second) for a 25 mm board and a
-// book 30 mm thick flying face-first (a 24 mm board here), then holds the documented cap (docs/physics.md) to never
-// tunnel, at any angle the book can be thrown square-on.
+// body 30 mm thick flying face-first (a 24 mm board here), then holds the documented cap (docs/physics.md) to never
+// tunnel, at any angle the body can be thrown square-on.
 inline bool throw_passes(int hz, i64 board_half_mm, i64 body_half_mm, i64 speed_mm_s) {
     static World W;
     W.reset(); rate_config(W.cfg, hz);
@@ -513,7 +513,7 @@ inline void test_rigid_throw_speed() {
                 "(theory %.2f m/s = (12+15) mm x %d substeps/s)\n",
                 first_pass / 1000.0, theory, hz * ((200 + hz - 1) / hz));
     CHECK(first_pass > 0);
-    // the documented cap: 80% of (t_board + t_book)/2 × sim_hz × substeps — here 4.5 m/s
+    // the documented cap: 80% of (t_board + t_body)/2 × sim_hz × substeps — here 4.5 m/s
     const i64 cap = i64(theory * 0.8 * 1000);
     bool held = true;
     for (i64 v = 500; v <= cap; v += 250) held = held && !throw_passes(hz, 12, 15, v);
@@ -670,11 +670,11 @@ inline void test_rigid_hull_dynamics() {
     CHECK(W.hash() == 0x9d451935897ab4f3ULL);
 }
 
-// RESTING IS FREE, WAKING IS LOCAL (2026-11-26, library scale). A row of thirty books packed face to
+// RESTING IS FREE, WAKING IS LOCAL (2026-11-26, dense-scene scale). A row of thirty bodies packed face to
 // face on a board, placed ASLEEP: the solver makes no pair for them at all. A hand pulls the middle
-// one straight out: only the books it presses wake (the next tick), the rest stay bit-still, and
-// once it is clear they all sleep again. A box dropped on the row wakes the book it lands on, one
-// tick later, and not that book's neighbours; a kinematic paddle wakes what it reaches at once.
+// one straight out: only the bodies it presses wake (the next tick), the rest stay bit-still, and
+// once it is clear they all sleep again. A box dropped on the row wakes the body it lands on, one
+// tick later, and not that body's neighbours; a kinematic paddle wakes what it reaches at once.
 // The whole run replays bit for bit.
 inline void test_rigid_resting_and_local_wake() {
     TEST("rigid: a sleeping row makes no pairs; a pull, a drop and a paddle wake only what they press");
@@ -694,7 +694,7 @@ inline void test_rigid_resting_and_local_wake() {
     u32 swept = 0;
     for (u32 i = 0; i < W.w.ncols; ++i) swept += W.cols[i].swept;
     CHECK(W.w.stats.pairs == 0 && swept == 0 && W.awake() == 0);
-    // the pull: the middle book held at its front face and drawn out along +z, 0.5 m/s
+    // the pull: the middle body held at its front face and drawn out along +z, 0.5 m/s
     const u32 mid = row[15];
     Vec3fp pos0[30]; Quatfp q0[30];
     for (u32 k = 0; k < 30; ++k) { pos0[k] = W.bodies[row[k]].x; q0[k] = W.bodies[row[k]].q; }
@@ -741,10 +741,10 @@ inline void test_rigid_resting_and_local_wake() {
     }
     CHECK(trace == trace2);
 
-    // the drop: a box falls onto book 5 of a sleeping row
+    // the drop: a box falls onto body 5 of a sleeping row
     build(W, row);
     W.step();
-    const u32 drop = W.add_body(box(10, 20, 60), V(i64(5) * 30 - 435, 600, 0), Quatfp::identity(), M(300));   // narrower than a book
+    const u32 drop = W.add_body(box(10, 20, 60), V(i64(5) * 30 - 435, 600, 0), Quatfp::identity(), M(300));   // narrower than a body
     int first_woken_tick = -1;
     bool neighbour_woke = false;
     for (int t = 0; t < 20; ++t) {
@@ -756,7 +756,7 @@ inline void test_rigid_resting_and_local_wake() {
     CHECK(first_woken_tick > 0 && !neighbour_woke);
     CHECK(W.bodies[drop].x.y > M(500));                                 // it rests on the row, not through it
 
-    // the paddle: a kinematic box swept into book 0 wakes it the tick it arrives
+    // the paddle: a kinematic box swept into body 0 wakes it the tick it arrives
     build(W, row);
     W.step();
     RbBody& kp = W.bodies[W.add_body(box(20, 100, 100), V(-560, 410, 0), Quatfp::identity(), M(1000))];
@@ -1005,7 +1005,7 @@ inline void test_rigid_flat_heap() {
     CHECK(before > 30.0 && before_bump > 30.0);   // what this guards really does tip without the limit
 }
 
-// PUSHED OUT OF OLD OVERLAP, NOT FIRED (2026-11-28, the curse stress run). A book authored asleep
+// PUSHED OUT OF OLD OVERLAP, NOT FIRED (2026-11-28, a stress run). A body authored asleep
 // 50 mm down into a case top is pushed sideways at 0.8 m/s (a curse's impulse, the game's wake). Its
 // old overlap must come out at RbConfig::depen_speed like any woken sleeper's, not in one substep:
 // before, only a body woken STILL carried RB_OVERLAP_SLOW, and this one left upward at 11 m/s. With
@@ -1039,7 +1039,7 @@ inline void test_rigid_pushed_overlap() {
                 "push-out: fastest %.2f m/s, rose %.0f mm\n", v1, r1 * 1000, h1 == h2 ? "exact" : "DIFFERS", v0, r0 * 1000);
     CHECK(v1 < 1.5);               // the push, and the slow push-out: nothing more
     CHECK(h1 == h2);
-    CHECK(v0 > 3.0);               // what this guards really does fire the book without the limit (3.9 m/s here)
+    CHECK(v0 > 3.0);               // what this guards really does fire the body without the limit (3.9 m/s here)
 }
 
 // JAMMED, NOT TREMBLING (2026-11-28). A flat box (36 mm thick, 0.26 kg) authored with part of it

@@ -16,7 +16,7 @@ void game_register_script(void (*fn)(bliss::ComponentSystem&)) {
 }
 void game_components_register(bliss::ComponentSystem& cs) {
     // (each registration timed: the boot's "[bliss] init:" line has their sum; the slow ones are named here, by their
-    //  order of registration, the lead's bliss_init profile 2026-12-10)
+    //  order of registration, a bliss_init profile 2026-12-10)
     using clk = std::chrono::steady_clock;
     auto ms = [](clk::time_point a, clk::time_point b) { return double(std::chrono::duration_cast<std::chrono::microseconds>(b - a).count()) / 1000.0; };
     char line[384]; int n = std::snprintf(line, sizeof(line), "[bliss] init: game registrations --");

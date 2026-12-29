@@ -1,9 +1,9 @@
 // ---- PHYSICS RESIDENCY, PROVED (bliss_smoke --residency; ctest residency; docs/residency.md) -------
 // ---------------------------------------------------------------------------------------------
-// ROOMS rooms of BOOKS sleeping books on shelves (the house's shape), a drawer on a slider joint with
-// books on it in room 1, two players; built once and written as a .bsb, then every run LOADS it (as a
+// REGIONS regions of BODIES sleeping bodies on racks (a dense scene's shape), a drawer on a slider joint with
+// bodies on it in room 1, two players; built once and written as a .bsb, then every run LOADS it (as a
 // game does). What it proves:
-//   0. BOOT WITHOUT THE WHOLE HOUSE: with residency on, the load puts no room's physics in the pools:
+//   0. BOOT WITHOUT THE WHOLE SCENE: with residency on, the load puts no room's physics in the pools:
 //      every room is stored from the start, and the occupied one loads on the first tick.
 //   1. THE RESIDENCY RULE: two players in a room and one leaves — no store; the last one leaves — stored after
 //      exactly the grace; someone back inside the grace — no store, no load.
@@ -13,7 +13,7 @@
 //   3. THE SAME ON EVERY PEER: two runs of one script (players walking room to room) give the same
 //      tick hash every tick; and a snapshot taken mid-walk (rooms stored) and restored resumes on the
 //      same hashes, as a joiner would.
-//   4. THE BOOKS ARE WHERE THEY WERE: after the walk every book's world position is bit-equal to a run
+//   4. THE BODIES ARE WHERE THEY WERE: after the walk every body's world position is bit-equal to a run
 //      with residency off (a stored room is out of time, as a dormant one always was).
 //   5. OFF IS OFF: with residency off nothing is ever stored.
 //  10. A STORED BODY'S PARTS SLEEP WITH IT: the drawer's front and handle, objects of their own under the body that is
@@ -103,7 +103,7 @@ static int residency_run(bool on, int grace, std::vector<u64>* hashes, std::vect
     bliss_residency_verify(1);
     std::memcpy(g_bsb, g_res_test_bsb.data(), g_res_test_bsb.size());
     if (!bliss_bsb_load(int(g_res_test_bsb.size()))) return fail("the scene's .bsb did not load");
-    // the rooms (Regions, attach order), the players and the books (by name, tree order)
+    // the rooms (Regions, attach order), the players and the bodies (by name, tree order)
     std::vector<i32> regions, bodies;
     i32 players[2] = { -1, -1 }, parts[2] = { -1, -1 };
     for (u32 i = 0, n = g_comps.instance_count(u32(T_REGION)); i < n; ++i) regions.push_back(g_comps.instance_entity(u32(T_REGION), i));
@@ -153,7 +153,7 @@ static int residency_run(bool on, int grace, std::vector<u64>* hashes, std::vect
         region_gate();
         for (i32 p : parts) if (p < 0 || region_frozen(p) != want) return false;
         bliss_render_instances();
-        return (bliss_rendered_instances() == 0) == want;       // (they are the house's only meshes)
+        return (bliss_rendered_instances() == 0) == want;       // (they are the scene's only meshes)
     };
     if (!parts_asleep(true)) return fail("region 1 sleeps, and the parts of its stored drawer do not");
     // 1. THE RESIDENCY RULE. Both into room 1 (loaded), then player 1 leaves for room 2: room 1 stays
@@ -220,9 +220,9 @@ static int residency_run(bool on, int grace, std::vector<u64>* hashes, std::vect
             return fail("the restored run ran a different number of ticks");
         }
     }
-    // 9. A BODY STORED MID-FALL (late-join's soak: a book 36 m under the Music Room's floor on re-entry):
-    //    a book lifted 2 m and woken in room 1, its room left 3 ticks later, stored while it falls, loaded
-    //    again: it must land on what is under it (a shelf, the floor), never fall through. The moves are
+    // 9. A BODY STORED MID-FALL (a late-join soak: a body 36 m under a region's floor on re-entry):
+    //    a body lifted 2 m and woken in room 1, its room left 3 ticks later, stored while it falls, loaded
+    //    again: it must land on what is under it (a rack, the floor), never fall through. The moves are
     //    made in every run; with residency off it falls in one go.
     {
         go(0, 1); go(1, 1);
@@ -248,9 +248,9 @@ static int residency_run(bool on, int grace, std::vector<u64>* hashes, std::vect
         if (y < fp::from_ratio(-50, 1000)) return fail("fall: the body fell through to y " + std::to_string(y.raw) + " raw");
         go(0, 0); go(1, 0);
     }
-    // 8. PORTAL TRANSFERS: a book carried from room 0 (resident) into room 2 (stored) leaves the pools
-    //    with its bytes into room 2's record; a book of room 3 (stored) taken into room 0 comes into the
-    //    pools as its record had it; room 2 entered, the carried book is back, every load still exact
+    // 8. PORTAL TRANSFERS: a body carried from room 0 (resident) into room 2 (stored) leaves the pools
+    //    with its bytes into room 2's record; a body of room 3 (stored) taken into room 0 comes into the
+    //    pools as its record had it; room 2 entered, the carried body is back, every load still exact
     //    (the moves are made in every run, residency on or off; the checks with it on)
     {
         go(0, 0); go(1, 0);
@@ -289,15 +289,15 @@ static int residency_run(bool on, int grace, std::vector<u64>* hashes, std::vect
     for (int r = 0; r < REGIONS; ++r) { go(0, r); go(1, (r + 2) % REGIONS); run_ticks(grace / 3 + 7); }
     go(0, 3); go(1, 3);
     run_ticks(grace + 3);
-    for (int r = 0; r < REGIONS; ++r) { go(0, r); run_ticks(2); }     // every room loaded once more, to read the books
+    for (int r = 0; r < REGIONS; ++r) { go(0, r); run_ticks(2); }     // every room loaded once more, to read the bodies
     if (poses) for (i32 b : bodies) poses->push_back(g_entities.world(b).pos);
     if (on && bliss_residency_stat(4) != 0) return fail("a load was not exact");
     return 0;
 }
 
-// 6. SAVES: a book made kinematic and another book moved while their rooms were resident; the rooms
-//    stored; a save written; a FRESH load of the house (every room stored) and the save laid over it:
-//    the body's saved field (kinematic) is in the stored room's record, and in the pool when the room loads; the moved book is
+// 6. SAVES: a body made kinematic and another body moved while their rooms were resident; the rooms
+//    stored; a save written; a FRESH load of the scene (every room stored) and the save laid over it:
+//    the body's saved field (kinematic) is in the stored room's record, and in the pool when the room loads; the moved body is
 //    where it was put; no physics instance was lost (nothing read as detached).
 static int residency_save_check(int grace, std::string* why) {
     using namespace game;
@@ -351,7 +351,7 @@ static int residency_save_check(int grace, std::string* why) {
     if (!g_comps.has(u32(T_RIGIDBODY), heavy2) || g_comps.get_field(u32(T_RIGIDBODY), heavy2, 1) != 1000) return fail("loaded, the body is not the saved kinematic");
     const Vec3fp at = g_entities.world(moved2).pos;
     if (at.x.raw != moved_at.x.raw || at.y.raw != moved_at.y.raw || at.z.raw != moved_at.z.raw) return fail("the moved body is not where the save put it");
-    // every room in once: every collider the house built is back in a pool
+    // every room in once: every collider the scene built is back in a pool
     for (int r = 0; r < 4; ++r) { go(q0, r); for (int k = 0; k < 3; ++k) tick_once(); }
     u32 colliders = 0;
     for (int r = 0; r < 4; ++r) {
@@ -359,14 +359,14 @@ static int residency_save_check(int grace, std::string* why) {
         while (!st.empty()) { const i32 e = st.back(); st.pop_back(); if (g_comps.has(u32(T_COLLIDER), e) || residency_has_stored(e, u32(T_COLLIDER))) ++colliders;
             for (i32 c = g_entities.first_child(e); c != ENTITY_NONE; c = g_entities.next_sibling(c)) st.push_back(c); }
     }
-    const u32 built = 4 * (1 + 120 + 6) + 1 + 3;                  // floor, books, shelves a room; the drawer and its books
+    const u32 built = 4 * (1 + 120 + 6) + 1 + 3;                  // floor, bodies, racks a room; the drawer and its bodies
     if (colliders != built) return fail("after the save, " + std::to_string(colliders) + " colliders, the scene built " + std::to_string(built));
     return 0;
 }
 
-// 10. A QUICK SAVE LOADS AS IF NEVER SAVED (game core's gate, 2026-12-03: a book's RigidBody diverged a tick
-//     after a load). Players in two rooms, one room stored, one in its grace, books knocked in the air in an
-//     occupied room; a save; 60 ticks of tick hashes; the house loaded afresh with the save laid over it; the
+// 10. A QUICK SAVE LOADS AS IF NEVER SAVED (a merge gate, 2026-12-03: a body's RigidBody diverged a tick
+//     after a load). Players in two rooms, one room stored, one in its grace, bodies knocked in the air in an
+//     occupied room; a save; 60 ticks of tick hashes; the scene loaded afresh with the save laid over it; the
 //     same 60 ticks must hash the same. Run with residency off (the control) and on.
 static int residency_roundtrip(bool on, int grace, std::string* why) {
     using namespace game;
@@ -385,7 +385,7 @@ static int residency_roundtrip(bool on, int grace, std::string* why) {
     g_engine.reset_sim();
     const i32 p0 = find("Player 0"), p1 = find("Player 1");
     auto go = [&](i32 p, int region) { g_entities.local(p).pos = { fp::from_int(region * 80), fp_one, fp::from_int(2) }; };
-    // books in a room knocked up and sideways (left mid-air when the room is then left: stored or in grace mid-fall)
+    // bodies in a room knocked up and sideways (left mid-air when the room is then left: stored or in grace mid-fall)
     auto knock = [&](int region) {
         const i32 rr = g_comps.instance_entity(u32(T_REGION), u32(region));
         int knocked = 0;
@@ -398,7 +398,7 @@ static int residency_roundtrip(bool on, int grace, std::string* why) {
     };
     go(p0, 0); go(p1, 1);
     for (int k = 0; k < 30; ++k) tick_once();
-    // BOOKS MOVED AND SETTLED BEFORE THE SAVE (physics' spec 2026-12-04, (b)): one in room 0 (in its grace
+    // BODIES MOVED AND SETTLED BEFORE THE SAVE (physics' spec 2026-12-04, (b)): one in room 0 (in its grace
     // at the save: in the pools) and one in room 1 (stored at the save: in its record), pushed along the
     // floor and left to come to rest. The save must write no RigidBody record for either (their last pose
     // is their pose, predicted), and the load must give them back exactly
@@ -422,9 +422,9 @@ static int residency_roundtrip(bool on, int grace, std::string* why) {
     }
     knock(1); tick_once();
     go(p1, 2);
-    for (int k = 0; k < grace + 5; ++k) tick_once();      // room 1 stored (its books left mid-air)
-    // GAME VERBS ON A STORED ROOM'S BODIES (late-join's drift: a book shelved into a stored room stayed on
-    // the floor): frozen at a shelf pose, made kinematic, set moving; each must do what it does with
+    for (int k = 0; k < grace + 5; ++k) tick_once();      // room 1 stored (its bodies left mid-air)
+    // GAME VERBS ON A STORED ROOM'S BODIES (a late-join drift: a body racked into a stored room stayed on
+    // the floor): frozen at a rack pose, made kinematic, set moving; each must do what it does with
     // residency off (into the record), and the save must carry it
     {
         const i32 region1 = g_comps.instance_entity(u32(T_REGION), 1);
@@ -449,7 +449,7 @@ static int residency_roundtrip(bool on, int grace, std::string* why) {
     for (int k = 0; k < 5; ++k) tick_once();              // room 0 in its grace (mid-air too), rooms 2 and 3 occupied
     knock(3);
     tick_once(); tick_once();
-    // every body's place, in every room (late-join's soak: books in rooms nobody stood in moved at a load)
+    // every body's place, in every room (a late-join soak: bodies in rooms nobody stood in moved at a load)
     std::vector<i32> bodies;
     for (i32 e = 1; e < i32(g_entities.high_index()); ++e)
         if (g_entities.is_object(e) && (g_comps.has(u32(T_RIGIDBODY), e) || residency_has_stored(e, u32(T_RIGIDBODY)))) bodies.push_back(e);
@@ -493,8 +493,8 @@ static int residency_roundtrip(bool on, int grace, std::string* why) {
         for (u32 r = 0; r < nr; ++r) { go(p0, int(r)); go(p1, int((r + 1) % nr)); for (int k = 0; k < 20; ++k) { tick_once(); hs.push_back(hash()); } }
     };
     std::vector<u64> tour_a; tour(tour_a);
-    // late-join's soak A (a7f65dea): books DROPPED AFTER THE SAVE in a room stored at the save, the room
-    // stored again before the load, came back where they were dropped. Room 1 entered, its books knocked
+    // a late-join soak (a7f65dea): bodies DROPPED AFTER THE SAVE in a room stored at the save, the room
+    // stored again before the load, came back where they were dropped. Room 1 entered, its bodies knocked
     // about, left and stored again (its record now the post-save state) before the load
     go(p0, 1); go(p1, 1);
     for (int k = 0; k < 10; ++k) tick_once();
@@ -513,8 +513,8 @@ static int residency_roundtrip(bool on, int grace, std::string* why) {
     }
     { const std::string d = differ(at_60, places(), "differ from the never-saved run 60 ticks after the load"); if (!d.empty()) return fail(d); }
     std::vector<u64> tour_b; tour(tour_b);
-    // late-join's soak A (a7f65dea): books DROPPED AFTER THE SAVE in a room stored at the save, the room
-    // stored again before the load, came back where they were dropped. Room 1 entered, its books knocked
+    // a late-join soak (a7f65dea): bodies DROPPED AFTER THE SAVE in a room stored at the save, the room
+    // stored again before the load, came back where they were dropped. Room 1 entered, its bodies knocked
     // about, left and stored again (its record now the post-save state) before the load
     go(p0, 1); go(p1, 1);
     for (int k = 0; k < 10; ++k) tick_once();
@@ -611,8 +611,8 @@ static int residency_test() {
     return 0;
 }
 
-// bliss_smoke --save-size <scene.bsb> [ticks per room]: WHAT FILLS A SAVE OF A REAL HOUSE (the lead, 2026-12-04:
-// the re-cut house's quick saves are 11.8-13.7 MB). The house booted with residency on and the project's caps;
+// bliss_smoke --save-size <scene.bsb> [ticks per room]: WHAT FILLS A SAVE OF A REAL SCENE (2026-12-04:
+// a re-cut large scene's quick saves are 11.8-13.7 MB). The scene booted with residency on and the project's caps;
 // a save as built, then every room woken in turn (as if visited) for the ticks given and left to be stored; a
 // save again. Each save's breakdown (bliss_serial_breakdown). Game components the smoke does not know are not
 // in it: the engine's share.

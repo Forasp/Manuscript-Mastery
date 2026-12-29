@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // PARTICLES FADE NEAR THE EYE (2026-11-28, docs/atmosphere.md ▸ Particles). The bug, from the
 // game: a dust mote drifting a hand's length from the camera drew a 40-100 px blob over the held
-// book's cover. On the player page in Edge, a dense, bright cluster of additive motes is looked at
+// body's face. On the player page in Edge, a dense, bright cluster of additive motes is looked at
 // from 1.5 m and 0.22 m (and 0.5 m) (the project's near plane at 5 cm, as the game's). Each distance is measured against the same view with the cluster
 // gone (the emitter off and its motes dead):
 //   - at 1.5 m the motes show (the fade costs nothing at a normal distance);

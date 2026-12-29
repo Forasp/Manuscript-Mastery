@@ -1,13 +1,13 @@
-// E2E: A THOUSAND BOOKS ON SHELVES, in the browser (Edge), the ADVANCED physics model at 30 Hz.
-// (2026-11-26, design ruling: 200–1000 dynamic books a room; docs/physics.md ▸ Resting is free.)
+// E2E: A THOUSAND SMALL BODIES ON RACKS, in the browser (Edge), the ADVANCED physics model at 30 Hz.
+// (2026-11-26, design ruling: 200–1000 dynamic bodies a room; docs/physics.md ▸ Resting is free.)
 //
 // The engine alone, as the browser runs it (bliss.js + the op protocol, no shell, no renderer):
-// four bookcases, twenty shelves, fifty books a shelf packed face to face, every one a rigid body
+// four racks, twenty boards, fifty bodies a board packed face to face, every one a rigid body
 // placed asleep. It times the sim tick
-//   1. at rest — every book asleep: what a library costs when nobody touches it;
-//   2. while one book is pulled from between two others with the hold — and checks that only the
-//      books it presses wake and that the shelf is asleep again once it is clear.
-// Prints the step times (and the profiler's split of one tick); fails on a waking shelf.
+//   1. at rest — every body asleep: what a dense scene costs when nobody touches it;
+//   2. while one body is pulled from between two others with the hold — and checks that only the
+//      bodies it presses wake and that the rack is asleep again once it is clear.
+// Prints the step times (and the profiler's split of one tick); fails on a waking rack.
 //
 //   BLISS_PORT=8311 node tests/e2e_physics_scale.js        (server: any web build, fixtures or not)
 // A build without the hold exports (before 2026-11-26) gets part 1 only: the "before" number.
@@ -96,7 +96,7 @@ const RACKS = 4, TIERS = 5, PER = 50, HZ = 30;
                   split: { tick: zone('sim.tick'), physics: zone('sim.physics'), hash: zone('sim.hash') },
                   hold: typeof M._bliss_rb_hold_milli === 'function' };
     if (!out.hold) return out;
-    // 2. the pull: the middle book of the first shelf, drawn straight out at 0.5 m/s
+    // 2. the pull: the middle body of the first board, drawn straight out at 0.5 m/s
     const body = s.find('Body 0.0.25')[0];
     const p = [0, 1, 2].map(a => M._bliss_object_get_pos_milli(body, a));
     const g = [p[0], p[1], p[2] + 80];
@@ -131,9 +131,9 @@ const RACKS = 4, TIERS = 5, PER = 50, HZ = 30;
   ok(`pulling one body woke ${r.awake_max} (it and the two it pressed)`);
   if (r.awake_end !== 1) await fail(`${r.awake_end} awake once the body was clear (want only the held one)`);
 
-  // 3. A WOKEN SHELF AND A WOKEN ROOM (2026-11-27): a scripted event wakes them, or a
-  //    tremor pushes each book a little (a small, deterministic impulse); timed every tick until
-  //    every book sleeps again.
+  // 3. A WOKEN RACK AND A WOKEN ROOM (2026-11-27): a scripted event wakes them, or a
+  //    tremor pushes each body a little (a small, deterministic impulse); timed every tick until
+  //    every body sleeps again.
   //    THE HARD CHECKS ARE THE WORK, which is deterministic: every case settles, inside its tick
   //    count; no tick solves more bodies than the settle budget; a second run does exactly the same
   //    work. THE CLOCK is checked on the 95th percentile tick against 1000/30 ms, not on the single

@@ -15,7 +15,7 @@
 //      Assign puts it on MeshRenderer.material; the draw list carries it.
 //   6. importing a .glb with a full glTF material brings its .bmat and maps across.
 //   7. publish stages materials and the model; a built page embeds both and the renderer.
-//   8. VARIANTS: four books share one mesh, one material (four base maps as layers) and ONE
+//   8. VARIANTS: four bodies share one mesh, one material (four base maps as layers) and ONE
 //      draw bucket, each drawing its own cover; a material's wrap mode reaches the renderer.
 //   9. a KIT-style .glb (origin at the base, a scaled parent, two materials, COL_ / _LOD1 /
 //      SOCKET_ nodes) imports as two parts with its authored origin and size; its _LOD1 node
@@ -119,7 +119,7 @@ const frames = (page, n) => page.evaluate(k => new Promise(r => {
   if (gpu) {
     const want = ['brass', 'faces', 'flame', 'lit_crate', 'probe', 'rune', 'stone', 'wax'];
     if (want.some(w => !L.mats.includes(w))) bad(`materials loaded: ${L.mats}`); else ok(`${want.length} materials loaded (${L.mats.join(', ')})`);
-    // ---- 8. variants: one bucket, four layers, a variant per book ----
+    // ---- 8. variants: one bucket, four layers, a variant per body ----
     await page.waitForFunction(() => { const m = BlissWebGPU.material('faces');
       return m && m.layers && m.layers.base === 4 && m.layers.orm === 4 && m.layers.emissive === 4; },
                                null, { timeout: 20000 }).catch(() => {});
@@ -151,8 +151,8 @@ const frames = (page, n) => page.evaluate(k => new Promise(r => {
     await frames(page, 10);
     const shot = await page.locator('#viewwrap').screenshot({ path: shotPath('lighting-variant-bodies.png') });
     // the GLOWING BANDS: covers 2 and 3 carry an emissive band (their layer, their own colour);
-    // 0 and 1 do not. The books sit left to right as variants 3, 2, 1, 0 — compare the brightest
-    // row of pixels in each book's band strip.
+    // 0 and 1 do not. The bodies sit left to right as variants 3, 2, 1, 0 — compare the brightest
+    // row of pixels in each body's band strip.
     const band = await page.evaluate(async b64 => {
       const img = new Image(); img.src = 'data:image/png;base64,' + b64; await img.decode();
       const c = document.createElement('canvas'); c.width = img.width; c.height = img.height;

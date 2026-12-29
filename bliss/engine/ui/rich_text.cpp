@@ -728,7 +728,7 @@ void rich_layout(const char* markup, const RichBase& base, float box_w, float bo
             if (P.pa.has_dropcolor) { ds.r = P.pa.dropcolor[0]; ds.g = P.pa.dropcolor[1]; ds.b = P.pa.dropcolor[2]; ds.a = P.pa.dropcolor[3]; }
             if (P.pa.has_dropfont) ds.family = B.family_index(P.pa.dropfont);
             ds.underline = false;
-            ds.italic = false;                      // a cap is roman, as in a printed book (an italic's swash overhangs the text)
+            ds.italic = false;                      // a cap is roman, as in print (an italic's swash overhangs the text)
             const int dst = B.intern(ds);
             const float dw = M.width(dst, out.plain.data() + s0.start, k - s0.start);
             dropf = RichFrag{ 0.f, 0.f, dw, dst, s0.start, k - s0.start, RICH_FRAG_DROP, 0 };

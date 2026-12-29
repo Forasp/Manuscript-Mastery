@@ -9,7 +9,7 @@
 namespace {
 std::unordered_map<int, std::string> g_test_keys;      // entity -> its key, for the build under way
 const char* test_key_of(int e) { const auto it = g_test_keys.find(e); return it == g_test_keys.end() ? nullptr : it->second.c_str(); }
-// the renames: "Book <n>" was "Book" #n-1
+// the renames: "Body <n>" was "Body" #n-1
 const char* test_alias_of(int e, int* k) {
     const char* nm = g_table.get_str(g_entities.name_idx(e));
     if (std::strncmp(nm, "Body ", 5) || !nm[5]) return nullptr;
@@ -28,7 +28,7 @@ static int uid_keys_test() {
     using namespace game;
     if (!bliss_init_config(8, 64, 8, 4, 1) || !bliss_init()) { std::fprintf(stderr, "uid-keys: init failed\n"); return 1; }
     auto fail = [](const char* w) { std::fprintf(stderr, "uid-keys: FAILED: %s\n", w); return 1; };
-    // the scene "Keys": a room with three "Book"s, built in the given order of keys, each at x = its built place (a=1, b=2,
+    // the scene "Keys": a room with three "Body"s, built in the given order of keys, each at x = its built place (a=1, b=2,
     // c=3); returns the entity of each key
     auto build = [&](const char* const* order, const char* const* keys_for_order, bool keyed) {
         g_test_keys.clear();
@@ -61,14 +61,14 @@ static int uid_keys_test() {
     // ---- 1. keyed, reordered between the save and the load ----
     {
         auto w = build(abc, kabc, true);
-        g_entities.local(w["b"]).pos.x = fp::from_int(20);          // "b" (the 2nd Book) moved
+        g_entities.local(w["b"]).pos.x = fp::from_int(20);          // "b" (the 2nd Body) moved
         g_entities.update_world();
         const std::vector<u8> s = ser();
         auto w2 = build(abc, kabc, true);
-        g_entities.local(w2["a"]).pos.x = fp::from_int(30);         // "a" (the 1st Book) moved
+        g_entities.local(w2["a"]).pos.x = fp::from_int(30);         // "a" (the 1st Body) moved
         g_entities.update_world();
         const std::vector<u8> s2 = ser();
-        auto r2 = build(cba, kcba, true);                           // rebuilt reversed: "a" is now the 3rd Book
+        auto r2 = build(cba, kcba, true);                           // rebuilt reversed: "a" is now the 3rd Body
         if (!load(s2)) return fail("a keyed save did not load into the reordered scene");
         if (x_of(r2["a"]) != 30 || x_of(r2["b"]) != 2 || x_of(r2["c"]) != 3)
             return fail("reordered same-named siblings: the moved one is not the one with its key");
@@ -103,13 +103,13 @@ static int uid_keys_test() {
         if (x_of(r["b"]) != 50 || x_of(r["a"]) != 1) return fail("a key two siblings share: not counted by name as before");
     }
     std::printf("uid-keys: a key two siblings share falls back to name and count for both\n");
-    // ---- 4. a rename: two "Book"s saved, built again as "Book 1" and "Book 2"; the alias function knows the old names ----
+    // ---- 4. a rename: two "Body"s saved, built again as "Body 1" and "Body 2"; the alias function knows the old names ----
     {
         auto w = build(abc, kabc, false);
-        g_entities.local(w["b"]).pos.x = fp::from_int(60);          // the 2nd "Book"
+        g_entities.local(w["b"]).pos.x = fp::from_int(60);          // the 2nd "Body"
         g_entities.update_world();
         const std::vector<u8> s = ser();
-        // built again, renamed: "Book <n>", unkeyed
+        // built again, renamed: "Body <n>", unkeyed
         g_test_keys.clear();
         scene_new("Keys");
         const i32 region = g_entities.create(EntityPool::ROOT);

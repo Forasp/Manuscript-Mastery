@@ -9,17 +9,17 @@ is `shell/game.html` ▸ the file store.
 ## How big a save is
 
 `world_save_world` keeps `world_serialize`'s CHANGES to the world its scenes built, so a save grows
-with play, not with the level. Measured on a real game's house (41,362 objects, 5,142 items) in
+with play, not with the level. Measured on a large project's scene (41,362 objects, 5,142 items) in
 Edge, and packed by the engine:
 
-| The house | `world_serialize` | as a save file |
+| The scene | `world_serialize` | as a save file |
 |---|---|---|
 | a fresh run | 694 KB | 253 KB (36%) |
 | a quarter of the items moved | 799 KB | 309 KB (39%) |
 | every item moved (a 40-hour worst case) | 1,140 KB | 489 KB (43%) |
 
-Packing takes 2–4 ms and unpacking 1–2 ms natively. In Edge, a 1.6 MB save (past the 47k-object
-house's projection) packs and checks in about 20 ms and is SAVED (written to IndexedDB, read back,
+Packing takes 2–4 ms and unpacking 1–2 ms natively. In Edge, a 1.6 MB save (past a 47k-object
+scene's projection) packs and checks in about 20 ms and is SAVED (written to IndexedDB, read back,
 swapped in) about 75 ms after the call; it reads back byte for byte after a reload
 (`tests/e2e_saves.js` ▸ 8). The whole-world snapshot, for comparison, is
 9.5 MB (`world_snapshot_take` is a debugging tool, not a save). Even several slots with their
@@ -99,8 +99,8 @@ with it.
 - `bliss_tests` ▸ save file: round trips, every flipped bit and every cut refused, a newer version,
   another game.
 - `bliss_smoke --saves` (ctest `saves`): the slots against a fake IndexedDB that fails, garbles a
-  read-back and reloads at every point; damage; export / import; the UI scale; the size at a 40k
-  house. `BLISS_SAVE_SAMPLES=a.ser;b.ser` packs real `world_serialize` dumps.
+  read-back and reloads at every point; damage; export / import; the UI scale; the size at a 40k-object
+  scene. `BLISS_SAVE_SAMPLES=a.ser;b.ser` packs real `world_serialize` dumps.
 - `tests/e2e_saves.js` (Edge, the real IndexedDB): save, backup, load; a reload before the flush,
   between the `.tmp` and the swap, and the instant after a save; a full store (`QuotaExceededError`)
   and its retry; a damaged save; export (a download) and import (the file chooser), a junk file

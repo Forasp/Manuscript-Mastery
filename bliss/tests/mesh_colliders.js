@@ -4,18 +4,18 @@
 // No browser: tools/mesh_compiler.py turns a .glb into a .bmesh and <mesh>.colliders.json, the
 // collider.from_mesh op (tools/scene_ops.js, the one the editor, REST and MCP run) turns the
 // proxies into child Collider objects in a headless engine, and the ADVANCED physics model drops
-// a book on the surface they make. Proves, for each model:
+// a body on the surface they make. Proves, for each model:
 //   * the colliders line up with the drawing, in BOTH placements the importer offers
 //     (--origin authored --length 0, and --origin center with a rescale and a turn);
 //   * the op makes one child per proxy, replaces them when run again, and undoes as one step;
-//   * a book dropped on the chosen surface comes to rest ON it, asleep.
+//   * a body dropped on the chosen surface comes to rest ON it, asleep.
 //
 // A built-in synthetic model is always checked EXACTLY (each box proxy's eight corners must be
 // vertices of its visual twin — a rotated part, a capsule, a scaled part, a convex tag). Real art
-// is added on the command line, each with the proxy to drop a book on:
+// is added on the command line, each with the proxy to drop a body on:
 //
 //   node tests/mesh_colliders.js [--engine build/web/bliss.js] [model.glb=SurfaceRegex ...]
-//   node tests/mesh_colliders.js art/SM_Rack_Standard.glb=Shelf1 art/SM_ReadingDesk.glb=Top
+//   node tests/mesh_colliders.js art/SM_Rack.glb=Board1 art/SM_Desk.glb=Top
 //
 // Needs a web build (bliss.js runs under node) and a python with Pillow ($BLISS_PYTHON or python).
 'use strict';
@@ -194,7 +194,7 @@ async function physicsProof(M, outDir, stem, mode, label, drawing) {
     else fail(`${label}: as a body: asleep ${at}, origin y ${y}, lowest collider centre ${lowest}`);
     return;
   }
-  // a book dropped on a surface: '=Name' is a flat box top (it must rest at exactly its height);
+  // a body dropped on a surface: '=Name' is a flat box top (it must rest at exactly its height);
   // '~Name' a hull, sloping or not (it must stay on it)
   const onHull = mode.startsWith('~');
   const re = new RegExp(onHull ? mode.slice(1) : mode);
@@ -202,7 +202,7 @@ async function physicsProof(M, outDir, stem, mode, label, drawing) {
   if (!target) { fail(`${label}: no proxy matches /${re.source}/`); done(); return; }
   const tb = target.shape === 'convex' ? hullBounds(target) : bounds(target);
   const top = tb[1][1], cx = (tb[0][0] + tb[0][1]) / 2, cz = (tb[2][0] + tb[2][1]) / 2;
-  const hy = onHull ? 0.02 : 0.115;              // a book lying flat on a hull, standing on a shelf
+  const hy = onHull ? 0.02 : 0.115;              // a body lying flat on a hull, standing on a rack
   s.apply([{ op: 'object.create', name: 'Body', pos: [cx, top + hy + 0.03, cz],
              components: { RigidBody: { mass: 0.4, friction: onHull ? 1 : 0.5 },
                            Collider: { shape: 1, half_x: onHull ? 0.075 : 0.02, half_y: hy, half_z: onHull ? 0.105 : 0.075 } } }]);

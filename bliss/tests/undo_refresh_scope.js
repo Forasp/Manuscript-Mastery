@@ -2,7 +2,7 @@
 //
 //   node tests/undo_refresh_scope.js [bliss.js]
 //
-// 2026-12-11, the editor-rooms test on Manuscript Mastery's slice: every Ctrl+Z rebuilt the hierarchy (readStructure +
+// 2026-12-11, the editor-regions test on a game's large scene: every Ctrl+Z rebuilt the hierarchy (readStructure +
 // buildTree over 128,309 objects, seconds a press) even to undo one move. tools/scene_ops.js applyUndoableScoped applies a
 // batch as applyUndoable does and says whether it was STRUCTURAL; shell/editor.html's historyStep rebuilds the tree only
 // then, the inspector alone otherwise. Checks, each batch applied and then its inverse (the undo itself):

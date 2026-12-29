@@ -274,7 +274,7 @@ static int docview_test() {
         bliss_frame(16.0);
     }
 
-    // ---- 5e: A PAGE LAID OUT AGAIN (FP-2/FP-3): a web font landing after the view opened changes every width, so the
+    // ---- 5e: A PAGE LAID OUT AGAIN (2026-12-13): a web font landing after the view opened changes every width, so the
     // page count; the spread follows it (the right page shown or hidden, each node on its page) in the next frame ----
     {
         static float wide = 1.f;                                         // the "font": a width per byte, x wide
