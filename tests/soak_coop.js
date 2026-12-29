@@ -397,6 +397,10 @@ const RECORDER = () => {
     const H = await openPeer('host', '?host=' + room);
     peers.host = H;
     await waitFor(H, () => typeof inGame !== 'undefined' && inGame && window.netInfo && netInfo().role === 'host' && Module._bliss_current_tick() > 20, null, 'boot and host', 240000);
+    // THE AUTOSAVE OFF on the host (#319 saves on a room change and at milestones): the quick load (9) must load the save the
+    // soak made with 5 and compared, not a later one the bots' travels wrote (2026-12-29: 190 books "moved" were that)
+    if (await H.evaluate(() => typeof Module._mm_debug_autosave === 'function' ? (Module._mm_debug_autosave(0), true) : false)) r.ok('the host\'s autosave is off for the soak');
+    else r.fail('no _mm_debug_autosave in this build: the quick load would load whatever the autosave wrote last');
     H.slot = 0; H.body = await bodyOf(H, 0);
     await bucket(H);
     const books = [];
