@@ -3801,6 +3801,9 @@ extern "C" EMSCRIPTEN_KEEPALIVE int mm_debug_shelved_book_near() {
 extern "C" EMSCRIPTEN_KEEPALIVE int mm_debug_reading_layout() { return mm::g_reading_spread * 100 + mm::g_reading_pages; }
 // (lighting's checks, tests/e2e_room_hours.js: the clock on `hours`, as the keeper's bed puts it; solo shots only)
 extern "C" EMSCRIPTEN_KEEPALIVE void mm_debug_hours(int hours) { if (hours > 0) mm::sleep_hours(hours); }
+// (tests/soak_coop.js: the autosave off on the host, so its quick load (9) loads the save the soak made with 5 and compared,
+//  not a later one written as the bots changed rooms. Tests only: the player has no switch)
+extern "C" EMSCRIPTEN_KEEPALIVE void mm_debug_autosave(int on) { mm::autosave_enable(on != 0); }
 // (art's close-ups, tests/e2e_art_closeups.js: every item in the keeper's room identified at once, as reading each would;
 //  the library's tick then shows each volume's band and each cover book's own cover. Solo shots only: it skips the command
 //  stream, so a session's peers would not see it)
