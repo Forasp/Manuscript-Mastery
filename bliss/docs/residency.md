@@ -164,6 +164,11 @@ occupant starts in. The rest load on their first occupied tick.
 - project.json `"residency": { "physics": true, "grace_ticks": 90 }`: the shells apply it before the first
   scene. Published in the index; a built page carries it in `BLISS_PROJECT`. Engine:
   `world_residency_set(bool on, int grace_ticks)`, before the scene loads.
+- **The tools' pools:** a tool (the scene compiler, a publish, the server's runs) builds every region at once, so
+  with physics residency on it boots its colliders and RigidBody pools at `"all_regions_colliders"` /
+  `"all_regions_bodies"` in the same block (default 65,536 each; `tools/project_boot.js`). The game never uses
+  them. A project.json written with the keys' first names, `"house_colliders"` / `"house_bodies"`, still boots
+  the same (`tests/project_boot_test.js`).
 - **Out of the wasm heap (web):** a stored room's record is packed (zero runs, about 22% of its size) and
   handed to the page (`Module.__res`, a Map of byte arrays). It comes back one room at a time, only while
   something needs its bytes: the room's load, a snapshot or a save writing it, a save being laid over it.

@@ -279,7 +279,7 @@ static int saves_test() {
                 while ((got = std::fread(buf, 1, sizeof(buf), fp)) > 0) raw.insert(raw.end(), buf, buf + got);
                 std::fclose(fp);
                 const double t0 = bliss_now_ms();
-                const std::vector<u8> f = save_file_encode(raw.data(), raw.size(), "mm", "", 0);
+                const std::vector<u8> f = save_file_encode(raw.data(), raw.size(), "demo", "", 0);
                 const double t1 = bliss_now_ms();
                 std::vector<u8> back;
                 save_file_decode(f.data(), f.size(), nullptr, &back);

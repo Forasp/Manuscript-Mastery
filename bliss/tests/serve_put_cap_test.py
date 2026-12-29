@@ -123,7 +123,7 @@ def main():
         st, data, hdrs = req("GET", "/api/psprites/hud_menu_bag.png?project=Capped", headers=auth)
         if st != 200 or data != png or hdrs.get("Content-Type") != "image/png":
             fail("GET a project sprite: %d %r" % (st, hdrs.get("Content-Type")))
-        st, _, _ = req("GET", "/api/psprites/hud_res_teja.png?project=Capped", headers=auth)
+        st, _, _ = req("GET", "/api/psprites/hud_res_silver.png?project=Capped", headers=auth)
         if st != 404:
             fail("GET a missing project sprite: %d, want 404" % st)
         st, _, _ = req("GET", "/api/psprites/hud_menu_bag.png", headers=auth)
@@ -139,12 +139,12 @@ def main():
         shared = b"\x89PNG shared"
         os.makedirs(os.path.join(web, "projects", "Capped", "sprites"))
         os.makedirs(os.path.join(web, "sprites"))
-        with open(os.path.join(web, "projects", "Capped", "sprites", "hud_res_pamor.png"), "wb") as f:
+        with open(os.path.join(web, "projects", "Capped", "sprites", "hud_res_gold.png"), "wb") as f:
             f.write(staged)
-        for n, b in (("hud_res_pamor.png", shared), ("circle.png", shared), ("hud_menu_bag.png", shared)):
+        for n, b in (("hud_res_gold.png", shared), ("circle.png", shared), ("hud_menu_bag.png", shared)):
             with open(os.path.join(web, "sprites", n), "wb") as f:
                 f.write(b)
-        st, data, _ = req("GET", "/api/psprites/hud_res_pamor.png?project=Capped", headers=auth)
+        st, data, _ = req("GET", "/api/psprites/hud_res_gold.png?project=Capped", headers=auth)
         if st != 200 or data != staged:
             fail("GET a sprite only staged: %d %r" % (st, data[:20]))
         st, data, _ = req("GET", "/api/psprites/circle.png?project=Capped", headers=auth)
@@ -153,7 +153,7 @@ def main():
         st, data, _ = req("GET", "/api/psprites/hud_menu_bag.png?project=Capped", headers=auth)
         if st != 200 or data != png:
             fail("the project's own sprite no longer wins over the shared one: %d %r" % (st, data[:20]))
-        st, _, _ = req("GET", "/api/psprites/hud_res_teja.png?project=Capped", headers=auth)
+        st, _, _ = req("GET", "/api/psprites/hud_res_silver.png?project=Capped", headers=auth)
         if st != 404:
             fail("GET a sprite missing everywhere: %d, want 404" % st)
         st, _, _ = req("GET", "/api/psprites/circle.png?project=..", headers=auth)

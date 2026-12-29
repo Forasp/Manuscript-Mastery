@@ -2,7 +2,7 @@
 //
 // A late joiner's package and a resync carry the whole world snapshot. A level of 20,000
 // resting items is a 19 MB snapshot, 70% zero bytes, and records that repeat every few hundred
-// bytes (2026-11-26, bliss_smoke --library-stress). This packs it, losslessly, before it goes on
+// bytes (2026-11-26, bliss_smoke --scale-stress). This packs it, losslessly, before it goes on
 // the wire. It is TRANSPORT, never state: nothing hashed or simulated ever sees the packed form,
 // and the bytes that come out are the bytes that went in.
 //
