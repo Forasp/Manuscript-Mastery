@@ -1051,6 +1051,13 @@ void pet_on_sleep() {
 
 // WAKING (writing/novel.md, Waking from sleep): a line by the hour and the season, or Novel's when it is awake
 void pet_on_waking() {
+    // THE LINES ARE THE BEDROOM'S (its window, its weather, Novel on the bed): a keeper woken anywhere else hears none -- Reaction
+    // Mass has no window (fp-tests 2026-12-26: "You wake to rain on the window" in RM, after the hours were moved on there)
+    {
+        const int pe = body_for_slot(0);
+        const int ri = pe >= 0 ? room_idx_at(world_pos(pe)) : -1;
+        if (ri < 0 || ri >= catalog().room_count || std::strcmp(catalog().rooms[ri].id, "keepers-bedroom")) return;
+    }
     const PetState* s = pet_of(pet_entity());
     const ClockNow now = clock_now_world();
     if (awake(s) && catalog().pet_line_count[PL_WAKING_NOVEL]) { say(PL_WAKING_NOVEL, int(now.day), MSG_PUZZLE); return; }
