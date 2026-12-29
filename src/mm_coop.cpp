@@ -21,6 +21,7 @@
 #include "../bliss/game/game_actions.h"
 #include "../bliss/game/world_api.h"
 
+#include <cmath>
 #include <cstdio>
 #include <cstring>
 
@@ -34,7 +35,12 @@ constexpr int NALPHA = int(sizeof(ALPHABET)) - 1;
 
 bool g_open = false;
 bool g_requested = false;                 // a join asked for and not yet failed or admitted
-int g_parent = -1, g_panel = -1, g_head = -1, g_help = -1, g_field = -1, g_status = -1;
+int g_parent = -1, g_panel = -1, g_head = -1, g_field = -1;
+// the help and the status, each wrapped into up to NLINE single-line nodes (#158: one node ran the help past the panel's
+// edge, and on a small screen the text floor drew it larger still); laid out by draw(), the panel as tall as they need
+constexpr int NLINE = 4;
+int g_help[NLINE] = { -1, -1, -1, -1 }, g_status[NLINE] = { -1, -1, -1, -1 };
+constexpr float PANEL_W = 500.f, PAD = 20.f, TEXT_SZ = 14.f;
 int g_host_parent = -1, g_host_line = -1;
 char g_dial[CODE_LEN + 1] = "AAAAAA";      // the pad's code
 int g_cursor = 0;
@@ -91,8 +97,10 @@ void build_panel() {
     g_head = node(g_panel, bliss::UI_TEXT, 20.f, 16.f, 480.f, 42.f);
     ink(g_head, 0.831f, 0.698f, 0.416f, 18.f, bliss::UI_ALIGN_LEFT, "Cinzel");
     game::world_ui_set_text(g_head, text_of(b, sizeof(b), "coop.join.title", "JOIN CO-OP"));
-    g_help = node(g_panel, bliss::UI_TEXT, 20.f, 52.f, 480.f, 96.f);
-    ink(g_help, 0.9f, 0.88f, 0.8f, 14.f, bliss::UI_ALIGN_LEFT);
+    for (int k = 0; k < NLINE; ++k) {
+        g_help[k] = node(g_panel, bliss::UI_TEXT, PAD, 52.f, PANEL_W - PAD, 72.f);
+        ink(g_help[k], 0.9f, 0.88f, 0.8f, TEXT_SZ, bliss::UI_ALIGN_LEFT);
+    }
     g_field = node(g_panel, bliss::UI_INPUT, 20.f, 108.f, 480.f, 148.f);
     ink(g_field, 0.937f, 0.910f, 0.839f, 24.f, bliss::UI_ALIGN_CENTER);
     if (g_field >= 0) {
@@ -102,8 +110,10 @@ void build_panel() {
         game::world_ui_set(g_field, bliss::UIF_BORDER_B, 0.416f); game::world_ui_set(g_field, bliss::UIF_BORDER_A, 0.6f);
         game::world_ui_set(g_field, bliss::UIF_BORDER_W, 1.f); game::world_ui_set(g_field, bliss::UIF_RADIUS, 4.f);
     }
-    g_status = node(g_panel, bliss::UI_TEXT, 20.f, 160.f, 480.f, 224.f);
-    ink(g_status, 0.8f, 0.8f, 0.75f, 14.f, bliss::UI_ALIGN_LEFT);
+    for (int k = 0; k < NLINE; ++k) {
+        g_status[k] = node(g_panel, bliss::UI_TEXT, PAD, 160.f, PANEL_W - PAD, 180.f);
+        ink(g_status[k], 0.8f, 0.8f, 0.75f, TEXT_SZ, bliss::UI_ALIGN_LEFT);
+    }
 }
 
 // the typed code, its code characters only, upper case (case, spaces and dashes do not matter)
@@ -138,14 +148,58 @@ void request(const char* code) {
     game::world_net_request_join(code);
 }
 
+// HOW MUCH LARGER THAN AUTHORED THE PANEL'S WORDS DRAW: the engine draws no word under the small-screen floor or the player's
+// minimum, in CSS px; the panel's own rect gives this screen's CSS px per panel unit. 1 on a large screen
+float grow() {
+#if defined(MM_HAVE_TEXT_FLOOR)
+    float r[4];
+    const float fl = std::fmax(game::world_ui_min_text_floor(), game::world_ui_min_text_px());
+    if (fl > 0.f && g_panel >= 0 && game::world_ui_rect(g_panel, r) && r[2] > 0.f)
+        return std::fmax(1.f, fl / (TEXT_SZ * r[2] / PANEL_W));
+#endif
+    return 1.f;
+}
+
+// `s` wrapped at spaces into `nodes` from y (panel units), lines lh apart; returns the y under the last line
+float wrap(const int* nodes, const char* s, float y, float g) {
+    const float avail = PANEL_W - 2.f * PAD, lh = 20.f * g;
+    int k = 0;
+    while (s && *s && k < NLINE) {
+        while (*s == ' ') ++s;
+        char seg[256];
+        int take = int(std::strlen(s));
+        if (take > int(sizeof(seg)) - 1) take = int(sizeof(seg)) - 1;
+        for (;;) {
+            std::memcpy(seg, s, size_t(take));
+            seg[take] = 0;
+            game::world_ui_set_text(nodes[k], seg);
+            float w = game::world_ui_text_width(nodes[k]);
+            if (w <= 0.f) w = 0.5f * TEXT_SZ * float(take);    // (not measured yet: about half an em a character)
+            if (w * g <= avail || k == NLINE - 1) break;       // (the last line takes what is left)
+            int sp = take - 1;
+            while (sp > 0 && s[sp] != ' ') --sp;
+            if (sp <= 0) break;
+            take = sp;
+        }
+        game::world_ui_set(nodes[k], bliss::UIF_OFFSET_T, y);
+        game::world_ui_set(nodes[k], bliss::UIF_OFFSET_B, -(y + lh));
+        game::world_ui_set(nodes[k], bliss::UIF_VISIBLE, 1.f);
+        y += lh;
+        s += take;
+        ++k;
+    }
+    for (; k < NLINE; ++k) { game::world_ui_set_text(nodes[k], ""); game::world_ui_set(nodes[k], bliss::UIF_VISIBLE, 0.f); }
+    return y;
+}
+
 void draw() {
     if (g_panel < 0) return;
     game::world_ui_set(g_panel, bliss::UIF_VISIBLE, g_open ? 1.f : 0.f);
     if (!g_open) return;
-    char b[200];
+    char b[200], h[200];
     if (pad_now()) text_of(b, sizeof(b), "coop.join.help_pad", "Dial the code your host sees. Up / Down turn a letter, Left / Right move, A joins, B goes back.");
     else text_of(b, sizeof(b), "coop.join.help", "Type the code your host sees on their pause card. Six letters and digits join at once. Esc goes back.");
-    game::world_ui_set_text(g_help, b);
+    std::snprintf(h, sizeof(h), "%s", b);
     const int st = game::world_net_status();
     b[0] = 0;
     if (st == game::NET_JOINING) text_of(b, sizeof(b), "coop.join.joining", "Finding the house and walking in... (a big house takes a while to arrive)");
@@ -153,7 +207,24 @@ void draw() {
         const char* why = game::world_net_error_text();
         std::snprintf(b, sizeof(b), "%s", why && *why ? why : "That did not work. Check the code and try again.");
     } else if (g_requested) text_of(b, sizeof(b), "coop.join.asking", "Asking...");
-    game::world_ui_set_text(g_status, b);
+    // laid out again only when the words or the screen's floor change (draw runs every frame the panel is open)
+    static char said_h[200] = "", said_s[200] = "";
+    static float said_g = -1.f;
+    static int said_p = -1;                                      // (a title loaded again builds a new panel)
+    const float g = grow();
+    if (g == said_g && said_p == g_panel && !std::strcmp(h, said_h) && !std::strcmp(b, said_s)) return;
+    said_g = g;
+    said_p = g_panel;
+    std::snprintf(said_h, sizeof(said_h), "%s", h);
+    std::snprintf(said_s, sizeof(said_s), "%s", b);
+    float y = wrap(g_help, h, 52.f, g) + 10.f;
+    const float fh = 40.f;                                       // the code box: its 24-unit text
+    game::world_ui_set(g_field, bliss::UIF_OFFSET_T, y);
+    game::world_ui_set(g_field, bliss::UIF_OFFSET_B, -(y + fh));
+    y = wrap(g_status, b, y + fh + 12.f, g);
+    const float tall = std::fmax(240.f, y + 16.f);              // (the scene's 240, or taller: centred on the screen)
+    game::world_ui_set(g_panel, bliss::UIF_OFFSET_T, -tall * 0.5f);
+    game::world_ui_set(g_panel, bliss::UIF_OFFSET_B, -tall * 0.5f);
 }
 
 // the pause card's line: how to open the house, or its code
@@ -199,6 +270,9 @@ bool coop_join_open() { return g_open; }
 void coop_join_set_open(bool on) {
     build_panel();
     g_open = on && g_panel >= 0;
+    // shown BEFORE the code box is given the keys (#155): the engine gives no focus to a field it cannot see, and the panel was
+    // still hidden here, so opened with the mouse the box never had the keys (with Enter, Enter itself gave them a frame later)
+    draw();
     if (g_open) {
         g_requested = false;
         g_cursor = 0;
