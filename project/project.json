@@ -5,6 +5,7 @@
     "title": "Manuscript Mastery",
     "icon": "export/icon.svg",
     "entry": "index.html",
+    "signal_url": "/api/signal",
     "pack_mb": 5,
     "first_load": "export/first_load.json",
     "first_load_early": [
