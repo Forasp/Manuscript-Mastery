@@ -579,7 +579,14 @@ const game = {
     const fnv = s => { let h = 0x811c9dc5; for (const b of Buffer.from(s, 'utf8')) { h ^= b; h = Math.imul(h, 0x01000193) >>> 0; } return h | 0; };
     const say = (ok, t) => (ok ? r.ok : r.fail)(`${what}: ${t}`);
     await game.cmd(page, 109, body, 3, fnv(spell)); await game.frames(page, 40);      // (OP_CARRY 3: a working known)
-    for (let k = 0; k < 2; k++) { await page.keyboard.press('Enter'); await game.frames(page, 8); }      // (its learned card)
+    // (a LEARNED CARD holds the keys while it is up -- mm_settings.cpp: "You remember: Mark Shelf" waits for every menu to close,
+    //  then comes up over play; a test that learned it under a menu met it here, and Q, G and the pad went to it: #341)
+    const cardUp = () => page.evaluate(() => { const M = Module;
+      for (let i = 0, e; (e = M._bliss_ui_at(i)) >= 0 && i < 100000; i++) { const p = M._bliss_ui_text(e); if (!p || !/^Continue \(click or Enter\)$/.test(UTF8ToString(p).replace(/<[^>]*>/g, '').trim())) continue;
+        let v = true; for (let k = e; k > 0 && k !== 0xFFFFFFFF && v; k = M._bliss_ui_parent(k)) if (M._bliss_ui_get(k, 0) < 0.5) v = false;
+        if (v) return true; } return false; });
+    const cardsAway = async () => { for (let k = 0; k < 6 && await cardUp(); k++) { await page.keyboard.press('Enter'); await game.frames(page, 8); } };
+    await game.frames(page, 8); await cardsAway();
     for (const id of ['loop-diary-of-a-june-snow.v1', 'register-of-keepers-eighth', 'register-of-keepers-ninth', 'register-of-keepers-tenth']) {
       const e = await game.byField0(page, 'MMItem', id); if (!(e >= 0)) continue;
       const q = await game.where(page, e);
@@ -590,11 +597,17 @@ const game = {
       if (await held() >= 0) break;
     }
     say(await held() >= 0, 'closed, E picks a book up');
+    await game.frames(page, 8); await cardsAway();                  // (a card that came up as the book was taken)
     const book = await held();
     await page.keyboard.press('KeyR'); await game.frames(page, 20); say(await held() === book, 'R leaves it in the hands');
     let cast = false;
     await page.keyboard.press('KeyQ'); for (let k = 0; k < 40 && !cast; k += 2) { cast = /one-shot cast/.test(await hands()); await game.frames(page, 2); }
-    say(cast, 'Q casts'); await game.frames(page, 60);
+    // (not cast: what held the key -- the hands, and every drawn word -- in the failure's own line)
+    const why = async () => cast ? '' : ` (hands: ${await hands()}; drawn: ${JSON.stringify((await page.evaluate(() => { const M = Module, o = [];
+      for (let i = 0, e; (e = M._bliss_ui_at(i)) >= 0 && i < 100000; i++) { const p = M._bliss_ui_text(e); if (!p) continue;
+        let v = true; for (let k = e; k > 0 && k !== 0xFFFFFFFF && v; k = M._bliss_ui_parent(k)) if (M._bliss_ui_get(k, 0) < 0.5) v = false;
+        if (v) o.push(UTF8ToString(p).replace(/<[^>]*>/g, '').trim()); } return o; })).filter(s => s).slice(0, 40))})`;
+    say(cast, 'Q casts' + await why()); await game.frames(page, 60);
     await page.keyboard.press('KeyG'); await game.frames(page, 40); say(await held() < 0, 'G sets it down');
   },
   regionAwake: (page, root) => page.evaluate(e => Module._bliss_region_awake(Module._bliss_region_of(e)) === 1, root),
