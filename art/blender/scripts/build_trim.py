@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# SPDX-FileCopyrightText: 2026 Forasp
 """WALL TRIM, ONE PIECE PER ROOM (#252: the string courses and cornice, baked into each tall wall piece, crossed the lancets'
 glass, vanished over the portals and stopped short where a 3 m piece topped up a 6 m one). The kit's walls are bare now
 (build_bigrooms.build_wall) and each room's bands are made here from tools/trim_plan.py's runs, worked out from the room's

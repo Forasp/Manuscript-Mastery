@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
+# SPDX-FileCopyrightText: 2026 Forasp
 """WALL TRIM FROM THE LAYOUTS (#252): each room's string courses and cornice, worked out from its layout alone, so the trim stops at
 openings and runs the full length of the walls. The bands were baked into the tall wall pieces, and so they crossed the lancets'
 glass, vanished over the portals and stopped short where a 3 m piece topped up a 6 m one.
