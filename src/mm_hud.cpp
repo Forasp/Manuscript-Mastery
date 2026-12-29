@@ -1446,6 +1446,32 @@ void hud_frame(int, HudState* h, float dt_ms) {
                     ui(N(N_RUN), bliss::UIF_OFFSET_R, edge + dw + 6.f); ui(N(N_RUN), bliss::UIF_OFFSET_L, -edge - dw - 6.f - rw);
                     ui(N(N_PAUSED), bliss::UIF_OFFSET_R, edge + dw + 10.f + rw); ui(N(N_PAUSED), bliss::UIF_OFFSET_L, -edge - dw - 10.f - rw - pw);
                     ui(N(N_PAUSED), bliss::UIF_OFFSET_B, -(top + 18.f * gc));
+                    // THE COUNTERS UNDER THE ROOM'S NAME (UI scale 2 on any screen: the counters' row, held to the right edge, reached left
+                    // across the room's name and its progress line, "0% restored · 0 / 1067", and was drawn over them). The row keeps its
+                    // authored place while it ends clear of their boxes, and else stands 6 px under the lower of them. By x only: the row's
+                    // own height moves with it
+                    static float res_top[5], res_high[5];                   // the counters' authored tops and heights
+                    static int res_stamp = -1;
+                    if (res_stamp != stamp) {
+                        res_stamp = stamp;
+                        for (int k = 0; k < 5; ++k) if (res[k] >= 0) {
+                            res_top[k] = game::world_ui_get(res[k], bliss::UIF_OFFSET_T);
+                            res_high[k] = -game::world_ui_get(res[k], bliss::UIF_OFFSET_B) - res_top[k];   // (the bottom is measured inward)
+                        }
+                    }
+                    float under = 0.f, rr[4];
+                    if (res[0] >= 0 && res_high[0] > 0.f && game::world_ui_rect(res[0], rr) && rr[3] > 0.f) {
+                        const float per = rr[3] / res_high[0];              // (screen px per reference px, from a counter's own box)
+                        for (const int e : { N(N_RNAME), N(N_RPROG) }) {
+                            float cr[4];
+                            if (e < 0 || game::world_ui_get(e, bliss::UIF_VISIBLE) < 0.5f || !game::world_ui_rect(e, cr) || cr[3] <= 0.f) continue;
+                            if (rr[0] < cr[0] + cr[2] + 8.f) under = std::fmax(under, (cr[1] + cr[3]) / per + 6.f);
+                        }
+                    }
+                    for (int k = 0; k < 5; ++k) if (res[k] >= 0 && res_high[k] > 0.f) {
+                        const float t = std::fmax(res_top[k], under);
+                        ui(res[k], bliss::UIF_OFFSET_T, t); ui(res[k], bliss::UIF_OFFSET_B, -(t + res_high[k]));
+                    }
                 }
             }
             // the resources: teja, pamor, candle, lamp oil, renown
