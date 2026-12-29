@@ -17,7 +17,7 @@
 // ticks, every peer in play); and at every moment a desync watch that names the differing component types (engine
 // desync forensics). Every join is timed. A summary table at the end.
 //
-//   node tests/soak_coop.js [--minutes 40] [--seed 1] [--web build/web/bliss] [--out build/logs/soak] [--no-publish]
+//   node tests/soak_coop.js [--minutes 40] [--seed 1] [--web build/web/bliss] [--out build/logs/soak] [--no-publish] [--autosave]
 //
 // The seed decides every bot's every choice (and the timeline is fixed), so a failure can be re-run. Edge only.
 'use strict';
@@ -399,7 +399,8 @@ const RECORDER = () => {
     await waitFor(H, () => typeof inGame !== 'undefined' && inGame && window.netInfo && netInfo().role === 'host' && Module._bliss_current_tick() > 20, null, 'boot and host', 240000);
     // THE AUTOSAVE OFF on the host (#319 saves on a room change and at milestones): the quick load (9) must load the save the
     // soak made with 5 and compared, not a later one the bots' travels wrote (2026-12-29: 190 books "moved" were that)
-    if (await H.evaluate(() => typeof Module._mm_debug_autosave === 'function' ? (Module._mm_debug_autosave(0), true) : false)) r.ok('the host\'s autosave is off for the soak');
+    if (L.flag('autosave')) console.log('  (--autosave: the host\'s autosave left on, to see it rewrite the save: the load check is expected to fail)');
+    else if (await H.evaluate(() => typeof Module._mm_debug_autosave === 'function' ? (Module._mm_debug_autosave(0), true) : false)) r.ok('the host\'s autosave is off for the soak');
     else r.fail('no _mm_debug_autosave in this build: the quick load would load whatever the autosave wrote last');
     H.slot = 0; H.body = await bodyOf(H, 0);
     await bucket(H);
@@ -469,6 +470,20 @@ const RECORDER = () => {
       }
       return out;
     });
+    // DIAGNOSIS (2026-12-29, the lead: count every candidate in one run): how many books moved more than 10 cm between two
+    // snapshots, and the quick save file's fingerprint (did anything else write it between the soak's 5 and its 9?)
+    const movedBetween = (a, b) => { let n = 0; for (const [id, p0] of Object.entries(a || {})) { const p1 = b[id]; if (!p1 || Math.hypot(p1[0] - p0[0], p1[1] - p0[1], p1[2] - p0[2]) > 0.1) ++n; } return n; };
+    const saveFile = p => p.evaluate(() => {
+      for (let i = 0; i < Module._bliss_files_total(); i++) {
+        if (UTF8ToString(Module._bliss_file_name_at(i)) !== 'mm/quick.sav') continue;
+        const at = Module._bliss_file_data_at ? Module._bliss_file_data_at(i) : 0, n = Module._bliss_file_size_at ? Module._bliss_file_size_at(i) : -1;
+        let h = 2166136261;
+        if (at) for (let k = 0; k < n; k++) { h ^= Module.HEAPU8[at + k]; h = Math.imul(h, 16777619) >>> 0; }
+        return `${n}:${h.toString(16)}`;
+      }
+      return 'none';
+    });
+    let saveFileAt = null, inFlightAtSave = -1;
     // where every book is, by its writing id (a load rebuilds the scene: entity ids may differ), to the centimetre
     const itemDigest = p => p.evaluate(() => {
       const V = Module._bliss_entity_view() / 4, F = Module.HEAPF32, t = COMPID.MMItem[0], rows = [];
@@ -493,9 +508,12 @@ const RECORDER = () => {
       await game.frames(Hh, 5);
       saveDigest = await itemDigest(Hh);
       savePlaces = await places(Hh);
+      saveFileAt = await saveFile(Hh);
+      await game.frames(Hh, 30);                          // (candidate: books still moving as it was saved -- with peers the hold is refused)
+      inFlightAtSave = movedBetween(savePlaces, await places(Hh));
       await game.cmd(Hh, OPS.PAUSE, Hh.body, 0);
       Hh.paused = false;
-      log({ ev: 'save', saved, digest: saveDigest });
+      log({ ev: 'save', saved, digest: saveDigest, file: saveFileAt, movedIn30Frames: inFlightAtSave });
       if (saved) r.ok(`the host saved mid-session ("${saved}"); the books' places digest ${saveDigest}`); else r.fail('the host\'s quick save showed no "Saved"');
     });
     at(MINUTES * 0.72, 'everyone leaves; the host quick-loads (9); everyone drops back in', async () => {
@@ -503,6 +521,7 @@ const RECORDER = () => {
       const Hh = peers.host;
       Hh.paused = true;
       await waitFor(Hh, () => !Module._bliss_net_active(), null, 'the session closes with nobody in it', 60000);
+      const preFile = await saveFile(Hh), prePlaces = await places(Hh);   // (candidates: the file rewritten since; the house's own change since)
       await Hh.keyboard.press('Digit9');
       await sleep(5000);                                   // the scene is fetched and built, then the save laid over it
       // (a load restarts the scene's clock, then sets the save's tick: wait for it to run again, whatever its value)
@@ -514,6 +533,8 @@ const RECORDER = () => {
       const after = await itemDigest(Hh);
       const now = await places(Hh);
       await game.cmd(Hh, OPS.PAUSE, Hh.body, 0);
+      await game.frames(Hh, 120);                          // (candidate: books shifting once the loaded house runs: overlaps, waking)
+      const later = await places(Hh);
       Hh.body = await bodyOf(Hh, 0);
       Hh.paused = false;
       // book by book: how many are more than 10 cm from where the save had them
@@ -522,7 +543,11 @@ const RECORDER = () => {
         const p1 = now[id];
         if (!p1 || Math.hypot(p1[0] - p0[0], p1[1] - p0[1], p1[2] - p0[2]) > 0.1) moved.push({ id, from: p0.map(v => +v.toFixed(2)), to: p1 && p1.map(v => +v.toFixed(2)) });
       }
-      log({ ev: 'load', digest: after, want: saveDigest, moved: moved.length, movedSample: moved.slice(0, 20) });
+      const diag = { fileAtSave: saveFileAt, fileBeforeLoad: preFile, fileRewritten: saveFileAt !== preFile, movedIn30FramesAfterSave: inFlightAtSave,
+                     movedSaveToBeforeLoad: movedBetween(savePlaces, prePlaces), movedLoadVsSave: moved.length, movedLoadVsBeforeLoad: movedBetween(prePlaces, now),
+                     movedIn120FramesAfterLoad: movedBetween(now, later) };
+      console.log('  (diagnosis) ' + JSON.stringify(diag));
+      log({ ev: 'load', digest: after, want: saveDigest, moved: moved.length, movedSample: moved.slice(0, 20), diag });
       const total = Object.keys(savePlaces || {}).length;
       if (saveDigest !== null && after === saveDigest) r.ok(`the host quick-loaded the save: every book exactly where it was saved (digest ${after})`);
       else if (savePlaces && moved.length <= 12) r.ok(`the host quick-loaded the save: ${total - moved.length} of ${total} books where it was saved, ` +
