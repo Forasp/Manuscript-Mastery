@@ -26,7 +26,7 @@ const WEB = path.resolve(L.arg('web', path.join(L.ROOT, 'build', 'web', 'bliss')
 const SHOTS = path.resolve(L.arg('shots', path.join(L.ROOT, 'build', 'review-shots', 'coop_join_panel')));
 const EDGE = L.edge();
 const r = L.reporter();
-const NAMES = ['Title', 'Title Row 3'];
+const NAMES = ['Title', 'Title Row 3', 'Title Row 3 Text'];   // (a row's words are on its Text child)
 const SIZES = [[1920, 1080], [1280, 720]];
 
 (async () => {
@@ -95,7 +95,7 @@ const SIZES = [[1920, 1080], [1280, 720]];
     for (const [W, H] of SIZES) {
       const tag = `${W}x${H}`;
       await page.setViewportSize({ width: W, height: H }); await game.frames(page, 20);
-      if (!/JOIN CO-OP/i.test(await text(ids['Title Row 3']))) { r.fail(`${tag}: the title's fourth row is "${await text(ids['Title Row 3'])}", not JOIN CO-OP (co-op not offered in this build?)`); break; }
+      if (!/JOIN CO-OP/i.test(await text(ids['Title Row 3 Text']))) { r.fail(`${tag}: the title's fourth row is "${await text(ids['Title Row 3 Text'])}", not JOIN CO-OP (co-op not offered in this build?)`); break; }
       await click(ids['Title Row 3']);
       let panel = -1;
       await until(async () => (panel = await panelNow()) >= 0, 30);
