@@ -2149,6 +2149,7 @@ static void ending_try(const char* who, const char* id) {
 #include "slice_looks.inc"
 #include "slice_moving.inc"
 #include "slice_wake.inc"
+#include "slice_autosave.inc"
 #include "slice_doors.inc"
 #include "slice_craft.inc"
 #include "slice_journal.inc"
@@ -2381,6 +2382,7 @@ int main() {
     CHECK(bliss_physics_heap_bytes() > 0.0);               // the solver's buffers fit the sim heap (physics is ON)
     std::printf("advanced physics: %.1f MB of the sim heap\n", bliss_physics_heap_bytes() / (1024.0 * 1024.0));
     CHECK(library() && library()->started);
+    autosave_enable(false);                                  // (the slice's own saves only; MM_SLICE_AUTOSAVE_ONLY tests it)
     if (const char* fo = std::getenv("MM_SLICE_IDLE_FALL_ONLY"); fo && *fo == '1') {   // (the idle fall alone: seconds)
         g_pl = E("Librarian");
         idle_fall_check();
@@ -2534,6 +2536,11 @@ int main() {
     }
     if (const char* wk = std::getenv("MM_SLICE_WAKE_ONLY"); wk && *wk == '1') {   // (the waking lines: only in the bedroom)
         wake_check();
+        purity_check(); std::printf("mm_slice: %d checks, %d failed\n", g_checks, g_fail);
+        return g_fail;
+    }
+    if (const char* as = std::getenv("MM_SLICE_AUTOSAVE_ONLY"); as && *as == '1') {   // (the autosave's four moments)
+        autosave_check();
         purity_check(); std::printf("mm_slice: %d checks, %d failed\n", g_checks, g_fail);
         return g_fail;
     }

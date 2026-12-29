@@ -72,7 +72,13 @@ static void voice_check() {
     const char* missing = nullptr;
     const int found = voice_places_found(&missing);
     std::printf("narration: %d places found%s%s\n", found, missing ? ", missing " : "", missing ? missing : "");
-    CHECK_EQ(found, 45);
+    // (the counts from the rules themselves, voice_rules.json: a new place or entrance needs no edit here -- #324's Reaction Mass
+    //  entrance failed GitHub's run on the old 45 / 28)
+    int places_in_rules = 0, entrances_in_rules = 0;
+    for (const VoiceGroup& G : catalog().voice.groups) { places_in_rules += G.kind == VOICE_PLACE; entrances_in_rules += G.kind == VOICE_PLACE && G.entrance; }
+    std::printf("narration: the rules name %d places, %d of them entrances\n", places_in_rules, entrances_in_rules);
+    CHECK_EQ(found, places_in_rules);
+    CHECK(places_in_rules >= 46 && entrances_in_rules >= 29);    // (a floor: none lost; 46 and 29 since Reaction Mass's, 2026-12-26)
     CHECK(!missing);
     VoiceShell sh;
     CHECK(load_scene());
@@ -362,7 +368,7 @@ static void voice_check() {
         }
     }
     std::printf("narration: %d rooms with an entrance\n", rooms);
-    CHECK_EQ(rooms, 28);
+    CHECK_EQ(rooms, entrances_in_rules);
     bliss_audio_events_clear();
     // ---- A SAVE FROM BEFORE THE NARRATION: nothing heard, no version settled, and no book, place or event speaks because it was loaded ----
     for (const char* f : { "v015_ngplus_thrown.sav", "c30031db-78-after-ending.sav" }) {
