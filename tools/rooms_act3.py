@@ -106,9 +106,16 @@ def hearth_hall(S, R, bays, slots, books, special):
                                                          'flicker_speed': 5, 'shadows': 1}})
     # the girdle on the hob: a station; the meal and the buttermilk set down by it
     ox_, oy_, oz_ = sock('SM_Hearth_Great', 'SOCKET_Hob')
-    S.obj('The Girdle', S.at(hpos, hyaw, (ox_, 0.9, oz_ - 0.4)), {'MMUse': {'use': 'girdle', 'kind': 1, 'radius': 1.4}}, parent=R.root)
+    # (fp-art-ui 2026-12-29, SM_Girdle: the girdle was a use with no mesh, the bannocks a slab in the air over the fire bed.
+    #  It hangs from the crane bar (1.60 m, the hob's 0.3 m back) by its pot-hook, its face at 0.90 m: SOCKET_Bar is where
+    #  the bar sits in the hook, 0.712 m over the plate's foot and 0.032 m toward the plate's +z)
+    gz = oz_ - 0.032
+    gy = 1.6 - 0.712
+    if 'SM_Girdle' in S.KIT:
+        R.piece('SM_Girdle', 'The Girdle (iron)', S.at(hpos, hyaw, (ox_, gy, gz)), hyaw)
+    S.obj('The Girdle', S.at(hpos, hyaw, (ox_, gy + 0.012, gz)), {'MMUse': {'use': 'girdle', 'kind': 1, 'radius': 1.4}}, parent=R.root)
     card(S, R, 'Bannocks on the Girdle', S.at(hpos, hyaw, (ox_ + 0.3, 0.95, oz_ - 0.35)), hyaw, False, tint=(1.3, 1.0, 0.6))
-    R.girdle_at = S.at(hpos, hyaw, (ox_ - 0.25, 0.95, oz_ - 0.35))     # (the bannocks, found there: place_extras)
+    R.girdle_at = S.at(hpos, hyaw, (ox_ - 0.03, gy + 0.012, gz))       # (the bannocks, found on its face: place_extras)
     # the buttery: its shelves (art's stand-in, now the kit's drawer cabinet), the salt bin, the hook
     bpos, byaw = R.buttery = swap(S, R, 'SM_ThreadCabinet', 'SM_DrawerCabinet_1m', 'Buttery Shelves')
     R.piece('SM_SaltBin', 'Salt Bin', S.at(bpos, byaw, (1.3, 0, -0.3)), byaw,
@@ -233,9 +240,10 @@ def place_extras(S, rooms, rng, floors):
     # taken up -- "a gift, not a key")
     ga = getattr(HH, 'girdle_at', None)
     if ga is not None:
-        S.rigid_item(HH, 'Bannocks', 'hearth-hall.bannock-round', 'SM_LeatherOffcut',
-                     {'mesh': 'SM_LeatherOffcut', 'tint_r': 1.3, 'tint_g': 1.0, 'tint_b': 0.6}, ga, 0,
-                     (0.09, 0.02, 0.09), 0.3, radius=0.15)   # (no draw from rng: every later placement keeps its place)
+        bm_ = 'SM_Bannocks' if 'SM_Bannocks' in S.KIT else 'SM_LeatherOffcut'      # (fp-art-ui 2026-12-29: three oatcakes)
+        S.rigid_item(HH, 'Bannocks', 'hearth-hall.bannock-round', bm_,
+                     {'mesh': bm_} if bm_ == 'SM_Bannocks' else {'mesh': bm_, 'tint_r': 1.3, 'tint_g': 1.0, 'tint_b': 0.6}, ga, 0,
+                     (0.10, 0.02, 0.09), 0.3, radius=0.15)   # (no draw from rng: every later placement keeps its place)
     # the buttery's stores, on the floor at its foot (round 41: laid for the 1.5 m thread cabinet's top, they stood 0.18 m
     # inside the 2.25 m drawer cabinet art put there instead -- a solid box, no shelf inside to hold them)
     sp, sy = HH.buttery
