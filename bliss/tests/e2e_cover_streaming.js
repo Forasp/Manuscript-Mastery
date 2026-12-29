@@ -21,7 +21,7 @@ const { BASE } = require('./lib/env.js');
 const { login } = require('./lib/login.js');
 const { cloneProject } = require('./lib/scratch_project.js');
 
-const ROOMS = 8, LAYERS = 200, BOOKS = 24;
+const ROOMS = 8, LAYERS = 200, BODIES = 24;
 const MAX_IN_FLIGHT = 6;                        // lighting.texture_fetches default (docs/lighting.md ▸ Texture streaming)
 const coverFile = (r, i) => `r${r}_cover_${i}.png`;
 const matName = r => `room${r}_covers`;
@@ -33,8 +33,8 @@ function scene() {
   const rooms = [];
   for (let r = 0; r < ROOMS; r++) {
     const kids = [];
-    for (let b = 0; b < BOOKS; b++)
-      kids.push(o(`R${r} book ${b}`, [-6000 + (b % 12) * 1000, 1000, -3000 + Math.floor(b / 12) * 1500], {
+    for (let b = 0; b < BODIES; b++)
+      kids.push(o(`R${r} body ${b}`, [-6000 + (b % 12) * 1000, 1000, -3000 + Math.floor(b / 12) * 1500], {
         MeshRenderer: { mesh: 'SM_Slab_S', tint_r: 1000, tint_g: 1000, tint_b: 1000, vis_scale: 915, visible: 1000,
                         material: matName(r), cast_shadows: 1000, variant: ((b * 7) % LAYERS) * 1000 } }));
     kids.push(o(`R${r} lamp`, [0, 3000, 0], { PointLight: { on: 1000, intensity: 1400, col_r: 1000, col_g: 900, col_b: 800,

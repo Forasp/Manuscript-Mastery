@@ -44,7 +44,7 @@ const SCENE = `<?xml version="1.0" encoding="UTF-8"?>
     <c n="Environment" sky_r="10" sky_g="10" sky_b="14" sky_texture="" sky_tint_r="1000" sky_tint_g="1000" sky_tint_b="1000" ambient_r="1000" ambient_g="1000" ambient_b="1000" ground_r="1000" ground_g="1000" ground_b="1000" ambient="900" fog_r="0" fog_g="0" fog_b="0" fog_density="0" fog_start="0" exposure="1000" shafts="0"/>
     <c n="Light" on="1000" intensity="1200" col_r="1000" col_g="1000" col_b="1000" shadows="0" shadow_distance="30000"/>
   </o>
-${ROW.map(([v], k) => crate('Book ' + v, X0 + k * DX, 0.6, 'atlas_covers', v)).join('\n')}
+${ROW.map(([v], k) => crate('Body ' + v, X0 + k * DX, 0.6, 'atlas_covers', v)).join('\n')}
 ${crate('Far padded', -0.9, 1.75, 'atlas_tiled_pad', 5, 450)}
 ${crate('Far unpadded', 0.9, 1.75, 'atlas_tiled_nopad', 5, 450)}
 </scene>
@@ -86,7 +86,7 @@ const readIn = (pg, o) => pg.evaluate(([src, o]) => new Promise(r =>
 const fmt = c => c ? c.map(v => v.toFixed(0)).join(' ') : 'none';
 function checkRow(label, C) {
   for (const [v, name, want] of ROW) {
-    const got = C['Book ' + v];
+    const got = C['Body ' + v];
     // its "on" channels well above its "off" ones (lighting adds some white); white: all close
     const on = got ? got.filter((_, k) => want[k]) : [], off = got ? got.filter((_, k) => !want[k]) : [];
     const good = got && Math.min(...on) > 120 && (off.length ? Math.min(...on) > 2.5 * Math.max(...off)
@@ -132,7 +132,7 @@ const redness = c => c[0] / Math.max(1, c[1] + c[2]);
     await page.waitForFunction(() => GL.backend === 'webgpu' || GL.backend === 'webgl2', null, { timeout: 30000 });
     if (await page.evaluate(() => GL.backend) !== 'webgpu') { console.log('[atlas] no WebGPU here; SKIP'); return done(0); }
     if (await page.evaluate(() => BlissLighting.model) !== 'advanced') bad('the project did not open on the advanced model');
-    const names = [...ROW.map(([v]) => 'Book ' + v), 'Far padded', 'Far unpadded'];
+    const names = [...ROW.map(([v]) => 'Body ' + v), 'Far padded', 'Far unpadded'];
     await page.evaluate(() => {
       document.body.classList.add('gamemode'); Module._bliss_select_clear(); pollSelection(true);
       Module._bliss_set_authoring(0); resize();

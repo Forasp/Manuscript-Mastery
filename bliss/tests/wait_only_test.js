@@ -51,7 +51,7 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
   // ...in ordinary play nothing is held (the rooms ahead keep coming while the player walks); a wait the game asks for is
   await sleep(400);
   const n0 = line.length;
-  Q.fetchAsset('shelf.bmesh', 0, 'shelf', 'buffer'); Q.fetchAsset('ahead2.bmesh', 2, 'ahead2', 'buffer');
+  Q.fetchAsset('rack.bmesh', 0, 'rack', 'buffer'); Q.fetchAsset('ahead2.bmesh', 2, 'ahead2', 'buffer');
   await tick();
   check(line.length === n0 + 2, 'in play, with no wait asked: a room ahead goes beside the room\'s own files');
   globalThis.Module = { _bliss_regions_asked: () => 1 };             // the title's hold, or a door's black, asks

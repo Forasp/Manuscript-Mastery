@@ -12,9 +12,9 @@ const char* test_key_of(int e) { const auto it = g_test_keys.find(e); return it 
 // the renames: "Book <n>" was "Book" #n-1
 const char* test_alias_of(int e, int* k) {
     const char* nm = g_table.get_str(g_entities.name_idx(e));
-    if (std::strncmp(nm, "Book ", 5) || !nm[5]) return nullptr;
+    if (std::strncmp(nm, "Body ", 5) || !nm[5]) return nullptr;
     *k = std::atoi(nm + 5) - 1;
-    return "Book";
+    return "Body";
 }
 // the takeover: "Hall" carries what "Hall Marker" had
 const char* test_takeover_of(int e, int* k) {
@@ -33,12 +33,12 @@ static int uid_keys_test() {
     auto build = [&](const char* const* order, const char* const* keys_for_order, bool keyed) {
         g_test_keys.clear();
         scene_new("Keys");
-        const i32 room = g_entities.create(EntityPool::ROOT);
-        g_entities.set_name_idx(room, g_table.add_str("Room"));
+        const i32 region = g_entities.create(EntityPool::ROOT);
+        g_entities.set_name_idx(region, g_table.add_str("Region"));
         std::unordered_map<std::string, i32> by_key;
         for (int k = 0; k < 3; ++k) {
-            const i32 e = g_entities.create(room);
-            g_entities.set_name_idx(e, g_table.add_str("Book"));
+            const i32 e = g_entities.create(region);
+            g_entities.set_name_idx(e, g_table.add_str("Body"));
             const int x = order[k][0] - 'a' + 1;
             g_entities.local(e).pos = { fp::from_int(x), fp_zero, fp_zero };
             if (keyed && keys_for_order[k]) g_test_keys[int(e)] = keys_for_order[k];
@@ -74,7 +74,7 @@ static int uid_keys_test() {
             return fail("reordered same-named siblings: the moved one is not the one with its key");
         auto r3 = build(cba, kcba, true);
         if (!load(s)) return fail("the first keyed save did not load");
-        if (x_of(r3["b"]) != 20 || x_of(r3["a"]) != 1 || x_of(r3["c"]) != 3) return fail("the first keyed save: the wrong Book moved");
+        if (x_of(r3["b"]) != 20 || x_of(r3["a"]) != 1 || x_of(r3["c"]) != 3) return fail("the first keyed save: the wrong Body moved");
     }
     std::printf("uid-keys: same-named siblings reordered between a save and its load keep their own state, by key\n");
 
@@ -87,7 +87,7 @@ static int uid_keys_test() {
         auto r = build(abc, kabc, true);                            // the same order, keyed now
         if (!load(s)) return fail("a save from before the keys did not load into a keyed build");
         if (x_of(r["b"]) != 40 || x_of(r["a"]) != 1 || x_of(r["c"]) != 3)
-            return fail("a save from before the keys: the legacy ids did not find the moved Book");
+            return fail("a save from before the keys: the legacy ids did not find the moved Body");
     }
     std::printf("uid-keys: a save written before the keys still finds its objects in a keyed build (the legacy ids)\n");
 
@@ -112,13 +112,13 @@ static int uid_keys_test() {
         // built again, renamed: "Book <n>", unkeyed
         g_test_keys.clear();
         scene_new("Keys");
-        const i32 room = g_entities.create(EntityPool::ROOT);
-        g_entities.set_name_idx(room, g_table.add_str("Room"));
+        const i32 region = g_entities.create(EntityPool::ROOT);
+        g_entities.set_name_idx(region, g_table.add_str("Region"));
         i32 renamed[3];
         for (int k = 0; k < 3; ++k) {
-            renamed[k] = g_entities.create(room);
+            renamed[k] = g_entities.create(region);
             char nm[16];
-            std::snprintf(nm, sizeof(nm), "Book %d", k + 1);
+            std::snprintf(nm, sizeof(nm), "Body %d", k + 1);
             g_entities.set_name_idx(renamed[k], g_table.add_str(nm));
             g_entities.local(renamed[k]).pos = { fp::from_int(k + 1), fp_zero, fp_zero };
         }
@@ -130,7 +130,7 @@ static int uid_keys_test() {
         const bool ok = load(s);
         world_set_uid_alias_fn(nullptr);
         if (!ok) return fail("a save from before a rename did not load");
-        if (x_of(renamed[1]) != 60 || x_of(renamed[0]) != 1 || x_of(renamed[2]) != 3) return fail("a rename: the old id did not find \"Book 2\"");
+        if (x_of(renamed[1]) != 60 || x_of(renamed[0]) != 1 || x_of(renamed[2]) != 3) return fail("a rename: the old id did not find \"Body 2\"");
     }
     std::printf("uid-keys: a save from before a rename finds the renamed object through its old name and count (the alias)\n");
     // ---- 5. a TAKEOVER: roots "Hall" and "Hall Marker" saved; built again, "Hall" carries the marker's RigidBody and the marker is gone ----

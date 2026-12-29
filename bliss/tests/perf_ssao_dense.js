@@ -47,7 +47,7 @@ const med = a => { const s = a.filter(x => x != null).sort((x, y) => x - y); ret
 
 (async () => {
   sweepScratch();
-  const scratch = cloneProject('bighall', 'ssaobooks');
+  const scratch = cloneProject('bighall', 'ssaobodies');
   process.on('exit', () => scratch.cleanup());
   const pj = path.join(scratch.dir, 'project.json');
   const P = JSON.parse(fs.readFileSync(pj, 'utf8'));
@@ -65,7 +65,7 @@ const med = a => { const s = a.filter(x => x != null).sort((x, y) => x - y); ret
     await login(ctx.request);
     await page.goto(BASE + '/editor.html?project=' + encodeURIComponent(scratch.name));
     await projectOpened(page, 'Hall', 120000);
-    if (await page.evaluate(() => GL.backend) !== 'webgpu') { console.log('[ssao-books] no WebGPU here; SKIP'); await browser.close(); process.exit(0); }
+    if (await page.evaluate(() => GL.backend) !== 'webgpu') { console.log('[ssao-bodies] no WebGPU here; SKIP'); await browser.close(); process.exit(0); }
     await page.waitForFunction(() => { const m = BlissWebGPU.material('hall_faces'); return m && m.layers && meshIds.SM_Slab_S_LOD1 !== undefined; },
       null, { timeout: 60000 }).catch(() => {});
     await page.evaluate(() => { document.body.classList.add('gamemode'); Module._bliss_select_clear(); pollSelection(true);
@@ -118,17 +118,17 @@ const med = a => { const s = a.filter(x => x != null).sort((x, y) => x - y); ret
         }
         if (!(row.ao.ao > 0)) bad(`${label} ${vn}: gpu.ao not timed with SSAO on (${JSON.stringify(row.ao)})`);
         out.rows.push(row);
-        console.log(`[ssao-books] ${label.padEnd(14)} ${vn.padEnd(5)} ${row.visible} in view | gpu off ${row.off.gpu} ms` +
+        console.log(`[ssao-bodies] ${label.padEnd(14)} ${vn.padEnd(5)} ${row.visible} in view | gpu off ${row.off.gpu} ms` +
           ` | prepass alone ${row.pre.d} (its own ${row.pre.ao}) | SSAO ${row.ao.d} (gpu.ao ${row.ao.ao}) | spec AA ${row.aa.d}` +
           ` | both ${row.both.d} | rounds: pre ${row.pre.spread.join(',')} ao ${row.ao.spread.join(',')} aa ${row.aa.spread.join(',')}`);
       }
     };
-    await measure('3,000 books');
+    await measure('3,000 bodies');
     const made = await page.evaluate(more => {
       let seed = 20261128;
       const rnd = () => { seed = (seed * 1103515245 + 12345) >>> 0; return (seed >>> 8) / 16777216; };
-      const BOOKS = [['SM_Slab_S', 0.032, 0.55], ['SM_Slab_M', 0.05, 0.3], ['SM_Slab_L', 0.07, 0.15]];
-      const pick = () => { let r = rnd(); for (const b of BOOKS) { if (r < b[2]) return b; r -= b[2]; } return BOOKS[0]; };
+      const BODIES = [['SM_Slab_S', 0.032, 0.55], ['SM_Slab_M', 0.05, 0.3], ['SM_Slab_L', 0.07, 0.15]];
+      const pick = () => { let r = rnd(); for (const b of BODIES) { if (r < b[2]) return b; r -= b[2]; } return BODIES[0]; };
       const ops = [{ op: 'object.create', name: 'Stacks', pos: [0, 0, 0], as: '$stacks' }];
       let n = 0, stack = 0;
       while (n < more) {
@@ -148,10 +148,10 @@ const med = a => { const s = a.filter(x => x != null).sort((x, y) => x - y); ret
       const res = opsSession().apply(ops);
       return { n, stacks: stack, error: res && res.error };
     }, +arg('add', 47000));
-    console.log('[ssao-books] added ' + JSON.stringify(made));
-    if (made.error) bad('adding the books: ' + JSON.stringify(made));
+    console.log('[ssao-bodies] added ' + JSON.stringify(made));
+    if (made.error) bad('adding the bodies: ' + JSON.stringify(made));
     await page.waitForTimeout(3000);
-    await measure('50,000 books');
+    await measure('50,000 bodies');
     const gpuErr = await page.evaluate(() => window.__gpuErr);
     if (gpuErr.length) bad('WebGPU errors: ' + gpuErr.slice(0, 3).join(' | '));
     if (errors.length) bad('page errors: ' + errors.slice(0, 3).join(' | '));

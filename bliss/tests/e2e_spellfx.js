@@ -46,7 +46,7 @@ const SCENE = `<?xml version="1.0" encoding="UTF-8"?>
   <o name="Embers" pos="0 1500 -1500" rot="0 0 0 1000" scale="1000">
     <c n="ParticleEmitter" on="0" rate="0" lifetime="1200" speed="1800" spread="8000" gravity="0" drag="0" turbulence="0" size="90" size_end="60" col_r="1000" col_g="600" col_b="200" col_end_r="1000" col_end_g="400" col_end_b="100" alpha="1000" alpha_end="1000" shape="0" extent="0" blend="1000" lit="0" max="256000" emissive="4000"/>
   </o>
-  <o name="Hot book" pos="-2200 900 -1800" rot="0 0 0 1000" scale="1000">
+  <o name="Hot body" pos="-2200 900 -1800" rot="0 0 0 1000" scale="1000">
     <c n="MeshRenderer" mesh="lit_crate" tint_r="1000" tint_g="1000" tint_b="1000" vis_scale="500" visible="1000" material="" cast_shadows="0" variant="0"/>
     <c n="HeatShimmer" on="0" radius="900" rise="0" strength="3000" speed="1000"/>
   </o>

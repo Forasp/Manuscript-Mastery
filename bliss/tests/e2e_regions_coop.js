@@ -28,7 +28,7 @@ const { login } = require('./lib/login.js');
 const { cloneProject } = require('./lib/scratch_project.js');
 
 // ---- the library scene, authored as a designer would save it -------------------------------
-function libraryScene() {
+function denseScene() {
   const out = [];
   let serial = 0;
   const ids = {};
@@ -39,7 +39,7 @@ function libraryScene() {
       o('Bed A', [0, 1000, 0], { AudioSource: { clip: 'bed', loop: 1000, bus: 4000, spatial: 0, play_on_start: 1000, volume: 800 } }),
       o('Clock A', [0, 3000, 0], { TestMover: { speed: 500, moving: 1000, target_x: 1000000 } }),
       o('Door A to B', [0, 0, 11000], { Portal: { target: '@Door B to A' } }),
-      o('Book', [2000, 1000, 3000], {}),
+      o('Body', [2000, 1000, 3000], {}),
     ]),
     o('Room B', [250000, 0, 0], { Region: { half_x: 12000, half_y: 5000, half_z: 12000 },
       AudioReverb: { impulse: 'chime', wet: 500, fade: 1000 } }, [
@@ -76,7 +76,7 @@ function libraryScene() {
     n.kids.forEach(k => emit(k, ind + '  '));
     out.push(`${ind}</o>`);
   };
-  out.push('<?xml version="1.0" encoding="UTF-8"?>', '<scene format="3" name="Library" speed_milli="1000">');
+  out.push('<?xml version="1.0" encoding="UTF-8"?>', '<scene format="3" name="Dense" speed_milli="1000">');
   top.forEach(n => emit(n, '  '));
   out.push('</scene>', '');
   return out.join('\n');
@@ -95,11 +95,11 @@ function libraryScene() {
   cleanup = () => { proj.cleanup(); for (const b of browsers) b.close().catch(() => {}); };
   const OGG = path.join(__dirname, 'fixtures', 'assets', 'ogg');
   for (const f of fs.readdirSync(OGG)) fs.copyFileSync(path.join(OGG, f), path.join(proj.dir, 'assets', 'audio', f));
-  fs.writeFileSync(path.join(proj.dir, 'scenes', 'library.bscene'), libraryScene());
+  fs.writeFileSync(path.join(proj.dir, 'scenes', 'dense.bscene'), denseScene());
   const pjPath = path.join(proj.dir, 'project.json');
   const pj = JSON.parse(fs.readFileSync(pjPath, 'utf8'));
-  pj.scenes.push('library.bscene');
-  pj.default_scene = 'library.bscene';
+  pj.scenes.push('dense.bscene');
+  pj.default_scene = 'dense.bscene';
   fs.writeFileSync(pjPath, JSON.stringify(pj, null, 2) + '\n');
   const admin = await chromium.launch({ executablePath: require('./chromium_path.js') });
   browsers.push(admin);
@@ -107,7 +107,7 @@ function libraryScene() {
   await login(api);
   const pub = await api.post(BASE + '/api/publish', { data: { project: proj.name } });
   if (!pub.ok()) fail('publish: ' + pub.status() + ' ' + await pub.text());
-  ok(`published ${proj.name} with the three-room library scene`);
+  ok(`published ${proj.name} with the three-region dense scene`);
 
   async function page(tag, query) {
     const b = await chromium.launch({ executablePath: require('./chromium_path.js'),
@@ -192,8 +192,8 @@ function libraryScene() {
   await waitFor(H, () => window.netInfo && netInfo().role === 'host' && Module._bliss_current_tick() > 20, null, 'boot and host');
   await H.mouse.click(400, 250);
   const id = await idsOf(H);
-  for (const n of ['Room A', 'Room B', 'Room C', 'Avatar 0', 'Door A to B', 'Door B to C', 'Book', 'Clock B', 'Bed A', 'Bed B', 'Bed C', 'Pet'])
-    if (id[n] === undefined) fail(`the library scene has no "${n}"`);
+  for (const n of ['Room A', 'Room B', 'Room C', 'Avatar 0', 'Door A to B', 'Door B to C', 'Body', 'Clock B', 'Bed A', 'Bed B', 'Bed C', 'Pet'])
+    if (id[n] === undefined) fail(`the dense scene has no "${n}"`);
   const R = [id['Room A'], id['Room B'], id['Room C']];
   await roomsAre([H], R, '100', 'the host alone in A');
   const cb0 = await clockX(H, id['Clock B']);
@@ -255,10 +255,10 @@ function libraryScene() {
 
   // ---- the host carries the book A -> B (a game command with a carried object) ----------------
   const moves0 = await H.evaluate(() => AUDIO.roomMoves || 0);
-  await H.evaluate(([e, d, b]) => Module._bliss_cmd_game(250, e, d, b, 0, 0), [id['Avatar 0'], id['Door A to B'], id['Book']]);
-  await roomsAre(all, R, '011', 'the host went A -> B with the book');
-  for (const p of all) await waitFor(p, ([b, r]) => Module._bliss_region_of(b) === r, [id['Book'], R[1]], 'the book is B\'s');
-  ok('the book now belongs to room B on every peer');
+  await H.evaluate(([e, d, b]) => Module._bliss_cmd_game(250, e, d, b, 0, 0), [id['Avatar 0'], id['Door A to B'], id['Body']]);
+  await roomsAre(all, R, '011', 'the host went A -> B with the body');
+  for (const p of all) await waitFor(p, ([b, r]) => Module._bliss_region_of(b) === r, [id['Body'], R[1]], 'the body is B\'s');
+  ok('the body now belongs to room B on every peer');
   for (const p of all) await waitFor(p, e => Module._bliss_object_get_pos_milli(e, 0) === 250600 &&
     Module._bliss_object_get_pos_milli(e, 1) === 300 && Module._bliss_object_get_pos_milli(e, 2) === 10200, id.Pet,
     'the cat beside the host in B');
@@ -271,7 +271,7 @@ function libraryScene() {
   await hears(H, { on: id['Bed B'], off: [id['Bed A']], room: R[1] }, 'the host hears B now');
   await reverbIs(H, R[1], 0.5, "the host's reverb crossfaded to B's");
   ok("the host's ears went through the door: A's bed faded out, B's in, reverb crossfaded to B's impulse");
-  await hashesAgree(all, 'after the carried book');
+  await hashesAgree(all, 'after the carried body');
 
   if (errors.length) fail('page errors:\n' + errors.join('\n'));
   console.log('E2E rooms co-op (portals, dormant rooms, per-peer room audio): ALL PASS');

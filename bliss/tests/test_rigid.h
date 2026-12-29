@@ -92,8 +92,8 @@ inline Quatfp yaw_milli_deg(i64 mdeg) {
 // upright side by side and a pile of five lying flat. Each book is dropped 2 mm above where it
 // rests, with a seeded few millimetres of jitter and a few degrees of yaw, so nothing starts
 // perfectly aligned. Returns the shelf top heights (milli) through `tops`.
-struct BookInfo { u32 body; bool standing; i64 rest_y; i64 x, z; };
-inline u32 build_bookcase(World& W, BookInfo* books, u64 seed) {
+struct BodyInfo { u32 body; bool standing; i64 rest_y; i64 x, z; };
+inline u32 build_rack(World& W, BodyInfo* bodies, u64 seed) {
     Pcg32 rng; rng.seed(seed, 7);
     // Every draw is its own statement: arguments of one call are evaluated in an UNSPECIFIED
     // order (right to left on the MSVC ABI, left to right in WebAssembly), so two draws inside
@@ -112,13 +112,13 @@ inline u32 build_bookcase(World& W, BookInfo* books, u64 seed) {
             const i64 x = -420 + k * 34 + jit(2), z = jit(3), y = tops[s] + 110 + 2;
             const i64 yaw = jit(3000), mass = 400 + jit(150);
             const u32 b = W.add_body(box(15, 110, 80), V(x, y, z), yaw_milli_deg(yaw), M(mass));
-            books[n++] = { b, true, tops[s] + 110, x, z };
+            bodies[n++] = { b, true, tops[s] + 110, x, z };
         }
         for (int k = 0; k < 5; ++k) {                                  // lying: 150 x 30 x 210 mm
             const i64 x = 150 + jit(4), z = jit(4), y = tops[s] + 15 + k * 32 + 2;
             const i64 yaw = jit(4000), mass = 500 + jit(200);
             const u32 b = W.add_body(box(75, 15, 105), V(x, y, z), yaw_milli_deg(yaw), M(mass));
-            books[n++] = { b, false, tops[s] + 15 + k * 30, x, z };
+            bodies[n++] = { b, false, tops[s] + 15 + k * 30, x, z };
         }
     }
     return n;
@@ -216,14 +216,14 @@ inline void rate_config(RbConfig& c, int hz) {
     c.sleep_ticks = u32((hz + 1) / 2);
 }
 
-inline void test_rigid_bookcase(int hz = 10) {
-    std::printf("[test] rigid: 20 books stack on shelves and settle to sleep at %d Hz (%d substeps)\n",
+inline void test_rigid_rack(int hz = 10) {
+    std::printf("[test] rigid: 20 bodies stack on racks and settle to sleep at %d Hz (%d substeps)\n",
                 hz, (200 + hz - 1) / hz);
     static World W;
     W.reset();
     rate_config(W.cfg, hz);
-    BookInfo books[20];
-    const u32 n = build_bookcase(W, books, 42);
+    BodyInfo bodies[20];
+    const u32 n = build_rack(W, bodies, 42);
     CHECK(n == 20);
     int asleep_at = -1;
     u32 max_contacts = 0;
@@ -232,20 +232,20 @@ inline void test_rigid_bookcase(int hz = 10) {
         if (W.w.stats.contacts_last > max_contacts) max_contacts = W.w.stats.contacts_last;
         if (W.awake() == 0) { asleep_at = t + 1; break; }
     }
-    std::printf("  bookcase: all 20 asleep after %d ticks (%.2f s), peak %u contacts\n",
+    std::printf("  rack: all 20 asleep after %d ticks (%.2f s), peak %u contacts\n",
                 asleep_at, double(asleep_at) / hz, max_contacts);
     CHECK(asleep_at > 0 && asleep_at <= 6 * hz);      // within six seconds
     double worst_y = 0, worst_xz = 0, worst_tilt = 1;
     for (u32 i = 0; i < n; ++i) {
-        const RbBody& b = W.bodies[books[i].body];
-        const double dy = std::fabs(D(b.x.y) - books[i].rest_y / 1000.0);
-        const double dxz = std::hypot(D(b.x.x) - books[i].x / 1000.0, D(b.x.z) - books[i].z / 1000.0);
+        const RbBody& b = W.bodies[bodies[i].body];
+        const double dy = std::fabs(D(b.x.y) - bodies[i].rest_y / 1000.0);
+        const double dxz = std::hypot(D(b.x.x) - bodies[i].x / 1000.0, D(b.x.z) - bodies[i].z / 1000.0);
         const Vec3fp up = q_rotate(b.q, { fp_zero, fp_one, fp_zero });
         if (dy > worst_y) worst_y = dy;
         if (dxz > worst_xz) worst_xz = dxz;
         if (D(up.y) < worst_tilt) worst_tilt = D(up.y);
     }
-    std::printf("  bookcase: worst rest-height error %.2f mm, worst drift %.2f mm, worst up.y %.4f\n",
+    std::printf("  rack: worst rest-height error %.2f mm, worst drift %.2f mm, worst up.y %.4f\n",
                 worst_y * 1000, worst_xz * 1000, worst_tilt);
     CHECK(worst_y < 0.003);          // every book within 3 mm of its resting height
     CHECK(worst_xz < 0.010);         // and within a centimetre of where it was put
@@ -264,9 +264,9 @@ inline void test_rigid_bookcase(int hz = 10) {
 inline void test_rigid_determinism(int hz = 10) {
     std::printf("[test] rigid: replay determinism and a restore taken mid-settle at %d Hz\n", hz);
     static World A, B;
-    BookInfo books[20];
-    A.reset(); rate_config(A.cfg, hz); build_bookcase(A, books, 99);
-    B.reset(); rate_config(B.cfg, hz); build_bookcase(B, books, 99);
+    BodyInfo bodies[20];
+    A.reset(); rate_config(A.cfg, hz); build_rack(A, bodies, 99);
+    B.reset(); rate_config(B.cfg, hz); build_rack(B, bodies, 99);
     u64 ha[80];
     for (int t = 0; t < 80; ++t) { A.step(); ha[t] = A.hash(); }
     bool same = true;
@@ -277,7 +277,7 @@ inline void test_rigid_determinism(int hz = 10) {
     // over, and the rest of the run must hash identically — nothing the solver needs may live
     // anywhere but there.
     static World C;
-    C.reset(); rate_config(C.cfg, hz); build_bookcase(C, books, 99);
+    C.reset(); rate_config(C.cfg, hz); build_rack(C, bodies, 99);
     for (int t = 0; t < 4; ++t) C.step();
     struct Keep { Vec3fp x, v, w; Quatfp q; u8 awake; u32 sleep; } keep[20];
     for (u32 i = 0; i < C.w.nbodies; ++i) {
@@ -287,7 +287,7 @@ inline void test_rigid_determinism(int hz = 10) {
     CHECK(C.hash() == ha[3]);
     CHECK(C.awake() > 0);
     static World R2;
-    R2.reset(); rate_config(R2.cfg, hz); build_bookcase(R2, books, 99);
+    R2.reset(); rate_config(R2.cfg, hz); build_rack(R2, bodies, 99);
     for (u32 i = 0; i < R2.w.nbodies; ++i) {
         RbBody& b = R2.bodies[i];
         b.x = keep[i].x; b.v = keep[i].v; b.w = keep[i].w; b.q = keep[i].q;
@@ -451,7 +451,7 @@ inline void test_rigid_bench() {
 inline void test_rigid_golden() {
     TEST("rigid: golden hashes (native == wasm, pinned)");
     static World W;
-    W.reset(); BookInfo bk[20]; build_bookcase(W, bk, 42);
+    W.reset(); BodyInfo bk[20]; build_rack(W, bk, 42);
     for (int t = 0; t < 12; ++t) W.step();
     CHECK(W.hash() == 0xd047c3196505440aULL);
     W.reset();
@@ -491,25 +491,25 @@ inline void test_rigid_golden() {
 // measures it at a 30 Hz project's settings (7 substeps: 210 a second) for a 25 mm board and a
 // book 30 mm thick flying face-first (a 24 mm board here), then holds the documented cap (docs/physics.md) to never
 // tunnel, at any angle the book can be thrown square-on.
-inline bool throw_passes(int hz, i64 board_half_mm, i64 book_half_mm, i64 speed_mm_s) {
+inline bool throw_passes(int hz, i64 board_half_mm, i64 body_half_mm, i64 speed_mm_s) {
     static World W;
     W.reset(); rate_config(W.cfg, hz);
     W.cfg.gravity = {};
     W.add_static_box(V(0, 0, 0), V(board_half_mm, 1000, 1000));          // a board on edge, face ±X
-    const u32 b = W.add_body(box(book_half_mm, 110, 75), V(-400, 0, 0), Quatfp::identity(), M(450));
+    const u32 b = W.add_body(box(body_half_mm, 110, 75), V(-400, 0, 0), Quatfp::identity(), M(450));
     W.bodies[b].v = V(speed_mm_s, 0, 0);
     W.bodies[b].lin_damping = fp_zero;
     for (int t = 0; t < hz; ++t) W.step();
     return W.bodies[b].x.x > fp_zero;                                    // ended beyond the board
 }
 inline void test_rigid_throw_speed() {
-    TEST("rigid: the fastest throw a shelf board stops (30 Hz, 7 substeps, no CCD)");
+    TEST("rigid: the fastest throw a rack board stops (30 Hz, 7 substeps, no CCD)");
     const int hz = 30;
     i64 first_pass = -1;
     for (i64 v = 1000; v <= 30000 && first_pass < 0; v += 250)
         if (throw_passes(hz, 12, 15, v)) first_pass = v;
     const double theory = (0.012 + 0.015) * hz * ((200 + hz - 1) / hz);
-    std::printf("  a 30 mm book face-first at a 24 mm board first passes through at %.2f m/s "
+    std::printf("  a 30 mm body face-first at a 24 mm board first passes through at %.2f m/s "
                 "(theory %.2f m/s = (12+15) mm x %d substeps/s)\n",
                 first_pass / 1000.0, theory, hz * ((200 + hz - 1) / hz));
     CHECK(first_pass > 0);
@@ -719,7 +719,7 @@ inline void test_rigid_resting_and_local_wake() {
         if (!(b.x == pos0[k]) || !(b.q.x == q0[k].x && b.q.y == q0[k].y && b.q.z == q0[k].z && b.q.w == q0[k].w)) ++others_moved;
     }
     const double nd = std::hypot(D(W.bodies[row[14]].x.x - pos0[14].x), D(W.bodies[row[14]].x.z - pos0[14].z));
-    std::printf("  pull: %u awake at most (%u woken by a push), %u other books moved, the neighbour %.2f mm, %u awake at the end\n",
+    std::printf("  pull: %u awake at most (%u woken by a push), %u other bodies moved, the neighbour %.2f mm, %u awake at the end\n",
                 awake_max, woken, others_moved, nd * 1000, W.awake());
     CHECK(awake_max <= 3);
     CHECK(others_moved == 0);
@@ -752,7 +752,7 @@ inline void test_rigid_resting_and_local_wake() {
         for (u32 k = 0; k < 30; ++k) if (W.bodies[row[k]].awake && first_woken_tick < 0) first_woken_tick = t;
         if (W.bodies[row[3]].awake || W.bodies[row[7]].awake || W.bodies[row[0]].awake || W.bodies[row[29]].awake) neighbour_woke = true;
     }
-    std::printf("  drop: the row woke at tick %d of the fall, far books woke: %s\n", first_woken_tick, neighbour_woke ? "yes" : "no");
+    std::printf("  drop: the row woke at tick %d of the fall, far bodies woke: %s\n", first_woken_tick, neighbour_woke ? "yes" : "no");
     CHECK(first_woken_tick > 0 && !neighbour_woke);
     CHECK(W.bodies[drop].x.y > M(500));                                 // it rests on the row, not through it
 
@@ -1035,7 +1035,7 @@ inline void test_rigid_pushed_overlap() {
     run(RbConfig{}.depen_speed, &v1, &r1, &h1);
     run(RbConfig{}.depen_speed, &v2, &r2, &h2);
     run(fp_zero, &v0, &r0, &h0);
-    std::printf("  a book 50 mm in a case top, pushed at 0.8 m/s: fastest %.2f m/s, rose %.0f mm; replay %s; with no limit on the "
+    std::printf("  a body 50 mm in a rack top, pushed at 0.8 m/s: fastest %.2f m/s, rose %.0f mm; replay %s; with no limit on the "
                 "push-out: fastest %.2f m/s, rose %.0f mm\n", v1, r1 * 1000, h1 == h2 ? "exact" : "DIFFERS", v0, r0 * 1000);
     CHECK(v1 < 1.5);               // the push, and the slow push-out: nothing more
     CHECK(h1 == h2);
@@ -1107,8 +1107,8 @@ inline void run_all() {
     test_rigid_golden();
     test_rigid_math();
     test_rigid_narrowphase();
-    test_rigid_bookcase(10);
-    test_rigid_bookcase(30);            // a 30 Hz project: 7 substeps
+    test_rigid_rack(10);
+    test_rigid_rack(30);            // a 30 Hz project: 7 substeps
     test_rigid_determinism(10);
     test_rigid_determinism(30);
     test_rigid_joints_hold();

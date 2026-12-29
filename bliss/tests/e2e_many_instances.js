@@ -49,7 +49,7 @@ function orbit(eye, at) {
 
 (async () => {
   sweepScratch();
-  const scratch = cloneProject('bighall', 'books');
+  const scratch = cloneProject('bighall', 'bodies');
   process.on('exit', () => scratch.cleanup());
   const pj = path.join(scratch.dir, 'project.json');
   const P = JSON.parse(fs.readFileSync(pj, 'utf8'));
@@ -67,7 +67,7 @@ function orbit(eye, at) {
     await login(ctx.request);
     await page.goto(BASE + '/editor.html?project=' + encodeURIComponent(scratch.name));     // booted for its caps
     await projectOpened(page, 'Hall', 120000);
-    if (await page.evaluate(() => GL.backend) !== 'webgpu') { console.log('[books] no WebGPU here; SKIP'); await browser.close(); process.exit(0); }
+    if (await page.evaluate(() => GL.backend) !== 'webgpu') { console.log('[bodies] no WebGPU here; SKIP'); await browser.close(); process.exit(0); }
     await page.waitForFunction(() => { const m = BlissWebGPU.material('hall_faces'); return m && m.layers && meshIds.SM_Slab_S_LOD1 !== undefined; },
       null, { timeout: 60000 }).catch(() => {});
     await page.evaluate(() => { document.body.classList.add('gamemode'); Module._bliss_select_clear(); pollSelection(true);
@@ -107,17 +107,17 @@ function orbit(eye, at) {
           requestAnimationFrame(() => requestAnimationFrame(() => r(BlissLighting.stats.shadowInstances))); }));
         m.shadowInstFull = full;
         const row = Object.assign({ label, view: vn }, m);
-        rows.push(row); out.rows.push(row); console.log('[books] ' + JSON.stringify(row));
+        rows.push(row); out.rows.push(row); console.log('[bodies] ' + JSON.stringify(row));
       }
       return rows;
     };
-    const r3k = await measure('3,000 books', {});
+    const r3k = await measure('3,000 bodies', {});
     // 47,000 more, in tall double-sided stacks down the hall
     const made = await page.evaluate(more => {
       let seed = 20261128;
       const rnd = () => { seed = (seed * 1103515245 + 12345) >>> 0; return (seed >>> 8) / 16777216; };
-      const BOOKS = [['SM_Slab_S', 0.032, 0.55], ['SM_Slab_M', 0.05, 0.3], ['SM_Slab_L', 0.07, 0.15]];
-      const pick = () => { let r = rnd(); for (const b of BOOKS) { if (r < b[2]) return b; r -= b[2]; } return BOOKS[0]; };
+      const BODIES = [['SM_Slab_S', 0.032, 0.55], ['SM_Slab_M', 0.05, 0.3], ['SM_Slab_L', 0.07, 0.15]];
+      const pick = () => { let r = rnd(); for (const b of BODIES) { if (r < b[2]) return b; r -= b[2]; } return BODIES[0]; };
       const ops = [{ op: 'object.create', name: 'Stacks', pos: [0, 0, 0], as: '$stacks' }];
       let n = 0, stack = 0;
       while (n < more) {
@@ -137,27 +137,27 @@ function orbit(eye, at) {
       const res = opsSession().apply(ops);
       return { n, stacks: stack, error: res && res.error };
     }, ADD);
-    console.log('[books] added ' + JSON.stringify(made));
-    if (made.error || made.n !== ADD) bad('adding the books: ' + JSON.stringify(made));
+    console.log('[bodies] added ' + JSON.stringify(made));
+    if (made.error || made.n !== ADD) bad('adding the bodies: ' + JSON.stringify(made));
     await page.waitForTimeout(3000);
-    const r50 = await measure('50,000 books', {});
-    const r50s = await measure('50,000 books, small casters 0.3', { small_caster: 0.3 });
+    const r50 = await measure('50,000 bodies', {});
+    const r50s = await measure('50,000 bodies, small casters 0.3', { small_caster: 0.3 });
     // 1. instancing
     const d3 = Math.max(...r3k.map(r => r.draws)), d50 = Math.max(...r50.map(r => r.draws));
     // the levels of detail split a bucket in two (near books, far books) and the cascades add theirs: the
     // count may grow a little, never with the books (16 times the instances here)
-    if (!(r50[0].instances >= 50000 && d50 <= 2 * d3 + 16)) bad(`draw calls: ${d3} at 3,000 books, ${d50} at ${r50[0].instances} instances`);
-    else ok(`instancing: ${r50[0].instances} instances draw in at most ${d50} draw calls (${d3} at 3,000 books)`);
+    if (!(r50[0].instances >= 50000 && d50 <= 2 * d3 + 16)) bad(`draw calls: ${d3} at 3,000 bodies, ${d50} at ${r50[0].instances} instances`);
+    else ok(`instancing: ${r50[0].instances} instances draw in at most ${d50} draw calls (${d3} at 3,000 bodies)`);
     // 2. small casters
     const s0 = r50.reduce((a, r) => a + r.shadowInstFull, 0), s1 = r50s.reduce((a, r) => a + r.shadowInstFull, 0);
     if (!(s1 <= s0 * 0.1)) bad(`small casters: shadow-pass instances ${s0} -> ${s1} (want 90% fewer)`);
-    else ok(`small casters 0.3: the shadow passes draw ${s1} instances instead of ${s0} (every cube redrawn), the books near a lamp only`);
+    else ok(`small casters 0.3: the shadow passes draw ${s1} instances instead of ${s0} (every cube redrawn), the bodies near a lamp only`);
     if (!(r50s[0].casters >= 50000)) bad(`the light list counted ${r50s[0].casters} casters`);
     else ok(`the light list hashes ${r50s[0].casters} casters a frame; a small one counts toward a lamp's cube only within reach`);
     // 3. a sane CPU bound
     const worst = Math.max(...r50s.map(r => r.render_ms));
-    if (!(worst < 25)) bad(`the renderer's JS at 50,000 books: ${worst} ms`);
-    else ok(`at 50,000 books the renderer's JS is ${Math.min(...r50s.map(r => r.render_ms))}–${worst} ms, the light list ${Math.max(...r50s.map(r => r.lights_ms))} ms, the instance build ${Math.max(...r50s.map(r => r.inst_ms))} ms`);
+    if (!(worst < 25)) bad(`the renderer's JS at 50,000 bodies: ${worst} ms`);
+    else ok(`at 50,000 bodies the renderer's JS is ${Math.min(...r50s.map(r => r.render_ms))}–${worst} ms, the light list ${Math.max(...r50s.map(r => r.lights_ms))} ms, the instance build ${Math.max(...r50s.map(r => r.inst_ms))} ms`);
     // 4. the occlusion probe, down the aisle
     {
       const o = orbit(VIEWS.aisle.eye, VIEWS.aisle.at);

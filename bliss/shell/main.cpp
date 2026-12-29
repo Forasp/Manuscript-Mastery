@@ -855,7 +855,7 @@ static bool audio_replaying();
 static bool region_gate();                // regions (below): a dormant room is not heard
 static void parked_clear();               // regions (below): residency's parked objects
 static void residency_clear();            // residency.inc
-static u64 residency_room_digest(i32 region);   // residency.inc: a stored room's record digest (0: resident)
+static u64 residency_region_digest(i32 region);   // residency.inc: a stored room's record digest (0: resident)
 static int T_ANIMATOR = -1;                     // render_anim.inc (skeletal animation)
 // SKELETAL ANIMATION (render_anim.inc, docs/animation.md): the Animator, its display clock,
 // the per-frame list the shell poses from, and its part in the shadow cache
@@ -886,10 +886,10 @@ static void audio_emit(i32 e, const AudioSourceState* a, float fade_s = 0.f, u32
         if (a->loop <= 500) ++g_audio_dormant_skipped;
         return;
     }
-    const i32 room = region_containing(e);
+    const i32 region = region_containing(e);
     float* o = audio_slot();
     if (!o) return;
-    o[18] = float(room);
+    o[18] = float(region);
     const Transform& w = g_entities.world(e);
     o[0] = float(e);
     o[1] = float(a->clip_idx);
@@ -1863,7 +1863,7 @@ static u64 region_digest(i32 root) {
         for (i32 c = g_entities.first_child(e); c != ENTITY_NONE; c = g_entities.next_sibling(c))
             if (sp < ENTITY_CAP) g_frozen_stack[sp++] = c;
     }
-    if (const u64 rd = residency_room_digest(root)) mix(rd);   // the physics of a STORED room: its record's digest
+    if (const u64 rd = residency_region_digest(root)) mix(rd);   // the physics of a STORED room: its record's digest
     return h;
 }
 // The nearest Region at or above `e` (the room it is in), or -1.
@@ -4847,12 +4847,12 @@ BLISS_EXPORT int bliss_snapshot_write() {
     snapshot_write_bases(w);
     // PHYSICS RESIDENCY (only when on: a snapshot without it is byte-for-byte what it was): every
     // room's stored flag, grace count and record, so a joiner holds exactly what this peer holds
-    if (g_res_on || !g_res_rooms.empty()) {
+    if (g_res_on || !g_res_regions.empty()) {
         w.w32(0x44535252u);                             // 'RRSD'
         w.w8(g_res_on ? 1 : 0); w.w32(g_res_grace);
-        w.w32(u32(g_res_rooms.size()));
+        w.w32(u32(g_res_regions.size()));
         std::vector<u8> tmp;
-        for (const ResidencyRoom& R : g_res_rooms) {
+        for (const ResidencyRegion& R : g_res_regions) {
             const std::vector<u8>& b = residency_peek(R, tmp);   // one room's bytes in wasm at a time, a copy
             w.w32(u32(R.region)); w.w8(R.stored ? 1 : 0); w.w32(R.outside); w.w32(R.store_count);
             w.w64(R.digest); w.w32(R.entries); w.w32(R.objects);
@@ -4970,22 +4970,22 @@ static int snapshot_restore_impl(const u8* data, u32 len, bool apply) {
     if (apply) residency_clear();
     if (r.pos + 8 < r.len) {
         if (r.r32() != 0x44535252u) { load_fail("an unknown section before the hash"); return 0; }
-        const u8 on = r.r8(); const u32 grace = r.r32(), nrooms = r.r32();
-        if (!r.ok || nrooms > ENTITY_CAP) { load_fail("truncated (residency)"); return 0; }
+        const u8 on = r.r8(); const u32 grace = r.r32(), nregions = r.r32();
+        if (!r.ok || nregions > ENTITY_CAP) { load_fail("truncated (residency)"); return 0; }
         if (apply) { g_res_on = on != 0; g_res_grace = grace ? grace : 1; }
-        for (u32 k = 0; k < nrooms; ++k) {
-            ResidencyRoom R;
+        for (u32 k = 0; k < nregions; ++k) {
+            ResidencyRegion R;
             R.region = r.ri32(); R.stored = r.r8() != 0; R.outside = r.r32(); R.store_count = r.r32();
             R.digest = r.r64(); R.entries = r.r32(); R.objects = r.r32();
             const u32 n = r.r32();
-            if (!r.ok || n > (1u << 30)) { load_fail("truncated (a stored room)"); return 0; }
+            if (!r.ok || n > (1u << 30)) { load_fail("truncated (a stored region)"); return 0; }
             R.rec.resize(n);
-            if (!read_packed(r, R.rec.data(), n)) { load_fail("truncated (a stored room's record)"); return 0; }
+            if (!read_packed(r, R.rec.data(), n)) { load_fail("truncated (a stored region's record)"); return 0; }
             if (apply) {
                 residency_repark(R);
                 residency_rekey(R);
-                g_res_rooms.push_back(std::move(R));
-                residency_off(g_res_rooms.back());
+                g_res_regions.push_back(std::move(R));
+                residency_off(g_res_regions.back());
                 residency_index_dirty();
             }
         }
@@ -7923,14 +7923,14 @@ void world_audio_set_volume(int e, int vol_milli, int ramp_ms) {
 // so a game may call it from a tick, a frame hook or a peer-local effect without shifting
 // any id another peer will agree on. Positions in milli world units.
 // a positioned clip is IN the room whose box holds its point (unpositioned: no room)
-static i32 audio_clip_room(bool spatial, int xm, int ym, int zm) {
+static i32 audio_clip_region(bool spatial, int xm, int ym, int zm) {
     return spatial ? region_at_point(Vec3fp{ fp::from_ratio(xm, 1000), fp::from_ratio(ym, 1000),
                                              fp::from_ratio(zm, 1000) }) : -1;
 }
 // the fields a named clip's record carries, one-shot or loop
-static void audio_clip_fill(float* o, i32 room, int bus, bool spatial, int xm, int ym, int zm,
+static void audio_clip_fill(float* o, i32 region, int bus, bool spatial, int xm, int ym, int zm,
                             int vol, int pitch, int ref_m, int max_m, int rolloff) {
-    o[18] = float(room);
+    o[18] = float(region);
     o[0] = -1.f;
     o[2] = float(vol < 0 ? 0 : vol > 1000 ? 1000 : vol) / 1000.f;
     o[3] = float(pitch < 250 ? 250 : pitch > 4000 ? 4000 : pitch) / 1000.f;
@@ -7946,12 +7946,12 @@ static void audio_clip_event(const char* clip, int bus, bool spatial, int xm, in
                              int vol, int pitch, int ref_m, int max_m, int rolloff) {
     if (!clip || !clip[0] || std::strlen(clip) >= AUDIO_NAME_MAX) return;
     if (audio_replaying()) { ++g_audio_replay_skipped; return; }   // the past, replayed (audio_emit)
-    const i32 room = audio_clip_room(spatial, xm, ym, zm);
-    if (!region_awake(room)) { ++g_audio_dormant_skipped; return; }
+    const i32 region = audio_clip_region(spatial, xm, ym, zm);
+    if (!region_awake(region)) { ++g_audio_dormant_skipped; return; }
     float* o = audio_slot();
     if (!o) return;
     std::memcpy(g_audio_event_names[g_audio_event_count], clip, std::strlen(clip) + 1);
-    audio_clip_fill(o, room, bus, spatial, xm, ym, zm, vol, pitch, ref_m, max_m, rolloff);
+    audio_clip_fill(o, region, bus, spatial, xm, ym, zm, vol, pitch, ref_m, max_m, rolloff);
     ++g_audio_event_count;
 }
 void world_audio_play_clip(const char* clip, int bus, int xm, int ym, int zm,
@@ -7992,7 +7992,7 @@ static int audio_clip_loop_start(const char* clip, int bus, bool spatial, int xm
     AudioClipLoop& L = g_audio_clip_loops[g_audio_clip_loop_count++];
     L.handle = g_audio_clip_next;
     for (u32 i = 0; i < AUDIO_EVENT_FLOATS; ++i) L.rec[i] = 0.f;
-    audio_clip_fill(L.rec, audio_clip_room(spatial, xm, ym, zm), bus, spatial, xm, ym, zm,
+    audio_clip_fill(L.rec, audio_clip_region(spatial, xm, ym, zm), bus, spatial, xm, ym, zm,
                     vol, pitch, ref_m, max_m, rolloff);
     L.rec[0] = audio_clip_key(L.handle);
     L.rec[5] = 1.f;                                    // loop
@@ -8074,13 +8074,13 @@ void world_audio_move_clip(int handle, int xm, int ym, int zm) {
     AudioClipLoop* L = audio_clip_loop_find(handle);
     if (!L || L->rec[14] < 0.5f) return;                  // an unplaced loop has nowhere to move
     const float x = float(xm) / 1000.f, y = float(ym) / 1000.f, z = float(zm) / 1000.f;
-    const i32 room = audio_clip_room(true, xm, ym, zm);
-    if (L->rec[6] == x && L->rec[10] == y && L->rec[7] == z && L->rec[18] == float(room)) return;
-    L->rec[6] = x; L->rec[10] = y; L->rec[7] = z; L->rec[18] = float(room);
+    const i32 region = audio_clip_region(true, xm, ym, zm);
+    if (L->rec[6] == x && L->rec[10] == y && L->rec[7] == z && L->rec[18] == float(region)) return;
+    L->rec[6] = x; L->rec[10] = y; L->rec[7] = z; L->rec[18] = float(region);
     float* o = audio_slot();
     if (!o) return;
     o[0] = audio_clip_key(handle);
-    o[6] = x; o[10] = y; o[7] = z; o[18] = float(room);
+    o[6] = x; o[10] = y; o[7] = z; o[18] = float(region);
     o[8] = AUDIO_OP_MOVE;
     ++g_audio_event_count;
 }
@@ -9446,19 +9446,19 @@ static int regions_perf() {
     if (!bliss_init_config(16, 256, 16, 4, 1) || !bliss_init()) { std::fprintf(stderr, "init failed\n"); return 1; }
     bliss_set_physics_model(1);
     bliss_set_sim_hz(10);
-    static i32 rooms[11];
+    static i32 regions[11];
     i32 player = -1;
-    auto build = [&](int nrooms) {
-        scene_new("Library rooms");
-        const i32 book_mesh = i32(g_table.add_str("book"));
-        for (int r = 0; r < nrooms; ++r) {
-            rooms[r] = g_entities.create(EntityPool::ROOT);
-            g_entities.local(rooms[r]).pos = { fp::from_int(r * 60), fp_zero, fp_zero };
-            g_comps.attach(u32(T_REGION), rooms[r]);
-            g_comps.set_field(u32(T_REGION), rooms[r], 4, 25000);
-            g_comps.set_field(u32(T_REGION), rooms[r], 6, 25000);
+    auto build = [&](int nregions) {
+        scene_new("Scene regions");
+        const i32 body_mesh = i32(g_table.add_str("slab"));
+        for (int r = 0; r < nregions; ++r) {
+            regions[r] = g_entities.create(EntityPool::ROOT);
+            g_entities.local(regions[r]).pos = { fp::from_int(r * 60), fp_zero, fp_zero };
+            g_comps.attach(u32(T_REGION), regions[r]);
+            g_comps.set_field(u32(T_REGION), regions[r], 4, 25000);
+            g_comps.set_field(u32(T_REGION), regions[r], 6, 25000);
             auto box = [&](int x, int y, int z, int hx, int hy, int hz) {
-                const i32 e = g_entities.create(rooms[r]);
+                const i32 e = g_entities.create(regions[r]);
                 g_entities.local(e).pos = { fp::from_ratio(x, 1000), fp::from_ratio(y, 1000), fp::from_ratio(z, 1000) };
                 g_comps.attach(u32(T_COLLIDER), e);
                 g_comps.set_field(u32(T_COLLIDER), e, 2, 1000);
@@ -9477,7 +9477,7 @@ static int regions_perf() {
                     g_comps.set_field(u32(T_RIGIDBODY), b, 0, 450);
                     g_comps.set_field(u32(T_RIGIDBODY), b, 9, k >= 2 ? 1000 : 0);   // two loose per shelf
                     g_comps.attach(u32(T_MESH), b);
-                    g_comps.set_field(u32(T_MESH), b, 0, book_mesh);
+                    g_comps.set_field(u32(T_MESH), b, 0, body_mesh);
                 }
             }
         }
@@ -9502,36 +9502,36 @@ static int regions_perf() {
     };
     // 1. every room awake (held), the loose books settled first
     build(11);
-    for (int r = 0; r < 11; ++r) world_region_set_control(rooms[r], REGION_AWAKE);
+    for (int r = 0; r < 11; ++r) world_region_set_control(regions[r], REGION_AWAKE);
     double r_all = 0, r_ten = 0, r_one = 0, r_settle = 0;
     const double settle = measure(60, &r_settle);
     const double all_awake = measure(40, &r_all);
     const int drawn_all = bliss_rendered_instances(), bodies_all = bliss_physics_stat(0);
     // 2. ten rooms let go to auto with nobody in them: dormant from the next boundary
-    for (int r = 1; r < 11; ++r) world_region_set_control(rooms[r], REGION_AUTO);
-    world_region_set_control(rooms[0], REGION_AUTO);
+    for (int r = 1; r < 11; ++r) world_region_set_control(regions[r], REGION_AUTO);
+    world_region_set_control(regions[0], REGION_AUTO);
     bliss_frame(100.0);
     const double ten_dormant = measure(40, &r_ten);
     const int drawn_ten = bliss_rendered_instances(), bodies_ten = bliss_physics_stat(0);
     if (std::getenv("BLISS_REGIONS_PROF")) { bliss_set_profiling(1); bliss_frame(100.0); std::printf("%s\n", bliss_stats_json()); bliss_set_profiling(0); }
     int dormant = 0;
-    for (int r = 0; r < 11; ++r) dormant += world_region_awake(rooms[r]) ? 0 : 1;
+    for (int r = 0; r < 11; ++r) dormant += world_region_awake(regions[r]) ? 0 : 1;
     // 3. the occupied room alone
     build(1);
-    world_region_set_control(rooms[0], REGION_AWAKE);
+    world_region_set_control(regions[0], REGION_AWAKE);
     measure(60, &r_one);
-    world_region_set_control(rooms[0], REGION_AUTO);
-    const double one_room = measure(40, &r_one);
+    world_region_set_control(regions[0], REGION_AUTO);
+    const double one_region = measure(40, &r_one);
     if (dormant != 10 || bodies_ten != 300 || drawn_ten != 300) {
         std::fprintf(stderr, "regions perf: %d dormant, %d bodies stepped, %d drawn\n", dormant, bodies_ten, drawn_ten);
         return 1;
     }
-    std::printf("regions perf: 11 rooms x 300 books (%d bodies, %d meshes): settling %.3f ms/tick; all awake and "
+    std::printf("regions perf: 11 regions x 300 bodies (%d bodies, %d meshes): settling %.3f ms/tick; all awake and "
                 "asleep %.3f ms/tick, render list %.3f ms; 10 dormant + 1 occupied %.3f ms/tick (%d bodies "
-                "stepped), render list %.3f ms (%d drawn); the occupied room alone %.3f ms/tick, render list %.3f ms "
-                "-> ten dormant rooms cost %.3f ms/tick and %.3f ms of render list\n",
-                bodies_all, drawn_all, settle, all_awake, r_all, ten_dormant, bodies_ten, r_ten, drawn_ten, one_room,
-                r_one, ten_dormant - one_room, r_ten - r_one);
+                "stepped), render list %.3f ms (%d drawn); the occupied region alone %.3f ms/tick, render list %.3f ms "
+                "-> ten dormant regions cost %.3f ms/tick and %.3f ms of render list\n",
+                bodies_all, drawn_all, settle, all_awake, r_all, ten_dormant, bodies_ten, r_ten, drawn_ten, one_region,
+                r_one, ten_dormant - one_region, r_ten - r_one);
     return 0;
 }
 
@@ -9543,7 +9543,7 @@ static int regions_perf() {
 // byte, loads additively, ticks under the ADVANCED physics model, and replays to the same hash.
 static int scene_capacity() {
     using namespace game;
-    const int ROOMS = 31, SHELVES = 9, BOOKS = 260, LINKED = 160, LOOSE = 20;
+    const int REGIONS = 31, RACKS = 9, BODIES = 260, LINKED = 160, LOOSE = 20;
     bliss_set_cap("entities", 32768);
     bliss_set_cap("colliders", 16384);
     bliss_set_cap("collider_pairs", 32768);
@@ -9564,22 +9564,22 @@ static int scene_capacity() {
     bliss_set_sim_hz(10);
     const char* why = nullptr;
     auto fail = [&](const char* w) { why = w; std::fprintf(stderr, "scene capacity: %s\n", w); return 1; };
-    static i32 rooms[64];
+    static i32 regions[64];
     // 31 rooms: a floor, 9 shelves, 260 books each; every object named uniquely; 160 books a
     // room joined to the one before (an object reference each, disabled joints: the solver is
     // not the point), 20 books a room loose rigid bodies
-    scene_new("All rooms");
+    scene_new("All regions");
     char nm[48];
-    for (int r = 0; r < ROOMS; ++r) {
-        rooms[r] = g_entities.create(EntityPool::ROOT);
-        std::snprintf(nm, sizeof(nm), "Room %02d", r);
-        g_entities.set_name_idx(rooms[r], g_table.add_str(nm));
-        g_entities.local(rooms[r]).pos = { fp::from_int(r * 80), fp_zero, fp_zero };
-        g_comps.attach(u32(T_REGION), rooms[r]);
-        g_comps.set_field(u32(T_REGION), rooms[r], 4, 30000);
-        g_comps.set_field(u32(T_REGION), rooms[r], 6, 30000);
+    for (int r = 0; r < REGIONS; ++r) {
+        regions[r] = g_entities.create(EntityPool::ROOT);
+        std::snprintf(nm, sizeof(nm), "Region %02d", r);
+        g_entities.set_name_idx(regions[r], g_table.add_str(nm));
+        g_entities.local(regions[r]).pos = { fp::from_int(r * 80), fp_zero, fp_zero };
+        g_comps.attach(u32(T_REGION), regions[r]);
+        g_comps.set_field(u32(T_REGION), regions[r], 4, 30000);
+        g_comps.set_field(u32(T_REGION), regions[r], 6, 30000);
         auto box = [&](const char* name, int x, int y, int z, int hx, int hy, int hz) {
-            const i32 e = g_entities.create(rooms[r]);
+            const i32 e = g_entities.create(regions[r]);
             g_entities.set_name_idx(e, g_table.add_str(name));
             g_entities.local(e).pos = { fp::from_ratio(x, 1000), fp::from_ratio(y, 1000), fp::from_ratio(z, 1000) };
             g_comps.attach(u32(T_COLLIDER), e);
@@ -9589,23 +9589,23 @@ static int scene_capacity() {
             g_comps.set_field(u32(T_COLLIDER), e, 5, hz);
             return e;
         };
-        std::snprintf(nm, sizeof(nm), "Room %02d floor", r);
+        std::snprintf(nm, sizeof(nm), "Region %02d floor", r);
         box(nm, 0, -50, 0, 25000, 50, 25000);
         i32 prev = -1;
-        for (int s = 0; s < SHELVES; ++s) {
+        for (int s = 0; s < RACKS; ++s) {
             const int sx = (s % 3) * 7000 - 7000, sz = (s / 3) * 6000 - 6000;
-            std::snprintf(nm, sizeof(nm), "Room %02d shelf %d", r, s);
+            std::snprintf(nm, sizeof(nm), "Region %02d rack %d", r, s);
             box(nm, sx, 300, sz, 3000, 10, 300);
-            for (int k = 0; k < BOOKS / SHELVES + (s < BOOKS % SHELVES ? 1 : 0); ++k) {
-                const int idx = s * (BOOKS / SHELVES) + (s < BOOKS % SHELVES ? s : BOOKS % SHELVES) + k;
-                std::snprintf(nm, sizeof(nm), "Room %02d shelf %d book %03d", r, s, k);
+            for (int k = 0; k < BODIES / RACKS + (s < BODIES % RACKS ? 1 : 0); ++k) {
+                const int idx = s * (BODIES / RACKS) + (s < BODIES % RACKS ? s : BODIES % RACKS) + k;
+                std::snprintf(nm, sizeof(nm), "Region %02d rack %d body %03d", r, s, k);
                 const i32 b = box(nm, sx - 2900 + k * 200, 430, sz, 15, 110, 80);
                 if (idx < LINKED && prev >= 0) {
                     g_comps.attach(u32(T_JOINT), b);
                     g_comps.set_field(u32(T_JOINT), b, 1, prev);      // connected: the book before
                     g_comps.set_field(u32(T_JOINT), b, 8, 0);         // disabled
                 }
-                if (idx >= BOOKS - LOOSE) {
+                if (idx >= BODIES - LOOSE) {
                     g_comps.attach(u32(T_RIGIDBODY), b);
                     g_comps.set_field(u32(T_RIGIDBODY), b, 0, 450);
                 }
@@ -9615,7 +9615,7 @@ static int scene_capacity() {
     }
     scene_finish();
     g_engine.reset_sim();
-    for (int r = 0; r < ROOMS; ++r) world_region_set_control(rooms[r], REGION_AWAKE);
+    for (int r = 0; r < REGIONS; ++r) world_region_set_control(regions[r], REGION_AWAKE);
     const u32 strings = g_table.count(), colliders = g_comps.instance_count(u32(T_COLLIDER));
     const u32 joints = g_comps.instance_count(u32(T_JOINT)), objects = g_entities.object_count();
     auto linked = [&]() {
@@ -9637,11 +9637,11 @@ static int scene_capacity() {
     if (g_table.count() < strings - 64 || g_comps.instance_count(u32(T_COLLIDER)) != colliders ||
         g_entities.object_count() != objects || linked() != joints)
         return fail("the reloaded scene lost strings, colliders, objects or references");
-    std::snprintf(nm, sizeof(nm), "Room %02d shelf %d book %03d", 30, 8, 27);
+    std::snprintf(nm, sizeof(nm), "Region %02d rack %d body %03d", 30, 8, 27);
     bool named = false;
     for (u32 i = 0; i < g_comps.instance_count(u32(T_COLLIDER)) && !named; ++i)
         named = !std::strcmp(g_table.get_str(g_entities.name_idx(g_comps.instance_entity(u32(T_COLLIDER), i))), nm);
-    if (!named) return fail("the last room's names did not survive the round trip");
+    if (!named) return fail("the last region's names did not survive the round trip");
     const int n2 = bliss_bsb_write();
     if (n2 != n1 || std::memcmp(a.data(), g_bsb, usize(n1)) != 0) return fail("write -> load -> write is not byte-stable");
 
@@ -9687,17 +9687,17 @@ static int scene_capacity() {
     scene_new("Empty");
     scene_finish();
     std::memcpy(g_bsb, a.data(), usize(n1));
-    if (!bliss_bsb_load_additive(n1, "all-rooms")) return fail("the additive load was refused");
+    if (!bliss_bsb_load_additive(n1, "all-regions")) return fail("the additive load was refused");
     if (g_comps.instance_count(u32(T_COLLIDER)) != colliders || linked() != joints || g_table.count() < strings - 64)
         return fail("the additive load lost colliders, references or strings");
 
     if (why) return 1;
-    std::printf("scene capacity OK: %d rooms in one scene, %u objects, %u strings, %u colliders, %u object "
+    std::printf("scene capacity OK: %d regions in one scene, %u objects, %u strings, %u colliders, %u object "
                 "references; %d-byte .bsb byte-stable across write/load/write; additive load; a scene saved whole from "
                 "a full live table; advanced model "
                 "%.1f ms/tick with %d bodies, its buffers %.1f MB of a %d MB sim heap (%.1f MB used); "
                 "replay hash %016llx twice\n",
-                ROOMS, objects, strings, colliders, joints, n1, ms, bliss_physics_stat(0),
+                REGIONS, objects, strings, colliders, joints, n1, ms, bliss_physics_stat(0),
                 bliss_physics_heap_bytes() / double(MB), sim_mb,
                 double(usize(sim_mb) * MB - g_engine.heaps().sim().remaining()) / double(MB),
                 (unsigned long long)h1);
@@ -10159,45 +10159,45 @@ int main(int argc, char** argv) {
             g_comps.set_field(u32(T_COLLIDER), e, 5, hz);
             return e;
         };
-        static i32 books[20];
+        static i32 bodies[20];
         // THE BOOKCASE (the same one bliss_tests settles, now made of scene objects): a floor, a
         // two-shelf case, five books standing and a pile of five lying on each shelf, dropped
         // 2 mm with seeded jitter.
         auto build = [&](u64 seed) {
-            scene_new("Bookcase");
+            scene_new("Rack");
             Pcg32 rng; rng.seed(seed, 7);
             auto jit = [&](int span) { return int(rng.next_bounded(u32(span * 2 + 1))) - span; };
             auto yaw = [&](int mdeg) { return u32(i64(mdeg) * 4294967296LL / 360000); };
             mkbox("Floor", EntityPool::ROOT, 0, -50, 0, 2000, 50, 2000, 0);
             const i32 tops[2] = { 310, 810 };
-            mkbox("Shelf Low", EntityPool::ROOT, 0, 300, 0, 500, 10, 150, 0);
-            mkbox("Shelf High", EntityPool::ROOT, 0, 800, 0, 500, 10, 150, 0);
+            mkbox("Rack Low", EntityPool::ROOT, 0, 300, 0, 500, 10, 150, 0);
+            mkbox("Rack High", EntityPool::ROOT, 0, 800, 0, 500, 10, 150, 0);
             mkbox("Side L", EntityPool::ROOT, -510, 500, 0, 10, 500, 150, 0);
             mkbox("Side R", EntityPool::ROOT, 510, 500, 0, 10, 500, 150, 0);
             mkbox("Back", EntityPool::ROOT, 0, 500, -160, 520, 500, 10, 0);
             int n = 0;
             for (int s = 0; s < 2; ++s) {
                 for (int k = 0; k < 5; ++k, ++n) {
-                    char nm[24]; std::snprintf(nm, sizeof(nm), "Book %d", n);
+                    char nm[24]; std::snprintf(nm, sizeof(nm), "Body %d", n);
                     // one draw a statement: argument order is unspecified (decisions.md ▸ the two models)
                     const int x = -420 + k * 34 + jit(2), z = jit(3), yw = jit(3000), mass = 400 + jit(150);
-                    books[n] = mkbox(nm, EntityPool::ROOT, x, tops[s] + 112, z, 15, 110, 80, yaw(yw));
-                    g_comps.attach(u32(T_RIGIDBODY), books[n]);
-                    g_comps.set_field(u32(T_RIGIDBODY), books[n], 0, mass);
+                    bodies[n] = mkbox(nm, EntityPool::ROOT, x, tops[s] + 112, z, 15, 110, 80, yaw(yw));
+                    g_comps.attach(u32(T_RIGIDBODY), bodies[n]);
+                    g_comps.set_field(u32(T_RIGIDBODY), bodies[n], 0, mass);
                 }
                 for (int k = 0; k < 5; ++k, ++n) {
-                    char nm[24]; std::snprintf(nm, sizeof(nm), "Book %d", n);
+                    char nm[24]; std::snprintf(nm, sizeof(nm), "Body %d", n);
                     const int x = 150 + jit(4), z = jit(4), yw = jit(4000), mass = 500 + jit(200);
-                    books[n] = mkbox(nm, EntityPool::ROOT, x, tops[s] + 17 + k * 32, z, 75, 15, 105, yaw(yw));
-                    g_comps.attach(u32(T_RIGIDBODY), books[n]);
-                    g_comps.set_field(u32(T_RIGIDBODY), books[n], 0, mass);
+                    bodies[n] = mkbox(nm, EntityPool::ROOT, x, tops[s] + 17 + k * 32, z, 75, 15, 105, yaw(yw));
+                    g_comps.attach(u32(T_RIGIDBODY), bodies[n]);
+                    g_comps.set_field(u32(T_RIGIDBODY), bodies[n], 0, mass);
                 }
             }
             scene_finish();
             g_engine.reset_sim();
         };
         auto all_asleep = [&]() {
-            for (int i = 0; i < 20; ++i) if (!world_rb_asleep(books[i])) return false;
+            for (int i = 0; i < 20; ++i) if (!world_rb_asleep(bodies[i])) return false;
             return true;
         };
         // 1. SETTLE
@@ -10213,13 +10213,13 @@ int main(int argc, char** argv) {
             if (asleep_at < 0 && all_asleep()) asleep_at = t + 1;
         }
         if (asleep_at < 0 || asleep_at > 60) {
-            std::fprintf(stderr, "advanced: the bookcase did not settle to sleep (%d)\n", asleep_at); return 1;
+            std::fprintf(stderr, "advanced: the rack did not settle to sleep (%d)\n", asleep_at); return 1;
         }
         for (int i = 0; i < 20; ++i) {
-            const Transform& w = g_entities.world(books[i]);
+            const Transform& w = g_entities.world(bodies[i]);
             const Vec3fp up = q_rotate(w.rot, { fp_zero, fp_one, fp_zero });
             if (up.y < M(995) || w.pos.y < M(300) || w.pos.y > M(1000)) {
-                std::fprintf(stderr, "advanced: book %d did not stay on its shelf (y %d milli, up.y %d milli)\n",
+                std::fprintf(stderr, "advanced: body %d did not stay on its rack (y %d milli, up.y %d milli)\n",
                              i, fp_to_milli(w.pos.y), fp_to_milli(up.y));
                 return 1;
             }
@@ -10236,7 +10236,7 @@ int main(int argc, char** argv) {
         build(42);
         for (int t = 0; t < 3; ++t) bliss_frame(100.0);
         int awake_at_save = 0;
-        for (int i = 0; i < 20; ++i) awake_at_save += world_rb_asleep(books[i]) ? 0 : 1;
+        for (int i = 0; i < 20; ++i) awake_at_save += world_rb_asleep(bodies[i]) ? 0 : 1;
         const int slen = bliss_snapshot_write();
         static u8* asnap = static_cast<u8*>(std::malloc(g_bsav_cap));
         if (slen <= 0) { std::fprintf(stderr, "advanced: snapshot failed\n"); return 1; }
@@ -10256,7 +10256,7 @@ int main(int argc, char** argv) {
         auto digest = [&]() {
             u64 h = g_comps.hash(HASH_SEED);
             for (int i = 0; i < 20; ++i) {
-                const Transform& t = g_entities.local(books[i]);
+                const Transform& t = g_entities.local(bodies[i]);
                 const i64 raw[7] = { t.pos.x.raw, t.pos.y.raw, t.pos.z.raw, t.rot.x.raw, t.rot.y.raw, t.rot.z.raw, t.rot.w.raw };
                 for (i64 v : raw) h = (h ^ u64(v)) * 1099511628211ULL;
             }
@@ -10305,9 +10305,9 @@ int main(int argc, char** argv) {
         g_comps.set_field(u32(T_JOINT), drawer, 3, 1000);
         g_comps.set_field(u32(T_JOINT), drawer, 4, 0);
         g_comps.set_field(u32(T_JOINT), drawer, 5, 350);               // 0..0.35 m
-        const i32 book = mkbox("Carried", EntityPool::ROOT, -1000, 15, 0, 75, 15, 105, 0);
-        g_comps.attach(u32(T_RIGIDBODY), book);
-        g_comps.set_field(u32(T_RIGIDBODY), book, 0, 500);
+        const i32 body = mkbox("Carried", EntityPool::ROOT, -1000, 15, 0, 75, 15, 105, 0);
+        g_comps.attach(u32(T_RIGIDBODY), body);
+        g_comps.set_field(u32(T_RIGIDBODY), body, 0, 500);
         scene_finish();
         g_engine.reset_sim();
         bliss_frame(100.0);
@@ -10328,21 +10328,21 @@ int main(int argc, char** argv) {
         WorldPhysHit hit;
         const bool ray = world_phys_raycast({ M(-1000), fp::from_int(3), fp_zero }, { fp_zero, -fp_one, fp_zero },
                                             fp::from_int(10), ~0u, &hit);
-        if (!ray || hit.body != book || hit.collider != book || fp_to_milli(hit.point.y) < 28 || fp_to_milli(hit.point.y) > 31) {
-            std::fprintf(stderr, "advanced: the raycast did not find the book's top (%d, body %d, y %d)\n",
+        if (!ray || hit.body != body || hit.collider != body || fp_to_milli(hit.point.y) < 28 || fp_to_milli(hit.point.y) > 31) {
+            std::fprintf(stderr, "advanced: the raycast did not find the body's top (%d, body %d, y %d)\n",
                          ray ? 1 : 0, hit.body, fp_to_milli(hit.point.y)); return 1;
         }
         WorldHold hold;
         Vec3fp target = { M(-1000), fp_one, fp_zero };
         const Quatfp level = Quatfp::identity();
-        if (!world_rb_hold(book, hit.point, target, &level, hold)) { std::fprintf(stderr, "advanced: hold refused\n"); return 1; }
-        for (int t = 0; t < 20; ++t) { world_rb_hold_move(book, target, &level); bliss_frame(100.0); }
-        const int lift_err = fp_to_milli(world_rb_hold_error(book));
-        for (int t = 0; t < 20; ++t) { target.x -= M(100); world_rb_hold_move(book, target, &level); bliss_frame(100.0); }
-        const int pinned_x = fp_to_milli(g_entities.world(book).pos.x);     // wall face at -1.95
-        world_rb_throw(book, { fp::from_int(3), fp::from_int(2), fp_zero });
+        if (!world_rb_hold(body, hit.point, target, &level, hold)) { std::fprintf(stderr, "advanced: hold refused\n"); return 1; }
+        for (int t = 0; t < 20; ++t) { world_rb_hold_move(body, target, &level); bliss_frame(100.0); }
+        const int lift_err = fp_to_milli(world_rb_hold_error(body));
+        for (int t = 0; t < 20; ++t) { target.x -= M(100); world_rb_hold_move(body, target, &level); bliss_frame(100.0); }
+        const int pinned_x = fp_to_milli(g_entities.world(body).pos.x);     // wall face at -1.95
+        world_rb_throw(body, { fp::from_int(3), fp::from_int(2), fp_zero });
         bliss_frame(100.0);
-        const int thrown_vx = fp_to_milli(world_rb_velocity(book).x);
+        const int thrown_vx = fp_to_milli(world_rb_velocity(body).x);
         // a sweep: a 0.1 m sphere dropped onto the floor stops with its centre 0.1 m up
         const bool swept = world_phys_sweep_sphere({ M(500), fp::from_int(2), M(-2500) }, { M(500), fp_zero, M(-2500) },
                                                    M(100), ~0u, &hit);
@@ -10351,8 +10351,8 @@ int main(int argc, char** argv) {
         if (max_door_deg < 95 || max_door_deg > 104) why = "the door did not open to its 100° stop";
         else if (fp_to_milli(fp_length(hinge_w - Vec3fp{ fp_zero, M(1010), fp::from_int(1) })) > 5) why = "the door left its hinge";
         else if (drawer_x < 1840 || drawer_x > 1860) why = "the drawer did not slide to its stop";
-        else if (lift_err > 30) why = "the hold did not lift the book to the hand";
-        else if (pinned_x < -1950 + 60) why = "the held book went into the wall";
+        else if (lift_err > 30) why = "the hold did not lift the body to the hand";
+        else if (pinned_x < -1950 + 60) why = "the held body went into the wall";
         else if (thrown_vx < 2500) why = "the throw did not throw";
         else if (sweep_y < 95 || sweep_y > 106) why = "the sweep did not stop on the floor";
         if (why) {
@@ -10367,8 +10367,8 @@ int main(int argc, char** argv) {
         //    and a snapshot and a save taken mid-carry must resume exactly.
         static i32 slot[12];
         auto slot_pos = [&](int k) { return Vec3fp{ M(-500 + k * 46), M(627), fp_zero }; };
-        auto shelf_build = [&]() {
-            scene_new("Shelf");
+        auto rack_build = [&]() {
+            scene_new("Rack");
             mkbox("Floor", EntityPool::ROOT, 0, -50, 0, 3000, 50, 3000, 0);
             mkbox("Board", EntityPool::ROOT, 0, 500, 0, 600, 12, 180, 0);          // top at 0.512
             for (int k = 0; k < 12; ++k) {
@@ -10381,7 +10381,7 @@ int main(int argc, char** argv) {
             g_engine.reset_sim();
             for (int k = 0; k < 12; ++k) world_rb_freeze(slot[k], slot_pos(k), Quatfp::identity());
         };
-        auto shelf_script = [&](int t) {
+        auto rack_script = [&](int t) {
             const Vec3fp top = slot_pos(6) + Vec3fp{ fp_zero, M(100), fp_zero };
             if (t == 3) {
                 world_rb_unfreeze(slot[6]);
@@ -10396,7 +10396,7 @@ int main(int argc, char** argv) {
             if (t == 16) world_rb_release(slot[6]);
             if (t == 45) world_rb_freeze(slot[6], slot_pos(6), Quatfp::identity());
         };
-        auto shelf_digest = [&]() {
+        auto rack_digest = [&]() {
             u64 h = g_comps.hash(HASH_SEED);
             for (int k = 0; k < 12; ++k) {
                 const Transform& tr = g_entities.local(slot[k]);
@@ -10405,19 +10405,19 @@ int main(int argc, char** argv) {
             }
             return h;
         };
-        shelf_build();
+        rack_build();
         static Transform held_still[12];
         static u64 sdig[60];
-        int shelf_max_awake = 0, shelf_snap_len = 0, shelf_save_len = 0;
+        int rack_max_awake = 0, rack_snap_len = 0, rack_save_len = 0;
         bool neighbours_still = true;
         int floor_y = 0;
-        static u8* shelf_snap = static_cast<u8*>(std::malloc(g_bsav_cap));
-        static std::vector<u8> shelf_save;
+        static u8* rack_snap = static_cast<u8*>(std::malloc(g_bsav_cap));
+        static std::vector<u8> rack_save;
         for (int t = 0; t < 60; ++t) {
-            shelf_script(t);
+            rack_script(t);
             bliss_frame(100.0);
-            sdig[t] = shelf_digest();
-            if (bliss_physics_stat(1) > shelf_max_awake) shelf_max_awake = bliss_physics_stat(1);
+            sdig[t] = rack_digest();
+            if (bliss_physics_stat(1) > rack_max_awake) rack_max_awake = bliss_physics_stat(1);
             if (t == 2) for (int k = 0; k < 12; ++k) held_still[k] = g_entities.local(slot[k]);
             if (t > 2)
                 for (int k = 0; k < 12; ++k)
@@ -10426,31 +10426,31 @@ int main(int argc, char** argv) {
                                     g_entities.local(slot[k]).rot.y == held_still[k].rot.y)) neighbours_still = false;
             if (t == 44) floor_y = fp_to_milli(g_entities.world(slot[6]).pos.y);
             if (t == 10) {                                   // mid-carry
-                shelf_snap_len = bliss_snapshot_write();
-                std::memcpy(shelf_snap, g_bsav, u32(shelf_snap_len));
-                shelf_save_len = serialize_world();
-                shelf_save.assign(g_ser.begin(), g_ser.end());
+                rack_snap_len = bliss_snapshot_write();
+                std::memcpy(rack_snap, g_bsav, u32(rack_snap_len));
+                rack_save_len = serialize_world();
+                rack_save.assign(g_ser.begin(), g_ser.end());
             }
         }
         const bool snapped = g_entities.local(slot[6]).pos == slot_pos(6) && world_rb_frozen(slot[6]);
         // the snapshot, resumed against the run
-        std::memcpy(g_bsav, shelf_snap, u32(shelf_snap_len));
-        if (shelf_snap_len <= 0 || !smoke_load(shelf_snap_len)) { std::fprintf(stderr, "shelving: snapshot failed\n"); return 1; }
+        std::memcpy(g_bsav, rack_snap, u32(rack_snap_len));
+        if (rack_snap_len <= 0 || !smoke_load(rack_snap_len)) { std::fprintf(stderr, "racking: snapshot failed\n"); return 1; }
         bool snap_exact = true;
-        for (int t = 11; t < 60; ++t) { shelf_script(t); bliss_frame(100.0); snap_exact = snap_exact && shelf_digest() == sdig[t]; }
+        for (int t = 11; t < 60; ++t) { rack_script(t); bliss_frame(100.0); snap_exact = snap_exact && rack_digest() == sdig[t]; }
         // the save, laid over a freshly built (and frozen) shelf
-        shelf_build();
-        bool save_exact = shelf_save_len > 0 && bliss_deserialize_now(shelf_save.data(), shelf_save_len);
-        for (int t = 11; t < 60 && save_exact; ++t) { shelf_script(t); bliss_frame(100.0); save_exact = shelf_digest() == sdig[t]; }
+        rack_build();
+        bool save_exact = rack_save_len > 0 && bliss_deserialize_now(rack_save.data(), rack_save_len);
+        for (int t = 11; t < 60 && save_exact; ++t) { rack_script(t); bliss_frame(100.0); save_exact = rack_digest() == sdig[t]; }
         const char* swhy = nullptr;
         if (!neighbours_still) swhy = "a frozen neighbour moved";
-        else if (shelf_max_awake > 1) swhy = "thawing one book woke others";
-        else if (floor_y > 200) swhy = "the carried book did not end up on the floor";
+        else if (rack_max_awake > 1) swhy = "thawing one body woke others";
+        else if (floor_y > 200) swhy = "the carried body did not end up on the floor";
         else if (!snapped) swhy = "the snap back did not land exactly on the slot, frozen";
         else if (!snap_exact) swhy = "the snapshot taken mid-carry resumed off the run";
         else if (!save_exact) swhy = "the save taken mid-carry resumed off the run";
         if (swhy) {
-            std::fprintf(stderr, "shelving: %s (max awake %d, floor y %d)\n", swhy, shelf_max_awake, floor_y); return 1;
+            std::fprintf(stderr, "racking: %s (max awake %d, floor y %d)\n", swhy, rack_max_awake, floor_y); return 1;
         }
         // 7. THE BOOKCASE AT 30 Hz, the rate a first-person project runs: the substeps drop to 7
         bliss_set_sim_hz(30);
@@ -10460,13 +10460,13 @@ int main(int argc, char** argv) {
         const int sub30 = bliss_physics_stat(7);
         bool shelved30 = true;
         for (int i = 0; i < 20; ++i) {
-            const Transform& w = g_entities.world(books[i]);
+            const Transform& w = g_entities.world(bodies[i]);
             const Vec3fp up = q_rotate(w.rot, { fp_zero, fp_one, fp_zero });
             if (up.y < M(995) || w.pos.y < M(300) || w.pos.y > M(1000)) shelved30 = false;
         }
         bliss_set_sim_hz(10);
         if (asleep30 < 0 || sub30 != 7 || !shelved30) {
-            std::fprintf(stderr, "advanced at 30 Hz: asleep at %d, %d substeps, books shelved %d\n", asleep30, sub30, shelved30 ? 1 : 0);
+            std::fprintf(stderr, "advanced at 30 Hz: asleep at %d, %d substeps, bodies racked %d\n", asleep30, sub30, shelved30 ? 1 : 0);
             return 1;
         }
         // 8. CONVEX HULLS through the components: a Collider with shape 3000 and a ConvexHull on
@@ -10538,10 +10538,10 @@ int main(int argc, char** argv) {
         }
         // 9. COST through the whole engine path: many books on shelves (start_asleep), twenty of
         //    them knocked loose
-        scene_new("Library");
+        scene_new("Many regions");
         mkbox("Floor", EntityPool::ROOT, 0, -50, 0, 20000, 50, 20000, 0);
-        const int shelves = 10, per = 30;
-        for (int s = 0; s < shelves; ++s) {
+        const int racks = 10, per = 30;
+        for (int s = 0; s < racks; ++s) {
             char nm[24]; std::snprintf(nm, sizeof(nm), "Board %d", s);
             mkbox(nm, EntityPool::ROOT, (s % 5) * 1500 - 3000, 300 + (s / 5) * 600, 0, 600, 10, 150, 0);
             for (int k = 0; k < per; ++k) {
@@ -10577,17 +10577,17 @@ int main(int argc, char** argv) {
         const double af = bliss_now_ms();
         for (int t = 0; t < 20; ++t) bliss_frame(100.0);
         const double frozen_ms = (bliss_now_ms() - af) / 20;
-        std::printf("advanced physics OK: 20 books asleep after %d ticks (%.2f ms/tick settling), replay identical "
+        std::printf("advanced physics OK: 20 bodies asleep after %d ticks (%.2f ms/tick settling), replay identical "
                     "over 200 ticks, snapshot taken with %d of 20 awake resumed hash-exact, save (%d bytes) resumed "
                     "exact; door opened to %d° on its hinge, drawer stopped at %d milli, hold lifted within %d mm, "
-                    "pinned at x=%d by the wall, thrown at %d mm/s, sweep stopped at y=%d; %d books on %d shelves: "
+                    "pinned at x=%d by the wall, thrown at %d mm/s, sweep stopped at y=%d; %d bodies on %d racks: "
                     "%.2f ms/tick avg (%.2f max, %d awake at most), %.3f ms/tick asleep, %.3f ms/tick with all %d "
-                    "frozen; shelving: a thawed book carried out, dropped and snapped back exactly, its 11 neighbours "
+                    "frozen; racking: a thawed body carried out, dropped and snapped back exactly, its 11 neighbours "
                     "bit-still, at most %d body awake, snapshot (%d bytes) and save (%d bytes) mid-carry resumed "
-                    "exact; at 30 Hz %d substeps, the bookcase asleep after %d ticks\n",
+                    "exact; at 30 Hz %d substeps, the rack asleep after %d ticks\n",
                     asleep_at, settle_ms / (asleep_at > 0 ? asleep_at : 1), awake_at_save, sl, max_door_deg, drawer_x, lift_err, pinned_x,
-                    thrown_vx, sweep_y, shelves * per, shelves, lib_ms / lib_ticks, lib_max, lib_awake_max, asleep_ms,
-                    frozen_ms, nfrozen, shelf_max_awake, shelf_snap_len, shelf_save_len, sub30, asleep30);
+                    thrown_vx, sweep_y, racks * per, racks, lib_ms / lib_ticks, lib_max, lib_awake_max, asleep_ms,
+                    frozen_ms, nfrozen, rack_max_awake, rack_snap_len, rack_save_len, sub30, asleep30);
         bliss_set_physics_model(0);
         smoke_scene();
         g_engine.reset_sim();
@@ -11605,7 +11605,7 @@ int main(int argc, char** argv) {
         if (env[12] != 0.f || env[11] != 1.f) { std::fprintf(stderr, "lights: env defaults wrong\n"); return 1; }
         bliss_set_lighting_model(0);
         std::printf("lights OK: culled to the view, sun first, a spot's beam in its record, budget 4 of 6 nearest with stable "
-                    "slots, a still room redraws no cube, one moved crate redraws one, flicker, "
+                    "slots, a still region redraws no cube, one moved crate redraws one, flicker, "
                     "material buckets, the regions' variants packed, a small caster out of reach redraws nothing, "
                     "at most shadow_updates redraws a frame (new maps first), "
                     "reach from the mesh's own bounds\n");
@@ -11786,17 +11786,17 @@ int main(int argc, char** argv) {
     {
         const u32 AN = u32(T_ANIMATOR);
         if (T_ANIMATOR < 0) { std::fprintf(stderr, "anim: no Animator type\n"); return 1; }
-        i32 cat = -1, room = -1;
+        i32 cat = -1, region = -1;
         auto build = [&](bool animate) {
             world_scene_new("anim_probe");
             player_set_viewport(800.f, 600.f, 1.f);
             player_camera_top_down(0.f, 0.f, 10.f, 10.f);
-            room = bliss_object_new(-1);
-            bliss_attach(int(u32(T_REGION)), room);
-            cat = bliss_object_new(room);
+            region = bliss_object_new(-1);
+            bliss_attach(int(u32(T_REGION)), region);
+            cat = bliss_object_new(region);
             bliss_attach(int(u32(T_MESH)), cat);
             g_comps.set_field(u32(T_MESH), cat, 0, i32(g_table.add_str("SK_Probe")));
-            const i32 occ = bliss_object_new(room);
+            const i32 occ = bliss_object_new(region);
             world_region_set_occupant(occ, true);              // somebody is in: the room is awake
             world_scene_finish();
             g_engine.reset_sim();
@@ -11865,18 +11865,18 @@ int main(int argc, char** argv) {
         // a held-dormant room: its animator stands still (and is not drawn, so not listed)
         const float* before = rec();
         const float t0 = before ? before[2] : -1.f;
-        world_region_set_control(room, REGION_DORMANT);
+        world_region_set_control(region, REGION_DORMANT);
         frames(12);
         const auto* A = static_cast<const AnimatorState*>(g_comps.state(AN, cat));
         if (!A || std::fabs(A->rt_time - t0) > 0.02f) {       // at most the frame before the boundary
-            std::fprintf(stderr, "anim: a dormant room's animator moved from %.3f to %.3f\n", double(t0), A ? double(A->rt_time) : -1.0);
+            std::fprintf(stderr, "anim: a dormant region's animator moved from %.3f to %.3f\n", double(t0), A ? double(A->rt_time) : -1.0);
             return 1;
         }
         bliss_render_instances();
-        if (bliss_render_anim_count() != 0) { std::fprintf(stderr, "anim: a dormant room's cat is still listed\n"); return 1; }
-        world_region_set_control(room, REGION_AWAKE);
+        if (bliss_render_anim_count() != 0) { std::fprintf(stderr, "anim: a dormant region's cat is still listed\n"); return 1; }
+        world_region_set_control(region, REGION_AWAKE);
         frames(6);
-        if (!(o = rec()) || o[2] <= t0) { std::fprintf(stderr, "anim: the woken room's animator did not go on\n"); return 1; }
+        if (!(o = rec()) || o[2] <= t0) { std::fprintf(stderr, "anim: the woken region's animator did not go on\n"); return 1; }
         // THROUGH A COMPILED SCENE (.bsb): its string table is the file's compacted one, where ""
         // need not be index 0 - the Animator and the mesh's own material still read by their text
         {
@@ -11899,7 +11899,7 @@ int main(int argc, char** argv) {
         world_scene_new("anim_done");
         world_scene_finish();
         std::printf("anim OK: a clip plays from 0, speed scales it, a 0.2 s crossfade blends from the "
-                    "old clip, restart, a dormant room's animator holds, palettes ride the instance "
+                    "old clip, restart, a dormant region's animator holds, palettes ride the instance "
                     "record, tick hash untouched\n");
     }
 
@@ -11912,41 +11912,41 @@ int main(int argc, char** argv) {
     {
         const u32 AT = u32(T_ATTACH);
         if (T_ATTACH < 0) { std::fprintf(stderr, "attach: no Attach type\n"); return 1; }
-        i32 cat = -1, book = -1, room = -1, room2 = -1;
-        i32 probe = -1, bookm = -1;                       // table indices: taken after each scene reset
+        i32 cat = -1, body = -1, region = -1, region2 = -1;
+        i32 probe = -1, bodym = -1;                       // table indices: taken after each scene reset
         auto build = [&](bool attach) {
             world_scene_new("attach_probe");
             player_set_viewport(800.f, 600.f, 1.f);
             player_camera_top_down(0.f, 0.f, 10.f, 10.f);
-            probe = i32(g_table.add_str("SK_Probe")); bookm = i32(g_table.add_str("book"));
-            room = bliss_object_new(-1);
-            bliss_attach(int(u32(T_REGION)), room);
-            room2 = bliss_object_new(-1);
-            bliss_attach(int(u32(T_REGION)), room2);
-            cat = bliss_object_new(room);
+            probe = i32(g_table.add_str("SK_Probe")); bodym = i32(g_table.add_str("slab"));
+            region = bliss_object_new(-1);
+            bliss_attach(int(u32(T_REGION)), region);
+            region2 = bliss_object_new(-1);
+            bliss_attach(int(u32(T_REGION)), region2);
+            cat = bliss_object_new(region);
             bliss_attach(int(u32(T_MESH)), cat);
             g_comps.set_field(u32(T_MESH), cat, 0, probe);
             g_comps.set_field(u32(T_MESH), cat, 4, 2000);                 // drawn twice its size
             bliss_object_set_pos_milli(cat, 1000, 0, 2000);
             bliss_object_set_rot_milli(cat, 0, 707, 0, 707);               // 90 degrees about +Y
-            book = bliss_object_new(room2);
-            bliss_attach(int(u32(T_MESH)), book);
-            g_comps.set_field(u32(T_MESH), book, 0, bookm);
-            bliss_object_set_pos_milli(book, 10000, 0, 0);
-            for (i32 r : { room, room2 }) { const i32 occ = bliss_object_new(r); world_region_set_occupant(occ, true); }
+            body = bliss_object_new(region2);
+            bliss_attach(int(u32(T_MESH)), body);
+            g_comps.set_field(u32(T_MESH), body, 0, bodym);
+            bliss_object_set_pos_milli(body, 10000, 0, 0);
+            for (i32 r : { region, region2 }) { const i32 occ = bliss_object_new(r); world_region_set_occupant(occ, true); }
             world_scene_finish();
             g_engine.reset_sim();
             if (attach) {
-                game::world_attach(book, cat, "SOCKET_Mouth");
-                game::world_attach_offset(book, 0.f, 0.f, 0.1f, 0.f, 0.f, 90.f);
+                game::world_attach(body, cat, "SOCKET_Mouth");
+                game::world_attach_offset(body, 0.f, 0.f, 0.1f, 0.f, 0.f, 90.f);
             }
         };
         auto frames = [&](int k) { for (int i = 0; i < k; ++i) bliss_frame(16.6667); };
         // the book's drawn instance: the draw command for its mesh (one instance)
-        auto book_inst = [&]() -> const float* {
+        auto body_inst = [&]() -> const float* {
             bliss_render_instances();
             for (int c = 0; c < g_draw_list[0]; ++c)
-                if (g_draw_list[1 + c * 3] == bookm && g_draw_list[3 + c * 3] == 1) return g_instances + usize(g_draw_list[2 + c * 3]) * INSTANCE_FLOATS;
+                if (g_draw_list[1 + c * 3] == bodym && g_draw_list[3 + c * 3] == 1) return g_instances + usize(g_draw_list[2 + c * 3]) * INSTANCE_FLOATS;
             return nullptr;
         };
         auto at = [](const float* o, float x, float y, float z) {
@@ -11966,9 +11966,9 @@ int main(int argc, char** argv) {
         }
         // expected: socket ∘ offset in mesh space = (0, 0.5, -0.2) + Rx90·(0, 0, 0.1) = (0, 0.4, -0.2);
         // ×2, turned 90° about +Y ((x, y, z) -> (z, y, -x)): (-0.4, 0.8, 0); + the cat (1, 0, 2)
-        const float* o = book_inst();
+        const float* o = body_inst();
         if (!at(o, 0.6f, 0.8f, 2.f)) {
-            std::fprintf(stderr, "attach: the book is drawn at %.3f %.3f %.3f, want 0.600 0.800 2.000\n",
+            std::fprintf(stderr, "attach: the body is drawn at %.3f %.3f %.3f, want 0.600 0.800 2.000\n",
                          o ? double(o[0]) : -99.0, o ? double(o[1]) : -99.0, o ? double(o[2]) : -99.0); return 1;
         }
         // its rotation: the cat's (Y 90) · the socket's (X 90) · the offset's (Z 90)
@@ -11976,68 +11976,68 @@ int main(int argc, char** argv) {
             const float s = 0.7071068f, qy[4] = { 0, s, 0, s }, qx[4] = { s, 0, 0, s }, qz[4] = { 0, 0, s, s };
             float t[4], w[4]; aq_mul(qy, qx, t); aq_mul(t, qz, w);
             const float d = std::fabs(o[3] * w[0] + o[4] * w[1] + o[5] * w[2] + o[6] * w[3]);
-            if (d < 0.9995f) { std::fprintf(stderr, "attach: the book's rotation is off (|dot| %.4f)\n", double(d)); return 1; }
+            if (d < 0.9995f) { std::fprintf(stderr, "attach: the body's rotation is off (|dot| %.4f)\n", double(d)); return 1; }
         }
         const float* r = bliss_render_attach_count() == 1 ? bliss_render_attaches() : nullptr;
-        if (!r || r[2] != 0.f || r[10] != -1.f || i32(r[11]) != book || std::fabs(r[5] - 0.1f) > 1e-6f) {
+        if (!r || r[2] != 0.f || r[10] != -1.f || i32(r[11]) != body || std::fabs(r[5] - 0.1f) > 1e-6f) {
             std::fprintf(stderr, "attach: the list says %d: socket %.0f anim %.0f entity %.0f\n", bliss_render_attach_count(),
                          r ? double(r[2]) : -9.0, r ? double(r[10]) : -9.0, r ? double(r[11]) : -9.0); return 1;
         }
         // its own transform is the game's, untouched
         {
-            const Transform bw = g_entities.world(book);
+            const Transform bw = g_entities.world(body);
             if (fp_to_milli(bw.pos.x) != 10000 || fp_to_milli(bw.pos.y) != 0) {
-                std::fprintf(stderr, "attach: the book's own transform moved to %d %d (milli)\n",
+                std::fprintf(stderr, "attach: the body's own transform moved to %d %d (milli)\n",
                              fp_to_milli(bw.pos.x), fp_to_milli(bw.pos.y)); return 1;
             }
         }
         // the cat plays a clip: the record names its pose for the shell
         game::world_anim_play(cat, "walk");
         frames(3);
-        o = book_inst();
+        o = body_inst();
         r = bliss_render_attach_count() == 1 ? bliss_render_attaches() : nullptr;
         if (!r || r[10] != 0.f || bliss_render_anim_count() != 1) {
             std::fprintf(stderr, "attach: with the cat walking the record's anim is %.0f (anims %d)\n",
                          r ? double(r[10]) : -9.0, bliss_render_anim_count()); return 1;
         }
         // a joint by name, and "" (the origin, plus the offset)
-        g_comps.set_field(AT, book, 2, i32(g_table.add_str("head")));
-        game::world_attach_offset(book, 0.f, 0.f, 0.f);
-        o = book_inst();
+        g_comps.set_field(AT, body, 2, i32(g_table.add_str("head")));
+        game::world_attach_offset(body, 0.f, 0.f, 0.f);
+        o = body_inst();
         r = bliss_render_attaches();
         if (!at(o, 1.f, 0.8f, 2.f) || bliss_render_attach_count() != 1 || r[2] != 1.f) {
             std::fprintf(stderr, "attach: at the joint \"head\": %.3f %.3f %.3f k %.0f\n",
                          o ? double(o[0]) : -99.0, o ? double(o[1]) : -99.0, o ? double(o[2]) : -99.0, double(r[2])); return 1;
         }
-        g_comps.set_field(AT, book, 2, i32(g_table.add_str("")));
-        o = book_inst();
+        g_comps.set_field(AT, body, 2, i32(g_table.add_str("")));
+        o = body_inst();
         if (!at(o, 1.f, 0.f, 2.f) || bliss_render_attaches()[2] != -1.f) { std::fprintf(stderr, "attach: \"\" is not the cat's origin\n"); return 1; }
-        g_comps.set_field(AT, book, 2, i32(g_table.add_str("SOCKET_Nowhere")));
-        o = book_inst();
+        g_comps.set_field(AT, body, 2, i32(g_table.add_str("SOCKET_Nowhere")));
+        o = body_inst();
         if (!at(o, 1.f, 0.f, 2.f)) { std::fprintf(stderr, "attach: an unknown socket is not the cat's origin\n"); return 1; }
-        g_comps.set_field(AT, book, 2, i32(g_table.add_str("SOCKET_Mouth")));
-        game::world_attach_offset(book, 0.f, 0.f, 0.1f, 0.f, 0.f, 90.f);
+        g_comps.set_field(AT, body, 2, i32(g_table.add_str("SOCKET_Mouth")));
+        game::world_attach_offset(body, 0.f, 0.f, 0.1f, 0.f, 0.f, 90.f);
         // the cat's room asleep: the cat is not drawn, the book (in its own room) is, at its own place
-        world_region_set_control(room, REGION_DORMANT);
+        world_region_set_control(region, REGION_DORMANT);
         frames(12);
-        o = book_inst();
+        o = body_inst();
         if (!at(o, 10.f, 0.f, 0.f) || bliss_render_attach_count() != 0) {
-            std::fprintf(stderr, "attach: with the cat's room asleep the book is at %.3f %.3f %.3f (%d listed)\n",
+            std::fprintf(stderr, "attach: with the cat's region asleep the body is at %.3f %.3f %.3f (%d listed)\n",
                          o ? double(o[0]) : -99.0, o ? double(o[1]) : -99.0, o ? double(o[2]) : -99.0, bliss_render_attach_count()); return 1;
         }
-        world_region_set_control(room, REGION_AWAKE);
+        world_region_set_control(region, REGION_AWAKE);
         frames(6);
-        if (!at(book_inst(), 0.6f, 0.8f, 2.f)) { std::fprintf(stderr, "attach: the woken cat does not carry the book again\n"); return 1; }
+        if (!at(body_inst(), 0.6f, 0.8f, 2.f)) { std::fprintf(stderr, "attach: the woken cat does not carry the body again\n"); return 1; }
         // through a compiled scene: the target (an entity reference) and the socket name survive,
         // and the socket table (by mesh name, the shell's) outlives the load
         {
             const int nb = bliss_bsb_write();
             if (nb <= 0 || !bliss_bsb_load(nb)) { std::fprintf(stderr, "attach: the scene did not round-trip\n"); return 1; }
             frames(10);
-            bookm = i32(g_table.add_str("book"));               // the loaded table's index
-            o = book_inst();
+            bodym = i32(g_table.add_str("slab"));               // the loaded table's index
+            o = body_inst();
             if (!at(o, 0.6f, 0.8f, 2.f) || bliss_render_attach_count() != 1) {
-                std::fprintf(stderr, "attach: after a .bsb round trip the book is at %.3f %.3f %.3f (%d listed)\n",
+                std::fprintf(stderr, "attach: after a .bsb round trip the body is at %.3f %.3f %.3f (%d listed)\n",
                              o ? double(o[0]) : -99.0, o ? double(o[1]) : -99.0, o ? double(o[2]) : -99.0, bliss_render_attach_count()); return 1;
             }
         }
@@ -12045,9 +12045,9 @@ int main(int argc, char** argv) {
         i32 bk = -1;
         { const float* rr = bliss_render_attaches(); bk = i32(rr[11]); }
         game::world_detach(bk);
-        o = book_inst();
+        o = body_inst();
         if (!at(o, 10.f, 0.f, 0.f) || bliss_render_attach_count() != 0 || game::world_attached_to(bk) != -1) {
-            std::fprintf(stderr, "attach: detached, the book is at %.3f %.3f %.3f\n",
+            std::fprintf(stderr, "attach: detached, the body is at %.3f %.3f %.3f\n",
                          o ? double(o[0]) : -99.0, o ? double(o[1]) : -99.0, o ? double(o[2]) : -99.0); return 1;
         }
         // DETACHED IS GONE (2026-12-03: every book ever held kept its Attach, and the pool filled): ten
@@ -12072,9 +12072,9 @@ int main(int argc, char** argv) {
         bliss_render_mesh_sockets_clear("SK_Probe");
         world_scene_new("attach_done");
         world_scene_finish();
-        std::printf("attach OK: a book at the cat's SOCKET_Mouth (its yaw, scale, the socket's bind, the "
+        std::printf("attach OK: a body at the cat's SOCKET_Mouth (its yaw, scale, the socket's bind, the "
                     "offset), at a joint, at the origin, listed with the cat's pose, its own place when "
-                    "detached or the cat's room sleeps, through a .bsb, tick hash untouched; 10,000 attaches and "
+                    "detached or the cat's region sleeps, through a .bsb, tick hash untouched; 10,000 attaches and "
                     "detaches leave the Attach pool as it was\n");
     }
 
@@ -12427,20 +12427,20 @@ int main(int argc, char** argv) {
         eye_at(0.f);
         const float* o = bliss_render_env();
         if (bliss_render_region_grade() != ma || !near(o[0], a0 * 2.f) || !near(o[2], a2 * 0.5f) || !near(o[3], g0 * 2.f) || !near(o[11], 1.f)) {
-            std::fprintf(stderr, "grade: in room A (grade %d, want %d) the ambient reads %.4f %.4f ground %.4f exposure %.3f\n",
+            std::fprintf(stderr, "grade: in region A (grade %d, want %d) the ambient reads %.4f %.4f ground %.4f exposure %.3f\n",
                          bliss_render_region_grade(), ma, double(o[0]), double(o[2]), double(o[3]), double(o[11])); return 1;
         }
         eye_at(100.f);
         o = bliss_render_env();
         if (bliss_render_region_grade() != mb || !near(o[0], 0.1f) || !near(o[1], 0.05f) || !near(o[2], 0.2f) || !near(o[4], 0.05f) ||
             !near(o[11], 2.f) || !near(o[6], 0.5f) || !near(o[7], 0.f) || !near(o[9], 0.02f)) {
-            std::fprintf(stderr, "grade: in room B the ambient reads %.4f %.4f %.4f exposure %.3f fog %.3f %.3f density %.4f\n",
+            std::fprintf(stderr, "grade: in region B the ambient reads %.4f %.4f %.4f exposure %.3f fog %.3f %.3f density %.4f\n",
                          double(o[0]), double(o[1]), double(o[2]), double(o[11]), double(o[6]), double(o[7]), double(o[9])); return 1;
         }
         eye_at(50.f);                                         // between the rooms: the scene's grade
         o = bliss_render_env();
         if (bliss_render_region_grade() != ms || !near(o[0], a0) || !near(o[11], 0.5f) || !near(o[9], 0.f)) {
-            std::fprintf(stderr, "grade: in no room (grade %d, want the scene's %d) exposure %.3f ambient %.4f\n",
+            std::fprintf(stderr, "grade: in no region (grade %d, want the scene's %d) exposure %.3f ambient %.4f\n",
                          bliss_render_region_grade(), ms, double(o[11]), double(o[0])); return 1;
         }
         g_comps.set_field(MD, ms, 0, 0);                       // the scene's grade off: none
@@ -12451,13 +12451,13 @@ int main(int argc, char** argv) {
         eye_at(0.f);
         o = bliss_render_env();
         if (o[20] != 1.f || bliss_render_region_grade() != ma || !near(o[0], 0.42f * 2.f) || !near(o[2], 0.52f * 0.5f) || !near(o[11], 1.5f)) {
-            std::fprintf(stderr, "grade: under an Atmosphere, room A reads ambient %.4f %.4f exposure %.3f (atmo %.0f)\n",
+            std::fprintf(stderr, "grade: under an Atmosphere, region A reads ambient %.4f %.4f exposure %.3f (atmo %.0f)\n",
                          double(o[0]), double(o[2]), double(o[11]), double(o[20])); return 1;
         }
         eye_at(100.f);
         o = bliss_render_env();
         if (!near(o[0], 0.1f) || !near(o[11], 3.f)) {
-            std::fprintf(stderr, "grade: under an Atmosphere, room B reads ambient %.4f exposure %.3f\n", double(o[0]), double(o[11])); return 1;
+            std::fprintf(stderr, "grade: under an Atmosphere, region B reads ambient %.4f exposure %.3f\n", double(o[0]), double(o[11])); return 1;
         }
         // ITS OLD NAME (ComponentTypeDef::was): a .bsb and a save written when the type was called "RoomMood" load as
         // they did, and what is written now has the new name
@@ -12826,27 +12826,27 @@ int main(int argc, char** argv) {
     {
         static std::unordered_map<i32, std::string> keys;
         auto key_fn = [](int e) -> const char* { const auto f = keys.find(i32(e)); return f == keys.end() ? "" : f->second.c_str(); };
-        struct Shelf { std::vector<i32> books; i32 slot0 = -1, slot1 = -1; };
+        struct Rack { std::vector<i32> bodies; i32 slot0 = -1, slot1 = -1; };
         auto name_of = [](i32 e, const char* n) { g_entities.set_name_idx(e, g_table.add_str(n)); };
         auto build = [&](const std::vector<std::string>& order) {
-            Shelf b;
+            Rack b;
             keys.clear();
             scene_new("Key Scene");
-            const i32 shelf = g_entities.create(EntityPool::ROOT);
-            name_of(shelf, "Shelf");
+            const i32 rack = g_entities.create(EntityPool::ROOT);
+            name_of(rack, "Rack");
             for (const std::string& k : order) {
-                const i32 e = g_entities.create(shelf);
-                name_of(e, "Book");
+                const i32 e = g_entities.create(rack);
+                name_of(e, "Body");
                 if (!k.empty()) keys[e] = k;
-                b.books.push_back(e);
+                b.bodies.push_back(e);
             }
-            b.slot0 = g_entities.create(shelf); name_of(b.slot0, "Slot");
-            b.slot1 = g_entities.create(shelf); name_of(b.slot1, "Slot");
+            b.slot0 = g_entities.create(rack); name_of(b.slot0, "Slot");
+            b.slot1 = g_entities.create(rack); name_of(b.slot1, "Slot");
             scene_finish();
             g_engine.reset_sim();
             return b;
         };
-        auto key_at = [&](const Shelf& b, const char* k) -> i32 { for (i32 e : b.books) { const auto f = keys.find(e); if (f != keys.end() && f->second == k) return e; } return -1; };
+        auto key_at = [&](const Rack& b, const char* k) -> i32 { for (i32 e : b.bodies) { const auto f = keys.find(e); if (f != keys.end() && f->second == k) return e; } return -1; };
         auto save = [](std::vector<u8>& out) { const int n = serialize_world(); out.assign(g_ser.begin(), g_ser.begin() + (n > 0 ? n : 0)); return n; };
         auto fmt_of = [](const std::vector<u8>& v) { SerData D; return ser_parse(v.data(), u32(v.size()), D) ? int(D.format) : -1; };   // (a save is packed: read it)
         const char* why = nullptr;
@@ -12854,50 +12854,50 @@ int main(int argc, char** argv) {
         const auto game_key_fn = g_uid_key_fn;
         // 1. no key function: the old ids
         game::world_set_uid_key_fn(nullptr);
-        Shelf a = build({ "a", "b", "c" });
-        const u64 named_books[3] = { g_entities.uid(a.books[0]), g_entities.uid(a.books[1]), g_entities.uid(a.books[2]) };
+        Rack a = build({ "a", "b", "c" });
+        const u64 named_bodies[3] = { g_entities.uid(a.bodies[0]), g_entities.uid(a.bodies[1]), g_entities.uid(a.bodies[2]) };
         const u64 slot_uids[2] = { g_entities.uid(a.slot0), g_entities.uid(a.slot1) };
         // 2. keyed: the books' ids are their keys', the slots' unchanged
         game::world_set_uid_key_fn(key_fn);
-        Shelf k = build({ "a", "b", "c" });
+        Rack k = build({ "a", "b", "c" });
         if (g_entities.uid(k.slot0) != slot_uids[0] || g_entities.uid(k.slot1) != slot_uids[1]) why = "an unkeyed sibling's id changed with keys on";
-        else if (g_entities.uid(k.books[0]) == named_books[0] || g_entities.uid(k.books[1]) == named_books[1]) why = "a keyed book kept its name-and-count id";
+        else if (g_entities.uid(k.bodies[0]) == named_bodies[0] || g_entities.uid(k.bodies[1]) == named_bodies[1]) why = "a keyed body kept its name-and-count id";
         // 3. a key two siblings share: both fall back
-        Shelf d = build({ "a", "dup", "dup" });
-        if (!why && (g_entities.uid(d.books[1]) != named_books[1] || g_entities.uid(d.books[2]) != named_books[2] || g_entities.uid(d.books[0]) == named_books[0]))
+        Rack d = build({ "a", "dup", "dup" });
+        if (!why && (g_entities.uid(d.bodies[1]) != named_bodies[1] || g_entities.uid(d.bodies[2]) != named_bodies[2] || g_entities.uid(d.bodies[0]) == named_bodies[0]))
             why = "a shared key did not fall back to the name and count for both (or the unique one did)";
         // 4. a keyed save across a reorder: b found by its key; an unkeyed sibling's record not handed to a keyed one
         static std::vector<u8> kb;
-        Shelf r1 = build({ "a", "", "b" });
+        Rack r1 = build({ "a", "", "b" });
         g_entities.local(key_at(r1, "b")).pos.x = fp::from_int(5);
-        g_entities.local(r1.books[1]).pos.x = fp::from_int(9);                 // the unkeyed Book (count 1)
+        g_entities.local(r1.bodies[1]).pos.x = fp::from_int(9);                 // the unkeyed Book (count 1)
         g_entities.update_world();
         if (!why && (save(kb) <= 0 || fmt_of(kb) != 2)) why = "a world saved with a key function is not format 2";
         // reordered: keyed "a" (no record of its own) now sits at count 1, where the unkeyed Book's record was made
-        Shelf r2 = build({ "", "a", "b" });
+        Rack r2 = build({ "", "a", "b" });
         if (!why && !bliss_deserialize_now(kb.data(), int(kb.size()))) why = "the keyed save did not load";
-        if (!why && g_entities.local(key_at(r2, "b")).pos.x != fp::from_int(5)) why = "the keyed save did not find book b after a reorder";
+        if (!why && g_entities.local(key_at(r2, "b")).pos.x != fp::from_int(5)) why = "the keyed save did not find body b after a reorder";
         if (!why && (g_entities.local(key_at(r2, "a")).pos.x == fp::from_int(9) || g_entities.local(key_at(r2, "b")).pos.x == fp::from_int(9)))
-            why = "an unkeyed sibling's record was handed to a keyed book (the legacy ids applied to a keyed save)";
+            why = "an unkeyed sibling's record was handed to a keyed body (the legacy ids applied to a keyed save)";
         // 5. a save from before the keys (format 1), with a reference: slot1 re-parented under book b
         static std::vector<u8> lb;
         game::world_set_uid_key_fn(nullptr);
-        Shelf l1 = build({ "a", "b", "c" });
-        g_entities.local(l1.books[1]).pos.x = fp::from_int(7);
-        if (!why && bliss_object_reparent(l1.slot1, l1.books[1]) != 1) why = "the legacy setup's re-parent was refused";
+        Rack l1 = build({ "a", "b", "c" });
+        g_entities.local(l1.bodies[1]).pos.x = fp::from_int(7);
+        if (!why && bliss_object_reparent(l1.slot1, l1.bodies[1]) != 1) why = "the legacy setup's re-parent was refused";
         g_entities.update_world();
         if (!why && (save(lb) <= 0 || fmt_of(lb) != 1)) why = "a world saved with no key function is not format 1";
         game::world_set_uid_key_fn(key_fn);
-        Shelf l2 = build({ "a", "b", "c" });
+        Rack l2 = build({ "a", "b", "c" });
         if (!why && !bliss_deserialize_now(lb.data(), int(lb.size()))) why = "the pre-key save did not load with keys on";
-        if (!why && g_entities.local(key_at(l2, "b")).pos.x != fp::from_int(7)) why = "the pre-key save did not find book b by its old id";
-        if (!why && g_entities.parent(l2.slot1) != key_at(l2, "b")) why = "the pre-key save's reference (slot1's parent, book b) did not resolve";
+        if (!why && g_entities.local(key_at(l2, "b")).pos.x != fp::from_int(7)) why = "the pre-key save did not find body b by its old id";
+        if (!why && g_entities.parent(l2.slot1) != key_at(l2, "b")) why = "the pre-key save's reference (slot1's parent, body b) did not resolve";
         game::world_set_uid_key_fn(game_key_fn);
         keys.clear();
         if (why) { std::fprintf(stderr, "uid keys: %s\n", why); return 1; }
-        std::printf("uid keys OK: a keyed book's id is its key's, an unkeyed sibling's unchanged, a shared key falls back for both; "
-                    "a keyed save (format 2) finds each book across a reorder and gives no keyed book an unkeyed one's record; "
-                    "a pre-key save (format 1) finds the books and its references\n");
+        std::printf("uid keys OK: a keyed body's id is its key's, an unkeyed sibling's unchanged, a shared key falls back for both; "
+                    "a keyed save (format 2) finds each body across a reorder and gives no keyed body an unkeyed one's record; "
+                    "a pre-key save (format 1) finds the bodies and its references\n");
         smoke_scene();
     }
 
@@ -13070,8 +13070,8 @@ int main(int argc, char** argv) {
         // ROOMS: small scenes loaded and unloaded BESIDE the base, by game code, inside ticks —
         // "one scene, many rooms". In a session each request holds the peer's next tick until
         // its shell has performed it, so every peer applies it between the same two ticks.
-        static const char* const ROOMS[3] = { "room_a", "room_b", "room_c" };
-        static std::vector<u8> room_bytes[3];
+        static const char* const REGIONS[3] = { "region_a", "region_b", "region_c" };
+        static std::vector<u8> region_bytes[3];
         struct NetSmoke {
             static i32 find_named(const char* nm) {
                 for (u32 e = 0; e < g_entities.high_index(); ++e)
@@ -13080,8 +13080,8 @@ int main(int argc, char** argv) {
             }
             static void cmd(int op, int e, int a, int b, int c, int, int, int, int) {
                 if (op == 230 && g_entities.alive(e)) game::world_set_pos_milli(e, a, b, c);
-                if (op == 231 && a >= 0 && a < 3) game::world_scene_load(ROOMS[a]);     // in a tick, every peer
-                if (op == 232 && a >= 0 && a < 3) game::world_scene_unload(ROOMS[a]);
+                if (op == 231 && a >= 0 && a < 3) game::world_scene_load(REGIONS[a]);     // in a tick, every peer
+                if (op == 232 && a >= 0 && a < 3) game::world_scene_unload(REGIONS[a]);
             }
             // what a game does at a join: an avatar, made INSIDE the tick, so its id is the same
             // on every peer; at a leave, the same avatar found by name and removed
@@ -13105,10 +13105,10 @@ int main(int argc, char** argv) {
 
         g_mover_count = 0;                     // nothing moves but what the commands move
         for (int r = 0; r < 3; ++r) {          // each room: four hashed objects of its own
-            scene_new(ROOMS[r]);
+            scene_new(REGIONS[r]);
             for (int k = 0; k < 4; ++k) {
                 const i32 e = g_entities.create(EntityPool::ROOT);
-                char nm[32]; std::snprintf(nm, sizeof(nm), "%s thing %d", ROOMS[r], k);
+                char nm[32]; std::snprintf(nm, sizeof(nm), "%s thing %d", REGIONS[r], k);
                 g_entities.set_name_idx(e, g_table.add_str(nm));
                 g_entities.local(e).pos = { fp::from_int(100 + r * 20 + k * 3), fp_zero, fp::from_int(50) };
                 g_comps.attach(u32(T_COLLIDER), e);
@@ -13116,8 +13116,8 @@ int main(int argc, char** argv) {
             }
             scene_finish();
             const int n = bliss_bsb_write();
-            if (n <= 0) { std::fprintf(stderr, "drop-in: room bsb write failed\n"); return 1; }
-            room_bytes[r].assign(g_bsb, g_bsb + n);
+            if (n <= 0) { std::fprintf(stderr, "drop-in: region bsb write failed\n"); return 1; }
+            region_bytes[r].assign(g_bsb, g_bsb + n);
         }
         // THE HARNESS IS THE SHELL: take the scene requests the frame left, perform them, settle.
         auto shell_drain = [&]() {
@@ -13130,16 +13130,16 @@ int main(int argc, char** argv) {
             bliss_scene_request_clear();
             for (int i = 0; i < n && i < 8; ++i) {
                 if (ops[i] == SCENE_REQ_UNLOAD) { bliss_scene_unload(names[i]); continue; }
-                for (int r = 0; r < 3; ++r) if (!std::strcmp(names[i], ROOMS[r])) {
-                    std::memcpy(g_bsb, room_bytes[r].data(), room_bytes[r].size());
-                    bliss_bsb_load_additive(int(room_bytes[r].size()), names[i]);
+                for (int r = 0; r < 3; ++r) if (!std::strcmp(names[i], REGIONS[r])) {
+                    std::memcpy(g_bsb, region_bytes[r].data(), region_bytes[r].size());
+                    bliss_bsb_load_additive(int(region_bytes[r].size()), names[i]);
                 }
             }
             bliss_scene_requests_settled();
         };
-        auto rooms_are = [&](bool a, bool b, bool c) {
-            return game::world_scene_loaded("room_a") == a && game::world_scene_loaded("room_b") == b &&
-                   game::world_scene_loaded("room_c") == c;
+        auto regions_are = [&](bool a, bool b, bool c) {
+            return game::world_scene_loaded("region_a") == a && game::world_scene_loaded("region_b") == b &&
+                   game::world_scene_loaded("region_c") == c;
         };
         scene_new("Drop-in");
         i32 props[12];
@@ -13186,14 +13186,14 @@ int main(int argc, char** argv) {
             // …and a room asked for OUTSIDE a tick, during a session, is refused (only this peer
             // asked: it would be a different world here than everywhere else)
             if (f == 40) {
-                game::world_scene_load("room_c");
+                game::world_scene_load("region_c");
                 if (bliss_scene_request_count() != 0 || bliss_net_scene_hold()) {
                     std::fprintf(stderr, "drop-in: a scene load from outside the sim was taken in a session\n"); return 1;
                 }
             }
             // a joiner connects once both rooms are in: its package, then the stream. Never
             // mid-request (the write refuses, and is tried again next frame).
-            if (f >= 60 && join_pkg.empty() && rooms_are(true, true, false)) {
+            if (f >= 60 && join_pkg.empty() && regions_are(true, true, false)) {
                 const int n = bliss_net_package_write(3, 0);
                 if (n > 0) {
                     join_pkg.assign(bliss_net_package_ptr(), bliss_net_package_ptr() + n);
@@ -13224,10 +13224,10 @@ int main(int argc, char** argv) {
             bliss_net_out_clear();
             if (f > 20000) { std::fprintf(stderr, "drop-in: the host stalled at tick %llu\n", (unsigned long long)g_engine.current_tick()); return 1; }
         }
-        if (join_pkg.empty() || !rooms_are(false, true, true)) {
-            std::fprintf(stderr, "drop-in: host rooms (joined %d; a %d b %d c %d)\n", int(!join_pkg.empty()),
-                         int(game::world_scene_loaded("room_a")), int(game::world_scene_loaded("room_b")),
-                         int(game::world_scene_loaded("room_c"))); return 1;
+        if (join_pkg.empty() || !regions_are(false, true, true)) {
+            std::fprintf(stderr, "drop-in: host regions (joined %d; a %d b %d c %d)\n", int(!join_pkg.empty()),
+                         int(game::world_scene_loaded("region_a")), int(game::world_scene_loaded("region_b")),
+                         int(game::world_scene_loaded("region_c"))); return 1;
         }
         if (admits != 2 || ns_joins != 2 || ns_leaves != 2 || bliss_net_generation(1) != 2 ||
             bliss_net_member(1) || NetSmoke::find_named("Avatar 1") >= 0) {
@@ -13249,8 +13249,8 @@ int main(int argc, char** argv) {
         // a pause holds only alone, and a joiner never is: its hold is refused (it would stall every peer)
         game::world_set_sim_paused(true);
         if (game::world_sim_paused()) { std::fprintf(stderr, "drop-in: a joiner held the session's sim\n"); return 1; }
-        if (!rooms_are(true, true, false)) {   // the snapshot carried the rooms and their registry
-            std::fprintf(stderr, "drop-in: the joiner did not arrive with the host's two rooms\n"); return 1;
+        if (!regions_are(true, true, false)) {   // the snapshot carried the rooms and their registry
+            std::fprintf(stderr, "drop-in: the joiner did not arrive with the host's two regions\n"); return 1;
         }
         if (game::world_file_write("saves/slot1.bin", reinterpret_cast<const unsigned char*>("x"), 1)) {
             std::fprintf(stderr, "drop-in: a joiner wrote a save over the host's world\n"); return 1;
@@ -13329,8 +13329,8 @@ int main(int argc, char** argv) {
         }
         std::printf("drop-in audio OK: %u catch-up frames queued no one-shot from a catch-up tick (%u skipped "
                     "as the past; %u from live-pace ticks), %u played once live\n", burst_frames, skipped, burst_clips, live_clips);
-        if (!rooms_are(false, true, true)) {
-            std::fprintf(stderr, "drop-in: the joiner's rooms differ from the host's\n"); return 1;
+        if (!regions_are(false, true, true)) {
+            std::fprintf(stderr, "drop-in: the joiner's regions differ from the host's\n"); return 1;
         }
         if (g_state_hash != host_end_hash || !first_bad || !resynced || ns_joins != 2 || ns_leaves != 2) {
             std::fprintf(stderr, "drop-in: joiner ended %016llx, host %016llx (bad from %llu, resynced %d, joins %d, leaves %d)\n",
@@ -13348,7 +13348,7 @@ int main(int argc, char** argv) {
         }
         game::world_file_delete("saves/smoke_net.bin");
         std::printf("drop-in OK: joined at tick %llu (%zu KB package), replayed %llu ticks in %d frames "
-                    "(host took %d), %u hashes equal, joined with 2 rooms loaded then a 3rd loaded and "
+                    "(host took %d), %u hashes equal, joined with 2 regions loaded then a 3rd loaded and "
                     "the 1st unloaded, avatars spawned/removed twice, corrupted world resynced at %llu, "
                     "joiner saves refused\n",
                     (unsigned long long)join_base, join_pkg.size() / 1024,
@@ -13707,7 +13707,7 @@ int main(int argc, char** argv) {
     {
         using namespace game;
         bliss_set_physics_model(1);
-        static i32 xbooks[16];
+        static i32 xbodies[16];
         static int x_visits = 0;
         struct XJoin {
             static i32 box(const char* nm, i32 x, i32 y, i32 z, int hx, int hy, int hz) {
@@ -13755,28 +13755,28 @@ int main(int argc, char** argv) {
         game_register_cmd_range(234, 235, &XJoin::cmd);
         game_register_peer_hook(&XJoin::peer);
 
-        scene_new("Late bookcase");
+        scene_new("Late rack");
         XJoin::box("Floor", 0, -50, 0, 2000, 50, 2000);
-        XJoin::box("Shelf", 0, 300, 0, 500, 10, 150);
+        XJoin::box("Rack", 0, 300, 0, 500, 10, 150);
         XJoin::box("Side L", -510, 500, 0, 10, 500, 150);
         XJoin::box("Side R", 510, 500, 0, 10, 500, 150);
         XJoin::box("Back", 0, 500, -160, 520, 500, 10);
         {
             Pcg32 rng; rng.seed(91, 7);
             for (int k = 0; k < 16; ++k) {
-                char nm[24]; std::snprintf(nm, sizeof(nm), "Late book %d", k);
+                char nm[24]; std::snprintf(nm, sizeof(nm), "Late body %d", k);
                 // one draw a statement (argument order is unspecified: decisions.md)
                 const int x = -400 + (k % 8) * 100 + int(rng.next_bounded(21)) - 10;
                 const int y = 450 + (k / 8) * 260 + int(rng.next_bounded(41));
                 const int mass = 350 + int(rng.next_bounded(300));
-                xbooks[k] = XJoin::box(nm, x, y, 0, 30, 110, 80);    // dropped onto the shelf, a row on a row
-                g_comps.attach(u32(T_RIGIDBODY), xbooks[k]);
-                g_comps.set_field(u32(T_RIGIDBODY), xbooks[k], 0, mass);
+                xbodies[k] = XJoin::box(nm, x, y, 0, 30, 110, 80);    // dropped onto the shelf, a row on a row
+                g_comps.attach(u32(T_RIGIDBODY), xbodies[k]);
+                g_comps.set_field(u32(T_RIGIDBODY), xbodies[k], 0, mass);
             }
         }
         scene_finish();
         g_engine.reset_sim();
-        auto awake = [&]() { int n = 0; for (int k = 0; k < 16; ++k) n += world_rb_asleep(xbooks[k]) ? 0 : 1; return n; };
+        auto awake = [&]() { int n = 0; for (int k = 0; k < 16; ++k) n += world_rb_asleep(xbodies[k]) ? 0 : 1; return n; };
         for (int f = 0; f < 8; ++f) bliss_frame(16.6667);     // a tick in: everything falling
 
         bliss_set_net_input_delay(2);
@@ -13802,7 +13802,7 @@ int main(int argc, char** argv) {
             if (f == 34) bliss_net_drop(1);                            // ...its peer vanishes, the body stays
             if (f > 40 && f % 23 == 0) {
                 const int k = (f / 23) % 16;
-                bliss_cmd_game(234, xbooks[k], (k % 3 - 1) * 400, 300, 0, 0);
+                bliss_cmd_game(234, xbodies[k], (k % 3 - 1) * 400, 300, 0, 0);
             }
             const u64 before = g_engine.current_tick();
             bliss_frame(16.6667);
@@ -13835,7 +13835,7 @@ int main(int argc, char** argv) {
         }
         const int awake_joiner = awake();
         if (awake_joiner != awake_at_join) {
-            std::fprintf(stderr, "late join x physics: the joiner arrived with %d books awake, the host had %d\n",
+            std::fprintf(stderr, "late join x physics: the joiner arrived with %d bodies awake, the host had %d\n",
                          awake_joiner, awake_at_join); return 1;
         }
         size_t next = 0;
@@ -13871,8 +13871,8 @@ int main(int argc, char** argv) {
         }
         bliss_net_stop();
         bliss_set_physics_model(0);
-        std::printf("late join x advanced physics OK: joined at tick %llu with %d of 16 books still settling "
-                    "(%zu KB package), a peer's rigid hull visitor dropped on them and books poked by command, "
+        std::printf("late join x advanced physics OK: joined at tick %llu with %d of 16 bodies still settling "
+                    "(%zu KB package), a peer's rigid hull visitor dropped on them and bodies poked by command, "
                     "%u joiner tick hashes equal the host's, final world identical\n",
                     (unsigned long long)base, awake_at_join, pkg.size() / 1024, compared);
         smoke_scene();
@@ -13888,8 +13888,8 @@ int main(int argc, char** argv) {
     // back C -> B. The joiner must hash like the host at every tick and end on the host's world.
     {
         using namespace game;
-        static i32 rm_region[3], rm_clock[3], rm_door[4], rm_book = -1, rm_cat = -1;
-        struct Rooms {
+        static i32 rm_region[3], rm_clock[3], rm_door[4], rm_body = -1, rm_cat = -1;
+        struct Regions {
             static i32 obj(const char* nm, i32 parent, int xm, int ym, int zm) {
                 const i32 e = g_entities.create(parent);
                 g_entities.set_name_idx(e, g_table.add_str(nm));
@@ -13930,59 +13930,59 @@ int main(int argc, char** argv) {
             }
         };
         for (int r = 0; r < 3; ++r) rm_region[r] = rm_clock[r] = -1;
-        game_register_sim_tick(&Rooms::tick);
+        game_register_sim_tick(&Regions::tick);
 
-        scene_new("Rooms");
-        static const char* const RN[3] = { "Room A", "Room B", "Room C" };
+        scene_new("Regions");
+        static const char* const RN[3] = { "Region A", "Region B", "Region C" };
         for (int r = 0; r < 3; ++r) {
-            rm_region[r] = Rooms::obj(RN[r], EntityPool::ROOT, r * 250000, 0, 0);
+            rm_region[r] = Regions::obj(RN[r], EntityPool::ROOT, r * 250000, 0, 0);
             g_comps.attach(u32(T_REGION), rm_region[r]);
             g_comps.set_field(u32(T_REGION), rm_region[r], 4, 12000);   // a 24 x 10 x 24 m room
             g_comps.set_field(u32(T_REGION), rm_region[r], 6, 12000);
             char nm[24]; std::snprintf(nm, sizeof(nm), "Clock %c", 'A' + r);
-            rm_clock[r] = Rooms::obj(nm, rm_region[r], 0, 3000, 0);
+            rm_clock[r] = Regions::obj(nm, rm_region[r], 0, 3000, 0);
             // each room's acoustics: A parametric, B a longer tail, C an authored impulse
             g_comps.attach(u32(T_REVERB), rm_region[r]);
             g_comps.set_field(u32(T_REVERB), rm_region[r], 2, 800 + r * 1200);
             if (r == 2) g_comps.set_field(u32(T_REVERB), rm_region[r], 0, i32(g_table.add_str("ir_vault")));
         }
         // a carrel inside A with its own (smaller) zone: it wins where it holds the ears
-        const i32 carrel = Rooms::obj("Carrel", rm_region[0], -8000, 1500, -8000);
+        const i32 carrel = Regions::obj("Carrel", rm_region[0], -8000, 1500, -8000);
         g_comps.attach(u32(T_REVERB), carrel);
         g_comps.set_field(u32(T_REVERB), carrel, 5, 1500); g_comps.set_field(u32(T_REVERB), carrel, 6, 1500);
         g_comps.set_field(u32(T_REVERB), carrel, 7, 1500);
         // doors on each room's +Z wall, facing in (-Z): A<->B, B<->C
-        rm_door[0] = Rooms::obj("Door A to B", rm_region[0], 0, 0, 11000);
-        rm_door[1] = Rooms::obj("Door B to A", rm_region[1], 0, 0, 11000);
-        rm_door[2] = Rooms::obj("Door B to C", rm_region[1], 6000, 0, 11000);
-        rm_door[3] = Rooms::obj("Door C to B", rm_region[2], 0, 0, 11000);
+        rm_door[0] = Regions::obj("Door A to B", rm_region[0], 0, 0, 11000);
+        rm_door[1] = Regions::obj("Door B to A", rm_region[1], 0, 0, 11000);
+        rm_door[2] = Regions::obj("Door B to C", rm_region[1], 6000, 0, 11000);
+        rm_door[3] = Regions::obj("Door C to B", rm_region[2], 0, 0, 11000);
         const int pair[4] = { 1, 0, 3, 2 };
         for (int d = 0; d < 4; ++d) {
             g_comps.attach(u32(T_PORTAL), rm_door[d]);
             g_comps.set_field(u32(T_PORTAL), rm_door[d], 0, rm_door[pair[d]]);
         }
-        const i32 host = Rooms::obj("Host", EntityPool::ROOT, 0, 1600, 0);
+        const i32 host = Regions::obj("Host", EntityPool::ROOT, 0, 1600, 0);
         g_comps.attach(u32(T_OCCUPANT), host);
         g_comps.attach(u32(T_LISTENER), host);
         // the host's cat, 4 m off: it walks to the host, then comes through the door with it
-        rm_cat = Rooms::obj("Pet", EntityPool::ROOT, 3000, 300, 3000);
+        rm_cat = Regions::obj("Pet", EntityPool::ROOT, 3000, 300, 3000);
         world_set_follower(rm_cat, host);
-        rm_book = Rooms::obj("Book", rm_region[0], 2000, 1000, 3000);
-        const i32 avatar = Rooms::obj("Player 2", EntityPool::ROOT, 250000, 1600, 0);
+        rm_body = Regions::obj("Body", rm_region[0], 2000, 1000, 3000);
+        const i32 avatar = Regions::obj("Player 2", EntityPool::ROOT, 250000, 1600, 0);
         world_region_set_occupant(avatar, true);
         scene_finish();
         g_engine.reset_sim();
         auto awake = [&](int r) { return world_region_awake(rm_region[r]); };
         auto clock = [&](int r) { return world_get_pos_milli(rm_clock[r], 0); };
-        auto rooms_now = [&]() { return (awake(0) ? 1 : 0) | (awake(1) ? 2 : 0) | (awake(2) ? 4 : 0); };
+        auto regions_now = [&]() { return (awake(0) ? 1 : 0) | (awake(1) ? 2 : 0) | (awake(2) ? 4 : 0); };
         for (int f = 0; f < 20; ++f) bliss_frame(16.6667);
-        if (rooms_now() != 3 || clock(2) != 0 || clock(0) <= 0 || clock(1) <= 0) {
-            std::fprintf(stderr, "rooms: A and B should be awake, C not (rooms %d, clocks %d %d %d)\n",
-                         rooms_now(), clock(0), clock(1), clock(2)); return 1;
+        if (regions_now() != 3 || clock(2) != 0 || clock(0) <= 0 || clock(1) <= 0) {
+            std::fprintf(stderr, "regions: A and B should be awake, C not (regions %d, clocks %d %d %d)\n",
+                         regions_now(), clock(0), clock(1), clock(2)); return 1;
         }
         // the ears pick their room's zone, and a smaller zone inside it where it holds them
         if (bliss_audio_listener_region() != rm_region[0] || bliss_audio_reverb_zone() != rm_region[0]) {
-            std::fprintf(stderr, "rooms: listener region %d zone %d, want room A %d\n",
+            std::fprintf(stderr, "regions: listener region %d zone %d, want region A %d\n",
                          bliss_audio_listener_region(), bliss_audio_reverb_zone(), rm_region[0]); return 1;
         }
         world_set_world_pos_milli(host, -8000, 1600, -8000);
@@ -13990,13 +13990,13 @@ int main(int argc, char** argv) {
         const bool carrel_ok = bliss_audio_reverb_zone() == carrel;
         world_set_world_pos_milli(host, 0, 1600, 0);
         g_entities.update_world();
-        if (!carrel_ok) { std::fprintf(stderr, "rooms: the carrel's zone did not win inside it\n"); return 1; }
+        if (!carrel_ok) { std::fprintf(stderr, "regions: the carrel's zone did not win inside it\n"); return 1; }
 
         bliss_set_net_input_delay(2);
-        if (!bliss_net_host(0)) { std::fprintf(stderr, "rooms: hosting failed\n"); return 1; }
+        if (!bliss_net_host(0)) { std::fprintf(stderr, "regions: hosting failed\n"); return 1; }
         static std::vector<std::vector<u8>> rsent;
-        static u64 rhash[4096], rrooms[4096];
-        std::memset(rhash, 0, sizeof(rhash)); std::memset(rrooms, 0, sizeof(rrooms));
+        static u64 rhash[4096], rregions[4096];
+        std::memset(rhash, 0, sizeof(rhash)); std::memset(rregions, 0, sizeof(rregions));
         std::vector<u8> pkg;
         u64 base = 0, peer_through = 0, host_through = 0, back_through = 0;
         i32 clock_b_at_join = -1;
@@ -14024,24 +14024,24 @@ int main(int argc, char** argv) {
                 dormant_checked = bliss_audio_dormant_skipped() == dormant_before + 1;
             }
             // the host carries the book A -> B
-            if (f == 90) { const int carried[1] = { rm_book }; world_cmd_portal(host, rm_door[0], carried, 1); }
+            if (f == 90) { const int carried[1] = { rm_body }; world_cmd_portal(host, rm_door[0], carried, 1); }
             // and the peer comes back C -> B
             if (f == 140) world_cmd_portal(avatar, rm_door[3]);
             const u64 before = g_engine.current_tick();
-            const int was = rooms_now();
+            const int was = regions_now();
             bliss_frame(16.6667);
             for (u64 t = before + 1; t <= g_engine.current_tick(); ++t) { rhash[t % 4096] = g_hash_ring_val[t % 64]; }
-            rrooms[g_engine.current_tick() % 4096] = u64(rooms_now());
-            if (was != rooms_now()) {
-                if (!peer_through && rooms_now() == (1 | 4)) peer_through = g_engine.current_tick();
-                if (!host_through && peer_through && rooms_now() == (2 | 4)) host_through = g_engine.current_tick();
-                if (!back_through && host_through && rooms_now() == 2) back_through = g_engine.current_tick();
+            rregions[g_engine.current_tick() % 4096] = u64(regions_now());
+            if (was != regions_now()) {
+                if (!peer_through && regions_now() == (1 | 4)) peer_through = g_engine.current_tick();
+                if (!host_through && peer_through && regions_now() == (2 | 4)) host_through = g_engine.current_tick();
+                if (!back_through && host_through && regions_now() == 2) back_through = g_engine.current_tick();
             }
             if (!pkg.empty())
                 for (int i = 0; i < bliss_net_out_count(); ++i)
                     rsent.emplace_back(bliss_net_out_ptr(i), bliss_net_out_ptr(i) + bliss_net_out_len(i));
             bliss_net_out_clear();
-            if (f > 5000) { std::fprintf(stderr, "rooms: the host stalled\n"); return 1; }
+            if (f > 5000) { std::fprintf(stderr, "regions: the host stalled\n"); return 1; }
         }
         // where things are: the peer arrived 1.6 m in front of C's door, at its height above B's
         // door, facing into C; the book went with the host and now belongs to room B
@@ -14053,24 +14053,24 @@ int main(int argc, char** argv) {
         const int cx = world_get_world_pos_milli(rm_cat, 0), cy = world_get_world_pos_milli(rm_cat, 1),
                   cz = world_get_world_pos_milli(rm_cat, 2);
         if (cx != 250600 || cy != 300 || cz != 10200 || world_region_containing(rm_cat) != rm_region[1]) {
-            std::fprintf(stderr, "rooms: the cat is at %d %d %d (room %d), want 250600 300 10200 in B\n",
+            std::fprintf(stderr, "regions: the cat is at %d %d %d (region %d), want 250600 300 10200 in B\n",
                          cx, cy, cz, world_region_containing(rm_cat)); return 1;
         }
-        const int bx = world_get_world_pos_milli(rm_book, 0), bz = world_get_world_pos_milli(rm_book, 2);
+        const int bx = world_get_world_pos_milli(rm_body, 0), bz = world_get_world_pos_milli(rm_body, 2);
         if (!peer_through || !host_through || !back_through) {
-            std::fprintf(stderr, "rooms: transitions (peer %llu host %llu back %llu, rooms now %d)\n",
+            std::fprintf(stderr, "regions: transitions (peer %llu host %llu back %llu, regions now %d)\n",
                          (unsigned long long)peer_through, (unsigned long long)host_through,
-                         (unsigned long long)back_through, rooms_now()); return 1;
+                         (unsigned long long)back_through, regions_now()); return 1;
         }
         // the peer: C -> B arrives in front of "Door B to C" (6, 0, 11) of B: z = 11 - 1.6
         if (ax != 256000 || ay != 1600 || az != 9400 || hx != 250000 || hz != 9400 ||
-            world_region_of(rm_book) != rm_region[1] || bx != 252000 || bz != 12400) {   // the book kept its place relative to the host: (2, -0.6, 3) from it
-            std::fprintf(stderr, "rooms: poses (avatar %d %d %d, host %d %d, book %d %d in region %d)\n",
-                         ax, ay, az, hx, hz, bx, bz, world_region_of(rm_book)); return 1;
+            world_region_of(rm_body) != rm_region[1] || bx != 252000 || bz != 12400) {   // the book kept its place relative to the host: (2, -0.6, 3) from it
+            std::fprintf(stderr, "regions: poses (avatar %d %d %d, host %d %d, body %d %d in region %d)\n",
+                         ax, ay, az, hx, hz, bx, bz, world_region_of(rm_body)); return 1;
         }
-        if (!dormant_checked) { std::fprintf(stderr, "rooms: a one-shot in a dormant room was queued\n"); return 1; }
+        if (!dormant_checked) { std::fprintf(stderr, "regions: a one-shot in a dormant region was queued\n"); return 1; }
         if (bliss_audio_listener_region() != rm_region[1] || bliss_audio_reverb_zone() != rm_region[1]) {
-            std::fprintf(stderr, "rooms: after the door the ears are in %d (zone %d), want B %d\n",
+            std::fprintf(stderr, "regions: after the door the ears are in %d (zone %d), want B %d\n",
                          bliss_audio_listener_region(), bliss_audio_reverb_zone(), rm_region[1]); return 1;
         }
         const u64 host_end = g_state_hash;
@@ -14081,12 +14081,12 @@ int main(int argc, char** argv) {
         scene_new("Elsewhere");
         std::memcpy(bliss_net_package_reserve(int(pkg.size())), pkg.data(), pkg.size());
         if (!bliss_net_package_load(int(pkg.size())) || g_engine.current_tick() != base) {
-            std::fprintf(stderr, "rooms: join package did not load (%s)\n", bliss_snapshot_error()); return 1;
+            std::fprintf(stderr, "regions: join package did not load (%s)\n", bliss_snapshot_error()); return 1;
         }
         // ids are the host's: the package carried them
-        if (world_region_awake(rm_region[1]) || clock(1) != clock_b_at_join || u64(rooms_now()) != rrooms[base % 4096]) {
-            std::fprintf(stderr, "rooms: the joiner did not arrive with B dormant and its clock at %d (has %d, rooms %d)\n",
-                         clock_b_at_join, clock(1), rooms_now()); return 1;
+        if (world_region_awake(rm_region[1]) || clock(1) != clock_b_at_join || u64(regions_now()) != rregions[base % 4096]) {
+            std::fprintf(stderr, "regions: the joiner did not arrive with B dormant and its clock at %d (has %d, regions %d)\n",
+                         clock_b_at_join, clock(1), regions_now()); return 1;
         }
         size_t next = 0;
         u32 compared = 0;
@@ -14103,22 +14103,22 @@ int main(int argc, char** argv) {
             bliss_net_out_clear();
             for (u64 t = before + 1; t <= g_engine.current_tick(); ++t) {
                 if (g_hash_ring_val[t % 64] != rhash[t % 4096]) {
-                    std::fprintf(stderr, "rooms: joiner hash differs at tick %llu (%d after the join)\n",
+                    std::fprintf(stderr, "regions: joiner hash differs at tick %llu (%d after the join)\n",
                                  (unsigned long long)t, int(t - base)); return 1;
                 }
                 ++compared;
             }
-            if (frames > 5000) { std::fprintf(stderr, "rooms: the joiner stalled\n"); return 1; }
+            if (frames > 5000) { std::fprintf(stderr, "regions: the joiner stalled\n"); return 1; }
         }
-        if (g_state_hash != host_end || clock(2) != host_clock_c || world_region_of(rm_book) != rm_region[1]) {
-            std::fprintf(stderr, "rooms: joiner ended %016llx vs host %016llx\n",
+        if (g_state_hash != host_end || clock(2) != host_clock_c || world_region_of(rm_body) != rm_region[1]) {
+            std::fprintf(stderr, "regions: joiner ended %016llx vs host %016llx\n",
                          (unsigned long long)g_state_hash, (unsigned long long)host_end); return 1;
         }
         bliss_net_stop();
-        std::printf("rooms x drop-in OK: peer B->C at tick %llu, joined at %llu with B dormant (clock held at %d), "
-                    "host carried a book A->B at %llu (the book now B's), peer C->B at %llu; %u joiner hashes "
+        std::printf("regions x drop-in OK: peer B->C at tick %llu, joined at %llu with B dormant (clock held at %d), "
+                    "host carried a body A->B at %llu (the body now B's), peer C->B at %llu; %u joiner hashes "
                     "equal; the host's cat walked to it and came through the door beside it; ears and reverb "
-                    "zone follow the door, carrel zone wins inside it, a dormant room's one-shot dropped\n",
+                    "zone follow the door, carrel zone wins inside it, a dormant region's one-shot dropped\n",
                     (unsigned long long)peer_through, (unsigned long long)base, clock_b_at_join,
                     (unsigned long long)host_through, (unsigned long long)back_through, compared);
         for (int r = 0; r < 3; ++r) rm_region[r] = rm_clock[r] = -1;
@@ -14139,7 +14139,7 @@ int main(int argc, char** argv) {
         using namespace game;
         bliss_set_physics_model(1);
         auto M = [](i64 milli) { return fp::from_ratio(milli, 1000); };
-        static i32 rooms[3], rbooks[3][20], rplayer = -1;
+        static i32 regions[3], rbodies[3][20], rplayer = -1;
         static int region_events[3][2];        // [room][went dormant, woke] (CH_REGION)
         bliss_set_sim_hz(10);
         bliss_set_shadow_budget(4);
@@ -14157,19 +14157,19 @@ int main(int argc, char** argv) {
                 return e;
             }
             // a room: a Region 100 m along X per index, with the bookcase bliss_tests settles in it
-            static void room(int r) {
-                char nm[32]; std::snprintf(nm, sizeof(nm), "Room %c", 'A' + r);
-                rooms[r] = g_entities.create(EntityPool::ROOT);
-                g_entities.set_name_idx(rooms[r], g_table.add_str(nm));
-                g_entities.local(rooms[r]).pos = { fp::from_int(r * 100), fp_zero, fp_zero };
-                g_comps.attach(u32(T_REGION), rooms[r]);
-                const i32 R = rooms[r];
+            static void region(int r) {
+                char nm[32]; std::snprintf(nm, sizeof(nm), "Region %c", 'A' + r);
+                regions[r] = g_entities.create(EntityPool::ROOT);
+                g_entities.set_name_idx(regions[r], g_table.add_str(nm));
+                g_entities.local(regions[r]).pos = { fp::from_int(r * 100), fp_zero, fp_zero };
+                g_comps.attach(u32(T_REGION), regions[r]);
+                const i32 R = regions[r];
                 Pcg32 rng; rng.seed(u64(42 + r), 7);
                 auto jit = [&](int span) { return int(rng.next_bounded(u32(span * 2 + 1))) - span; };
                 auto yaw = [&](int mdeg) { return u32(i64(mdeg) * 4294967296LL / 360000); };
                 box("Floor", R, 0, -50, 0, 4000, 50, 4000, 0);
-                box("Shelf Low", R, 0, 300, 0, 500, 10, 150, 0);
-                box("Shelf High", R, 0, 800, 0, 500, 10, 150, 0);
+                box("Rack Low", R, 0, 300, 0, 500, 10, 150, 0);
+                box("Rack High", R, 0, 800, 0, 500, 10, 150, 0);
                 box("Side L", R, -510, 500, 0, 10, 500, 150, 0);
                 box("Side R", R, 510, 500, 0, 10, 500, 150, 0);
                 box("Back", R, 0, 500, -160, 520, 500, 10, 0);
@@ -14177,19 +14177,19 @@ int main(int argc, char** argv) {
                 int n = 0;
                 for (int s = 0; s < 2; ++s) {
                     for (int k = 0; k < 5; ++k, ++n) {
-                        std::snprintf(nm, sizeof(nm), "Book %c%d", 'A' + r, n);
+                        std::snprintf(nm, sizeof(nm), "Body %c%d", 'A' + r, n);
                         // one draw a statement: argument order is unspecified (decisions.md)
                         const int x = -420 + k * 34 + jit(2), z = jit(3), yw = jit(3000), mass = 400 + jit(150);
-                        rbooks[r][n] = box(nm, R, x, tops[s] + 112, z, 15, 110, 80, yaw(yw));
-                        g_comps.attach(u32(T_RIGIDBODY), rbooks[r][n]);
-                        g_comps.set_field(u32(T_RIGIDBODY), rbooks[r][n], 0, mass);
+                        rbodies[r][n] = box(nm, R, x, tops[s] + 112, z, 15, 110, 80, yaw(yw));
+                        g_comps.attach(u32(T_RIGIDBODY), rbodies[r][n]);
+                        g_comps.set_field(u32(T_RIGIDBODY), rbodies[r][n], 0, mass);
                     }
                     for (int k = 0; k < 5; ++k, ++n) {
-                        std::snprintf(nm, sizeof(nm), "Book %c%d", 'A' + r, n);
+                        std::snprintf(nm, sizeof(nm), "Body %c%d", 'A' + r, n);
                         const int x = 150 + jit(4), z = jit(4), yw = jit(4000), mass = 500 + jit(200);
-                        rbooks[r][n] = box(nm, R, x, tops[s] + 17 + k * 32, z, 75, 15, 105, yaw(yw));
-                        g_comps.attach(u32(T_RIGIDBODY), rbooks[r][n]);
-                        g_comps.set_field(u32(T_RIGIDBODY), rbooks[r][n], 0, mass);
+                        rbodies[r][n] = box(nm, R, x, tops[s] + 17 + k * 32, z, 75, 15, 105, yaw(yw));
+                        g_comps.attach(u32(T_RIGIDBODY), rbodies[r][n]);
+                        g_comps.set_field(u32(T_RIGIDBODY), rbodies[r][n], 0, mass);
                     }
                 }
             }
@@ -14197,13 +14197,13 @@ int main(int argc, char** argv) {
             // test puts to sleep), B is awake because someone is in it, C is dormant from the
             // first boundary because nobody is.
             static void build() {
-                scene_new("Rooms");
-                for (int r = 0; r < 3; ++r) room(r);
+                scene_new("Regions");
+                for (int r = 0; r < 3; ++r) region(r);
                 rplayer = g_entities.create(EntityPool::ROOT);
                 g_entities.set_name_idx(rplayer, g_table.add_str("Player"));
                 g_entities.local(rplayer).pos = { fp::from_int(100), fp_one, fp::from_ratio(1500, 1000) };
                 world_region_set_occupant(rplayer, true);
-                world_region_set_control(rooms[0], REGION_AWAKE);
+                world_region_set_control(regions[0], REGION_AWAKE);
                 scene_finish();
                 g_engine.reset_sim();
             }
@@ -14238,10 +14238,10 @@ int main(int argc, char** argv) {
                 }
                 return h;
             }
-            static int awake(int r) { int n = 0; for (int i = 0; i < 20; ++i) n += world_rb_asleep(rbooks[r][i]) ? 0 : 1; return n; }
+            static int awake(int r) { int n = 0; for (int i = 0; i < 20; ++i) n += world_rb_asleep(rbodies[r][i]) ? 0 : 1; return n; }
             static void on_region(void*, const void* p) {
                 const RegionEvent& ev = *static_cast<const RegionEvent*>(p);
-                for (int r = 0; r < 3; ++r) if (ev.region == rooms[r]) ++region_events[r][ev.awake ? 1 : 0];
+                for (int r = 0; r < 3; ++r) if (ev.region == regions[r]) ++region_events[r][ev.awake ? 1 : 0];
             }
         };
         static bool region_subscribed = false;
@@ -14256,17 +14256,17 @@ int main(int argc, char** argv) {
         const int T0 = 3, NSLEEP = 40, MAFTER = 90;
         static u64 refA[200], refB[200], refA_nc = 0;  // refA_nc: A at T0 without its contact lists
         RZ::build();
-        const u64 c_built = RZ::hash(rooms[2]);
+        const u64 c_built = RZ::hash(regions[2]);
         for (int t = 1; t <= T0 + NSLEEP + MAFTER; ++t) {
             if (!tick1()) { std::fprintf(stderr, "regions: a frame ran more than one tick\n"); return 1; }
-            refA[t] = RZ::hash(rooms[0]); refB[t] = RZ::hash(rooms[1]);
-            if (t == T0) refA_nc = RZ::hash(rooms[0], false);
+            refA[t] = RZ::hash(regions[0]); refB[t] = RZ::hash(regions[1]);
+            if (t == T0) refA_nc = RZ::hash(regions[0], false);
         }
-        if (RZ::hash(rooms[2]) != c_built || world_region_awake(rooms[2]) || !world_region_awake(rooms[1]) ||
+        if (RZ::hash(regions[2]) != c_built || world_region_awake(regions[2]) || !world_region_awake(regions[1]) ||
             RZ::awake(0) != 0 || RZ::awake(1) != 0) {
-            std::fprintf(stderr, "regions: the reference run (C untouched %d, C awake %d, B awake %d, A/B books awake %d/%d)\n",
-                         int(RZ::hash(rooms[2]) == c_built), int(world_region_awake(rooms[2])),
-                         int(world_region_awake(rooms[1])), RZ::awake(0), RZ::awake(1));
+            std::fprintf(stderr, "regions: the reference run (C untouched %d, C awake %d, B awake %d, A/B bodies awake %d/%d)\n",
+                         int(RZ::hash(regions[2]) == c_built), int(world_region_awake(regions[2])),
+                         int(world_region_awake(regions[1])), RZ::awake(0), RZ::awake(1));
             return 1;
         }
         // 2. THE SAME, WITH A SLEEP: A goes dormant after tick T0, mid-settle, for NSLEEP ticks
@@ -14274,41 +14274,41 @@ int main(int argc, char** argv) {
         std::memset(region_events, 0, sizeof(region_events));
         for (int t = 1; t <= T0; ++t) tick1();
         const int awake_at_sleep = RZ::awake(0);
-        if (RZ::hash(rooms[0]) != refA[T0] || awake_at_sleep < 10) {
-            std::fprintf(stderr, "regions: the second run is not the first before the sleep (%d books awake)\n", awake_at_sleep);
+        if (RZ::hash(regions[0]) != refA[T0] || awake_at_sleep < 10) {
+            std::fprintf(stderr, "regions: the second run is not the first before the sleep (%d bodies awake)\n", awake_at_sleep);
             return 1;
         }
-        world_region_set_control(rooms[0], REGION_DORMANT);
+        world_region_set_control(regions[0], REGION_DORMANT);
         int bodies_dormant = 0;
         for (int t = T0 + 1; t <= T0 + NSLEEP; ++t) {
             tick1();
-            if (RZ::hash(rooms[0]) != refA[T0]) { std::fprintf(stderr, "regions: room A changed while dormant (tick %d)\n", t); return 1; }
-            if (RZ::hash(rooms[1]) != refB[t]) { std::fprintf(stderr, "regions: room B noticed A's sleep (tick %d)\n", t); return 1; }
+            if (RZ::hash(regions[0]) != refA[T0]) { std::fprintf(stderr, "regions: region A changed while dormant (tick %d)\n", t); return 1; }
+            if (RZ::hash(regions[1]) != refB[t]) { std::fprintf(stderr, "regions: region B noticed A's sleep (tick %d)\n", t); return 1; }
             bodies_dormant = bliss_physics_stat(0);
         }
         // what froze is in the tick hash as A's digest, taken at the boundary it went dormant
-        const i64 a_digest = static_cast<const RegionState*>(g_comps.state(u32(T_REGION), rooms[0]))->digest;
-        if (world_region_awake(rooms[0]) || !world_region_frozen(rbooks[0][0]) || world_region_frozen(rbooks[1][0]) ||
+        const i64 a_digest = static_cast<const RegionState*>(g_comps.state(u32(T_REGION), regions[0]))->digest;
+        if (world_region_awake(regions[0]) || !world_region_frozen(rbodies[0][0]) || world_region_frozen(rbodies[1][0]) ||
             RZ::awake(0) != awake_at_sleep || bodies_dormant != 20 || a_digest == 0) {
-            std::fprintf(stderr, "regions: A asleep %d, frozen %d/%d, books awake %d (was %d), bodies stepped %d (want B's 20)\n",
-                         int(!world_region_awake(rooms[0])), int(world_region_frozen(rbooks[0][0])),
-                         int(world_region_frozen(rbooks[1][0])), RZ::awake(0), awake_at_sleep, bodies_dormant);
+            std::fprintf(stderr, "regions: A asleep %d, frozen %d/%d, bodies awake %d (was %d), bodies stepped %d (want B's 20)\n",
+                         int(!world_region_awake(regions[0])), int(world_region_frozen(rbodies[0][0])),
+                         int(world_region_frozen(rbodies[1][0])), RZ::awake(0), awake_at_sleep, bodies_dormant);
             return 1;
         }
-        world_region_set_control(rooms[0], REGION_AWAKE);
+        world_region_set_control(regions[0], REGION_AWAKE);
         for (int k = 1; k <= MAFTER; ++k) {
             tick1();
-            if (RZ::hash(rooms[0]) != refA[T0 + k]) {
-                std::fprintf(stderr, "regions: room A woke off the uninterrupted run (%d ticks after waking)\n", k); return 1;
+            if (RZ::hash(regions[0]) != refA[T0 + k]) {
+                std::fprintf(stderr, "regions: region A woke off the uninterrupted run (%d ticks after waking)\n", k); return 1;
             }
-            if (RZ::hash(rooms[1]) != refB[T0 + NSLEEP + k]) { std::fprintf(stderr, "regions: room B diverged after A woke\n"); return 1; }
+            if (RZ::hash(regions[1]) != refB[T0 + NSLEEP + k]) { std::fprintf(stderr, "regions: region B diverged after A woke\n"); return 1; }
         }
-        if (static_cast<const RegionState*>(g_comps.state(u32(T_REGION), rooms[0]))->digest != 0) {
+        if (static_cast<const RegionState*>(g_comps.state(u32(T_REGION), regions[0]))->digest != 0) {
             std::fprintf(stderr, "regions: A kept its digest after waking\n"); return 1;
         }
         if (region_events[0][0] != 1 || region_events[0][1] != 1 || region_events[2][0] != 1 || region_events[2][1] != 0 ||
             region_events[1][0] + region_events[1][1] != 0 || RZ::awake(0) != 0) {
-            std::fprintf(stderr, "regions: events A %d/%d B %d/%d C %d/%d, A books awake %d\n", region_events[0][0], region_events[0][1],
+            std::fprintf(stderr, "regions: events A %d/%d B %d/%d C %d/%d, A bodies awake %d\n", region_events[0][0], region_events[0][1],
                          region_events[1][0], region_events[1][1], region_events[2][0], region_events[2][1], RZ::awake(0));
             return 1;
         }
@@ -14319,7 +14319,7 @@ int main(int argc, char** argv) {
         //     Contact lists are not save data: B's come back at its first pass, A's when it wakes.
         RZ::build();
         for (int t = 1; t <= T0; ++t) tick1();
-        world_region_set_control(rooms[0], REGION_DORMANT);
+        world_region_set_control(regions[0], REGION_DORMANT);
         for (int t = T0 + 1; t <= T0 + 10; ++t) tick1();
         const int rsl = serialize_world();
         static std::vector<u8> rsave;
@@ -14328,23 +14328,23 @@ int main(int argc, char** argv) {
         if (rsl <= 0 || !bliss_deserialize_now(rsave.data(), rsl)) {
             std::fprintf(stderr, "regions: a save taken while A slept did not load (%s)\n", g_ser_error); return 1;
         }
-        if (world_region_awake(rooms[0]) || world_region_control(rooms[0]) != REGION_DORMANT ||
-            RZ::hash(rooms[0], false) != refA_nc) {
+        if (world_region_awake(regions[0]) || world_region_control(regions[0]) != REGION_DORMANT ||
+            RZ::hash(regions[0], false) != refA_nc) {
             std::fprintf(stderr, "regions: the save came back different (A awake %d, control %d, A same %d, B same %d)\n",
-                         int(world_region_awake(rooms[0])), world_region_control(rooms[0]),
-                         int(RZ::hash(rooms[0], false) == refA_nc), 1);
+                         int(world_region_awake(regions[0])), world_region_control(regions[0]),
+                         int(RZ::hash(regions[0], false) == refA_nc), 1);
             return 1;
         }
         for (int j = 1; j <= 5; ++j) {
             tick1();
-            if (RZ::hash(rooms[0], false) != refA_nc || RZ::hash(rooms[1]) != refB[T0 + 10 + j]) {
+            if (RZ::hash(regions[0], false) != refA_nc || RZ::hash(regions[1]) != refB[T0 + 10 + j]) {
                 std::fprintf(stderr, "regions: the loaded save drifted while A still slept (%d)\n", j); return 1;
             }
         }
-        world_region_set_control(rooms[0], REGION_AWAKE);
+        world_region_set_control(regions[0], REGION_AWAKE);
         for (int k = 1; k <= 30; ++k) {
             tick1();
-            if (RZ::hash(rooms[0]) != refA[T0 + k] || RZ::hash(rooms[1]) != refB[T0 + 15 + k]) {
+            if (RZ::hash(regions[0]) != refA[T0 + k] || RZ::hash(regions[1]) != refB[T0 + 15 + k]) {
                 std::fprintf(stderr, "regions: the loaded save woke off the run (%d after)\n", k); return 1;
             }
         }
@@ -14352,26 +14352,26 @@ int main(int argc, char** argv) {
         // 3. A TELEPORT is exact: the pose lands bit for bit in the new room, the motion turns
         //    with the object, and the body arrives awake with no trajectory charged for the jump
         RZ::build();
-        world_region_set_control(rooms[2], REGION_AWAKE);
+        world_region_set_control(regions[2], REGION_AWAKE);
         for (int t = 0; t < 30; ++t) tick1();
-        const i32 tb = rbooks[1][4];
+        const i32 tb = rbodies[1][4];
         world_rb_set_velocity(tb, { fp_one, fp_zero, fp_zero });
         const Quatfp qa = g_entities.world(tb).rot;
         const Quatfp qturn = q_normalize(q_mul(q_from_axis_angle({ fp_zero, fp_one, fp_zero }, 0x40000000u), qa));
         const Vec3fp dest = { fp::from_int(201), M(1800), M(1200) };
-        const bool tp = world_teleport(tb, rooms[2], dest, qturn, true);
+        const bool tp = world_teleport(tb, regions[2], dest, qturn, true);
         const Vec3fp v1 = world_rb_velocity(tb);
         const RigidBodyState* tr = rigidbody_c(tb);
         const Vec3fp wpos = g_entities.world(tb).pos;
         i64 dpos = 0;
         for (i64 d : { wpos.x.raw - dest.x.raw, wpos.y.raw - dest.y.raw, wpos.z.raw - dest.z.raw }) dpos = std::max(dpos, d < 0 ? -d : d);
-        const bool tp_ok = tp && world_region_of(tb) == rooms[2] && dpos <= 4 && tr->has_last == 0 && tr->awake &&
+        const bool tp_ok = tp && world_region_of(tb) == regions[2] && dpos <= 4 && tr->has_last == 0 && tr->awake &&
                            std::llabs(v1.x.raw) < 1000 && std::llabs(v1.z.raw + fp_one.raw) < 1000 && std::llabs(v1.y.raw) < 1000 &&
-                           !world_teleport(rooms[2], tb, dest, qturn, false);   // into itself: refused
+                           !world_teleport(regions[2], tb, dest, qturn, false);   // into itself: refused
         tick1();
         const Vec3fp p1 = g_entities.world(tb).pos;
         if (!tp_ok || p1.z >= dest.z || p1.x.raw - dest.x.raw > M(5).raw) {
-            std::fprintf(stderr, "regions: teleport (ok %d, room %d, off %lld raw, v %d,%d,%d milli, then z %d)\n", int(tp),
+            std::fprintf(stderr, "regions: teleport (ok %d, region %d, off %lld raw, v %d,%d,%d milli, then z %d)\n", int(tp),
                          world_region_of(tb), (long long)dpos, fp_to_milli(v1.x), fp_to_milli(v1.y), fp_to_milli(v1.z), fp_to_milli(p1.z));
             return 1;
         }
@@ -14379,12 +14379,12 @@ int main(int argc, char** argv) {
         // 4. THE SIMPLE MODEL SLEEPS THE SAME WAY: a ram pushing a wall, a rider on a moving deck,
         //    contact lists and remembered positions intact through the sleep
         bliss_set_physics_model(0);
-        static i32 sroom = -1;
+        static i32 sregion = -1;
         auto sbuild = [&]() {
-            scene_new("Simple Room");
-            sroom = g_entities.create(EntityPool::ROOT);
-            g_comps.attach(u32(T_REGION), sroom);
-            world_region_set_control(sroom, REGION_AWAKE);
+            scene_new("Simple Region");
+            sregion = g_entities.create(EntityPool::ROOT);
+            g_comps.attach(u32(T_REGION), sregion);
+            world_region_set_control(sregion, REGION_AWAKE);
             auto put = [&](i32 parent, int x, int z, int shape, int r, int hx, int hz, bool mover) {
                 const i32 e = g_entities.create(parent);
                 g_entities.local(e).pos = { M(x), fp_zero, M(z) };
@@ -14396,9 +14396,9 @@ int main(int argc, char** argv) {
                 if (mover) smoke_mover_add(e);
                 return e;
             };
-            put(sroom, 0, 0, 1000, 1000, 500, 4000, false);
-            const i32 ram = put(sroom, 20000, 1000, 0, 1500, 0, 0, true);
-            const i32 deck = g_entities.create(sroom);
+            put(sregion, 0, 0, 1000, 1000, 500, 4000, false);
+            const i32 ram = put(sregion, 20000, 1000, 0, 1500, 0, 0, true);
+            const i32 deck = g_entities.create(sregion);
             smoke_mover_add(deck);
             put(deck, -2000, 0, 1000, 1000, 500, 3000, false);
             const i32 rider = put(deck, 3000, 0, 0, 500, 0, 0, true);
@@ -14410,21 +14410,21 @@ int main(int argc, char** argv) {
         };
         static u64 sref[160];
         sbuild();
-        for (int t = 1; t <= 150; ++t) { tick1(); sref[t] = RZ::hash(sroom); }
+        for (int t = 1; t <= 150; ++t) { tick1(); sref[t] = RZ::hash(sregion); }
         sbuild();
         for (int t = 1; t <= 10; ++t) tick1();
-        world_region_set_control(sroom, REGION_DORMANT);
+        world_region_set_control(sregion, REGION_DORMANT);
         tick1();                                       // tick 11: the movers moved, physics slept
-        const u64 s_frozen = RZ::hash(sroom);
+        const u64 s_frozen = RZ::hash(sregion);
         for (int t = 12; t <= 40; ++t) {
             tick1();
-            if (RZ::hash(sroom) != s_frozen) { std::fprintf(stderr, "regions: the simple room changed while dormant\n"); return 1; }
+            if (RZ::hash(sregion) != s_frozen) { std::fprintf(stderr, "regions: the simple region changed while dormant\n"); return 1; }
         }
-        world_region_set_control(sroom, REGION_AWAKE);
+        world_region_set_control(sregion, REGION_AWAKE);
         for (int k = 1; k <= 100; ++k) {               // tick 40+k is the reference's 10+k
             tick1();
-            if (RZ::hash(sroom) != sref[10 + k]) {
-                std::fprintf(stderr, "regions: the simple room woke off its uninterrupted run (%d after)\n", k); return 1;
+            if (RZ::hash(sregion) != sref[10 + k]) {
+                std::fprintf(stderr, "regions: the simple region woke off its uninterrupted run (%d after)\n", k); return 1;
             }
         }
         bliss_set_physics_model(1);
@@ -14520,11 +14520,11 @@ int main(int argc, char** argv) {
         const Presented again = presented();
         const char* pwhy = nullptr;
         if (both.meshes != 2 || both.sprites != 2 || both.lights != 6 || both.shadowed != 4 || both.emitters != 2 ||
-            both.decals != 2 || std::fabs(both.ambient - 0.35f) > 1e-4f || started != 2) pwhy = "with both rooms awake";
+            both.decals != 2 || std::fabs(both.ambient - 0.35f) > 1e-4f || started != 2) pwhy = "with both regions awake";
         else if (one.meshes != 1 || one.sprites != 1 || one.lights != 3 || one.shadowed != 3 || one.dormant_lit ||
-                 one.emitters != 1 || one.decals != 1 || std::fabs(one.ambient - 0.175f) > 1e-4f) pwhy = "with room P dormant";
-        else if (stopped != 1 || kept != 0 || replayed != 1) pwhy = "the dormant room's loop was not stopped (or was replayed)";
-        else if (again.meshes != 2 || again.lights != 6 || again.shadowed != 4 || resumed != 1) pwhy = "after room P woke";
+                 one.emitters != 1 || one.decals != 1 || std::fabs(one.ambient - 0.175f) > 1e-4f) pwhy = "with region P dormant";
+        else if (stopped != 1 || kept != 0 || replayed != 1) pwhy = "the dormant region's loop was not stopped (or was replayed)";
+        else if (again.meshes != 2 || again.lights != 6 || again.shadowed != 4 || resumed != 1) pwhy = "after region P woke";
         if (pwhy) {
             std::fprintf(stderr, "regions: presentation %s (meshes %d/%d/%d, sprites %d/%d, lights %d/%d/%d, shadowed %d/%d/%d, "
                          "emitters %d/%d, decals %d/%d, ambient %.3f/%.3f, audio start %d stop %d kept %d replay %d resume %d)\n",
@@ -14562,21 +14562,21 @@ int main(int argc, char** argv) {
         std::vector<u8> rpkg;
         u64 rbase = 0;
         int rf = 0, awake_join = -1;
-        const i32 thrown = rbooks[1][7];
+        const i32 thrown = rbodies[1][7];
         const u64 rend = ropened + 60;
         while (g_engine.current_tick() < rend) {
             ++rf;
-            if (rf == 1) bliss_cmd_game(236, rooms[0], REGION_DORMANT, 0, 0, 0);
-            if (rpkg.empty() && !world_region_awake(rooms[0])) {
+            if (rf == 1) bliss_cmd_game(236, regions[0], REGION_DORMANT, 0, 0, 0);
+            if (rpkg.empty() && !world_region_awake(regions[0])) {
                 const int n = bliss_net_package_write(3, 0);
                 if (n <= 0) { std::fprintf(stderr, "regions x late join: package write failed\n"); return 1; }
                 rpkg.assign(bliss_net_package_ptr(), bliss_net_package_ptr() + n);
                 rbase = g_engine.current_tick();
                 awake_join = RZ::awake(0);
             }
-            if (rf == 60) bliss_cmd_game(238, thrown, 1200, 1500, 900, rooms[0]);
-            if (rf == 90) bliss_cmd_game(236, rooms[0], REGION_AUTO, 0, 0, 0);
-            if (rf == 110) bliss_cmd_game(237, rplayer, 0, 1000, 1500, rooms[0]);
+            if (rf == 60) bliss_cmd_game(238, thrown, 1200, 1500, 900, regions[0]);
+            if (rf == 90) bliss_cmd_game(236, regions[0], REGION_AUTO, 0, 0, 0);
+            if (rf == 110) bliss_cmd_game(237, rplayer, 0, 1000, 1500, regions[0]);
             if (rf == 200) bliss_cmd_game(237, rplayer, 200000, 1000, 1500, -1);
             const u64 before = g_engine.current_tick();
             bliss_frame(16.6667);
@@ -14588,12 +14588,12 @@ int main(int argc, char** argv) {
             if (rf > 20000) { std::fprintf(stderr, "regions x late join: the host stalled\n"); return 1; }
         }
         const u64 rhost_end = g_state_hash;
-        const bool host_rooms_ok = !world_region_awake(rooms[0]) && !world_region_awake(rooms[1]) && world_region_awake(rooms[2]) &&
-                                   world_region_of(thrown) == rooms[0] && world_region_occupants(rooms[2]) == 1;
+        const bool host_regions_ok = !world_region_awake(regions[0]) && !world_region_awake(regions[1]) && world_region_awake(regions[2]) &&
+                                   world_region_of(thrown) == regions[0] && world_region_occupants(regions[2]) == 1;
         const i64 thrown_y_end = g_entities.world(thrown).pos.y.raw;
-        if (rpkg.empty() || awake_join < 5 || !host_rooms_ok || thrown_y_end >= M(1500).raw) {
-            std::fprintf(stderr, "regions x late join: host run (package %d, A books awake at join %d, rooms %d, book y %d milli)\n",
-                         int(!rpkg.empty()), awake_join, int(host_rooms_ok), fp_to_milli(fp::from_raw(thrown_y_end)));
+        if (rpkg.empty() || awake_join < 5 || !host_regions_ok || thrown_y_end >= M(1500).raw) {
+            std::fprintf(stderr, "regions x late join: host run (package %d, A bodies awake at join %d, regions %d, body y %d milli)\n",
+                         int(!rpkg.empty()), awake_join, int(host_regions_ok), fp_to_milli(fp::from_raw(thrown_y_end)));
             return 1;
         }
         bliss_net_stop();
@@ -14602,9 +14602,9 @@ int main(int argc, char** argv) {
         if (!bliss_net_package_load(int(rpkg.size())) || g_engine.current_tick() != rbase) {
             std::fprintf(stderr, "regions x late join: package did not load (%s)\n", bliss_snapshot_error()); return 1;
         }
-        if (world_region_awake(rooms[0]) || RZ::awake(0) != awake_join) {
-            std::fprintf(stderr, "regions x late join: the joiner arrived with A awake %d, %d books moving (host %d)\n",
-                         int(world_region_awake(rooms[0])), RZ::awake(0), awake_join);
+        if (world_region_awake(regions[0]) || RZ::awake(0) != awake_join) {
+            std::fprintf(stderr, "regions x late join: the joiner arrived with A awake %d, %d bodies moving (host %d)\n",
+                         int(world_region_awake(regions[0])), RZ::awake(0), awake_join);
             return 1;
         }
         size_t rnext = 0;
@@ -14635,13 +14635,13 @@ int main(int argc, char** argv) {
         }
         bliss_net_stop();
         bliss_set_physics_model(0);
-        std::printf("regions OK: room A slept %d ticks mid-settle (%d of 20 books moving) frozen to the bit while B "
+        std::printf("regions OK: region A slept %d ticks mid-settle (%d of 20 bodies moving) frozen to the bit while B "
                     "ran on untouched (%d bodies stepped), then woke onto the uninterrupted run for %d ticks; a save "
                     "taken while it slept loaded dormant and woke onto the same run; the "
-                    "simple model's room did the same; a teleport landed exact with its motion turned; a dormant "
-                    "room drew, lit, shadowed, emitted, painted and sounded nothing (lights %d -> %d, shadow slots "
-                    "%d -> %d) and its loop stopped and resumed; a late joiner arrived while A slept (%d books "
-                    "frozen moving) and matched the host on %u ticks through a book thrown into the sleeping room "
+                    "simple model's region did the same; a teleport landed exact with its motion turned; a dormant "
+                    "region drew, lit, shadowed, emitted, painted and sounded nothing (lights %d -> %d, shadow slots "
+                    "%d -> %d) and its loop stopped and resumed; a late joiner arrived while A slept (%d bodies "
+                    "frozen moving) and matched the host on %u ticks through a body thrown into the sleeping region "
                     "and two portal walks\n",
                     NSLEEP, awake_at_sleep, bodies_dormant, MAFTER, both.lights, one.lights, both.shadowed,
                     one.shadowed, awake_join, rcompared);
@@ -14983,7 +14983,7 @@ int main(int argc, char** argv) {
         static i32 R[3], player = -1;
         auto build = [&]() {
             g_engine.reset_sim();
-            scene_new("Streaming rooms");
+            scene_new("Streaming regions");
             static const char* const RN[3] = { "Stream A", "Stream B", "Stream C" };
             static const char* const MN[3] = { "mesh_a", "mesh_b", "mesh_c" };
             static const char* const CN[3] = { "clip_a", "clip_b", "clip_c" };
@@ -15003,9 +15003,9 @@ int main(int argc, char** argv) {
                 g_comps.set_field(u32(T_AUDIO), a, 0, i32(g_table.add_str(CN[r])));
             }
             // A's door to B, and B's other door to C (each pair joined both ways)
-            const int in_room[4] = { 0, 1, 1, 2 };
+            const int in_region[4] = { 0, 1, 1, 2 };
             for (int d = 0; d < 4; ++d) {
-                door[d] = g_entities.create(R[in_room[d]]);
+                door[d] = g_entities.create(R[in_region[d]]);
                 g_entities.local(door[d]).pos = { fp::from_int(d % 2 ? -5 : 5), fp_zero, fp_zero };
             }
             const i32 pairs[2][2] = { { door[0], door[1] }, { door[2], door[3] } };
@@ -15058,10 +15058,10 @@ int main(int argc, char** argv) {
                 return 1;
             }
         const i32* l = bliss_render_region_links();
-        if (l[0] != 4) { std::fprintf(stderr, "streaming: %d room links, want 4 (two doors each way)\n", l[0]); return 1; }
+        if (l[0] != 4) { std::fprintf(stderr, "streaming: %d region links, want 4 (two doors each way)\n", l[0]); return 1; }
         std::printf("streaming OK: in A, A's mesh and clip are wanted at 0 and B's (one portal) at 1, C's not at all; "
                     "in B, B's at 0 and A's and C's at 1; 81 tick hashes identical with and without every list asked "
-                    "each frame; 4 room links\n");
+                    "each frame; 4 region links\n");
         smoke_scene();
         g_engine.reset_sim();
     }

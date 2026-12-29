@@ -327,64 +327,64 @@ static void test_sealed_subtrees() {
     static EntityPool pool;
     pool.init(region, 64);
     auto at = [](int x) { return Vec3fp{ fp::from_int(x), fp_zero, fp_zero }; };
-    const i32 awake = pool.create(ENTITY_NONE), room = pool.create(ENTITY_NONE);
-    pool.local(room).pos = at(100);
-    i32 shelf = pool.create(room), books[8];
-    pool.local(shelf).pos = at(5);
-    for (int k = 0; k < 8; ++k) { books[k] = pool.create(shelf); pool.local(books[k]).pos = at(k); }
+    const i32 awake = pool.create(ENTITY_NONE), region_root = pool.create(ENTITY_NONE);
+    pool.local(region_root).pos = at(100);
+    i32 rack = pool.create(region_root), bodies[8];
+    pool.local(rack).pos = at(5);
+    for (int k = 0; k < 8; ++k) { bodies[k] = pool.create(rack); pool.local(bodies[k]).pos = at(k); }
     const i32 mover = pool.create(awake);
     pool.update_world();
-    CHECK(pool.worlds_match_full() && pool.world(books[3]).pos.x == fp::from_int(108));
-    pool.set_sealed(room, true);
+    CHECK(pool.worlds_match_full() && pool.world(bodies[3]).pos.x == fp::from_int(108));
+    pool.set_sealed(region_root, true);
     pool.local(mover).pos = at(1);                     // a write outside the sealed room
     pool.update_world();
     CHECK(pool.last_skipped() == 1 && pool.last_composed() == 3 && pool.worlds_match_full());
     // reads do not mark
     fp sum = fp_zero;
-    for (int k = 0; k < 8; ++k) sum = sum + pool.local_c(books[k]).pos.x;
+    for (int k = 0; k < 8; ++k) sum = sum + pool.local_c(bodies[k]).pos.x;
     pool.update_world();
     CHECK(pool.last_skipped() == 1 && sum == fp::from_int(28));
     // a write inside it: walked, composed
-    pool.local(books[5]).pos = at(50);
+    pool.local(bodies[5]).pos = at(50);
     pool.update_world();
-    CHECK(pool.last_skipped() == 0 && pool.world(books[5]).pos.x == fp::from_int(155) && pool.worlds_match_full());
+    CHECK(pool.last_skipped() == 0 && pool.world(bodies[5]).pos.x == fp::from_int(155) && pool.worlds_match_full());
     pool.update_world();
     CHECK(pool.last_skipped() == 1);                   // and sealed again after
     // the sealed root itself moved: its parent world changed for everything under it
-    pool.local(room).pos = at(200);
+    pool.local(region_root).pos = at(200);
     pool.update_world();
-    CHECK(pool.world(books[0]).pos.x == fp::from_int(205) && pool.worlds_match_full());
+    CHECK(pool.world(bodies[0]).pos.x == fp::from_int(205) && pool.worlds_match_full());
     // active, reparent in and out, create, destroy — each inside the sealed room
-    pool.set_active(shelf, false);
+    pool.set_active(rack, false);
     pool.update_world();
-    CHECK(!pool.active_world(books[2]) && pool.worlds_match_full());
-    pool.set_active(shelf, true);
-    pool.reparent(mover, books[1]);                    // into the room
+    CHECK(!pool.active_world(bodies[2]) && pool.worlds_match_full());
+    pool.set_active(rack, true);
+    pool.reparent(mover, bodies[1]);                    // into the room
     pool.update_world();
-    CHECK(pool.active_world(books[2]) && pool.world(mover).pos.x == fp::from_int(207) && pool.worlds_match_full());
+    CHECK(pool.active_world(bodies[2]) && pool.world(mover).pos.x == fp::from_int(207) && pool.worlds_match_full());
     pool.reparent(mover, awake);                       // and out
-    const i32 born = pool.create(books[7]);
+    const i32 born = pool.create(bodies[7]);
     pool.local(born).pos = at(3);
     pool.update_world();
     CHECK(pool.world(born).pos.x == fp::from_int(215) && pool.world(mover).pos.x == fp::from_int(1) && pool.worlds_match_full());
-    pool.destroy(books[6]);
+    pool.destroy(bodies[6]);
     pool.update_world();
     CHECK(pool.worlds_match_full() && pool.last_skipped() == 0);
     pool.update_world();
     CHECK(pool.last_skipped() == 1);
     // more writes than the barrier lists: the compose walks everything, and still matches
-    for (int r = 0; r < 3; ++r) for (int k = 0; k < 8; ++k) if (k != 6) pool.local(books[k]).pos = at(k + r);
+    for (int r = 0; r < 3; ++r) for (int k = 0; k < 8; ++k) if (k != 6) pool.local(bodies[k]).pos = at(k + r);
     pool.update_world();
     CHECK(pool.worlds_match_full());
     // a world stamp moves only when the world does
-    const u32 s0 = pool.world_stamp(books[0]);
+    const u32 s0 = pool.world_stamp(bodies[0]);
     pool.update_world();
-    CHECK(pool.world_stamp(books[0]) == s0);
-    pool.local(books[0]).pos = at(9);
+    CHECK(pool.world_stamp(bodies[0]) == s0);
+    pool.local(bodies[0]).pos = at(9);
     pool.update_world();
-    CHECK(pool.world_stamp(books[0]) > s0);
+    CHECK(pool.world_stamp(bodies[0]) > s0);
     // unsealed: an ordinary compose again
-    pool.set_sealed(room, false);
+    pool.set_sealed(region_root, false);
     pool.update_world();
     CHECK(pool.last_skipped() == 0 && pool.worlds_match_full());
 
@@ -419,9 +419,9 @@ static void test_change_log() {
     static EntityPool pool;
     pool.init(region, CAP);
     auto at = [](int x) { return Vec3fp{ fp::from_int(x), fp_zero, fp_zero }; };
-    const i32 room = pool.create(ENTITY_NONE), shelf = pool.create(room), other = pool.create(ENTITY_NONE);
-    i32 books[16];
-    for (int k = 0; k < 16; ++k) { books[k] = pool.create(shelf); pool.local(books[k]).pos = at(k); }
+    const i32 region_root = pool.create(ENTITY_NONE), rack = pool.create(region_root), other = pool.create(ENTITY_NONE);
+    i32 bodies[16];
+    for (int k = 0; k < 16; ++k) { bodies[k] = pool.create(rack); pool.local(bodies[k]).pos = at(k); }
     pool.update_world();
     // what changed since `from`, as a set, against a walk over every stamp newer than `stamp`
     auto logged = [&](u64 from) { std::vector<i32> v; for (u64 k = from; k < pool.change_count(); ++k) v.push_back(pool.changed_at(k)); std::sort(v.begin(), v.end()); v.erase(std::unique(v.begin(), v.end()), v.end()); return v; };
@@ -429,21 +429,21 @@ static void test_change_log() {
     CHECK(pool.change_count() == 19);                 // the first compose: everything
     u64 pos = pool.change_count();
     u32 st = pool.compose_count();
-    pool.local(books[3]).pos = at(40);                 // one book
+    pool.local(bodies[3]).pos = at(40);                 // one book
     pool.update_world();
-    CHECK(logged(pos) == std::vector<i32>{ books[3] } && logged(pos) == stamped(st));
+    CHECK(logged(pos) == std::vector<i32>{ bodies[3] } && logged(pos) == stamped(st));
     pos = pool.change_count(); st = pool.compose_count();
-    pool.local(shelf).pos = at(2);                     // the shelf: it and every book under it
+    pool.local(rack).pos = at(2);                     // the shelf: it and every book under it
     pool.local(other).pos = at(9);
     pool.update_world();
     CHECK(logged(pos).size() == 18 && logged(pos) == stamped(st));
     pos = pool.change_count(); st = pool.compose_count();
     pool.update_world();                               // nothing written: nothing logged
     CHECK(pool.change_count() == pos);
-    pool.local(books[5]).pos = at(77);                 // two composes, one read
+    pool.local(bodies[5]).pos = at(77);                 // two composes, one read
     pool.update_world();
-    pool.local(books[6]).pos = at(78);
-    pool.update_world_subtree(books[6]);
+    pool.local(bodies[6]).pos = at(78);
+    pool.update_world_subtree(bodies[6]);
     CHECK(logged(pos) == stamped(st) && logged(pos).size() == 2);
     // an overrun: more changed than the ring holds; a reader that far behind must walk
     pos = pool.change_count();
@@ -460,14 +460,14 @@ static void test_change_log() {
     d.name = "IndexComp"; d.state_size = 4; d.capacity = 8;
     const int t = cs.register_type(d);
     CHECK(t >= 0);
-    CHECK(cs.attach(u32(t), books[0]) == 0 && cs.attach(u32(t), books[1]) == 1 && cs.attach(u32(t), books[2]) == 2);
-    CHECK(cs.instance_index(u32(t), books[1]) == 1 && cs.instance_index(u32(t), books[9]) == -1);
+    CHECK(cs.attach(u32(t), bodies[0]) == 0 && cs.attach(u32(t), bodies[1]) == 1 && cs.attach(u32(t), bodies[2]) == 2);
+    CHECK(cs.instance_index(u32(t), bodies[1]) == 1 && cs.instance_index(u32(t), bodies[9]) == -1);
     const u32 lv = cs.layout_version();
-    cs.detach(u32(t), books[0]);                       // the last instance moves into slot 0
+    cs.detach(u32(t), bodies[0]);                       // the last instance moves into slot 0
     CHECK(cs.layout_version() != lv);
-    CHECK(cs.instance_index(u32(t), books[0]) == -1 && cs.instance_index(u32(t), books[2]) == 0 &&
-          cs.instance_entity(u32(t), u32(cs.instance_index(u32(t), books[1]))) == books[1]);
-    CHECK(cs.instance_index(u32(t), -1) == -1 && cs.instance_index(u32(99), books[1]) == -1);
+    CHECK(cs.instance_index(u32(t), bodies[0]) == -1 && cs.instance_index(u32(t), bodies[2]) == 0 &&
+          cs.instance_entity(u32(t), u32(cs.instance_index(u32(t), bodies[1]))) == bodies[1]);
+    CHECK(cs.instance_index(u32(t), -1) == -1 && cs.instance_index(u32(99), bodies[1]) == -1);
 }
 
 // THE ENTITY -> INSTANCE MAP, DENSE AND SPARSE (2026-12-08): a small pool's map is an open-addressed
@@ -734,13 +734,13 @@ static void test_datatable_grows() {
     bool same = true;
     std::vector<const char*> held;
     for (u32 i = 0; i < N; ++i) {
-        std::snprintf(nm, sizeof(nm), i % 5 == 0 ? "Room %02u shelf %02u book %05u with a long title to fill chunks"
-                                                 : "Room %02u shelf %02u book %05u", i % 32, (i / 50) % 20, i);
+        std::snprintf(nm, sizeof(nm), i % 5 == 0 ? "Region %02u rack %02u body %05u with a long label to fill chunks"
+                                                 : "Region %02u rack %02u body %05u", i % 32, (i / 50) % 20, i);
         const u32 a = s.add_str(nm), c = b.add_str(nm);
         same = same && a == c && a == i;
         held.push_back(s.get_str(a));
         if (i % 7 == 0) {
-            const u32 d = s.add_str("Room 00 shelf 00 book 00000 with a long title to fill chunks");
+            const u32 d = s.add_str("Region 00 rack 00 body 00000 with a long label to fill chunks");
             same = same && d == 0;
         }
     }
@@ -787,10 +787,10 @@ static void test_datatable_scale() {
     t.init(region, CAP, BYTES);
     char s[32];
     bool ok = true;
-    for (u32 i = 0; i < N; ++i) { std::snprintf(s, sizeof(s), "Room %02u book %05u", i % 31, i); ok = ok && t.add_str(s) == i; }
+    for (u32 i = 0; i < N; ++i) { std::snprintf(s, sizeof(s), "Region %02u body %05u", i % 31, i); ok = ok && t.add_str(s) == i; }
     CHECK(ok && t.count() == N);
     ok = true;
-    for (u32 i = 0; i < N; i += 7) { std::snprintf(s, sizeof(s), "Room %02u book %05u", i % 31, i); ok = ok && t.add_str(s) == i; }
+    for (u32 i = 0; i < N; i += 7) { std::snprintf(s, sizeof(s), "Region %02u body %05u", i % 31, i); ok = ok && t.add_str(s) == i; }
     CHECK(ok && t.count() == N);                     // every repeat found, nothing added
     CHECK(t.add_str("one more") == N);
     CHECK(t.add_str("over the cap") == DATATABLE_NO_ENTRY);
@@ -802,7 +802,7 @@ static void test_datatable_scale() {
     DataTable t2;
     t2.init(region2, CAP, BYTES);
     CHECK(t2.read_blob(blob, n) && t2.count() == CAP);
-    std::snprintf(s, sizeof(s), "Room %02u book %05u", 12345u % 31, 12345u);
+    std::snprintf(s, sizeof(s), "Region %02u body %05u", 12345u % 31, 12345u);
     CHECK(t2.add_str(s) == 12345 && t2.add_str("one more") == N);
     // a blob that repeats a payload (entry 1 = entry 0's bytes): dedup answers entry 0
     static u8 r3[DataTable::storage_bytes(8, 256)];
@@ -2531,7 +2531,7 @@ std::string frag_text(const RichLayout& L, const RichFrag& f) { return L.plain.s
 const char* LOREM =
     "The archive keeps what the river brings down: ledgers swollen with water, letters folded "
     "into boats, a psalter whose clasp has rusted shut. Each one is dried on the long tables, "
-    "catalogued by hand, and shelved where its kind is kept. Nothing is thrown away, because "
+    "catalogued by hand, and racked where its kind is kept. Nothing is thrown away, because "
     "nothing here is only what it seems to be at first reading.";
 }
 
@@ -2694,8 +2694,8 @@ static void test_rich_paragraph_styles() {
     CHECK(q && L.styles[size_t(q->style)].italic && pl && !L.styles[size_t(pl->style)].italic);
     // a three-line drop cap: the letter is out of the text, big, and the first three lines step around it
     RichLayout D;
-    rich_layout("<p drop=3 dropcolor=#8b1a1a>Once there was a keeper of the books who never slept and never left the "
-                "long room, and the room was full of books.</p>", b, 160.f, 1000.f, nullptr, fixed_measure, nullptr, D);
+    rich_layout("<p drop=3 dropcolor=#8b1a1a>Once there was a player of the bodies who never slept and never left the "
+                "long region, and the region was full of bodies.</p>", b, 160.f, 1000.f, nullptr, fixed_measure, nullptr, D);
     CHECK(!D.frags.empty() && (D.frags[0].flags & RICH_FRAG_DROP) && frag_text(D, D.frags[0]) == "O");
     const RichStyle& ds = D.styles[size_t(D.frags[0].style)];
     CHECK(ds.size > 30.f && std::fabs(ds.r - 0x8b / 255.f) < 0.01f);
@@ -3542,7 +3542,7 @@ static void test_ui_text_area() {
     const u32 tt = u32(f.ui.type_text_area());
     f.comps.set_field(tt, ta, 1, i32(f.table.add_str_side("note.changed")));
     f.comps.set_field(tt, ta, 2, i32(f.table.add_str_side("note.done")));
-    f.comps.set_field(tt, ta, 0, i32(f.table.add_str_side("Notes on this room")));
+    f.comps.set_field(tt, ta, 0, i32(f.table.add_str_side("Notes on this region")));
     f.comps.set_field(tt, ta, 8, i32(f.table.add_str_side("note.commit")));
     f.update();
     f.ui.solve(1000, 600);
@@ -3553,7 +3553,7 @@ static void test_ui_text_area() {
     CHECK(f.ui.type_of(ta) == UI_TEXTAREA);
     CHECK(f.comps.has(u32(f.ui.type_text()), ta) && f.comps.has(u32(f.ui.type_image()), ta));
     CHECK(f.comps.type(tt).field_count == 12);
-    CHECK(std::strcmp(f.ui.placeholder_of(ta), "Notes on this room") == 0);
+    CHECK(std::strcmp(f.ui.placeholder_of(ta), "Notes on this region") == 0);
     {   // ONE MADE AT RUN TIME: its hint, its events and its selection's colour set from code
         const int t2 = f.ui.add(cv, UI_TEXTAREA);
         f.ui.set(t2, UIF_OFFSET_T, 400); f.ui.set(t2, UIF_OFFSET_R, -220); f.ui.set(t2, UIF_OFFSET_B, -500);
@@ -4497,22 +4497,22 @@ static void test_sort_u64_large_and_deterministic() {
 // REGIONS (2026-11-26): the occupancy box turns, moves and scales with its room, faces count as
 // inside; and the tree's structure version moves for exactly the changes a frozen-set cache needs.
 static void test_region_box_and_structure_version() {
-    TEST("regions: the occupancy box is in the room's frame; structure_version tracks the tree");
+    TEST("regions: the occupancy box is in the region's frame; structure_version tracks the tree");
     auto M = [](i64 milli) { return fp::from_ratio(milli, 1000); };
-    Transform room{};
-    room.pos = { M(100000), M(0), M(-50000) };
-    room.rot = q_from_axis_angle({ fp_zero, fp_one, fp_zero }, 0x40000000u);   // a quarter turn about +Y
+    Transform region{};
+    region.pos = { M(100000), M(0), M(-50000) };
+    region.rot = q_from_axis_angle({ fp_zero, fp_one, fp_zero }, 0x40000000u);   // a quarter turn about +Y
     const Vec3fp c = { M(0), M(2500), M(0) }, h = { M(8000), M(2500), M(3000) };
     // the room's local +X (8 m half) lies along world -Z after the turn; local +Z (3 m) along +X
-    CHECK(region_box_contains(room, c, h, { M(100000), M(1000), M(-57900) }));
-    CHECK(!region_box_contains(room, c, h, { M(107900), M(1000), M(-50000) }));
-    CHECK(region_box_contains(room, c, h, { M(102900), M(1000), M(-50000) }));
-    CHECK(region_box_contains(room, c, h, { M(100000), M(5000), M(-50000) }));    // the ceiling counts
-    CHECK(!region_box_contains(room, c, h, { M(100000), M(5001), M(-50000) }));
-    CHECK(!region_box_contains(room, c, h, { M(0), M(1000), M(0) }));              // another room entirely
-    room.scale = M(2000);                                                          // a room drawn twice as big
-    CHECK(region_box_contains(room, c, h, { M(100000), M(9000), M(-50000) }));
-    CHECK(!region_box_contains(room, c, h, { M(100000), M(10001), M(-50000) }));
+    CHECK(region_box_contains(region, c, h, { M(100000), M(1000), M(-57900) }));
+    CHECK(!region_box_contains(region, c, h, { M(107900), M(1000), M(-50000) }));
+    CHECK(region_box_contains(region, c, h, { M(102900), M(1000), M(-50000) }));
+    CHECK(region_box_contains(region, c, h, { M(100000), M(5000), M(-50000) }));    // the ceiling counts
+    CHECK(!region_box_contains(region, c, h, { M(100000), M(5001), M(-50000) }));
+    CHECK(!region_box_contains(region, c, h, { M(0), M(1000), M(0) }));              // another room entirely
+    region.scale = M(2000);                                                          // a room drawn twice as big
+    CHECK(region_box_contains(region, c, h, { M(100000), M(9000), M(-50000) }));
+    CHECK(!region_box_contains(region, c, h, { M(100000), M(10001), M(-50000) }));
 
     alignas(16) static u8 mem[(sizeof(EntityPool::Slot) + sizeof(i32)) * 64];
     EntityPool pool;

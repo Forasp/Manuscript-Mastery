@@ -38,16 +38,16 @@ static int accessibility_test() {
     world_captions_set_mode(2);
     world_caption("[footsteps on stone]", CAPTION_DETAIL, 2000, -1);
     world_caption("[a page turns]", CAPTION_DETAIL, 2000, -1);
-    world_caption("[a whisper from the held book]", CAPTION_KEY, 4000, -1);
+    world_caption("[a whisper from the held body]", CAPTION_KEY, 4000, -1);
     if (bliss_captions_count() != 3) return fail("more lines than max_lines");
     bool bell = false, whisper = false, steps = false;
     for (int i = 0; i < bliss_captions_count(); ++i) {
         const std::string t = bliss_caption_text(i);
-        bell |= t == "[a bell, low]"; whisper |= t == "[a whisper from the held book]"; steps |= t == "[footsteps on stone]";
+        bell |= t == "[a bell, low]"; whisper |= t == "[a whisper from the held body]"; steps |= t == "[footsteps on stone]";
     }
     if (!bell || !whisper || steps) return fail("the oldest DETAIL line was not the one dropped");
     for (int k = 0; k < 160; ++k) bliss_frame(16.0);           // 2.56 s: the 2 s ones are gone
-    if (bliss_captions_count() != 1 || std::strcmp(bliss_caption_text(0), "[a whisper from the held book]") != 0)
+    if (bliss_captions_count() != 1 || std::strcmp(bliss_caption_text(0), "[a whisper from the held body]") != 0)
         return fail("captions did not expire on display time");
     const float band = bliss_captions_y();
     world_captions_band(0.98f);
@@ -267,7 +267,7 @@ static int accessibility_test() {
         std::vector<u8> snap(g_bsav, g_bsav + n0);
         auto run = [&](std::vector<u64>& out) {
             for (int f = 0; f < 40; ++f) {
-                if (f % 7 == 0) world_caption("[a book lands]", CAPTION_KEY, 1000, -1);
+                if (f % 7 == 0) world_caption("[a body lands]", CAPTION_KEY, 1000, -1);
                 bliss_frame(100.0);
                 bliss_render_lights(double(f) * 100.0);
                 out.push_back((u64(bliss_state_hash_hi()) << 32) | bliss_state_hash_lo());

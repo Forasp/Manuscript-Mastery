@@ -827,17 +827,17 @@
         <div><label>Shadow work / frame</label><input type="number" id="proj-shadowwork" min="0" max="1000000" step="1000"
           title="the most casting geometry the cube redraws of one frame cover: casters reached × 6 faces (0 = no limit). The first redraw always goes"></div>
         <div><label>Ambient occlusion</label><input type="number" id="proj-aostrength" min="0" max="2" step="0.1"
-          title="screen-space ambient occlusion's strength: books in their bays and shelf undersides take less ambient light (0 = off; the graphics settings turn it off on Low)"></div>
+          title="screen-space ambient occlusion's strength: small props in their bays and the undersides of racks take less ambient light (0 = off; the graphics settings turn it off on Low)"></div>
         <div><label>AO radius (m)</label><input type="number" id="proj-aoradius" min="0.05" max="2" step="0.05"
           title="how far around a point the occlusion looks, in metres"></div>
         <div><label><input type="checkbox" id="proj-specaa"> Specular anti-aliasing</label>
           <span class="note" title="widens a surface's roughness where its normal turns fast across a pixel, so gilt titles, brass and bumpy glazes stop sparkling at a distance">on by default</span></div>
         <div><label>Depth prepass</label><select id="proj-prepass"
-          title="draw the view's depth first, so each pixel is shaded once: a big win where many objects overlap on screen (a wall of books), a small cost where few do. Auto: when the view holds at least the count below. The ambient occlusion always draws it"><option value="auto">auto</option><option value="true">always</option><option value="false">never</option></select></div>
+          title="draw the view's depth first, so each pixel is shaded once: a big win where many objects overlap on screen (a wall of small props), a small cost where few do. Auto: when the view holds at least the count below. The ambient occlusion always draws it"><option value="auto">auto</option><option value="true">always</option><option value="false">never</option></select></div>
         <div><label>Prepass from (instances)</label><input type="number" id="proj-prepassn" min="1" max="1000000" step="500"
           title="with the depth prepass on auto: the instances in view from which it is drawn"></div>
         <div><label>Small caster (m)</label><input type="number" id="proj-smallcaster" min="0" max="2" step="0.05"
-          title="a shadow caster smaller than this (its bounding radius, metres) casts no sun shadow, and into a lamp's cube shadow only near the lamp: books on shelves (0 = off)"></div>
+          title="a shadow caster smaller than this (its bounding radius, metres) casts no sun shadow, and into a lamp's cube shadow only near the lamp: small props on racks (0 = off)"></div>
         <div><label>Small caster reach (m)</label><input type="number" id="proj-smallreach" min="0" max="20" step="0.1"
           title="how near a lamp a small caster still casts into its cube shadow"></div>
         <div><label>Sun shadow size</label><input type="number" id="proj-cascadesize" min="256" max="4096" step="256"

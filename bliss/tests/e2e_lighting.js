@@ -141,15 +141,15 @@ const frames = (page, n) => page.evaluate(k => new Promise(r => {
       return { cmds, layers: m && m.baseLayers, wrap: m && m.def.wrap };
     });
     if (V.cmds.length !== 1 || V.cmds[0].count !== 4 || V.cmds[0].variants.join() !== '0,1,2,3')
-      bad(`variant books: ${JSON.stringify(V)}`);
-    else ok('four books, one material, ONE draw bucket, variants 0..3 in the instance records');
+      bad(`variant bodies: ${JSON.stringify(V)}`);
+    else ok('four bodies, one material, ONE draw bucket, variants 0..3 in the instance records');
     if (V.layers !== 4) bad(`covers loaded ${V.layers} layers, want 4`); else ok('the covers material is a 4-layer texture array');
     if (V.wrap !== 'clamp') bad(`covers wrap ${V.wrap}`); else ok('the material\'s wrap mode (clamp) reached the renderer');
     await page.evaluate(() => Module._bliss_camera_look_at(1.5, 0.3, 6, 0, 0.35, 3.2));
     await frames(page, 20);
     await page.evaluate(() => { document.body.classList.add('gamemode'); resize(); });
     await frames(page, 10);
-    const shot = await page.locator('#viewwrap').screenshot({ path: shotPath('lighting-variant-books.png') });
+    const shot = await page.locator('#viewwrap').screenshot({ path: shotPath('lighting-variant-bodies.png') });
     // the GLOWING BANDS: covers 2 and 3 carry an emissive band (their layer, their own colour);
     // 0 and 1 do not. The books sit left to right as variants 3, 2, 1, 0 — compare the brightest
     // row of pixels in each book's band strip.

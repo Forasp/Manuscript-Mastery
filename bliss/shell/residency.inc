@@ -22,7 +22,7 @@
 // its digest and its (entity, type) keys, which is all the hash, the region gate and the serializer's
 // "is this instance stored?" ever ask.
 
-struct ResidencyRoom {
+struct ResidencyRegion {
     i32 region = -1;
     bool stored = false;
     u32 outside = 0;                    // ticks dormant and not stored (the grace's count)
@@ -38,7 +38,7 @@ struct ResidencyRoom {
 };
 static bool g_res_on = false;
 static u32 g_res_grace = 90;
-static std::vector<ResidencyRoom> g_res_rooms;      // one per Region, found by its entity
+static std::vector<ResidencyRegion> g_res_regions;      // one per Region, found by its entity
 static bool g_res_verify = false;                   // a test's check: every load re-recorded and compared
 struct ResidencyStats { u64 stores = 0, loads = 0, bytes = 0, verify_fail = 0, refused = 0, transfers = 0, takes = 0; double last_load_ms = 0, last_store_ms = 0; };
 static ResidencyStats g_res_stat;
@@ -61,15 +61,15 @@ static void residency_peek_count(int why, i32 e, i32 region) {
 #else
     static const bool trace = std::getenv("BLISS_TRACE_UNPACK") != nullptr;
 #endif
-    if (trace) std::fprintf(stderr, "[bliss] unpack: tick %llu, entity %d, room %d, by %s\n", (unsigned long long)g_engine.current_tick(), e, region, g_res_why_name[why]);
+    if (trace) std::fprintf(stderr, "[bliss] unpack: tick %llu, entity %d, region %d, by %s\n", (unsigned long long)g_engine.current_tick(), e, region, g_res_why_name[why]);
 }
 
-static ResidencyRoom* residency_room(i32 region, bool make) {
-    for (ResidencyRoom& r : g_res_rooms) if (r.region == region) return &r;
+static ResidencyRegion* residency_region(i32 region, bool make) {
+    for (ResidencyRegion& r : g_res_regions) if (r.region == region) return &r;
     if (!make) return nullptr;
-    g_res_rooms.push_back(ResidencyRoom{});
-    g_res_rooms.back().region = region;
-    return &g_res_rooms.back();
+    g_res_regions.push_back(ResidencyRegion{});
+    g_res_regions.back().region = region;
+    return &g_res_regions.back();
 }
 static void residency_index_dirty();
 // ---- OUT OF THE WASM HEAP (the web), or a stand-in for it (a native test: bliss_residency_offload_test) ----
@@ -106,7 +106,7 @@ static bool res_unpack(const u8* p, usize n, std::vector<u8>& out, usize raw) {
     return out.size() == raw;
 }
 // bytes out of wasm (a stored room's: after a store, a boot staging, a snapshot restore, a save)
-static void residency_off(ResidencyRoom& R) {
+static void residency_off(ResidencyRegion& R) {
     if (!residency_offloads() || !R.stored || R.off || R.rec.empty()) return;
     std::vector<u8> packed;
     res_pack(R.rec, packed);
@@ -122,7 +122,7 @@ static void residency_off(ResidencyRoom& R) {
     R.off_seq = ++seq;
 }
 // ...and back into wasm while something needs them
-static void residency_mat(ResidencyRoom& R) {
+static void residency_mat(ResidencyRegion& R) {
     if (!R.off) return;
     ++g_res_stat.takes;
     std::vector<u8> packed;
@@ -134,14 +134,14 @@ static void residency_mat(ResidencyRoom& R) {
     g_res_sim_store.erase(R.region);
 #endif
     if (!res_unpack(packed.data(), packed.size(), R.rec, R.off_raw))
-        std::printf("[bliss] residency: a stored room's record came back damaged (%u bytes, %u packed)\n", R.off_raw, R.off_packed);
+        std::printf("[bliss] residency: a stored region's record came back damaged (%u bytes, %u packed)\n", R.off_raw, R.off_packed);
     R.off = false;
 }
 // A READ-ONLY LOOK at a stored room's bytes (a save or a snapshot writing them): the record as it is in
 // wasm, or a copy unpacked into `tmp` — the page keeps its packed bytes, nothing is packed again
 // (2026-12-03: a save took every stored room back and re-packed it once per component type: 3 s solo,
 // 19.5 s 15 minutes into a 4-peer session)
-static const std::vector<u8>& residency_peek(const ResidencyRoom& R, std::vector<u8>& tmp, int why = RES_WHY_OTHER, i32 e = -1) {
+static const std::vector<u8>& residency_peek(const ResidencyRegion& R, std::vector<u8>& tmp, int why = RES_WHY_OTHER, i32 e = -1) {
     if (!R.off) return R.rec;
     residency_peek_count(why, e, R.region);
     std::vector<u8> packed(R.off_packed);
@@ -155,7 +155,7 @@ static const std::vector<u8>& residency_peek(const ResidencyRoom& R, std::vector
 }
 // a stored room's (entity, type) keys, from its bytes (which must be in wasm)
 // (2026-12-07: with each entry's offset, so one entry is found by a binary search, not a walk of the room)
-static void residency_rekey(ResidencyRoom& R) {
+static void residency_rekey(ResidencyRegion& R) {
     R.keys.clear(); R.at.clear();
     if (R.rec.size() < 12) return;
     u32 count; std::memcpy(&count, R.rec.data() + 8, 4);
@@ -174,7 +174,7 @@ static void residency_rekey(ResidencyRoom& R) {
 }
 static u64 g_res_struct_seen = ~0ull;   // (residency_transfers: the tree's structure last checked)
 static void residency_clear() {
-    g_res_rooms.clear();
+    g_res_regions.clear();
     g_res_struct_seen = ~0ull;
 #ifdef __EMSCRIPTEN__
     res_js_clear();
@@ -228,7 +228,7 @@ static void residency_write(const std::vector<std::pair<i32, u32>>& ent, std::ve
 }
 
 // STORE: the room's physics out of the pools, its objects parked
-static bool residency_store(ResidencyRoom& R) {
+static bool residency_store(ResidencyRegion& R) {
     const auto t0 = std::chrono::steady_clock::now();
     std::vector<std::pair<i32, u32>> ent;
     residency_entries(R.region, ent);
@@ -256,9 +256,9 @@ static bool residency_store(ResidencyRoom& R) {
 // LOAD: every instance back as it left, its objects unparked. A load that does not fit (a pool full:
 // more rooms occupied than the caps were sized for) is refused whole, on every peer alike: the room
 // stays stored and dormant this tick, and the console says which pool.
-static bool residency_store(ResidencyRoom& R);
+static bool residency_store(ResidencyRegion& R);
 // would this room's entries fit the pools now? (its bytes in wasm)
-static bool residency_fits(const ResidencyRoom& R, u32* bad_type = nullptr, u32* bad_need = nullptr) {
+static bool residency_fits(const ResidencyRegion& R, u32* bad_type = nullptr, u32* bad_need = nullptr) {
     const u8* p = R.rec.data();
     const usize n = R.rec.size();
     if (n < 12) return true;
@@ -279,13 +279,13 @@ static bool residency_fits(const ResidencyRoom& R, u32* bad_type = nullptr, u32*
         }
     return true;
 }
-static bool residency_load(ResidencyRoom& R) {
+static bool residency_load(ResidencyRegion& R) {
     const auto t0 = std::chrono::steady_clock::now();
     residency_mat(R);
     // A LOAD THAT DOES NOT FIT first stores the rooms still in their grace (dormant, nobody in them), in
     // the Regions' attach order, until it fits: a room someone is in outranks one somebody just left.
     if (!residency_fits(R)) {
-        for (ResidencyRoom& G : g_res_rooms) {
+        for (ResidencyRegion& G : g_res_regions) {
             if (&G == &R || G.stored) continue;
             const auto* RS = static_cast<const RegionState*>(g_comps.state_c(u32(T_REGION), G.region));
             if (!RS || RS->awake) continue;
@@ -308,8 +308,8 @@ static bool residency_load(ResidencyRoom& R) {
             static bool said = false;
             if (!said) {
                 said = true;
-                std::printf("[bliss] residency: a room's %s (%u) does not fit its pool (%u of %u used) with every room in "
-                            "its grace stored - it stays stored; raise project.json \"caps\" for the rooms occupied at once\n",
+                std::printf("[bliss] residency: a region's %s (%u) does not fit its pool (%u of %u used) with every region in "
+                            "its grace stored - it stays stored; raise project.json \"caps\" for the regions occupied at once\n",
                             g_comps.type(bt).name, bn, g_comps.instance_count(bt), g_comps.type(bt).capacity);
             }
             ++g_res_stat.refused;
@@ -349,7 +349,7 @@ static bool residency_load(ResidencyRoom& R) {
 
 // A STORED ROOM'S RECORD CHANGED (an object came in or went out through a portal): its keys, its digest,
 // the Region's digest (sim state, hashed every tick in the room's place) and its bytes out again
-static void residency_rewrote(ResidencyRoom& R) {
+static void residency_rewrote(ResidencyRegion& R) {
     R.digest = fnv_bytes(R.rec.data(), R.rec.size());
     residency_rekey(R);
     if (T_REGION >= 0)
@@ -359,7 +359,7 @@ static void residency_rewrote(ResidencyRoom& R) {
 }
 // a record's entries as (entity, type, the entry's bytes)
 struct ResEntry { i32 e; u32 t; std::vector<u8> bytes; };
-static void residency_parse(const ResidencyRoom& R, std::vector<ResEntry>& out) {
+static void residency_parse(const ResidencyRegion& R, std::vector<ResEntry>& out) {
     out.clear();
     if (R.rec.size() < 12) return;
     u32 count; std::memcpy(&count, R.rec.data() + 8, 4);
@@ -371,7 +371,7 @@ static void residency_parse(const ResidencyRoom& R, std::vector<ResEntry>& out) 
         q += 20 + size;
     }
 }
-static void residency_unparse(ResidencyRoom& R, std::vector<ResEntry>& ent) {
+static void residency_unparse(ResidencyRegion& R, std::vector<ResEntry>& ent) {
     std::stable_sort(ent.begin(), ent.end(), [](const ResEntry& a, const ResEntry& b) { return a.e != b.e ? a.e < b.e : a.t < b.t; });
     R.rec.clear();
     const u32 magic = 0x31535242u, version = 1, count = u32(ent.size());
@@ -395,15 +395,15 @@ static void residency_transfers() {
     if (sv == g_res_struct_seen) return;
     g_res_struct_seen = sv;
     bool any_stored = false;
-    for (const ResidencyRoom& R : g_res_rooms) any_stored = any_stored || R.stored;
+    for (const ResidencyRegion& R : g_res_regions) any_stored = any_stored || R.stored;
     if (!any_stored) return;
-    auto stored_room = [](i32 room) -> ResidencyRoom* {
-        if (room < 0) return nullptr;
-        ResidencyRoom* X = residency_room(room, false);
+    auto stored_region = [](i32 region) -> ResidencyRegion* {
+        if (region < 0) return nullptr;
+        ResidencyRegion* X = residency_region(region, false);
         return X && X->stored ? X : nullptr;
     };
-    std::vector<std::pair<ResidencyRoom*, std::vector<ResEntry>>> touched;
-    auto entries_of = [&](ResidencyRoom* X) -> std::vector<ResEntry>& {
+    std::vector<std::pair<ResidencyRegion*, std::vector<ResEntry>>> touched;
+    auto entries_of = [&](ResidencyRegion* X) -> std::vector<ResEntry>& {
         for (auto& tr : touched) if (tr.first == X) return tr.second;
         residency_mat(*X);
         touched.push_back({ X, {} });
@@ -411,7 +411,7 @@ static void residency_transfers() {
         return touched.back().second;
     };
     // OUT first (an object can only be in one place): every stored entry whose object left its room
-    for (ResidencyRoom& R : g_res_rooms) {
+    for (ResidencyRegion& R : g_res_regions) {
         if (!R.stored) continue;
         bool moved = false;
         for (u64 k : R.keys) { const i32 e = i32(k >> 16); if (region_of(e) != R.region) { moved = true; break; } }
@@ -421,12 +421,12 @@ static void residency_transfers() {
         for (ResEntry& x : mine) (region_of(x.e) == R.region ? keep : leave).push_back(std::move(x));
         mine = std::move(keep);
         for (ResEntry& x : leave) {
-            if (ResidencyRoom* to = stored_room(region_of(x.e))) { entries_of(to).push_back(std::move(x)); continue; }
+            if (ResidencyRegion* to = stored_region(region_of(x.e))) { entries_of(to).push_back(std::move(x)); continue; }
             u8 st = x.bytes[6], wa = x.bytes[7]; u64 base; u32 size;
             std::memcpy(&base, x.bytes.data() + 8, 8); std::memcpy(&size, x.bytes.data() + 16, 4);
             entity_park(x.e, false);
             if (g_comps.attach_restored(x.t, x.e, x.bytes.data() + 20, st, wa, base) < 0)
-                std::printf("[bliss] residency: an object left a stored room and its %s did not fit its pool\n", g_comps.type(x.t).name);
+                std::printf("[bliss] residency: an object left a stored region and its %s did not fit its pool\n", g_comps.type(x.t).name);
         }
     }
     // IN: every live instance of a stored type now under a stored room
@@ -437,11 +437,11 @@ static void residency_transfers() {
         std::vector<i32> in;
         for (u32 i = 0, n = g_comps.instance_count(t); i < n; ++i) {
             const i32 e = g_comps.instance_entity(t, i);
-            if (stored_room(region_of(e))) in.push_back(e);
+            if (stored_region(region_of(e))) in.push_back(e);
         }
         std::sort(in.begin(), in.end());
         for (i32 e : in) {
-            ResidencyRoom* to = stored_room(region_of(e));
+            ResidencyRegion* to = stored_region(region_of(e));
             const i32 i = g_comps.instance_index(t, e);
             const ComponentTypeDef& d = g_comps.type(t);
             std::vector<u8> b(20 + d.state_size);
@@ -481,7 +481,7 @@ static void residency_boundary(u64) {
     for (u32 i = 0; i < n; ++i) {
         const i32 re = g_comps.instance_entity(T, i);
         const auto* RS = static_cast<const RegionState*>(g_comps.instance_state_c(T, i));
-        ResidencyRoom* R = residency_room(re, true);
+        ResidencyRegion* R = residency_region(re, true);
         if (RS->awake) {
             R->outside = 0;
             if (R->stored) residency_load(*R);
@@ -495,13 +495,13 @@ static void residency_boundary(u64) {
 
 // A STORED ROOM'S DIGEST for region_digest: the record's, so the room's physics is in the hash whether
 // it is live (hashed with the room at dormancy) or stored (this)
-static u64 residency_room_digest(i32 region) {
+static u64 residency_region_digest(i32 region) {
     if (!g_res_on) return 0;
-    const ResidencyRoom* R = residency_room(region, false);
+    const ResidencyRegion* R = residency_region(region, false);
     return R && R->stored ? R->digest : 0;
 }
 // a stored room's objects parked again (a snapshot restored: scene_new cleared the marks)
-static void residency_repark(const ResidencyRoom& R) {
+static void residency_repark(const ResidencyRegion& R) {
     if (!R.stored || R.rec.size() < 12) return;
     const u8* p = R.rec.data();
     u32 count; std::memcpy(&count, p + 8, 4);
@@ -522,7 +522,7 @@ static void residency_repark(const ResidencyRoom& R) {
 // its objects parked. A room comes into the pools on its first occupied tick, like any stored room.
 // THE STAGED STATES, ONE ARENA (fp-engine's native load of slice.bsb, 2026-12-11: a vector per entry was ~83 ms of the object
 // loop for 79502 entries): each entry an offset into g_res_bytes. A pointer into it is good only until the next entry is staged
-struct ResidencyStaged { i32 room, e; u32 t; u32 size; usize off; };
+struct ResidencyStaged { i32 region, e; u32 t; u32 size; usize off; };
 static std::vector<ResidencyStaged> g_res_staged;
 static std::vector<u8> g_res_bytes;
 static u8* res_st(const ResidencyStaged& s) { return g_res_bytes.data() + s.off; }
@@ -536,12 +536,12 @@ static bool residency_staged_type(u32 t) {
 }
 static void* residency_stage(u32 t, i32 e) {
     if (!g_res_on || !residency_staged_type(t)) return nullptr;
-    const i32 room = region_of(e);
-    if (room < 0) return nullptr;                       // under no Region: always resident
+    const i32 region = region_of(e);
+    if (region < 0) return nullptr;                       // under no Region: always resident
     const u32 size = g_comps.type(t).state_size;
     const usize off = g_res_bytes.size();
     g_res_bytes.resize(off + size);
-    g_res_staged.push_back(ResidencyStaged{ room, e, t, size, off });
+    g_res_staged.push_back(ResidencyStaged{ region, e, t, size, off });
     g_comps.build_state(t, e, res_st(g_res_staged.back()));
     return res_st(g_res_staged.back());
 }
@@ -564,17 +564,17 @@ static void residency_stage_finish(const i32* by_serial) {
     for (u32 i = 0; i < u32(order.size()); ++i) order[i] = i;
     std::sort(order.begin(), order.end(), [](u32 x, u32 y) {
         const ResidencyStaged& a = g_res_staged[x]; const ResidencyStaged& b = g_res_staged[y];
-        if (a.room != b.room) return a.room < b.room;
+        if (a.region != b.region) return a.region < b.region;
         if (a.e != b.e) return a.e < b.e;
         if (a.t != b.t) return a.t < b.t;
         return x < y;
     });
     usize k = 0;
     while (k < order.size()) {
-        const i32 room = g_res_staged[order[k]].room;
-        ResidencyRoom* R = residency_room(room, true);
+        const i32 region = g_res_staged[order[k]].region;
+        ResidencyRegion* R = residency_region(region, true);
         usize m = k, total = 12;
-        while (m < order.size() && g_res_staged[order[m]].room == room) { total += 20 + g_res_staged[order[m]].size; ++m; }
+        while (m < order.size() && g_res_staged[order[m]].region == region) { total += 20 + g_res_staged[order[m]].size; ++m; }
         R->rec.assign(total, 0);
         u8* w = R->rec.data();
         auto put = [&w](const void* p, usize n) { std::memcpy(w, p, n); w += n; };
@@ -616,12 +616,12 @@ static void residency_index_dirty() { g_res_index_ok = false; }
 static void residency_index() {
     if (g_res_index_ok) return;
     g_res_index.clear();
-    for (u32 ri = 0; ri < g_res_rooms.size(); ++ri)
-        if (g_res_rooms[ri].stored) for (u64 k : g_res_rooms[ri].keys) g_res_index[k] = ri;
+    for (u32 ri = 0; ri < g_res_regions.size(); ++ri)
+        if (g_res_regions[ri].stored) for (u64 k : g_res_regions[ri].keys) g_res_index[k] = ri;
     g_res_index_ok = true;
 }
 static bool residency_has_stored(i32 e, u32 t) {
-    if (g_res_rooms.empty() || e < 0) return false;
+    if (g_res_regions.empty() || e < 0) return false;
     residency_index();
     return g_res_index.count((u64(u32(e)) << 16) | t) > 0;
 }
@@ -629,7 +629,7 @@ static bool residency_has_stored(i32 e, u32 t) {
 // offsets first (a binary search, its entry's header checked against e and t); the walk only if they are
 // stale (bytes changed since the room was keyed: never on any path today, kept as the safety net)
 static u64 g_res_entry_walks = 0;
-static usize residency_entry_in(const ResidencyRoom& R, const std::vector<u8>& b, i32 e, u32 t) {
+static usize residency_entry_in(const ResidencyRegion& R, const std::vector<u8>& b, i32 e, u32 t) {
     if (b.size() < 12) return 0;
     const u64 key = (u64(u32(e)) << 16) | t;
     const auto k = std::lower_bound(R.keys.begin(), R.keys.end(), key);
@@ -652,14 +652,14 @@ static usize residency_entry_in(const ResidencyRoom& R, const std::vector<u8>& b
     }
     return 0;
 }
-static usize residency_entry_at(const ResidencyRoom& R, i32 e, u32 t) { return residency_entry_in(R, R.rec, e, t); }
+static usize residency_entry_at(const ResidencyRegion& R, i32 e, u32 t) { return residency_entry_in(R, R.rec, e, t); }
 // (the room's bytes stay in wasm until residency_redigest: a save being laid over the records)
 static u8* residency_stored_state(i32 e, u32 t) {
-    if (g_res_rooms.empty() || e < 0) return nullptr;
+    if (g_res_regions.empty() || e < 0) return nullptr;
     residency_index();
     const auto it = g_res_index.find((u64(u32(e)) << 16) | t);
     if (it == g_res_index.end()) return nullptr;
-    ResidencyRoom& R = g_res_rooms[it->second];
+    ResidencyRegion& R = g_res_regions[it->second];
     residency_mat(R);
     const usize q = residency_entry_at(R, e, t);
     return q ? R.rec.data() + q + 20 : nullptr;
@@ -671,13 +671,13 @@ static u8* residency_stored_state(i32 e, u32 t) {
 // residency_stored_edit: f(state) on an aligned copy of (e, t)'s stored state, written back, the room's
 // digest and Region digest taken again (sim state: every peer runs the same verb on the same tick) and its
 // bytes out again. False: (e, t) is not stored. residency_stored_read: a copy, nothing taken back.
-static void residency_rewrote(ResidencyRoom& R);
+static void residency_rewrote(ResidencyRegion& R);
 template <typename F> static bool residency_stored_edit(i32 e, u32 t, usize size, F f) {
-    if (g_res_rooms.empty() || e < 0) return false;
+    if (g_res_regions.empty() || e < 0) return false;
     residency_index();
     const auto it = g_res_index.find((u64(u32(e)) << 16) | t);
     if (it == g_res_index.end()) return false;
-    ResidencyRoom& R = g_res_rooms[it->second];
+    ResidencyRegion& R = g_res_regions[it->second];
     residency_mat(R);
     const usize q = residency_entry_at(R, e, t);
     if (!q) { residency_off(R); return false; }
@@ -695,11 +695,11 @@ template <typename F> static bool residency_stored_edit(i32 e, u32 t, usize size
 static struct { u64 seq = 0; std::vector<u8> bytes; } g_res_peek_cache;
 static bool g_res_peek_nocache = false;
 static bool residency_stored_read(i32 e, u32 t, void* out, usize size, int why = RES_WHY_OTHER) {
-    if (g_res_rooms.empty() || e < 0) return false;
+    if (g_res_regions.empty() || e < 0) return false;
     residency_index();
     const auto it = g_res_index.find((u64(u32(e)) << 16) | t);
     if (it == g_res_index.end()) return false;
-    const ResidencyRoom& R = g_res_rooms[it->second];
+    const ResidencyRegion& R = g_res_regions[it->second];
     ++g_res_peek.reads;
     std::vector<u8> tmp;
     const std::vector<u8>* bp = &R.rec;
@@ -726,9 +726,9 @@ static bool residency_stored_read(i32 e, u32 t, void* out, usize size, int why =
 // wasm already (a save being laid over them), written in place; residency_redigest sends them out
 static bool residency_staged_type(u32 t);
 template <typename F> static void residency_each_stored(u32 t, F f, bool keep = false) {
-    if (g_res_rooms.empty() || !residency_staged_type(t)) return;   // only the stored types have entries
+    if (g_res_regions.empty() || !residency_staged_type(t)) return;   // only the stored types have entries
     std::vector<u8> tmp;
-    for (ResidencyRoom& R : g_res_rooms) {
+    for (ResidencyRegion& R : g_res_regions) {
         if (!R.stored) continue;
         bool has = false;                                // a room with no entry of this type is not looked at
         for (u64 k : R.keys) if ((k & 0xFFFF) == t) { has = true; break; }
@@ -751,7 +751,7 @@ template <typename F> static void residency_each_stored(u32 t, F f, bool keep = 
 // an entry taken out of its record (a save says the instance was detached since it was built)
 static bool residency_drop_entry(i32 e, u32 t) {
     if (!residency_has_stored(e, t)) return false;
-    ResidencyRoom& R = g_res_rooms[g_res_index[(u64(u32(e)) << 16) | t]];
+    ResidencyRegion& R = g_res_regions[g_res_index[(u64(u32(e)) << 16) | t]];
     residency_mat(R);
     const usize q = residency_entry_at(R, e, t);
     if (!q) return false;
@@ -770,7 +770,7 @@ static bool residency_drop_entry(i32 e, u32 t) {
 // after a save is laid over the records: the digest of every stored room whose bytes came back into
 // wasm for it, from its bytes now; then its bytes out again
 static void residency_redigest() {
-    for (ResidencyRoom& R : g_res_rooms)
+    for (ResidencyRegion& R : g_res_regions)
         if (R.stored && !R.off) { R.digest = fnv_bytes(R.rec.data(), R.rec.size()); residency_off(R); }
 }
 
@@ -778,25 +778,25 @@ static void residency_redigest() {
 // (the scene built afresh, every room stored, the save laid over it) puts back into the pools the rooms
 // that were resident at the save and their grace counts, then the canonical order: the world after the
 // load is the one that never saved.
-struct ResSaveRoom { u64 uid; u8 stored; u32 outside; };
-static std::vector<ResSaveRoom> residency_save_rooms() {
-    std::vector<ResSaveRoom> v;
+struct ResSaveRegion { u64 uid; u8 stored; u32 outside; };
+static std::vector<ResSaveRegion> residency_save_regions() {
+    std::vector<ResSaveRegion> v;
     if (!g_res_on || T_REGION < 0) return v;
     for (u32 i = 0, n = g_comps.instance_count(u32(T_REGION)); i < n; ++i) {
         const i32 re = g_comps.instance_entity(u32(T_REGION), i);
-        const ResidencyRoom* R = residency_room(re, false);
+        const ResidencyRegion* R = residency_region(re, false);
         v.push_back({ g_entities.uid(re), u8(R && R->stored ? 1 : 0), R ? R->outside : 0u });
     }
     return v;
 }
-static void residency_save_apply(const std::vector<ResSaveRoom>& v) {
+static void residency_save_apply(const std::vector<ResSaveRegion>& v) {
     if (!g_res_on || T_REGION < 0 || v.empty()) return;
     for (u32 i = 0, n = g_comps.instance_count(u32(T_REGION)); i < n; ++i) {
         const i32 re = g_comps.instance_entity(u32(T_REGION), i);
         const u64 uid = g_entities.uid(re);
-        for (const ResSaveRoom& s : v) {
+        for (const ResSaveRegion& s : v) {
             if (s.uid != uid) continue;
-            ResidencyRoom* R = residency_room(re, true);
+            ResidencyRegion* R = residency_region(re, true);
             if (!s.stored && R->stored) residency_load(*R);
             R->outside = s.outside;
             break;
@@ -813,7 +813,7 @@ void world_residency_set(bool on, int grace_ticks) {
 bool world_residency_on() { return g_res_on; }
 // a room's physics is in the pools (true for a room that is not a Region's, or with residency off)
 bool world_region_resident(int region) {
-    const ResidencyRoom* R = residency_room(region, false);
+    const ResidencyRegion* R = residency_region(region, false);
     return !R || !R->stored;
 }
 }
@@ -843,7 +843,7 @@ BLISS_EXPORT int bliss_physics_grace_regions() {
 }
 BLISS_EXPORT int bliss_physics_stored_regions() {
     int n = 0;
-    for (const ResidencyRoom& r : g_res_rooms) if (r.stored) ++n;
+    for (const ResidencyRegion& r : g_res_regions) if (r.stored) ++n;
     return n;
 }
 // 0 stores, 1 loads, 2 bytes stored (all time), 3 record bytes held in wasm now, 4 verify failures,
@@ -851,7 +851,7 @@ BLISS_EXPORT int bliss_physics_stored_regions() {
 // same unpacked
 BLISS_EXPORT double bliss_residency_stat(int k) {
     double held = 0, off_p = 0, off_r = 0;
-    for (const ResidencyRoom& r : g_res_rooms) { held += double(r.rec.size()); if (r.off) { off_p += r.off_packed; off_r += r.off_raw; } }
+    for (const ResidencyRegion& r : g_res_regions) { held += double(r.rec.size()); if (r.off) { off_p += r.off_packed; off_r += r.off_raw; } }
     if (k == 8) return off_p;
     if (k == 9) return off_r;
     if (k == 10) return double(g_res_stat.transfers);
@@ -869,7 +869,7 @@ BLISS_EXPORT double bliss_residency_stat(int k) {
     }
 }
 BLISS_EXPORT int bliss_region_store_count(int region) {
-    const ResidencyRoom* R = residency_room(region, false);
+    const ResidencyRegion* R = residency_region(region, false);
     return R ? int(R->store_count) : 0;
 }
 BLISS_EXPORT void bliss_residency_verify(int on) { g_res_verify = on != 0; }
@@ -900,6 +900,6 @@ BLISS_EXPORT const char* bliss_residency_unpack_name(int i) { return i >= 0 && i
 BLISS_EXPORT void bliss_residency_peek_nocache(int on) { g_res_peek_nocache = on != 0; }
 // a stored room's record digest (0 when resident)
 BLISS_EXPORT double bliss_region_record_digest(int region) {
-    const ResidencyRoom* R = residency_room(region, false);
+    const ResidencyRegion* R = residency_region(region, false);
     return R && R->stored ? double(R->digest & 0xFFFFFFFFFFFFull) : 0.0;
 }

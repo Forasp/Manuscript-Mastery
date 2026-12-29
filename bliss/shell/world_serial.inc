@@ -197,7 +197,7 @@ static void serial_scene_built(const i32* roots, i32 nroots, const char* scene_i
         };
         for (u32 t = 0; t < T; ++t)
             for (u32 i = 0, n = g_comps.instance_count(t); i < n; ++i) mark(g_comps.instance_entity(t, i), t);
-        for (const ResidencyRoom& R : g_res_rooms)
+        for (const ResidencyRegion& R : g_res_regions)
             if (R.stored) for (u64 k : R.keys) mark(i32(u32(k >> 16)), u32(k & 0xffffu));
         for (usize j = 0; j < objs.size(); ++j)
             for (usize w = 0; w < W; ++w)
@@ -672,7 +672,7 @@ static int serialize_world() {
     o.bytes(body.data(), body.size());
     // PHYSICS RESIDENCY (only when on: a save without it is what it was): the resident set and the grace counts
     {
-        const auto rr = residency_save_rooms();
+        const auto rr = residency_save_regions();
         if (!rr.empty()) {
             o.w32(0x44535252u);                         // 'RRSD'
             o.w32(u32(rr.size()));
@@ -710,7 +710,7 @@ struct SerData {
     std::vector<std::vector<u64>> manifests;      // per spawned: the parts it has
     std::vector<SerPlace> placed;
     std::vector<SerType> types;
-    std::vector<ResSaveRoom> residency;              // (a residency section at the end, when the save has one)
+    std::vector<ResSaveRegion> residency;              // (a residency section at the end, when the save has one)
     std::vector<u8> unpacked;                         // a packed save's bytes, unpacked ('BSVZ')
     const u8* base = nullptr;                         // the bytes the records' offsets are into (the data, or unpacked)
 };
@@ -796,7 +796,7 @@ static bool ser_parse(const u8* data, u32 len, SerData& out) {
     if (r.pos + 8 <= r.len && r.r32() == 0x44535252u) {
         const u32 nr = r.r32();
         if (!r.ok || !r.avail(u32(u64(nr) * 13 > len ? len + 1 : nr * 13))) { ser_fail("truncated (residency)"); return false; }
-        for (u32 k = 0; k < nr; ++k) { ResSaveRoom x; x.uid = r.r64(); x.stored = r.r8(); x.outside = r.r32(); out.residency.push_back(x); }
+        for (u32 k = 0; k < nr; ++k) { ResSaveRegion x; x.uid = r.r64(); x.stored = r.r8(); x.outside = r.r32(); out.residency.push_back(x); }
     }
     return true;
 }
@@ -850,7 +850,7 @@ static bool deserialize_world(const u8* data, u32 len) {
                     const SerialDescription* sdr = g_comps.type(t).serial;
                     if (sdr && T.rsize) serial_unpack(rs, *sdr, data + rc.at, T.rsize, T.fields.data(), u32(T.fields.size()), links);
                     if (sdr && sdr->migrate && T.version != sdr->version)
-                        std::printf("[bliss] deserialize: a stored room's %s needs a migration - it is applied when the room loads\n", T.name.c_str());
+                        std::printf("[bliss] deserialize: a stored region's %s needs a migration - it is applied when the region loads\n", T.name.c_str());
                     continue;
                 }
             }

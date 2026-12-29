@@ -53,7 +53,7 @@ function scene() {
   for (let r = 0; r < ROOMS; r++) {
     const kids = [];
     for (let k = 0; k < VARIANTS; k++)
-      kids.push(o(`R${r} book ${k}`, [-6000 + (k % 20) * 600, 1000 + Math.floor(k / 20) * 400, -3000],
+      kids.push(o(`R${r} body ${k}`, [-6000 + (k % 20) * 600, 1000 + Math.floor(k / 20) * 400, -3000],
         { MeshRenderer: { mesh: 'SM_Slab_S', tint_r: 1000, tint_g: 1000, tint_b: 1000, vis_scale: 1000, visible: 1000,
                           material: `cover_r${r}`, cast_shadows: 1000, variant: k * 1000 } }));
     for (let k = 0; k < PROPS; k++)                    // its own mesh and its own .bmat each
