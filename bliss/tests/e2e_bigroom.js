@@ -50,8 +50,8 @@ const die = m => { console.error('FAIL: ' + m); process.exit(1); };
 // eye and target in metres -> the orbit camera's target, yaw, pitch, distance
 const VIEWS = {
   hall:    { eye: [-8.6, 1.7, 4.2], at: [2, 2.6, -3.2], what: 'the length of the hall from the west door' },
-  gallery: { eye: [-7.2, 5.2, -3.4], at: [6, 4.7, -3.9], what: 'along the gallery, shelves to the left' },
-  windows: { eye: [0, 1.7, -1.5], at: [0, 4.5, 5], what: 'at the windows: the shelves behind' },
+  gallery: { eye: [-7.2, 5.2, -3.4], at: [6, 4.7, -3.9], what: 'along the gallery, racks to the left' },
+  windows: { eye: [0, 1.7, -1.5], at: [0, 4.5, 5], what: 'at the windows: the racks behind' },
   overview:{ eye: [8.9, 7.0, 4.6], at: [-3, 1.8, -3], what: 'the whole hall from the high south-east corner' },
 };
 function orbit(eye, at) {
@@ -99,7 +99,7 @@ async function openProject(page, name, sceneTitle) {
   else ok('lighting.shadow_lights 24 and shadow_updates 4 reached the engine');
   if (S0.lods.length < 4 || S0.listed.length) bad(`LOD meshes ${S0.lods}, listed as assets: ${S0.listed}`);
   else ok(`${S0.lods.length} level-of-detail meshes loaded (${S0.lods.join(', ')}), none listed as an asset`);
-  if (!(S0.instances >= 3000)) bad(`${S0.instances} mesh instances, want 3,000 books and the kit`);
+  if (!(S0.instances >= 3000)) bad(`${S0.instances} mesh instances, want 3,000 bodies and the kit`);
 
   // a play view: no gizmos, no selection, the authoring camera
   await page.evaluate(() => { document.body.classList.add('gamemode'); Module._bliss_select_clear(); pollSelection(true);

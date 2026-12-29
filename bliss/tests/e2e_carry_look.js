@@ -75,11 +75,11 @@ const STUB = () => {
     const find = n => Module.ccall('bliss_comp_find', 'number', ['string'], [n]);
     const named = nm => { for (let e = 0; e < Module._bliss_high_index(); e++)
       if (Module._bliss_object_alive(e) && UTF8ToString(Module._bliss_object_name(e)) === nm) return e; return -1; };
-    const tc = find('TestCarry'), carrier = named('Carrier'), book = named('Book');
+    const tc = find('TestCarry'), carrier = named('Carrier'), body = named('Body');
     const c = k => (tc >= 0 && carrier >= 0 ? Module._bliss_comp_get(tc, carrier, k) : null);
     const pos = e => e < 0 ? null : [0, 1, 2].map(a => Module._bliss_object_get_pos_milli(e, a));
-    return { tc, carrier, book, holding: c(2), grabs: c(3), dir: [c(4), c(5), c(6)], looks: c(7),
-             bookPos: pos(book), locked: !!document.pointerLockElement, physics: Module._bliss_physics_model(),
+    return { tc, carrier, body, holding: c(2), grabs: c(3), dir: [c(4), c(5), c(6)], looks: c(7),
+             bodyPos: pos(body), locked: !!document.pointerLockElement, physics: Module._bliss_physics_model(),
              authoring: Module._bliss_authoring(), tick: Module._bliss_current_tick() };
   });
   const until = async (fn, arg, what, timeout = 20000) => {
@@ -91,10 +91,10 @@ const STUB = () => {
     const find = n => Module.ccall('bliss_comp_find', 'number', ['string'], [n]);
     const named = nm => { for (let e = 0; e < Module._bliss_high_index(); e++)
       if (Module._bliss_object_alive(e) && UTF8ToString(Module._bliss_object_name(e)) === nm) return e; return -1; };
-    const tc = find('TestCarry'), carrier = named('Carrier'), book = named('Book');
+    const tc = find('TestCarry'), carrier = named('Carrier'), body = named('Body');
     const c = k => Module._bliss_comp_get(tc, carrier, k);
-    const p = a => Module._bliss_object_get_pos_milli(book, a);
-    return { holding: c(2), grabs: c(3), looks: c(7), book, x: p(0), y: p(1), z: p(2) };
+    const p = a => Module._bliss_object_get_pos_milli(body, a);
+    return { holding: c(2), grabs: c(3), looks: c(7), body, x: p(0), y: p(1), z: p(2) };
   })()`;
   const when = (expr, what, timeout) => until(new Function('return (s => ' + expr + ')(' + STATE_FN + ')'), null, what, timeout);
 
@@ -110,14 +110,14 @@ const STUB = () => {
         components: { Collider: { shape: 1, half_x: 3, half_y: 0.05, half_z: 3 } } },
       { op: 'object.create', name: 'Pedestal', pos: at(0, 0.44, 1.2),
         components: { Collider: { shape: 1, half_x: 0.2, half_y: 0.44, half_z: 0.2 } } },
-      { op: 'object.create', name: 'Book', pos: at(0, 1.0, 1.2),
+      { op: 'object.create', name: 'Body', pos: at(0, 1.0, 1.2),
         components: { Collider: { shape: 1, half_x: 0.1, half_y: 0.12, half_z: 0.03 }, RigidBody: { mass: 0.5 } } },
       { op: 'object.create', name: 'Carrier', pos: at(0, 1.0, 0),
         components: { TestCarry: {}, TestLook: {} } },
     ] } });
   const authored = await r.json().catch(() => ({}));
   if (!r.ok() || !authored.ok) await fail('authoring the carry scene: ' + JSON.stringify(authored).slice(0, 400));
-  ok('the courtyard carries a floor, a pedestal, a 0.5 kg book on it, and a TestCarry eye 1.2 m away');
+  ok('the courtyard carries a floor, a pedestal, a 0.5 kg body on it, and a TestCarry eye 1.2 m away');
 
   // ---- 1. Play, and the lock -----------------------------------------------------
   await page.goto(BASE + '/editor.html?lock=1');   // an automated run that means it (PLOCK.blocked)
@@ -127,8 +127,8 @@ const STUB = () => {
   let S = await state();
   if (S.tc < 0) await fail('no TestCarry: run against an engine built with -DBLISS_TEST_FIXTURES=ON');
   if (S.physics !== 1) await fail('the project says "physics_model": "advanced" but the editor runs model ' + S.physics);
-  const authoredBook = S.bookPos;
-  ok(`editor: physics model advanced; book authored at ${authoredBook.map(v => v / 1000)}`);
+  const authoredBody = S.bodyPos;
+  ok(`editor: physics model advanced; body authored at ${authoredBody.map(v => v / 1000)}`);
 
   await page.click('#play-btn');
   await until(() => Module._bliss_authoring() === 0, null, 'Play');
@@ -138,7 +138,7 @@ const STUB = () => {
       if (Module._bliss_object_alive(e) && Module._bliss_comp_has(t, e)) return Module._bliss_comp_get(t, e, 7) > 0;
     return false; }, null, 'the game running');
   // the book rests on the pedestal (top 0.88 + half height 0.12)
-  await when('Math.abs(s.y - ' + (O[1] + 1000) + ') < 15', 'the book at rest on the pedestal');
+  await when('Math.abs(s.y - ' + (O[1] + 1000) + ') < 15', 'the body at rest on the pedestal');
   const c = await page.evaluate(() => { const r = document.querySelector('canvas').getBoundingClientRect();
                                          return { x: r.left + r.width / 2, y: r.top + r.height / 2 }; });
   await page.mouse.click(c.x, c.y);
@@ -147,30 +147,30 @@ const STUB = () => {
 
   // ---- 2. grab ----------------------------------------------------------------------
   await page.keyboard.down('KeyG');
-  await when('s.grabs === 1 && s.holding === s.book', 'KeyG grabbing the book the look ray hits');
+  await when('s.grabs === 1 && s.holding === s.body', 'KeyG grabbing the body the look ray hits');
   await page.keyboard.up('KeyG');
-  ok('KeyG: the look ray (sent as a command, milli) hit the book; world_rb_hold took it');
+  ok('KeyG: the look ray (sent as a command, milli) hit the body; world_rb_hold took it');
 
   // ---- 3. look right: the book follows the hand off its pedestal, held in the air ------
   // 60 px x 0.5 = 30 degrees: the hand (reach 1 m) goes to x +0.50, z +0.87 from the eye
   let mx = c.x, my = c.y;
   for (let i = 0; i < 6; i++) { mx += 10; await page.mouse.move(mx, my); }
-  await when(`s.x > ${O[0] * 1000 + 350} && s.y > 800 && s.holding === s.book`,
-             'the held book carried 35+ cm to the right, still up in the air');
+  await when(`s.x > ${O[0] * 1000 + 350} && s.y > 800 && s.holding === s.body`,
+             'the held body carried 35+ cm to the right, still up in the air');
   S = await state();
   if (S.dir[0] < 450 || S.dir[0] > 550) await fail('the look the sim holds is not 30 degrees right: ' + JSON.stringify(S.dir));
-  ok(`look right 30°: the sim's look is ${S.dir} (milli), the book is at ${S.bookPos.map(v => v / 1000)} — off the pedestal, held`);
+  ok(`look right 30°: the sim's look is ${S.dir} (milli), the body is at ${S.bodyPos.map(v => v / 1000)} — off the pedestal, held`);
 
   // ---- 4. look down: it lowers; KeyR: it falls ------------------------------------------
   for (let i = 0; i < 6; i++) { my += 10; await page.mouse.move(mx, my); }
-  await when(`s.y < 650 && s.y > 150 && s.holding === s.book`, 'looking down lowering the held book');
-  ok('look down 30°: the held book lowered with the hand');
+  await when(`s.y < 650 && s.y > 150 && s.holding === s.body`, 'looking down lowering the held body');
+  ok('look down 30°: the held body lowered with the hand');
   await page.keyboard.down('KeyR');
   await when('s.holding === -1', 'KeyR releasing');
   await page.keyboard.up('KeyR');
-  await when('s.y < 200', 'the released book falling to the floor');
+  await when('s.y < 200', 'the released body falling to the floor');
   S = await state();
-  ok(`KeyR: released, the book fell to the floor (y ${S.bookPos[1] / 1000}); ${S.looks} look commands reached the sim`);
+  ok(`KeyR: released, the body fell to the floor (y ${S.bodyPos[1] / 1000}); ${S.looks} look commands reached the sim`);
   await page.screenshot({ path: shotPath('carry-look.png') });
 
   // ---- 5. Stop: the pointer back, the authored world back ------------------------------
@@ -178,8 +178,8 @@ const STUB = () => {
   await until(() => Module._bliss_authoring() === 1, null, 'Stop');
   await until(() => !document.pointerLockElement, null, 'the pointer back after Stop');
   S = await state();
-  if (S.bookPos.join() !== authoredBook.join()) await fail(`after Stop the book is at ${S.bookPos}, authored ${authoredBook}`);
-  ok('Stop: the pointer is back and the book is where it was authored');
+  if (S.bodyPos.join() !== authoredBody.join()) await fail(`after Stop the body is at ${S.bodyPos}, authored ${authoredBody}`);
+  ok('Stop: the pointer is back and the body is where it was authored');
 
   // as e2e_pointer_lock: a favicon / sprite-fallback 404 is not a page error
   const real = errors.filter(e => !/favicon|404/.test(e));

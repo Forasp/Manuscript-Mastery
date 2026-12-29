@@ -36,25 +36,25 @@ const make = new Function('fetch', 'meshInfo', `
 
 (async () => {
   // 1. the page: radii from the index, the queue's order
-  const info = { wall: [900, 4], shelf: [300, 1.5], book: [20, 0.12], cup: [10, 0.04] };
+  const info = { wall: [900, 4], rack: [300, 1.5], body: [20, 0.12], cup: [10, 0.04] };
   const line = [];
   const P = make((url, o) => new Promise(r => line.push({ url: url.split('/').pop(), land: v => r({ ok: true, value: v || {} }) })), info);
   const S = P.STREAM, mesh = n => { S.known.add(n); S.owned.add(n); };
-  check(P.meshOrder('wall', 8) === 2 && P.meshOrder('book', 1.2) === 10, 'how many of its own radii away: a wall 8 m off before a book 1.2 m off');
+  check(P.meshOrder('wall', 8) === 2 && P.meshOrder('body', 1.2) === 10, 'how many of its own radii away: a wall 8 m off before a body 1.2 m off');
   check(P.meshOrder('cup', 2) === 40, 'a reach under 5 cm counts as 5 cm (a 1 cm band is not 5 times further back)');
   check(P.meshOrder('unsized', 3) === 3, 'a mesh the index does not size counts as 1 m');
 
   for (let i = 0; i < 8; i++) mesh('busy' + i);
-  for (const n of ['wall', 'shelf', 'book', 'unsized']) mesh(n);
+  for (const n of ['wall', 'rack', 'body', 'unsized']) mesh(n);
   for (let i = 0; i < 8; i++) P.streamRequest('busy' + i, 1, 0, 0);          // the queue full
-  P.streamRequest('book', 1, 0, P.meshOrder('book', 1.2));                  // asked for first...
+  P.streamRequest('body', 1, 0, P.meshOrder('body', 1.2));                  // asked for first...
   P.streamRequest('unsized', 1, 0, P.meshOrder('unsized', 6));
-  P.streamRequest('shelf', 1, 0, P.meshOrder('shelf', 3));
+  P.streamRequest('rack', 1, 0, P.meshOrder('rack', 3));
   P.streamRequest('wall', 1, 0, P.meshOrder('wall', 6));            // 1.5 radii; the shelf 2, the book 10
   await tick();
   line.slice(0, 8).forEach(x => x.land()); await tick();
   const order = line.slice(8).map(x => x.url.replace('.bmesh', ''));
-  check(order.join() === 'wall,shelf,unsized,book', `within a priority, the biggest on screen first (${order.join(', ')})`);
+  check(order.join() === 'wall,rack,unsized,body', `within a priority, the biggest on screen first (${order.join(', ')})`);
 
   // 2. a waiting mesh the player comes much nearer to moves up; a small change does not stir the queue
   const line2 = [];
@@ -84,10 +84,10 @@ const make = new Function('fetch', 'meshInfo', `
 
   // 4. export: within a room, after its scenes and materials, the meshes by reach, the largest first
   const within = new Function('idx', cut(exportSrc, '    const meshInfo = idx.mesh_info || {};', '\n    const key = r =>') + '\nreturn within;')(
-    { mesh_info: { wall: [900, 4], book: [20, 0.12], shelf: [300, 1.5] } });
-  const files = ['published/assets/book.bmesh', 'published/assets/a.bmat', 'published/assets/wall.bmesh', 'published/assets/odd.bmesh', 'published/assets/shelf.bmesh'];
+    { mesh_info: { wall: [900, 4], body: [20, 0.12], rack: [300, 1.5] } });
+  const files = ['published/assets/body.bmesh', 'published/assets/a.bmat', 'published/assets/wall.bmesh', 'published/assets/odd.bmesh', 'published/assets/rack.bmesh'];
   const sorted = [...files].sort((a, c) => within(a) < within(c) ? -1 : 1).map(f => path.basename(f));
-  check(sorted.join() === 'a.bmat,odd.bmesh,wall.bmesh,shelf.bmesh,book.bmesh', `a room's pack order (${sorted.join(', ')})`);
+  check(sorted.join() === 'a.bmat,odd.bmesh,wall.bmesh,rack.bmesh,body.bmesh', `a room's pack order (${sorted.join(', ')})`);
 
   console.log(bad ? `MESH ORDER: ${bad} FAILED` : 'MESH ORDER: PASS');
   process.exit(bad ? 1 : 0);

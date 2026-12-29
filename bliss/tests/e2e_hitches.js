@@ -32,7 +32,7 @@ const { BASE } = require('./lib/env.js');
 const { login } = require('./lib/login.js');
 const { cloneProject, sweepScratch } = require('./lib/scratch_project.js');
 
-const ROOMS = 6, BOOKS = 40, VARIANTS = 30, SIZE = 512, PROPS = 20, WATCH_MS = 5000, HITCH_MS = 50;
+const ROOMS = 6, BODIES = 40, VARIANTS = 30, SIZE = 512, PROPS = 20, WATCH_MS = 5000, HITCH_MS = 50;
 const arg = (n, d) => { const i = process.argv.indexOf('--' + n); return i >= 0 ? process.argv[i + 1] : d; };
 const OUT = arg('out', null);
 let failures = 0;
@@ -49,8 +49,8 @@ function scene() {
     const kids = [];
     kids.push(o(`R${r} floor`, [0, -500, 0], { MeshRenderer: { mesh: 'SM_Slab_S', tint_r: 600, tint_g: 600, tint_b: 600,
       vis_scale: 12000, visible: 1000, material: '', cast_shadows: 1000, variant: 0 } }));
-    for (let k = 0; k < BOOKS; k++)
-      kids.push(o(`R${r} book ${k}`, [-4000 + (k % 20) * 400, 1000 + Math.floor(k / 20) * 400, -3000],
+    for (let k = 0; k < BODIES; k++)
+      kids.push(o(`R${r} body ${k}`, [-4000 + (k % 20) * 400, 1000 + Math.floor(k / 20) * 400, -3000],
         { MeshRenderer: { mesh: 'SM_Slab_S', tint_r: 1000, tint_g: 1000, tint_b: 1000, vis_scale: 1000, visible: 1000,
                           material: `cover_r${r}`, cast_shadows: 1000, variant: (k % VARIANTS) * 1000 } }));
     for (let k = 0; k < PROPS; k++)
@@ -145,7 +145,7 @@ const INIT = () => {
     await login(ctx.request);
     const pub = await ctx.request.post(BASE + '/api/publish', { data: { project: proj.name }, timeout: 300000 });
     if (!pub.ok()) { bad('publish: ' + pub.status() + ' ' + (await pub.text()).slice(0, 300)); return done(1); }
-    ok(`published ${ROOMS} cold rooms: ${BOOKS} books on ${VARIANTS} x 3 cover layers of ${SIZE} px, ${PROPS} props, 4 shadowed lamps each`);
+    ok(`published ${ROOMS} cold rooms: ${BODIES} bodies on ${VARIANTS} x 3 cover layers of ${SIZE} px, ${PROPS} props, 4 shadowed lamps each`);
 
     await ctx.addInitScript(INIT);
     const page = await ctx.newPage();

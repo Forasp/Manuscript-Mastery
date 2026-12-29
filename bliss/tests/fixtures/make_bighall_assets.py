@@ -173,16 +173,16 @@ def gallery():
         mat("Oak", (0.5, 0.36, 0.24), 0.7), mat("Brass", (0.86, 0.68, 0.38), 0.3, 1.0)]
 
 
-SHELVES = [0.06, 0.52, 0.98, 1.44, 1.9]           # the tops of the five boards books stand on
+TIERS = [0.06, 0.52, 0.98, 1.44, 1.9]           # the tops of the five boards books stand on
 
 
-def bookcase():
+def rack():
     """2 m wide, 2.4 m tall, 0.4 m deep; open toward -Z; origin at the base of its back"""
     w, h, d, t = 2.0, 2.4, 0.4, 0.04
     parts = [bx(-w / 2, 0, -d, -w / 2 + t, h, 0), bx(w / 2 - t, 0, -d, w / 2, h, 0),     # sides
              bx(-w / 2, 0, -t, w / 2, h, 0),                                             # back
              bx(-w / 2, h - t, -d, w / 2, h, 0)]                                         # top
-    for y in SHELVES:
+    for y in TIERS:
         parts.append(bx(-w / 2 + t, y - t, -d, w / 2 - t, y, -t))
     lod1 = merge(bx(-w / 2, 0, -d, w / 2, h, 0))
     return [("SM_Rack", [(merge(*parts), 0)]), ("SM_Rack_LOD1", [(lod1, 0)])], [
@@ -193,7 +193,7 @@ def bookcase():
 SPINE, PAPER = (0.0, 0.0, 1.0, 0.86), (0.0, 0.9, 1.0, 1.0)
 
 
-def book(name, thick, tall, deep):
+def slab(name, thick, tall, deep):
     """a book standing on its tail, spine toward -Z, origin under the middle of its spine.
     LOD0 (~70 triangles): two boards, the page block set in, a rounded spine. LOD1: a box."""
     c = 0.003                                         # board thickness
@@ -296,10 +296,10 @@ def main():
     os.makedirs(OUT, exist_ok=True)
     for f in os.listdir(OUT):
         os.remove(os.path.join(OUT, f))
-    pieces = {"SM_HallShell": hall_shell(), "SM_Gallery": gallery(), "SM_Rack": bookcase(),
-              "SM_Slab_S": book("SM_Slab_S", 0.032, 0.24, 0.17),
-              "SM_Slab_M": book("SM_Slab_M", 0.05, 0.28, 0.21),
-              "SM_Slab_L": book("SM_Slab_L", 0.07, 0.36, 0.26),
+    pieces = {"SM_HallShell": hall_shell(), "SM_Gallery": gallery(), "SM_Rack": rack(),
+              "SM_Slab_S": slab("SM_Slab_S", 0.032, 0.24, 0.17),
+              "SM_Slab_M": slab("SM_Slab_M", 0.05, 0.28, 0.21),
+              "SM_Slab_L": slab("SM_Slab_L", 0.07, 0.36, 0.26),
               "SM_Candle": candle(), "SM_Table": table(), "SM_Lamp": lamp()}
     for stem, (nodes, mats) in pieces.items():
         print(stem)

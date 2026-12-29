@@ -30,37 +30,37 @@ const { login } = require('./lib/login.js');
 const { cloneProject } = require('./lib/scratch_project.js');
 
 const ROWS = 10, COLS = 20;                     // B's books: 200
-const A_BOOKS = 6;
+const A_BODIES = 6;
 
 function roomsScene() {
   let serial = 0;
   const ids = {};
   const o = (name, pos, comps, kids) => ({ name, pos, comps, kids: kids || [] });
-  const book = (name, pos) => o(name, pos, { MeshRenderer: { mesh: 'SM_Slab_S', tint_r: 1000, tint_g: 1000, tint_b: 1000,
+  const body = (name, pos) => o(name, pos, { MeshRenderer: { mesh: 'SM_Slab_S', tint_r: 1000, tint_g: 1000, tint_b: 1000,
     vis_scale: 915, visible: 1000, material: 'hall_faces', cast_shadows: 1000, variant: 3000 } });
   const lamp = (name, pos) => o(name, pos, { PointLight: { on: 1000, intensity: 1400, col_r: 1000, col_g: 680, col_b: 400,
     range: 6000, flicker: 0, flicker_speed: 0, shadows: 1000, bounce: 250 } });
   const env = (r, amb) => ({ sky_r: 420, sky_g: 300, sky_b: 260, sky_texture: '', sky_tint_r: 1000, sky_tint_g: 1000, sky_tint_b: 1000,
     ambient_r: r, ambient_g: 360, ambient_b: 400, ground_r: 300, ground_g: 220, ground_b: 160, ambient: amb,
     fog_r: 220, fog_g: 160, fog_b: 130, fog_density: 0, fog_start: 3000, exposure: 1000, shafts: 0 });
-  const aBooks = [], bBooks = [];
-  for (let i = 0; i < A_BOOKS; i++) aBooks.push(book(`A book ${i}`, [-2000 + i * 800, 1000, -3000]));
+  const aBodies = [], bBodies = [];
+  for (let i = 0; i < A_BODIES; i++) aBodies.push(body(`A body ${i}`, [-2000 + i * 800, 1000, -3000]));
   for (let r = 0; r < ROWS; r++)
-    for (let c = 0; c < COLS; c++) bBooks.push(book(`B book ${r}.${c}`, [-8000 + c * 800, 1000, -8000 + r * 1500]));
+    for (let c = 0; c < COLS; c++) bBodies.push(body(`B body ${r}.${c}`, [-8000 + c * 800, 1000, -8000 + r * 1500]));
   const rooms = [
     o('Room A', [0, 0, 0], { Region: { half_x: 12000, half_y: 5000, half_z: 12000 }, Environment: env(900, 200),
       AudioReverb: { decay: 600, wet: 400, fade: 400 } }, [
       o('Bed A', [0, 1000, 0], { AudioSource: { clip: 'bed', loop: 1000, bus: 4000, spatial: 0, play_on_start: 1000, volume: 800 } }),
       lamp('Lamp A1', [-3000, 3000, 0]), lamp('Lamp A2', [3000, 3000, 0]),
       o('Door A to B', [0, 0, 11000], { Portal: { target: '@Door B to A' } }),
-      ...aBooks,
+      ...aBodies,
     ]),
     o('Room B', [250000, 0, 0], { Region: { half_x: 12000, half_y: 5000, half_z: 12000 }, Environment: env(200, 500),
       AudioReverb: { decay: 2500, wet: 300, fade: 600 } }, [
       o('Bed B', [0, 1000, 0], { AudioSource: { clip: 'stem_a', loop: 1000, bus: 4000, spatial: 0, play_on_start: 1000, volume: 800 } }),
       lamp('Lamp B1', [-5000, 3000, -4000]), lamp('Lamp B2', [5000, 3000, -4000]), lamp('Lamp B3', [0, 3000, 4000]),
       o('Door B to A', [0, 0, 11000], { Portal: { target: '@Door A to B' } }),
-      ...bBooks,
+      ...bBodies,
     ]),
   ];
   const top = [
@@ -113,7 +113,7 @@ function roomsScene() {
   await login(api);
   const pub = await api.post(BASE + '/api/publish', { data: { project: proj.name } });
   if (!pub.ok()) fail('publish: ' + pub.status() + ' ' + await pub.text());
-  ok(`published ${proj.name} (bighall's LOD books, advanced lighting) with a two-room scene`);
+  ok(`published ${proj.name} (bighall's LOD bodies, advanced lighting) with a two-room scene`);
 
   async function page(tag, query) {
     const b = await chromium.launch({ executablePath: require('./chromium_path.js'),
@@ -221,16 +221,16 @@ function roomsScene() {
   if (backend !== 'webgpu') fail(`the backend is ${backend}: the advanced model's LOD and culling need WebGPU`);
   await waitFor(H, () => BlissWebGPU.lastModel === 'advanced', null, 'an advanced frame');
   const id = await idsOf(H);
-  for (const n of ['Room A', 'Room B', 'Avatar 0', 'Door A to B', 'Bed A', 'Bed B', 'Lamp A1', 'Lamp B1', 'B book 0.0'])
+  for (const n of ['Room A', 'Room B', 'Avatar 0', 'Door A to B', 'Bed A', 'Bed B', 'Lamp A1', 'Lamp B1', 'B body 0.0'])
     if (id[n] === undefined) fail(`the scene has no "${n}"`);
   const R = [id['Room A'], id['Room B']];
   const lampsA = [id['Lamp A1'], id['Lamp A2']], lampsB = [id['Lamp B1'], id['Lamp B2'], id['Lamp B3']];
   const AMB_A = 180, AMB_B = 100;                         // ambient_r x ambient, milli
   await roomsAre([H], R, '10', 'the host alone in A');
-  await listsAre([H], { inA: sorted(lampsA), inB: '', instances: A_BOOKS, ambient: AMB_A }, "B dormant: only A's");
+  await listsAre([H], { inA: sorted(lampsA), inB: '', instances: A_BODIES, ambient: AMB_A }, "B dormant: only A's");
   if (await H.evaluate(e => AUDIO.live.has(e), id['Bed B'])) fail("dormant B's bed is playing");
   await reverbIs(H, R[0], 0.4, "the host has A's reverb");
-  ok("dormant B: looking straight at it lists none of its lamps; no books, not its Environment, its bed never started; the host has A's reverb (wet 0.4)");
+  ok("dormant B: looking straight at it lists none of its lamps; no bodies, not its Environment, its bed never started; the host has A's reverb (wet 0.4)");
 
   // ---- 2. a late joiner while B is dormant -------------------------------------------------------
   const t0 = await tickOf(H);
@@ -242,7 +242,7 @@ function roomsScene() {
   const both = [H, J];
   await roomsAre(both, R, '10', 'late join while B is dormant');
   await waitFor(J, () => BlissWebGPU.lastModel === 'advanced', null, 'an advanced frame');
-  await listsAre(both, { inA: sorted(lampsA), inB: '', instances: A_BOOKS, ambient: AMB_A }, 'the joiner arrived with B dark');
+  await listsAre(both, { inA: sorted(lampsA), inB: '', instances: A_BODIES, ambient: AMB_A }, 'the joiner arrived with B dark');
   if (await J.evaluate(e => AUDIO.live.has(e), id['Bed B'])) fail("the joiner plays dormant B's bed");
   if (await J.evaluate(z => AUDIO.rev && AUDIO.rev.zone === z, R[1])) fail("the joiner has dormant B's reverb");
   ok("the joiner: B's bed silent and B's reverb not in use, as on the host");
@@ -255,7 +255,7 @@ function roomsScene() {
   await roomsAre(both, R, '11', 'the host went A -> B (the joiner\'s avatar keeps A awake)');
   await reverbIs(H, R[1], 0.3, "the host's reverb is B's");
   ok("B kept its reverb through dormancy: the host now has B's (decay 2.5 s, wet 0.3)");
-  await listsAre(both, { inA: sorted(lampsA), inB: sorted(lampsB), instances: A_BOOKS + ROWS * COLS, ambient: AMB_A },
+  await listsAre(both, { inA: sorted(lampsA), inB: sorted(lampsB), instances: A_BODIES + ROWS * COLS, ambient: AMB_A },
                  'both rooms awake (the first active Environment is A\'s)');
   await hashesAgree(both, 'two rooms awake');
 
@@ -264,7 +264,7 @@ function roomsScene() {
   await roomsAre(both, R, '01', 'the joiner went A -> B: A sleeps');
   await listsAre(both, { inA: '', inB: sorted(lampsB), instances: ROWS * COLS, ambient: AMB_B }, 'A dormant: only B\'s');
   await reverbIs(J, R[1], 0.3, "the joiner's reverb is B's");
-  ok("A dormant: its lamps, books and Environment are gone on both; the joiner's reverb crossfaded to B's");
+  ok("A dormant: its lamps, bodies and Environment are gone on both; the joiner's reverb crossfaded to B's");
 
   // ---- 5. LOD on B's books, after the portal -----------------------------------------------------
   const POSE = [246, 1, -7.5, 0.6, 0.15, 2];          // close over B's front rows, the far rows beyond
@@ -277,11 +277,11 @@ function roomsScene() {
   };
   const LH = await lodOf(H), LJ = await lodOf(J);
   if (LH.model !== 'advanced' || LJ.model !== 'advanced') fail(`not advanced frames: ${JSON.stringify([LH, LJ])}`);
-  if (!(LH.lod[0] > 0 && LH.lod[1] > 0)) fail(`the host's books are not at two levels of detail: ${JSON.stringify(LH.lod)}`);
-  if (LH.lod[0] + LH.lod[1] + LH.lod[2] > ROWS * COLS) fail(`more books drawn than room B has: ${JSON.stringify(LH.lod)}`);
+  if (!(LH.lod[0] > 0 && LH.lod[1] > 0)) fail(`the host's bodies are not at two levels of detail: ${JSON.stringify(LH.lod)}`);
+  if (LH.lod[0] + LH.lod[1] + LH.lod[2] > ROWS * COLS) fail(`more bodies drawn than room B has: ${JSON.stringify(LH.lod)}`);
   if (LH.lod.join() !== LJ.lod.join()) fail(`LOD differs: host ${JSON.stringify(LH.lod)} joiner ${JSON.stringify(LJ.lod)}`);
   if (LH.cubes !== LJ.cubes) fail(`shadow cubes differ: host ${LH.cubes} joiner ${LJ.cubes}`);
-  ok(`LOD in B after the portal: ${LH.lod[0]} books at level 0, ${LH.lod[1]} at level 1 on both peers; ${LH.cubes} shadow cubes each`);
+  ok(`LOD in B after the portal: ${LH.lod[0]} bodies at level 0, ${LH.lod[1]} at level 1 on both peers; ${LH.cubes} shadow cubes each`);
   await hashesAgree(both, 'after the portal and the LOD views');
 
   if (errors.length) fail('page errors:\n' + errors.join('\n'));

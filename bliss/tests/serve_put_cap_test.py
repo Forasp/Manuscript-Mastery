@@ -108,7 +108,7 @@ def main():
         st, data, _ = req("GET", "/api/passets/%s?project=Capped" % long_name, headers=auth)
         if st != 200 or data != avif:
             fail("GET the %d-character .avif asset: %d" % (len(long_name), st))
-        st, _, _ = req("GET", "/api/passets/cover_missing-book_orm.avif?project=Capped", headers=auth)
+        st, _, _ = req("GET", "/api/passets/cover_missing-body_orm.avif?project=Capped", headers=auth)
         if st != 404:
             fail("GET a missing .avif asset: %d, want 404" % st)
         ok("a %d-character .avif project asset is served; a missing one answers 404" % len(long_name))

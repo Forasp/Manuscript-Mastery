@@ -203,27 +203,27 @@ async function physicsProof(M, outDir, stem, mode, label, drawing) {
   const tb = target.shape === 'convex' ? hullBounds(target) : bounds(target);
   const top = tb[1][1], cx = (tb[0][0] + tb[0][1]) / 2, cz = (tb[2][0] + tb[2][1]) / 2;
   const hy = onHull ? 0.02 : 0.115;              // a book lying flat on a hull, standing on a shelf
-  s.apply([{ op: 'object.create', name: 'Book', pos: [cx, top + hy + 0.03, cz],
+  s.apply([{ op: 'object.create', name: 'Body', pos: [cx, top + hy + 0.03, cz],
              components: { RigidBody: { mass: 0.4, friction: onHull ? 1 : 0.5 },
                            Collider: { shape: 1, half_x: onHull ? 0.075 : 0.02, half_y: hy, half_z: onHull ? 0.105 : 0.075 } } }]);
-  const book = s.find('Book')[0];
+  const body = s.find('Body')[0];
   M._bliss_sim_reset && M._bliss_sim_reset();
   const asleepAt = settle(6 * HZ);
-  const y = M._bliss_object_get_pos_milli(book, 1) / 1000;
-  const dx = M._bliss_object_get_pos_milli(book, 0) / 1000 - cx, dz = M._bliss_object_get_pos_milli(book, 2) / 1000 - cz;
+  const y = M._bliss_object_get_pos_milli(body, 1) / 1000;
+  const dx = M._bliss_object_get_pos_milli(body, 0) / 1000 - cx, dz = M._bliss_object_get_pos_milli(body, 2) / 1000 - cz;
   done();
   if (onHull) {
     if (asleepAt > 0 && y > tb[0][1] && y < top + 0.1 && Math.hypot(dx, dz) < 0.15)
-      ok(`${label}: a book dropped on the hull ${target.name} came to rest on it (centre y ${y.toFixed(4)}, ` +
+      ok(`${label}: a body dropped on the hull ${target.name} came to rest on it (centre y ${y.toFixed(4)}, ` +
          `hull spans y ${tb[0][1].toFixed(3)}..${top.toFixed(3)}), asleep after ${asleepAt} ticks at ${HZ} Hz`);
-    else fail(`${label}: book on hull ${target.name}: y ${y.toFixed(4)} (hull y ${tb[0][1].toFixed(3)}..${top.toFixed(3)}), drift ${Math.hypot(dx, dz).toFixed(3)}, asleep ${asleepAt}`);
+    else fail(`${label}: body on hull ${target.name}: y ${y.toFixed(4)} (hull y ${tb[0][1].toFixed(3)}..${top.toFixed(3)}), drift ${Math.hypot(dx, dz).toFixed(3)}, asleep ${asleepAt}`);
     return;
   }
   const err = Math.abs(y - (top + hy));
   if (err < 0.003 && asleepAt > 0 && Math.hypot(dx, dz) < 0.01)
-    ok(`${label}: a book dropped on ${target.name} rests on it (centre y ${y.toFixed(4)}, surface ${top.toFixed(4)} + ${hy}; ` +
+    ok(`${label}: a body dropped on ${target.name} rests on it (centre y ${y.toFixed(4)}, surface ${top.toFixed(4)} + ${hy}; ` +
        `off by ${(err * 1000).toFixed(2)} mm), asleep after ${asleepAt} ticks at ${HZ} Hz`);
-  else fail(`${label}: book at y=${y.toFixed(4)} (want ${(top + hy).toFixed(4)}), drift ${Math.hypot(dx, dz).toFixed(4)}, asleep ${asleepAt}`);
+  else fail(`${label}: body at y=${y.toFixed(4)} (want ${(top + hy).toFixed(4)}), drift ${Math.hypot(dx, dz).toFixed(4)}, asleep ${asleepAt}`);
 }
 
 // ---- rays: where the drawing is hit against where the colliders are ----

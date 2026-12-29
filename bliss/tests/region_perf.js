@@ -30,7 +30,7 @@ for (let i = 0; i < args.length; ++i) {
   const rooms = [];
   function build(n) {
     rooms.length = 0;
-    s.apply([{ op: 'scene.new', name: 'Library rooms' }]);
+    s.apply([{ op: 'scene.new', name: 'Scene regions' }]);
     for (let r = 0; r < n; ++r) {
       const [{ id: room }] = s.apply([{ op: 'object.create', name: 'Room ' + r, pos: [r * 60, 0, 0],
                                         components: { Region: { half_x: 25, half_z: 25 } } }]);
@@ -42,10 +42,10 @@ for (let i = 0; i < args.length; ++i) {
         ops.push({ op: 'object.create', parent: room, name: 'Board', pos: [sx, sy, 0],
                    components: { Collider: { shape: 1, half_x: 0.6, half_y: 0.01, half_z: 0.15 } } });
         for (let k = 0; k < 30; ++k)
-          ops.push({ op: 'object.create', parent: room, name: 'Book', pos: [sx - 0.58 + k * 0.034, sy + 0.12, 0],
+          ops.push({ op: 'object.create', parent: room, name: 'Body', pos: [sx - 0.58 + k * 0.034, sy + 0.12, 0],
                      components: { Collider: { shape: 1, half_x: 0.015, half_y: 0.11, half_z: 0.08 },
                                    RigidBody: { mass: 0.45, start_asleep: k >= 2 ? 1 : 0 },
-                                   MeshRenderer: { mesh: 'book' } } });
+                                   MeshRenderer: { mesh: 'body' } } });
       }
       s.apply(ops);
     }
@@ -85,7 +85,7 @@ for (let i = 0; i < args.length; ++i) {
   if (dormant !== ROOMS - 1 || stepped !== 300 || drawn !== 300) {
     console.error(`region perf: ${dormant} dormant, ${stepped} bodies stepped, ${drawn} drawn`); process.exit(1);
   }
-  console.log(`region perf (wasm, node ${process.version}): ${ROOMS} rooms x 300 books (${bodies} bodies): settling ${f(settle)} ms/tick; ` +
+  console.log(`region perf (wasm, node ${process.version}): ${ROOMS} rooms x 300 bodies (${bodies} bodies): settling ${f(settle)} ms/tick; ` +
               `all awake and asleep ${f(allT)} ms/tick, render list ${f(allR)} ms; ${ROOMS - 1} dormant + 1 occupied ` +
               `${f(tenT)} ms/tick, render list ${f(tenR)} ms; the occupied room alone ${f(oneT)} ms/tick, render list ` +
               `${f(oneR)} ms -> ${ROOMS - 1} dormant rooms cost ${f(tenT - oneT)} ms/tick and ${f(tenR - oneR)} ms of render list`);

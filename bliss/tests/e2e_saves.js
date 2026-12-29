@@ -264,7 +264,7 @@ fs.writeFileSync(pjPath, JSON.stringify(pj, null, 2) + '\n');
     let x = 2463534242, o = 0, rec = 0;
     const enc = new TextEncoder();
     while (o < BIG) {
-      const name = enc.encode(`Room ${rec % 32} shelf ${(rec >> 5) % 40} book ${rec % 50}`);
+      const name = enc.encode(`Region ${rec % 32} rack ${(rec >> 5) % 40} body ${rec % 50}`);
       for (let i = 0; i < name.length && o < BIG; i++) u8[o++] = name[i];
       for (let i = 0; i < 28 && o < BIG; i++) { x ^= x << 13; x ^= x >>> 17; x ^= x << 5; u8[o++] = i < 12 ? (rec * 7 + i) & 0xff : (i < 20 ? 0 : (x >>> 24) & 0x0f); }
       rec++;
@@ -273,25 +273,25 @@ fs.writeFileSync(pjPath, JSON.stringify(pj, null, 2) + '\n');
     const p = Module._bliss_save_io_buffer(u8.length);
     Module.HEAPU8.set(u8, p);
     const t0 = performance.now();
-    const ok = Module.ccall('bliss_save_write_buffer', 'number', ['string', 'string'], ['house', 'The whole house']);
+    const ok = Module.ccall('bliss_save_write_buffer', 'number', ['string', 'string'], ['scene', 'The whole scene']);
     window.__bigT0 = t0;
     return { ok, hash: h, packMs: performance.now() - t0 };
   }, BIG);
   if (!big.ok) await fail('the full-size save was refused');
-  await until(() => __st('house') === 2, null, 'the full-size save SAVED (on IndexedDB, read back, swapped)', 60000);
+  await until(() => __st('scene') === 2, null, 'the full-size save SAVED (on IndexedDB, read back, swapped)', 60000);
   const bigMs = await page.evaluate(() => performance.now() - __bigT0);
-  const stored = await page.evaluate(async () => { const o = await __idb(); return o['saves/house.bsv'] ? o['saves/house.bsv'].length : -1; });
+  const stored = await page.evaluate(async () => { const o = await __idb(); return o['saves/scene.bsv'] ? o['saves/scene.bsv'].length : -1; });
   await page.reload();
   await boot();
   const back = await page.evaluate(() => {
-    const n = Module.ccall('bliss_save_read_buffer', 'number', ['string'], ['house']);
+    const n = Module.ccall('bliss_save_read_buffer', 'number', ['string'], ['scene']);
     if (n <= 0) return { n };
     const u8 = Module.HEAPU8.subarray(Module._bliss_save_io_data(), Module._bliss_save_io_data() + n);
     let h = 0x811c9dc5 >>> 0; for (let i = 0; i < u8.length; i++) h = Math.imul(h ^ u8[i], 16777619) >>> 0;
     return { n, hash: h };
   });
   if (back.n !== BIG || back.hash !== big.hash) await fail(`the full-size save after a reload: ${back.n} bytes, hash ${back.hash} (want ${BIG}, ${big.hash})`);
-  ok(`the full house's size: ${(BIG / 1048576).toFixed(2)} MB packed to ${(stored / 1048576).toFixed(2)} MB on IndexedDB (pack + check ${big.packMs.toFixed(0)} ms, ` +
+  ok(`the full scene's size: ${(BIG / 1048576).toFixed(2)} MB packed to ${(stored / 1048576).toFixed(2)} MB on IndexedDB (pack + check ${big.packMs.toFixed(0)} ms, ` +
      `SAVED after ${bigMs.toFixed(0)} ms), read back byte for byte after a reload`);
 
   const real = errors.filter(e => !/favicon|404/.test(e));

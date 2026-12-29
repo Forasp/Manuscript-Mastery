@@ -71,7 +71,7 @@ const SCENE = 'courtyard.bscene';
   await page.waitForFunction(() =>
     assetItems.some(a => a.type === 'model3d'), null, { timeout: 20000 })
     .catch(async () => await fail('no mesh assets ever reached the browser'));
-  const shelf = await page.evaluate(() => {
+  const panel = await page.evaluate(() => {
     const folderName = id => (assetFolders.find(f => f.id === id) || {}).name;
     return {
       folders: assetFolders.map(f => f.name),
@@ -88,18 +88,18 @@ const SCENE = 'courtyard.bscene';
       })(),
     };
   });
-  if (shelf.folders.some(n => !['Meshes', 'Environment', 'Scripts', 'Collections', 'Materials', 'Effects', 'Sprites', 'Audio'].includes(n)))
+  if (panel.folders.some(n => !['Meshes', 'Environment', 'Scripts', 'Collections', 'Materials', 'Effects', 'Sprites', 'Audio'].includes(n)))
     await fail('the asset browser still seeds a game-specific folder: ' +
-               JSON.stringify(shelf.folders));
-  if (!shelf.folders.includes('Meshes'))
-    await fail('no "Meshes" folder in the asset browser: ' + JSON.stringify(shelf.folders));
-  if (shelf.meshHomes.length !== 1 || shelf.meshHomes[0] !== 'Meshes')
-    await fail('mesh assets are filed outside Meshes: ' + JSON.stringify(shelf.meshHomes));
-  if (!shelf.folders.includes('Collections'))
-    await fail('the browser offers no Collections folder: ' + JSON.stringify(shelf.folders));
-  if (shelf.emptyNote === null || (shelf.emptyNote !== '' && !/collection/i.test(shelf.emptyNote)))
-    await fail('an empty Collections folder says nothing useful: ' + JSON.stringify(shelf.emptyNote));
-  ok(`asset browser folders are game-neutral (${shelf.folders.join(' / ')}), ` +
+               JSON.stringify(panel.folders));
+  if (!panel.folders.includes('Meshes'))
+    await fail('no "Meshes" folder in the asset browser: ' + JSON.stringify(panel.folders));
+  if (panel.meshHomes.length !== 1 || panel.meshHomes[0] !== 'Meshes')
+    await fail('mesh assets are filed outside Meshes: ' + JSON.stringify(panel.meshHomes));
+  if (!panel.folders.includes('Collections'))
+    await fail('the browser offers no Collections folder: ' + JSON.stringify(panel.folders));
+  if (panel.emptyNote === null || (panel.emptyNote !== '' && !/collection/i.test(panel.emptyNote)))
+    await fail('an empty Collections folder says nothing useful: ' + JSON.stringify(panel.emptyNote));
+  ok(`asset browser folders are game-neutral (${panel.folders.join(' / ')}), ` +
      `meshes live in Meshes, Collections is present and explains itself when empty`);
 
   // ---- 1b. the library's SPRITES and CLIPS are reachable (BE-7) ------------

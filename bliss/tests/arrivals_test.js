@@ -26,12 +26,12 @@ const make = new Function('fetch', `
   const line = [];
   const Q = make(url => new Promise(r => line.push({ url, land: v => r({ ok: true, headers: { get: () => null }, value: v }) })));
   const a = Q.fetchAsset('assets/wall.bmesh', 0, 'wall.bmesh', 'buffer');
-  const b = Q.fetchAsset('assets/book.bmesh', 0, 'book.bmesh', 'buffer');
+  const b = Q.fetchAsset('assets/body.bmesh', 0, 'body.bmesh', 'buffer');
   await tick();
   line[1].land(new ArrayBuffer(300)); await tick();
   line[0].land(new ArrayBuffer(9000)); await tick(); await a; await b;
   const got = Q.arrivals();
-  check(got.length === 2 && got[0][2] === 'book.bmesh' && got[1][2] === 'wall.bmesh', 'in the order they landed');
+  check(got.length === 2 && got[0][2] === 'body.bmesh' && got[1][2] === 'wall.bmesh', 'in the order they landed');
   check(got[0][1] === 'asset' && got[0][3] === 300 && got[0][4] === 0 && got[1][3] === 9000 && got[1][4] === 0,
         `queue, bytes and priority (${JSON.stringify(got.map(x => x.slice(1, 5)))})`);
   check(got.every(x => typeof x[0] === 'number' && typeof x[5] === 'number' && x[5] <= x[0]), 'the time it landed, and the time it was asked for');

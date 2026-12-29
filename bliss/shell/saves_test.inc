@@ -62,12 +62,12 @@ std::vector<u8> payload_of(const std::vector<u8>& file) { std::vector<u8> p; sav
 static int saves_test() {
     using namespace game;
     auto envi = [](const char* k, int d) { const char* v = std::getenv(k); return v ? std::atoi(v) : d; };
-    const int ROOMS = envi("BLISS_SAVES_ROOMS", 32), BOOKS = envi("BLISS_SAVES_BOOKS", 1250);
-    const int objects = ROOMS * (BOOKS + 1) + 256;
+    const int REGIONS = envi("BLISS_SAVES_REGIONS", 32), BODIES = envi("BLISS_SAVES_BODIES", 1250);
+    const int objects = REGIONS * (BODIES + 1) + 256;
     auto pow2 = [](int v) { int p = 1024; while (p < v) p <<= 1; return p; };
     bliss_set_cap("entities", pow2(objects + objects / 4));
-    bliss_set_cap("renders", pow2(ROOMS * BOOKS + 256));
-    bliss_set_cap("component:MeshRenderer", pow2(ROOMS * BOOKS + 64));
+    bliss_set_cap("renders", pow2(REGIONS * BODIES + 256));
+    bliss_set_cap("component:MeshRenderer", pow2(REGIONS * BODIES + 64));
     bliss_set_cap("scene_kb", 65536);
     bliss_set_cap("save_kb", 65536);
     if (!bliss_init_config(16, 512, 16, 4, 1) || !bliss_init()) { std::fprintf(stderr, "saves: init failed\n"); return 1; }
@@ -237,17 +237,17 @@ static int saves_test() {
 
     // ---- 7. the size at a library's scale ----
     {
-        scene_new("House");
-        std::vector<i32> books;
-        books.reserve(usize(ROOMS) * usize(BOOKS));
-        for (int r = 0; r < ROOMS; ++r) {
-            const i32 room = g_entities.create(EntityPool::ROOT);
-            g_entities.local(room).pos = { fp::from_int(r * 80), fp_zero, fp_zero };
-            for (int b = 0; b < BOOKS; ++b) {
-                const i32 e = g_entities.create(room);
+        scene_new("Dense scene");
+        std::vector<i32> bodies;
+        bodies.reserve(usize(REGIONS) * usize(BODIES));
+        for (int r = 0; r < REGIONS; ++r) {
+            const i32 region = g_entities.create(EntityPool::ROOT);
+            g_entities.local(region).pos = { fp::from_int(r * 80), fp_zero, fp_zero };
+            for (int b = 0; b < BODIES; ++b) {
+                const i32 e = g_entities.create(region);
                 g_entities.local(e).pos = { fp::from_ratio((b % 50) * 34, 1000), fp::from_ratio(300 + (b / 50 % 4) * 400, 1000), fp::from_ratio((b / 200) * 1500, 1000) };
                 g_comps.attach(u32(T_MESH), e); g_comps.set_field(u32(T_MESH), e, 0, mesh);
-                books.push_back(e);
+                bodies.push_back(e);
             }
         }
         scene_finish();
@@ -258,15 +258,15 @@ static int saves_test() {
                         raw.empty() ? 0.0 : 100.0 * double(f.size()) / double(raw.size()));
             return f.size();
         };
-        std::printf("saves: the size, %d rooms x %d books (%u objects):\n", ROOMS, BOOKS, g_entities.object_count());
+        std::printf("saves: the size, %d regions x %d bodies (%u objects):\n", REGIONS, BODIES, g_entities.object_count());
         measure("fresh (nothing changed)");
-        for (usize k = 0; k < books.size(); ++k) {
-            Transform& t = g_entities.local(books[k]);
+        for (usize k = 0; k < bodies.size(); ++k) {
+            Transform& t = g_entities.local(bodies[k]);
             t.pos.x = t.pos.x + fp::from_ratio(i32(1234 + (k % 97) * 13), 1000);
             t.pos.z = t.pos.z - fp::from_ratio(i32(911 + (k % 53) * 17), 1000);
         }
         g_entities.update_world();
-        measure("every book moved");
+        measure("every body moved");
         // the real game's saves, dumped from Edge (world_serialize at the 41k-object house)
         if (const char* samples = std::getenv("BLISS_SAVE_SAMPLES")) {
             std::string list = samples;

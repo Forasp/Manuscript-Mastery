@@ -22,7 +22,7 @@ const { BASE, shotPath } = require('./lib/env.js');
 const { login } = require('./lib/login.js');
 const { cloneProject, sweepScratch } = require('./lib/scratch_project.js');
 
-const ROOMS = 31, SHELVES = 9, BOOKS = 260, LINKED = 160, LOOSE = 20;
+const ROOMS = 31, RACKS = 9, BODIES = 260, LINKED = 160, LOOSE = 20;
 const CAPS = { entities: 32768, colliders: 16384, collider_pairs: 32768, strings: 16384,
                strings_kb: 1024, scene_kb: 8192, save_kb: 16384, components: { Joint: 8192 } };
 const HEAPS = { persistent: 8, sim: 128, asset: 32, frame: 4, debug: 8 };
@@ -46,16 +46,16 @@ function roomsScene() {
     out.push('    <c n="Region" control="1000" half_x="30000" half_z="30000"/>');
     box(`Room ${rn} floor`, 0, -50, 0, 25000, 50, 25000);
     let prev = -1;
-    for (let s = 0; s < SHELVES; ++s) {
+    for (let s = 0; s < RACKS; ++s) {
       const sx = (s % 3) * 7000 - 7000, sz = Math.floor(s / 3) * 6000 - 6000;
-      box(`Room ${rn} shelf ${s}`, sx, 300, sz, 3000, 10, 300);
-      const per = Math.floor(BOOKS / SHELVES) + (s < BOOKS % SHELVES ? 1 : 0);
+      box(`Region ${rn} rack ${s}`, sx, 300, sz, 3000, 10, 300);
+      const per = Math.floor(BODIES / RACKS) + (s < BODIES % RACKS ? 1 : 0);
       for (let k = 0; k < per; ++k) {
-        const idx = s * Math.floor(BOOKS / SHELVES) + Math.min(s, BOOKS % SHELVES) + k;
+        const idx = s * Math.floor(BODIES / RACKS) + Math.min(s, BODIES % RACKS) + k;
         let extra = '';
         if (idx < LINKED && prev >= 0) { extra += `<c n="Joint" connected="${prev}" enabled="0"/>`; ++joints; }
-        if (idx >= BOOKS - LOOSE) extra += '<c n="RigidBody" mass="450"/>';
-        prev = box(`Room ${rn} shelf ${s} book ${String(k).padStart(3, '0')}`, sx - 2900 + k * 200, 430, sz, 15, 110, 80, extra);
+        if (idx >= BODIES - LOOSE) extra += '<c n="RigidBody" mass="450"/>';
+        prev = box(`Region ${rn} rack ${s} body ${String(k).padStart(3, '0')}`, sx - 2900 + k * 200, 430, sz, 15, 110, 80, extra);
       }
     }
     out.push('  </o>');

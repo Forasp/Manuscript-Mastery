@@ -53,9 +53,9 @@ const parts = (name, stem, n, pos, extra = {}, more = {}) => {
           ...[...Array(n - 1).keys()].map(k => obj(`${name} part ${k + 1}`, [0, 0, 0], mesh(`${stem}-${k + 1}`, more), { parent: tag }))];
 };
 
-const SHELVES = [0.06, 0.52, 0.98, 1.44, 1.9];
-const BOOKS = [['SM_Slab_S', 0.032, 0.55], ['SM_Slab_M', 0.05, 0.3], ['SM_Slab_L', 0.07, 0.15]];
-const pickBook = () => { let r = rnd(); for (const b of BOOKS) { if (r < b[2]) return b; r -= b[2]; } return BOOKS[0]; };
+const TIERS = [0.06, 0.52, 0.98, 1.44, 1.9];
+const BODIES = [['SM_Slab_S', 0.032, 0.55], ['SM_Slab_M', 0.05, 0.3], ['SM_Slab_L', 0.07, 0.15]];
+const pickBody = () => { let r = rnd(); for (const b of BODIES) { if (r < b[2]) return b; r -= b[2]; } return BODIES[0]; };
 
 function hall() {
   const ops = [
@@ -79,13 +79,13 @@ function hall() {
       ops.push(obj(`${floor} Rack ${i + 1}`, [-8 + 2 * i, y, -5], mesh('SM_Rack'), { as: tag, rot: qy(180) }));
       const want = Math.round(left / (18 - cases));
       left -= want;
-      let shelf = 0, x = -0.95, k = 0;
+      let tier = 0, x = -0.95, k = 0;
       while (k < want) {
-        const [m, thick] = pickBook();
+        const [m, thick] = pickBody();
         const s = 0.9 + 0.2 * rnd();
         const w = thick * s;
-        if (x + w > 0.95) { shelf = (shelf + 1) % SHELVES.length; x = -0.95; continue; }
-        ops.push(obj(`Slab ${cases + 1}.${k + 1}`, [x + w / 2, SHELVES[shelf], -0.045],
+        if (x + w > 0.95) { tier = (tier + 1) % TIERS.length; x = -0.95; continue; }
+        ops.push(obj(`Slab ${cases + 1}.${k + 1}`, [x + w / 2, TIERS[tier], -0.045],
           mesh(m, { material: 'hall_faces', variant: Math.floor(rnd() * 16), vis_scale: s }), { parent: tag }));
         x += w + 0.002; k++;
       }

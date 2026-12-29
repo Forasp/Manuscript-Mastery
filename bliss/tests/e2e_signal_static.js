@@ -119,7 +119,7 @@ const W = { timeout: 90000 };
   await waitFor(J1, () => netInfo().phase === 'playing' && netInfo().status === 4, null, 'join by code');
   if (await H.evaluate(() => Module._bliss_sim_held())) fail("a joiner arrived and the host's pause still held");
   await waitFor(H, t => Module._bliss_current_tick() > t + 5, alone0, 'tick again once someone joined');
-  ok(`alone, the host's pause held (tick ${alone0}); the first joiner released it and the house ran on`);
+  ok(`alone, the host's pause held (tick ${alone0}); the first joiner released it and the scene ran on`);
   const t2 = Date.now();
   const J2 = await open('j2', '?join=' + typed, { vanish: { answer: 1 } });
   await waitFor(J2, () => netInfo().phase === 'playing' && netInfo().status === 4, null, 'join by code, its first answer lost');
@@ -168,7 +168,7 @@ const W = { timeout: 90000 };
   if (held.some(h => h[0] || h[1] || h[2])) fail(`a pause held with others present: ${JSON.stringify(held)}`);
   const run0 = await Promise.all(all.map(p => p.evaluate(() => Module._bliss_current_tick())));
   for (const [i, p] of all.entries()) await waitFor(p, t => Module._bliss_current_tick() > t + 20, run0[i], 'run on under a pause menu');
-  ok(`with others present every pause was refused (host and joiners): the house ran on for all (from ticks ${run0.join(' / ')})`);
+  ok(`with others present every pause was refused (host and joiners): the scene ran on for all (from ticks ${run0.join(' / ')})`);
 
   // ---- departures: a goodbye and a lost connection, the same reason on every peer ----
   const slotOf = p => p.evaluate(() => netInfo().slot);

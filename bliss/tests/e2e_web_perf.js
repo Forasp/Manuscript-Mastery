@@ -20,18 +20,18 @@ const { login } = require('./lib/login.js');
 const { cloneProject } = require('./lib/scratch_project.js');
 
 const arg = (n, d) => { const i = process.argv.indexOf('--' + n); return i >= 0 ? +process.argv[i + 1] : d; };
-const ROOMS = arg('rooms', 16), BOOKS = arg('books', 300), PER_ROW = 25;
+const REGIONS = arg('regions', 16), BODIES = arg('bodies', 300), PER_ROW = 25;
 const SPACING = 100000;                                // milli: 100 m between rooms
 
-function houseScene() {
-  const out = ['<?xml version="1.0" encoding="UTF-8"?>', '<scene format="3" name="Web Perf House" speed_milli="1000">'];
+function denseScene() {
+  const out = ['<?xml version="1.0" encoding="UTF-8"?>', '<scene format="3" name="Web Perf Scene" speed_milli="1000">'];
   out.push('  <o name="Avatar" pos="0 1600 0" rot="0 0 0 1000" scale="1000">', '    <c n="RegionOccupant" enabled="1000"/>', '  </o>');
-  for (let r = 0; r < ROOMS; r++) {
+  for (let r = 0; r < REGIONS; r++) {
     out.push(`  <o name="Room ${r}" pos="${r * SPACING} 0 0" rot="0 0 0 1000" scale="1000">`,
              '    <c n="Region" half_x="30000" half_y="6000" half_z="30000"/>');
-    for (let b = 0; b < BOOKS; b++) {
+    for (let b = 0; b < BODIES; b++) {
       const x = -12000 + (b % PER_ROW) * 1000, z = -12000 + Math.floor(b / PER_ROW) * 1500;
-      out.push(`    <o name="R${r} book ${b}" pos="${x} 1000 ${z}" rot="0 0 0 1000" scale="1000">`,
+      out.push(`    <o name="R${r} body ${b}" pos="${x} 1000 ${z}" rot="0 0 0 1000" scale="1000">`,
                `      <c n="MeshRenderer" mesh="SM_Slab_S" tint_r="1000" tint_g="1000" tint_b="1000" vis_scale="915" visible="1000" material="hall_faces" cast_shadows="1000" variant="${(b % 4) * 1000}"/>`,
                '    </o>');
     }
@@ -51,11 +51,11 @@ function houseScene() {
 
   const proj = cloneProject('bighall', 'webperf');
   cleanup = () => { proj.cleanup(); for (const b of browsers) b.close().catch(() => {}); };
-  fs.writeFileSync(path.join(proj.dir, 'scenes', 'house.bscene'), houseScene());
+  fs.writeFileSync(path.join(proj.dir, 'scenes', 'dense.bscene'), denseScene());
   const pjPath = path.join(proj.dir, 'project.json');
   const pj = JSON.parse(fs.readFileSync(pjPath, 'utf8'));
-  pj.scenes.push('house.bscene');
-  pj.default_scene = 'house.bscene';
+  pj.scenes.push('dense.bscene');
+  pj.default_scene = 'dense.bscene';
   pj.caps = Object.assign({}, pj.caps, { entities: 32768, renders: 16384, scene_kb: 8192, save_kb: 16384,
                                          components: { MeshRenderer: 16384 } });
   fs.writeFileSync(pjPath, JSON.stringify(pj, null, 2) + '\n');
@@ -67,7 +67,7 @@ function houseScene() {
   await login(api);
   const pub = await api.post(BASE + '/api/publish', { data: { project: proj.name } });
   if (!pub.ok()) fail('publish: ' + pub.status() + ' ' + await pub.text());
-  ok(`published ${proj.name}: ${ROOMS} rooms x ${BOOKS} books (${ROOMS * BOOKS} meshes)`);
+  ok(`published ${proj.name}: ${REGIONS} rooms x ${BODIES} bodies (${REGIONS * BODIES} meshes)`);
 
   const b = await chromium.launch({ executablePath: EXE, args: ['--enable-unsafe-webgpu', '--enable-gpu', '--ignore-gpu-blocklist', '--use-angle=d3d11'] });
   browsers.push(b);
@@ -78,17 +78,17 @@ function houseScene() {
   try {
     await p.waitForFunction(() => typeof engineReady !== 'undefined' && engineReady && typeof Module !== 'undefined' &&
       Module._bliss_current_tick() > 2 && Module._bliss_object_count() > 1000, null, W);
-  } catch (e) { fail('the house did not boot: ' + e.message.split('\n')[0]); }
+  } catch (e) { fail('the scene did not boot: ' + e.message.split('\n')[0]); }
   if (!await p.evaluate(() => typeof Module._bliss_set_full_walks === 'function')) fail('no bliss_set_full_walks: an engine without mm/web-perf');
   const frames = n => p.evaluate(n => new Promise(r => { let k = 0; const f = () => (++k >= n ? r() : requestAnimationFrame(f)); requestAnimationFrame(f); }), n);
   const ids = await p.evaluate(() => {
     const m = {};
     for (let e = 0; e < Module._bliss_high_index(); e++)
-      if (Module._bliss_object_alive(e)) { const n = UTF8ToString(Module._bliss_object_name(e)); if (/^(Avatar|Room \d+|R\d+ book 0)$/.test(n)) m[n] = e; }
+      if (Module._bliss_object_alive(e)) { const n = UTF8ToString(Module._bliss_object_name(e)); if (/^(Avatar|Room \d+|R\d+ body 0)$/.test(n)) m[n] = e; }
     return m;
   });
-  const rooms = [...Array(ROOMS).keys()].map(r => ids['Room ' + r]);
-  if (ids.Avatar === undefined || rooms.some(e => e === undefined)) fail('the house is missing its avatar or a room: ' + JSON.stringify(ids).slice(0, 200));
+  const rooms = [...Array(REGIONS).keys()].map(r => ids['Room ' + r]);
+  if (ids.Avatar === undefined || rooms.some(e => e === undefined)) fail('the scene is missing its avatar or a room: ' + JSON.stringify(ids).slice(0, 200));
   ok(`booted: ${await p.evaluate(() => Module._bliss_object_count())} objects`);
 
   // the two paths, in one frame: the shortcut's bytes, then the full walk's; and their costs
@@ -129,33 +129,33 @@ function houseScene() {
   let r = await compare('boot');
   note(r);
   ok(`boot (room 0 awake: ${await awakeRooms()}): view and render list = the full walks' (${r.listed} listed, ${r.cmds} draw commands)`);
-  if (r.listed > BOOKS + 16) fail(`boot: ${r.listed} instances listed — more than one room's ${BOOKS} books`);
-  for (const room of [Math.floor(ROOMS / 2), ROOMS - 1, 0]) {
+  if (r.listed > BODIES + 16) fail(`boot: ${r.listed} instances listed — more than one room's ${BODIES} bodies`);
+  for (const room of [Math.floor(REGIONS / 2), REGIONS - 1, 0]) {
     await walkTo(room);
     r = await compare('room ' + room);
     note(r);
-    if (r.listed < BOOKS || r.listed > BOOKS + 16) fail(`room ${room}: ${r.listed} listed, want its ${BOOKS} books`);
+    if (r.listed < BODIES || r.listed > BODIES + 16) fail(`room ${room}: ${r.listed} listed, want its ${BODIES} bodies`);
     ok(`walked into room ${room} (it alone awake): view and render list = the full walks' (${r.listed} listed)`);
   }
   // a book moved between frames (a write the compose picks up): its row and its record follow
-  const book = ids['R0 book 0'];
+  const body = ids['R0 body 0'];
   // The write is to the LOCAL transform (bliss_object_set_pos_milli); the world transform, and so the
   // entity view's row, is composed by the next sim tick (a frame composes only what a frame hook
   // moved). At 10 Hz that is up to 100 ms away: three display frames (~50 ms) were often too few on a
   // loaded machine (y still 1). So wait for the compose itself, bounded; the sim must keep running.
-  await p.evaluate(e => Module._bliss_object_set_pos_milli(e, -12000, 2500, -12000), book);
-  const landed = await p.waitForFunction(e => Math.abs(Module.HEAPF32[(Module._bliss_entity_view() >> 2) + e * 10 + 1] - 2.5) < 1e-3, book, { timeout: 20000 })
+  await p.evaluate(e => Module._bliss_object_set_pos_milli(e, -12000, 2500, -12000), body);
+  const landed = await p.waitForFunction(e => Math.abs(Module.HEAPF32[(Module._bliss_entity_view() >> 2) + e * 10 + 1] - 2.5) < 1e-3, body, { timeout: 20000 })
     .then(() => true, () => false);
-  r = await compare('a book moved');
+  r = await compare('a body moved');
   note(r);
-  const y = await p.evaluate(e => Module.HEAPF32[(Module._bliss_entity_view() >> 2) + e * 10 + 1], book);
-  if (!landed || Math.abs(y - 2.5) > 1e-3) fail(`a book moved: after 20 s its entity-view row says y = ${y}, want 2.5 (no tick composed it?)`);
-  ok('a book moved by a write between frames: its view row followed, view and list = the full walks\'');
+  const y = await p.evaluate(e => Module.HEAPF32[(Module._bliss_entity_view() >> 2) + e * 10 + 1], body);
+  if (!landed || Math.abs(y - 2.5) > 1e-3) fail(`a body moved: after 20 s its entity-view row says y = ${y}, want 2.5 (no tick composed it?)`);
+  ok('a body moved by a write between frames: its view row followed, view and list = the full walks\'');
   await walkTo(-1);
   r = await compare('every room asleep');
   note(r);
   if (r.listed > 16) fail(`every room asleep: ${r.listed} listed`);
-  ok(`the avatar out of every room: nothing of the house listed (${r.listed}), view and list = the full walks'`);
+  ok(`the avatar out of every room: nothing of the scene listed (${r.listed}), view and list = the full walks'`);
 
   const s1 = await p.evaluate(() => [Module._bliss_view_stat(0), Module._bliss_view_stat(1), Module._bliss_region_gate_stat(0)]);
   const logged = s1[0] - s0[0], walks = s1[1] - s0[1], memo = s1[2] - s0[2];
