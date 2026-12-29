@@ -591,7 +591,8 @@ static void test_ledger() {
     LedgerNames n;
     ledger_default_names(n);
     CHECK_EQ(ledger_key(n, "wahyu"), 0);
-    CHECK_EQ(ledger_key(n, "chalk"), LK_CONSUMABLE0 + 6);
+    CHECK_EQ(ledger_key(n, "chalk"), LK_NONE);                   // (cut, 2026-12-26: its key is left unnamed)
+    CHECK_EQ(ledger_key(n, "paste"), LK_CONSUMABLE0 + 7);         // ...and the keys after it keep their places
     CHECK_EQ(ledger_key(n, "renown"), LK_RENOWN);
     ledger_earn(l, 0, 10);
     ledger_earn(l, LK_CONSUMABLE0, 2);
