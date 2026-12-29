@@ -1,0 +1,28 @@
+name: Bug report
+description: Something in the game went wrong, or runs too slowly.
+labels: ["type:bug", "player-report"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Issues are public. Please don't put anything personal in them: no e-mail address, no real name you'd rather keep, no room code.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you saw, and what you expected instead.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: How to make it happen again
+      description: The room you were in, and what you did just before.
+  - type: textarea
+    id: details
+    attributes:
+      label: Details
+      description: |
+        The game's own details report. The game's **Report on GitHub** button fills this in for you.
+        Came here without it? Open the game with `?details=1` at the end of its address, press **Copy details** and paste it here.
+      render: text
