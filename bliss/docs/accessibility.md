@@ -15,6 +15,7 @@ void world_caption_end(int id);          // a loop that stopped: fade it now
 int  world_caption_next(int id, const char* text, int ms);   // a speaker's next words, in the place of the last
 void world_captions_clear();
 void world_captions_band(float y);       // the lower edge for now (0: the project's)
+void world_captions_top(float y);        // the highest a stack may reach for now (0: the project's "top", or none)
 int  world_captions_mode();  void world_captions_set_mode(int mode);  // 0 off, 1 key (default), 2 every sound
 ```
 
@@ -29,8 +30,8 @@ int  world_captions_mode();  void world_captions_set_mode(int mode);  // 0 off, 
   left (more than 35°), " ›" to the right, "(behind) " past 135°.
 - **The band.** It is drawn centred, on ink plates (#0A0A0E at 0.82) with cream text (#F2EAD8),
   in a band ABOVE the bottom edge: its lower edge sits at `project.json` ▸ `"captions": { "y":
-  0.72 }` of the height, so the bottom stays clear. Text is 20 px × the UI scale and never under
-  the minimum text size. Lines wrap at 70% of the width. Captions are drawn over every UI node.
+  0.72 }` of the height, so the bottom stays clear. Text is 20 px × the UI scale, up to a UI scale of 1.5
+  (past it the text stays at 1.5×), and never under the minimum text size. Lines wrap at 70% of the width. Captions are drawn over every UI node.
   `world_captions_band(y)` moves the lower edge while a full-screen menu is up; 0 gives the project's back.
 
 ### The look, per kind
@@ -89,6 +90,21 @@ With a budget:
 - The shrink is worked out once per set of captions and screen size, not every frame.
   `blissCaptions.fit()` returns the last frame's `{ k, wide, h, budget }`: the shrink, the wrap
   width, and the tallest stack and the budget in canvas px.
+
+### The free band: clear of a top overlay
+
+A game's top overlay (a clock, counters, objectives) grows with the UI scale too, and at a large scale on a
+short screen a two-line caption and a sound line no longer fit between it and the bottom prompt. Name where
+the overlay ends and a stack never climbs above it:
+
+- `"captions": { "top": 250 }`: the overlay's lowest point, px at 1080p, grown with the full UI scale as
+  the overlay is; or
+- `world_captions_top(y)`: a fraction of the height, for a game that knows where its overlay ends this
+  frame. It wins over the project's; 0 gives the project's back.
+
+A stack taller than the band from there down to its lower edge shrinks exactly as under a height budget
+(above; both together: the smaller of the two), to the same floors: the player's minimum still wins.
+With neither, nothing changes.
 
 ## Reduced motion
 

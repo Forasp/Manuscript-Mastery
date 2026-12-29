@@ -1458,6 +1458,10 @@ int  world_caption_next(int id, const char* text, int ms);
 void world_captions_clear();
 // the band's lower edge for now, a fraction of the height (a full-screen menu moves it off what it shows); 0: the project's
 void world_captions_band(float y);
+// the highest a stack of captions may reach for now, a fraction of the height (the lower edge of a game's top overlay):
+// a stack taller than the band between it and the lower edge is drawn smaller to fit, down to the text's floors; 0: the
+// project's (project.json "captions": { "top" }), or no limit
+void world_captions_top(float y);
 // the player's setting: 0 off, 1 key events (the default), 2 every sound
 int  world_captions_mode();
 void world_captions_set_mode(int mode);
