@@ -201,6 +201,7 @@ const W = { timeout: 180000 };                         // (the re-cut house, ~15
           await J2.waitForTimeout(22000);                         // (past the room autosave's gap, 20 s: a room changed now would save)
           if (sim2 !== undefined) {
             const vestibule = await game.where(J2, ids['Room: Vestibule']);
+            const seen = new Set((await game.hud(J2)).filter(s => /Could not save|Saved\./.test(s)));   // (what was up before: an old line, not this room's)
             const x0 = (await game.where(J2, sim2))[0];
             await game.standBy(J2, sim2, ids['Reading Room Doors'], vestibule);
             await game.cmd(J2, OP.GRAB, sim2, ids['Reading Room Doors']);
@@ -210,7 +211,7 @@ const W = { timeout: 180000 };                         // (the re-cut house, ~15
             else r.fail(`the second joiner's body: x ${x0.toFixed(1)} -> ${x1.toFixed(1)} (want > 200: no room changed, the autosave not asked)`);
             await J2.waitForTimeout(3000); await game.frames(J2, 10);
             const lines = await game.hud(J2);
-            const bad = lines.filter(s => /Could not save|Saved\./.test(s));
+            const bad = lines.filter(s => /Could not save|Saved\./.test(s) && !seen.has(s));
             if (!bad.length) r.ok('a room changed after the host left: no "Could not save", no "Saved."');
             else r.fail(`a room changed after the host left: the HUD says ${JSON.stringify(bad)}`);
             const after = await kept();
