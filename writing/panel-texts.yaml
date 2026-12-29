@@ -801,16 +801,7 @@ spell_line:
 
 credits:
   title: "Manuscript Mastery"
-  roles:
-    - { role: "Design", name: "{name}" }
-    - { role: "Writing", name: "{name}" }
-    - { role: "Art", name: "{name}" }
-    - { role: "Audio", name: "{name}" }
-    - { role: "Engine", name: "{name}" }
-    - { role: "Game code", name: "{name}" }
-    - { role: "Playtesting", name: "{name}" }
-    - { role: "Special thanks", name: "{name}" }
-  closing: "Made with BlissEngine."
+  # (the roles, names and thanks: writing/credits.txt)
 
 endings:
   title: "Endings"
