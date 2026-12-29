@@ -4307,7 +4307,9 @@ function resize() {
   // the 3D picture at the graphics settings' render scale (stretched by CSS); the overlay at full
   const gw = Math.max(1, Math.round(w * GFX.cur)), gh = Math.max(1, Math.round(h * GFX.cur));
   if (glcanvas.width !== gw || glcanvas.height !== gh) { glcanvas.width = gw; glcanvas.height = gh; GFX.resizes++; }
-  canvas.width = w; canvas.height = h;
+  // (the overlay only when its size changes: setting a canvas's width clears it, and dynamic resolution's steps call this
+  //  from gfxFrame, after the frame's UI was drawn -- every step on a slow GPU blanked the HUD and any open document for a frame)
+  if (canvas.width !== Math.trunc(w) || canvas.height !== Math.trunc(h)) { canvas.width = w; canvas.height = h; }
   // BOTH SHOWN AT THE SIZE THEY ARE DRAWN FOR: 100vh is not innerHeight where a phone's browser shows its toolbars, and
   // a picture stretched to it puts a touch beside what it points at
   for (const c of [glcanvas, canvas]) { c.style.width = innerWidth + 'px'; c.style.height = innerHeight + 'px'; }
