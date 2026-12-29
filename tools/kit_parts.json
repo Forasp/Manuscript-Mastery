@@ -153,6 +153,14 @@
   ],
   "colliders": true
  },
+ "SM_Bannocks": {
+  "parts": [
+   "SM_Bannocks",
+   "SM_Bannocks-1",
+   "SM_Bannocks-2"
+  ],
+  "colliders": false
+ },
  "SM_Basin_White": {
   "parts": [
    "SM_Basin_White"
@@ -2553,13 +2561,6 @@
   ],
   "colliders": true
  },
- "SM_Doc_TheUnfinishedShelves": {
-  "parts": [
-   "SM_Doc_TheUnfinishedShelves",
-   "SM_Doc_TheUnfinishedShelves-1"
-  ],
-  "colliders": true
- },
  "SM_Doc_ACardOnTheChair": {
   "parts": [
    "SM_Doc_ACardOnTheChair",
@@ -2809,6 +2810,13 @@
   "parts": [
    "SM_Doc_TheTwelveClocks",
    "SM_Doc_TheTwelveClocks-1"
+  ],
+  "colliders": true
+ },
+ "SM_Doc_TheUnfinishedShelves": {
+  "parts": [
+   "SM_Doc_TheUnfinishedShelves",
+   "SM_Doc_TheUnfinishedShelves-1"
   ],
   "colliders": true
  },
@@ -3208,6 +3216,12 @@
   "parts": [
    "SM_Gallery_Round_R9_Well_B",
    "SM_Gallery_Round_R9_Well_B-1"
+  ],
+  "colliders": true
+ },
+ "SM_Girdle": {
+  "parts": [
+   "SM_Girdle"
   ],
   "colliders": true
  },
