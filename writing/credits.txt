@@ -1,0 +1,24 @@
+# The title screen's Credits card, read into the game's data at build time (tools/import_writing.py, credits_text).
+# Blocks are separated by a blank line:
+#   1. the roles, one a line: "Role: names"
+#   2. the thanks: its heading line ending in ":", then each name on its own line with its note on the next, indented
+#   3. the closing line
+# Lines starting with # are notes and are not shown.
+
+Design: Tim Powell
+Writing: Tim Powell
+Art: Tim Powell
+Audio: Tim Powell
+Engine: Tim Powell
+Game code: Tim Powell
+Playtesting: Tim Powell, Courtney McCarver
+
+Special thanks:
+Courtney McCarver
+    My loving and supportive wife
+Steven Powell
+    My father who introduced me to Myst decades ago and helped shape my love of gaming and computers
+Amelia, Cadence, and Scarlet
+    my children and the lights of my world
+
+Made with BlissEngine.

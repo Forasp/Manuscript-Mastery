@@ -83,6 +83,7 @@ if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/writing/rooms.md" AND EXISTS "${CMAKE_CUR
                  "${CMAKE_CURRENT_SOURCE_DIR}/writing/works/volumes.json"
                  "${CMAKE_CURRENT_SOURCE_DIR}/writing/look-texts.yaml"
                  "${CMAKE_CURRENT_SOURCE_DIR}/writing/panel-texts.yaml" "${CMAKE_CURRENT_SOURCE_DIR}/writing/teaching.yaml"
+                 "${CMAKE_CURRENT_SOURCE_DIR}/writing/credits.txt"
                  "${CMAKE_CURRENT_SOURCE_DIR}/project/project.json"
                  "${CMAKE_CURRENT_SOURCE_DIR}/tools/import_writing.py")
     execute_process(COMMAND ${Python3_EXECUTABLE} "${CMAKE_CURRENT_SOURCE_DIR}/tools/import_writing.py"
