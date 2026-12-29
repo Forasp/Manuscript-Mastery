@@ -493,11 +493,15 @@ const hash = s => {                                          // fact_hash (src/l
     const msgGone = !HINT_LINE.test(await hudText());
     if (msgUp && msgGone) r.ok('Enter skips the message on screen');
     else r.fail(`Enter did not skip the message (shown ${msgUp}, gone ${msgGone})`);
-    // THE RUN PANEL (L): the categories this run plays for, its progress and its splits
-    await page.keyboard.press('KeyL'); await game.frames(page, 6);
-    const runText = await hudText();
-    if (/The [Rr]un/.test(runText) && /Any%/.test(runText) && /books/.test(runText) && /Splits/.test(runText)) r.ok('L opens the run panel (categories, progress, splits)');
-    else r.fail('no run panel on L');
+    // THE RUN INFO MENU (L; a whole-screen menu since #161, its own words checked in e2e_menu_run): its words are drawn, and
+    // books and rooms are each "n of m". (Its nodes are read as e2e_menu_run reads them: every UI node solved and shown)
+    await page.keyboard.press('KeyL'); await game.frames(page, 10);
+    const runWords = await page.evaluate(() => { const M = Module, o = [];
+      for (let i = 0, e; (e = M._bliss_ui_at(i)) >= 0 && i < 100000; i++) { const p = M._bliss_ui_text(e); if (!p) continue;
+        let v = true; for (let k = e; k > 0 && k !== 0xFFFFFFFF && v; k = M._bliss_ui_parent(k)) if (M._bliss_ui_get(k, 0) < 0.5) v = false;
+        if (v) o.push(UTF8ToString(p).replace(/<[^>]*>/g, '').trim()); } return o; });
+    if (runWords.includes('Rooms restored') && runWords.filter(s => /^\d+ of \d+$/.test(s)).length >= 2) r.ok('L opens the Run Info menu (rooms restored; books and rooms, each of how many)');
+    else r.fail('no Run Info menu on L: ' + JSON.stringify(runWords.slice(0, 30)));
     if (SHOTS) await page.screenshot({ path: path.join(SHOTS, 'run_panel.png') });
     await page.keyboard.press('KeyL'); await game.frames(page, 4);
   } finally {
