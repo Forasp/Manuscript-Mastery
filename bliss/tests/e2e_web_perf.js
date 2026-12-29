@@ -1,17 +1,17 @@
-// E2E: WEB PERFORMANCE AT THE HOUSE'S SCALE (2026-11-28; bliss_smoke --web-perf is the native half), in Edge.
+// E2E: WEB PERFORMANCE AT A LARGE SCENE'S SCALE (2026-11-28; bliss_smoke --web-perf is the native half), in Edge.
 //
-//   BLISS_PORT=8318 BLISS_CHROMIUM=<edge> node tests/e2e_web_perf.js [--rooms 16] [--books 300]
+//   BLISS_PORT=8318 BLISS_CHROMIUM=<edge> node tests/e2e_web_perf.js [--regions 16] [--bodies 300]
 //
-// A many-room house (a scratch copy of the `bighall` fixture: advanced lighting, the LOD book)
-// gets ROOMS Regions of BOOKS books each, one awake at a time, and is published and played in the
+// A many-region scene (a scratch copy of the `bighall` fixture: advanced lighting, the LOD body)
+// gets REGIONS regions of BODIES bodies each, one awake at a time, and is published and played in the
 // player shell (game.html). The engine's "only what changed" paths — the entity view and the
 // render floats from the EntityPool's change log, the region gate's memo, the awake-mesh render
 // list — are checked against the full walks they replaced, IN THE PAGE: at each step the entity
 // view and the render list are taken, then taken again with bliss_set_full_walks(1), and must be
 // the same bytes. Steps: boot; the avatar walked into three rooms in turn (each wakes, the last
-// sleeps); a book moved by a write between frames; the avatar walked out of every room.
+// sleeps); a body moved by a write between frames; the avatar walked out of every room.
 // Also: the shortcut paths ran (view_stat / region_gate_stat counters), only the awake room's
-// books are listed, the tick goes on, no page errors. Timings of both paths are printed.
+// bodies are listed, the tick goes on, no page errors. Timings of both paths are printed.
 const fs = require('fs');
 const path = require('path');
 const { chromium } = require('playwright');
@@ -79,7 +79,7 @@ function denseScene() {
     await p.waitForFunction(() => typeof engineReady !== 'undefined' && engineReady && typeof Module !== 'undefined' &&
       Module._bliss_current_tick() > 2 && Module._bliss_object_count() > 1000, null, W);
   } catch (e) { fail('the scene did not boot: ' + e.message.split('\n')[0]); }
-  if (!await p.evaluate(() => typeof Module._bliss_set_full_walks === 'function')) fail('no bliss_set_full_walks: an engine without mm/web-perf');
+  if (!await p.evaluate(() => typeof Module._bliss_set_full_walks === 'function')) fail('no bliss_set_full_walks: an engine without the full-walks hook');
   const frames = n => p.evaluate(n => new Promise(r => { let k = 0; const f = () => (++k >= n ? r() : requestAnimationFrame(f)); requestAnimationFrame(f); }), n);
   const ids = await p.evaluate(() => {
     const m = {};
@@ -137,7 +137,7 @@ function denseScene() {
     if (r.listed < BODIES || r.listed > BODIES + 16) fail(`room ${room}: ${r.listed} listed, want its ${BODIES} bodies`);
     ok(`walked into room ${room} (it alone awake): view and render list = the full walks' (${r.listed} listed)`);
   }
-  // a book moved between frames (a write the compose picks up): its row and its record follow
+  // a body moved between frames (a write the compose picks up): its row and its record follow
   const body = ids['R0 body 0'];
   // The write is to the LOCAL transform (bliss_object_set_pos_milli); the world transform, and so the
   // entity view's row, is composed by the next sim tick (a frame composes only what a frame hook

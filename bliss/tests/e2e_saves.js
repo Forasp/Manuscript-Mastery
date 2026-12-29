@@ -18,7 +18,7 @@
 //      into slot2, and a file that is not a save is refused with a reason;
 //   6. the autosave is its own slot; the slot list counts them;
 //   7. the player's UI scale: the button grows 1.5x, kept across a reload, back to 1;
-//   8. THE FULL HOUSE'S SIZE: a 1.6 MB save-shaped payload (the 41k-object house saves 0.7–1.1 MB;
+//   8. A LARGE SCENE'S SIZE: a 1.6 MB save-shaped payload (a 41k-object scene saves 0.7–1.1 MB;
 //      47k+ objects and a long game, more) through the same write-verify-swap into the real
 //      IndexedDB, timed; a reload reads it back byte for byte; the packed file's size.
 // Every wait is on a condition, never on a clock.
@@ -255,7 +255,7 @@ fs.writeFileSync(pjPath, JSON.stringify(pj, null, 2) + '\n');
   await key('KeyO', w0 => Math.abs(Module._bliss_ui_rect(__btnE(), 2) - w0) < 0.5, w0, 'the UI scale back to 1');
   ok(`the UI scale: the button ${w0.toFixed(0)} -> ${(w0 * 1.5).toFixed(0)} px wide, kept across a reload, back to 1`);
 
-  // ---- 8. the full house's size ----
+  // ---- 8. a large scene's size ----
   const BIG = 1600 * 1024;
   const big = await page.evaluate(BIG => {
     // save-shaped: records that repeat with small differences (names, ids, positions), as

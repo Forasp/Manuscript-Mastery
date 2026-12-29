@@ -148,7 +148,7 @@ the median of each step.
     own read queued behind them (8.5 s at 25 Mbps).
 - **The render stream's exports compose the world once per change.** `bliss_render_asset_wants`,
   `bliss_render_region_wanted` and the export's queries each ran `update_world()` on every call. The
-  audio prewarm called one per AudioSource, which cost 168 ms on the house. They now share one
+  audio prewarm called one per AudioSource, which cost 168 ms on a large project's scene. They now share one
   composition, keyed on the frame, the tick, the object count and the world's own compose count
   (`wants_compose`, `shell/render_stream.inc`).
 - **gameReady on the frame the game claims its frames.** Before, a fixed 400 ms timer plus 200 ms
@@ -205,7 +205,7 @@ emcmake cmake -S . -B build/web-ship -G Ninja -DCMAKE_BUILD_TYPE=Release -DBLISS
 The dev server's build stays plain Release (`build/web`): readable shell JS, and quicker to build.
 
 **Measured on a real game** (its commit 040f85d1 with this engine; 53,851 objects
-in the house; Edge, this machine):
+in a large project's scene; Edge, this machine):
 
 | | dev (Release) | **ship, -O3 + LTO** | ship, -Oz + LTO |
 |---|---|---|---|
@@ -213,7 +213,7 @@ in the house; Edge, this machine):
 | bliss.wasm (11.4 MB of it is the game's embedded data) | 12,368 KB / 3,038 gz / 2,297 br | 12,526 / 3,076 / 2,320 | 11,942 / 2,906 / 2,212 |
 | shell JS + game.html | 469 KB / 147 gz | 259 KB / 84 gz | 259 KB / 84 gz |
 | everything the engine ships | 12,870 KB / 3,194 gz / 2,430 br | 12,819 / 3,167 / 2,401 | 12,235 / 2,997 / 2,292 |
-| a tick of a scripted 900-tick session in the house (node; median of 3–4) | 3.9 ms | **3.0 ms** | 4.3 ms |
+| a tick of a scripted 900-tick session in that scene (node; median of 3–4) | 3.9 ms | **3.0 ms** | 4.3 ms |
 | first lit frame (localhost, median of 3) | 4.0 s | 4.2 s | 4.0 s |
 
 **-O3 is the default because it gives the fastest tick:** about 25% under the dev build, while
@@ -231,7 +231,7 @@ runs the same worlds through both builds headless and compares the state hash af
 - with `--scenes`, `--project`, `--commands` and `--sim-hz`, a game's own published scene and a
   scripted session (the game's replay hash).
 
-The engine's 16 worlds agree tick for tick, -O3 and -Oz alike. So do 900 ticks of a real game's house with
+The engine's 16 worlds agree tick for tick, -O3 and -Oz alike. So do 900 ticks of a large project's scene with
 the player walking through three rooms (`eba1c5a0fdb26c9c` on all three builds). The native
 golden hashes (`bliss_smoke`) are unchanged.
 
@@ -275,7 +275,7 @@ catalogue, 57 JSON files, 11 MB). Embedded in the wasm as a C++ table, they were
 - **The export** ships it in the first pack, gzipped, a boot member like the wasm.
 - **Gzipped at rest** (2026-12-14, `data_pack.py --gzip`): the whole file gzipped (level 9, mtime 0,
   deterministic). A host with a per-file cap or one that does not compress octet-stream gets a small
-  file either way (Manuscript Mastery: 35.7 MB stored, 5.2 MB gzipped). The shells see the gzip
+  file either way (a game's pack: 35.7 MB stored, 5.2 MB gzipped). The shells see the gzip
   magic (1F 8B) and unpack it with the browser's own `DecompressionStream`; node tools that boot the
   engine (`tools/scene_compiler.js` bootEngine: publish, the scene API, the sim runner,
   `tests/build_determinism.js`) gunzip it and hand it over before `bliss_init`, as a page does. A
@@ -292,7 +292,7 @@ Measured on that game (the same commit, embedded vs pack):
 - **Boot to tick 1** from the exported bundle in Edge, median: 1.88 → 1.84 s locally, 8.11 →
   8.23 s at 50 Mbps with 40 ms of latency (within the noise). The boot is the 46 MB of boot assets,
   not the wasm.
-- **The replay hash is unchanged:** 900 ticks of the house at 30 Hz with the player walking three
+- **The replay hash is unchanged:** 900 ticks of that large project's scene at 30 Hz with the player walking three
   rooms, embedded vs pack and embedded vs shipping + pack, agree tick for tick
   (`8e825511bd88c834`). The same pack build given an empty pack differs at tick 1.
 
@@ -358,7 +358,7 @@ An old list breaks nothing: a file missing from it loads from its room's pack. W
 pack, so a few small files can add several packs to the first load.
 
 **Reading-view art is not part of the first load.** The page fetches it one image at a time once both fetch queues
-have been quiet for 2 s. A book opened before that asks for its own art at once. Until it
+have been quiet for 2 s. A document opened before that asks for its own art at once. Until it
 comes a plain sheet of paper stands in from the first frame, with the text on it, and the art replaces it.
 
 ## A page open across a release (2026-12-15)

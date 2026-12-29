@@ -261,7 +261,7 @@ public:
     // order stamped, in a ring of CHANGE_LOG. A reader that keeps a copy of world transforms (the
     // entity view) remembers change_count() and revisits only what was logged since — unless it
     // fell more than CHANGE_LOG behind, or the tree's structure moved (a destroy is not logged),
-    // when it walks everything as before. The 41k-object house moves a few hundred a frame.
+    // when it walks everything as before. The 41k-object dense scene moves a few hundred a frame.
     static constexpr u32 CHANGE_LOG = 4096;   // a power of two
     u64 change_count() const { return nchanged_; }
     i32 changed_at(u64 k) const { return changed_[k & (CHANGE_LOG - 1)]; }

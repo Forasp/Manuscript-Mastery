@@ -103,7 +103,7 @@ yours?" — and answers `404` rather than `403` for someone else's project.
 
 * `new` — create the scene when it does not exist (a string sets its
   display name). Without it, a missing scene is an error.
-* The body may be up to 64 MB (a 413 past it): a whole house of 136k ops is
+* The body may be up to 64 MB (a 413 past it): a large scene of 136k ops is
   about 33 MB as compact JSON. Send it compact (no indent).
 * `save: false` — dry run: ops are applied to a throwaway session and
   nothing is written.

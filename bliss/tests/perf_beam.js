@@ -3,7 +3,7 @@
 //
 //   BLISS_PORT=8312 BLISS_CHROMIUM=<edge> node tests/perf_beam.js [--frames 90] [--out results.json]
 //
-// The furnished hall of tests/e2e_bigroom.js (tests/fixtures/projects/bighall: 3,000 books, 60
+// The furnished hall of tests/e2e_bigroom.js (tests/fixtures/projects/bighall: 3,000 bodies, 60
 // lights, the evening sun's shafts through five windows), at 1920 x 1080, from its "hall"
 // viewpoint, with eight SpotLights hung down the length of the view at 3.6 m, pointing down and
 // shadowed. The lamps are there in every row; only how many have `beam` 2000 changes (0, 1, 4,

@@ -1,14 +1,14 @@
-// E2E (mm/integration): POINTER-LOCK LOOK steering a HELD RIGID BODY, in editor Play mode.
+// E2E (cross-feature): POINTER-LOCK LOOK steering a HELD RIGID BODY, in editor Play mode.
 //
-// Nobody could write this alone: mm/pointer-lock delivers mouse-look as axes under a lock the
-// game asks for, mm/physics-advanced holds a rigid body on a spring the game moves every tick.
+// Two features meet here: the pointer lock delivers mouse-look as axes under a lock the
+// game asks for, the advanced physics model holds a rigid body on a spring the game moves every tick.
 // A first-person carrying game needs both at once, split the way decisions.md demands:
 // the look is PRESENTATION (per frame, floats), the hand is SIMULATION (fixed point, hashed),
 // and the bridge is a game command carrying the look as milli ints. The fixture game's
 // TestCarry (tests/fixtures/game) is that game:
 //   1. Play; a click makes the game ask for the lock (TestLook) and the page take it;
-//   2. KeyG grabs the book the look ray hits (world_phys_raycast -> world_rb_hold);
-//   3. mouse motion turns the look (LookX) and the held book follows the hand off its pedestal,
+//   2. KeyG grabs the body the look ray hits (world_phys_raycast -> world_rb_hold);
+//   3. mouse motion turns the look (LookX) and the held body follows the hand off its pedestal,
 //      held up in the air — the hand is moved by commands, in ticks;
 //   4. looking down (LookY) lowers it; KeyR lets go and it falls to the floor;
 //   5. Stop gives the pointer back and the editor's world is the authored one again.
@@ -98,7 +98,7 @@ const STUB = () => {
   })()`;
   const when = (expr, what, timeout) => until(new Function('return (s => ' + expr + ')(' + STATE_FN + ')'), null, what, timeout);
 
-  // ---- 0. the scene, authored through the REST door: a floor, a pedestal, a book on it, an eye
+  // ---- 0. the scene, authored through the REST door: a floor, a pedestal, a body on it, an eye
   const api = page.context().request;
   await login(api);
   const O = [40, 0, 40];                 // away from the courtyard's own props
@@ -137,7 +137,7 @@ const STUB = () => {
     for (let e = 0; e < Module._bliss_high_index(); e++)
       if (Module._bliss_object_alive(e) && Module._bliss_comp_has(t, e)) return Module._bliss_comp_get(t, e, 7) > 0;
     return false; }, null, 'the game running');
-  // the book rests on the pedestal (top 0.88 + half height 0.12)
+  // the body rests on the pedestal (top 0.88 + half height 0.12)
   await when('Math.abs(s.y - ' + (O[1] + 1000) + ') < 15', 'the body at rest on the pedestal');
   const c = await page.evaluate(() => { const r = document.querySelector('canvas').getBoundingClientRect();
                                          return { x: r.left + r.width / 2, y: r.top + r.height / 2 }; });
@@ -151,7 +151,7 @@ const STUB = () => {
   await page.keyboard.up('KeyG');
   ok('KeyG: the look ray (sent as a command, milli) hit the body; world_rb_hold took it');
 
-  // ---- 3. look right: the book follows the hand off its pedestal, held in the air ------
+  // ---- 3. look right: the body follows the hand off its pedestal, held in the air ------
   // 60 px x 0.5 = 30 degrees: the hand (reach 1 m) goes to x +0.50, z +0.87 from the eye
   let mx = c.x, my = c.y;
   for (let i = 0; i < 6; i++) { mx += 10; await page.mouse.move(mx, my); }

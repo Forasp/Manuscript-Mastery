@@ -243,7 +243,7 @@ def kit_glb():
 
 
 def cover(k):
-    """Variant k of a book cover: a colour and a mark, so each variant reads apart."""
+    """Variant k of a slab cover: a colour and a mark, so each variant reads apart."""
     cols = [(120, 30, 30), (30, 60, 110), (40, 90, 50), (110, 80, 30)]
     im = Image.new("RGB", (128, 128), cols[k % 4])
     d = ImageDraw.Draw(im)

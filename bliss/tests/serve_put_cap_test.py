@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """The dev server's write caps and project assets (python tests/serve_put_cap_test.py).
 
-2026-12-11, the editor-rooms test on a game's 32-room house:
+2026-12-11, the editor-regions test on a game's 32-region scene:
   - the editor's save of the game's main scene (its .bscene XML, 42.7 MB) was refused 413 at an 8 MB cap for every PUT;
-  - the game's cover maps (cover_<book>_normal.avif / _orm / _unid, a book id up to 43 characters) were refused 400 as
+  - the game's cover maps (cover_<id>_normal.avif / _orm / _unid, an id up to 43 characters) were refused 400 as
     "bad name": .avif was not a project asset type and names were capped at 64 characters.
 Checks, on a server run in this process over a temporary user store and a temporary project (the box's own
 server/users.json and projects are never read or written):

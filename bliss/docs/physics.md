@@ -798,7 +798,7 @@ engine before this change (ccbd157).
 The cabinet, pile and hull goldens in `bliss_tests` are unchanged. A room asleep from the start
 was not in them, and everything they replay is awake.
 
-`bliss_smoke` ▸ "library at scale" (the fixture's name) holds this in the default caps:
+`bliss_smoke` ▸ "scene at scale" (the lane's name) holds this in the default caps:
 
 - no pair made at rest, and a bit-still world;
 - the pull wakes at most 3 bodies, the neighbours move under 2 mm and 1°, and every other box
@@ -871,7 +871,7 @@ again at once":
 - the held body is solved every tick;
 - the run replays.
 
-Also by `bliss_smoke` ▸ "library at scale" (in its default caps):
+Also by `bliss_smoke` ▸ "scene at scale" (in its default caps):
 
 - a woken room sleeps again where it stood;
 - a pushed room settles upright under the budget;

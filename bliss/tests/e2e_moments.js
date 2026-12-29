@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // MOMENTS (2026-11-28, docs/lighting.md ▸ Moments) on the player page, in Edge with real WebGPU:
-// the screen grade and the lamp wave a game's endings are built from.
+// the screen grade and the light wave a game's endings are built from.
 //
 //   BLISS_PORT=8312 BLISS_CHROMIUM=<edge> node tests/e2e_moments.js [--shots dir]
 //
@@ -10,7 +10,7 @@
 //   3. edge 1: the corners darken against the middle (a soft rectangle);
 //   4. ghost: a fainter second image, offset: the bright area grows;
 //   5. particle_time 0: the smoke stops where it is (two frames apart match); 1 moves it again;
-//   6. the lamp wave, far to near: the far lamp is out while the near one still burns, then all
+//   6. the light wave, far to near: the far lamp is out while the near one still burns, then all
 //      are out; cleared, they come back;
 //   7. eased: half way through a 1 s change the grade is between;
 //   8. the simple model takes the grade too (a player on the Simple setting sees the endings);
@@ -176,7 +176,7 @@ const f1 = v => v.toFixed(1);
     if (!(moving > 0.05 && frozen < moving * 0.1 && again > moving * 0.3)) bad(`particle_time: frame-to-frame change ${moving.toFixed(3)} moving, ${frozen.toFixed(3)} frozen, ${again.toFixed(3)} again`);
     else ok(`particle_time 0 freezes the smoke where it is (frame-to-frame change ${moving.toFixed(3)} -> ${frozen.toFixed(3)}), 1 moves it again (${again.toFixed(3)})`);
 
-    // 6. the lamp wave, far to near
+    // 6. the light wave, far to near
     const ids = await g.evaluate(() => { const m = {};
       for (let e = 0; e < Module._bliss_high_index(); e++) if (Module._bliss_object_alive(e)) m[UTF8ToString(Module._bliss_object_name(e))] = e; return m; });
     const levels = () => g.evaluate(L => L.map(e => +Module._bliss_light_wave_level(e).toFixed(2)), [ids.Near, ids.Mid, ids.Far]);
@@ -189,7 +189,7 @@ const f1 = v => v.toFixed(1);
     const w2 = await levels();
     const dark = await stats(g);
     if (!(w1[2] < 0.1 && w1[0] > 0.9)) bad(`the wave 0.7 s in: near ${w1[0]} mid ${w1[1]} far ${w1[2]}, want the far one out and the near one lit`);
-    else ok(`the lamp wave, 0.7 s in: the far lamp out (${w1[2]}), the middle ${w1[1]}, the near one still lit (${w1[0]})`);
+    else ok(`the light wave, 0.7 s in: the far lamp out (${w1[2]}), the middle ${w1[1]}, the near one still lit (${w1[0]})`);
     if (!(w2.every(v => v < 0.05) && dark.lum < lit.lum * 0.8)) bad(`after 3.7 s levels ${w2} and brightness ${f1(lit.lum)} -> ${f1(dark.lum)}`);
     else ok(`3.7 s in every lamp is out (${w2}), the room darker (${f1(lit.lum)} -> ${f1(dark.lum)})`);
     await g.evaluate(() => Module._bliss_light_wave_clear(500));

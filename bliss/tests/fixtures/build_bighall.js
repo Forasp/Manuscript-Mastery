@@ -6,8 +6,8 @@
 //
 // The big-room target (docs/decisions.md ▸ Regions): rooms of 2,000 sq ft (~186 m²) and more, several floors. This is
 // the perf scene for rendering INSIDE one awake room: a 19 × 10 m hall (190 m²), two floors (a
-// U-shaped gallery at 3.5 m), 3,000 books in 16 cover variants on 18 bookcases (books are the
-// cases' children: a scene has at most 256 roots), 60 lights — 40 candles that all ask for a
+// U-shaped gallery at 3.5 m), 3,000 bodies in 16 cover variants on 18 racks (bodies are the
+// racks' children: a scene has at most 256 roots), 60 lights — 40 candles that all ask for a
 // shadow, 8 hanging lamps that do too, 12 unshadowed wall spots — and the evening sun through
 // five tall windows, with light shafts. tests/e2e_bigroom.js measures it.
 //
@@ -32,7 +32,7 @@ const PROJECT = {
   lighting_model: 'advanced',
   // 24 cube shadows at 256² (37.7 MB), at most 4 redrawn a frame; 2048² cascades
   lighting: { shadow_lights: 24, cube_size: 256, cascade_size: 2048, shadow_updates: 4, shaft_steps: 24 },
-  camera: { near: 0.05, far: 300 },             // real metres: a shelf you stand beside is not cut away
+  camera: { near: 0.05, far: 300 },             // real metres: a rack you stand beside is not cut away
 };
 
 let seed = 20261126;
@@ -65,13 +65,13 @@ function hall() {
       ambient_r: 0.42, ambient_g: 0.36, ambient_b: 0.4, ground_r: 0.3, ground_g: 0.22, ground_b: 0.16, ambient: 0.13,
       fog_r: 0.22, fog_g: 0.16, fog_b: 0.13, fog_density: 0.012, fog_start: 3, exposure: 1.35, shafts: 1.4 } }),
     // the evening sun, low in the south-south-west: its beams cross the hall through the five
-    // windows and land on the gallery and the north shelves
+    // windows and land on the gallery and the north racks
     obj('Evening Sun', [0, 12, 12], { Light: { on: 1, intensity: 2.6, col_r: 1, col_g: 0.64, col_b: 0.38,
                                                 shadows: 1, shadow_distance: 40 } }, { rot: qyx(14, -19) }),
     ...parts('Hall', 'SM_HallShell', 3, [0, 0, 0]),
     ...parts('Gallery', 'SM_Gallery', 2, [0, 0, 0]),
   ];
-  // 18 BOOKCASES on the north wall — nine under the gallery, nine on it — 3,000 books
+  // 18 RACKS on the north wall — nine under the gallery, nine on it — 3,000 bodies
   let left = 3000, cases = 0;
   for (const [floor, y] of [['Ground', 0], ['Gallery', 3.5]]) {
     for (let i = 0; i < 9; i++, cases++) {

@@ -12,7 +12,7 @@ set(D "${SRC}/tests/fixtures/data_pack")
 execute_process(COMMAND "${SMOKE}" --data-pack "${OUT}"
                         "empty.json=${D}/empty.json" "items.json=${D}/items.json"
                         "rooms/a.json=${D}/rooms/a.json" "rooms/b.json=${D}/rooms/b.json"
-                        "1:book.json=${SRC}/tests/fixtures/data_pack2/book.json"
+                        "1:entry.json=${SRC}/tests/fixtures/data_pack2/entry.json"
                 RESULT_VARIABLE r OUTPUT_VARIABLE out ERROR_VARIABLE err)
 message("${out}${err}")
 # its own last line, not just an exit code (a smoke without the mode would run its default and pass)

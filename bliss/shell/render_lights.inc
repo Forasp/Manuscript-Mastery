@@ -64,7 +64,7 @@ static int g_light_count = 0;
 //   * (2026-11-28, docs/lighting.md ▸ No one-time hitches) and at most `shadow_work` caster
 //     faces: a map's cost is the casters its light reaches times its six faces, and the redraws
 //     a frame stop when the next would pass the budget (the first always goes, so a big one
-//     still gets its turn). Four lamps over a full shelf hall no longer redraw in one frame.
+//     still gets its turn). Four lamps over a full hall of racks no longer redraw in one frame.
 //     A mesh that finishes loading redraws only the maps whose light reaches it: its bounds are
 //     part of what each map was drawn from (hash_casters), so there is no blanket redraw.
 static int g_shadow_budget = 4;
@@ -74,7 +74,7 @@ static int g_shadow_work_last = 0;               // what the last build handed o
 // SMALL CASTERS (2026-11-28, docs/lighting.md ▸ Small props at scale): a caster whose bounding radius is under
 // g_small_caster metres casts into a lamp's cube only within g_small_reach metres of the lamp (and no sun
 // shadow: the shell's cull). 0 = off. The shell sets both from project.json lighting (setModel) and
-// culls with the same rule, so a book moving across the room redraws no lamp's cube it does not reach.
+// culls with the same rule, so a body moving across the room redraws no lamp's cube it does not reach.
 static float g_small_caster = 0.f;
 static float g_small_reach = 1.5f;
 static int g_casters_last = 0;                   // shadow casters the last build hashed (tests, the profiler)
@@ -179,7 +179,7 @@ static bool light_sphere_visible(const float* vp, const float* c, float r) {
 static void light_cache_carriers();   // cache_sprite_poses calls this (it rolls the pose cache)
 // SPELL AND MAGIC EFFECTS (render_fx.inc): a lamp guttering, and the flashes in the list
 static float fx_gutter(i32 e, double time_ms);
-static float fx_wave(const float* pos, double time_ms);   // the lamp wave (render_moment.inc)
+static float fx_wave(const float* pos, double time_ms);   // the light wave (render_moment.inc)
 static void fx_emit_flashes(const float* vp, double time_ms);
 static void fx_emit_glows(const float* vp, double time_ms);
 
@@ -244,7 +244,7 @@ BLISS_EXPORT float* bliss_render_lights(double time_ms) {
             float* o = g_lights + u32(g_light_count) * LIGHT_FLOATS;
             std::memset(o, 0, sizeof(float) * LIGHT_FLOATS);
             // reduced motion (the player's): a quarter of the depth, under half the speed; then a
-            // spell guttering it (render_fx.inc) and a lamp wave reaching it (render_moment.inc)
+            // spell guttering it (render_fx.inc) and a light wave reaching it (render_moment.inc)
             const float fl = light_flicker(e, float(L->flicker) / 1000.f * (g_reduced_motion ? 0.25f : 1.f),
                                            float(L->flicker_speed) / 1000.f * (g_reduced_motion ? 0.4f : 1.f), time_ms) *
                              fx_gutter(e, time_ms) *
@@ -339,7 +339,7 @@ BLISS_EXPORT float* bliss_render_lights(double time_ms) {
     // cheaply (its radius from the mesh's bounds): a SMALL one (under small_caster) only ever counts
     // within small_caster_reach of a lamp, so it goes into a coarse spatial grid, by its origin; any
     // other into a list every slot walks. Its hash and world sphere are made LAZILY, the first time a
-    // slot asks (memo by build), so a room of 50,000 books hashes only those near a shadowed lamp.
+    // slot asks (memo by build), so a room of 50,000 bodies hashes only those near a shadowed lamp.
     // The per-slot sum is a commutative add over the same casters as before: the same hashes.
     static u32* memo = nullptr;            // the build each instance's hash and sphere were made in
     static u16* cmd_of = nullptr;          // its draw command (mesh, material, bounds)

@@ -6,12 +6,12 @@
 The big-room target (2026-11-26): rooms are 2,000 sq ft or more (~186 m²), several floors
 with galleries and mezzanines. This is the perf scene the advanced model is measured against
 in one: a 19 × 10 m hall (190 m²), 7.5 m high, a U-shaped gallery deck at 3.5 m on columns,
-five tall windows in the south wall for the evening sun, eighteen bookcases (nine under the
-gallery, nine on it) and three book blanks for 3,000 books in 16 cover variants.
+five tall windows in the south wall for the evening sun, eighteen racks (nine under the
+gallery, nine on it) and three slab blanks for 3,000 small bodies in 16 cover variants.
 
 Every model is a glTF KIT PIECE compiled by tools/mesh_compiler.py exactly as /api/import_mesh
 compiles a drop (origin authored, size as authored), so the import path is exercised: the
-books and the bookcase carry *_LOD1 nodes, which come out as <part>_LOD1.bmesh; the candle's
+slabs and the rack carry *_LOD1 nodes, which come out as <part>_LOD1.bmesh; the candle's
 flame part is emissive-dominant, so it comes out not casting shadows.
 
 Writes tests/fixtures/projects/bighall/assets/. Deterministic: the same bytes every run.
@@ -173,7 +173,7 @@ def gallery():
         mat("Oak", (0.5, 0.36, 0.24), 0.7), mat("Brass", (0.86, 0.68, 0.38), 0.3, 1.0)]
 
 
-TIERS = [0.06, 0.52, 0.98, 1.44, 1.9]           # the tops of the five boards books stand on
+TIERS = [0.06, 0.52, 0.98, 1.44, 1.9]           # the tops of the five boards the slabs stand on
 
 
 def rack():
@@ -194,7 +194,7 @@ SPINE, PAPER = (0.0, 0.0, 1.0, 0.86), (0.0, 0.9, 1.0, 1.0)
 
 
 def slab(name, thick, tall, deep):
-    """a book standing on its tail, spine toward -Z, origin under the middle of its spine.
+    """a slab standing on its tail, spine toward -Z, origin under the middle of its spine.
     LOD0 (~70 triangles): two boards, the page block set in, a rounded spine. LOD1: a box."""
     c = 0.003                                         # board thickness
     boards = [uvmap(bx(-thick / 2, 0, -deep, -thick / 2 + c, tall, 0), SPINE),
@@ -313,7 +313,7 @@ def main():
                uv_scale=[3, 3])
     planks()[1].save(os.path.join(OUT, "oak_normal.png"))        # (base, NORMAL, mr, occ, em)
     patch_bmat("SM_HallShell-1", normal_map="oak_normal.png", uv_scale=[8, 8])
-    # THE COVERS: one material for every book blank, sixteen variants (MeshRenderer.variant)
+    # THE COVERS: one material for every slab blank, sixteen variants (MeshRenderer.variant)
     for k in range(16):
         cover(k).save(os.path.join(OUT, f"hall_face_{k}.png"))
     bmat("hall_faces", base_maps=[f"hall_face_{k}.png" for k in range(16)], roughness=0.75, wrap="clamp")

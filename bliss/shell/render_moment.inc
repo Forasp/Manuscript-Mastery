@@ -14,7 +14,7 @@
 //     particle_time 1 as ever; 0 freezes every particle where it is, emission included
 //   world_grade(key, value, ms); world_grade_reset(ms) eases every key home.
 //
-//   THE LAMP WAVE: every point and spot light (not the sun, not a flash) dims to `level` in a
+//   THE LIGHT WAVE: every point and spot light (not the sun, not a flash) dims to `level` in a
 //   wave over distance from a point: the lights `from_m` away or more go first, those `to_m` or
 //   nearer last, `duration_ms` apart, each fading over `fade_ms`. from_m > to_m runs far to
 //   near ("the lamps go out from the far rooms toward you"); from_m < to_m the other way.
@@ -57,7 +57,7 @@ static void grade_eval(double now) {
     }
 }
 
-// ---- the lamp wave ----
+// ---- the light wave ----
 struct LightWave { bool on = false; float o[3] = {}; float from_m = 0.f, to_m = 0.f, dur = 0.f, fade = 0.f, level = 0.f;
                    double t0 = -1.0; float back = 0.f; double back_t0 = -2.0; };
 static LightWave g_wave;

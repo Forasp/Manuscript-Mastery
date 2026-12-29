@@ -166,15 +166,15 @@ until the room wakes, when its contents rejoin the hash. A desync there is caugh
 not at the write. A deterministic write, such as a teleport into a sleeping room, is the same on
 every peer and changes nothing. A scene with no dormant room hashes exactly as before.
 
-`bliss_smoke --regions-perf` measures 11 rooms × 300 thin boxes packed on shelves: 3,300 rigid
-bodies, each with a mesh, on 110 shelves. Native, release build, three runs. These were measured
+`bliss_smoke --regions-perf` measures 11 regions × 300 thin boxes packed on racks: 3,300 rigid
+bodies, each with a mesh, on 110 racks. Native, release build, three runs. These were measured
 before the transform barrier and the awake-instance lists, which since stopped most passes
 walking a dormant room's objects at all (`docs/scale.md` ▸ Sleeping rooms cost nothing per
 object, measured on a larger scene; `--regions-perf` was not re-measured):
 
 | | sim tick | render list |
 |---|---:|---:|
-| all 11 rooms awake, every body asleep on its shelf | 8.5–9.2 ms | 0.045 ms |
+| all 11 rooms awake, every body asleep on its rack | 8.5–9.2 ms | 0.045 ms |
 | 10 rooms dormant, 1 occupied | 0.50–0.51 ms | 0.012 ms |
 | the occupied room alone in the scene | 0.39–0.41 ms | 0.004 ms |
 | **ten dormant rooms cost** | **≈ 0.11 ms** | **≈ 0.008 ms** |
@@ -224,7 +224,7 @@ for someone standing there. Two aids:
 
 ## Proof
 
-- **`bliss_smoke` ▸ "regions OK".** Three rooms 100 m apart, a shelf unit of 20 rigid bodies in
+- **`bliss_smoke` ▸ "regions OK".** Three rooms 100 m apart, a rack of 20 rigid bodies in
   each.
   - **Sleep mid-settle.** Room A goes dormant mid-settle with every body moving. Its hash is
     unchanged for 40 ticks while room B's stream matches a run where A never slept. Woken, A's

@@ -6,10 +6,10 @@
 // The bug: a level of many rooms carries a cover material per room (art's
 // <Blank>_covers_<room>.bmat), each with dozens of base / normal / ORM layers, and the player page
 // fetched every layer of every room at boot — ~1,500 requests at once. Edge refused most of them
-// (net::ERR_INSUFFICIENT_RESOURCES) and most books had no cover.
+// (net::ERR_INSUFFICIENT_RESOURCES) and most bodies had no cover.
 //
-// Here: a scratch project (bighall's book blank) with 10 rooms 250 m apart, each a Region with
-// 60 books on its own cover material of 60 variants x 3 maps (1,800 images), portals from each
+// Here: a scratch project (bighall's slab blank) with 10 rooms 250 m apart, each a Region with
+// 60 bodies on its own cover material of 60 variants x 3 maps (1,800 images), portals from each
 // room to the next, the occupant in room 0. Published, then booted in /game.html, and:
 //   1. boot: ZERO failed requests, no "failed to load" warning; only room 0's covers resident and
 //      room 1's (one portal away) prefetched; nothing of rooms 2..9 fetched; at most 6 in flight;
@@ -100,7 +100,7 @@ function scene() {
   try {
     execFileSync(process.env.PYTHON || 'python', [path.join(__dirname, 'fixtures', 'make_streaming_assets.py'),
       path.join(proj.dir, 'assets'), String(ROOMS), String(VARIANTS)], { stdio: 'inherit' });
-    // the props: a copy of the book blank per prop, under its own name, with its own material
+    // the props: a copy of the slab blank per prop, under its own name, with its own material
     const A = path.join(proj.dir, 'assets');
     for (let r = 0; r < ROOMS; r++) for (let k = 0; k < PROPS; k++) {
       fs.copyFileSync(path.join(A, 'SM_Slab_S.bmesh'), path.join(A, propName(r, k) + '.bmesh'));

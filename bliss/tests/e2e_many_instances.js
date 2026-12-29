@@ -1,20 +1,20 @@
 #!/usr/bin/env node
-// BOOKS AT SCALE (2026-11-28, docs/lighting.md ▸ Small props at scale): 50,000 books in one awake hall, Edge.
+// SMALL BODIES AT SCALE (2026-11-28, docs/lighting.md ▸ Small props at scale): 50,000 bodies in one awake hall, Edge.
 //
 //   BLISS_PORT=8312 node tests/e2e_many_instances.js [--out results.json] [--frames 40]
 //
-// The bighall fixture (3,000 books) opened in an editor booted for a 50,000-book project's caps, then
-// 47,000 more books added in tall double-sided stacks down the hall. Every book is a MeshRenderer of one
+// The bighall fixture (3,000 bodies) opened in an editor booted for a 50,000-body project's caps, then
+// 47,000 more bodies added in tall double-sided stacks down the hall. Every body is a MeshRenderer of one
 // of three meshes and one material, its look a variant. Measured from three views, with the frame's parts
 // timed (the C++ instance build, the light list, the renderer's JS, the GPU where Edge gives timestamps).
-//   1. instancing: 50,000 books draw in about as many draw calls as 3,000 (the count follows the
-//      meshes and materials, not the books);
-//   2. small casters (lighting.small_caster 0.3): the books leave the sun's cascades and every cube
+//   1. instancing: 50,000 bodies draw in about as many draw calls as 3,000 (the count follows the
+//      meshes and materials, not the bodies);
+//   2. small casters (lighting.small_caster 0.3): the bodies leave the sun's cascades and every cube
 //      map's far side; the shadow passes' instances fall by 90% or more; the light list counts them;
-//   3. the frame's CPU at 50,000 books stays within a sane bound (the renderer's JS under 25 ms here),
+//   3. the frame's CPU at 50,000 bodies stays within a sane bound (the renderer's JS under 25 ms here),
 //      and the numbers are printed and written for the docs;
 //   4. the occlusion probe (a measuring tool, docs/lighting.md ▸ Occlusion): down an aisle of stacks most
-//      of the books in view are hidden, and visibleOnly then draws just the seen ones;
+//      of the bodies in view are hidden, and visibleOnly then draws just the seen ones;
 //   5. no WebGPU error, no page error.
 'use strict';
 const fs = require('fs');
@@ -144,8 +144,8 @@ function orbit(eye, at) {
     const r50s = await measure('50,000 bodies, small casters 0.3', { small_caster: 0.3 });
     // 1. instancing
     const d3 = Math.max(...r3k.map(r => r.draws)), d50 = Math.max(...r50.map(r => r.draws));
-    // the levels of detail split a bucket in two (near books, far books) and the cascades add theirs: the
-    // count may grow a little, never with the books (16 times the instances here)
+    // the levels of detail split a bucket in two (near bodies, far bodies) and the cascades add theirs: the
+    // count may grow a little, never with the bodies (16 times the instances here)
     if (!(r50[0].instances >= 50000 && d50 <= 2 * d3 + 16)) bad(`draw calls: ${d3} at 3,000 bodies, ${d50} at ${r50[0].instances} instances`);
     else ok(`instancing: ${r50[0].instances} instances draw in at most ${d50} draw calls (${d3} at 3,000 bodies)`);
     // 2. small casters

@@ -263,7 +263,7 @@ BLISS_EXPORT int bliss_save_count() { return game::world_save_count(); }
 BLISS_EXPORT int bliss_save_import_status() { return g_import_status; }
 BLISS_EXPORT const char* bliss_save_import_error() { return g_import_error.c_str(); }
 BLISS_EXPORT int bliss_deserialize_status() { return game::world_deserialize_status(); }
-// any bytes into a slot, and a slot's bytes back (tools, tests: a save of the full house's size)
+// any bytes into a slot, and a slot's bytes back (tools, tests: a save of a large scene's size)
 static std::vector<u8> g_save_io;
 BLISS_EXPORT u8* bliss_save_io_buffer(int len) { if (len < 0 || len > int(SAVE_MAX_RAW)) return nullptr; g_save_io.assign(usize(len), 0); return g_save_io.data(); }
 BLISS_EXPORT int bliss_save_write_buffer(const char* slot, const char* label) {
@@ -441,7 +441,7 @@ int world_save_import_status() { return g_import_status; }
 static std::string g_import_offer_slot, g_import_offer_action;
 static bool g_import_taken = false;
 // (AN OFFER LASTS THE FRAME THAT MADE IT, and the key presses until the next: a game that stops offering -- its frame hook
-//  not run, a scene changed -- leaves none standing; fp-engine, folding this into round 21)
+//  not run, a scene changed -- leaves none standing; folded in later)
 static u64 g_import_offer_frame = ~u64(0);
 void world_save_import_offer(const char* slot, const char* action) {
     g_import_offer_slot = slot && save_slot_ok(slot) ? slot : "";

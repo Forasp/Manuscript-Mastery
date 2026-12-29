@@ -187,7 +187,7 @@ function audioStopEntity(e, fade) {
     if (fade > 0) audioFadeOut(src, fade); else audioKill(src);
   }
 }
-// A STOP WITH A TAIL: out of the books at once, only the sound ramps down.
+// A STOP WITH A TAIL: out of the accounting at once, only the sound ramps down.
 function audioFadeOut(src, fade) {
   const g = src.__gain;
   if (!g || !AUDIO.ctx) { audioKill(src); return; }
@@ -212,7 +212,7 @@ function audioRamp(param, v, secs) {
     else param.setValueAtTime(v, t);
   } catch (e) { param.value = v; }
 }
-// Take one voice out of the books, exactly once, and silence it (an explicit stop and
+// Take one voice out of the accounting, exactly once, and silence it (an explicit stop and
 // the onended it causes both lead here).
 function audioKill(src) {
   audioRetire(src);
@@ -372,7 +372,7 @@ function audioClip(name) {
 }
 // ---- STREAMED CLIPS (2026-12-08, the design ruling: stream the music) ------------------------------
 // A decoded clip is float PCM: a 64 s music stem is ~23 MB, a room's four stems and its beds
-// ~170-275 MB, the house's 4.5 GB. Music stems and long beds now STREAM: the cache keeps the
+// ~170-275 MB, a large scene's 4.5 GB. Music stems and long beds now STREAM: the cache keeps the
 // clip's Ogg Vorbis bytes (~0.7 MB) and its first second decoded (the HEAD, so a start costs
 // nothing it did not cost before), and a playing voice decodes the rest bit by bit with
 // WebCodecs (AudioDecoder) a few seconds ahead of the context clock, as short AudioBuffers
@@ -386,7 +386,7 @@ function audioClip(name) {
 // prefixes always streamed], "decoded": [name prefixes never streamed] }.
 // Loop points hold (an intro, then [loopStart, loopEnd] again and again: the decoder starts over
 // and drops what comes before loopStart). playbackRate is read when each piece is placed.
-// HEAD 2 s (2026-12-09, GH3's quiet first beds): a room change's texture uploads can hold the main thread past
+// HEAD 2 s (2026-12-09, quiet first beds): a room change's texture uploads can hold the main thread past
 // one second, and the voice must sound through it on what it has
 const STREAM_HEAD_S = 2.0, STREAM_AHEAD_S = 3.0, STREAM_PIECE_S = 0.5;
 AUDIO.streamStats = { clips: 0, voices: 0, pieces: 0, underruns: 0, headMs: [], fallback: 0 };
@@ -409,7 +409,7 @@ function audioStreamWanted(name, bytes) {
 }
 // Ogg pages -> packets. The first three are Vorbis' headers; length = the last page's granule
 // (the clip's true frame count: a decoder may hand back a few more at the end).
-// COMPACT (2026-12-13, GH3cdp: the live JS heap grew 167 -> 367 MB over a walk, the most of it audioOggParse's):
+// COMPACT (2026-12-13: the live JS heap grew 167 -> 367 MB over a walk, the most of it audioOggParse's):
 // the audio packets are ONE byte array (`data`, the page headers left out) and a table of where each starts
 // (`offs`, count + 1 entries; packet i is data[offs[i], offs[i+1])), not a Uint8Array per packet. A packet
 // over 254 bytes spans lacing segments, so most of them were copies, and a clip kept thousands of small arrays
@@ -642,7 +642,7 @@ AudioStreamVoice.prototype.place = function (arrs, last) {
   const rate = Math.max(0.25, this.playbackRate.value || 1);
   s.playbackRate.value = rate;
   s.connect(this.out);
-  // AN UNDERRUN RESYNCS (2026-12-09, GH3: the Vestibule's and the Long Stair's ruined beds measured 4-9 LU low).
+  // AN UNDERRUN RESYNCS (2026-12-09: two regions' ruined beds measured 4-9 LU low).
   // A piece placed after its time used to keep the old timeline: it and every piece after it were scheduled in
   // the past, so they all started at once, piled on each other, until the decoder caught up. Now a late piece
   // starts a moment from now and the timeline carries on from there: a short gap, never a pile-up.
@@ -710,8 +710,8 @@ AudioStreamVoice.prototype.finish = function () {
 const AUDIO_STREAMING = new Set();
 setInterval(() => { for (const v of Array.from(AUDIO_STREAMING)) { try { v.pump(); } catch (e) { v.failed = true; } } }, 250);
 
-// ---- STREAMED CLIPS OFF THE MAIN THREAD (2026-12-09, GH3b) ------------------------------------
-// GH3b measured the main-thread player above failing: the page's main thread stalls for seconds at boot
+// ---- STREAMED CLIPS OFF THE MAIN THREAD (2026-12-09) ------------------------------------
+// A measured walk found the main-thread player above failing: the page's main thread stalls for seconds at boot
 // and on a room change (texture uploads, the wasm's own work), and a player that decodes on a timer and
 // places AudioBuffers from the main thread cannot sound through that: 346 underruns over the walk, 146 s
 // of beds lost at boot alone, a room's first bed measuring up to 9 LU low. So, where the browser has
@@ -748,7 +748,7 @@ onmessage = ev => {
   }
 };
 // The pieces travel in a pool: each is copied into a buffer the worklet hands back once it has played it ({ free }).
-// (Fresh buffers per piece piled up in the worklet's scope, which almost never collects: GH3c's renderer grew
+// (Fresh buffers per piece piled up in the worklet's scope, which almost never collects: a walk's renderer grew
 // ~1.2 MB/s of streamed audio, 117,000 4-KB array buffers by minute 19.)
 const FREE = [], PIECE_CAP = 4096;
 function pooled(n) {
@@ -826,7 +826,7 @@ class BlissStream extends AudioWorkletProcessor {
     }
     this.lastF0 = f0;
     // THE FRAMES OF THIS QUANTUM on the voice's own timeline: from the context's frame in the quantum it starts in,
-    // then a quantum further each call. (2026-12-13, GH3cdp gaps 2: every gap was a hole that began exactly on the
+    // then a quantum further each call. (2026-12-13: every gap was a hole that began exactly on the
     // quantum boundary, 29-93 frames to a queued piece, 8 s queued and nothing dropped late, which is the same quantum
     // processed twice: the pieces it had played were gone the second time. Read off currentFrame, a repeated frame
     // replayed the timeline and a skipped one jumped it; counted, the voice plays on whole. The stop stays on the
@@ -933,7 +933,7 @@ AudioStreamWorkletVoice.prototype.finish = function () {
   const cb = this.onended;
   if (cb) setTimeout(() => cb(), 0);
 };
-// WHICH STREAMS GAP (diagnostic, 2026-12-13: a GH3cdp walk's 40 worklet underruns, two of them single voices of
+// WHICH STREAMS GAP (diagnostic, 2026-12-13: a walk's 40 worklet underruns, two of them single voices of
 // 9-12 quanta): each gap a worklet voice reported as it ended, [clip, ms of gap, seconds into the voice, page ms
 // (performance.now, the clock waitStats' `at` uses) when it began, then the worklet's queue as it began: pieces, first
 // piece's start less the play frame (-1: empty), frames queued past it, late pieces dropped, frames written, frames to
@@ -966,7 +966,7 @@ function audioStreamVoiceFor(ctx, clip) {
 
 // ---- THE CLIP CACHE HAS A BUDGET (2026-12-06, the long walk's renderer growth) ----------------------
 // A decoded clip is float PCM in the page (outside the JS heap): 384 KB a second, stereo at 48 kHz, so a
-// 64 s music stem is ~23 MB and the house's 688 clips ~4.5 GB. They were kept for the whole session, and a
+// 64 s music stem is ~23 MB and a large scene's 688 clips ~4.5 GB. They were kept for the whole session, and a
 // walk through every room left the renderer at ~5.6 GB. Now the cache holds at most AUDIO.clipBudget bytes
 // (window.BLISS_AUDIO_CLIP_MB, default 512 MB): past it, the clips used longest ago are let go, never one a
 // voice, a waiting line or a reverb slot is holding, nor one asked for in the last CLIP_KEEP_S seconds (the
@@ -992,8 +992,8 @@ function audioClipLearn(res, buf) {
   const enc = res / AUDIO.clipRatio, r = audioClipSize(buf) / enc;
   if (r > 1 && r < 200) AUDIO.clipRatio += (r - AUDIO.clipRatio) * 0.2;
 }
-// THE CLIP BUDGET: window.BLISS_AUDIO_CLIP_MB when set; otherwise 128 MB where music streams (2026-12-11, fp-memory
-// GH3d: a streamed clip holds ~1 MB, and 512 MB, sized for whole decoded music, let 164 of them sit to 210 MB with no
+// THE CLIP BUDGET: window.BLISS_AUDIO_CLIP_MB when set; otherwise 128 MB where music streams (2026-12-11:
+// a streamed clip holds ~1 MB, and 512 MB, sized for whole decoded music, let 164 of them sit to 210 MB with no
 // eviction) and 512 MB where it cannot (whole decoded stems). Read each time: project.json is not loaded at start.
 Object.defineProperty(AUDIO, 'clipBudget', { configurable: true, get() {
   const set = typeof window !== 'undefined' && +window.BLISS_AUDIO_CLIP_MB;
@@ -1320,7 +1320,7 @@ function audioDrainEvents() {
   Module._bliss_audio_events_clear();
 }
 
-// PLAY TO FIRST SOUND (2026-12-09, GH3's quiet first beds): every play that had to wait for its clip (a loop,
+// PLAY TO FIRST SOUND (2026-12-09, quiet first beds): every play that had to wait for its clip (a loop,
 // a voice line or a start group's member), from the request to the voice starting; the worst eight by name.
 // BlissDiag.mem carries it (audioCache.waits).
 AUDIO.waitStats = { n: 0, totalMs: 0, maxMs: 0, worst: [] };

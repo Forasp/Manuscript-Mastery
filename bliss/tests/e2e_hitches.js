@@ -6,7 +6,7 @@
 //
 // A published level of ROOMS rooms 250 m apart, no portals between them, so every visit is cold.
 // Each room is a Region with:
-//   - BOOKS books on its own cover material (VARIANTS variants x 3 maps of SIZE px);
+//   - BODIES bodies on its own cover material (VARIANTS variants x 3 maps of SIZE px);
 //   - PROPS props, each with its own mesh;
 //   - four shadowed lamps;
 //   - from room 1 on, a smoke emitter (the first particles anywhere).

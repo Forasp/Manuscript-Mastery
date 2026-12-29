@@ -75,8 +75,8 @@ SAFE_ROOM = re.compile(r"^[\w\-]{1,32}$")
 # stored-but-inert until the engine grows those systems)
 SAFE_PASSET = re.compile(
     r"^[\w\-. ]{1,128}\.(glb|gltf|bmesh|bmat|cpp|h|wav|ogg|mp3|png|jpg|jpeg|webp|avif|colliders\.json)$")
-# (2026-12-11, the editor-rooms test: the game's cover maps are .avif -- cover_<book>_normal.avif, _orm, _unid -- and a
-#  book's id runs to 43 characters, so a name was refused 400 as "bad" where it should have been served, or a missing one
+# (2026-12-11, the editor-rooms test: the game's cover maps are .avif -- cover_<id>_normal.avif, _orm, _unid -- and a
+#  body's id runs to 43 characters, so a name was refused 400 as "bad" where it should have been served, or a missing one
 #  answered 404. avif is served like the other images; a name may run to 128)
 # a project's own sprite, served read-only to the editor (GET /api/psprites/<name>.png?project=P)
 SAFE_SPRITE = re.compile(r"^[\w\-. ]{1,128}\.png$")
@@ -2513,7 +2513,7 @@ class BlissHandler(http.server.SimpleHTTPRequestHandler):
         if route == "/api/author":
             if not self._require_cap(CAP_PROJECT_WRITE):
                 return
-            # a whole house in one batch: the game's slice at 29k volumes is 136k ops, 33 MB
+            # a whole large scene in one batch: a game's slice at 29k bodies is 136k ops, 33 MB
             # as compact JSON (2026-11-30), so the batch may be as large as any body
             if len(self.body) > self.MAX_BODY:
                 return self._json({"ok": False, "error": "too large"}, 413)

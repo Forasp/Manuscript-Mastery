@@ -1,9 +1,9 @@
-// E2E (mm/integration2 cross-feature): COVER ARRAYS x ROOMS THAT SLEEP x PORTALS — texture streaming.
+// E2E (cross-feature): COVER ARRAYS x ROOMS THAT SLEEP x PORTALS — texture streaming.
 //
 // The game's round-4 boot fired ~1,500 cover-layer requests at once and Edge refused most of them
-// (net::ERR_INSUFFICIENT_RESOURCES): most book covers never loaded. This suite builds that shape in
+// (net::ERR_INSUFFICIENT_RESOURCES): most cover textures never loaded. This suite builds that shape in
 // a scratch copy of the `bighall` fixture project: ROOMS rooms, 250 m apart, each a Region with its
-// own cover material of LAYERS layers (ROOMS x LAYERS distinct cover images), books in every room,
+// own cover material of LAYERS layers (ROOMS x LAYERS distinct cover images), bodies in every room,
 // and portal doors room i -> room i+1. Then, in the player shell (game.html), waiting on conditions:
 //
 //   1. boot: ZERO failed requests (no network failure, no HTTP error, no "layers failed to load"),

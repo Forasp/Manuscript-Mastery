@@ -54,9 +54,9 @@ static float fx_flash_env(LightFlash& f, double time_ms) {
     return (1.f - u) * (1.f - u);                      // a quick fall, a long tail
 }
 
-// ---- glows (2026-12-13, the director's FP playtest FP-5/7: "a point light glowing inside the shelf") -------------
-// A STEADY presentation light, at a point or riding an object, on until the game turns it off: the shelf a held book
-// goes home to, glowing warm inside its compartment. Eased in and out over fade seconds (a light that pops reads as a
+// ---- glows (2026-12-13, a playtest: "a point light glowing inside the rack") -------------
+// A STEADY presentation light, at a point or riding an object, on until the game turns it off: the rack slot a held body
+// goes home to, glowing warm inside it. Eased in and out over fade seconds (a light that pops reads as a
 // fault). Presentation only, never hashed; no shadow; a handle per glow (the game keeps it and turns it off).
 struct LightGlow {
     i32 ent = -1;                 // rides this object (-1: a fixed point)

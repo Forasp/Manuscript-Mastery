@@ -17,8 +17,8 @@
 //      file and another game's save are refused with a reason;
 //   6. the player's UI scale grows a button's rect and its text, and changes neither the tick
 //      hash nor the world's save;
-//   7. THE SIZE: a library-sized house (BLISS_SAVES_ROOMS x BOOKS, default 32 x 1250), fresh and
-//      with every book moved, raw and as a save file; and, given BLISS_SAVE_SAMPLES (paths of
+//   7. THE SIZE: a large scene (BLISS_SAVES_REGIONS x BODIES, default 32 x 1250 bodies), fresh and
+//      with every body moved, raw and as a save file; and, given BLISS_SAVE_SAMPLES (paths of
 //      world_serialize dumps from the real game), what those pack to.
 
 namespace {
@@ -235,7 +235,7 @@ static int saves_test() {
         std::printf("saves: the UI scale grows the UI 1.5x (clamped to 0.5..3); the save and the tick hash do not move\n");
     }
 
-    // ---- 7. the size at a library's scale ----
+    // ---- 7. the size at a large scene's scale ----
     {
         scene_new("Dense scene");
         std::vector<i32> bodies;
@@ -267,7 +267,7 @@ static int saves_test() {
         }
         g_entities.update_world();
         measure("every body moved");
-        // the real game's saves, dumped from Edge (world_serialize at the 41k-object house)
+        // the real game's saves, dumped from Edge (world_serialize at a 41k-object scene)
         if (const char* samples = std::getenv("BLISS_SAVE_SAMPLES")) {
             std::string list = samples;
             for (usize a = 0; a < list.size();) {

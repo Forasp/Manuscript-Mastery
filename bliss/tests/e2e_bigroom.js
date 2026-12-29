@@ -3,8 +3,8 @@
 //
 //   BLISS_PORT=8312 BLISS_CHROMIUM=<edge> node tests/e2e_bigroom.js [--out results.json] [--frames 120]
 //
-// Opens tests/fixtures/projects/bighall (a 190 m² two-floor hall: 3,000 books in 16 cover
-// variants on 18 bookcases, 60 lights, the evening sun through five windows with light shafts)
+// Opens tests/fixtures/projects/bighall (a 190 m² two-floor hall: 3,000 bodies in 16 cover
+// variants on 18 racks, 60 lights, the evening sun through five windows with light shafts)
 // in the editor on the advanced model, and from four viewpoints records what a frame costs and
 // what it drew, with per-instance culling and levels of detail ON and then OFF (everything in
 // every pass, level 0 — the renderer before this branch) on the same frames.
@@ -12,7 +12,7 @@
 // It proves, not just measures:
 //   1. the project's big-room settings reach the engine (24 shadow slots, 4 updates a frame);
 //   2. the importer's levels of detail are loaded but not listed as assets;
-//   3. culling: looking at the windows draws a fraction of the books; LOD: most books far
+//   3. culling: looking at the windows draws a fraction of the bodies; LOD: most bodies far
 //      from the eye draw level 1; the shadow passes draw far fewer instances than before;
 //   4. the sun's cascades fit the room (fewer cascade passes, the room's radius reported);
 //   5. a still hall redraws no cube shadow once every slot has had its turn, and never more
@@ -206,7 +206,7 @@ async function openProject(page, name, sceneTitle) {
                               ['cube shadows 512', { cube_size: 512 }]]) {
       const r = await measure(arg('bview', 'hall'), 'after', cfg); r.tag = tag; breakdown.push(r); line(tag, r);
     }
-    // 100 LIGHTS: forty more candles, every one asking for a shadow — on the low south shelves
+    // 100 LIGHTS: forty more candles, every one asking for a shadow — on the low south racks
     // and the gallery's ends
     await page.evaluate(() => {
       const ops = [];

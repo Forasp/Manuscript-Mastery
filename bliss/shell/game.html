@@ -2236,7 +2236,7 @@ const uiFontCache = {};            // a UiText's font family by node, cleared wi
 // every label that actually changes; when it moves, the cache is dropped whole.
 // Cheap: it moves only when text does, not per frame.
 let uiTextRev = -1;
-// THE UI'S STRINGS, MADE ONCE (fp-memory, 2026-12-13: renderBlissUI was 2.5 GB of the garbage walk's 18.3 GB: a
+// THE UI'S STRINGS, MADE ONCE (2026-12-13: renderBlissUI was 2.5 GB of the garbage walk's 18.3 GB: a
 // closure, colour strings and a font string per node per frame, two DOMMatrix per turned node). The same text as before,
 // kept by value: a colour by its four bytes-and-alpha, a font by weight, size and family. Each cache empties itself past
 // 4096 entries (an animated alpha or size makes many).
@@ -2964,7 +2964,7 @@ document.addEventListener('pointerlockerror', () => {
 // beside it does not.
 function readStructureQuiet() {
   // (2026-11-28, the boot profile: this used to read every object's name, parent and kind into
-  // arrays — three engine calls and a string per object, 54k objects in the house — and nothing in
+  // arrays — three engine calls and a string per object, 54k objects in a large scene — and nothing in
   // the player shell read the names or parents. What frames a selection asks the engine for its
   // few objects instead: isMeshObject.)
   COUNT = Module._bliss_high_index();
@@ -2990,7 +2990,7 @@ function readStructure() {
 }
 // draw-list mesh slots are DATA-TABLE indices of mesh names — map to GL ids
 let tableMeshCache = {};
-// A TABLE STRING, WITHOUT A NEW STRING EACH CALL (fp-memory, 2026-12-13: the garbage walk 20261213-1225 sampled 18.3 GB
+// A TABLE STRING, WITHOUT A NEW STRING EACH CALL (2026-12-13: the garbage walk 20261213-1225 sampled 18.3 GB
 // allocated over a 20 min walk, ~15 MB/s; tableStr and its callers' inlined copies — sendMeshBounds, render, drawRanges,
 // meshTexDrawn — about 4-5 GB of it, a fresh UTF-8 decode per draw command per frame). The decoded string is kept per
 // index with the bytes it came from: a call compares those bytes in the heap (no allocation) and decodes only when they
@@ -3396,7 +3396,7 @@ function saveImport(slot) {
   document.body.appendChild(input);
   input.click();
 }
-// THE IMPORT OFFERED (world_save_import_offer; game core, 2026-12-11): while the game offers an import (its title, its
+// THE IMPORT OFFERED (world_save_import_offer; 2026-12-11): while the game offers an import (its title, its
 // pause card), a TRUSTED press of the offered action's key opens the file picker here, in the press -- a browser opens a
 // picker only inside one -- and the press goes no further (the game hears world_save_import_taken instead). The key is the
 // project's own binding (project.json "actions", or the player's override): the engine's table is the project's only once
@@ -4217,7 +4217,7 @@ function gfxFrame(now) {
   if (Math.abs(next - GFX.cur) >= 0.04 || (next !== GFX.cur && (next === GFX.scale || next === GFX.dynMin))) {
     GFX.cur = next; resize();
     // a resize makes a new set of render targets and lets the old go only once the GPU is done with it: 1.5 s before
-    // the next step, not 0.5 (fp-memory GH3f: 5 sets alive at the GPU process's peak, ~850 resizes in the walk)
+    // the next step, not 0.5 (a measured walk: 5 sets alive at the GPU process's peak, ~850 resizes in the walk)
     GFX.nextEval = now + 1500;
   }
 }
@@ -4389,7 +4389,7 @@ function streamWants() {
   return out;
 }
 // THE BIGGEST ON SCREEN FIRST (2026-12-18): within a priority, the asset queue takes meshes by this, the lowest first: how
-// many of its own radii away its nearest use is (about how small it looks). A wall before the books on its shelves.
+// many of its own radii away its nearest use is (about how small it looks). A wall before the small bodies on its racks.
 // A mesh the index does not size (an older publish) counts as 1 m; a reach under 5 cm as 5 cm.
 function meshOrder(name, units) {
   const info = STREAM.idx && STREAM.idx.mesh_info && STREAM.idx.mesh_info[name];
@@ -4490,7 +4490,7 @@ const matImages = def => ['base', 'normal', 'orm', 'emissive'].flatMap(k => [def
 // Called from the frame loop: every STREAM.every ms, what the rooms want now. A room that has just
 // become drawn (a door walked through) has its assets asked for at the front of the queue; one that
 // has just come within a portal, behind them. The clips follow the same rooms (bliss_audio.js).
-// ONE MATERIAL AHEAD (FP-12, 2026-12-13; render_stream.inc ▸ world_material_prefetch / _ready / _published): this
+// ONE MATERIAL AHEAD (2026-12-13; render_stream.inc ▸ world_material_prefetch / _ready / _published): this
 // page streams (so "ready" means its maps are in), the names it can fetch (the published index's materials, or a
 // single-file page's embedded ones), and each frame which of the names the game asked about have landed
 // (BlissWebGPU.materialReady). A few names a frame; the list read again only when it changes.
@@ -4669,7 +4669,7 @@ const MESHTEX = { idle: window.BLISS_MESH_TEX_IDLE_MS !== undefined ? +window.BL
                   stats: { released: 0, releasedBytes: 0, reloaded: 0, reshared: 0, budgetReleased: 0 }, hooked: false };
 STREAM.meshTex = MESHTEX;
 const meshTexOn = () => MESHTEX.idle > 0 && GL.backend === 'webgpu' && typeof BlissWebGPU !== 'undefined' && !!BlissWebGPU.releaseMeshTexture;
-// (fp-memory, 2026-12-13: meshTexDrawn was 0.9 GB of the garbage walk: a [name, ...lods] array per drawn mesh per
+// (2026-12-13: meshTexDrawn was 0.9 GB of the garbage walk: a [name, ...lods] array per drawn mesh per
 // frame, and a fractional time boxed into the Map at every set; whole milliseconds stay small integers, no allocation)
 function meshTexUse1(n, now, prio) {
   MESHTEX.used.set(n, now);
@@ -4766,7 +4766,7 @@ function streamPrefetchRooms() {
 // No frames while the boot assets load: the start scene is in the engine already (so its rooms
 // can be ordered first), but the sim starts exactly as before — at tick 0, once it is all here.
 let BOOT_HOLD = false;
-// THE GAME'S FIRST SCREEN COVERS THE WORLD (game/player.h player_register_boot_cover_fn; the lead, 2026-12-10: the director waited
+// THE GAME'S FIRST SCREEN COVERS THE WORLD (game/player.h player_register_boot_cover_fn; 2026-12-10: a player waited
 // on a black screen while the title waited for the world it covers). Frames start under it once the start scene is built,
 // its rooms' first assets are asked for and the fonts are in (bootCover); the rest of the assets and the lighting's
 // pipelines finish behind it. The loading screen stays until the cover says it is on screen (bliss_boot_cover() 2), so
@@ -4966,7 +4966,7 @@ function bootEngine(idx) {
       if (gfxSkip(now)) { requestAnimationFrame(loop); return; }           // the graphics settings' frame cap
       // room-by-room assets: what the drawn rooms and their neighbours want now. Paced to 4 a second
       // while the session is busy (a joiner loading or catching up, a host sending a package): after
-      // a reload every page re-streamed the house at once, and that work held up the package's
+      // a reload every page re-streamed the scene at once, and that work held up the package's
       // chunks and the replay (rejoins 10-28 s). The drawn room still comes first, at that pace.
       if (!(NETS && NETS.busy) || now - STREAM_PACED >= 250) { STREAM_PACED = now; streamTick(now); }
       materialSync();        // which asked-for materials are in (world_material_ready)
@@ -5001,7 +5001,7 @@ function bootEngine(idx) {
       pollEnvironment();
       // A JOINER CATCHING UP DRAWS 4 FRAMES A SECOND (2026-11-30): it is replaying the host's past and
       // cannot play yet, so the frame's time goes to catch-up ticks (bliss_frame: up to 45 ms while
-      // far behind). On a loaded machine drawing the house each frame left ~4 ticks a frame for the
+      // far behind). On a loaded machine drawing the scene each frame left ~4 ticks a frame for the
       // replay while the host added ~20 a second: 18-33 s to catch up.
       const catching = NETS && NETS.phase === 'catching-up';
       if (!catching || now - CATCHUP_DRAWN >= 250) {

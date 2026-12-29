@@ -3,7 +3,7 @@
 //   node tests/net_flow_control.js
 //
 // A DataChannel keeps what it has not sent yet in its own buffer, and Chromium CLOSES a channel
-// whose buffer passes 16 MB. A house's join package is megabytes and grows with the house, and the
+// whose buffer passes 16 MB. A large scene's join package is megabytes and grows with the scene, and the
 // live stream (every other player's packets, relayed by the host) keeps coming while it goes out.
 // shell/bliss_net.js sends everything for one joiner through one ordered queue, handing the channel
 // at most SEND_HIGH at a time (docs/networking.md ▸ Flow control). This drives BlissNet with a fake

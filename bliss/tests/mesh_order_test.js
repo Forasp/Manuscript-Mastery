@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // THE BIGGEST ON SCREEN FIRST (shell/game.html > meshOrder and streamRequest, shell/rhi_lighting.js > the asset queue,
 // tools/publish_project.js > mesh_info, tools/export_static.js > a room's big things first; Node only, no GPU):
-// within a priority the meshes nearest in their own radii are fetched first, a wall before the books on its shelves.
+// within a priority the meshes nearest in their own radii are fetched first, a wall before the bodies on its racks.
 //   node bliss/tests/mesh_order_test.js [--shell <a folder with another game.html and rhi_lighting.js>]
 'use strict';
 const fs = require('fs');
@@ -50,7 +50,7 @@ const make = new Function('fetch', 'meshInfo', `
   P.streamRequest('body', 1, 0, P.meshOrder('body', 1.2));                  // asked for first...
   P.streamRequest('unsized', 1, 0, P.meshOrder('unsized', 6));
   P.streamRequest('rack', 1, 0, P.meshOrder('rack', 3));
-  P.streamRequest('wall', 1, 0, P.meshOrder('wall', 6));            // 1.5 radii; the shelf 2, the book 10
+  P.streamRequest('wall', 1, 0, P.meshOrder('wall', 6));            // 1.5 radii; the rack 2, the body 10
   await tick();
   line.slice(0, 8).forEach(x => x.land()); await tick();
   const order = line.slice(8).map(x => x.url.replace('.bmesh', ''));

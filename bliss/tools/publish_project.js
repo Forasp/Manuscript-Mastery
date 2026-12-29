@@ -26,7 +26,7 @@ const REPO = path.join(__dirname, '..');
 // leave the project's tree exactly as it found it, so the .bsb is written only into `out`.
 // onScene(M, id): called with each scene loaded in the engine, before the next one replaces it
 // (tools/export_static.js reads which room uses which asset).
-// COPY ONLY WHAT CHANGED (2026-11-28: at the 18k-volume house a publish spent 5 of its 9.4 s copying
+// COPY ONLY WHAT CHANGED (2026-11-28: at an 18k-body scene a publish spent 5 of its 9.4 s copying
 // ~800 MB of models and maps that had not changed). A file whose published copy has the same size
 // and the same modification time is left alone; a copy made is stamped with its source's time, so
 // the next publish can tell. An edited, replaced or new file always copies.

@@ -1,7 +1,7 @@
 // What a sleeping room costs IN WEBASSEMBLY (docs/regions.md ▸ Cost): `bliss_smoke --regions-perf`'s
 // scene, built through the op protocol in bliss.js under node — the engine the browser runs.
-// Eleven library rooms of 300 books (rigid bodies with meshes) 60 m apart; the tick and the
-// render list with every room awake (books asleep), with ten dormant and one occupied, and with
+// Eleven rooms of 300 small bodies (rigid bodies with meshes) 60 m apart; the tick and the
+// render list with every room awake (bodies asleep), with ten dormant and one occupied, and with
 // the occupied room alone.
 //
 //   node tests/region_perf.js [--engine build/web/bliss.js] [--rooms 11]

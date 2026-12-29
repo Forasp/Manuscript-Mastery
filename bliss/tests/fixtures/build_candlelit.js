@@ -70,7 +70,7 @@ function lampRoom() {
       obj('Rune ' + (i + 1), p, mesh('crate', 'rune', { vis_scale: 0.5 }), { parent: '$runes' })),
     obj('Brass Orb', [2.5, 0.6, 2.5], mesh('crate', 'brass', { vis_scale: 0.6 })),
     obj('Iron-bound Chest', [-2.5, 0.7, 2], mesh('lit_crate', null, { vis_scale: 0.7 })),   // its imported material
-    // VARIANTS: four books, one mesh, one material (covers), one draw bucket — a cover each
+    // VARIANTS: four bodies, one mesh, one material (covers), one draw bucket — a cover each
     obj('Slabs', [0.5, 0, 6], null, { as: '$slabs' }),
     ...[0, 1, 2, 3].map(k => obj('Slab ' + (k + 1), [k * 0.7, 0.3, 0],
         mesh('crate', 'faces', { vis_scale: 0.3, variant: k }), { parent: '$slabs' })),
@@ -122,7 +122,7 @@ function plain() {
 // west wall has ONE opening; an Atmosphere whose keys put the window light low in the west at
 // dusk (so a beam crosses the room and lands on the brass plate), steep from the north at noon
 // (no beam: the wall takes it), and nowhere at night. Dust motes hang in the room so the beam
-// shows in the air; a candle smokes, wisps curl over a cursed book, soot, a dust patch, a tea
+// shows in the air; a candle smokes, wisps curl over a prop, soot, a dust patch, a tea
 // stain and a fallen page lie on the floor.
 const akey = (name, time, season, o) => obj(name, [0, 0, 0], { AtmosphereKey: { time, season, ...o } }, { parent: '$atmo' });
 function windowRoom() {

@@ -1,11 +1,11 @@
 # Physics residency: only occupied rooms keep their physics
 
-Status: built: store and load, boot without the whole house, the snapshot, saves, the
+Status: built: store and load, boot without every region resident, the snapshot, saves, the
 records out of the wasm heap on the web, the project.json key (`bliss_smoke --residency`, ctest
 `residency`). Next: the load hitch measured in Edge, the 4-peer soak, the game side.
 
-## Measured on the re-cut house (2026-12-02)
-A game build: 118,599 objects, 32 rooms. natively, the keeper alone, 93 ticks at 30 Hz.
+## Measured on a large project's scene (2026-12-02)
+A large project's scene, measured in a game's build: 118,599 objects, 32 regions. Natively, the player alone, 93 ticks at 30 Hz.
 
 | | residency off (today's caps) | residency on (the caps below) |
 |---|---:|---:|
@@ -25,8 +25,8 @@ The rest of the 206 MB:
 - game pools 7;
 - lockstep 4.
 
-### In Edge, the published re-cut game (2026-12-02)
-Headless Edge on a mid-to-high-end laptop GPU, `?gfxbench=0`, the keeper alone, teleported through the 10 busiest rooms.
+### In Edge, the same large project's scene published (2026-12-02)
+Headless Edge on a mid-to-high-end laptop GPU, `?gfxbench=0`, the player alone, teleported through the 10 busiest regions.
 The game side is not residency-aware yet: no `phys_resident`, no reconcile pass.
 
 | | residency off (sim 512) | residency on (sim 256, the caps below) |
@@ -62,13 +62,13 @@ bodies. The physics budgets are physics' awake set (4877ac2).
 - When a player enters a stored room, its physics is **loaded** on the tick the room wakes, at the boundary,
   before physics runs.
   - Prefetch: a room whose portal a player stands in (`region_will_wake`, the doorway rule texture streaming
-    already uses) may load one tick early. That's round 3.
+    already uses) may load one tick early. That's stage 3.
 - **At most 4 rooms, one per player,** in the steady state. Plus, transiently, a room inside its grace and a
   prefetched doorway. The pools are sized for that (caps, below).
 - **Decided from sim state only:** occupancy at the boundary, the grace counter (sim ticks), the region's
   attach order. Never stream state, memory pressure, frame time or which room a peer draws. Every peer stores
   and loads the same rooms on the same tick.
-- **Five occupied rooms** (4 players and a thrown book, or a doorway): there is no hard limit at run time. All
+- **Five occupied rooms** (4 players and a thrown body, or a doorway): there is no hard limit at run time. All
   of them are resident. The caps carry a margin, and a load that does not fit says so by name and leaves that
   room stored and dormant, deterministically on every peer. The caps make that unreachable in play.
 
@@ -110,7 +110,7 @@ bodies. The physics budgets are physics' awake set (4877ac2).
   - A residency-on run is not hash-equal to a residency-off run. **Residency off changes nothing** (every pin
     holds).
 
-## Boot: never the whole house in the pools
+## Boot: never every region in the pools
 With residency on, a scene load attaches physics components only for rooms that start resident. Every other
 room's physics goes straight into its record as the .bsb is read:
 - the state is built as an attach builds it (zeroes, field defaults, `on_attach`, each field set with its
@@ -127,7 +127,7 @@ occupant starts in. The rest load on their first occupied tick.
   tick its first player arrives, under the fade.
 - **No doorway prefetch:** a load measures 0.5–1.1 ms in Edge, well inside the fade. Prefetch would only
   move that millisecond.
-- **What crosses** is carried, bagged or thrown books, Novel, and a player mid-portal. Ownership moves at the
+- **What crosses** is carried, bagged or thrown bodies, and a player mid-portal. Ownership moves at the
   portal tick (`residency_transfers`, at the boundary, on ticks the tree's structure changed):
   - a live physics object now under a **stored** room joins that room's record (detached, parked);
   - a stored object now under another room leaves its record: into the new room's record if that one is
@@ -145,7 +145,7 @@ occupant starts in. The rest load on their first occupied tick.
 
 ## Saves and joins
 - **Save:** the stored records travel with the save, each as itself (their bytes are small: 21 MB raw for
-  the whole house, about 140 B a collider and 504 B a body, far less deflated). Stored rooms stay stored on
+  the 118,599-object test scene, about 140 B a collider and 504 B a body, far less deflated). Stored rooms stay stored on
   load. The live set is rebuilt from occupancy at the loaded tick.
 - **Snapshot and join package:** every stored record and its digest, plus the resident set, the grace
   counters and pool order. A joiner holds exactly what the host holds at the join tick. We
@@ -155,10 +155,10 @@ occupant starts in. The rest load on their first occupied tick.
 ## Caps
 - `physics_bodies`, `physics_solver_colliders` and `physics_pairs`: the awake budget (physics 4877ac2).
 - `physics_colliders` (the query world) and the `colliders` pool cap: the resident set, 4 rooms plus a
-  doorway each plus a margin. On the re-cut house that's the 8 largest rooms' 14,601 colliders, so 16,384.
+  doorway each plus a margin. On the 118,599-object test scene that's the 8 largest regions' 14,601 colliders, so 16,384.
 - The `RigidBody` pool: `colliders` today. It gets its own cap, sized at the 8 largest rooms' 9,797 bodies,
   so 12,288.
-- Target heaps.sim ≤ 256 MB on the re-cut house (the breakdown estimates about 216).
+- Target heaps.sim ≤ 256 MB on the 118,599-object test scene (the breakdown estimates about 216).
 
 ## API
 - project.json `"residency": { "physics": true, "grace_ticks": 90 }`: the shells apply it before the first
@@ -181,12 +181,12 @@ occupant starts in. The rest load on their first occupied tick.
   `bliss_physics_stored_regions()`, `bliss_residency_stat(k)`: stores, loads, bytes stored, the last load's cost.
 - `RegionEvent` gains nothing. A game that cares asks `world_region_resident(region)`.
 
-## Rounds
+## Stages
 1. **Store and load,** native: the record writer and reader, attach-restore, park, the grace, the boundary
    decision. The test: a room stored and loaded 100 times with every byte back; two players in a room and one
    leaves (no store); the last leaves (stored after the grace); re-entry within the grace (no reload); hashes
    identical between two residency-on runs, and one of them through a snapshot round-trip.
-2. **Boot without the whole house** (load-time records), the caps lowered, the snapshot and save carrying
+2. **Boot without every region resident** (load-time records), the caps lowered, the snapshot and save carrying
    records, heaps.sim measured.
 3. **The web store** (the bytes outside the wasm heap), the doorway prefetch, the load hitch measured.
 4. **The 4-peer soak** (`soak_coop.js --mode residency`), with the game side (its

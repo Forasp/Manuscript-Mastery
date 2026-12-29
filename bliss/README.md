@@ -172,7 +172,7 @@ docs/           the architecture and subsystem references
 | Projects | Everything a game declares: actions, caps, heaps, camera, models, its own fonts (`"fonts"`, used by `UiText.font` and rich text) | docs/project-json.md |
 | Shipping | `tools/export_static.js`: a project as a static web bundle (few packed files, gzip decoded in the page) for any static or self-hosted web server, with a size report; `tests/static_boot.js` boots it from a plain static server in Edge | docs/shipping.md |
 
-## House rules (short version)
+## Ground rules (short version)
 
 1. Every allocation goes through a named heap. Raw `malloc` is banned.
 2. Sim code uses `fp`/`Vec3fp` only. If you typed `float` in the sim, stop.

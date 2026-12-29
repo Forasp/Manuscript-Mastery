@@ -14,8 +14,8 @@
 //   * J2 drops in WHILE B IS DORMANT: it arrives with B asleep and B's clock where it stopped
 //   * the host's cat ("Pet": a Follower of the host, moved by the fixture's TestPet) walks to the
 //     host by game code; every peer, J2 included, has it in the same place
-//   * the host carries a book A -> B: B wakes (its clock carries on from the same value), A
-//     sleeps, the book now belongs to B on every peer, the CAT comes through beside the host;
+//   * the host carries a body A -> B: B wakes (its clock carries on from the same value), A
+//     sleeps, the body now belongs to B on every peer, the CAT comes through beside the host;
 //     the host's reverb crossfades to B's
 //   * at every step every peer has the same tick hashes, and the desync tripwire stays silent
 //
@@ -27,7 +27,7 @@ const { BASE } = require('./lib/env.js');
 const { login } = require('./lib/login.js');
 const { cloneProject } = require('./lib/scratch_project.js');
 
-// ---- the library scene, authored as a designer would save it -------------------------------
+// ---- the dense scene, authored as a designer would save it -------------------------------
 function denseScene() {
   const out = [];
   let serial = 0;
@@ -253,7 +253,7 @@ function denseScene() {
   if (Math.abs(Math.hypot(cx0, cz0) - 1200) > 2) fail(`the cat stopped at ${cats[0]}, not 1.2 m from the host`);
   ok(`the host's cat walked to it (game code) and sits at (${cats[0]}) on all three pages, J2 included`);
 
-  // ---- the host carries the book A -> B (a game command with a carried object) ----------------
+  // ---- the host carries the body A -> B (a game command with a carried object) ----------------
   const moves0 = await H.evaluate(() => AUDIO.roomMoves || 0);
   await H.evaluate(([e, d, b]) => Module._bliss_cmd_game(250, e, d, b, 0, 0), [id['Avatar 0'], id['Door A to B'], id['Body']]);
   await roomsAre(all, R, '011', 'the host went A -> B with the body');

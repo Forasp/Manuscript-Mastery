@@ -386,7 +386,7 @@ const BlissLighting = (() => {
       return s * 0.25;
     }
     ` + SUN_VIS + /* wgsl */`
-    // SHADOW ACNE (2026-12-07, the Keeper's bed): the receiver is moved off its surface before the lookup, along the
+    // SHADOW ACNE (2026-12-07, a bed mesh): the receiver is moved off its surface before the lookup, along the
     // FACE's own normal (gn: the triangle's, from the position's screen derivatives), not the interpolated one (ng).
     // On a low-poly rounded surface lit at a slant the two disagree by many degrees, and offsetting along the smooth
     // normal pushed whole triangles' samples back into the neighbouring faces' depth: dark wedges along the triangle
@@ -486,7 +486,7 @@ const BlissLighting = (() => {
         // THE FRAME'S SIGN (2026-12-07, art's bed facets): this frame is det × (grad u, grad v) with det = ng · (dp1 × dp2),
         // positive only where screen y runs UP. WGSL's dpdy runs down (line ~787 knows: cross(dpdy, dpdx)), so with ng
         // toward the eye det < 0 and T, B came out negated: every normal map's tangent-plane tilt inverted (median 7.6°,
-        // p90 42° off Blender's decode on the Keeper's bed). Negated back (F.shd2.y 1; 0: the old sign, for a diagnostic).
+        // p90 42° off Blender's decode on that bed mesh). Negated back (F.shd2.y 1; 0: the old sign, for a diagnostic).
         let tsg = select(1.0, -1.0, F.shd2.y > 0.5);
         let p2 = cross(dp2, ng); let p1 = cross(ng, dp1);
         let T = (p2 * du1.x + p1 * du2.x) * tsg;
@@ -644,7 +644,7 @@ const BlissLighting = (() => {
         lit += rad;
       }
       // AMBIENT OCCLUSION (2026-11-28, docs/lighting.md ▸ Ambient occlusion): the ambient and the bounce fill
-      // are occluded (a book in its bay, a shelf's underside), never the lamps, never below the room's floor
+      // are occluded (a body in its bay, a rack's underside), never the lamps, never below the room's floor
       let aoS = select(1.0, textureSampleLevel(aoT, smp, i.pos.xy * F.screen.zw, 0.0).r, F.ao.w > 0.5);
       let hemi = occA(mix(F.ambGround.rgb, F.ambSky.rgb, n.y * 0.5 + 0.5), aoS);
       let fillO = fill * aoS;
@@ -656,7 +656,7 @@ const BlissLighting = (() => {
       let nv = max(dot(n, v), 1e-3);
       let rv = reflect(-v, n);
       // ...and, for a metal, the lamps' light on the room around it, which it mirrors: a share of the
-      // light arriving here stands in for the lit walls and shelves (a dielectric's dim reflection of
+      // light arriving here stands in for the lit walls and racks (a dielectric's dim reflection of
       // them would only grey its colour, so it keeps the ambient alone)
       let envS = occA(mix(mix(F.ambGround.rgb, F.ambSky.rgb, rv.y * 0.5 + 0.5), (F.ambGround.rgb + F.ambSky.rgb) * 0.5, rough * rough), aoS) + fillO + lit * (0.3 * metal);
       // a dielectric keeps the ambient specular it always had (its colours stay as authored); the
@@ -1531,7 +1531,7 @@ const BlissLighting = (() => {
         primitive: { topology: 'triangle-list', cullMode: 'none' },
         depthStencil: { format: 'depth24plus', depthWriteEnabled: true, depthCompare: 'less' },
         multisample: { count: 4 } });
-      // ...its depth alone, for the DEPTH PREPASS (FP-13, 2026-12-13: the director's hands looked see-through; the prepass skipped
+      // ...its depth alone, for the DEPTH PREPASS (2026-12-13: the player's hands looked see-through; the prepass skipped
       // skinned chains, so the AO and the other screen-space passes read the floor's depth through the hands), and the
       // scene pass's twin of meshPipeLE that then loads that depth (the same vertex stage, so the same depths)
       RP(p => { A.preDepthPipeSkin = p; }, {
@@ -1664,7 +1664,7 @@ const BlissLighting = (() => {
     if (cfg.texture_budget_mb !== undefined) ST.budget = Math.max(0, +cfg.texture_budget_mb || 0) * 1048576;
     ST.detailCap = cfg.detail_cap > 0 ? +cfg.detail_cap : 0;
     try { const q = /[?&]detailcap=(\d+)/.exec(location.search || ''); if (q) ST.detailCap = +q[1]; } catch (e) {}
-    // ?texbudget=MB overrides it for one run (the lead's budget A/B, 2026-12-13)
+    // ?texbudget=MB overrides it for one run (a budget A/B, 2026-12-13)
     try { const q = /[?&]texbudget=(\d+)/.exec(location.search || ''); if (q) ST.budget = Math.max(0, +q[1]) * 1048576; } catch (e) {}
     // THE PIXEL PATH (▸ decodeImage): lighting.image_pixels (true; false = every map an ImageBitmap, as before)
     if (cfg.image_pixels !== undefined) PIX.on = !!cfg.image_pixels;
@@ -1675,7 +1675,7 @@ const BlissLighting = (() => {
     if (cfg.decode_worker !== undefined && !cfg.decode_worker) WK.on = false;
     // THE UPLOAD THROTTLE (rhi_webgpu ▸ the upload throttle): lighting.upload_held_mb (96) decoded maps waiting for
     // their copy before the fetch queue pauses, lighting.upload_transient_mb (64) full-size copies in flight
-    // THE IN-FLIGHT UPLOAD BUDGET, ONE SWITCH (the lead, 2026-12-13: the GPU peak follows a room change's upload burst):
+    // THE IN-FLIGHT UPLOAD BUDGET, ONE SWITCH (2026-12-13: the GPU peak follows a room change's upload burst):
     // lighting.upload_budget_mb B (or ?uploadmb=B, for an A/B) sets both: B of copies in flight (transient) and 1.5 B of
     // decoded maps waiting for one (held). Unset: rhi_webgpu's own (128 / 192) or the two settings above. Boot is
     // unchanged (setBootFocus lifts the transient cap until the first view is textured).
@@ -1917,7 +1917,7 @@ const BlissLighting = (() => {
   function meshBindGroup(m) {
     const key = m.tex || null;
     if (m.advBG && m.advTex === key) return m.advBG;
-    // two shared "textured?" flag buffers, and one bind group for every untextured mesh (2026-12-11, fp-memory GH3f: a
+    // two shared "textured?" flag buffers, and one bind group for every untextured mesh (2026-12-11: a
     // 16-byte buffer per mesh was a 64 KB D3D12 resource each)
     if (!key && A.meshBGNone) { m.advBG = A.meshBGNone; m.advTex = null; return m.advBG; }
     const fk = key ? 'flagOne' : 'flagZero';
@@ -1935,7 +1935,7 @@ const BlissLighting = (() => {
   function resize(w, h) {
     const dev = A.dev;
     // the old size's targets go once the frames that drew into them are done; before, each set waited
-    // for GC (fp-memory GH3e: dynamic resolution resized 850 times in the walk, 6.6 GB collected undestroyed)
+    // for GC (a measured walk: dynamic resolution resized 850 times in the walk, 6.6 GB collected undestroyed)
     const dead = [A.sceneMS, A.depthMS, A.scene, A.shaftT, A.bloomA, A.bloomB].filter(Boolean);
     if (dead.length) dev.queue.onSubmittedWorkDone().then(() => { for (const t of dead) t.destroy(); });
     A.w = w; A.h = h;
@@ -2034,7 +2034,7 @@ const BlissLighting = (() => {
       const n = cnt[L]; if (!n) continue;
       cullReserve(n);
       const F = A.cullF, t = T[L]; let w = A.cw * INST_FLOATS;
-      // runs of consecutive instances (a shelf of books in one bucket) go in one copy
+      // runs of consecutive instances (a rack of bodies in one bucket) go in one copy
       for (let j = 0; j < n;) {
         const a = t[j]; let j2 = j + 1;
         while (j2 < n && t[j2] === t[j2 - 1] + 1) j2++;
@@ -2578,10 +2578,10 @@ const BlissLighting = (() => {
       su[32] = nBeam; su[33] = su[34] = su[35] = 0;
       dev.queue.writeBuffer(A.depthUB, 0, su);
     };
-    // ---- AMBIENT OCCLUSION (▸ Ambient occlusion): the opaque view's depth first (skinned meshes too, FP-13:
+    // ---- AMBIENT OCCLUSION (▸ Ambient occlusion): the opaque view's depth first (skinned meshes too, 2026-12-13:
     // without them the hands took the AO of what is behind them), the half-resolution AO from it, blurred; the scene pass then loads that
     // depth and tests less-equal, so each pixel is shaded once ----
-    // ...and THE DEPTH PREPASS on its own (▸ Depth prepass): in a dense view (a wall of books, overdrawn many
+    // ...and THE DEPTH PREPASS on its own (▸ Depth prepass): in a dense view (a wall of small bodies, overdrawn many
     // times) shading each pixel once saves more than the extra geometry pass costs
     let nPre = 0; for (let j = 3; j < viewR.length; j += 4) nPre += viewR[j];
     const preOn = aoOn || (!!(A.glassDepthPipe && A.meshPipeLE) && (CFG.prepass === 1 || (CFG.prepass === 2 && nPre >= CFG.prepassAuto)));
@@ -2595,7 +2595,7 @@ const BlissLighting = (() => {
       for (let j = 0; j < viewR.length; j += 4) {
         const c = viewR[j], chain = A.chains[c], base = chain[0], m = chain[viewR[j + 1]] || base, n = viewR[j + 3];
         if (!base || !base.vb || base.pendingUpload) continue;
-        // a skinned chain (the hands) writes its depth too (FP-13): its own pipeline, the palettes, the joints' stream
+        // a skinned chain (the hands) writes its depth too (2026-12-13): its own pipeline, the palettes, the joints' stream
         const sk = !!m.skinVB;
         if (sk && !(A.preDepthPipeSkin && A.meshPipeSkinLE)) continue;
         if (sk !== skinOn) {
@@ -3425,8 +3425,8 @@ const BlissLighting = (() => {
   const decode = (kind, r) => kind === 'json' ? r.json() : kind === 'buffer' ? r.arrayBuffer() : decodeImage(r);
   // AN IMAGE IS DECODED FROM ITS BYTES, NOT FROM A BLOB (2026-12-06, the long walk's texture refusals).
   // r.blob() registers every body in the browser process's blob store, and a Blob weighs almost nothing
-  // in the page's JS heap, so the collector never hurried to let them go: on a long walk through the
-  // house the browser process grew ~0.75 MB/s to ~2.3 GB, the store's in-memory limit (a Playwright or
+  // in the page's JS heap, so the collector never hurried to let them go: on a long walk through a
+  // large scene the browser process grew ~0.75 MB/s to ~2.3 GB, the store's in-memory limit (a Playwright or
   // incognito profile has no disk to spill to), and from then on EVERY fetch failed (net::ERR_FAILED,
   // "Failed to fetch") — 650+ maps dropped after their retries. A probe of 1.5 MB fetches showed it in 8 s
   // (1,394 fetches, then all failed); the same 4,000 fetches through ImageDecoder stayed at 155 MB.
@@ -3443,7 +3443,7 @@ const BlissLighting = (() => {
     if (!p) decTypes.set(type, p = ImageDecoder.isTypeSupported(type).catch(() => false));
     return p;
   };
-  // THE PIXEL PATH (2026-12-11, fp-memory GH3d: the GPU process stood 300-400 MB over its median at every room
+  // THE PIXEL PATH (2026-12-11: the GPU process stood 300-400 MB over its median at every room
   // entry, with Skia's GPU resources and the transfer cache 130-190 MB each, though our own copies in flight stayed
   // under 80 MB). An ImageBitmap made from the decoder's frame is a GPU-side image of its own in the GPU process,
   // copied into the texture and let go of later than we let go of it. A map is now the decoder's frame copied out
@@ -3452,10 +3452,10 @@ const BlissLighting = (() => {
   // premultiplying: a normal map is data). A browser whose VideoFrame.copyTo cannot give RGBA (or a file type
   // ImageDecoder does not read) keeps the ImageBitmap; PIX counts both.
   // A JPEG's 4:2:0 frame goes as its Y, U, V planes (rhi_webgpu ▸ putYuv makes it RGB on the GPU, the chroma
-  // filtered as the ImageBitmap path did; GH3e: copyTo's RGBA took the nearest chroma sample, up to 47 apart at
+  // filtered as the ImageBitmap path did; a probe: copyTo's RGBA took the nearest chroma sample, up to 47 apart at
   // colour edges). Only a full-range BT.601 frame (a JFIF JPEG's); any other goes as RGBA bytes. PIX.yuv counts these.
   const PIX = { on: true, yuvOn: true, jpeg: 'yuv', pixels: 0, yuv: 0, bitmaps: 0, fallback: 0, yuvOther: '' };
-  // THE COPY BUFFERS, REUSED (2026-12-12, fp-memory, 797d1def walk: with 24 fetches and 12 decodes the page's JS heap stood
+  // THE COPY BUFFERS, REUSED (2026-12-12, a 797d1def walk: with 24 fetches and 12 decodes the page's JS heap stood
   // 526 -> 814 MB at the renderer's peak, every decode a fresh 1.5-5 MB copy, garbage faster than the collector took it). A
   // map's bytes (copyTo's RGBA or planes) go back to a pool when its image is closed, and the next map of the same size
   // takes them: rhi_webgpu ▸ putImage / putYuv write them with queue.writeTexture (copied at the call) before closeImg,
@@ -3582,7 +3582,7 @@ self.onmessage = async ev => {
     if (m.kind === 'rgba') { PIX.pixels++; return held(pixelImage(m.data, m.w, m.h, wkGive)); }
     PIX.bitmaps++; return held(m.bmp);
   }
-  // a BT.601 4:2:0 frame: a JPEG's (full range) or a lossy WebP's (limited range: GH3f, 776 of the maps; the probe had
+  // a BT.601 4:2:0 frame: a JPEG's (full range) or a lossy WebP's (limited range: 776 of the maps; the probe had
   // sampled only lossless ones, so these still took copyTo's nearest chroma)
   const yuvFrame = image => {
     if (image.format !== 'I420') return false;
@@ -3690,7 +3690,7 @@ self.onmessage = async ev => {
     if (!GATE.timer) GATE.timer = setTimeout(() => { GATE.timer = 0; tqPump(); }, 100);
     return true;
   }
-  // BOOT ORDER (2026-12-11, the lead after GH3e: 215 boot maps took until 41 s, p50 31 s). Three stages from the first
+  // BOOT ORDER (2026-12-11: 215 boot maps took until 41 s, p50 31 s). Three stages from the first
   // streamed frame: 0 until every material on screen has its BASE MAP on the GPU ("first view"; 2026-12-16: all its maps
   // until then, which now come after the whole room's base maps), 1 until every material of the drawn rooms is in whole
   // ("start room"), 2 after. Before stage 2 nothing for the rooms a portal away is fetched, neither their maps
@@ -3782,7 +3782,7 @@ self.onmessage = async ev => {
       let freed = false;
       if (it.prio <= 0) { it.urgent = true; URG.active++; }
       const free = () => { if (!freed) { freed = true; Q.active--; if (it.urgent) urgentDone(); tqPump(Q); } };
-      // THE NETWORK'S ORDER TOO (2026-12-12, fp-memory: texture_fetches 24): a page's fetch() is High priority in Chrome, so
+      // THE NETWORK'S ORDER TOO (2026-12-12: texture_fetches 24): a page's fetch() is High priority in Chrome, so
       // more maps in flight than the 6 connections a host gets queued AHEAD of the asset queue's meshes, and the first
       // view and start room came later (2.7 -> 3.3 s, 3.5 -> 5.7 s). An on-screen map (prio -1) and every asset stay
       // High; the rest of the maps are Low, so the browser hands a free connection to what the screen needs first.
@@ -4035,7 +4035,7 @@ self.onmessage = async ev => {
     return now - e.coarseSince >= 10000 ? up : cur;
   }
   // DETAIL RESIDENCY (design ruling, 2026-12-10: "normal and roughness maps can be mipped as well based on distance"). The
-  // normal and orm maps of a material (2 of its 3 maps; GH3b: most of a room's near gigabyte) have tiers of their
+  // normal and orm maps of a material (2 of its 3 maps; a walk: most of a room's near gigabyte) have tiers of their
   // own: whole within lighting.mip_detail_near (2.5 m), where surface detail shows; 512 texels within
   // mip_detail_mid (3 x near); 256 beyond; never finer than the material's own tier. The base colour and emissive
   // keep the material's tier. Up early, down late, as tierFor. A change of the detail tier alone reloads only
@@ -4122,7 +4122,7 @@ self.onmessage = async ev => {
         // POP-IN: a cold material wanted on screen or in an awake room (prio <= 0), until its maps are in
         if (cold && prio <= 0) {
           popIn(performance.now() - t0, boot, prio < 0);
-          // WHERE IT WENT (2026-12-11, GH3g: play p95 1.6 s): the slowest map's queue wait (asked -> fetch begun: the six
+          // WHERE IT WENT (2026-12-11: play p95 1.6 s): the slowest map's queue wait (asked -> fetch begun: the six
           // in flight, the fetch gate), its fetch (-> headers), its body and decode (-> decoded); a material is "in" once
           // its maps are decoded (their copies to the GPU come after, in the upload queue)
           if (!boot && items.length) {
@@ -4168,7 +4168,7 @@ self.onmessage = async ev => {
       const tier = tierFor(e, d, now);
       const dtier = detailTierFor(e, d, tier, now);
       e.dist = d;
-      // WARM POP-IN (2026-12-11, the lead): a material loading or in at priority >= 1 (a room a portal away) that is now
+      // WARM POP-IN (2026-12-11): a material loading or in at priority >= 1 (a room a portal away) that is now
       // wanted here: the time until it is in (0 when it already was) — the room walked into after its portal's prefetch
       if (ST.bootDone && prio <= 0 && e.prio >= 1 && e.prio !== Infinity && e.state !== 'cold') {
         if (e.state === 'resident') popWarm(0); else if (!e.warmT0) e.warmT0 = now;
@@ -4204,7 +4204,7 @@ self.onmessage = async ev => {
     bootScan(now, onScreen, drawn);
     for (const e of MS.values())
       if (e.state !== 'cold' && !e.pinned && now - e.lastWanted > ST.releaseMs) msRelease(e);
-    // THE BUDGET, AS SOON AS IT IS CROSSED (2026-12-11, GH3d: once a second let a room's landing maps stand 16 %
+    // THE BUDGET, AS SOON AS IT IS CROSSED (2026-12-11: once a second let a room's landing maps stand 16 %
     // over it, 1184 MB at boot): every scan while over, once a second otherwise (the floors' lifting)
     if (ST.budget > 0 && (now - ST.lastBudget > 1000 || BlissWebGPU.texBytes() + meshTexBytes() > ST.budget)) { ST.lastBudget = now; budgetPass(now); }
     tqPump();
@@ -4234,7 +4234,7 @@ self.onmessage = async ev => {
       e.floor = 2; ST.tierChanges++; ST.evicted++;                      // held there until near, or room again
       msLoad(e, e.prio, 2, true, 2);
     }
-    // NEAR, LAST (2026-12-09, GH3b: a room's near tier alone held ~1 GB of 1024-texel kit maps, and the budget
+    // NEAR, LAST (2026-12-09: a room's near tier alone held ~1 GB of 1024-texel kit maps, and the budget
     // stood 50 % over with nothing it was allowed to touch). Still over: the NEAR materials step down ONE tier
     // (whole -> 512 texels), farthest first; only the top mip goes, so what is a few metres off barely
     // changes. A near floor holds until there is room again (under 85 % of the budget), not merely until
@@ -4262,7 +4262,7 @@ self.onmessage = async ev => {
              evicted: ST.evicted, tierChanges: ST.tierChanges, meshEvictPasses: ST.meshEvicted, nearDropped: ST.nearDropped || 0 };
   }
   // what is fetched, queued and resident — for tests and the editor
-  // POP-IN, BOOT AND PLAY APART (2026-12-11, the lead: p95 under 0.5 s and max under 3 s after the first frame, boot
+  // POP-IN, BOOT AND PLAY APART (2026-12-11, the target: p95 under 0.5 s and max under 3 s after the first frame, boot
   // reported separately). BOOT: a load begun before the texture queue first ran empty after streaming started
   // (ST.bootDone, stream()); PLAY: every later one. The top-level figures are play's.
   // POP.screen (2026-12-11): play's pop-in of the materials that were ON SCREEN when asked for (prio -1), what the player

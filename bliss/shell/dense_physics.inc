@@ -451,7 +451,7 @@ static const char* parked_check() {
         }
         g_comps.set_field(u32(T_REGION), r2, 0, 1000);                        // awake again
         if (store) {
-            // A REGION PUT BACK IS WHAT A JOINER BUILDS (late-join's point 1): from the tick it was put back,
+            // A REGION PUT BACK IS WHAT A JOINER BUILDS (a late-join finding): from the tick it was put back,
             // this world and one restored from its snapshot (a fresh build of every pool and of the query
             // world) must run on to the same hash
             const int n = bliss_snapshot_write();
@@ -497,7 +497,7 @@ static const char* parked_check() {
     return nullptr;
 }
 
-// A DROP MID-YANK (2026-12-03, late-join's drop probe: a body let go ten frames after it was grabbed off a
+// A DROP MID-YANK (2026-12-03, a late-join drop probe: a body let go ten frames after it was grabbed off a
 // heap flew 33 m and under the floor). A 250 g body resting on the floor is held at a point 1.3 m above it
 // with the game's spring; two ticks into the pull (when the spring has it moving fast) it is let go. It must
 // leave with no more than the hand's speed and a metre a second, and land within half a metre of where it
@@ -592,7 +592,7 @@ static const char* built_stamp_check() {
     return nullptr;
 }
 
-// ANY OLD OVERLAP, NO FASTER THAN 1 M/S (RbConfig::depen_max, 2026-12-04, late-join's set-down trace: a letter
+// ANY OLD OVERLAP, NO FASTER THAN 1 M/S (RbConfig::depen_max, 2026-12-04, a late-join set-down trace: a letter
 // set down into a neighbour flung both 19 m into the next region). Three pairs, each a body put 25 mm into another
 // that lies on the floor: one set down onto it from above, both awake (never asleep: no RB_OVERLAP_SLOW); one
 // teleported down into a sleeper (world_teleport: awake, no RB_OVERLAP_SLOW); one put 30 mm into it from the side,
@@ -667,7 +667,7 @@ static const char* depen_cap_check() {
 // region 0 and walks to region 1; the body is teleported after it (lag ticks later: 0, the same tick, or long enough
 // for region 0 to be stored with the body still in it), held a few ticks there, then let go. It must fall where it
 // was let go, in region 1, never go back to region 0.
-// A PUSHED BODY MOVES (round 41: a body in a resident, awake region given 3.35 m/s, then 6.63 by
+// A PUSHED BODY MOVES (2026-12-06: a body in a resident, awake region given 3.35 m/s, then 6.63 by
 // hand, moved 0.00 m in 15 ticks and never slept). Two regions, residency on, a row of bodies asleep in region 1;
 // `cycles` times the player leaves region 1 until it is stored and comes back until it is loaded again; then,
 // `after` ticks later, the middle body is pushed as the game pushes (velocity plus the push, and a wake).
@@ -753,7 +753,7 @@ static const char* push_check_one(int cycles, int after, bool restore, bool verb
     if (fp_length(Vec3fp{ p1.x - p0.x, fp_zero, p1.z - p0.z }) < fp::from_ratio(2, 10)) return "a body pushed at 3 m/s did not move";
     return nullptr;
 }
-// SLOTTED BODIES STAY FROZEN (2026-12-06, round 41: a toppled rack's six bodies came up mode SLOTTED but not frozen
+// SLOTTED BODIES STAY FROZEN (2026-12-06: a toppled rack's six bodies came up mode SLOTTED but not frozen
 // and slid 0.3 m down the tilted rack). Two regions, residency on; in region 1 four bodies frozen 0.3 m above a board
 // tilted 25 degrees (thawed, any one falls). `how`: 0 frozen live, the region then stored and loaded; 1 frozen while
 // the region is stored (into its record), then loaded; 2 frozen live, a snapshot written, the region stored, the snapshot
@@ -1039,7 +1039,7 @@ static const char* push_check() {
     game::world_residency_set(false, 8);
     return nullptr;
 }
-// AN ISLAND BIGGER THAN THE SETTLE BUDGET takes turns inside (round 41): a tower of ten bodies,
+// AN ISLAND BIGGER THAN THE SETTLE BUDGET takes turns inside (2026-12-06): a tower of ten bodies,
 // all awake, the budget 3; the top (last-index) one is pushed at 3 m/s and must move (a deferred body keeps
 // its velocity and stands still: deferred for good, it would look exactly like the stuck pushed body).
 // HELD: a body held 2 m off as well, its own island first every tick (a held body's wait is the highest);
@@ -1121,7 +1121,7 @@ static const char* island_turns_check(bool verbose) {
         }
     return nullptr;
 }
-// MORE BODIES TO STEP THAN physics_bodies (round 41 suspect): ten bodies apart on the floor, all
+// MORE BODIES TO STEP THAN physics_bodies (a suspect, 2026-12-06): ten bodies apart on the floor, all
 // awake, the solver's body budget lowered to 4; the last one is pushed at 3 m/s. It must move.
 static const char* body_cap_check(bool verbose) {
     using namespace game;

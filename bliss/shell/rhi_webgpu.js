@@ -212,7 +212,7 @@ const BlissWebGPU = (() => {
   function generateMips(tex, w, h, levels) {
     blitPipe();
     const enc = S.device.createCommandEncoder();
-    // one view per level, each the destination of one blit and the source of the next (GH3d: views per upload halved)
+    // one view per level, each the destination of one blit and the source of the next (views per upload halved)
     let dst = tex.createView({ baseMipLevel: 0, mipLevelCount: 1 });
     for (let level = 1; level < levels; level++) {
       const src = dst;
@@ -234,13 +234,13 @@ const BlissWebGPU = (() => {
   // jobs for at most UQ.frameMs of each frame (at least one, so the queue always moves), and while
   // no frame is drawing (the boot's loading screen) a timer runs them in UQ.idleMs slices,
   // yielding between them.
-  // ?uploadmb=N (2026-12-13, the lead's --cdp A/B of the in-flight burst): the transient cap in MB, over the project's
+  // ?uploadmb=N (2026-12-13, a --cdp A/B of the in-flight burst): the transient cap in MB, over the project's
   // lighting.upload_transient_mb (setUploadCaps leaves it be); absent, nothing changes
   const UQ_Q = (m => m ? Math.max(8, +m[1]) : 0)(typeof location !== 'undefined' && /[?&]uploadmb=(\d+)(&|$)/.exec(location.search));
   const UQ = { jobs: [], head: 0, frameMs: 3, idleMs: 8, timer: 0, lastFrame: 0, transient: 0,
-               transientMax: (UQ_Q || 128) << 20, heldMax: 192 << 20,   // loosened 2026-12-11 (GH3d: the GPU peak was not the burst; pop-in is the cost)
+               transientMax: (UQ_Q || 128) << 20, heldMax: 192 << 20,   // loosened 2026-12-11 (the GPU peak was not the burst; pop-in is the cost)
                stats: { done: 0, maxFrameJobs: 0, maxFrameMs: 0, idleSlices: 0, transientPeak: 0, transientWaits: 0 } };
-  // AN IMAGE IS LET GO OF ONCE IT IS ON THE GPU (2026-12-06, the re-cut house's texture refusals): every
+  // AN IMAGE IS LET GO OF ONCE IT IS ON THE GPU (2026-12-06, a re-cut large scene's texture refusals): every
   // mesh texture and material map arrives as an ImageBitmap that is copied into a GPU texture once and
   // never read again, but was left for the collector, so thousands of decoded images (some 4-16 MB each)
   // stayed alive in the page and the GPU process at once. Closed after the copy, or when the copy is
@@ -254,7 +254,7 @@ const BlissWebGPU = (() => {
     if (h) { HELD.map.delete(x); HELD.bytes -= h.b; if (HELD.onRelease) HELD.onRelease(); }
     try { if (x && typeof x.close === 'function') x.close(); } catch (e) {}
   };
-  // THE UPLOAD THROTTLE (2026-12-10, fp-memory GH3c): a room's arrival had ~450 MB more in the GPU process at
+  // THE UPLOAD THROTTLE (2026-12-10): a room's arrival had ~450 MB more in the GPU process at
   // its peak than at the median, the burst of its maps landing at once. Two things are bounded now:
   //   HELD: material images decoded and waiting for their copy (rhi_lighting's fetch queue starts no new
   //         fetch while they pass UQ.heldMax; see trackImage);
@@ -292,15 +292,15 @@ const BlissWebGPU = (() => {
     else if (isPixels(img)) S.device.queue.writeTexture(dst, img.data, { bytesPerRow: w * 4, rowsPerImage: h }, [w, h, 1]);
     else S.device.queue.copyExternalImageToTexture({ source: img }, dst, [w, h, 1]);
   }
-  // JPEG MAPS AS THE DECODER'S PLANES (2026-12-11, fp-memory GH3e: copyTo's RGBA took each pixel's chroma from the
+  // JPEG MAPS AS THE DECODER'S PLANES (2026-12-11: copyTo's RGBA took each pixel's chroma from the
   // nearest sample, the ImageBitmap path filtered it; at colour edges the two were up to 47 apart in R and B). A
   // 4:2:0 frame comes as its own Y, U and V planes ({ width, height, yuv: { data, layout, cw, ch } }: 1.5 bytes a
   // pixel, not 4) and is made RGB here, on the GPU, into level 0 of the map: the chroma upsampled 9:3:3:1 (libyuv's
   // bilinear 2x filter), then the JPEG matrix (full-range BT.601) in libyuv's integers. YUV.mode is for the probe
   // (tools/diag/pixpath_probe.js): bit 0 takes the nearest chroma sample, bit 1 the matrix in floats, bit 2 the filtered
   // chroma unrounded (with the float matrix), bit 3 libjpeg's own rounding and matrix (its h2v2 fancy upsampling).
-  // THE DEFAULT, mode 4 (bilinear chroma unrounded, the matrix in floats): the lead's bar is no byte more than 2 apart from
-  // the ImageBitmap path on any file and mean |diff| <= 0.25 a file; GH3f's probe: mode 4 within 1 on all 12 JPEGs, mean
+  // THE DEFAULT, mode 4 (bilinear chroma unrounded, the matrix in floats): the bar is no byte more than 2 apart from
+  // the ImageBitmap path on any file and mean |diff| <= 0.25 a file; a probe: mode 4 within 1 on all 12 JPEGs, mean
   // 0.016 (mode 2: max 2, 0.154). A limited-range frame (lossy WebP) adds bit 4 (img.yuv.limited).
   const YUV = { mode: 4, n: 0 };
   const WGSL_YUV = WGSL_POST_VS + /* wgsl */`
@@ -578,7 +578,7 @@ const BlissWebGPU = (() => {
     for (let i = 0; i < n; i++) { out.set(f.subarray(i * 6, i * 6 + 6), i * 8); }
     return out;
   }
-  // ONE "textured?" FLAG BUFFER EACH WAY, SHARED (2026-12-11, fp-memory GH3f): a 16-byte uniform buffer per mesh was a
+  // ONE "textured?" FLAG BUFFER EACH WAY, SHARED (2026-12-11): a 16-byte uniform buffer per mesh was a
   // D3D12 placed resource of its own, 64 KB each (~900 meshes: ~57 MB for 14 KB). Two buffers serve every mesh, and a
   // mesh with no texture of its own shares one bind group.
   function flagUB(on) {
@@ -605,7 +605,7 @@ const BlissWebGPU = (() => {
     for (let l = 0; l < t.mipLevelCount; l++) { b += w * h * 4; w = Math.max(1, w >> 1); h = Math.max(1, h >> 1); }
     return b * t.depthOrArrayLayers;
   }
-  // SHARED MESH TEXTURES (2026-12-08, the web memory audit): 641 of the house's 875 streamed meshes
+  // SHARED MESH TEXTURES (2026-12-08, the web memory audit): 641 of a large scene's 875 streamed meshes
   // carry a texture byte-identical to another mesh's (the kit's trim sheets and atlases: the walls,
   // floors and furniture of a set share one), and each landed as its own GPU copy, ~850 MB of
   // duplicates at worst. The shell names a texture by its bytes (game.html ▸ bmeshTexture: .key);
@@ -686,7 +686,7 @@ const BlissWebGPU = (() => {
   }
   // skin (optional, docs/animation.md): { jw: joints + weights, 8 bytes a vertex; skel; F } from
   // BlissLighting.readSkin. The advanced model skins it; every other path draws the bind pose.
-  // GEOMETRY IN SHARED SLABS (2026-12-11, fp-memory GH3f): a vertex and an index buffer per mesh were each a D3D12
+  // GEOMETRY IN SHARED SLABS (2026-12-11): a vertex and an index buffer per mesh were each a D3D12
   // placed resource, 64 KB at least (913 index buffers held 4.4 MB and took 57 MB; vertex 50 MB took 92). A mesh small
   // enough now takes a range of a shared 8 MB slab (vertex) or 4 MB (index), at a 4-byte aligned offset (m.vbo, m.ibo);
   // a big one keeps a buffer of its own. Meshes are never freed (their geometry stays for good), so a slab only fills.
@@ -879,7 +879,7 @@ const BlissWebGPU = (() => {
     }
     return mat;
   }
-  // ITS MAPS ARE IN (FP-12, 2026-12-13; world_material_ready): every map the last setMaterial was given has landed
+  // ITS MAPS ARE IN (2026-12-13; world_material_ready): every map the last setMaterial was given has landed
   // (or failed for good). A material whose .bmat names no maps is in as soon as it is defined; one defined without
   // its maps yet (rhi_lighting's lazy load: its colours first) is not.
   const MAP_KEYS = ['base', 'normal', 'orm', 'emissive'];
@@ -1147,9 +1147,9 @@ const BlissWebGPU = (() => {
     return slot;
   }
 
-  // THE SIMPLE MODEL'S TARGETS, MADE WHEN IT DRAWS (2026-12-11, fp-memory GH3f): an advanced game never draws with them
+  // THE SIMPLE MODEL'S TARGETS, MADE WHEN IT DRAWS (2026-12-11): an advanced game never draws with them
   // (rhi_lighting has its own), yet every resize made a set (~10 MB at 720p, ~25 at 1080p). resize() now only lets the
-  // old set go (once the frames that used it are done, not at GC: GH3e) and the simple path builds them on first use.
+  // old set go (once the frames that used it are done, not at GC) and the simple path builds them on first use.
   function freeSimpleTargets() {
     const dead = [S.sceneMS, S.depthMS, S.scene, S.bloomA, S.bloomB].filter(Boolean);
     if (dead.length) S.device.queue.onSubmittedWorkDone().then(() => { for (const t of dead) t.destroy(); });
@@ -1877,7 +1877,7 @@ const BlissWebGPU = (() => {
            resetUploadStats() { UQ.stats.maxFrameJobs = 0; UQ.stats.maxFrameMs = 0; },
            setUploadBudget(ms) { UQ.frameMs = Math.max(0, +ms || 0); },   // ms of a frame (tests, the profiler)
            // BOOT FOCUS (rhi_lighting ▸ BOOT): until the first view is textured, no transient cap and 12 ms of a frame
-           // for the copies (the lead: lift the throttle at boot); off puts back what was there
+           // for the copies (lift the throttle at boot); off puts back what was there
            setBootFocus(on) {
              if (on && !UQ.boot) { UQ.boot = { t: UQ.transientMax, f: UQ.frameMs }; UQ.transientMax = Infinity; UQ.frameMs = Math.max(UQ.frameMs, 12); }
              else if (!on && UQ.boot) { UQ.transientMax = UQ.boot.t; UQ.frameMs = UQ.boot.f; UQ.boot = null; }

@@ -186,9 +186,9 @@ void game_env_register(bliss::ComponentSystem& cs) {
     pe.name = "ParticleEmitter";
     pe.fields = EMITTER_FIELDS; pe.field_count = sizeof(EMITTER_FIELDS) / sizeof(EMITTER_FIELDS[0]);
     pe.state_size = sizeof(ParticleEmitterState);
-    // 2048 (2026-11-28; was 256): a house of 32 rooms gives each of its effect props its own FX emitter and
-    // filled the 256, so a cue's emitter could not be attached at all. Only awake rooms' emitters
-    // are listed and drawn (EMIT_MAX in render_atmo.inc), so the pool costs memory, not frames.
+    // 2048 (2026-11-28; was 256): one ParticleEmitter per effect prop, and a scene of 32 regions with
+    // its props each carrying one filled 256, so a cue's emitter could not be attached at all. Only awake
+    // regions' emitters are listed and drawn (EMIT_MAX in render_atmo.inc), so the pool costs memory, not frames.
     pe.capacity = 2048;
     TYPES.particle_emitter = cs.register_type(pe);
 

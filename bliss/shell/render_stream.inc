@@ -47,12 +47,12 @@ void world_render_prefetch_region(int region, bool on) {
 }
 BLISS_EXPORT void bliss_render_prefetch_region(int region, int on) { game::world_render_prefetch_region(region, on != 0); }
 
-// ---- ONE MATERIAL AHEAD, AND WHETHER IT IS IN (2026-12-13, FP-12: the held book's sharp cover) ----------------------
+// ---- ONE MATERIAL AHEAD, AND WHETHER IT IS IN (2026-12-13: a held body's sharp material) ----------------------
 // A game about to draw something with a material nothing draws yet (world_mesh_material on a pick-up) asks for it
 // first (world_material_prefetch: wanted at priority 0, at 0 m, for PREFETCH_MS from the last ask, with nothing
 // drawing it), and swaps once it is in (world_material_ready: its maps landed), so the swap never shows the new
 // material bare. world_material_published: the name is one the page can fetch (in the published index), so a cover
-// art has not published yet falls back to the book's own instead of drawing plain. The shells answer: a page that
+// art has not published yet falls back to the body's own instead of drawing plain. The shells answer: a page that
 // streams says so (bliss_material_streaming), sends the index's names (bliss_material_published) and, each frame,
 // whether the names asked about are in (bliss_material_asked / bliss_material_ready_set). A shell that does none
 // of it (native: every material is loaded with the project) answers true to both. PRESENTATION ONLY.
@@ -237,7 +237,7 @@ BLISS_EXPORT int bliss_audio_dormant(int e) {
 // THE WORLD'S POSES FOR THESE LISTS, composed at most once a frame (2026-11-28, the boot profile):
 // before a loaded scene's first tick every list composed the whole world on every call, and the
 // audio shell's clip prewarm asks one object at a time — hundreds of whole-world composes of a 54k
-// object house, 168 ms of its boot. Composed again only when a frame has run, the tick or the pool
+// object scene, 168 ms of its boot. Composed again only when a frame has run, the tick or the pool
 // has moved on, a scene came or went, or someone else composed since.
 static void wants_compose() {
     static u64 key[4] = { ~0ull, ~0ull, ~0ull, ~0ull };
