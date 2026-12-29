@@ -7,6 +7,8 @@
 //   3. the copy follows through the doors, commanded from its own page: the Vestibule sleeps on
 //      both pages, the joiner's HUD names the Reading Room, and the Reading Room's covers load there
 //   4. the joiner leaves: the copy is folded back into the host on the host's page
+//   4b. THE HOST LEAVES: a second joiner drops in and the host's page closes; it plays on alone, goes through the doors (a room
+//      changed) and saves nothing, says no "Could not save", and the 5 key gives the refusal line (#337)
 //   1b. FLETT SPEAKS TO THE WHOLE HOUSE (docs/multiplayer.md): a line the host's page begins (OP_HEARD + HEARD_SAY from the
 //      host's body) is said on the joiner's page too, and not again on the host's (its own, come back)
 //   5. every step: tick hashes identical on both pages, the desync tripwire silent, and on both
@@ -164,6 +166,65 @@ const W = { timeout: 180000 };                         // (the re-cut house, ~15
       }, null, 'the copy folded back');
       if (gone) r.ok('the joiner left: the copy is folded back into the host');
       await game.frames(H, 30);
+
+      // ---- 4b. THE HOST LEAVES (#337: the autosave on a former joiner's page): a second joiner drops in, the host's page closes;
+      // the joiner plays on alone and is "host" again, but its world is still the librarian's. A room changed there must not
+      // try to save (no "Could not save", no "Saved.", no save written), and the 5 key says why, in the refusal line ----
+      browser2 = await L.launch(EDGE);
+      const J2 = await L.watchedPage(browser2, srv.base, '?join=' + room, 'joiner 2', r);
+      J2.tag = 'joiner 2';
+      await J2.waitForFunction(() => typeof inGame !== 'undefined' && inGame, null, { timeout: 180000 }).catch(() => {});
+      if (await waitFor(J2, () => window.netInfo && netInfo().phase === 'playing', null, 'drop in (second joiner)')) {
+        await game.frames(H, 20);
+        const sims = await game.activeNamed(J2, 'Simulacrum Template');
+        const sim2 = sims.length === 1 ? sims[0] : undefined;
+        if (sim2 === undefined) r.fail(`second joiner: copies [${sims}] (want one)`);
+        // what this page has kept: the quick save's bytes, and the note the title's Continue row reads
+        const kept = () => J2.evaluate(() => {
+          let file = 'none';
+          for (let i = 0; i < Module._bliss_files_total(); i++) {
+            if (UTF8ToString(Module._bliss_file_name_at(i)) !== 'mm/quick.sav') continue;
+            const at = Module._bliss_file_data_at ? Module._bliss_file_data_at(i) : 0, n = Module._bliss_file_size_at ? Module._bliss_file_size_at(i) : -1;
+            let h = 2166136261;
+            if (at) for (let k = 0; k < n; k++) { h ^= Module.HEAPU8[at + k]; h = Math.imul(h, 16777619) >>> 0; }
+            file = `${n} bytes, ${h.toString(16)}`;
+          }
+          let note = '';
+          try { note = localStorage.getItem('bliss:persist:mm.save_note') || ''; } catch (e) {}
+          return file + ' | note "' + note + '"';
+        });
+        const before = await kept();
+        await H.close();                                          // the host's page closes: the session ends with it
+        if (await waitFor(J2, () => !netInfo().active, null, 'see the session end with the host')) {
+          const t = await tickOf(J2);
+          if (await waitFor(J2, t => Module._bliss_current_tick() > t + 20, t, 'play on alone')) r.ok('the host left: the second joiner plays on alone');
+          await J2.waitForTimeout(22000);                         // (past the room autosave's gap, 20 s: a room changed now would save)
+          if (sim2 !== undefined) {
+            const vestibule = await game.where(J2, ids['Room: Vestibule']);
+            const seen = new Set((await game.hud(J2)).filter(s => /Could not save|Saved\./.test(s)));   // (what was up before: an old line, not this room's)
+            const x0 = (await game.where(J2, sim2))[0];
+            await game.standBy(J2, sim2, ids['Reading Room Doors'], vestibule);
+            await game.cmd(J2, OP.GRAB, sim2, ids['Reading Room Doors']);
+            await game.frames(J2, 30);
+            const x1 = (await game.where(J2, sim2))[0];
+            if (x1 > 200) r.ok(`the second joiner went through the doors alone (x ${x0.toFixed(1)} -> ${x1.toFixed(1)} m)`);
+            else r.fail(`the second joiner's body: x ${x0.toFixed(1)} -> ${x1.toFixed(1)} (want > 200: no room changed, the autosave not asked)`);
+            await J2.waitForTimeout(3000); await game.frames(J2, 10);
+            const lines = await game.hud(J2);
+            const bad = lines.filter(s => /Could not save|Saved\./.test(s) && !seen.has(s));
+            if (!bad.length) r.ok('a room changed after the host left: no "Could not save", no "Saved."');
+            else r.fail(`a room changed after the host left: the HUD says ${JSON.stringify(bad)}`);
+            const after = await kept();
+            if (after === before) r.ok(`...and nothing was saved (${after})`);
+            else r.fail(`...but this page saved: before ${before}, after ${after}`);
+            await J2.keyboard.press('Digit5');                    // the 5 key: the player's own save
+            if (await game.waitHud(J2, /Only the librarian keeps the save/, 10)) r.ok('the 5 key: the joiner\'s refusal line');
+            else r.fail(`the 5 key: no refusal line; the HUD says ${JSON.stringify((await game.hud(J2)).filter(s => /sav/i.test(s)))}`);
+            if (await kept() === before) r.ok('...and still nothing saved');
+            else r.fail('the 5 key saved the librarian\'s house on the second joiner\'s page');
+          }
+        }
+      }
     }
   } finally {
     if (browser2) await browser2.close();

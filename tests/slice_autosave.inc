@@ -89,6 +89,46 @@ static void autosave_check() {
         for (int k = 0; k < 220 && g_saves_made == l0; ++k) ticks(1);
         CHECK_EQ(g_saves_made, l0 + 1);
     }
+    // ---- A FORMER JOINER'S PAGE (the multiplayer session, 2026-12-27): the host's world taken as a joiner takes it, the session then
+    //      gone -- "host" again, but the world is the librarian's: no autosave, no "Could not save", and a save says why. The engine's
+    //      own smoke test's way (bliss_net_package_write / load), in one process ----
+    {
+        ticks(250);
+        CHECK(bliss_net_host(0) != 0);
+        int n = 0;
+        for (int i = 0; i < 3 && n <= 0; ++i) { n = bliss_net_package_write(1, 0); if (n <= 0) ticks(1); }
+        CHECK(n > 0);
+        const std::vector<unsigned char> pkg(bliss_net_package_ptr(), bliss_net_package_ptr() + (n > 0 ? n : 0));
+        bliss_net_stop();
+        if (n > 0) {
+            std::memcpy(bliss_net_package_reserve(n), pkg.data(), size_t(n));
+            bliss_net_package_load(n);
+        }
+        bliss_net_stop();
+        CHECK_EQ(bliss_net_foreign_world(), 1);
+        g_pl = E("Librarian");
+        ticks(80);                                           // (settled)
+        const int f0 = g_saves_made;
+        int kind = 0;
+        put_player3(X(vest, 0), 0.f, X(vest, 2));
+        ticks(220);
+        put_player3(X(reading, 0), 0.f, X(reading, 2));
+        ticks(220);
+        std::printf("autosave: a former joiner's page, %d saved; the newest line \"%s\"\n", g_saves_made - f0, message_text(0, &kind));
+        CHECK_EQ(g_saves_made, f0);
+        CHECK(!std::strstr(message_text(0, &kind), "Could not save"));
+        quick_save_now();
+        ticks(1);
+        std::printf("autosave: a save asked there says \"%s\"\n", message_text(0, &kind));
+        CHECK(std::strstr(message_text(0, &kind), "Only the librarian keeps the save.") != nullptr);
+        CHECK_EQ(g_saves_made, f0);
+        CHECK(load_scene());                                 // (a house of its own again: a scene load clears it)
+        g_pl = E("Librarian");
+        ticks(3);
+        CHECK_EQ(bliss_net_foreign_world(), 0);
+        quick_save_now();
+        CHECK_EQ(g_saves_made, f0 + 1);
+    }
     // ---- and never with it off (the rest of the slice): a room changed, nothing written ----
     autosave_enable(false);
     ticks(250);

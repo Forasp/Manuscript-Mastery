@@ -1576,7 +1576,9 @@ const char* quick_save(bool quiet = false) {
     static char why[160];
     auto no = [&](const char* w) { std::snprintf(why, sizeof(why), "%s", w); message(MSG_WARN, "%s", why); return static_cast<const char*>(why); };
     // the save is the host's (GDD §4.9): a joiner's world is a copy, and the engine refuses its writes
-    if (!net_is_host()) return no("Only the librarian keeps the save.");
+    // and a FORMER joiner's page is the same (its host has left, so it is "host" again, but the world is still the librarian's and the
+    // engine refuses its writes until it builds one of its own): the same line
+    if (!net_is_host() || game::world_net_foreign_world()) return no("Only the librarian keeps the save.");
     const int n = game::world_serialize();
     char err[160];
     std::snprintf(err, sizeof(err), "Could not save: %s", n > 0 ? "the browser refused to write it." : game::world_serial_error());
@@ -2138,7 +2140,7 @@ void autosave_frame(float dt_ms, int pe) {
     }
     const LibraryState* lib = library();
     const bool can = g_as.on && g_title != 1 && !g_title_loading && lib && lib->started && !lib->turning && g_load_watch <= 0 &&
-                     !replay_playing() && !g_run.active && net_is_host() && pe >= 0;
+                     !replay_playing() && !g_run.active && net_is_host() && game::world_net_may_save() && pe >= 0;
     if (!can) {                                    // (what changes while it may not save is not saved later: it is looked at afresh)
         g_as.pending = g_as.forced = false;
         g_as.room = -1;
