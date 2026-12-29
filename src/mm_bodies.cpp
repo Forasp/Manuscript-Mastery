@@ -863,6 +863,7 @@ void body_cmd(int op, int pe, int a, int b) {
             bag_grow(bv, p->bag_slots + 1);
         }
         sfx_event("spell.upgrade");
+        ++g_upgrades_bought;                              // (the autosave: the tree closing after a step bought saves, mm_player.cpp)
         if (u.teaches) body_learn(p, u.teaches, "");       // a trick it teaches (Novel's tree): known at once
         break;
     }

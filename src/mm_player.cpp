@@ -1572,7 +1572,8 @@ const char* g_title_failed = nullptr;             // why the last one asked did 
 // shows it at once, as it always has, and loads the save under it; there is nothing to wait for
 bool g_behind_is_save = false;
 // nullptr: saved; else why not, in a sentence (said on the HUD here, and in the shell's message: page_hook)
-const char* quick_save() {
+// `quiet`: no "Saved." (the autosave after a silent puzzle: its note would tell the player that something happened)
+const char* quick_save(bool quiet = false) {
     static char why[160];
     auto no = [&](const char* w) { std::snprintf(why, sizeof(why), "%s", w); message(MSG_WARN, "%s", why); return static_cast<const char*>(why); };
     // the save is the host's (GDD §4.9): a joiner's world is a copy, and the engine refuses its writes
@@ -1599,7 +1600,8 @@ const char* quick_save() {
         game::world_persist_set("mm.save_note", note);
     }
     game::world_persist_flush();
-    message(MSG_INFO, "Saved.");
+    if (!quiet) message(MSG_INFO, "Saved.");
+    ++g_saves_made;
     return nullptr;
 }
 std::string quick_book_read() {                                // "" a save from before there was one
@@ -2090,6 +2092,91 @@ static int place_looked_at(const float* eye, const float* fwd, float reach_m, fl
 
 // The engine's player frame hook (bliss/game/player.h PlayerFrameHook): dt is in SECONDS. The look
 // takes seconds; the fade and the hold-to-drop count milliseconds (dt_ms).
+// THE AUTOSAVE (the director, 2026-12-26, correcting "saves only when asked"): the quick save, as the player's own, is made
+//   1. when the keeper goes from one room to another (at most once in AUTOSAVE_GAP_MS: a quick run through three rooms saves
+//      once, at the end of the gap, in the room it ended in);
+//   2. when the upgrade tree closes after a step was bought;
+//   3. at Save and quit (the pause card's own save, as before);
+//   4. at a milestone: an objective done, a room's 25/50/75/100 % reached, a room opened, a puzzle solved. A milestone always saves.
+// Never on the title, in the Turning, in a replay, while a load or a new run is under way, nor on a joiner's page (the host keeps
+// the save). Still never as the tab closes or reloads, nor after a lost device or an error, and no recovery slot (2026-12-15)
+namespace {
+constexpr double AUTOSAVE_GAP_MS = 20000.0;
+// A HOUSE JUST TAKEN UP SETTLES FIRST (fp-tests, e2e_save_asked on 827f134f: Continue, and the save changed by itself 6 s later):
+// after a load, a new game or anything else that stopped it, the room and the milestones are only looked at for this long of play,
+// never acted on -- the keeper set down in the saved room, a room's restoration counted again, are no move and no milestone
+constexpr double AUTOSAVE_SETTLE_MS = 4000.0;
+struct Autosave {
+    bool on = true, pending = false, forced = false, tree_was_open = false;
+    int room = -1, bought_at_open = 0, saves = 0;
+    long long sig = -1, quiet_sig = -1;    // the milestones as they stood (-1: not yet looked at); the silent puzzles apart
+    bool quiet = false;                    // only a silent puzzle moved: the save says nothing
+    double clock_ms = 0.0, next_ok_ms = 0.0, settled_at_ms = -1.0;
+    unsigned long long tick = 0;                  // the sim's tick last frame: a jump (a world loaded under it) settles again      // (the frames' own time, dt summed: the gap is play time, not the wall's)
+} g_as;
+// (`silent`: the silent puzzles only -- solved, they save as any milestone does, but with no "Saved.": a silent puzzle says nothing,
+//  and the note would be a word about it; test_world's silent lamp puzzle on fdca4439)
+long long milestone_sig(bool silent) {
+    const Catalog& cat = catalog();
+    long long s = 0;
+    if (!silent) {
+        s = objective_serial();
+        for (int i = 0; i < cat.room_count; ++i)
+            if (const RoomState* r = room_state_idx(i)) s = s * 31 + (r->unlocked ? 17 : 0) + __builtin_popcount(unsigned(r->milestones));
+    }
+    if (const LibraryState* lib = library())
+        for (int i = 0; i < cat.puzzle_count; ++i)
+            if ((cat.puzzles[i].tier == TIER_SILENT) == silent) s += (u32(lib->solved_bits[i >> 5]) >> (i & 31) & 1u) ? (i + 1) * 7919LL : 0;
+    return s;
+}
+void autosave_frame(float dt_ms, int pe) {
+    g_as.clock_ms += double(dt_ms);
+    const double now_ms = g_as.clock_ms;
+    {
+        const unsigned long long t = game::world_current_tick();
+        if (t < g_as.tick || t > g_as.tick + 64) g_as.settled_at_ms = -1.0;     // (a load: the world's tick is the save's)
+        g_as.tick = t;
+    }
+    const LibraryState* lib = library();
+    const bool can = g_as.on && g_title != 1 && !g_title_loading && lib && lib->started && !lib->turning && g_load_watch <= 0 &&
+                     !replay_playing() && !g_run.active && net_is_host() && pe >= 0;
+    if (!can) {                                    // (what changes while it may not save is not saved later: it is looked at afresh)
+        g_as.pending = g_as.forced = false;
+        g_as.room = -1;
+        g_as.sig = g_as.quiet_sig = -1;
+        g_as.tree_was_open = g_upgrade_open;
+        g_as.bought_at_open = g_upgrades_bought;
+        g_as.settled_at_ms = -1.0;
+        return;
+    }
+    if (g_as.settled_at_ms < 0.0) { g_as.settled_at_ms = now_ms + AUTOSAVE_SETTLE_MS; g_as.pending = g_as.forced = false; }
+    if (now_ms < g_as.settled_at_ms) {                 // (settling: only looked at)
+        g_as.room = room_idx_at(world_pos(pe));
+        g_as.sig = milestone_sig(false);
+        g_as.quiet_sig = milestone_sig(true);
+        g_as.tree_was_open = g_upgrade_open;
+        g_as.bought_at_open = g_upgrades_bought;
+        g_as.pending = g_as.forced = false;
+        return;
+    }
+    const int r = room_idx_at(world_pos(pe));
+    if (r >= 0) { if (g_as.room >= 0 && r != g_as.room) g_as.pending = true; g_as.room = r; }
+    const long long sig = milestone_sig(false), qsig = milestone_sig(true);
+    const bool loud = g_as.sig != -1 && sig != g_as.sig, hush = g_as.quiet_sig != -1 && qsig != g_as.quiet_sig;
+    if (loud || hush) { g_as.quiet = !g_as.forced && !g_as.pending && !loud; g_as.forced = true; }
+    g_as.sig = sig;
+    g_as.quiet_sig = qsig;
+    if (g_upgrade_open && !g_as.tree_was_open) g_as.bought_at_open = g_upgrades_bought;
+    if (!g_upgrade_open && g_as.tree_was_open && g_upgrades_bought != g_as.bought_at_open) g_as.forced = true;
+    g_as.tree_was_open = g_upgrade_open;
+    if (!(g_as.forced || (g_as.pending && now_ms >= g_as.next_ok_ms))) return;
+    g_as.pending = g_as.forced = false;
+    g_as.next_ok_ms = now_ms + AUTOSAVE_GAP_MS;
+    const bool quiet = g_as.quiet;
+    g_as.quiet = false;
+    if (!quick_save(quiet)) ++g_as.saves;          // ("Saved.", quietly -- or nothing after a silent puzzle; or why not, once)
+}
+}  // namespace
 bool mm_frame(double now_ms, float dt) {
     const float dt_ms = dt * 1000.f;
     // (the house a load builds again has its title hidden, as authored: up again in the same frame, so nothing shows between)
@@ -2380,27 +2467,7 @@ bool mm_frame(double now_ms, float dt) {
                 else if (g_pause_sel == 4) save_export(true);          // (rows 4 and 5 once the scene has them: hud_ops.py)
                 else if (g_pause_sel == 5) save_import();
                 else if (g_pause_sel == 6) { game::world_cmd_game(OP_UNSTICK, pe, 0, 0, 0, 0); set_pause(false); }   // I'm stuck
-                else {
-                    // SAVE AND QUIT (the playtest, 2026-12-11: "save and quit when I click with mouse does nothing" -- it saved and
-                    // said so in a line the card hid, and stayed). Alone in a browser it saves and goes back to the title,
-                    // Continue chosen; in a session the house runs on for the others (and natively there is no title), so it
-                    // saves and says so
-                    const bool kept = !quick_save();       // (not saved: it has said why, and the game is not left)
-#ifdef __EMSCRIPTEN__
-                    const bool to_title = kept && net_present_count() <= 1 && net_is_host();
-#else
-                    const bool to_title = false;
-#endif
-                    if (to_title) {
-                        set_pause(false);
-                        g_title = 1;
-                        g_behind_is_save = true;
-                        g_title_card = g_title_credits = false;
-                        game::world_cmd_game(OP_PAUSE, pe, 1, 0, 0, 0);
-                        g_title_sel = title_row_enabled(0) ? 0 : 1;
-                        message(MSG_INFO, "Saved.");
-                    } else if (kept) message(MSG_INFO, "Saved.");
-                }
+                else save_and_quit(pe);
             }
             if (pressed(in, A.export_save)) save_export(true);
             if (pressed(in, A.import_save)) save_import();
@@ -2864,6 +2931,7 @@ bool mm_frame(double now_ms, float dt) {
             L.menu_sent = open;
         }
     }
+    autosave_frame(dt_ms, pe);
     return true;
 }
 
@@ -2893,8 +2961,8 @@ void scene_reset() { g_behind_is_save = false; L = Local{}; g_view = FrameView{}
 bool g_hook3 = (game::game_register_scene_hooks(&scene_reset, nullptr), true);
 // THE PLAYER PRESSED SAVE ON A MESSAGE OF THE PAGE'S (the graphics device lost; a release that replaced this one while it was
 // open): the quick save, as Save and quit writes it, and an answer -- the message then says what came of it. The one time
-// the page asks: the game saves only when the player does (design ruling, 2026-12-15), never as the tab closes or a device
-// is lost. Nothing on the title (the house behind it is no one's game); a reason when a save would be a wrong one
+// the page asks: the game never saves as the tab closes or a device is lost (design ruling, 2026-12-15; the autosave above,
+// 2026-12-26, saves at its own moments). Nothing on the title (the house behind it is no one's game); a reason when a save would be a wrong one
 void page_hook(int event) {
     if (event != game::PAGE_SAVE_ASKED) return;
     const LibraryState* lib = library();
@@ -2915,6 +2983,44 @@ bool g_loaded_unchecked = false;
 // template's fields: so this runs at the first tick after a load, the top of its motion, before any body moves)
 bool g_copies_unrestored = false;
 } // namespace
+
+int g_upgrades_bought = 0;
+int g_saves_made = 0;                              // (quick_save: every save written, the player's and the autosave's)
+void autosave_enable(bool on) { g_as.on = on; }
+int autosave_count() { return g_as.saves; }
+const char* autosave_state() {                     // (tests: what it is watching)
+    static char s[200];
+    std::snprintf(s, sizeof(s), "on %d, room %d, pending %d, forced %d, clock %.0f, next %.0f, settled at %.0f, tick %llu", int(g_as.on), g_as.room,
+                  int(g_as.pending), int(g_as.forced), g_as.clock_ms, g_as.next_ok_ms, g_as.settled_at_ms, g_as.tick);
+    return s;
+}
+
+
+// SAVE AND QUIT (the playtest, 2026-12-11: "save and quit when I click with mouse does nothing" -- it saved and said so in a line
+// the card hid, and stayed). Alone in a browser it saves and goes back to the title, Continue chosen; in a session the house runs
+// on for the others (and natively there is no title), so it saves and says so. The autosave's third trigger (2026-12-26)
+void save_and_quit(int pe) {
+    const bool kept = !quick_save();               // (not saved: it has said why, and the game is not left)
+#ifdef __EMSCRIPTEN__
+    const bool to_title = kept && net_present_count() <= 1 && net_is_host();
+#else
+    const bool to_title = false;
+#endif
+    if (to_title) {
+        g_pause_open = false;                      // (the card goes, as its own close would; the house stays paused, below)
+        g_pause_sel = 0;
+        g_controls_open = false;
+        if (sound_panel_open()) sound_panel_set_open(false);
+        sfx_event("ui.resume");
+        g_title = 1;
+        g_behind_is_save = true;
+        g_title_card = g_title_credits = false;
+        game::world_cmd_game(OP_PAUSE, pe, 1, 0, 0, 0);
+        g_title_sel = title_row_enabled(0) ? 0 : 1;
+    }
+    (void)kept;                                    // ("Saved." is quick_save's own line)
+}
+
 void copies_restore() {                                  // a copy is a copy again: peer and is_host came back authored
     if (!g_copies_unrestored) return;
     g_copies_unrestored = false;
